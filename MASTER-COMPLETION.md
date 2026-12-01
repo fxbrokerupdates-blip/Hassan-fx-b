@@ -5,7 +5,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
-| 2 | Broker Directory & Safety | 7 | 1 | In progress |
+| 2 | Broker Directory & Safety | 7 | 2 | In progress |
 | 3 | Live Financial Data | 8 | 0 | Not started in this program |
 | 4 | News & AI Automation | 8 | 0 | Not started in this program |
 | 5 | Trader Workspace | 7 | 0 | Not started in this program |
@@ -17,7 +17,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **6** | |
+| **Total** | | **82** | **7** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -225,3 +225,9 @@ Both mandatory jobs SUCCESS: desktop 142761520533, functional 142761521461. 46/4
 ## Phase 2 checkpoint closure — 2.1 Broker Directory
 
 **Complete (accepted revision 156c34e399d3fc0bf801b627bf54e60aad8574b8).** Both mandatory jobs in [run 46680867256](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46680867256) succeeded: desktop 142761520533 and functional 142761521461. Isolated populated public/member directory acceptance passed search, platform and jurisdiction filtering, ascending/descending sort, 24-row pagination over 25 fixture profiles, preserved comparison selection, empty results, and rejection of sample profiles. Bounded 5,000-record inventory, explicit unavailable and capped states implemented; no claim of unlimited inventory or injected production outage testing. Guest/auth desktop checks zero failures; 46 unit and 35 functional tests passed. Exact same revision [Vercel preview](https://fx-broker-updates-nextjs-test-8obrosz2q.vercel.app), deployment dpl_C3DEDVuDR6P5J3YvUsGsFeW5SJWd, READY, target null (non-production), verified GitHub commit metadata. This accepts directory functionality on the tested revision; live dataset completeness and legal-entity verification are separate checkpoints. Successor a7b56e5 regression remains in progress; no claim of its acceptance. Phase 2: 1/7; overall 6/82; remaining 76. Production unchanged.
+
+## Phase 2 checkpoint closure — 2.3 Broker Comparison
+
+**Complete — functional comparison scope, accepted revision 156c34e399d3fc0bf801b627bf54e60aad8574b8.** Exact CI run [46680867256](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46680867256) passed both jobs, including populated public/member selection, preservation across pagination, filter and sample exclusion, invalid-slug rejection before the three-valid-broker cap, and licence evidence/missing status rendering. Its exact non-production preview dpl_C3DEDVuDR6P5J3YvUsGsFeW5SJWd remains READY at https://fx-broker-updates-nextjs-test-8obrosz2q.vercel.app. Latest legal-entity successor a7b56e51b092bfcda4d10587ea9742b8e8102e18 also passed both jobs in [46683375642](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46683375642): 46/46 units, 35/35 functional, zero guest/auth desktop failures, all broker component assertions including admin approval and regulatory permission controls. Artifact 15505734897.
+
+Independent Node 22.16.0 execution of the exact `src/lib/data/broker-pricing.ts` content (Git blob SHA 508b8603ee64cad5dd3126db7f6aadef67f4407b, matched to both accepted commit trees) passed 11/11 assertions: raw minimum $7 and average $8, missing average null, standard minimum $8, Razor average $8, standard average $11, missing commission null, unknown slug returns empty, IC Markets EU entity separation, Pepperstone Bahamas entity separation, HTTPS source metadata with 2026-11-25 snapshot date. These are arithmetic checks on existing dated snapshots, NOT newly verified/live prices or investment recommendations. Current pricing evidence is limited to two brands/four account rows; broader data verification remains under profiles/licences/promotions. No new runtime edits, no additional CI trigger for tracker-only change, no live DB migration or promotion. Phase 2 2/7; total 7/82, remaining 75. 2.2 remains partial pending real profile/source checks; 2.4–2.7 remain open. Phase 1 owner gates unchanged.
