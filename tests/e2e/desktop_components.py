@@ -183,7 +183,7 @@ with sync_playwright() as p:
         expect(terminal.locator(".fx-terminal-date")).to_contain_text("2001-01-02")
         terminal.get_by_role("textbox",name="Filter symbols").fill("GBP")
         expect(terminal.locator(".fx-terminal-quote")).to_have_count(2)
-        terminal.get_by_role("button",name=re.compile("^GBP/USD")).click()
+        terminal.locator(".fx-terminal-quote").filter(has_text="GBP/USD").click()
         expect(terminal.get_by_role("img",name="GBPUSD daily reference chart")).to_be_visible()
         terminal.get_by_role("button",name="Crypto",exact=True).click()
         expect(terminal.get_by_role("button",name="Load market quotes")).to_be_visible()
