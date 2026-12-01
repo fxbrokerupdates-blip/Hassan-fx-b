@@ -51,10 +51,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for width in WIDTHS:
+        errors = []
         if MODE != "auth":
             context = browser.new_context(viewport={"width": width, "height": 900})
             page = context.new_page()
-            errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             for route in ROUTES:
                 errors.clear()
@@ -72,6 +72,8 @@ with sync_playwright() as p:
                     check(dimensions["content"] <= dimensions["viewport"] + 1,
                           label + f" horizontal overflow: {dimensions}")
                     check(not errors, label + " runtime errors: " + "; ".join(errors))
+                    name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-") or "home"
+                    page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
                     if route == "/":
                         for selector in (".fx-reference-creators", ".fx-partner-strip"):
                             group = page.locator(selector).filter(visible=True).first
@@ -94,8 +96,6 @@ with sync_playwright() as p:
                         current = page.locator(".fx-side-more a[aria-current='page']")
                         check(current.count() == 1 and current.is_visible(),
                               label + " visible active More pages link")
-                    name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-") or "home"
-                    page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
                 except Exception as exc:
                     check(False, label + " " + str(exc))
             for route in AUTH_ROUTES:
