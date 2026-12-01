@@ -52,6 +52,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
     const esc = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (window.matchMedia("(min-width: 1024px)").matches && profilePanelRef.current) profileButtonRef.current?.focus();
+        else if (window.matchMedia("(min-width: 1024px)").matches) headerRef.current?.querySelector<HTMLButtonElement>('.fx-pro-original-nav button[aria-expanded="true"]')?.focus();
         setMenu(null); setProfileOpen(false); setSearchOpen(false); setOpen(false); if(moreRef.current)moreRef.current.open=false;
       }
     };
@@ -75,14 +76,13 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
       <div className="container-site flex h-[62px] items-center gap-4 fx-pro-header-main">
         <Logo src={logoUrl} name={siteName} priority />
 
-        {premium && <form onSubmit={onSearch} role="search" className="fx-pro-header-search"><Search size={18}/><input name="q" aria-label="Search the website" placeholder="Search brokers, news, charts, tools…" maxLength={120}/><button type="submit">Search</button></form>}
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex fx-pro-original-nav">
           {top.map((item) => {
             const kids = children(item.id);
             const active = isActive(item.href);
             if (!kids.length) {
               return (
-                <Link key={item.id} href={item.href} onClick={navigate}
+                <Link key={item.id} href={item.href} onClick={navigate} aria-current={active ? "page" : undefined}
                   className={cn("rounded-md px-3 py-1.5 font-condensed text-[16px] font-medium transition-colors",
                     active ? "bg-gold-500 font-semibold text-navy-950" : "text-white hover:text-gold-400")}>
                   {item.label}
@@ -93,14 +93,13 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
               <div key={item.id} className="relative">
                 <button type="button" aria-expanded={menu === item.id} aria-haspopup="true"
                   onClick={() => setMenu(menu === item.id ? null : item.id)}
-                  onMouseEnter={() => setMenu(item.id)}
                   className={cn("flex items-center gap-1 rounded-md px-3 py-1.5 font-condensed text-[16px] font-medium transition-colors",
                     active ? "bg-gold-500 font-semibold text-navy-950" : "text-white hover:text-gold-400")}>
                   {item.label}
                   <ChevronDown className="size-4" aria-hidden />
                 </button>
                 {menu === item.id && (
-                  <div onMouseLeave={() => setMenu(null)}
+                  <div
                     className="absolute left-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-xl border border-gold-500/40 bg-navy-900 py-2 shadow-2xl">
                     {kids.map((k) => (
                       <Link key={k.id} href={k.href} onClick={navigate}
@@ -112,6 +111,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
             );
           })}
         </nav>
+        {premium && <form onSubmit={onSearch} role="search" className="fx-pro-header-search"><Search size={18}/><input name="q" aria-label="Search the website" placeholder="Search brokers, news, charts, tools…" maxLength={120}/><button type="submit">Search</button></form>}
 
         <div className="ml-auto flex items-center gap-2 lg:ml-3">
           <button type="button" aria-label="Search" onClick={() => setSearchOpen((v) => !v)}

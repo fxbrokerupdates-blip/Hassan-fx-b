@@ -99,7 +99,10 @@ with sync_playwright() as p:
                     page.locator("main#main").wait_for(state="visible", timeout=10000)
                     page.evaluate("document.fonts.ready")
                     check(response is not None and response.ok, label + " HTTP")
-                    if route not in ("/maintenance", "/setup-required", "/account-suspended"):
+                    if route == "/":
+                        check(page.get_by_role("navigation",name="Main",exact=True).is_visible(), label + " horizontal CMS navigation")
+                        check(not page.locator(".fx-public-terminal-sidebar").is_visible(), label + " full-width landing")
+                    elif route not in ("/maintenance", "/setup-required", "/account-suspended"):
                         check(page.locator(".fx-public-terminal-sidebar").is_visible(), label + " sidebar")
                     dimensions = page.evaluate("""() => ({
                         viewport: document.documentElement.clientWidth,
@@ -116,6 +119,8 @@ with sync_playwright() as p:
                         check(actions.get_by_role("link",name="Explore Updates").is_visible() and actions.get_by_role("link",name="Explore Updates").get_attribute("href")=="/news",label+" primary CMS hero action")
                         check(actions.get_by_role("link",name="Get Daily Free Tools").is_visible() and actions.get_by_role("link",name="Get Daily Free Tools").get_attribute("href")=="/free-tools",label+" secondary CMS hero action")
                         check(page.locator(".fx-reference-news-bar a").is_visible(),label+" desktop gold news bar")
+                        check(page.locator(".fx-reference-hero-chips a").count() == 4,label+" configured hero chips")
+                        check(page.locator(".fx-reference-news-pair").bounding_box()["y"] < page.locator(".fx-pro-ticker").bounding_box()["y"],label+" news before research ticker")
                         check(not page.get_by_role("button",name="Essential only",exact=True).is_visible(),label+" capture consent resolved")
                         for selector in (".fx-reference-creators", ".fx-partner-strip"):
                             group = page.locator(selector).filter(visible=True).first

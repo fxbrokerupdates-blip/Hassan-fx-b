@@ -1223,3 +1223,37 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-reference-news-links{margin:0;flex-wrap:wrap}
 }
 @media(min-width:1024px) and (max-width:1199px){.fx-reference-news-pair-grid{grid-template-columns:1fr}}
+
+/* Landing reference: full-width editorial header and news-first layout.
+   Keep the desktop research sidebar on inner routes; keep mobile unchanged. */
+@media(min-width:1024px){
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home){display:block}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home)>.fx-public-terminal-sidebar{display:none}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-header-main{max-width:1480px;height:auto;min-height:64px;padding:9px 20px;gap:10px;flex-wrap:wrap}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-header-main>a{display:inline-flex}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-header-main>a img{width:190px;max-width:190px}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-original-nav{display:flex;gap:2px;margin-left:0;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-original-nav>a,.fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-original-nav>div>button{font-size:14px;padding:7px 9px;white-space:nowrap}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header-search{flex:1 1 190px;max-width:290px;min-width:170px;margin:0}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header-main>div:last-child{flex:none;margin-left:auto}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header-main>div:last-child a{padding-inline:10px}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-reference-home .fx-pro-content{max-width:1480px;padding:14px 20px 24px}
+ .fx-reference-home .fx-reference-hero{min-height:270px;border-radius:10px}
+ .fx-reference-home .fx-reference-hero-copy{padding:26px 30px}
+ .fx-reference-home .fx-reference-hero-copy h1{font-size:clamp(33px,3.1vw,50px)}
+ .fx-reference-home .fx-reference-hero-chips{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:18px}
+ .fx-reference-hero-chips a{display:inline-flex;align-items:center;gap:7px;color:#e8f1fa;font-size:13px;font-weight:600}
+ .fx-reference-hero-chips a svg{color:#ffdc78;flex:none}
+ .fx-reference-home .fx-reference-creators,.fx-reference-home .fx-reference-news-pair-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fx-reference-home .fx-home-extras{padding:0}
+ .fx-reference-home .fx-home-extras>section{margin:0;padding:0;max-width:none}
+ .fx-reference-home .fx-reference-research-intro{margin-top:9px;padding-top:15px;border-top:1px solid #6d5738}
+ .fx-reference-research-intro h2{font-size:20px;font-weight:750;color:#f6e6b7}
+ .fx-reference-home .fx-pro-ticker{border:1px solid #4a617e;border-radius:10px;padding:8px}
+}
+@media(min-width:1024px) and (max-width:1199px){
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-header-main{padding-inline:16px}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-header-main>a img{width:166px;max-width:166px}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header-search{max-width:none}
+ .fx-reference-home .fx-reference-hero-copy{padding:22px}
+}
