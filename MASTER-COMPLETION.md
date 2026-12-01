@@ -4,7 +4,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
-| 1 | Premium Desktop UI | 7 | 4 | In progress |
+| 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 0 | Not started in this program |
 | 3 | Live Financial Data | 8 | 0 | Not started in this program |
 | 4 | News & AI Automation | 8 | 0 | Not started in this program |
@@ -17,7 +17,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **4** | |
+| **Total** | | **82** | **5** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -30,7 +30,7 @@ Verified counts reflect independently accepted checkpoints, not the amount of ex
 | 1.3 | Every desktop page | Complete (be6443d) | Run 46643334238: 580 route-width visits, zero failed layout/runtime checks. All 87 page templates represented in 116-route inventory; all 40 admin sidebar links. Reviewed all 13 contact sheets of actual 1440px captures (116 routes) across public, auth, member and admin: consistent desktop shell, forms, cards and tables; empty fixture states visible. Component and functional suite passed. This accepts desktop layout and exercised workflows, not production data/integrations or exact homepage/member reference parity (1.1). |
 | 1.4 | Navigation, search, profile and footer | Complete (416a2a4) | Run 46637088485 both jobs passed: five-width route/search/active More and member menu checks, focused guest sidebar keyboard/skip link, actual privacy footer link, public account Enter/Escape focus restoration, notification/saved-content links and member global search navigation. Independent notification/profile functional checks passed. No fake external footer links. Real partner destinations remain separately tracked in 1.2. |
 | 1.5 | Component quality and states | Complete (be6443d) | Run 46643334238 full component acceptance passed: populated/empty charts, periods, filters, calculator valid/invalid/recovery and exact lots, news apply/clear/empty, admin table selection and no-selection feedback, cancelled status confirmation, CMS invalid JSON validation and save/restore, theme rendering; independent 35/35 workflow checks. No runtime errors. No claim of untested third-party integrations or all destructive admin operations. |
-| 1.6 | Theme and accessibility | Partial | Verified CMS theme save/render/restore, keyboard navigation/focus, reduced motion, skip/hero CTA/input text contrast on be6443d; broader representative desktop contrast audit still open. No claim of full WCAG compliance. |
+| 1.6 | Theme and accessibility | Complete (8fddc97) | Exact run 46646820068 attempt 2 passed full desktop suite, including representative public creator CTA and focus, public global search text/placeholder, active gold submenu icon/focus, authentication inputs, member search and profile dropdown, admin search and present status badges, reduced motion and theme CMS save/restore. Desktop-only scope; no claim of comprehensive WCAG certification. |
 | 1.7 | Browser screenshots at five widths | Complete (2faafa0) | Exact revision 2faafa0 passed guest and authenticated Chromium sweeps across 1024, 1280, 1366, 1440 and 1920 px. Artifact 15482300149: 46 genuine PNGs, including 45 representative route-width captures and one populated chart fixture. Downloaded and visually reviewed the five-width contact sheet and full 1024/1440 homepage captures. No consent overlay in either reviewed home capture. Compared with recovered landing PNG: hero, gold CTAs, centered Dott Plus, light creator cards and gold news bar now aligned; sidebar/ticker and later panels differ. Exact reference-design parity remains open under 1.1, not certified by screenshot acceptance. Exact preview READY. Successor regression in progress. |
 
 ## Verification and rollback
@@ -138,3 +138,7 @@ Verified counts reflect independently accepted checkpoints, not the amount of ex
 ### Homepage reference alignment candidate
 
 - Restored separate CMS-managed broker/trading news panels directly below the gold news bar; previously desktop ignored configured titles and combined both types into a four-item feed. Preserve all market, calendar and tools sections and news category links. Honor configured per-panel item cap, exclude sample news from desktop as before, show honest empty states. At narrower desktop widths panels stack; existing mobile landing unchanged. Admin guidance explains where official partner links belong, no URLs fabricated. Added isolated title/item-cap/link/visibility and restore regression. Candidate awaits current accessibility run before integration; exact approved design parity still not established.
+
+### Run 46646820068 — exact 8fddc97, retry accepted
+
+- Original desktop attempt failed on upstream invalid PostgREST archive before app startup. Retried only failed desktop job; attempt 2 desktop job 142642133150 SUCCESS, functional job 142642137973 retained SUCCESS (35/35). Zero failed checks in both five-width sweeps; full component and CMS checks, representative contrast and focus checks listed above, and all 116 route review sheets passed. [Artifact 15488262449](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46646820068/artifacts/15488262449). Accept 1.6 scoped to the verified desktop theme/accessibility requirements, not full WCAG certification. Latest previously deployed preview is be6443d READY; new paired-news candidate requires fresh CI and preview acceptance. Counts 5/7, 5/82. Remaining 1.1 exact PNG parity, 1.2 real official partner destinations; no invented URLs, no mobile redesign or production change.
