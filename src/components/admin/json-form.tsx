@@ -4,7 +4,7 @@
  * hex colours → colour pickers, long strings → textareas, string arrays → comma lists,
  * arrays of objects → repeatable groups. Submits the edited JSON in a hidden "value" field.
  */
-import { useActionState, useState } from "react";
+import { useActionState, useId, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 
 type J = string | number | boolean | null | J[] | { [k: string]: J };
@@ -73,6 +73,7 @@ export function JsonForm({ initial, action, field = "value", visibility, submit 
   const [raw, setRaw] = useState(false);
   const [rawText, setRawText] = useState("");
   const [rawError, setRawError] = useState(false);
+  const rawErrorId = useId();
   function editRaw(text: string) {
     setRawText(text);
     try { setValue(JSON.parse(text)); setRawError(false); }
@@ -83,7 +84,7 @@ export function JsonForm({ initial, action, field = "value", visibility, submit 
       <input type="hidden" name={field} value={JSON.stringify(value)} />
       {visibility !== undefined && <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_visible" defaultChecked={visibility} className="size-4 accent-[var(--primary-gold)]" />Section visible on the website</label>}
       {raw ? (
-        <div><textarea value={rawText} onChange={(e) => editRaw(e.target.value)} className="input min-h-72 font-mono text-xs" aria-label="Raw JSON" aria-invalid={rawError} aria-describedby={rawError ? "raw-json-error" : undefined} />{rawError && <p role="alert" id="raw-json-error" className="mt-2 text-sm text-red-300">Invalid JSON. Correct the syntax before saving.</p>}</div>
+        <div><textarea value={rawText} onChange={(e) => editRaw(e.target.value)} className="input min-h-72 font-mono text-xs" aria-label="Raw JSON" aria-invalid={rawError} aria-describedby={rawError ? rawErrorId : undefined} />{rawError && <p role="alert" id={rawErrorId} className="mt-2 text-sm text-red-300">Invalid JSON. Correct the syntax before saving.</p>}</div>
       ) : <div className="grid gap-4 md:grid-cols-2"><Editor value={value} onChange={setValue} name="root" path="root" /></div>}
       <div className="flex flex-wrap items-center gap-3">
         <button disabled={pending || (raw && rawError)} className="btn-gold h-10 px-5">{pending ? "Saving…" : submit}</button>

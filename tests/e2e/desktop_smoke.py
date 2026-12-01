@@ -4,7 +4,7 @@ No database resets, signups, or admin writes. Screenshots are local artifacts.
 """
 import os
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 BASE = os.environ.get("FX_DESKTOP_BASE", "http://localhost:3100").rstrip("/")
 OUT = Path(os.environ.get("FX_DESKTOP_ARTIFACTS", "/tmp/fx-desktop-smoke"))
@@ -66,11 +66,16 @@ def no_document_overflow(page, label):
     }""")
     check(details["content"] <= details["width"] + 1, label + f" no document overflow: {details}")
 
-def prepare_capture(page):
+def prepare_capture(page, first_home=False):
     # Dismiss analytics through its genuine consent control and allow visible art to load.
     consent = page.get_by_role("button", name="Essential only", exact=True)
+    if first_home:
+        # SSR intentionally hides consent until client hydration. Wait only on the first home capture.
+        try: consent.wait_for(state="visible", timeout=2500)
+        except PlaywrightTimeout: pass
     if consent.is_visible():
         consent.click()
+        consent.wait_for(state="hidden",timeout=5000)
     page.evaluate("""async () => {
         await Promise.race([Promise.all(Array.from(document.images).filter(img => {
             const rect = img.getBoundingClientRect(); return rect.width > 0 && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0;
@@ -104,9 +109,14 @@ with sync_playwright() as p:
                           label + f" horizontal overflow: {dimensions}")
                     check(not errors, label + " runtime errors: " + "; ".join(errors))
                     name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-") or "home"
-                    prepare_capture(page)
+                    prepare_capture(page, first_home=route == "/")
                     page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
                     if route == "/":
+                        actions = page.locator(".fx-reference-hero-actions")
+                        check(actions.get_by_role("link",name="Explore Updates").is_visible() and actions.get_by_role("link",name="Explore Updates").get_attribute("href")=="/news",label+" primary CMS hero action")
+                        check(actions.get_by_role("link",name="Get Daily Free Tools").is_visible() and actions.get_by_role("link",name="Get Daily Free Tools").get_attribute("href")=="/free-tools",label+" secondary CMS hero action")
+                        check(page.locator(".fx-reference-news-bar a").is_visible(),label+" desktop gold news bar")
+                        check(not page.get_by_role("button",name="Essential only",exact=True).is_visible(),label+" capture consent resolved")
                         for selector in (".fx-reference-creators", ".fx-partner-strip"):
                             group = page.locator(selector).filter(visible=True).first
                             if group.count():

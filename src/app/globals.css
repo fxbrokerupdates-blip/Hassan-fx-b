@@ -1152,3 +1152,36 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-terminal-shell :is(a,button,input,select,textarea,summary):focus-visible,
  .fx-auth-shell :is(a,button,input,select,textarea,summary):focus-visible{outline-color:var(--bright-gold)}
 }
+
+/* Phase 1: restore the reference's two-line hero and bright creator cards
+   without changing the newer terminal layout or the existing mobile landing. */
+@media(min-width:1024px){
+ .fx-reference-hero-copy h1{max-width:680px;font-size:clamp(25px,2.45vw,40px);line-height:1.08;overflow-wrap:anywhere}
+ .fx-reference-hero-copy h1>span,.fx-reference-hero-copy h1>em{display:block}
+ .fx-reference-hero-copy>p:not(:first-child){max-width:590px;line-height:1.45}
+ .fx-reference-hero-copy>p:first-child{border-radius:999px;background:linear-gradient(135deg,#ffe6a0,#f2bc48);color:#152132;text-shadow:none;border-color:#f5cc74;font-weight:800}
+ .fx-reference-hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+ .fx-reference-hero-actions>a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;min-height:36px;border:1px solid #e4bd65;border-radius:8px;max-width:100%;font-weight:750;font-size:13px;overflow-wrap:anywhere}
+ .fx-reference-hero-actions>a svg{flex:none}
+ .fx-reference-hero-primary{background:linear-gradient(120deg,#f7c65b,#fff1b0 48%,#d8a142);color:#152132;box-shadow:0 4px 12px #0005}
+ .fx-reference-hero-secondary{background:#09182be6;color:#f4f8fd}
+ .fx-reference-hero-actions>a:hover{border-color:#fff0b2;filter:brightness(1.06)}
+ .fx-reference-hero-art{inset-inline-start:38%}
+ .fx-reference-hero:after{background:linear-gradient(90deg,#071323 0%,#0a1b30f5 29%,#091b2bce 46%,#07192a20 75%,transparent)}
+ .fx-reference-creators>a{background:radial-gradient(ellipse at 4% 92%,#f5d999b3,transparent 50%),linear-gradient(135deg,#fffdf6,#e8eff8);border-color:#f1d393;color:#132235;box-shadow:0 5px 16px #0005,inset 0 1px #fff;border-radius:11px}
+ .fx-reference-creators h2,.fx-reference-creators h2 em{color:#142235;text-shadow:none;font-weight:800;line-height:1.2}
+ .fx-reference-creators p{color:#33475d;font-size:12px;line-height:1.4}
+ .fx-reference-creator-cta{color:#513a0a;background:#fff6d9;border-color:#b08939}
+ .fx-reference-creator-icon{color:#7b5918}
+ .fx-reference-creator-art img{filter:drop-shadow(0 4px 5px #14223535)}
+ .fx-reference-creators>a:hover{border-color:#e1ad48;box-shadow:0 5px 20px #f1b94e33}
+ .fx-reference-news-bar>section{width:100%;max-width:none;padding:0;margin:0}
+ .fx-reference-news-bar>section>a{height:40px}
+ .fx-reference-news-bar>section>a>span:last-child{font-size:18px;line-height:1.1}
+}
+@media(min-width:1024px) and (max-width:1199px){
+ .fx-reference-hero-copy{padding:18px}
+ .fx-reference-hero-copy h1{max-width:100%}
+ .fx-reference-hero-copy>p:not(:first-child){max-width:460px}
+ .fx-reference-news-bar>section>a>span:last-child{font-size:16px}
+}
