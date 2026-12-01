@@ -3,7 +3,7 @@ import { Building2 } from "lucide-react";
 import {ResearchStats} from "@/components/layout/research-widgets";
 import { PageHeader } from "@/components/news/page-header";
 import { directoryInventory, listVerifiedLicenseRecords } from "@/lib/data/brokers";
-import { str, type RawParams } from "@/lib/params";
+import { pageNum, str, type RawParams } from "@/lib/params";
 import { BrokerComparison } from "@/components/brokers/comparison";
 import { SampleBadge } from "@/components/news/badges";
 
@@ -24,6 +24,11 @@ export async function BrokerDirectory({searchParams,basePath="/brokers"}:{search
   const brokers = all.filter(b => (!q || [b.name, b.slug, b.headquarters ?? "", ...b.platforms].join(" ").toLowerCase().includes(q.toLowerCase())) && (!platform || b.platforms.includes(platform)) && (!jurisdiction || (!b.is_sample && records(b.id).some(r=>r.jurisdiction===jurisdiction))));
   if (sort === "az") brokers.sort((a,b) => a.name.localeCompare(b.name));
   if (sort === "za") brokers.sort((a,b) => b.name.localeCompare(a.name));
+  const pageSize=24;
+  const pages=Math.max(1,Math.ceil(brokers.length/pageSize));
+  const page=Math.min(pageNum(sp),pages);
+  const visible=brokers.slice((page-1)*pageSize,page*pageSize);
+  const hrefForPage=(n:number)=>{const p=new URLSearchParams();for(const [k,v] of Object.entries({q,platform,jurisdiction,sort}))if(v)p.set(k,v);for(const slug of selected)p.append("compare",slug);if(n>1)p.set("page",String(n));return basePath+"?"+p.toString();};
   const val = (x: string | number | string[] | null | undefined) => Array.isArray(x) ? x.join(", ") || "Not disclosed" : x ?? "Not disclosed";
   return (
     <>
@@ -47,18 +52,19 @@ export async function BrokerDirectory({searchParams,basePath="/brokers"}:{search
         </form>
         <BrokerComparison compared={compared} licenses={licenses} clearHref={basePath+"?"+new URLSearchParams(Object.entries({q,platform,jurisdiction,sort}).filter(([,v])=>v!==undefined) as [string,string][]).toString()}/>
         <form>
-          {selected.filter(slug=>!brokers.some(b=>b.slug===slug)).map(slug=><input type="hidden" name="compare" value={slug} key={slug}/>)}
-          <input type="hidden" name="jurisdiction" value={jurisdiction ?? ""}/><input type="hidden" name="q" value={q ?? ""}/><input type="hidden" name="platform" value={platform ?? ""}/><input type="hidden" name="sort" value={sort ?? ""}/>
+          {selected.filter(slug=>!visible.some(b=>b.slug===slug)).map(slug=><input type="hidden" name="compare" value={slug} key={slug}/>)}
+          <input type="hidden" name="page" value={page}/><input type="hidden" name="jurisdiction" value={jurisdiction ?? ""}/><input type="hidden" name="q" value={q ?? ""}/><input type="hidden" name="platform" value={platform ?? ""}/><input type="hidden" name="sort" value={sort ?? ""}/>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-muted">{brokers.length} results · Select up to 3 for comparison</p><button className="btn-gold px-5">Compare selected</button></div>
           {brokers.length === 0 ? <p className="rounded-xl border border-dashed border-white/15 p-12 text-center text-white/70">{inventory.unavailable?"Broker directory could not be loaded.":"No matching brokers."} <Link href={basePath} className="text-gold-400">Reset filters</Link></p> :
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 fx-directory-list">
           <div className="fx-directory-columns" aria-hidden="true"><span>Broker / recorded status</span><span>Trading platforms</span><span>Minimum deposit</span><span>Research actions</span></div>
-          {brokers.map(b=><article key={b.id} className="card-plain p-4 fx-directory-row">
+          {visible.map(b=><article key={b.id} className="card-plain p-4 fx-directory-row">
             <div className="flex items-start gap-3 fx-directory-name"><span className="grid size-12 shrink-0 place-items-center rounded-lg bg-white"><Building2 className="size-6 text-navy-800"/></span><div className="min-w-0 flex-1"><Link href={`/brokers/${b.slug}`} className="font-condensed text-xl font-semibold hover:text-gold-400">{b.name}</Link><p className="text-xs text-muted">{b.is_sample ? "Sample profile" : records(b.id).length ? `${records(b.id).length} entity license record(s) checked` : "License verification pending"}</p><SampleBadge show={b.is_sample}/>{b.is_sponsored && <span className="badge-warm">Sponsored</span>}</div></div>
             <p className="mt-3 text-sm text-white/75 fx-directory-platform"><span>Platforms</span> {val(b.platforms)}</p><p className="mt-1 text-sm text-white/75 fx-directory-deposit"><span>Minimum deposit</span> {val(b.min_deposit)}</p>
-            <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3 fx-directory-actions"><label className="flex items-center gap-2 text-sm"><input type="checkbox" name="compare" value={b.slug} disabled={b.is_sample} defaultChecked={selected.includes(b.slug)}/> Compare</label><Link href={`/brokers/${b.slug}`} className="text-sm text-gold-400">View profile</Link></div>
+            <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3 fx-directory-actions"><label className="flex items-center gap-2 text-sm"><input type="checkbox" aria-label={`Compare ${b.name}`} name="compare" value={b.slug} disabled={b.is_sample} defaultChecked={selected.includes(b.slug)}/> Compare</label><Link href={`/brokers/${b.slug}`} className="text-sm text-gold-400">View profile</Link></div>
           </article>)}</div>}
         </form>
+        {pages>1&&<nav aria-label="Broker directory pages" className="mt-5 flex flex-wrap items-center justify-center gap-4">{page>1&&<Link className="btn-outline px-3 py-2" href={hrefForPage(page-1)}>Previous</Link>}<span className="text-sm text-muted">Page {page} of {pages}</span>{page<pages&&<Link className="btn-outline px-3 py-2" href={hrefForPage(page+1)}>Next</Link>}</nav>}
       </div>
     </>
   );

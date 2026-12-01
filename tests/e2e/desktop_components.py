@@ -93,6 +93,7 @@ with sync_playwright() as p:
     daily_visible=sql("select is_visible::text from homepage_sections where key='daily_tools'")=="true"
     changed=[]
     fixture_created=False
+    broker_fixture_created=False
     try:
         strip=open_home(g,"/")
         expect(strip.locator(".fx-partner-unavailable")).to_have_count(3)
@@ -409,9 +410,48 @@ with sync_playwright() as p:
         expect(terminal.get_by_role("img",name="GBPUSD daily reference chart")).to_be_visible()
         m.screenshot(path=str(OUT/"1440-chart-fixture.png"),animations="disabled")
         passed("populated chart, period, symbol filter, category and explicit third-party loading controls")
+        # Synthetic acceptance data in disposable loopback PostgreSQL only; never public broker data.
+        assert sql("select count(*) from brokers where slug like 'phase2-fixture-%'")=="0"
+        sql("insert into brokers(slug,name,platforms,min_deposit,is_sample) select 'phase2-fixture-'||lpad(n::text,2,'0'),'Phase2 Fixture '||lpad(n::text,2,'0'),array[case when n=1 then 'Fixture MT5' else 'Fixture MT4' end],case when n=1 then 'USD 100' else null end,false from generate_series(1,25)n;")
+        broker_fixture_created=True
+        sql("insert into broker_regulations(broker_id,regulator,license_number,jurisdiction,status,verification_url,verified_at) select id,'Fixture regulator','FIXTURE-'||right(slug,2),'Fixture jurisdiction','verified','https://www.fca.org.uk/consumers/how-check-firm-individual-authorised',now()-interval '1 day' from brokers where slug='phase2-fixture-01';")
+        sql("insert into broker_regulations(broker_id,regulator,license_number,jurisdiction,status,verification_url,verified_at) select id,'Fixture regulator','FIXTURE-INCOMPLETE','Fixture jurisdiction','verified','https://example.com/placeholder',null from brokers where slug='phase2-fixture-02';")
+        for route,viewer in (("/brokers",g),("/dashboard/broker-directory",m)):
+            viewer.goto(BASE+route+"?q=Phase2%20Fixture&sort=az")
+            rows=viewer.locator(".fx-directory-row")
+            expect(rows).to_have_count(24)
+            expect(rows.first).to_contain_text("Phase2 Fixture 01")
+            expect(rows.first).to_contain_text("1 entity license record(s) checked")
+            expect(rows.nth(1)).to_contain_text("License verification pending")
+            rows.first.get_by_role("checkbox",name="Compare Phase2 Fixture 01").check()
+            viewer.get_by_role("button",name="Compare selected").click()
+            comparison=viewer.get_by_role("region",name="Broker comparison")
+            expect(comparison).to_contain_text("FIXTURE-01")
+            viewer.get_by_role("navigation",name="Broker directory pages").get_by_role("link",name="Next").click()
+            expect(rows).to_have_count(1)
+            expect(rows.first).to_contain_text("Phase2 Fixture 25")
+            expect(comparison).to_contain_text("Phase2 Fixture 01")
+            viewer.get_by_role("combobox",name="Platform",exact=True).select_option("Fixture MT5")
+            viewer.get_by_role("button",name="Filter",exact=True).click()
+            expect(rows).to_have_count(1)
+            expect(rows.first).to_contain_text("Phase2 Fixture 01")
+            expect(viewer.locator(".fx-directory-row").filter(has_text="Atlas FX")).to_have_count(0)
+        g.goto(BASE+"/compare-brokers?compare=unknown&compare=atlas-fx&compare=phase2-fixture-01&compare=phase2-fixture-02&compare=phase2-fixture-03&compare=phase2-fixture-04")
+        comp=g.get_by_role("region",name="Broker comparison")
+        expect(comp.locator("thead th")).to_have_count(4)
+        expect(comp).to_contain_text("FIXTURE-01")
+        expect(comp).to_contain_text("Not independently checked")
+        expect(comp).not_to_contain_text("Phase2 Fixture 04")
+        expect(comp).not_to_contain_text("Atlas FX")
+        g.goto(BASE+"/broker-regulation?q=FIXTURE")
+        expect(g.get_by_role("row").filter(has_text="FIXTURE-01")).to_contain_text("Recorded checked")
+        expect(g.get_by_role("row").filter(has_text="FIXTURE-INCOMPLETE")).to_contain_text("Evidence incomplete")
+        passed("Phase 2 populated directory pagination, filters, preserved comparison, three-valid cap and license evidence consistency")
         assert not errors, "; ".join(errors)
         passed("component acceptance without browser runtime errors")
     finally:
+        if broker_fixture_created:
+            sql("delete from brokers where slug like 'phase2-fixture-%';")
         if fixture_created:
             sql("drop table public.fx_reference_rates; notify pgrst, 'reload schema';")
         if "social" in changed:section_save(a,"Social & promotion cards",social,visible=social_visible)
