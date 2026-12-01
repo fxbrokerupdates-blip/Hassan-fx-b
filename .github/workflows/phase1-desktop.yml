@@ -22,11 +22,13 @@ jobs:
     timeout-minutes: 25
     env:
       FX_ISOLATED_STACK: '1'
-      FX_TEST_SESSION_DIR: ${{ runner.temp }}/fx-sessions
-      FX_DESKTOP_MEMBER_STATE: ${{ runner.temp }}/fx-sessions/member.json
-      FX_DESKTOP_ADMIN_STATE: ${{ runner.temp }}/fx-sessions/admin.json
-      FX_DESKTOP_ARTIFACTS: ${{ runner.temp }}/fx-desktop
     steps:
+      - name: Set runner-local paths
+        run: |
+          echo "FX_TEST_SESSION_DIR=$RUNNER_TEMP/fx-sessions" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_MEMBER_STATE=$RUNNER_TEMP/fx-sessions/member.json" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_ADMIN_STATE=$RUNNER_TEMP/fx-sessions/admin.json" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_ARTIFACTS=$RUNNER_TEMP/fx-desktop" >> "$GITHUB_ENV"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
