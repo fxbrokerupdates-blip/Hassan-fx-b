@@ -4,7 +4,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
-| 1 | Premium Desktop UI | 7 | 2 | In progress |
+| 1 | Premium Desktop UI | 7 | 4 | In progress |
 | 2 | Broker Directory & Safety | 7 | 0 | Not started in this program |
 | 3 | Live Financial Data | 8 | 0 | Not started in this program |
 | 4 | News & AI Automation | 8 | 0 | Not started in this program |
@@ -17,7 +17,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **2** | |
+| **Total** | | **82** | **4** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -27,10 +27,10 @@ Verified counts reflect independently accepted checkpoints, not the amount of ex
 |---|---|---|---|
 | 1.1 | Homepage and member dashboard against approved PNGs | Partial | Desktop portal/member overview retained. Compared actual five-width contact sheet from c3f8d60 with original landing reference: current sidebar/ticker, dark creator cards and terminal layout differ from original full-width header/hero, light creator cards and paired news panels. Do not certify exact matching. Exact approved member reference remains unrecovered. |
 | 1.2 | Dott Plus, partners, prompt and script cards; admin controls | Partial | CMS save/restore, public and member rendered partner links, image change, visibility, creator customization and safe target attributes verified on 06e0c67. Dott Plus centered. Real owner-approved Facebook, Dott Plus and LinkedIn destinations still unavailable; full checkpoint remains partial. |
-| 1.3 | Every desktop page | Partial | c3f8d60 and 1d2b76e sweeps passed: 38 public + 7 auth + 21 member + 50 admin destinations across five widths; all 40 admin sidebar destinations checked. Latest 416a2a4 regression also passed with 580 route-width visits. Comprehensive visual/workflow acceptance remains open. |
+| 1.3 | Every desktop page | Complete (be6443d) | Run 46643334238: 580 route-width visits, zero failed layout/runtime checks. All 87 page templates represented in 116-route inventory; all 40 admin sidebar links. Reviewed all 13 contact sheets of actual 1440px captures (116 routes) across public, auth, member and admin: consistent desktop shell, forms, cards and tables; empty fixture states visible. Component and functional suite passed. This accepts desktop layout and exercised workflows, not production data/integrations or exact homepage/member reference parity (1.1). |
 | 1.4 | Navigation, search, profile and footer | Complete (416a2a4) | Run 46637088485 both jobs passed: five-width route/search/active More and member menu checks, focused guest sidebar keyboard/skip link, actual privacy footer link, public account Enter/Escape focus restoration, notification/saved-content links and member global search navigation. Independent notification/profile functional checks passed. No fake external footer links. Real partner destinations remain separately tracked in 1.2. |
-| 1.5 | Component quality and states | Partial | Five-width route layout, CMS save/restore, chart/filter/period/empty and populated states and functional suite passed on 416a2a4. Focused calculator, news-filter, table and dialog-cancellation checks added; require successor acceptance. |
-| 1.6 | Theme and accessibility | Partial | Navy/gold retained; desktop focus and reduced-motion improvements implemented; full contrast, keyboard and visual audit pending. |
+| 1.5 | Component quality and states | Complete (be6443d) | Run 46643334238 full component acceptance passed: populated/empty charts, periods, filters, calculator valid/invalid/recovery and exact lots, news apply/clear/empty, admin table selection and no-selection feedback, cancelled status confirmation, CMS invalid JSON validation and save/restore, theme rendering; independent 35/35 workflow checks. No runtime errors. No claim of untested third-party integrations or all destructive admin operations. |
+| 1.6 | Theme and accessibility | Partial | Verified CMS theme save/render/restore, keyboard navigation/focus, reduced motion, skip/hero CTA/input text contrast on be6443d; broader representative desktop contrast audit still open. No claim of full WCAG compliance. |
 | 1.7 | Browser screenshots at five widths | Complete (2faafa0) | Exact revision 2faafa0 passed guest and authenticated Chromium sweeps across 1024, 1280, 1366, 1440 and 1920 px. Artifact 15482300149: 46 genuine PNGs, including 45 representative route-width captures and one populated chart fixture. Downloaded and visually reviewed the five-width contact sheet and full 1024/1440 homepage captures. No consent overlay in either reviewed home capture. Compared with recovered landing PNG: hero, gold CTAs, centered Dott Plus, light creator cards and gold news bar now aligned; sidebar/ticker and later panels differ. Exact reference-design parity remains open under 1.1, not certified by screenshot acceptance. Exact preview READY. Successor regression in progress. |
 
 ## Verification and rollback
@@ -126,3 +126,7 @@ Verified counts reflect independently accepted checkpoints, not the amount of ex
 ### Completed run 46638872665 — exact ef64a95
 
 - Lint, units, typecheck, isolated build, five-width browser sweeps and independent functional job passed. Both sweeps zero failed checks. New component test failed before exercising the calculator because the nested locator redundantly searched for the ancestor calculator board inside its own result card. Successor uses a relative text locator, verifies exactly one result and preserves the exact 0.02-lot assertion. Draft bulk button locator matches the actual title-case label. No application calculation defect established, no assertions removed. Integrate contrast and full 116-route review sheets candidate together with these corrections; require green successor acceptance. Counts remain 2/7 and 2/82. No production changes.
+
+### Completed run 46643334238 — exact be6443d
+
+- Both mandatory jobs SUCCESS. Lint, 39 unit tests, typecheck, build, all five-width desktop sweeps (580 visits; zero failed checks), independent 35/35 functional suite, focused component/CMS suite and complete 116-route review sheet generation passed. [Artifact 15487545895](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46643334238/artifacts/15487545895) downloaded; 59 files (46 PNGs, 13 JPEG contact sheets). Visually reviewed all 13 sheets at 1440px; consistent desktop shell and expected fixture empty/unavailable states. Accept 1.3 and 1.5 for desktop UI and tested workflow scope, not later phase functionality. Four of seven checkpoints verified. Exact preview requested: dpl_6vkKXhq1coPBWa3HzekpUY4n3PHL, target null, INITIALIZING at creation. Remaining 1.1 exact reference parity (member reference unavailable), 1.2 owner partner URLs, 1.6 broader contrast/accessibility. No main merge, mobile redesign or production change.
