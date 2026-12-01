@@ -193,3 +193,7 @@ This is source audit only, not seven completed checks, and not a live broker end
 ### Run 46668982352 — exact 466ff16
 
 - Functional 142718663870 SUCCESS. Desktop 142718664832 passed lint/unit/typecheck/build, guest and authenticated sweeps, CMS and chart acceptance; populated directory reached valid selection and comparison, then the visible privacy-choice banner intercepted Next pagination click (not a failed server pagination assertion). Full desktop component job FAILED. Use the actual Essential only privacy button and assert the banner disappears in each independent browser context, without force-clicks or removing consent safeguards. Integrate pending 4f890a8 broker eligibility/migration candidate in one normal push. No new checkpoint closure, no production migration or promotion. Fresh CI required.
+
+### Run 46670773575 — exact 5efbbb6
+
+- Functional job 142725057261 SUCCESS, 35/35, including real follow persistence using the isolated non-sample fixture. Desktop job 142725057668 passed lint/43 unit tests/typecheck but failed before test stack start: pinned PostgREST release response was not XZ format. No new desktop or moderation acceptance claimed. Replace streaming extraction with bounded fail-on-HTTP download, archive listing/format validation and expected executable check in disposable temp directory. Keep both pinned versions; no validation bypass or production change. New CI required; 5/82 verified remains unchanged.

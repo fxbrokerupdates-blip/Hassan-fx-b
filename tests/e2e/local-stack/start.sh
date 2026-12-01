@@ -6,8 +6,32 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 S="$ROOT/.stack"; mkdir -p "$S"; cd "$S"
 PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)}"
-[ -x postgrest ] || curl -sSL https://github.com/PostgREST/postgrest/releases/download/v12.2.3/postgrest-v12.2.3-linux-static-x64.tar.xz | tar xJ
-[ -x auth ] || curl -sSL https://github.com/supabase/auth/releases/download/v2.180.0/auth-v2.180.0-x86.tar.gz | tar xz
+# Keep the pinned release and validate the archive before extracting the binary.
+# Retry transient HTTP/format errors; never continue with an incomplete executable.
+fetch_binary() {
+  local name="$1" url="$2" format="$3" attempt tmp
+  if [ -x "$name" ]; then return 0; fi
+  tmp="$(mktemp -d "$S/download-$name.XXXXXX")"
+  for attempt in 1 2 3; do
+    rm -f "$tmp/archive"
+    if curl --fail --silent --show-error --location --connect-timeout 15 --max-time 90 --retry 2 --retry-delay 1 --output "$tmp/archive" "$url" \
+      && tar "$format" -tf "$tmp/archive" >/dev/null \
+      && tar "$format" -xf "$tmp/archive" -C "$tmp" "$name" \
+      && [ -f "$tmp/$name" ] && [ ! -L "$tmp/$name" ] && [ -x "$tmp/$name" ]; then
+      mv "$tmp/$name" "$S/$name"
+      rm -rf "$tmp"
+      return 0
+    fi
+    echo "Pinned $name download/format validation failed (attempt $attempt/3)" >&2
+    rm -f "$tmp/$name"
+    sleep "$attempt"
+  done
+  rm -rf "$tmp"
+  echo "Unable to obtain valid pinned $name release" >&2
+  return 1
+}
+fetch_binary postgrest https://github.com/PostgREST/postgrest/releases/download/v12.2.3/postgrest-v12.2.3-linux-static-x64.tar.xz -J
+fetch_binary auth https://github.com/supabase/auth/releases/download/v2.180.0/auth-v2.180.0-x86.tar.gz -z
 node "$ROOT/tests/e2e/local-stack/keys.mjs" > keys.env; source keys.env
 RUN=""; [ "$(id -u)" = "0" ] && RUN="runuser -u postgres --"
 rm -rf pgdata; mkdir pgdata; [ -n "$RUN" ] && chown postgres pgdata
