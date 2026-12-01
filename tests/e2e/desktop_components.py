@@ -418,6 +418,10 @@ with sync_playwright() as p:
         sql("insert into broker_regulations(broker_id,regulator,license_number,jurisdiction,status,verification_url,verified_at) select id,'Fixture regulator','FIXTURE-INCOMPLETE','Fixture jurisdiction','verified','https://example.com/placeholder',null from brokers where slug='phase2-fixture-02';")
         for route,viewer in (("/brokers",g),("/dashboard/broker-directory",m)):
             viewer.goto(BASE+route+"?q=Phase2%20Fixture&sort=az")
+            consent=viewer.get_by_role("button",name="Essential only",exact=True)
+            if consent.is_visible():
+                consent.click()
+            expect(viewer.get_by_role("region",name="Privacy choices")).not_to_be_visible()
             rows=viewer.locator(".fx-directory-row")
             expect(rows).to_have_count(24)
             expect(rows.first).to_contain_text("Phase2 Fixture 01")
