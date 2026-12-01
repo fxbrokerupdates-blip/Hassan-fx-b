@@ -1198,3 +1198,16 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-reference-home .fx-reference-hero-primary:is(:hover,:focus-visible,:active){color:#152132}
  .fx-reference-home .fx-reference-hero-secondary:is(:hover,:focus-visible,:active){color:#f4f8fd}
 }
+
+/* Desktop accessible interaction surfaces: avoid gold-on-gold submenu icons,
+   pale text on warm badges and low-contrast focus rings on light creator cards. */
+@media(min-width:1024px){
+ .fx-public-sidebar-item:has(>a.fx-side-active)>details>summary{color:#172335}
+ .fx-public-sidebar-item:has(>a.fx-side-active)>details>summary:focus-visible{outline:2px solid #172335;outline-offset:0}
+ .fx-reference-home .fx-reference-creators>a:focus-visible{outline:3px solid #162438;outline-offset:-5px;box-shadow:0 0 0 2px #fff0ad}
+ .fx-public-terminal-shell .fx-pro-header-search input::placeholder,
+ .fx-member-shell .fx-terminal-global-search input::placeholder,
+ .fx-auth-shell .input::placeholder{color:#afc0d2;opacity:1}
+ .fx-public-terminal-shell .badge-warm,.fx-member-shell .badge-warm{background:#653b14;color:#ffe8b8}
+ .fx-public-terminal-shell .badge-hot,.fx-member-shell .badge-hot{background:#861e32;color:#fff3f5}
+}

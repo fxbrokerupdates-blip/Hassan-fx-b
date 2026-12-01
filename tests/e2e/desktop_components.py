@@ -117,6 +117,33 @@ with sync_playwright() as p:
         assert primary.evaluate("el=>parseFloat(getComputedStyle(el).transitionDuration)<.001")
         skip.focus()
         passed("hero CTA hover/focus text contrast and reduced motion")
+        # Check opaque computed colours, not transparent defaults or guessed gradient backgrounds.
+        def solid_text_ratio(locator, background=None, pseudo=None):
+            values=locator.evaluate("""(el,args)=>{
+              const ctx=document.createElement('canvas').getContext('2d');
+              function rgb(c){ctx.clearRect(0,0,1,1);ctx.fillStyle=c;ctx.fillRect(0,0,1,1);return Array.from(ctx.getImageData(0,0,1,1).data)}
+              const style=getComputedStyle(el,args.pseudo);
+              const bg=args.background ? document.querySelector(args.background) : el;
+              if(!bg)throw Error("Missing contrast background");
+              const bs=getComputedStyle(bg);
+              if(bs.backgroundImage!=="none")throw Error("Gradient requires explicit endpoint checks");
+              return [rgb(style.color),rgb(bs.backgroundColor)];
+            }""",{"background":background,"pseudo":pseudo})
+            assert values[0][3]==255 and values[1][3]==255, "Contrast pair must be opaque: "+str(values)
+            x,y=[luminance(v[:3]) for v in values]
+            return (max(x,y)+.05)/(min(x,y)+.05)
+        creator=g.locator(".fx-reference-creators>a").first
+        creator.focus()
+        expect(creator).to_be_focused()
+        expect(creator).to_have_css("outline-color","rgb(22, 36, 56)")
+        expect(creator).to_have_css("outline-width","3px")
+        assert solid_text_ratio(creator.locator(".fx-reference-creator-cta"))>=4.5
+        search_input=g.locator(".fx-pro-header-search input")
+        assert solid_text_ratio(search_input,".fx-pro-header-search")>=4.5
+        assert solid_text_ratio(search_input,".fx-pro-header-search","::placeholder")>=4.5
+        assert solid_text_ratio(g.locator(".fx-pro-header-search button"))>=4.5
+        passed("public creator CTA, light-card focus, global search text and placeholder contrast")
+        skip.focus()
         g.keyboard.press("Enter")
         expect(g).to_have_url(re.compile("#main$"))
         nav=g.locator(".fx-public-terminal-sidebar")
@@ -128,6 +155,21 @@ with sync_playwright() as p:
         compare.click()
         expect(g).to_have_url(re.compile("/compare-brokers$"))
         passed("keyboard-expandable sidebar submenu and working destination")
+        g.goto(BASE+"/brokers")
+        active_summary=g.locator(".fx-public-sidebar-item:has(>a.fx-side-active)>details>summary")
+        expect(active_summary).to_have_count(1)
+        expect(active_summary).to_have_css("color","rgb(23, 35, 53)")
+        active_summary.focus()
+        expect(active_summary).to_have_css("outline-color","rgb(23, 35, 53)")
+        assert (luminance((220,164,71))+.05)/(luminance((23,35,53))+.05)>=3
+        g.goto(BASE+"/login")
+        login_input=g.locator(".fx-auth-shell input.input").first
+        expect(login_input).to_be_visible()
+        assert solid_text_ratio(login_input)>=4.5
+        # Placeholder contrast only applies to an input with a placeholder.
+        for field in g.locator(".fx-auth-shell input.input[placeholder]").all():
+            assert solid_text_ratio(field,pseudo="::placeholder")>=4.5
+        passed("active gold submenu icon/focus and authentication input contrast")
         # Exercise actual public header, member header and footer links, not just HTTP routes.
         g.goto(BASE+"/")
         footer=g.locator(".fx-public-footer")
@@ -153,6 +195,20 @@ with sync_playwright() as p:
         header.get_by_role("link",name=re.compile("^Notifications")).click()
         expect(m).to_have_url(BASE+"/dashboard/notifications")
         member_header=m.locator(".fx-terminal-topbar")
+        member_input=member_header.locator(".fx-terminal-global-search input")
+        assert solid_text_ratio(member_input,".fx-terminal-global-search")>=4.5
+        assert solid_text_ratio(member_input,".fx-terminal-global-search","::placeholder")>=4.5
+        assert solid_text_ratio(member_header.locator(".fx-terminal-global-search button"))>=4.5
+        account_summary=member_header.locator(".fx-member-profile-menu summary")
+        assert solid_text_ratio(account_summary)>=4.5
+        account_summary.focus()
+        m.keyboard.press("Enter")
+        identity=member_header.locator(".fx-member-profile-identity small")
+        expect(identity).to_be_visible()
+        assert solid_text_ratio(identity,".fx-member-profile-dropdown")>=4.5
+        m.keyboard.press("Escape")
+        expect(account_summary).to_be_focused()
+        passed("member search and account dropdown text/placeholder contrast")
         member_header.get_by_role("link",name="Saved content",exact=True).click()
         expect(m).to_have_url(BASE+"/dashboard/saved")
         member_header.get_by_role("textbox",name="Search website").fill("gold")
@@ -187,6 +243,11 @@ with sync_playwright() as p:
         a.goto(BASE+"/admin/r/news")
         region=a.get_by_role("region",name="News Articles records")
         expect(region.get_by_role("columnheader",name="Edit",exact=True)).to_be_visible()
+        admin_search=a.get_by_role("textbox",name="Search",exact=True)
+        assert solid_text_ratio(admin_search)>=4.5
+        for badge in region.locator(".fx-admin-status-warm,.fx-admin-status-hot,.fx-admin-status-archived,.fx-admin-status-unsubscribed").all():
+            assert solid_text_ratio(badge)>=4.5
+        passed("admin search and present opaque status badge text contrast")
         rows=region.locator("input[data-row]")
         assert rows.count()>0, "Expected disposable seeded news rows"
         bulk=a.get_by_role("button",name="Set Draft",exact=True)
