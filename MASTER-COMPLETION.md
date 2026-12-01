@@ -105,3 +105,7 @@ Zero verified is an acceptance baseline, not a claim that existing functionality
 ### Navigation acceptance candidate
 
 - Public account trigger now has an accessible name and desktop Escape restores focus to the trigger; added real keyboard and link checks for authenticated public header, member notifications/saved content/search, visible footer legal links, risk disclosure and placeholder suppression. This focused candidate requires browser acceptance; no mobile visual redesign. Existing active acceptance must finish before integrating the candidate.
+
+### Passed run 46635692149 — exact 2faafa0
+
+- Both mandatory jobs SUCCESS. Lint, unit tests, typecheck, isolated build, five-width 580 route visits, 20 hero/news/consent assertions and authenticated browser acceptance passed; zero failed checks in both sweeps. Full component/CMS job passed including populated and empty chart, period and symbol filter, category and third-party loading controls, theme restoration and no runtime errors. Independent functional suite passed 35/35. [Screenshot artifact 15482300149](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46635692149/artifacts/15482300149). Exact preview dpl_DwaM5FiHQRwCh7sc58J1m4NCqEe7 READY, target null. No production promotion. Integrate the focused navigation candidate only after this successful result; remaining visual reference signoff and official partner links are not inferred from automated passes.
