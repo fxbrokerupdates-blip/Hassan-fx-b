@@ -101,6 +101,22 @@ with sync_playwright() as p:
         expect(skip).to_be_focused()
         assert contrast(g,"a[href='#main']")>=4.5
         passed("keyboard skip control and WCAG AA contrast on focused skip link")
+        primary=g.locator(".fx-reference-hero-primary")
+        expect(primary).to_be_visible()
+        primary.hover()
+        expect(primary).to_have_css("color","rgb(21, 33, 50)")
+        primary.focus()
+        expect(primary).to_be_focused()
+        expect(primary).to_have_css("color","rgb(21, 33, 50)")
+        # Lowest-luminance endpoint of the actual gold CTA gradient.
+        def luminance(rgb):
+            v=[x/255 for x in rgb]
+            return sum((x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4)*w for x,w in zip(v,[.2126,.7152,.0722]))
+        assert (luminance((216,161,66))+.05)/(luminance((21,33,50))+.05)>=4.5
+        assert g.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
+        assert primary.evaluate("el=>parseFloat(getComputedStyle(el).transitionDuration)<.001")
+        skip.focus()
+        passed("hero CTA hover/focus text contrast and reduced motion")
         g.keyboard.press("Enter")
         expect(g).to_have_url(re.compile("#main$"))
         nav=g.locator(".fx-public-terminal-sidebar")

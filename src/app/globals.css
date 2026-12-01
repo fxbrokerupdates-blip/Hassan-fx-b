@@ -1192,3 +1192,9 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-admin-shell .fx-admin-status-hot{background:#861e32;color:#fff3f5}
  .fx-admin-shell :is(.fx-admin-status-archived,.fx-admin-status-unsubscribed){background:#26384b;color:#d5e0ed}
 }
+
+/* Preserve readable desktop hero CTA text in all interaction states. */
+@media(min-width:1024px){
+ .fx-reference-home .fx-reference-hero-primary:is(:hover,:focus-visible,:active){color:#152132}
+ .fx-reference-home .fx-reference-hero-secondary:is(:hover,:focus-visible,:active){color:#f4f8fd}
+}
