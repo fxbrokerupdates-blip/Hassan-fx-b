@@ -443,6 +443,14 @@ with sync_playwright() as p:
             expect(rows).to_have_count(1)
             expect(rows.first).to_contain_text("Phase2 Fixture 01")
             expect(viewer.locator(".fx-directory-row").filter(has_text="Atlas FX")).to_have_count(0)
+        for route,viewer in (("/brokers",g),("/dashboard/broker-directory",m)):
+            viewer.goto(BASE+route+"?q=Phase2%20Fixture&jurisdiction=Fixture%20jurisdiction")
+            expect(viewer.locator(".fx-directory-row")).to_have_count(1)
+            expect(viewer.locator(".fx-directory-row").first).to_contain_text("Phase2 Fixture 01")
+            viewer.goto(BASE+route+"?q=Phase2%20Fixture&sort=za")
+            expect(viewer.locator(".fx-directory-row").first).to_contain_text("Phase2 Fixture 25")
+            viewer.goto(BASE+route+"?q=nonexistent-phase2-fixture")
+            expect(viewer.get_by_text("No matching brokers.",exact=False)).to_be_visible()
         g.goto(BASE+"/compare-brokers?compare=unknown&compare=atlas-fx&compare=phase2-fixture-01&compare=phase2-fixture-02&compare=phase2-fixture-03&compare=phase2-fixture-04")
         comp=g.get_by_role("region",name="Broker comparison")
         expect(comp.locator("thead th")).to_have_count(4)
@@ -467,6 +475,22 @@ with sync_playwright() as p:
         expect(g.locator("#broker-regulation")).to_contain_text("Evidence incomplete")
         expect(g.locator("#broker-regulation")).to_contain_text("Source unavailable")
         passed("public promotion and profile evidence acceptance, expiry and placeholder exclusion")
+        # The regulator permission migration must leave its discovered feed disabled.
+        assert sql("select count(*) from news_sources where feed_url='https://www.fca.org.uk/news/warnings/rss.xml' and not enabled and not collection_permitted and not auto_publish")=="1"
+        assert sql("select count(*) from claim_due_sources(1,120,(select id from news_sources where feed_url='https://www.fca.org.uk/news/warnings/rss.xml' limit 1))")=="0"
+        # Public projection of published/dated/official notices only; no external fetch.
+        assert sql("select count(*) from news_articles where slug like 'phase2-warning-fixture-%'")=="0"
+        try:
+            sql("insert into news_articles(news_type,slug,title,category_id,original_url,original_published_at,status,published_at,is_sample) select 'broker','phase2-warning-fixture-'||v.label,'Phase2 isolated warning '||v.label,c.id,v.url,now()-interval '1 day',v.status,case when v.status='published' then now()-interval '1 hour' else null end,false from news_categories c cross join (values ('reviewed','https://www.fca.org.uk/news/warnings/fixture-only','published'),('pending','https://www.fca.org.uk/news/warnings/fixture-pending','pending_review'),('external','https://example.com/warning','published')) v(label,url,status) where c.slug='scam-alerts';")
+            g.goto(BASE+"/broker-warnings")
+            notices=g.get_by_role("region",name="Reviewed regulator notices")
+            expect(notices.get_by_text("Phase2 isolated warning reviewed",exact=True)).to_be_visible()
+            expect(notices.get_by_text("Phase2 isolated warning pending",exact=True)).to_have_count(0)
+            expect(notices.get_by_text("Phase2 isolated warning external",exact=True)).to_have_count(0)
+            expect(notices.get_by_role("link",name="Official notice").filter(has_text="Official notice").first).to_have_attribute("href","https://www.fca.org.uk/news/warnings/fixture-only")
+            passed("disabled unpermitted regulator source and reviewed notice projection")
+        finally:
+            sql("delete from news_articles where slug like 'phase2-warning-fixture-%';")
         broker_id=sql("select id from brokers where slug='phase2-fixture-01'")
         sample_id=sql("select id from brokers where slug='atlas-fx'")
         follow_url=BASE+"/api/brokers/follow"
@@ -500,7 +524,7 @@ with sync_playwright() as p:
             a.goto(BASE+"/admin/r/reviews/"+review_id)
             a.locator("#f-status").select_option("approved")
             a.get_by_role("button",name="Save",exact=True).click()
-            a.wait_for_url(re.compile("saved=1"),timeout=15000)
+            expect(a.get_by_role("status").filter(has_text=re.compile(r"^Saved\.$"))).to_be_visible(timeout=15000)
             assert sql("select status from broker_reviews where id='"+review_id+"'")=="approved"
             g.goto(BASE+"/brokers/phase2-fixture-01")
             expect(g.locator("p").filter(has_text=review["title"])).to_be_visible()
