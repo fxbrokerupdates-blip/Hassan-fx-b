@@ -282,6 +282,32 @@ with sync_playwright() as p:
             c["href"]="https://phase1.test.invalid/"+c["key"]
             c["external"]=True
         changed.append("social")
+        a.goto(BASE+"/admin/homepage")
+        social_form=a.locator(".fx-admin-card").filter(has=a.get_by_role("heading",name=re.compile("Social & promotion cards")))
+        expect(social_form).to_have_count(1)
+        ids=a.locator(".fx-admin-card form [id]").evaluate_all("(nodes)=>nodes.map(n=>n.id)")
+        assert len(ids)==len(set(ids)), "CMS editor field IDs must be unique across forms"
+        group=social_form.get_by_role("group",name="Cards item 1",exact=True)
+        expect(group.get_by_label("Key",exact=True)).to_have_value("facebook")
+        structured=json.loads(json.dumps(social))
+        structured["cards"][0]["href"]="https://phase1.test.invalid/facebook-structured"
+        structured["cards"][0]["title"]="Structured Facebook"
+        structured["cards"][2]["visible"]=False
+        group.get_by_label("Href",exact=True).fill(structured["cards"][0]["href"])
+        group.get_by_label("Title",exact=True).fill(structured["cards"][0]["title"])
+        social_form.get_by_role("group",name="Cards item 3",exact=True).get_by_label("Visible",exact=True).uncheck()
+        social_form.get_by_label("Section visible on the website").check()
+        social_form.get_by_role("button",name="Save section",exact=True).click()
+        expect(social_form.get_by_role("status")).to_contain_text("saved",ignore_case=True)
+        assert read_section("social_cards")==structured
+        for route,viewer in (("/",g),("/dashboard",m)):
+            strip=open_home(viewer,route)
+            expect(strip.locator(".fx-partner-card")).to_have_count(2)
+            edited=strip.locator(".fx-partner-card").filter(has_text="Structured Facebook")
+            expect(edited).to_have_attribute("href",structured["cards"][0]["href"])
+            expect(edited).to_have_attribute("target","_blank")
+            expect(strip.locator(".fx-partner-card").filter(has_text="LinkedIn")).to_have_count(0)
+        passed("structured partner URL and per-card visibility saved and rendered on public and member desktop")
         section_save(a,"Social & promotion cards",custom,visible=True)
         verify_card(g,"/",custom)
         verify_card(m,"/dashboard",custom)
