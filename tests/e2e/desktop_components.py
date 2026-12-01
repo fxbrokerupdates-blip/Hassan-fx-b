@@ -162,8 +162,9 @@ with sync_playwright() as p:
         # Desktop forms, data states, native confirmation and table controls.
         g.goto(BASE+"/trading-calculators")
         calc=g.locator(".fx-calculator-board")
-        lots=calc.locator(".fx-calculator-result").filter(has=calc.get_by_text("Risk-based lots",exact=True))
-        expect(lots).to_contain_text("0.02")
+        lots=calc.locator(".fx-calculator-result").filter(has=g.get_by_text("Risk-based lots",exact=True))
+        expect(lots).to_have_count(1)
+        expect(lots.locator("p").last).to_have_text("0.02")
         calc.get_by_label("Stop loss",exact=True).fill("1.12")
         expect(calc.get_by_role("status")).to_contain_text("Enter a stop below entry")
         expect(lots.locator("p").last).to_have_text("—")
@@ -188,7 +189,7 @@ with sync_playwright() as p:
         expect(region.get_by_role("columnheader",name="Edit",exact=True)).to_be_visible()
         rows=region.locator("input[data-row]")
         assert rows.count()>0, "Expected disposable seeded news rows"
-        bulk=a.get_by_role("button",name="Set draft",exact=False)
+        bulk=a.get_by_role("button",name="Set Draft",exact=True)
         expect(bulk).to_be_visible()
         bulk.click()
         expect(a.get_by_role("status")).to_contain_text("Select at least one row.")
