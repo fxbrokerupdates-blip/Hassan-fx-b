@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import {
   BarChart3, CalendarDays, Calculator, Users, Search, ArrowUpRight, Bell, Bookmark, Building2, FileText, Heart, History, Home, Image as ImageIcon, LayoutDashboard, LifeBuoy, LogOut, Menu,
   Newspaper, Settings, Shield, Sparkles, TrendingUp, User, Video, X,
@@ -19,7 +19,7 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 function isActive(pathname: string, search: URLSearchParams, href: string) {
   const [p, q] = href.split("?");
   if (p === "/dashboard") return pathname === "/dashboard";
-  if (!pathname.startsWith(p)) return false;
+  if (pathname !== p && !pathname.startsWith(p + "/")) return false;
   if (!q) return true;
   const want = new URLSearchParams(q);
   return [...want.entries()].every(([k, v]) => (search.get(k) ?? "all") === v);
@@ -52,6 +52,17 @@ export function Shell({ items, desktopItems, unread=0, bottom, title, user, chil
   children: React.ReactNode; variant?: "member" | "admin"; topLinks?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const profileRef = useRef<HTMLDetailsElement>(null);
+  const pathname = usePathname();
+  useEffect(() => {
+    const profile = profileRef.current;
+    if (profile) profile.open = false;
+    const dismiss = (event: MouseEvent) => { if (profile && !profile.contains(event.target as Node)) profile.open = false; };
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape" && profile?.open) { profile.open = false; profile.querySelector("summary")?.focus(); } };
+    document.addEventListener("mousedown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("mousedown", dismiss); document.removeEventListener("keydown", escape); };
+  }, [pathname]);
   return (
     <div className="min-h-screen bg-navy-950 lg:grid lg:grid-cols-[260px_1fr] fx-terminal-shell fx-member-shell">
       <aside className="fx-terminal-sidebar sticky top-0 hidden h-screen flex-col overflow-y-auto border-r border-white/10 bg-navy-900 p-4 scrollbar-thin lg:flex">
@@ -79,11 +90,12 @@ export function Shell({ items, desktopItems, unread=0, bottom, title, user, chil
           <div className="ml-auto flex items-center gap-3">
             {topLinks}
             <Link href="/" className="hidden text-sm text-white/70 hover:text-gold-400 sm:inline">View website</Link>
-            <span className="hidden text-right text-xs leading-4 sm:block">
+            <span className="fx-member-mobile-identity hidden text-right text-xs leading-4 sm:block">
               <span className="block font-semibold">{user.name}</span>
               <span className="block text-muted">{user.email}</span>
             </span>
-            <span className="grid size-8 place-items-center rounded-full bg-gold-500 font-bold text-navy-950">{user.name.slice(0, 1).toUpperCase()}</span>
+            <span className="fx-member-mobile-identity grid size-8 place-items-center rounded-full bg-gold-500 font-bold text-navy-950">{user.name.slice(0, 1).toUpperCase()}</span>
+            <details ref={profileRef} className="fx-member-profile-menu"><summary aria-label="Account menu"><span className="fx-member-profile-avatar" aria-hidden="true">{user.name.slice(0, 1).toUpperCase() || "U"}</span><span className="fx-member-profile-name">{user.name || "Member"}</span><span aria-hidden="true">▾</span></summary><div className="fx-member-profile-dropdown"><div className="fx-member-profile-identity"><strong>{user.name}</strong><small>{user.email}</small></div><Link href="/dashboard/profile" onClick={() => { if (profileRef.current) profileRef.current.open = false; }}><User size={16}/> My profile</Link><Link href="/dashboard/settings" onClick={() => { if (profileRef.current) profileRef.current.open = false; }}><Settings size={16}/> Settings</Link>{user.isStaff && <Link href="/admin"><Shield size={16}/> Admin panel</Link>}<form action="/auth/signout" method="post"><button type="submit"><LogOut size={16}/> Sign out</button></form></div></details>
           </div>
         </header>
         <main id="main" className="fx-terminal-main px-4 pb-24 pt-6 lg:px-8 lg:pb-10">{children}</main>

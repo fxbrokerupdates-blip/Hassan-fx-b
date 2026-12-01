@@ -15,9 +15,21 @@ ROUTES = (
     "/market-intelligence", "/currency-strength", "/market-sentiment",
     "/central-banks", "/macroeconomic-data", "/free-tools",
     "/trading-calculators", "/ib-programs", "/ib-directory", "/community",
-    "/search?q=gold", "/about", "/contact", "/legal",
+    "/search?q=gold", "/about", "/contact", "/legal", "/advertise",
+    "/newsletter", "/privacy", "/terms", "/disclaimer",
+    "/free-tools/banner-prompts", "/free-tools/video-scripts",
 )
-WIDTHS = (1024, 1280, 1440, 1920)
+WIDTHS = (1024, 1280, 1366, 1440, 1920)
+MEMBER_ROUTES = (
+    "/dashboard", "/dashboard/market-watch", "/dashboard/broker-directory",
+    "/dashboard/brokers", "/dashboard/trader", "/dashboard/calendar",
+    "/dashboard/news?type=all", "/dashboard/news?type=broker", "/dashboard/news?type=trading",
+    "/dashboard/tools", "/dashboard/prompts", "/dashboard/scripts", "/dashboard/studio",
+    "/dashboard/ib", "/dashboard/community", "/dashboard/saved", "/dashboard/history",
+    "/dashboard/notifications", "/dashboard/profile", "/dashboard/settings", "/dashboard/support",
+)
+# Use a disposable authorized test member session, never a production owner's session.
+MEMBER_STATE = os.environ.get("FX_DESKTOP_MEMBER_STATE")
 failures = []
 
 def check(condition, message):
@@ -49,6 +61,14 @@ with sync_playwright() as p:
                 check(dimensions["content"] <= dimensions["viewport"] + 1,
                       label + f" horizontal overflow: {dimensions}")
                 check(not errors, label + " runtime errors: " + "; ".join(errors))
+                if route == "/":
+                    search = page.get_by_role("search").filter(has=page.get_by_role("textbox", name="Search the website"))
+                    search.get_by_role("textbox").fill("gold")
+                    search.get_by_role("button", name="Search").click()
+                    page.wait_for_url("**/search?q=gold", timeout=10000)
+                    check(page.locator("main#main").is_visible(), label + " search navigation")
+                    page.goto(BASE + "/", wait_until="domcontentloaded")
+                    page.evaluate("document.fonts.ready")
                 if route in ("/contact", "/legal"):
                     current = page.locator(".fx-side-more a[aria-current='page']")
                     check(current.count() == 1 and current.is_visible(),
@@ -58,6 +78,37 @@ with sync_playwright() as p:
             except Exception as exc:
                 check(False, label + " " + str(exc))
         context.close()
+        if MEMBER_STATE:
+            member = browser.new_context(viewport={"width": width, "height": 900}, storage_state=MEMBER_STATE)
+            page = member.new_page()
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            for route in MEMBER_ROUTES:
+                errors.clear()
+                label = f"{width}px member {route}"
+                try:
+                    response = page.goto(BASE + route, wait_until="domcontentloaded", timeout=30000)
+                    page.locator("main#main").wait_for(state="visible", timeout=10000)
+                    page.evaluate("document.fonts.ready")
+                    check(response is not None and response.ok and "/dashboard" in page.url, label + " authenticated HTTP")
+                    check(page.locator(".fx-terminal-sidebar").is_visible(), label + " member sidebar")
+                    check(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), label + " horizontal overflow")
+                    check(not errors, label + " runtime errors: " + "; ".join(errors))
+                    if route in ("/dashboard/brokers", "/dashboard/broker-directory"):
+                        current = page.locator('.fx-terminal-sidebar nav a[aria-current="page"]')
+                        check(current.count() == 1 and current.get_attribute("href") == route, label + " unique active link")
+                    if route == "/dashboard":
+                        menu = page.locator(".fx-member-profile-menu")
+                        menu.locator("summary").click()
+                        check(menu.get_by_role("link", name="My profile").is_visible(), label + " account menu opens")
+                        page.keyboard.press("Escape")
+                        check(not menu.get_by_role("link", name="My profile").is_visible(), label + " account menu closes with Escape")
+                    name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-")
+                    page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
+                except Exception as exc:
+                    check(False, label + " " + str(exc))
+            member.close()
     browser.close()
+if not MEMBER_STATE:
+    print("NOT RUN: authenticated desktop sweep (FX_DESKTOP_MEMBER_STATE not provided)")
 print(f"{len(failures)} failed checks; screenshots: {OUT}")
 raise SystemExit(1 if failures else 0)
