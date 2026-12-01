@@ -6,7 +6,9 @@ import { getSiteConfig } from "@/lib/data/site";
 import { getHomeNews } from "@/lib/data/news";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
 
-export const revalidate = 60;
+// Homepage sections and theme are live, admin-managed configuration.
+// Render fresh on navigation instead of serving a previous ISR snapshot.
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const config = await getSiteConfig();

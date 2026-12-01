@@ -111,8 +111,9 @@ export async function saveHomepageSectionAction(key: string, _: AdminState, fd: 
   if (/javascript:/i.test(s)) return { error: "javascript: links are not allowed" };
   const supabase = await createSupabaseServer();
   const viewer = await getViewer();
-  const { error } = await supabase.from("homepage_sections").update({ content, is_visible: fd.get("is_visible") === "on", updated_by: viewer?.id }).eq("key", key);
-  if (error) return { error: error.message };
+  const visible = fd.get("is_visible") === "on";
+  const { data: saved, error } = await supabase.from("homepage_sections").update({ content, is_visible: visible, updated_by: viewer?.id }).eq("key", key).select("key,is_visible").single();
+  if (error || !saved || saved.key !== key || saved.is_visible !== visible) return { error: error?.message ?? "Homepage section was not updated." };
   await audit("update_homepage", "homepage_sections", key, {});
   revalidatePath("/", "layout");
   return { ok: true, message: "Section saved and published." };

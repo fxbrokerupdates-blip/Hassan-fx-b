@@ -24,13 +24,33 @@ def section_save(page, title, value, field="content", visible=None):
     card.get_by_role("button",name="Advanced: raw JSON").click()
     editor=card.get_by_role("textbox",name="Raw JSON")
     raw=json.dumps(value,ensure_ascii=False,separators=(",",":"))
+    editor.fill("{")
+    expect(editor).to_have_attribute("aria-invalid","true")
+    expect(card.get_by_role("button",name="Save section" if field=="content" else "Save",exact=True)).to_be_disabled()
     editor.fill(raw)
+    expect(editor).to_have_attribute("aria-invalid","false")
     editor.blur()
     expect(card.locator(f"input[name='{field}']")).to_have_value(raw)
     if visible is not None:
         card.get_by_label("Section visible on the website").set_checked(visible)
     card.get_by_role("button",name="Save section" if field=="content" else "Save",exact=True).click()
     expect(card.get_by_role("status")).to_contain_text("saved",ignore_case=True,timeout=15000)
+    key = {"Social & promotion cards":"social_cards","Daily free content tools":"daily_tools","Theme colours":"site.theme"}[title]
+    if field=="content":
+        assert read_section(key)==value, "CMS save did not persist expected content: "+key
+        assert sql(f"select is_visible::text from homepage_sections where key='{key}'")==str(visible).lower(), "CMS visibility did not persist"
+    else:
+        assert json.loads(sql("select value::text from website_settings where key='site.theme'"))==value, "Theme save did not persist"
+    # Check the public read policy separately from Next.js rendering.
+    table = "homepage_sections" if field=="content" else "website_settings"
+    column = "content,is_visible" if field=="content" else "value"
+    anon=os.environ["NEXT_PUBLIC_SUPABASE_ANON_KEY"]
+    req=Request(f"http://localhost:54321/rest/v1/{table}?key=eq.{key}&select={column}",headers={"apikey":anon,"Authorization":"Bearer "+anon})
+    with urlopen(req,timeout=10) as response:
+        rows=json.load(response)
+    assert len(rows)==1 and rows[0]["content" if field=="content" else "value"]==value, "Anonymous CMS read mismatch: "+key
+    if field=="content": assert rows[0]["is_visible"]==visible
+    passed("CMS persisted and anonymously readable: "+key)
 def read_section(key):
     return json.loads(sql(f"select content::text from homepage_sections where key='{key}'"))
 def open_home(page,path):
