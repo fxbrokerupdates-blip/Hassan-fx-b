@@ -83,6 +83,11 @@ jobs:
           FX_DESKTOP_MODE: auth
         run: |
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
+      - name: Desktop component and CMS acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_components.py
       - name: Existing functional E2E suite (reset only disposable stack)
         if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
         run: |
@@ -100,5 +105,6 @@ jobs:
             ${{ runner.temp }}/fx-desktop/*-auth-login.png
             ${{ runner.temp }}/fx-desktop/*-brokers.png
             ${{ runner.temp }}/fx-desktop/*-market-quotes.png
+            ${{ runner.temp }}/fx-desktop/*-chart-fixture.png
           retention-days: 1
           if-no-files-found: warn

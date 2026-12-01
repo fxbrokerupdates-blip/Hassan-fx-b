@@ -32,7 +32,7 @@ export function Tabs({ tabs, current }: { tabs: { href: string; label: string; k
   return (
     <div className="mb-5 flex flex-wrap gap-1 border-b border-white/10">
       {tabs.map((t) => (
-        <Link key={t.key} href={t.href} className={cn("-mb-px border-b-2 px-3 py-2 text-sm", current === t.key ? "border-gold-500 font-semibold text-gold-400" : "border-transparent text-white/70 hover:text-white")}>{t.label}</Link>
+        <Link key={t.key} href={t.href} aria-current={current === t.key ? "page" : undefined} className={cn("-mb-px border-b-2 px-3 py-2 text-sm", current === t.key ? "border-gold-500 font-semibold text-gold-400" : "border-transparent text-white/70 hover:text-white")}>{t.label}</Link>
       ))}
     </div>
   );

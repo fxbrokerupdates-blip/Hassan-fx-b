@@ -58,7 +58,7 @@ export function LiveVisitors({ initial, offlineSeconds, initialNow }: { initial:
         <span className={cn("flex items-center gap-2 text-sm", live ? "text-emerald-300" : "text-amber-300")}><Radio className={cn("size-4", live && "animate-pulse")} />{live ? "Realtime connected" : "Polling every 15s"}</span>
         <div className="ml-auto flex gap-1">
           {(["all", "members", "guests"] as const).map((f) => (
-            <button key={f} onClick={() => setFilter(f)} className={cn("rounded-full px-3 py-1 text-sm capitalize ring-1", filter === f ? "bg-gold-500 text-navy-950 ring-gold-500" : "ring-white/15")}>{f}</button>
+            <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)} className={cn("rounded-full px-3 py-1 text-sm capitalize ring-1", filter === f ? "bg-gold-500 text-navy-950 ring-gold-500" : "ring-white/15")}>{f}</button>
           ))}
         </div>
       </div>

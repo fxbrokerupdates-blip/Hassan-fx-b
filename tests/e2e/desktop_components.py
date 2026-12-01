@@ -1,0 +1,183 @@
+"""Desktop component and CMS acceptance, against disposable loopback data only."""
+import os
+import json
+import re
+import subprocess
+import time
+from pathlib import Path
+from urllib.request import Request, urlopen
+from playwright.sync_api import sync_playwright, expect
+
+BASE = "http://localhost:3100"
+if os.environ.get("FX_ISOLATED_STACK") != "1" or os.environ.get("NEXT_PUBLIC_SUPABASE_URL") != "http://localhost:54321":
+    raise SystemExit("Refusing component fixture outside the explicit isolated stack")
+OUT = Path(os.environ["FX_DESKTOP_ARTIFACTS"])
+OUT.mkdir(parents=True, exist_ok=True)
+def sql(query):
+    return subprocess.check_output(["psql","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-tAc",query], text=True).strip()
+def passed(label):
+    print("PASS " + label, flush=True)
+def section_save(page, title, value, field="content", visible=None):
+    page.goto(BASE + ("/admin/homepage" if field=="content" else "/admin/settings?tab=general"))
+    card=page.locator(".fx-admin-card").filter(has=page.get_by_role("heading", name=re.compile(title)))
+    expect(card).to_have_count(1)
+    card.get_by_role("button",name="Advanced: raw JSON").click()
+    editor=card.get_by_role("textbox",name="Raw JSON")
+    raw=json.dumps(value,ensure_ascii=False,separators=(",",":"))
+    editor.fill(raw)
+    editor.blur()
+    expect(card.locator(f"input[name='{field}']")).to_have_value(raw)
+    if visible is not None:
+        card.get_by_label("Section visible on the website").set_checked(visible)
+    card.get_by_role("button",name="Save section" if field=="content" else "Save",exact=True).click()
+    expect(card.get_by_role("status")).to_contain_text("saved",ignore_case=True,timeout=15000)
+def read_section(key):
+    return json.loads(sql(f"select content::text from homepage_sections where key='{key}'"))
+def open_home(page,path):
+    page.goto(BASE+path,wait_until="domcontentloaded")
+    page.locator("main#main").wait_for(state="visible")
+    return page.locator(".fx-partner-strip:visible")
+def verify_card(page,path,expected):
+    strip=open_home(page,path)
+    expect(strip.locator(".fx-partner-card")).to_have_count(len(expected["cards"]))
+    for c in expected["cards"]:
+        card=strip.locator(".fx-partner-card").filter(has_text=c["title"])
+        expect(card).to_have_attribute("href",c["href"])
+        expect(card).to_have_attribute("target","_blank")
+        assert "noopener" in card.get_attribute("rel")
+    if len(expected["cards"])==3:
+        assert strip.locator(".fx-partner-card").nth(1).evaluate("el=>el.classList.contains('fx-partner-feature')")
+    passed(path+" CMS partner links, safe external targets and central Dott Plus positioning")
+def contrast(page,selector):
+    return page.locator(selector).evaluate("""el=>{
+      const s=getComputedStyle(el),ctx=document.createElement('canvas').getContext('2d');
+      function luminance(c){ctx.clearRect(0,0,1,1);ctx.fillStyle=c;ctx.fillRect(0,0,1,1);
+        return Array.from(ctx.getImageData(0,0,1,1).data).slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0)}
+      const a=luminance(s.color),b=luminance(s.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)
+    }""")
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    guest=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="reduce")
+    member=browser.new_context(viewport={"width":1440,"height":900},storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"])
+    admin=browser.new_context(viewport={"width":1440,"height":900},storage_state=os.environ["FX_DESKTOP_ADMIN_STATE"])
+    g=guest.new_page();m=member.new_page();a=admin.new_page()
+    errors=[]
+    for page in (g,m,a):
+        page.on("pageerror",lambda e,page=page:errors.append(f"{page.url}: {e}"))
+    social=read_section("social_cards")
+    daily=read_section("daily_tools")
+    theme=json.loads(sql("select value::text from website_settings where key='site.theme'"))
+    social_visible=sql("select is_visible::text from homepage_sections where key='social_cards'")=="true"
+    daily_visible=sql("select is_visible::text from homepage_sections where key='daily_tools'")=="true"
+    changed=[]
+    fixture_created=False
+    try:
+        strip=open_home(g,"/")
+        expect(strip.locator(".fx-partner-unavailable")).to_have_count(3)
+        expect(strip.locator("a")).to_have_count(0)
+        passed("unconfigured partner cards are not fake links")
+        g.keyboard.press("Tab")
+        skip=g.get_by_role("link",name="Skip to content")
+        expect(skip).to_be_focused()
+        assert contrast(g,"a[href='#main']")>=4.5
+        passed("keyboard skip control and WCAG AA contrast on focused skip link")
+        g.keyboard.press("Enter")
+        expect(g).to_have_url(re.compile("#main$"))
+        nav=g.locator(".fx-public-terminal-sidebar")
+        summary=nav.locator("summary[aria-label='Brokers subpages']")
+        summary.focus()
+        g.keyboard.press("Enter")
+        compare=nav.get_by_role("link",name="Compare brokers")
+        expect(compare).to_be_visible()
+        compare.click()
+        expect(g).to_have_url(re.compile("/compare-brokers$"))
+        passed("keyboard-expandable sidebar submenu and working destination")
+        custom=json.loads(json.dumps(social))
+        for c in custom["cards"]:
+            c["title"]="Fixture "+c["title"]
+            c["href"]="https://phase1.test.invalid/"+c["key"]
+            c["external"]=True
+        changed.append("social")
+        section_save(a,"Social & promotion cards",custom,visible=True)
+        verify_card(g,"/",custom)
+        verify_card(m,"/dashboard",custom)
+        # Actual image and per-card visibility changes through the CMS.
+        custom["cards"]=[c for c in custom["cards"] if c["key"]!="linkedin"]
+        for c in custom["cards"]:
+            if c["key"]=="dott_plus":c["image_url"]="/images/banner-prompt.png"
+        section_save(a,"Social & promotion cards",custom,visible=True)
+        strip=open_home(g,"/")
+        expect(strip.locator(".fx-partner-card")).to_have_count(2)
+        img=strip.locator(".fx-partner-feature img")
+        img.scroll_into_view_if_needed()
+        g.wait_for_function("el=>el.complete&&el.naturalWidth>0",arg=img.element_handle())
+        assert "banner-prompt" in img.get_attribute("src")
+        passed("CMS partner image and two-card rendering")
+        section_save(a,"Social & promotion cards",custom,visible=False)
+        expect(open_home(g,"/")).to_have_count(0)
+        expect(open_home(m,"/dashboard")).to_have_count(0)
+        passed("CMS partner section visibility reflected in guest and member")
+        section_save(a,"Social & promotion cards",social,visible=social_visible)
+        changed.remove("social")
+        custom_daily=json.loads(json.dumps(daily))
+        custom_daily["cards"][0]["title_line2"]="Fixture Banner Prompt"
+        changed.append("daily")
+        section_save(a,"Daily free content tools",custom_daily,visible=True)
+        g.goto(BASE+"/")
+        expect(g.locator(".fx-reference-creators")).to_contain_text("Fixture Banner Prompt")
+        m.goto(BASE+"/dashboard")
+        expect(m.locator(".fx-member-creators")).to_contain_text("Fixture Banner Prompt")
+        expect(m.locator(".fx-member-creators a[href='/dashboard/prompts']")).to_be_visible()
+        section_save(a,"Daily free content tools",daily,visible=daily_visible)
+        changed.remove("daily")
+        passed("admin creator customization reaches public and member views")
+        changed.append("theme")
+        custom_theme=dict(theme,bright_gold="#FFE08A")
+        section_save(a,"Theme colours",custom_theme,field="value")
+        g.goto(BASE+"/")
+        assert g.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bright-gold').trim().toUpperCase()")=="#FFE08A"
+        section_save(a,"Theme colours",theme,field="value")
+        changed.remove("theme")
+        passed("supported theme setting saved and rendered, then restored")
+        m.goto(BASE+"/dashboard")
+        terminal=m.locator(".fx-terminal:visible").first
+        expect(terminal.get_by_text("Chart data unavailable.")).to_be_visible()
+        passed("no data chart state")
+        # The market tables belong to later production data phases. This fixture is
+        # only a minimal local read contract, never a production migration or feed.
+        assert sql("select to_regclass('public.fx_reference_rates') is null")=="t"
+        sql("create table public.fx_reference_rates(currency text,period date,units_per_eur numeric); grant select on public.fx_reference_rates to anon,authenticated; insert into public.fx_reference_rates select c, date '2001-01-01'+d, base*(1+d::numeric/1000) from (values ('AUD',1.5),('CAD',1.4),('CHF',0.9),('GBP',0.8),('JPY',150.0),('NZD',1.6),('USD',1.1)) s(c,base) cross join generate_series(0,5) d; notify pgrst, 'reload schema';")
+        fixture_created=True
+        for attempt in range(20):
+            try:
+                key=os.environ["NEXT_PUBLIC_SUPABASE_ANON_KEY"]
+                with urlopen(Request("http://localhost:54321/rest/v1/fx_reference_rates?select=currency&limit=1",headers={"apikey":key,"Authorization":"Bearer "+key}),timeout=3) as response:
+                    if json.load(response):break
+            except Exception:time.sleep(.5)
+        else:raise AssertionError("isolated chart fixture REST schema not ready")
+        m.goto(BASE+"/dashboard")
+        terminal=m.locator(".fx-terminal:visible").first
+        expect(terminal.get_by_role("img",name="EURUSD daily reference chart")).to_be_visible()
+        terminal.get_by_role("button",name="5D",exact=True).click()
+        expect(terminal.get_by_role("button",name="5D",exact=True)).to_have_attribute("aria-pressed","true")
+        expect(terminal.locator(".fx-terminal-date")).to_contain_text("2001-01-02")
+        terminal.get_by_role("textbox",name="Filter symbols").fill("GBP")
+        expect(terminal.locator(".fx-terminal-quote")).to_have_count(2)
+        terminal.get_by_role("button",name=re.compile("^GBP/USD")).click()
+        expect(terminal.get_by_role("img",name="GBPUSD daily reference chart")).to_be_visible()
+        terminal.get_by_role("button",name="Crypto",exact=True).click()
+        expect(terminal.get_by_role("button",name="Load market quotes")).to_be_visible()
+        terminal.get_by_role("button",name="Forex",exact=True).click()
+        expect(terminal.get_by_role("img",name="GBPUSD daily reference chart")).to_be_visible()
+        m.screenshot(path=str(OUT/"1440-chart-fixture.png"),animations="disabled")
+        passed("populated chart, period, symbol filter, category and explicit third-party loading controls")
+        assert not errors, "; ".join(errors)
+        passed("component acceptance without browser runtime errors")
+    finally:
+        if fixture_created:
+            sql("drop table public.fx_reference_rates; notify pgrst, 'reload schema';")
+        if "social" in changed:section_save(a,"Social & promotion cards",social,visible=social_visible)
+        if "daily" in changed:section_save(a,"Daily free content tools",daily,visible=daily_visible)
+        if "theme" in changed:section_save(a,"Theme colours",theme,field="value")
+        browser.close()
+print("PASS: isolated desktop component and CMS acceptance")

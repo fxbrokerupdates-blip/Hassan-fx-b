@@ -1145,3 +1145,10 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-member-news-page .fx-news-workspace{grid-template-columns:minmax(0,1fr)}
  .fx-member-news-page .fx-news-rail{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
 }
+
+/* Desktop keyboard focus follows the configured brand accent. */
+@media(min-width:1024px){
+ .fx-public-terminal-shell :is(a,button,input,select,textarea,summary):focus-visible,
+ .fx-terminal-shell :is(a,button,input,select,textarea,summary):focus-visible,
+ .fx-auth-shell :is(a,button,input,select,textarea,summary):focus-visible{outline-color:var(--bright-gold)}
+}
