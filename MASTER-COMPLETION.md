@@ -5,7 +5,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
-| 2 | Broker Directory & Safety | 7 | 2 | In progress |
+| 2 | Broker Directory & Safety | 7 | 3 | In progress |
 | 3 | Live Financial Data | 8 | 0 | Not started in this program |
 | 4 | News & AI Automation | 8 | 0 | Not started in this program |
 | 5 | Trader Workspace | 7 | 0 | Not started in this program |
@@ -17,7 +17,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **7** | |
+| **Total** | | **82** | **8** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -243,3 +243,7 @@ Prior a7b56e5 exact CI 46683375642 passed actual authenticated follow/unfollow/C
 ### 2.7 direct database acceptance — exact 1a41c31
 
 Run 46687078042 both jobs SUCCESS (desktop 142783885160, functional 142783885985). Desktop 46/46 units, zero guest/auth sweep failures, actual API and admin review approval, direct PostgREST RLS ownership/pending visibility/moderation refusal/duplicate/feature flag/retired/suspended eligibility all passed. Artifact 15509912876. Integrate prepared member-dashboard candidate c3dec86 now that current run is terminal. Full checkpoint remains pending actual notification toggle/retired row UI acceptance and preview verification. No production mutation.
+
+## Phase 2 checkpoint closure — 2.7 Broker member/admin management
+
+**Complete — accepted revision 53943fcceab397b63784c930bdcd775ea4aeb328.** Both jobs in [run 46688889952](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46688889952) succeeded: functional 142790458637 (35/35), desktop 142790459317 (46/46 units, zero guest/auth sweep failures). Component acceptance confirms follow eligibility/CSRF/idempotence/notification/unfollow, review flag/sample/guest/duplicate rejection, private pending review and actual admin approval, direct REST ownership and moderation refusal, retired/suspended eligibility, actual member dashboard notification preference change and archived follow removal via UI. Artifact 15510224782. Exact non-production preview dpl_9Yb7pKgKrfVTgCkRWDZ3z6UXiHAq READY at https://fx-broker-updates-nextjs-test-locxmmmwx.vercel.app; verified GitHub commit metadata. No production data migration, live credentials or production promotion. Existing production review duplicate preflight and deployment migration remain final release prerequisites. Phase 2 complete 2.1,2.3,2.7 (3/7); 2.2,2.4,2.5,2.6 remain open; total 8/82, remaining 74.
