@@ -4,7 +4,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
-| 1 | Premium Desktop UI | 7 | 0 | In progress |
+| 1 | Premium Desktop UI | 7 | 1 | In progress |
 | 2 | Broker Directory & Safety | 7 | 0 | Not started in this program |
 | 3 | Live Financial Data | 8 | 0 | Not started in this program |
 | 4 | News & AI Automation | 8 | 0 | Not started in this program |
@@ -17,9 +17,9 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **0** | |
+| **Total** | | **82** | **1** | |
 
-Zero verified is an acceptance baseline, not a claim that existing functionality is absent. Prior functionality and prior test reports are retained.
+Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
 ## Phase 1 — PR #5
 
@@ -31,14 +31,14 @@ Zero verified is an acceptance baseline, not a claim that existing functionality
 | 1.4 | Navigation, search, profile and footer | Partial | Five-width search, active More links and member profile menu checks passed. Keyboard skip link and expandable sidebar interaction passed on 1d2b76e. Full header/profile/notification/footer interaction acceptance remains pending. |
 | 1.5 | Component quality and states | Partial | Guest document overflow and browser runtime checks passed at five widths; chart/table/form/dialog/filter/state and authenticated layout acceptance pending. |
 | 1.6 | Theme and accessibility | Partial | Navy/gold retained; desktop focus and reduced-motion improvements implemented; full contrast, keyboard and visual audit pending. |
-| 1.7 | Browser screenshots at five widths | Partial | c3f8d60 and 1d2b76e five-width guest and authenticated sweeps passed with zero failed checks, including deterministic admin inventory. 45 genuine PNGs retained in artifact 15480175912; contact sheet inspected at all five widths. 1024 homepage consent overlay remains visible in that capture; exact reference comparison and latest revision screenshot review still required. |
+| 1.7 | Browser screenshots at five widths | Complete (2faafa0) | Exact revision 2faafa0 passed guest and authenticated Chromium sweeps across 1024, 1280, 1366, 1440 and 1920 px. Artifact 15482300149: 46 genuine PNGs, including 45 representative route-width captures and one populated chart fixture. Downloaded and visually reviewed the five-width contact sheet and full 1024/1440 homepage captures. No consent overlay in either reviewed home capture. Compared with recovered landing PNG: hero, gold CTAs, centered Dott Plus, light creator cards and gold news bar now aligned; sidebar/ticker and later panels differ. Exact reference-design parity remains open under 1.1, not certified by screenshot acceptance. Exact preview READY. Successor regression in progress. |
 
 ## Verification and rollback
 
 - Starting branch head: 661154b8b8b4932be1bdf5d00b3f96717cb0c966; prior main: 282cf9e99aa4877b4b21372eb701f8b054214c34.
 - Vercel project: fx-broker-updates-nextjs-test; prior main deployment dpl_BXTKyDKeTtkKW3bHeX9xDmTp7cnm reported READY and rollback candidate. Do not promote an unverified preview.
 - No PR workflow runs/statuses returned for starting head. No new build/browser success is claimed. Run lint, typecheck, unit tests, build and desktop sweep on exact candidate; retain failure output and screenshots. Run authenticated/admin acceptance with isolated disposable accounts and data only. Never share storage state or screenshots containing private production account details.
-- Original approved PNGs are not present in repository tree; recover exact originals and compare actual captures before marking 1.1/1.7 complete.
+- Recovered original landing PNG compared with actual captures; exact design parity and approved member dashboard reference remain open under 1.1. Five-width browser screenshot evidence accepted independently under 1.7.
 - No data migrations, paid services, mobile redesign, main merge or production changes in this increment.
 
 ## Phase 1 acceptance follow-up
@@ -109,3 +109,7 @@ Zero verified is an acceptance baseline, not a claim that existing functionality
 ### Passed run 46635692149 — exact 2faafa0
 
 - Both mandatory jobs SUCCESS. Lint, unit tests, typecheck, isolated build, five-width 580 route visits, 20 hero/news/consent assertions and authenticated browser acceptance passed; zero failed checks in both sweeps. Full component/CMS job passed including populated and empty chart, period and symbol filter, category and third-party loading controls, theme restoration and no runtime errors. Independent functional suite passed 35/35. [Screenshot artifact 15482300149](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46635692149/artifacts/15482300149). Exact preview dpl_DwaM5FiHQRwCh7sc58J1m4NCqEe7 READY, target null. No production promotion. Integrate the focused navigation candidate only after this successful result; remaining visual reference signoff and official partner links are not inferred from automated passes.
+
+### Visual evidence review — 2faafa0
+
+- Downloaded artifact 15482300149 and inspected all 45 representative five-width screenshots via contact sheet plus full-size 1024/1440 homepage captures. Archive contains 46 PNG files (including a populated chart fixture). Consent overlay corrected; hero buttons, partner order and creator cards visible. At 1024 creator cards stack intentionally. Current terminal sidebar/ticker and lower market panels do not match the recovered original horizontal-header news landing reference exactly. No fabricated market data or partner links. Mark 1.7 complete for actual five-width browser evidence only; keep 1.1 partial. Latest navigation candidate 416a2a4 is under independent regression in run 46637088485; functional job passed, desktop job in progress. No production change.
