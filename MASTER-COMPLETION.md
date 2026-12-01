@@ -239,3 +239,7 @@ Prior a7b56e5 exact CI 46683375642 passed actual authenticated follow/unfollow/C
 ### 2.7 remaining member dashboard corrections (prepared without cancelling run 46687078042)
 
 - Read-only audit found archived follow rows were hidden by null broker join; sample suggestions led to intentionally unavailable profiles; notify action silently ignored errors. Preserve own archived follow as an unavailable row with unfollow control, restrict suggestions to active non-samples, show read/notification errors, only return notification success after affected own row confirmed. New isolated browser fixture verifies actual notification preference update and archived follow removal. Candidate not yet accepted; integrate after current RLS run terminates. No production changes or new checkpoint closure.
+
+### 2.7 direct database acceptance — exact 1a41c31
+
+Run 46687078042 both jobs SUCCESS (desktop 142783885160, functional 142783885985). Desktop 46/46 units, zero guest/auth sweep failures, actual API and admin review approval, direct PostgREST RLS ownership/pending visibility/moderation refusal/duplicate/feature flag/retired/suspended eligibility all passed. Artifact 15509912876. Integrate prepared member-dashboard candidate c3dec86 now that current run is terminal. Full checkpoint remains pending actual notification toggle/retired row UI acceptance and preview verification. No production mutation.
