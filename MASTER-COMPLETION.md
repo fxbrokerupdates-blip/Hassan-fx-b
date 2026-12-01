@@ -25,13 +25,13 @@ Zero verified is an acceptance baseline, not a claim that existing functionality
 
 | ID | Requirement | Status | Evidence and remaining gate |
 |---|---|---|---|
-| 1.1 | Homepage and member dashboard against approved PNGs | Partial | Existing desktop portal and member overview; exact original reference comparison and rendered sign-off pending. |
-| 1.2 | Dott Plus, partners, prompt and script cards; admin controls | Partial | Existing CMS-backed cards preserved; narrow-width member creator layout corrected; real CMS visibility/config acceptance pending. |
-| 1.3 | Every desktop page | Partial | Existing shared terminal styling; route sweep expanded, still needs browser review of all public, auth, member and admin routes. |
-| 1.4 | Navigation, search, profile and footer | Partial | Member account dropdown and route-boundary fix; public active link fix; keyboard/functional acceptance and footer review pending. |
-| 1.5 | Component quality and states | Partial | Member layout resilience and input placeholder improvements; chart/table/form/dialog/filter/state acceptance pending. |
-| 1.6 | Theme and accessibility | Partial | Existing navy/gold scheme retained, desktop focus and reduced-motion improvements; contrast, keyboard and visual audit pending. |
-| 1.7 | Browser screenshots at five widths | Partial | Read-only sweep now includes 1024, 1280, 1366, 1440, 1920 and optional authorized member state. No new actual browser results yet; screenshots and visual inspection pending. |
+| 1.1 | Homepage and member dashboard against approved PNGs | Partial | Desktop portal and member overview retained; two original homepage PNGs recovered; exact member dashboard PNG and screenshot comparison remain pending. |
+| 1.2 | Dott Plus, partners, prompt and script cards; admin controls | Partial | CMS-backed cards preserved; creator layout and disabled partner affordances improved. Real Facebook, Dott Plus and LinkedIn destinations not supplied; CMS controls and footer placeholder links need final verification. |
+| 1.3 | Every desktop page | Partial | Guest 32 public + 6 auth routes passed at five widths on a4298d2; authenticated sweep failed, detailed logs pending. Dynamic and exception routes need coverage. |
+| 1.4 | Navigation, search, profile and footer | Partial | Public global search and active More links passed at five widths. Member dropdown and route-boundary fixes implemented; auth navigation and footer verification pending. |
+| 1.5 | Component quality and states | Partial | Guest document overflow and browser runtime checks passed at five widths; chart/table/form/dialog/filter/state and authenticated layout acceptance pending. |
+| 1.6 | Theme and accessibility | Partial | Navy/gold retained; desktop focus and reduced-motion improvements implemented; full contrast, keyboard and visual audit pending. |
+| 1.7 | Browser screenshots at five widths | Partial | Real Chromium guest sweep passed at 1024, 1280, 1366, 1440, 1920; screenshots written by CI. Authenticated sweep failed; artifact upload and visual inspection pending. |
 
 ## Verification and rollback
 
@@ -46,4 +46,15 @@ Zero verified is an acceptance baseline, not a claim that existing functionality
 - Repository visibility confirmed public; standard GitHub-hosted Linux runner selected (free compute). No paid runner, new subscription or billing change. Screenshot upload is limited to representative pages with one-day retention; session state excluded.
 - Local environment has Chromium/Playwright but cannot resolve github.com; connected browser unavailable without originating extension context. New branch-scoped isolated acceptance workflow runs lint, units, typecheck, build, public/auth/member/admin browser sweeps and existing functional E2E. This is a test implementation, not a passing result until the run completes.
 - Prior preview for exact commit 33c79f158d61b0320d979124bc260f526a6fbde3: dpl_2Uvv8m3eAB7fqTnfrcpWs1dxz3Y3 READY; build/TypeScript passed; 32 public HTTP checks passed; no need to repeat HTTP-only checks. Production remains unchanged.
-- Placeholder partner destinations are deliberately disabled in desktop cards until real owner-managed destinations are provided; original approved PNGs remain unavailable. Neither dependency is fabricated.
+- Placeholder partner destinations are deliberately disabled in desktop cards until real owner-managed destinations are provided; the exact original member dashboard PNG remains unavailable. Neither dependency is fabricated.
+
+## Phase 1 — 2026-12-01 acceptance evidence
+
+- 86dc5facf9506cfeec1bf65aa30216313c3418be: guest/auth/admin coverage, desktop refinements and isolated workflow; initial run 46624627442 failed before jobs due to runner context usage.
+- 2d78beee90a88070d18768a6e76798d1d90f4537: fixed runner environment. Run [46624779470](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46624779470): 39/39 units, typecheck and build passed; five lint errors; admin fixture failed; existing E2E passed first four checks then failed at Copy Prompt. No screenshots uploaded.
+- 97fee5f63f0dda900e9e3afaf830cb5616159275: corrected lint, explicitly configured authenticated JWT role in isolated GoTrue stack, split guest/auth browser acceptance, added safe fixture diagnostics. Superseded before acceptance.
+- a4298d22aa7ad9317f684e36f34f40f597a44d5f: fixed standalone auth error tracking and capture order. [Run 46625789958](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46625789958), job 142567175617: lint, units, typecheck, isolated DB/build, guest browser sweep and disposable session preparation PASSED. Authenticated desktop sweep FAILED; functional E2E still running at this observation; job logs not yet available. Guest sweep covers 190 route-width visits (32 public + 6 auth at five widths), runtime and document overflow checks, plus selected homepage/search/active-link checks; screenshot artifact not yet retrieved. Do not equate automated checks to full visual sign-off.
+- Exact a4298d2 preview [READY](https://fx-broker-updates-nextjs-test-i2ybtbaci.vercel.app), dpl_9GqKcWDq3sdnuJBk2SH7UzTaXdH1; non-production target. Prior main production dpl_BXTKyDKeTtkKW3bHeX9xDmTp7cnm remains READY on 282cf9e with existing aliases. No promotion or main merge.
+- Homepage original PNGs recovered from prior project library and inspected: FX Broker Updates Landing Page.png (1199 x 1312; SHA256 6add2608579716a12ea9f587cc1a62f2c2374d131a69376a952c50a077b2c160) and FX Broker Updates Landing Page(1).png (1199 x 1312; SHA256 44346f12a4f06d65bfe4aa9a35dd77f06ac7f8b12c8e9220ede556ca31d8379d). Exact approved member dashboard PNG not recovered. No mockup or sample market prices treated as actual data.
+- Source route audit: 87 page templates, no unmatched internal hardcoded route patterns across default navigation/footer/public/sidebar/member/admin layout. This is not proof of click/interaction success. Footer still contains a default Dott Plus placeholder; partner destinations require owner-approved URLs.
+- Acceptance remains 0/7 fully verified; seven partial. No mobile redesign, paid subscription, production DB mutation or Phase 2 work.
