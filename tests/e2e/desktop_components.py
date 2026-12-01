@@ -35,7 +35,7 @@ def section_save(page, title, value, field="content", visible=None):
         card.get_by_label("Section visible on the website").set_checked(visible)
     card.get_by_role("button",name="Save section" if field=="content" else "Save",exact=True).click()
     expect(card.get_by_role("status")).to_contain_text("saved",ignore_case=True,timeout=15000)
-    key = {"Social & promotion cards":"social_cards","Daily free content tools":"daily_tools","Theme colours":"site.theme"}[title]
+    key = {"Social & promotion cards":"social_cards","Daily free content tools":"daily_tools","Today\u0027s updates panels":"todays_updates","Theme colours":"site.theme"}[title]
     if field=="content":
         assert read_section(key)==value, "CMS save did not persist expected content: "+key
         assert sql(f"select is_visible::text from homepage_sections where key='{key}'")==str(visible).lower(), "CMS visibility did not persist"
@@ -86,6 +86,8 @@ with sync_playwright() as p:
         page.on("pageerror",lambda e,page=page:errors.append(f"{page.url}: {e}"))
     social=read_section("social_cards")
     daily=read_section("daily_tools")
+    updates=read_section("todays_updates")
+    updates_visible=sql("select is_visible::text from homepage_sections where key=\x27todays_updates\x27")=="true"
     theme=json.loads(sql("select value::text from website_settings where key='site.theme'"))
     social_visible=sql("select is_visible::text from homepage_sections where key='social_cards'")=="true"
     daily_visible=sql("select is_visible::text from homepage_sections where key='daily_tools'")=="true"
@@ -313,6 +315,23 @@ with sync_playwright() as p:
         section_save(a,"Daily free content tools",daily,visible=daily_visible)
         changed.remove("daily")
         passed("admin creator customization reaches public and member views")
+        custom_updates=dict(updates,broker_title_plain="Fixture",broker_title_gold="Broker Updates",trading_title_plain="Fixture",trading_title_gold="Trading Updates",items_per_panel=1)
+        changed.append("updates")
+        section_save(a,"Today's updates panels",custom_updates,visible=True)
+        g.goto(BASE+"/")
+        pair=g.locator(".fx-reference-news-pair")
+        expect(pair.get_by_role("heading",name="Fixture Broker Updates",exact=True)).to_be_visible()
+        expect(pair.get_by_role("heading",name="Fixture Trading Updates",exact=True)).to_be_visible()
+        for kind,href in (("broker","/broker-updates"),("trading","/trading-updates")):
+            panel=pair.locator(f'[data-news-kind="{kind}"]')
+            expect(panel.get_by_role("link",name="View all")).to_have_attribute("href",href)
+            assert panel.locator(".fx-pro-news-row").count()<=1
+        section_save(a,"Today's updates panels",custom_updates,visible=False)
+        g.goto(BASE+"/")
+        expect(pair).to_have_count(0)
+        section_save(a,"Today's updates panels",updates,visible=updates_visible)
+        changed.remove("updates")
+        passed("paired desktop news CMS titles, item cap, destination and visibility")
         changed.append("theme")
         custom_theme=dict(theme,bright_gold="#FFE08A")
         section_save(a,"Theme colours",custom_theme,field="value")
@@ -360,6 +379,7 @@ with sync_playwright() as p:
             sql("drop table public.fx_reference_rates; notify pgrst, 'reload schema';")
         if "social" in changed:section_save(a,"Social & promotion cards",social,visible=social_visible)
         if "daily" in changed:section_save(a,"Daily free content tools",daily,visible=daily_visible)
+        if "updates" in changed:section_save(a,"Today\u0027s updates panels",updates,visible=updates_visible)
         if "theme" in changed:section_save(a,"Theme colours",theme,field="value")
         browser.close()
 print("PASS: isolated desktop component and CMS acceptance")

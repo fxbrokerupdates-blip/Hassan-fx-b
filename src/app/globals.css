@@ -1211,3 +1211,15 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-public-terminal-shell .badge-warm,.fx-member-shell .badge-warm{background:#653b14;color:#ffe8b8}
  .fx-public-terminal-shell .badge-hot,.fx-member-shell .badge-hot{background:#861e32;color:#fff3f5}
 }
+
+/* Restore the reference's paired CMS-controlled desktop news panels. */
+@media(min-width:1024px){
+ .fx-reference-news-pair{min-width:0;display:grid;gap:8px}
+ .fx-reference-news-pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .fx-reference-news-category{min-width:0}
+ .fx-reference-news-category .fx-pro-title h2 em{font-style:normal;color:#ffdc85}
+ .fx-reference-news-category .fx-pro-title>a{flex-shrink:0;white-space:nowrap}
+ .fx-reference-news-category .fx-pro-news-row>div{min-width:0;overflow-wrap:anywhere}
+ .fx-reference-news-links{margin:0;flex-wrap:wrap}
+}
+@media(min-width:1024px) and (max-width:1199px){.fx-reference-news-pair-grid{grid-template-columns:1fr}}

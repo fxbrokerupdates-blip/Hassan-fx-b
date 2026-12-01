@@ -26,7 +26,7 @@ export default async function HomepageBuilder() {
             <Card key={s.key} title={`${s.sort_order / 10}. ${s.title}`}>
               {s.key === "categories" ? <p className="mb-3 text-sm text-muted">Cards come from categories marked “Show as homepage card”. <Link href="/admin/r/categories" className="text-gold-400 underline">Manage categories</Link></p> : null}
               {s.key === "advertisement" ? <p className="mb-3 text-sm text-muted">Shows an active ad with placement “home_banner”. <Link href="/admin/r/ads" className="text-gold-400 underline">Manage ads</Link></p> : null}
-              {s.key === "social_cards" ? <p className="mb-3 text-xs text-muted">Dott Plus is an external promotional link only.</p> : null}
+              {s.key === "social_cards" ? <p className="mb-3 text-xs text-muted">Set the official HTTPS destination in each card’s Href field. Facebook and LinkedIn need their actual page URLs; Dott Plus needs its official app or download URL. Placeholder links appear as “Link coming soon” on desktop. Dott Plus is an external promotional link only.</p> : null}
               <JsonForm initial={content} field="content" visibility={s.is_visible} action={saveHomepageSectionAction.bind(null, s.key)} submit="Save section" />
             </Card>
           );
