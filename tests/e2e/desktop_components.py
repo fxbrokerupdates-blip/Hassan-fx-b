@@ -6,7 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 from urllib.request import Request, urlopen
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright, expect, TimeoutError as PlaywrightTimeout
 
 BASE = "http://localhost:3100"
 if os.environ.get("FX_ISOLATED_STACK") != "1" or os.environ.get("NEXT_PUBLIC_SUPABASE_URL") != "http://localhost:54321":
@@ -419,8 +419,11 @@ with sync_playwright() as p:
         for route,viewer in (("/brokers",g),("/dashboard/broker-directory",m)):
             viewer.goto(BASE+route+"?q=Phase2%20Fixture&sort=az")
             consent=viewer.get_by_role("button",name="Essential only",exact=True)
+            try: consent.wait_for(state="visible",timeout=2500)
+            except PlaywrightTimeout: pass
             if consent.is_visible():
                 consent.click()
+                expect(consent).not_to_be_visible(timeout=5000)
             expect(viewer.get_by_role("region",name="Privacy choices")).not_to_be_visible()
             rows=viewer.locator(".fx-directory-row")
             expect(rows).to_have_count(24)
@@ -447,10 +450,23 @@ with sync_playwright() as p:
         expect(comp).to_contain_text("Not independently checked")
         expect(comp).not_to_contain_text("Phase2 Fixture 04")
         expect(comp).not_to_contain_text("Atlas FX")
+        assert g.goto(BASE+"/brokers/atlas-fx").status==404
         g.goto(BASE+"/broker-regulation?q=FIXTURE")
         expect(g.get_by_role("row").filter(has_text="FIXTURE-01")).to_contain_text("Recorded checked")
         expect(g.get_by_role("row").filter(has_text="FIXTURE-INCOMPLETE")).to_contain_text("Evidence incomplete")
         passed("Phase 2 populated directory pagination, filters, preserved comparison, three-valid cap and license evidence consistency")
+        # Isolated offer fixtures exercise real public eligibility, not actual broker promotions.
+        sql("insert into broker_promotions(broker_id,title,terms_url,source_url,starts_at,ends_at,is_verified,status) select id,'Phase2 fixture valid offer','https://www.fca.org.uk/fixture-terms','https://www.fca.org.uk/fixture-offer',now()-interval '1 day',now()+interval '1 day',true,'active' from brokers where slug='phase2-fixture-01';")
+        sql("insert into broker_promotions(broker_id,title,terms_url,source_url,starts_at,ends_at,is_verified,status) select id,'Phase2 fixture '||label,'https://www.fca.org.uk/fixture-terms',source,now()-interval '2 days',now()+expiry,verified,'active' from brokers cross join (values ('expired','https://www.fca.org.uk/fixture-offer',interval '-1 day',true),('placeholder','https://example.com/offer',interval '1 day',true),('unverified','https://www.fca.org.uk/fixture-offer',interval '1 day',false)) v(label,source,expiry,verified) where slug='phase2-fixture-01';")
+        for route in ("/broker-promotions?q=Phase2%20fixture","/brokers/phase2-fixture-01"):
+            g.goto(BASE+route)
+            expect(g.get_by_text("Phase2 fixture valid offer",exact=True)).to_be_visible()
+            for label in ("expired","placeholder","unverified"):
+                expect(g.get_by_text("Phase2 fixture "+label,exact=True)).to_have_count(0)
+        g.goto(BASE+"/brokers/phase2-fixture-02")
+        expect(g.locator("#broker-regulation")).to_contain_text("Evidence incomplete")
+        expect(g.locator("#broker-regulation")).to_contain_text("Source unavailable")
+        passed("public promotion and profile evidence acceptance, expiry and placeholder exclusion")
         broker_id=sql("select id from brokers where slug='phase2-fixture-01'")
         sample_id=sql("select id from brokers where slug='atlas-fx'")
         follow_url=BASE+"/api/brokers/follow"
@@ -487,7 +503,7 @@ with sync_playwright() as p:
             a.wait_for_url(re.compile("saved=1"),timeout=15000)
             assert sql("select status from broker_reviews where id='"+review_id+"'")=="approved"
             g.goto(BASE+"/brokers/phase2-fixture-01")
-            expect(g.get_by_text(review["title"],exact=True)).to_be_visible()
+            expect(g.locator("p").filter(has_text=review["title"])).to_be_visible()
             passed("review flag, sample rejection, duplicate rejection, private pending and actual admin approval")
         finally:
             sql("update feature_flags set enabled="+("true" if old_review_flag=="true" else "false")+" where key='user_reviews'")

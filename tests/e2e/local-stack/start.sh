@@ -61,6 +61,10 @@ export GOTRUE_API_HOST=localhost PORT=9999 GOTRUE_MAILER_AUTOCONFIRM=true GOTRUE
 export GOTRUE_MFA_TOTP_ENROLL_ENABLED=true GOTRUE_MFA_TOTP_VERIFY_ENABLED=true GOTRUE_RATE_LIMIT_EMAIL_SENT=1000 GOTRUE_LOG_LEVEL=warn
 ./auth migrate >/dev/null && (./auth serve > auth.log 2>&1 &)
 for f in "$ROOT"/supabase/migrations/*.sql "$ROOT"/supabase/seed.sql; do $P -d app -f "$f" >/dev/null; done
+# Real-profile route fixture for production-mode browser acceptance, never live data.
+if [ "${FX_ISOLATED_STACK:-0}" = "1" ]; then
+  $P -d app -c "insert into brokers(slug,name,is_sample) values ('desktop-profile-fixture','Desktop Profile Fixture',false);" >/dev/null
+fi
 printf 'db-uri = "postgres://authenticator:authpw@localhost:55433/app"\ndb-schemas = "public"\ndb-anon-role = "anon"\njwt-secret = "%s"\nserver-port = 3002\nserver-host = "127.0.0.1"\n' "$SECRET" > pgrst.conf
 (./postgrest pgrst.conf > pgrst.log 2>&1 &); (node "$ROOT/tests/e2e/local-stack/proxy.mjs" > proxy.log 2>&1 &); sleep 3
 cat > "$S/app.env" <<ENV

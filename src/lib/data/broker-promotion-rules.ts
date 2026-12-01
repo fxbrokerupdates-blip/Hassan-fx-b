@@ -11,7 +11,10 @@ export function isHttpsEvidence(url: string | null): boolean {
   if (!url) return false;
   try {
     const parsed = new URL(url);
-    return parsed.protocol === "https:" && !!parsed.hostname && !parsed.username && !parsed.password;
+    const host=parsed.hostname.toLowerCase().replace(/\.$/,"");
+    return parsed.protocol === "https:" && !!host && !parsed.username && !parsed.password
+      && !/(^|\.)(example\.com|example\.net|example\.org|invalid|test|localhost|local)$/.test(host)
+      && !/^[\d.]+$/.test(host) && !host.startsWith("[");
   } catch { return false; }
 }
 

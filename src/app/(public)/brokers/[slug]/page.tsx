@@ -47,7 +47,7 @@ export default async function BrokerProfilePage({ params }: Props) {
   const { slug } = await params;
   const d = await getBroker(slug);
   if (!d) notFound();
-  const { broker: b, regulations, promotions, reviews, sources } = d;
+  const { broker: b, regulations, promotions, reviews, sources, unavailable } = d;
   const [news, config] = await Promise.all([listNews({ broker: slug, pageSize: 6 }),getSiteConfig()]);
   const editorial = reviews.filter((r) => r.review_type === "editorial");
   const userReviews = reviews.filter((r) => r.review_type === "user");
@@ -69,7 +69,7 @@ export default async function BrokerProfilePage({ params }: Props) {
                 <SampleBadge show={b.is_sample} />
               </div>
               {b.short_description && <p className="mt-1 text-white/75">{b.short_description}</p>}
-              <p className="mt-1 text-xs text-muted">Last verified: {b.last_verified_at ? formatDate(b.last_verified_at) : "not yet verified"}</p>
+              <p className="mt-1 text-xs text-muted">Profile recorded check: {b.last_verified_at ? formatDate(b.last_verified_at) : "not yet verified"}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               {!b.is_sample&&<FollowButton brokerId={b.id} />}
@@ -81,7 +81,7 @@ export default async function BrokerProfilePage({ params }: Props) {
               )}
             </div>
           </section>
-          <ResearchStats items={[{label:"Checked entity records",value:regulations.filter(r=>!b.is_sample&&hasRecordedLicenseCheck(r)).length},{label:"Source references",value:sources.length},{label:"Current listed offers",value:promotions.length}]}/>
+          <ResearchStats items={[{label:"Checked entity records",value:unavailable?.regulations?"Unavailable":regulations.filter(r=>!b.is_sample&&hasRecordedLicenseCheck(r)).length},{label:"Source references",value:unavailable?.sources?"Unavailable":sources.filter(s=>isHttpsEvidence(s.url)).length},{label:"Current listed offers",value:unavailable?.promotions?"Unavailable":promotions.length}]}/>
           {b.affiliate_disclosure && (
             <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-100"><strong>Disclosure:</strong> {b.affiliate_disclosure}</p>
           )}
@@ -97,7 +97,7 @@ export default async function BrokerProfilePage({ params }: Props) {
               <Row label="Minimum deposit" value={b.min_deposit} />
               <Row label="Instruments" value={b.instruments} />
               <Row label="Deposit & withdrawal" value={b.payment_methods} />
-              <Row label="Social" value={Object.entries(b.social_links ?? {}).filter(([, u]) => /^https:\/\//.test(u)).map(([k, u]) => (
+              <Row label="Social" value={Object.entries(b.social_links ?? {}).filter(([, u]) => isHttpsEvidence(u)).map(([k, u]) => (
                 <a key={k} href={u} target="_blank" rel="noopener noreferrer nofollow" className="mr-3 capitalize text-gold-400 hover:underline">{k}</a>))} />
             </dl>
           </section>
@@ -105,7 +105,7 @@ export default async function BrokerProfilePage({ params }: Props) {
           <section id="broker-regulation">
             <h2 className="section-title mb-3">Regulation <span className="gold-text">& licenses</span></h2>
             {regulations.length === 0 ? (
-              <p className="flex items-center gap-2 text-sm text-white/70"><ShieldAlert className="size-4 text-amber-400" />No license information with a verification source has been added yet.</p>
+              <p className="flex items-center gap-2 text-sm text-white/70"><ShieldAlert className="size-4 text-amber-400" />{unavailable?.regulations?"License records could not be loaded.":"No license information with a verification source has been added yet."}</p>
             ) : (
               <div className="card-plain overflow-x-auto">
                 <table className="table-clean">
@@ -127,15 +127,15 @@ export default async function BrokerProfilePage({ params }: Props) {
 
           <section id="broker-pricing">
             <h2 className="section-title mb-3">EUR/USD <span className="gold-text">trading costs</span></h2>
-            {!b.is_sample && pricingFor(b.slug).length > 0 ? <div className="card-plain overflow-x-auto"><table className="table-clean"><thead><tr><th>Entity &amp; account</th><th>Min / avg spread</th><th>USD commission / side</th><th>Retail leverage</th><th>Estimated avg round turn</th></tr></thead><tbody>{pricingFor(b.slug).map(p=><tr key={p.account}><td>{p.entity}<br/>{p.account} · {p.platform}<br/><span className="text-xs text-muted">USD account · {p.checkedOn}</span></td><td>{p.minPips ?? "—"} / {p.avgPips ?? "—"} pips</td><td>{p.commissionUsdPerLotSide === null ? "—" : "$"+p.commissionUsdPerLotSide}</td><td>{p.retailLeverage ?? "Not recorded"}</td><td>{roundTurnUsd(p,"average") === null ? "—" : "$"+roundTurnUsd(p,"average")?.toFixed(2)}</td></tr>)}</tbody></table></div> : <p className="text-sm text-muted">Entity-specific pricing not yet recorded.</p>}
+            {!b.is_sample && pricingFor(b.slug).length > 0 ? <div className="card-plain overflow-x-auto"><table className="table-clean"><thead><tr><th>Entity &amp; account</th><th>Min / avg spread</th><th>USD commission / side</th><th>Retail leverage</th><th>Estimated avg round turn</th></tr></thead><tbody>{pricingFor(b.slug).map(p=><tr key={p.entity+"-"+p.account+"-"+p.platform}><td>{p.entity}<br/>{p.account} · {p.platform}<br/><span className="text-xs text-muted">USD account · {p.checkedOn} · {p.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="mr-2 text-gold-400 underline">{s.label}</a>)}</span></td><td>{p.minPips ?? "—"} / {p.avgPips ?? "—"} pips</td><td>{p.commissionUsdPerLotSide === null ? "—" : "$"+p.commissionUsdPerLotSide}</td><td>{p.retailLeverage ?? "Not recorded"}</td><td>{roundTurnUsd(p,"average") === null ? "—" : "$"+roundTurnUsd(p,"average")?.toFixed(2)}</td></tr>)}</tbody></table></div> : <p className="text-sm text-muted">Entity-specific pricing not yet recorded.</p>}
             <p className="mt-2 text-xs text-muted">Not live quotes. Cost estimates are for one standard lot, excluding financing, slippage and other charges. Refer to the source links below and confirm current terms.</p>
           </section>
           <section id="broker-evidence">
             <h2 className="section-title mb-3">Evidence <span className="gold-text">&amp; sources</span></h2>
             <p className="mb-3 text-xs text-muted">Broker disclosures are not independent regulatory verification. Availability and terms vary by legal entity.</p>
-            {sources.length ? <ul className="card-plain divide-y divide-white/10 px-4">{sources.map((s,i) => <li key={i} className="py-3 text-sm">{/^https:\/\//.test(s.url) ? <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="text-gold-400 hover:underline">{s.label}</a> : <span>{s.label}</span>}<span className="mt-1 block text-xs text-muted">Source recorded {formatDate(s.checked_at)} · {s.source_kind.replaceAll("_"," ")}</span></li>)}</ul> : <p className="text-sm text-muted">No supporting sources recorded yet.</p>}
+            {sources.length ? <ul className="card-plain divide-y divide-white/10 px-4">{sources.map((s,i) => <li key={i} className="py-3 text-sm">{isHttpsEvidence(s.url) ? <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="text-gold-400 hover:underline">{s.label}</a> : <span>{s.label}</span>}<span className="mt-1 block text-xs text-muted">Source recorded {formatDate(s.checked_at)} · {s.source_kind.replaceAll("_"," ")}</span></li>)}</ul> : <p className="text-sm text-muted">{unavailable?.sources?"Supporting sources could not be loaded.":"No supporting sources recorded yet."}</p>}
           </section>
-          {promotions.length === 0 && <section><h2 className="section-title mb-3">Current <span className="gold-text">promotions</span></h2><p className="text-sm text-muted">No verified, currently dated offers are listed. Eligibility and availability depend on your jurisdiction.</p></section>}
+          {promotions.length === 0 && <section><h2 className="section-title mb-3">Current <span className="gold-text">promotions</span></h2><p className="text-sm text-muted">{unavailable?.promotions?"Offer records could not be loaded.":"No verified, currently dated offers are listed. Eligibility and availability depend on your jurisdiction."}</p></section>}
           {promotions.length > 0 && (
             <section>
               <h2 className="section-title mb-3">Current <span className="gold-text">promotions</span></h2>
@@ -155,11 +155,11 @@ export default async function BrokerProfilePage({ params }: Props) {
             <h2 className="section-title mb-3">Editorial <span className="gold-text">review</span></h2>
             {b.editorial_review || editorial.length ? (
               <div className="card-plain p-5">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gold-400">Independent editorial review</p>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gold-400">Editorial review — check evidence and disclosures</p>
                 {b.editorial_review && <RichText text={b.editorial_review} className="prose-fx text-base" />}
                 {editorial.map((r) => <div key={r.id} className="mt-4"><p className="font-semibold">{r.title}</p><RichText text={r.body} className="prose-fx text-base" /></div>)}
               </div>
-            ) : <p className="text-sm text-white/70">No editorial review published yet.</p>}
+            ) : <p className="text-sm text-white/70">{unavailable?.reviews?"Review records could not be loaded.":"No editorial review published yet."}</p>}
             {sponsored.map((r) => (
               <div key={r.id} className="card-plain mt-4 border-amber-500/40 p-5">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-amber-300">Sponsored content — paid by the broker</p>

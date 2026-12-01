@@ -11,6 +11,7 @@ export const listBrokers = cache(async (q?: string): Promise<Broker[]> => {
   const db = createSupabasePublic();
   if (!db) return isDevelopmentMode ? SAMPLE_BROKERS.filter((b) => !q || b.name.toLowerCase().includes(q.toLowerCase())) : [];
   let query = db.from("brokers").select("*").eq("status", "active");
+  if (!isDevelopmentMode) query=query.eq("is_sample",false);
   if (q) query = query.ilike("name", `%${q.replace(/[%_]/g, "")}%`);
   const { data } = await query.order("is_featured", { ascending: false }).order("name").limit(500);
   return (data ?? []) as Broker[];
@@ -18,6 +19,7 @@ export const listBrokers = cache(async (q?: string): Promise<Broker[]> => {
 
 export interface BrokerDetail {
   broker: Broker;
+  unavailable?: {regulations:boolean;promotions:boolean;reviews:boolean;sources:boolean};
   sources: { label: string; url: string; source_kind: string; checked_at: string }[];
   regulations: { id: string; regulator: string; license_number: string | null; jurisdiction: string | null; status: string; verification_url: string; verified_at: string | null }[];
   promotions: { id: string; title: string; description: string | null; terms_url: string | null; source_url: string | null; starts_at: string | null; ends_at: string | null; is_verified: boolean }[];
@@ -30,8 +32,11 @@ export const getBroker = cache(async (slug: string): Promise<BrokerDetail | null
     const b = isDevelopmentMode ? SAMPLE_BROKERS.find((x) => x.slug === slug) : undefined;
     return b ? { broker: b, regulations: [], promotions: [], reviews: [], sources: [] } : null;
   }
-  const { data: broker } = await db.from("brokers").select("*").eq("slug", slug).eq("status", "active").maybeSingle();
-  if (!broker) return null;
+  let query=db.from("brokers").select("*").eq("slug",slug).eq("status","active");
+  if(!isDevelopmentMode) query=query.eq("is_sample",false);
+  const {data:broker,error}=await query.maybeSingle();
+  if(error) throw new Error("Broker profile unavailable");
+  if(!broker) return null;
   const now = new Date().toISOString();
   const [regs, promos, reviews, sources] = await Promise.all([
     db.from("broker_regulations").select("*").eq("broker_id", broker.id).order("regulator"),
@@ -41,14 +46,15 @@ export const getBroker = cache(async (slug: string): Promise<BrokerDetail | null
   ]);
   return {
     broker: broker as Broker,
+    unavailable:{regulations:!!regs.error,promotions:!!promos.error,reviews:!!reviews.error,sources:!!sources.error},
     sources: (sources.data ?? []) as BrokerDetail["sources"],
     regulations: (regs.data ?? []) as BrokerDetail["regulations"],
-    promotions: ((promos.data ?? []) as BrokerDetail["promotions"]).filter(p => isCurrentPromotion(p)),
+    promotions: broker.is_sample?[]:((promos.data ?? []) as BrokerDetail["promotions"]).filter(p => isCurrentPromotion(p)),
     reviews: (reviews.data ?? []) as BrokerDetail["reviews"],
   };
 });
 
-export const listVerifiedLicenseRecords = cache(async (): Promise<{broker_id:string;regulator:string;jurisdiction:string|null;license_number:string|null;verified_at:string|null}[]> => {
+export const listVerifiedLicenseRecords = cache(async (): Promise<{broker_id:string;regulator:string;jurisdiction:string|null;license_number:string|null;verified_at:string|null;verification_url:string}[]> => {
   const db = createSupabasePublic();
   if (!db) return [];
   const { data } = await db.from("broker_regulations").select("broker_id,regulator,jurisdiction,license_number,verified_at,status,verification_url").eq("status","verified").not("verified_at","is",null).limit(1000);
@@ -69,6 +75,8 @@ export const directoryInventory = cache(async (): Promise<{brokers:Broker[];unav
     brokers.push(...data as Broker[]);
     if(data.length<batch) return {brokers,unavailable:false,truncated:false};
   }
-  const {data,error}=await db.from("brokers").select("id").eq("status","active").eq("is_sample",false).order("is_featured",{ascending:false}).order("name").order("id").range(cap,cap);
-  return {brokers,unavailable:false,truncated:!!error||!!data?.length||isDevelopmentMode};
+  let tail=db.from("brokers").select("id").eq("status","active");
+  if(!isDevelopmentMode) tail=tail.eq("is_sample",false);
+  const {data,error}=await tail.order("is_featured",{ascending:false}).order("name").order("id").range(cap,cap);
+  return {brokers,unavailable:false,truncated:!!error||!!data?.length};
 });
