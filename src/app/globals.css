@@ -1059,3 +1059,18 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 .fx-reference-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:1500px){.fx-reference-tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Phase 1: desktop-only grid resilience for variable admin-managed content. */
+@media (min-width:1024px){
+  .fx-reference-creators > a > div{min-width:0;overflow-wrap:anywhere}
+  .fx-reference-creators > a:only-child{grid-column:1/-1}
+  .fx-reference-creators > a > .fx-reference-creator-icon{flex-shrink:0}
+  .fx-reference-two > section:last-child{grid-column:auto}
+  .fx-reference-home .fx-pro-title h2{min-width:0;overflow-wrap:anywhere}
+  .fx-public-sidebar-item>a>span{min-width:0;overflow-wrap:anywhere}
+  .fx-public-terminal-sidebar .fx-side-more a[aria-current=page]{background:#1a3348;color:#ffdc7c}
+  .fx-public-terminal-sidebar .fx-side-more a:focus-visible{outline:2px solid var(--bright-gold);outline-offset:-2px}
+}
+@media (min-width:1024px) and (max-width:1199px){
+  .fx-reference-creators{grid-template-columns:minmax(0,1fr)}
+}
