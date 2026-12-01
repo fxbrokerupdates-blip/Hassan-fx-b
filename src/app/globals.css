@@ -1106,3 +1106,17 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 @media (min-width:1024px) and (prefers-reduced-motion:reduce){
  .fx-terminal-shell *, .fx-terminal-shell *::before,.fx-terminal-shell *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Desktop only: keep creator artwork, navigation and auth forms usable at minimum desktop width. */
+@media (min-width:1024px){
+ .fx-auth-shell :is(a,button,input,select,textarea):focus-visible{outline:2px solid #ffda76;outline-offset:3px}
+ .fx-auth-form-side{min-width:0}
+ .fx-auth-form-side .input{max-width:100%}
+ .fx-public-footer .container-site>div{min-width:0;overflow-wrap:anywhere}
+ .fx-partner-card .fx-partner-action{flex-shrink:0}
+ .fx-partner-card.fx-partner-unavailable .fx-partner-action{visibility:hidden}
+}
+@media(min-width:1024px) and (max-width:1199px){
+ .fx-public-terminal-shell .fx-public-footer .container-site:nth-child(3){grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+ .fx-auth-form-side{padding-inline:24px}
+}

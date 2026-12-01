@@ -40,3 +40,10 @@ Zero verified is an acceptance baseline, not a claim that existing functionality
 - No PR workflow runs/statuses returned for starting head. No new build/browser success is claimed. Run lint, typecheck, unit tests, build and desktop sweep on exact candidate; retain failure output and screenshots. Run authenticated/admin acceptance with isolated disposable accounts and data only. Never share storage state or screenshots containing private production account details.
 - Original approved PNGs are not present in repository tree; recover exact originals and compare actual captures before marking 1.1/1.7 complete.
 - No data migrations, paid services, mobile redesign, main merge or production changes in this increment.
+
+## Phase 1 acceptance follow-up
+
+- Repository visibility confirmed public; standard GitHub-hosted Linux runner selected (free compute). No paid runner, new subscription or billing change. Screenshot upload is limited to representative pages with one-day retention; session state excluded.
+- Local environment has Chromium/Playwright but cannot resolve github.com; connected browser unavailable without originating extension context. New branch-scoped isolated acceptance workflow runs lint, units, typecheck, build, public/auth/member/admin browser sweeps and existing functional E2E. This is a test implementation, not a passing result until the run completes.
+- Prior preview for exact commit 33c79f158d61b0320d979124bc260f526a6fbde3: dpl_2Uvv8m3eAB7fqTnfrcpWs1dxz3Y3 READY; build/TypeScript passed; 32 public HTTP checks passed; no need to repeat HTTP-only checks. Production remains unchanged.
+- Placeholder partner destinations are deliberately disabled in desktop cards until real owner-managed destinations are provided; original approved PNGs remain unavailable. Neither dependency is fabricated.

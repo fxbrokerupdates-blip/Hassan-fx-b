@@ -1,0 +1,91 @@
+name: Phase 1 isolated desktop acceptance
+on:
+  push:
+    branches: [phase-1-desktop-completion]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'supabase/**'
+      - 'package*.json'
+      - '.github/workflows/phase1-desktop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase1-desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  desktop:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      FX_ISOLATED_STACK: '1'
+      FX_TEST_SESSION_DIR: ${{ runner.temp }}/fx-sessions
+      FX_DESKTOP_MEMBER_STATE: ${{ runner.temp }}/fx-sessions/member.json
+      FX_DESKTOP_ADMIN_STATE: ${{ runner.temp }}/fx-sessions/admin.json
+      FX_DESKTOP_ARTIFACTS: ${{ runner.temp }}/fx-desktop
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          npm ci
+          python3 -m venv "$RUNNER_TEMP/fx-venv"
+          "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/fx-venv/bin/python" -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        if: ${{ !cancelled() }}
+        run: npm test
+      - name: Typecheck
+        if: ${{ !cancelled() }}
+        run: npm run typecheck
+      - name: Isolated database and application
+        id: stack
+        if: ${{ !cancelled() }}
+        run: |
+          bash tests/e2e/local-stack/start.sh
+          source .stack/app.env
+          mv pages "$RUNNER_TEMP/fx-static-pages"
+          npm run build
+          nohup node_modules/.bin/next start -p 3100 > "$RUNNER_TEMP/fx-next.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3100/login >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/fx-next.log"
+          exit 1
+      - name: Desktop browser acceptance with disposable accounts
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" tests/e2e/prepare_desktop_sessions.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
+      - name: Existing functional E2E suite (reset only disposable stack)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/run.py
+      - name: Upload bounded screenshot evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase1-desktop-screenshots
+          path: |
+            ${{ runner.temp }}/fx-desktop/*-home.png
+            ${{ runner.temp }}/fx-desktop/*-dashboard.png
+            ${{ runner.temp }}/fx-desktop/*-admin.png
+            ${{ runner.temp }}/fx-desktop/*-auth-login.png
+            ${{ runner.temp }}/fx-desktop/*-brokers.png
+            ${{ runner.temp }}/fx-desktop/*-market-quotes.png
+          retention-days: 1
+          if-no-files-found: warn
