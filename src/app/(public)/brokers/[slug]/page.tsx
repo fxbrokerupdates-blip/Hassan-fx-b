@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { BadgeCheck, Building2, ExternalLink, ShieldAlert } from "lucide-react";
 import { pricingFor, roundTurnUsd } from "@/lib/data/broker-pricing";
 import { getBroker } from "@/lib/data/brokers";
+import {hasRecordedLicenseCheck,recordedLicenseStatus} from "@/lib/data/broker-license-rules";
+import {isHttpsEvidence} from "@/lib/data/broker-promotion-rules";
 import { listNews } from "@/lib/data/news";
 import { PageHeader } from "@/components/news/page-header";
 import { NewsCard } from "@/components/news/news-card";
@@ -72,14 +74,14 @@ export default async function BrokerProfilePage({ params }: Props) {
             <div className="flex flex-wrap gap-2">
               <FollowButton brokerId={b.id} />
               <SaveButton type="broker" id={b.id} title={b.name} label />
-              {b.website_url && (
+              {b.website_url && !b.is_sample && isHttpsEvidence(b.website_url) && (
                 <TrackedLink href={b.website_url} external event="external_link_click" content_type="broker" content_id={b.id} className="btn-outline h-10 px-4">
                   Official website <ExternalLink className="size-4" />
                 </TrackedLink>
               )}
             </div>
           </section>
-          <ResearchStats items={[{label:"Checked entity records",value:regulations.filter(r=>r.status==="verified"&&r.verified_at).length},{label:"Source references",value:sources.length},{label:"Current listed offers",value:promotions.length}]}/>
+          <ResearchStats items={[{label:"Checked entity records",value:regulations.filter(r=>!b.is_sample&&hasRecordedLicenseCheck(r)).length},{label:"Source references",value:sources.length},{label:"Current listed offers",value:promotions.length}]}/>
           {b.affiliate_disclosure && (
             <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-100"><strong>Disclosure:</strong> {b.affiliate_disclosure}</p>
           )}
@@ -112,8 +114,8 @@ export default async function BrokerProfilePage({ params }: Props) {
                     {regulations.map((r) => (
                       <tr key={r.id}>
                         <td>{r.regulator}</td><td>{r.license_number ?? "—"}</td><td>{r.jurisdiction ?? "—"}</td>
-                        <td>{r.status === "verified" ? <span className="flex items-center gap-1 text-emerald-400"><BadgeCheck className="size-4" />Verified {r.verified_at && formatDate(r.verified_at)}</span> : <span className="capitalize text-amber-300">{r.status}</span>}</td>
-                        <td><a href={r.verification_url} target="_blank" rel="noopener noreferrer nofollow" className="text-gold-400 hover:underline">Verify</a></td>
+                        <td>{!b.is_sample&&hasRecordedLicenseCheck(r) ? <span className="flex items-center gap-1 text-emerald-400"><BadgeCheck className="size-4" />Recorded checked {r.verified_at && formatDate(r.verified_at)}</span> : <span className="text-amber-300">{b.is_sample?"Sample record":recordedLicenseStatus(r)}</span>}</td>
+                        <td>{isHttpsEvidence(r.verification_url)?<a href={r.verification_url} target="_blank" rel="noopener noreferrer nofollow" className="text-gold-400 hover:underline">Check source</a>:"Source unavailable"}</td>
                       </tr>
                     ))}
                   </tbody>

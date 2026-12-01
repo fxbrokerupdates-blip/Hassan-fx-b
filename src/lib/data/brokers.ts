@@ -4,6 +4,7 @@ import { createSupabasePublic } from "@/lib/supabase/server";
 import { isDevelopmentMode } from "@/lib/env";
 import { SAMPLE_BROKERS } from "@/lib/sample-data";
 import { isCurrentPromotion } from "./broker-promotion-rules";
+import { hasRecordedLicenseCheck } from "./broker-license-rules";
 import type { Broker } from "@/types/db";
 
 export const listBrokers = cache(async (q?: string): Promise<Broker[]> => {
@@ -50,6 +51,24 @@ export const getBroker = cache(async (slug: string): Promise<BrokerDetail | null
 export const listVerifiedLicenseRecords = cache(async (): Promise<{broker_id:string;regulator:string;jurisdiction:string|null;license_number:string|null;verified_at:string|null}[]> => {
   const db = createSupabasePublic();
   if (!db) return [];
-  const { data } = await db.from("broker_regulations").select("broker_id,regulator,jurisdiction,license_number,verified_at").eq("status","verified").not("verified_at","is",null).limit(1000);
-  return data ?? [];
+  const { data } = await db.from("broker_regulations").select("broker_id,regulator,jurisdiction,license_number,verified_at,status,verification_url").eq("status","verified").not("verified_at","is",null).limit(1000);
+  return (data ?? []).filter(r => hasRecordedLicenseCheck(r));
+});
+
+/** Separate directory fetch with explicit error and bounded inventory state. */
+export const directoryInventory = cache(async (): Promise<{brokers:Broker[];unavailable:boolean;truncated:boolean}> => {
+  const db = createSupabasePublic();
+  if (!db) return {brokers:isDevelopmentMode?SAMPLE_BROKERS:[],unavailable:!isDevelopmentMode,truncated:false};
+  const brokers: Broker[] = [];
+  const batch=250, cap=5000;
+  for(let offset=0;offset<cap;offset+=batch){
+    let query=db.from("brokers").select("*").eq("status","active");
+    if(!isDevelopmentMode) query=query.eq("is_sample",false);
+    const {data,error}=await query.order("is_featured",{ascending:false}).order("name").order("id").range(offset,offset+batch-1);
+    if(error || !data) return {brokers:[],unavailable:true,truncated:false};
+    brokers.push(...data as Broker[]);
+    if(data.length<batch) return {brokers,unavailable:false,truncated:false};
+  }
+  const {data,error}=await db.from("brokers").select("id").eq("status","active").eq("is_sample",false).order("is_featured",{ascending:false}).order("name").order("id").range(cap,cap);
+  return {brokers,unavailable:false,truncated:!!error||!!data?.length||isDevelopmentMode};
 });

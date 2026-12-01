@@ -1,11 +1,11 @@
 # FX Broker Updates — master completion tracker
 
-Updated 2026-12-01. Completion requires implementation, actual acceptance evidence and deployment verification. Only Phase 1 is authorized. No mobile redesign or production promotion.
+Updated 2026-12-01. Completion requires implementation, actual acceptance evidence and deployment verification. Owner authorized Phase 2 development while Phase 1 owner-dependent gates remain pending (2026-12-01). No mobile redesign or production promotion.
 
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
-| 2 | Broker Directory & Safety | 7 | 0 | Not started in this program |
+| 2 | Broker Directory & Safety | 7 | 0 | In progress |
 | 3 | Live Financial Data | 8 | 0 | Not started in this program |
 | 4 | News & AI Automation | 8 | 0 | Not started in this program |
 | 5 | Trader Workspace | 7 | 0 | Not started in this program |
@@ -176,3 +176,7 @@ Existing implementation reviewed at 9023e97; do not rebuild working modules. Pro
 7. Member/admin workflows: review submission requires active verified user, feature flag, non-sample active broker and pending moderation. Follow API presently upserts supplied broker ID without explicit active/non-sample lookup, DELETE ignores DB failure. Test actual permissions, deduplication, moderation/follow lifecycle, and evidence management. Do not weaken RLS.
 
 This is source audit only, not seven completed checks, and not a live broker endorsement or external source verification. Phase 1 remains 5/7, latest verified preview 9335602 READY. No Phase 2 source changes or production changes made. Owner visual approval and official partner destinations remain pending; explicit permission required to defer those gates and proceed with Phase 2 independently.
+
+### Phase 2 — authorized first implementation candidate
+
+- Owner authorized independent Phase 2 work with 1.1/1.2 pending. Shared recorded-license evidence predicate now requires explicit checked status, regulator, licence number, jurisdiction, valid non-future timestamp and non-placeholder HTTPS evidence. This validates record completeness, not whether the source is genuinely official or current; external evidence verification remains open. Directory, homepage/member license counts, profile and checker use consistent recorded-check criteria. Profile no longer presents incomplete checked status as verified; unsafe verification links suppressed. Production directory excludes samples, comparison selection rejects sample IDs, inventory batches up to 5,000 with explicit unavailable/capped states. Existing direct sample fixture profiles remain for prior regression compatibility; full production exclusion and DB policies remain to be audited. Four focused unit cases added; full CI pending. No live data, billing or production changes. Phase 2 remains 0/7 until acceptance.
