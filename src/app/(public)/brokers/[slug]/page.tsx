@@ -113,7 +113,7 @@ export default async function BrokerProfilePage({ params }: Props) {
                   <tbody>
                     {regulations.map((r) => (
                       <tr key={r.id}>
-                        <td>{r.regulator}</td><td>{r.license_number ?? "—"}</td><td>{r.jurisdiction ?? "—"}</td>
+                        <td>{r.regulator}<br/><span className="text-xs text-muted">{r.legal_entity??"Entity not recorded"}</span></td><td>{r.license_number ?? "—"}</td><td>{r.jurisdiction ?? "—"}</td>
                         <td>{!b.is_sample&&hasRecordedLicenseCheck(r) ? <span className="flex items-center gap-1 text-emerald-400"><BadgeCheck className="size-4" />Recorded checked {r.verified_at && formatDate(r.verified_at)}</span> : <span className="text-amber-300">{b.is_sample?"Sample record":recordedLicenseStatus(r)}</span>}</td>
                         <td>{isHttpsEvidence(r.verification_url)?<a href={r.verification_url} target="_blank" rel="noopener noreferrer nofollow" className="text-gold-400 hover:underline">Check source</a>:"Source unavailable"}</td>
                       </tr>

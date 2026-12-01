@@ -21,7 +21,7 @@ export interface BrokerDetail {
   broker: Broker;
   unavailable?: {regulations:boolean;promotions:boolean;reviews:boolean;sources:boolean};
   sources: { label: string; url: string; source_kind: string; checked_at: string }[];
-  regulations: { id: string; regulator: string; license_number: string | null; jurisdiction: string | null; status: string; verification_url: string; verified_at: string | null }[];
+  regulations: { id: string; regulator: string; legal_entity: string | null; license_number: string | null; jurisdiction: string | null; status: string; verification_url: string; verified_at: string | null }[];
   promotions: { id: string; title: string; description: string | null; terms_url: string | null; source_url: string | null; starts_at: string | null; ends_at: string | null; is_verified: boolean }[];
   reviews: { id: string; review_type: "editorial" | "user" | "sponsored"; rating: number | null; title: string; body: string; created_at: string }[];
 }
@@ -54,10 +54,10 @@ export const getBroker = cache(async (slug: string): Promise<BrokerDetail | null
   };
 });
 
-export const listVerifiedLicenseRecords = cache(async (): Promise<{broker_id:string;regulator:string;jurisdiction:string|null;license_number:string|null;verified_at:string|null;verification_url:string}[]> => {
+export const listVerifiedLicenseRecords = cache(async (): Promise<{broker_id:string;regulator:string;legal_entity:string|null;jurisdiction:string|null;license_number:string|null;verified_at:string|null;verification_url:string}[]> => {
   const db = createSupabasePublic();
   if (!db) return [];
-  const { data } = await db.from("broker_regulations").select("broker_id,regulator,jurisdiction,license_number,verified_at,status,verification_url").eq("status","verified").not("verified_at","is",null).limit(1000);
+  const { data } = await db.from("broker_regulations").select("broker_id,regulator,legal_entity,jurisdiction,license_number,verified_at,status,verification_url").eq("status","verified").not("verified_at","is",null).limit(1000);
   return (data ?? []).filter(r => hasRecordedLicenseCheck(r));
 });
 

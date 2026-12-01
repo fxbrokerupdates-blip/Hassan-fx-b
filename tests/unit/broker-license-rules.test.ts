@@ -3,14 +3,14 @@ import { hasRecordedLicenseCheck, recordedLicenseStatus } from "../../src/lib/da
 
 const now = Date.parse("2026-11-25T12:00:00Z");
 // Synthetic test case; not a claim that any actual broker has a licence.
-const valid = { status: "verified", regulator: "Fixture regulator", jurisdiction: "Fixture jurisdiction", license_number: "fixture-123", verification_url: "https://www.fca.org.uk/consumers/how-check-firm-individual-authorised", verified_at: "2026-11-24T00:00:00Z" };
+const valid = { status: "verified", regulator: "Fixture regulator", legal_entity: "Fixture legal entity", jurisdiction: "Fixture jurisdiction", license_number: "fixture-123", verification_url: "https://www.fca.org.uk/consumers/how-check-firm-individual-authorised", verified_at: "2026-11-24T00:00:00Z" };
 describe("recorded license evidence", () => {
   it("accepts a complete recorded check without claiming current authorization", () => {
     expect(hasRecordedLicenseCheck(valid, now)).toBe(true);
     expect(recordedLicenseStatus(valid, now)).toBe("Recorded checked");
   });
   it("rejects missing legal record fields and dates", () => {
-    for (const changes of [{regulator:" "},{license_number:null},{jurisdiction:" "},{verified_at:null},{verified_at:"invalid"},{verified_at:"2026-11-26T00:00:00Z"}]) {
+    for (const changes of [{regulator:" "},{legal_entity:null},{legal_entity:" "},{license_number:null},{jurisdiction:" "},{verified_at:null},{verified_at:"invalid"},{verified_at:"2026-11-26T00:00:00Z"}]) {
       expect(hasRecordedLicenseCheck({...valid,...changes},now)).toBe(false);
       expect(recordedLicenseStatus({...valid,...changes},now)).toBe("Evidence incomplete");
     }

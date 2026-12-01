@@ -414,8 +414,8 @@ with sync_playwright() as p:
         assert sql("select count(*) from brokers where slug like 'phase2-fixture-%'")=="0"
         sql("insert into brokers(slug,name,platforms,min_deposit,is_sample) select 'phase2-fixture-'||lpad(n::text,2,'0'),'Phase2 Fixture '||lpad(n::text,2,'0'),array[case when n=1 then 'Fixture MT5' else 'Fixture MT4' end],case when n=1 then 'USD 100' else null end,false from generate_series(1,25)n;")
         broker_fixture_created=True
-        sql("insert into broker_regulations(broker_id,regulator,license_number,jurisdiction,status,verification_url,verified_at) select id,'Fixture regulator','FIXTURE-'||right(slug,2),'Fixture jurisdiction','verified','https://www.fca.org.uk/consumers/how-check-firm-individual-authorised',now()-interval '1 day' from brokers where slug='phase2-fixture-01';")
-        sql("insert into broker_regulations(broker_id,regulator,license_number,jurisdiction,status,verification_url,verified_at) select id,'Fixture regulator','FIXTURE-INCOMPLETE','Fixture jurisdiction','verified','https://example.com/placeholder',null from brokers where slug='phase2-fixture-02';")
+        sql("insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url,verified_at) select id,'Fixture regulator','Fixture legal entity','FIXTURE-'||right(slug,2),'Fixture jurisdiction','verified','https://www.fca.org.uk/consumers/how-check-firm-individual-authorised',now()-interval '1 day' from brokers where slug='phase2-fixture-01';")
+        sql("insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url,verified_at) select id,'Fixture regulator','Fixture legal entity','FIXTURE-INCOMPLETE','Fixture jurisdiction','verified','https://example.com/placeholder',null from brokers where slug='phase2-fixture-02';")
         for route,viewer in (("/brokers",g),("/dashboard/broker-directory",m)):
             viewer.goto(BASE+route+"?q=Phase2%20Fixture&sort=az")
             consent=viewer.get_by_role("button",name="Essential only",exact=True)
@@ -472,6 +472,7 @@ with sync_playwright() as p:
             for label in ("expired","placeholder","unverified"):
                 expect(g.get_by_text("Phase2 fixture "+label,exact=True)).to_have_count(0)
         g.goto(BASE+"/brokers/phase2-fixture-02")
+        expect(g.locator("#broker-regulation")).to_contain_text("Fixture legal entity")
         expect(g.locator("#broker-regulation")).to_contain_text("Evidence incomplete")
         expect(g.locator("#broker-regulation")).to_contain_text("Source unavailable")
         passed("public promotion and profile evidence acceptance, expiry and placeholder exclusion")

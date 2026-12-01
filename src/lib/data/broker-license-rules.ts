@@ -3,6 +3,7 @@ import { isHttpsEvidence } from "./broker-promotion-rules";
 export type LicenseEvidence = {
   status: string;
   regulator: string;
+  legal_entity: string | null;
   license_number: string | null;
   jurisdiction: string | null;
   verification_url: string | null;
@@ -12,7 +13,7 @@ export type LicenseEvidence = {
 /** A recorded evidence check, never proof of current authorization.
  * Require an identifiable record, non-placeholder HTTPS source, and valid past check date. */
 export function hasRecordedLicenseCheck(r: LicenseEvidence, now = Date.now()): boolean {
-  if (r.status !== "verified" || !r.regulator.trim() || !r.license_number?.trim() || !r.jurisdiction?.trim() || !isHttpsEvidence(r.verification_url) || !r.verified_at) return false;
+  if (r.status !== "verified" || !r.regulator.trim() || !r.legal_entity?.trim() || !r.license_number?.trim() || !r.jurisdiction?.trim() || !isHttpsEvidence(r.verification_url) || !r.verified_at) return false;
   const checked = Date.parse(r.verified_at);
   return Number.isFinite(checked) && checked <= now;
 }
