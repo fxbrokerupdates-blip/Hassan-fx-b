@@ -72,9 +72,9 @@ export default async function ResourceList({ params, searchParams }: Props) {
       </form>
       {error && <p role="alert" className="mb-4 rounded-lg bg-red-500/10 p-3 text-sm text-red-300">{error.message}</p>}
       <div className="mb-3"><BulkBar resource={key} ids={rows.map((x) => String(x[pk]))} statuses={r.bulkStatus ? [...r.bulkStatus.values] : undefined} canDelete={r.canDelete !== false} /></div>
-      <div className="card-plain overflow-x-auto">
+      <div className="fx-admin-resource-table card-plain overflow-x-auto" tabIndex={0} role="region" aria-label={`${r.title} records`}>
         <table className="table-clean">
-          <thead><tr><th className="w-8"><span className="sr-only">Select</span></th>{r.list.map((c) => <th key={c.name}>{c.label}</th>)}<th className="sr-only">Edit</th></tr></thead>
+          <thead><tr><th className="w-8"><span className="sr-only">Select</span></th>{r.list.map((c) => <th key={c.name}>{c.label}</th>)}<th scope="col" className="fx-admin-action-column"><span className="sr-only">Edit</span></th></tr></thead>
           <tbody>
             {rows.length === 0 && <tr><td colSpan={r.list.length + 2} className="p-8 text-center text-muted">No records yet.</td></tr>}
             {rows.map((row) => {

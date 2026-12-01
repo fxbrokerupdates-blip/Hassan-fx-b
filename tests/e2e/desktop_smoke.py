@@ -47,6 +47,33 @@ def check(condition, message):
     if not condition:
         failures.append(message)
 
+def no_document_overflow(page, label):
+    details = page.evaluate("""() => {
+        const width = document.documentElement.clientWidth;
+        const content = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+        const offenders = content > width + 1 ? Array.from(document.querySelectorAll('main *')).filter(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.right <= width + 1 || rect.width < 1) return false;
+            for (let parent = el.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+                if (['auto','scroll','hidden','clip'].includes(getComputedStyle(parent).overflowX) && parent.getBoundingClientRect().right <= width + 1) return false;
+            }
+            return true;
+        }).slice(0,8).map(el => ({tag: el.tagName, class: String(el.className).slice(0,180), right: Math.round(el.getBoundingClientRect().right)})) : [];
+        return {width, content, offenders};
+    }""")
+    check(details["content"] <= details["width"] + 1, label + f" no document overflow: {details}")
+
+def prepare_capture(page):
+    # Dismiss analytics through its genuine consent control and allow visible art to load.
+    consent = page.get_by_role("button", name="Essential only", exact=True)
+    if consent.is_visible():
+        consent.click()
+    page.evaluate("""async () => {
+        await Promise.race([Promise.all(Array.from(document.images).filter(img => {
+            const rect = img.getBoundingClientRect(); return rect.width > 0 && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0;
+        }).map(img => img.decode().catch(() => {}))), new Promise(resolve => setTimeout(resolve, 4000))]);
+    }""")
+
 OUT.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:
     browser = p.chromium.launch()
@@ -73,6 +100,7 @@ with sync_playwright() as p:
                           label + f" horizontal overflow: {dimensions}")
                     check(not errors, label + " runtime errors: " + "; ".join(errors))
                     name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-") or "home"
+                    prepare_capture(page)
                     page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
                     if route == "/":
                         for selector in (".fx-reference-creators", ".fx-partner-strip"):
@@ -125,7 +153,7 @@ with sync_playwright() as p:
                     page.evaluate("document.fonts.ready")
                     check(response is not None and response.ok and "/dashboard" in page.url, label + " authenticated HTTP")
                     check(page.locator(".fx-terminal-sidebar").is_visible(), label + " member sidebar")
-                    check(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), label + " horizontal overflow")
+                    no_document_overflow(page, label)
                     check(not errors, label + " runtime errors: " + "; ".join(errors))
                     if route in ("/dashboard/brokers", "/dashboard/broker-directory"):
                         current = page.locator('.fx-terminal-sidebar nav a[aria-current="page"]')
@@ -137,6 +165,7 @@ with sync_playwright() as p:
                         page.keyboard.press("Escape")
                         check(not menu.get_by_role("link", name="My profile").is_visible(), label + " account menu closes with Escape")
                     name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-")
+                    prepare_capture(page)
                     page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
                 except Exception as exc:
                     check(False, label + " " + str(exc))
@@ -157,9 +186,10 @@ with sync_playwright() as p:
                     page.locator(".fx-admin-shell main#main").wait_for(state="visible")
                     page.evaluate("document.fonts.ready")
                     check(response is not None and response.ok, label + " HTTP")
-                    check(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), label + " no overflow")
+                    no_document_overflow(page, label)
                     check(not errors, label + " runtime errors: " + "; ".join(errors))
                     name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-")
+                    prepare_capture(page)
                     page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
                 except Exception as exc:
                     check(False, label + " " + str(exc))

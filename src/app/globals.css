@@ -1120,3 +1120,28 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-public-terminal-shell .fx-public-footer .container-site:nth-child(3){grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
  .fx-auth-form-side{padding-inline:24px}
 }
+
+/* Phase 1 regression fixes from real five-width authenticated Chromium run. */
+@media(min-width:1024px){
+ /* Desktop main uses 16px padding, not the legacy 32px utility gutter. */
+ .fx-terminal-main .fx-member-news-page{margin-inline:-16px;min-width:0}
+ .fx-member-news-page .fx-newsroom{width:100%;max-width:none;min-width:0}
+ .fx-member-news-page .fx-news-filters>*,.fx-member-news-page .fx-news-workspace>*,.fx-member-news-page .fx-news-feed>*{min-width:0;max-width:100%}
+ .fx-member-news-page .fx-news-copy{overflow-wrap:anywhere}
+ .fx-admin-shell .fx-terminal-main,.fx-admin-shell .fx-terminal-main>div,.fx-admin-shell .fx-admin-card{min-width:0;max-width:100%}
+ .fx-admin-shell .fx-admin-resource-table{position:relative;min-width:0;max-width:100%;overflow-x:auto}
+ .fx-admin-shell .fx-admin-resource-table th,.fx-admin-shell .fx-admin-resource-table td{position:relative}
+ .fx-admin-shell .fx-admin-resource-table .fx-admin-action-column{width:1%;white-space:nowrap}
+ .fx-admin-shell .fx-admin-resource-table td span{overflow-wrap:anywhere}
+ .fx-admin-shell .fx-admin-resource-table:focus-visible{outline:2px solid #f5c542;outline-offset:3px}
+ .fx-admin-shell .fx-admin-form-actions{margin-inline:-16px;padding-inline:16px}
+ .fx-admin-shell .fx-terminal-main form,.fx-admin-shell .fx-terminal-main fieldset,.fx-admin-shell .fx-terminal-main fieldset>div{min-width:0;max-width:100%}
+ .fx-admin-shell .fx-terminal-main :is(input,select,textarea){max-width:100%}
+ .fx-admin-shell .fx-admin-funnel li>div:first-child{flex-wrap:wrap;gap:4px 12px;overflow-wrap:anywhere}
+ .fx-admin-shell .fx-admin-funnel li>div:nth-child(2)>div{max-width:100%}
+ .fx-admin-shell .fx-admin-card>div:first-child>h2{min-width:0;overflow-wrap:anywhere}
+}
+@media(min-width:1024px) and (max-width:1380px){
+ .fx-member-news-page .fx-news-workspace{grid-template-columns:minmax(0,1fr)}
+ .fx-member-news-page .fx-news-rail{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+}

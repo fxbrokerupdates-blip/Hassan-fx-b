@@ -53,7 +53,7 @@ export function ResourceForm({ action, fields, extra, notifyOption, submitLabel 
         </fieldset>
       ))}
       {extra}
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-4 border-t border-white/10 bg-navy-950/95 px-4 py-3 backdrop-blur lg:-mx-8 lg:px-8">
+      <div className="fx-admin-form-actions sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-4 border-t border-white/10 bg-navy-950/95 px-4 py-3 backdrop-blur lg:-mx-8 lg:px-8">
         <button disabled={pending} className="btn-gold h-11 px-6">{pending ? "Saving…" : submitLabel}</button>
         {notifyOption && (
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="_notify" className="accent-[var(--primary-gold)]" />Send in-app notification when this is first published</label>
