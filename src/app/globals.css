@@ -1185,3 +1185,10 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-reference-hero-copy>p:not(:first-child){max-width:460px}
  .fx-reference-news-bar>section>a>span:last-child{font-size:16px}
 }
+
+/* Desktop admin status text uses opaque surfaces for legible semantic states. */
+@media(min-width:1024px){
+ .fx-admin-shell .fx-admin-status-warm{background:#653b14;color:#ffe8b8}
+ .fx-admin-shell .fx-admin-status-hot{background:#861e32;color:#fff3f5}
+ .fx-admin-shell :is(.fx-admin-status-archived,.fx-admin-status-unsubscribed){background:#26384b;color:#d5e0ed}
+}

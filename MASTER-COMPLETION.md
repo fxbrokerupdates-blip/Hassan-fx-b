@@ -4,7 +4,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
-| 1 | Premium Desktop UI | 7 | 1 | In progress |
+| 1 | Premium Desktop UI | 7 | 2 | In progress |
 | 2 | Broker Directory & Safety | 7 | 0 | Not started in this program |
 | 3 | Live Financial Data | 8 | 0 | Not started in this program |
 | 4 | News & AI Automation | 8 | 0 | Not started in this program |
@@ -17,7 +17,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **1** | |
+| **Total** | | **82** | **2** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -27,9 +27,9 @@ Verified counts reflect independently accepted checkpoints, not the amount of ex
 |---|---|---|---|
 | 1.1 | Homepage and member dashboard against approved PNGs | Partial | Desktop portal/member overview retained. Compared actual five-width contact sheet from c3f8d60 with original landing reference: current sidebar/ticker, dark creator cards and terminal layout differ from original full-width header/hero, light creator cards and paired news panels. Do not certify exact matching. Exact approved member reference remains unrecovered. |
 | 1.2 | Dott Plus, partners, prompt and script cards; admin controls | Partial | CMS save/restore, public and member rendered partner links, image change, visibility, creator customization and safe target attributes verified on 06e0c67. Dott Plus centered. Real owner-approved Facebook, Dott Plus and LinkedIn destinations still unavailable; full checkpoint remains partial. |
-| 1.3 | Every desktop page | Partial | c3f8d60 and 1d2b76e sweeps passed: 38 public + 7 auth + 21 member + 50 admin destinations across five widths; all 40 admin sidebar destinations checked. Remaining exact-candidate regression and comprehensive visual/workflow acceptance. |
-| 1.4 | Navigation, search, profile and footer | Partial | Five-width search, active More links and member profile menu checks passed. Keyboard skip link and expandable sidebar interaction passed on 1d2b76e. Full header/profile/notification/footer interaction acceptance remains pending. |
-| 1.5 | Component quality and states | Partial | Guest document overflow and browser runtime checks passed at five widths; chart/table/form/dialog/filter/state and authenticated layout acceptance pending. |
+| 1.3 | Every desktop page | Partial | c3f8d60 and 1d2b76e sweeps passed: 38 public + 7 auth + 21 member + 50 admin destinations across five widths; all 40 admin sidebar destinations checked. Latest 416a2a4 regression also passed with 580 route-width visits. Comprehensive visual/workflow acceptance remains open. |
+| 1.4 | Navigation, search, profile and footer | Complete (416a2a4) | Run 46637088485 both jobs passed: five-width route/search/active More and member menu checks, focused guest sidebar keyboard/skip link, actual privacy footer link, public account Enter/Escape focus restoration, notification/saved-content links and member global search navigation. Independent notification/profile functional checks passed. No fake external footer links. Real partner destinations remain separately tracked in 1.2. |
+| 1.5 | Component quality and states | Partial | Five-width route layout, CMS save/restore, chart/filter/period/empty and populated states and functional suite passed on 416a2a4. Focused calculator, news-filter, table and dialog-cancellation checks added; require successor acceptance. |
 | 1.6 | Theme and accessibility | Partial | Navy/gold retained; desktop focus and reduced-motion improvements implemented; full contrast, keyboard and visual audit pending. |
 | 1.7 | Browser screenshots at five widths | Complete (2faafa0) | Exact revision 2faafa0 passed guest and authenticated Chromium sweeps across 1024, 1280, 1366, 1440 and 1920 px. Artifact 15482300149: 46 genuine PNGs, including 45 representative route-width captures and one populated chart fixture. Downloaded and visually reviewed the five-width contact sheet and full 1024/1440 homepage captures. No consent overlay in either reviewed home capture. Compared with recovered landing PNG: hero, gold CTAs, centered Dott Plus, light creator cards and gold news bar now aligned; sidebar/ticker and later panels differ. Exact reference-design parity remains open under 1.1, not certified by screenshot acceptance. Exact preview READY. Successor regression in progress. |
 
@@ -113,3 +113,7 @@ Verified counts reflect independently accepted checkpoints, not the amount of ex
 ### Visual evidence review — 2faafa0
 
 - Downloaded artifact 15482300149 and inspected all 45 representative five-width screenshots via contact sheet plus full-size 1024/1440 homepage captures. Archive contains 46 PNG files (including a populated chart fixture). Consent overlay corrected; hero buttons, partner order and creator cards visible. At 1024 creator cards stack intentionally. Current terminal sidebar/ticker and lower market panels do not match the recovered original horizontal-header news landing reference exactly. No fabricated market data or partner links. Mark 1.7 complete for actual five-width browser evidence only; keep 1.1 partial. Latest navigation candidate 416a2a4 is under independent regression in run 46637088485; functional job passed, desktop job in progress. No production change.
+
+### Run 46637088485 — exact 416a2a4
+
+- Both jobs SUCCESS. Five-width sweeps zero failed checks; functional 35/35; complete CMS/chart/component regression passed. Public account keyboard/focus, notifications, saved content, member search and footer disclosure/privacy link passed. Artifact [15482126884](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46637088485/artifacts/15482126884). Mark 1.4 complete independently. 1.7 remains accepted. New focused component tests cover calculator invalid/valid stop, news filter and empty state, table selection, and cancellation of status confirmation (no record mutation). Desktop warm/hot/archived badges receive higher-contrast opaque colors. No new dependencies, schema, mobile design or production changes. Require successor CI before accepting 1.5/1.6.

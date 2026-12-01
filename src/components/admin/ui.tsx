@@ -25,7 +25,7 @@ const BADGE: Record<string, string> = {
 
 export function StatusBadge({ value }: { value: string | null | undefined }) {
   if (!value) return <span className="text-muted">—</span>;
-  return <span className={cn("inline-block rounded px-2 py-0.5 text-[11px] font-semibold capitalize", BADGE[value] ?? "bg-white/10 text-white/80")}>{value.replace(/_/g, " ")}</span>;
+  return <span className={cn("inline-block rounded px-2 py-0.5 text-[11px] font-semibold capitalize", `fx-admin-status-${value}`, BADGE[value] ?? "bg-white/10 text-white/80")}>{value.replace(/_/g, " ")}</span>;
 }
 
 export function Tabs({ tabs, current }: { tabs: { href: string; label: string; key: string }[]; current: string }) {
