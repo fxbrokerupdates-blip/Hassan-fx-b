@@ -112,6 +112,37 @@ with sync_playwright() as p:
         compare.click()
         expect(g).to_have_url(re.compile("/compare-brokers$"))
         passed("keyboard-expandable sidebar submenu and working destination")
+        # Exercise actual public header, member header and footer links, not just HTTP routes.
+        g.goto(BASE+"/")
+        footer=g.locator(".fx-public-footer")
+        expect(footer.get_by_text("Risk Disclaimer:",exact=True)).to_be_visible()
+        for link in footer.locator("a:visible").all():
+            href=link.get_attribute("href") or ""
+            assert "example.com" not in href and href not in ("https://www.facebook.com/","https://www.linkedin.com/"), "visible placeholder footer link: "+href
+        footer.get_by_role("navigation",name="Legal").get_by_role("link",name="Privacy Policy").click()
+        expect(g).to_have_url(BASE+"/privacy")
+        passed("desktop footer disclosure, placeholder suppression and actual privacy navigation")
+        m.goto(BASE+"/")
+        header=m.locator(".fx-pro-header")
+        account=header.get_by_role("button",name="Account menu",exact=True)
+        expect(account).to_be_visible(timeout=15000)
+        account.focus()
+        m.keyboard.press("Enter")
+        profile=header.get_by_role("link",name="My Profile",exact=True)
+        expect(profile).to_be_visible()
+        profile.focus()
+        m.keyboard.press("Escape")
+        expect(profile).not_to_be_visible()
+        expect(account).to_be_focused()
+        header.get_by_role("link",name=re.compile("^Notifications")).click()
+        expect(m).to_have_url(BASE+"/dashboard/notifications")
+        member_header=m.locator(".fx-terminal-topbar")
+        member_header.get_by_role("link",name="Saved content",exact=True).click()
+        expect(m).to_have_url(BASE+"/dashboard/saved")
+        member_header.get_by_role("textbox",name="Search website").fill("gold")
+        member_header.get_by_role("button",name="Search",exact=True).click()
+        expect(m).to_have_url(BASE+"/search?q=gold")
+        passed("public account keyboard focus, notification, member saved-content and global search navigation")
         custom=json.loads(json.dumps(social))
         for c in custom["cards"]:
             c["title"]="Fixture "+c["title"]

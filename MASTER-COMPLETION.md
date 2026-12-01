@@ -101,3 +101,7 @@ Zero verified is an acceptance baseline, not a claim that existing functionality
 ### Completed run 46634561073 — exact 06e0c67
 
 - Lint, unit tests, typecheck, isolated build, all five-width guest and authenticated desktop sweeps and independent functional job passed. Both desktop sweeps reported zero failed checks. CMS regression passed actual social card persistence and anonymous read, public and member external links, Dott Plus center, image change, section visibility, creator customization, theme save/render/restore, keyboard skip contrast, submenu and empty chart state. Populated chart and period/filter assertions reached the GBP/USD locator, whose unescaped slash caused a Playwright selector parsing error. Successor selects the quote button by literal text. No assertion removed. Artifact [15481233401](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46634561073/artifacts/15481233401). Visual refinements and remaining component checks require successor acceptance; no full checkpoint promoted.
+
+### Navigation acceptance candidate
+
+- Public account trigger now has an accessible name and desktop Escape restores focus to the trigger; added real keyboard and link checks for authenticated public header, member notifications/saved content/search, visible footer legal links, risk disclosure and placeholder suppression. This focused candidate requires browser acceptance; no mobile visual redesign. Existing active acceptance must finish before integrating the candidate.

@@ -24,6 +24,8 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
   const [profileOpen, setProfileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const moreRef = useRef<HTMLDetailsElement>(null);
+  const profileButtonRef = useRef<HTMLButtonElement>(null);
+  const profilePanelRef = useRef<HTMLDivElement>(null);
 
   const top = nav.filter((n) => !n.parent_id).sort((a, b) => a.sort_order - b.sort_order);
   const children = (id: string) => nav.filter((n) => n.parent_id === id).sort((a, b) => a.sort_order - b.sort_order);
@@ -48,7 +50,10 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
       }
     };
     const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setMenu(null); setProfileOpen(false); setSearchOpen(false); setOpen(false); if(moreRef.current)moreRef.current.open=false; }
+      if (e.key === "Escape") {
+        if (window.matchMedia("(min-width: 1024px)").matches && profilePanelRef.current) profileButtonRef.current?.focus();
+        setMenu(null); setProfileOpen(false); setSearchOpen(false); setOpen(false); if(moreRef.current)moreRef.current.open=false;
+      }
     };
     document.addEventListener("mousedown", close);
     document.addEventListener("keydown", esc);
@@ -126,7 +131,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
                 )}
               </Link>
               <div className="relative">
-                <button type="button" onClick={() => setProfileOpen((v) => !v)} aria-expanded={profileOpen}
+                <button ref={profileButtonRef} type="button" onClick={() => setProfileOpen((v) => !v)} aria-expanded={profileOpen} aria-label="Account menu"
                   className="flex items-center gap-2 rounded-lg bg-gold-500 px-2.5 py-1.5 font-condensed font-semibold text-navy-950">
                   <span className="grid size-6 place-items-center rounded-full bg-navy-900 text-xs text-gold-400">
                     {viewer.name.slice(0, 1).toUpperCase() || "U"}
@@ -135,7 +140,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
                   <ChevronDown className="size-4" />
                 </button>
                 {profileOpen && (
-                  <div className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-gold-500/40 bg-navy-900 py-2 shadow-2xl">
+                  <div ref={profilePanelRef} className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-gold-500/40 bg-navy-900 py-2 shadow-2xl">
                     <Link href="/dashboard" onClick={navigate} className="flex items-center gap-2 px-4 py-2 hover:bg-white/5"><LayoutDashboard className="size-4" />Dashboard</Link>
                     <Link href="/dashboard/profile" onClick={navigate} className="flex items-center gap-2 px-4 py-2 hover:bg-white/5"><User className="size-4" />My Profile</Link>
                     {viewer.isStaff && (
