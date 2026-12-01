@@ -24,7 +24,7 @@ import { formatDate } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -72,7 +72,7 @@ export default async function BrokerProfilePage({ params }: Props) {
               <p className="mt-1 text-xs text-muted">Last verified: {b.last_verified_at ? formatDate(b.last_verified_at) : "not yet verified"}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <FollowButton brokerId={b.id} />
+              {!b.is_sample&&<FollowButton brokerId={b.id} />}
               <SaveButton type="broker" id={b.id} title={b.name} label />
               {b.website_url && !b.is_sample && isHttpsEvidence(b.website_url) && (
                 <TrackedLink href={b.website_url} external event="external_link_click" content_type="broker" content_id={b.id} className="btn-outline h-10 px-4">

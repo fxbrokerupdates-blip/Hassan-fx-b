@@ -447,6 +447,47 @@ with sync_playwright() as p:
         expect(g.get_by_role("row").filter(has_text="FIXTURE-01")).to_contain_text("Recorded checked")
         expect(g.get_by_role("row").filter(has_text="FIXTURE-INCOMPLETE")).to_contain_text("Evidence incomplete")
         passed("Phase 2 populated directory pagination, filters, preserved comparison, three-valid cap and license evidence consistency")
+        broker_id=sql("select id from brokers where slug='phase2-fixture-01'")
+        sample_id=sql("select id from brokers where slug='atlas-fx'")
+        follow_url=BASE+"/api/brokers/follow"
+        review_url=BASE+"/api/brokers/reviews"
+        headers={"Origin":BASE}
+        assert g.request.post(follow_url,data={"broker_id":broker_id},headers=headers).status==401
+        assert m.request.post(follow_url,data={"broker_id":sample_id},headers=headers).status==404
+        assert m.request.post(follow_url,data={"broker_id":broker_id},headers={"Origin":"https://cross-site.invalid"}).status==403
+        for notify in (True,False):
+            assert m.request.post(follow_url,data={"broker_id":broker_id,"notify":notify},headers=headers).status==200
+            state=m.request.get(follow_url+"?broker_id="+broker_id).json()
+            assert state=={"following":True,"notify":notify}
+        assert sql("select count(*) from favourite_brokers where broker_id='"+broker_id+"'")=="1"
+        assert m.request.delete(follow_url,data={"broker_id":broker_id},headers=headers).status==200
+        assert m.request.get(follow_url+"?broker_id="+broker_id).json()["following"] is False
+        passed("broker follow eligibility, CSRF, idempotent follow, notifications and unfollow")
+        old_review_flag=sql("select enabled::text from feature_flags where key='user_reviews'")
+        review={"broker_id":broker_id,"rating":4,"title":"Phase2 fixture moderated review","body":"A synthetic isolated test review, never intended for public publication."}
+        try:
+            sql("update feature_flags set enabled=false where key='user_reviews'")
+            assert m.request.post(review_url,data=review,headers=headers).status==403
+            sql("update feature_flags set enabled=true where key='user_reviews'")
+            assert g.request.post(review_url,data=review,headers=headers).status==401
+            assert m.request.post(review_url,data={**review,"broker_id":sample_id},headers=headers).status==404
+            assert m.request.post(review_url,data=review,headers=headers).status==201
+            assert m.request.post(review_url,data=review,headers=headers).status==409
+            review_id=sql("select id from broker_reviews where broker_id='"+broker_id+"' and title='Phase2 fixture moderated review' and status='pending'")
+            assert review_id
+            g.goto(BASE+"/brokers/phase2-fixture-01")
+            expect(g.get_by_text(review["title"],exact=True)).to_have_count(0)
+            a.goto(BASE+"/admin/r/reviews/"+review_id)
+            a.locator("#f-status").select_option("approved")
+            a.get_by_role("button",name="Save",exact=True).click()
+            a.wait_for_url(re.compile("saved=1"),timeout=15000)
+            assert sql("select status from broker_reviews where id='"+review_id+"'")=="approved"
+            g.goto(BASE+"/brokers/phase2-fixture-01")
+            expect(g.get_by_text(review["title"],exact=True)).to_be_visible()
+            passed("review flag, sample rejection, duplicate rejection, private pending and actual admin approval")
+        finally:
+            sql("update feature_flags set enabled="+("true" if old_review_flag=="true" else "false")+" where key='user_reviews'")
+
         assert not errors, "; ".join(errors)
         passed("component acceptance without browser runtime errors")
     finally:

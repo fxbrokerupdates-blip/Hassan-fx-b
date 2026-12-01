@@ -1,7 +1,9 @@
-import re, subprocess, time, json, sys
+import re, subprocess, time, json, sys, os
 from playwright.sync_api import sync_playwright
 
 BASE = "http://localhost:3100"
+if os.environ.get("FX_ISOLATED_STACK") != "1" or os.environ.get("NEXT_PUBLIC_SUPABASE_URL") != "http://localhost:54321":
+    raise SystemExit("Refusing functional fixtures outside explicit isolated stack")
 PSQL = ["psql", "-h", "localhost", "-p", "55433", "-U", "postgres", "-d", "app", "-tAc"]
 def sql(q): return subprocess.run(PSQL + [q], capture_output=True, text=True).stdout.strip()
 results = []
@@ -50,8 +52,10 @@ with sync_playwright() as p:
     page.goto(f"{BASE}/broker-updates"); page.wait_for_timeout(1000)
     page.locator("button[aria-label='Save']").first.click(); page.wait_for_timeout(1200)
     check("save article persisted", sql("select count(*) from saved_content s join profiles p on p.id=s.user_id where p.email='alice@test.local'") == "1")
-    # follow broker
-    page.goto(f"{BASE}/brokers/atlas-fx"); page.wait_for_timeout(1200)
+    # follow a synthetic non-sample broker in this disposable stack only
+    assert sql("select count(*) from brokers where slug=\x27e2e-follow-fixture\x27")=="0"
+    sql("insert into brokers(slug,name,is_sample) values (\x27e2e-follow-fixture\x27,\x27E2E Follow Fixture\x27,false);")
+    page.goto(f"{BASE}/brokers/e2e-follow-fixture"); page.wait_for_timeout(1200)
     page.click("button:has-text('Follow broker')"); page.wait_for_timeout(1200)
     check("follow broker persisted", sql("select count(*) from favourite_brokers") == "1")
     # AI studio — provider not configured
