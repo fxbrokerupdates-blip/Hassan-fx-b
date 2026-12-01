@@ -78,18 +78,20 @@ jobs:
         run: |
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
       - name: Prepare disposable authenticated sessions and diagnostics
+        id: sessions
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
       - name: Authenticated desktop browser acceptance
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        id: authenticated
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
         env:
           FX_DESKTOP_MODE: auth
         run: |
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
       - name: Desktop component and CMS acceptance
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_components.py
@@ -99,7 +101,7 @@ jobs:
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/run.py
       - name: Generate full 1440px desktop review sheets
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.authenticated.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_review_sheets.py
       - name: Upload bounded screenshot evidence

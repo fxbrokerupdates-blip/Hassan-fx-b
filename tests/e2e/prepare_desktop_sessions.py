@@ -5,6 +5,7 @@ import json
 import base64
 import urllib.request
 import urllib.error
+import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -24,15 +25,31 @@ def diagnostic(email):
         headers = {"apikey": anon, "Authorization": "Bearer " + bearer, "Content-Type": "application/json"}
         req = urllib.request.Request("http://localhost:54321" + path, headers=headers,
                                      data=json.dumps(data).encode() if data is not None else None)
-        try:
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                return resp.status, json.load(resp)
-        except urllib.error.HTTPError as err:
-            return err.code, json.load(err)
+        # Only retry loopback read diagnostics, including the read-only permissions RPC.
+        # Never retry signups or other mutating requests.
+        attempts = 4 if path.startswith("/rest/v1/") else 1
+        for attempt in range(attempts):
+            try:
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    return resp.status, json.load(resp)
+            except urllib.error.HTTPError as err:
+                status = err.code
+                raw = err.read(8192)
+                try:
+                    body = json.loads(raw)
+                except (ValueError, UnicodeError):
+                    # Do not expose raw response bodies, headers or authentication data.
+                    body = {"code": "NON_JSON", "message": f"Non-JSON HTTP {status} response"}
+                if status in (502, 503, 504) and attempt + 1 < attempts:
+                    print("LOCAL REST retry", path.split("?")[0], status, attempt + 1, flush=True)
+                    time.sleep(0.5 * (attempt + 1))
+                    continue
+                return status, body
+        raise AssertionError("Read diagnostic retry exhausted")
     status, data = call("/auth/v1/token?grant_type=password", anon, {"email": email, "password": "DesktopFixture123"})
     if status != 200:
         print("LOCAL AUTH TOKEN STATUS", status, flush=True)
-        return
+        raise AssertionError(f"Local diagnostic token request failed: HTTP {status}")
     token = data["access_token"]
     payload = token.split(".")[1]
     claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
@@ -46,6 +63,8 @@ def diagnostic(email):
         print("LOCAL REST", path.split("?")[0], status, "rows", len(rows) if isinstance(rows, list) else None,
               "code", rows.get("code") if isinstance(rows, dict) else None,
               "message", rows.get("message") if isinstance(rows, dict) else None, flush=True)
+        if status != 200:
+            raise AssertionError(f"Local diagnostic failed: {path.split('?')[0]} HTTP {status}")
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
