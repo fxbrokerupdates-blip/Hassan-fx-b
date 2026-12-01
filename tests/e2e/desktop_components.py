@@ -6,6 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 from playwright.sync_api import sync_playwright, expect, TimeoutError as PlaywrightTimeout
 
 BASE = "http://localhost:3100"
@@ -17,6 +18,23 @@ def sql(query):
     return subprocess.check_output(["psql","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-tAc",query], text=True).strip()
 def passed(label):
     print("PASS " + label, flush=True)
+def local_rest(path, token=None, method="GET", payload=None):
+    # Only loopback test stack; never print tokens or error bodies.
+    anon=os.environ["NEXT_PUBLIC_SUPABASE_ANON_KEY"]
+    req=Request("http://localhost:54321"+path,method=method,
+        headers={"apikey":anon,"Authorization":"Bearer "+(token or anon),"Content-Type":"application/json","Prefer":"return=representation"},
+        data=json.dumps(payload).encode() if payload is not None else None)
+    try:
+        with urlopen(req,timeout=10) as resp:
+            raw=resp.read()
+            return resp.status,json.loads(raw) if raw else None
+    except HTTPError as err:
+        err.read()
+        return err.code,None
+def local_token(email):
+    status,body=local_rest("/auth/v1/token?grant_type=password",method="POST",payload={"email":email,"password":"DesktopFixture123"})
+    assert status==200,"Disposable auth token request failed"
+    return body["access_token"],body["user"]["id"]
 def section_save(page, title, value, field="content", visible=None):
     page.goto(BASE + ("/admin/homepage" if field=="content" else "/admin/settings?tab=general"))
     card=page.locator(".fx-admin-card").filter(has=page.get_by_role("heading", name=re.compile(title)))
@@ -530,6 +548,55 @@ with sync_playwright() as p:
             g.goto(BASE+"/brokers/phase2-fixture-01")
             expect(g.locator("p").filter(has_text=review["title"])).to_be_visible()
             passed("review flag, sample rejection, duplicate rejection, private pending and actual admin approval")
+            # Direct PostgREST boundary: real isolated GoTrue tokens, never service-role.
+            member_token,member_id=local_token("desktop-member@test.local")
+            other_token,other_id=local_token("desktop-admin@test.local")
+            target=sql("select id from brokers where slug='phase2-fixture-03'")
+            follow="/rest/v1/favourite_brokers"
+            reviews="/rest/v1/broker_reviews"
+            filt="?broker_id=eq."+target
+            own={"broker_id":target,"user_id":member_id,"notify":True}
+            other={"broker_id":target,"user_id":other_id,"notify":False}
+            assert local_rest(follow,None,"POST",own)[0] in (401,403)
+            assert local_rest(follow,member_token,"POST",other)[0]==403
+            assert local_rest(follow,member_token,"POST",{**own,"broker_id":sample_id})[0]==403
+            assert local_rest(follow,other_token,"POST",other)[0]==201
+            assert local_rest(follow+filt,member_token)==(200,[])
+            assert local_rest(follow+filt+"&user_id=eq."+other_id,member_token,"PATCH",{"notify":True})==(200,[])
+            assert local_rest(follow+filt+"&user_id=eq."+other_id,member_token,"DELETE")==(200,[])
+            assert local_rest(follow,member_token,"POST",own)[0]==201
+            status,rows=local_rest(follow+filt,member_token)
+            assert status==200 and len(rows)==1 and rows[0]["user_id"]==member_id
+            assert sql("select notify::text from favourite_brokers where broker_id='"+target+"' and user_id='"+other_id+"'")=="false"
+            direct={**review,"broker_id":target,"user_id":member_id,"review_type":"user","status":"pending","title":"Phase2 direct review fixture"}
+            assert local_rest(reviews,None,"POST",direct)[0] in (401,403)
+            for invalid in ({**direct,"user_id":other_id},{**direct,"status":"approved"},{**direct,"review_type":"editorial"},{**direct,"broker_id":sample_id},{**direct,"rating":2.5}):
+                assert local_rest(reviews,member_token,"POST",invalid)[0]==403
+            sql("update feature_flags set enabled=false where key='user_reviews'")
+            assert local_rest(reviews,member_token,"POST",direct)[0]==403
+            sql("update feature_flags set enabled=true where key='user_reviews'")
+            status,rows=local_rest(reviews,member_token,"POST",direct)
+            assert status==201 and len(rows)==1
+            direct_id=rows[0]["id"]
+            assert local_rest(reviews,member_token,"POST",direct)[0]==409
+            assert local_rest(reviews+"?id=eq."+direct_id,None)==(200,[])
+            assert local_rest(reviews+"?id=eq."+direct_id,member_token,"PATCH",{"status":"approved"})[0] in (200,403)
+            assert sql("select status from broker_reviews where id='"+direct_id+"'")=="pending"
+            status,rows=local_rest(reviews,other_token,"POST",{**direct,"user_id":other_id,"title":"Phase2 staff pending fixture"})
+            assert status==201
+            assert local_rest(reviews+"?id=eq."+rows[0]["id"],member_token)==(200,[])
+            sql("update brokers set status='archived' where id='"+target+"'")
+            assert local_rest(follow+filt+"&user_id=eq."+member_id,member_token,"PATCH",{"notify":False})[0]==403
+            assert local_rest(follow+filt+"&user_id=eq."+member_id,member_token,"DELETE")[0]==200
+            assert sql("select count(*) from favourite_brokers where broker_id='"+target+"' and user_id='"+member_id+"'")=="0"
+            sql("update brokers set status='active' where id='"+target+"'")
+            sql("update profiles set status='suspended' where id='"+member_id+"'")
+            try:
+                assert local_rest(follow,member_token,"POST",own)[0]==403
+                assert local_rest(reviews,member_token,"POST",{**direct,"broker_id":sql("select id from brokers where slug='phase2-fixture-04'")})[0]==403
+            finally:
+                sql("update profiles set status='active' where id='"+member_id+"'")
+            passed("direct REST RLS ownership, pending visibility, moderation refusal, duplicate, feature flag, retired and suspended eligibility")
         finally:
             sql("update feature_flags set enabled="+("true" if old_review_flag=="true" else "false")+" where key='user_reviews'")
 
