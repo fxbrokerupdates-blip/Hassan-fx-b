@@ -5,7 +5,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
-| 2 | Broker Directory & Safety | 7 | 0 | In progress |
+| 2 | Broker Directory & Safety | 7 | 1 | In progress |
 | 3 | Live Financial Data | 8 | 0 | Not started in this program |
 | 4 | News & AI Automation | 8 | 0 | Not started in this program |
 | 5 | Trader Workspace | 7 | 0 | Not started in this program |
@@ -17,7 +17,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **5** | |
+| **Total** | | **82** | **6** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -221,3 +221,7 @@ This is source audit only, not seven completed checks, and not a live broker end
 ### Exact accepted broker candidate 156c34e — 46680867256
 
 Both mandatory jobs SUCCESS: desktop 142761520533, functional 142761521461. 46/46 unit tests; 35/35 functional; guest/auth desktop sweeps zero failures. Component log confirms populated directory pagination, filters, comparison selection/cap and license evidence; profile/promotion expiry/placeholder exclusion; unpermitted regulator source disabled and reviewed notice projection; follow eligibility, CSRF, idempotence, notifications, unfollow; review feature flag, sample/guest/duplicate rejection, pending invisibility and real admin approval. Artifact 15504579680 (29,053,861 bytes). This is isolated acceptance, not live regulator retrieval, current broker offers, or a deployed exact candidate. Integrate pending entity-validation candidate 5b697b7 with a normal branch update. Counts remain conservative until successor and preview verified; source permission, live evidence and Phase 1 owner gates remain open. No production mutation.
+
+## Phase 2 checkpoint closure — 2.1 Broker Directory
+
+**Complete (accepted revision 156c34e399d3fc0bf801b627bf54e60aad8574b8).** Both mandatory jobs in [run 46680867256](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46680867256) succeeded: desktop 142761520533 and functional 142761521461. Isolated populated public/member directory acceptance passed search, platform and jurisdiction filtering, ascending/descending sort, 24-row pagination over 25 fixture profiles, preserved comparison selection, empty results, and rejection of sample profiles. Bounded 5,000-record inventory, explicit unavailable and capped states implemented; no claim of unlimited inventory or injected production outage testing. Guest/auth desktop checks zero failures; 46 unit and 35 functional tests passed. Exact same revision [Vercel preview](https://fx-broker-updates-nextjs-test-8obrosz2q.vercel.app), deployment dpl_C3DEDVuDR6P5J3YvUsGsFeW5SJWd, READY, target null (non-production), verified GitHub commit metadata. This accepts directory functionality on the tested revision; live dataset completeness and legal-entity verification are separate checkpoints. Successor a7b56e5 regression remains in progress; no claim of its acceptance. Phase 2: 1/7; overall 6/82; remaining 76. Production unchanged.
