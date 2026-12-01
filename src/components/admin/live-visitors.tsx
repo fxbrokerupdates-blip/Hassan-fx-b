@@ -16,9 +16,9 @@ export interface LiveRow {
 const DeviceIcon = ({ d }: { d: string | null }) => d === "mobile" ? <Smartphone className="size-4" /> : d === "tablet" ? <Tablet className="size-4" /> : <Monitor className="size-4" />;
 
 /** Live presence table: Supabase Realtime triggers refreshes; 15s polling is the fallback. */
-export function LiveVisitors({ initial, offlineSeconds }: { initial: LiveRow[]; offlineSeconds: number }) {
+export function LiveVisitors({ initial, offlineSeconds, initialNow }: { initial: LiveRow[]; offlineSeconds: number; initialNow: number }) {
   const [rows, setRows] = useState(initial);
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(initialNow);
   const [filter, setFilter] = useState<"all" | "members" | "guests">("all");
   const [live, setLive] = useState(false);
   const supabase = createSupabaseBrowser();
@@ -39,7 +39,7 @@ export function LiveVisitors({ initial, offlineSeconds }: { initial: LiveRow[]; 
         if (!pending) pending = setTimeout(() => { pending = null; refresh(); }, 1500);
       })
       .subscribe((status) => setLive(status === "SUBSCRIBED"));
-    return () => { clearInterval(t); clearInterval(clock); if (ch) supabase?.removeChannel(ch); };
+    return () => { clearInterval(t); clearInterval(clock); if (pending) clearTimeout(pending); if (ch) supabase?.removeChannel(ch); };
   }, [refresh, supabase]);
 
   const visible = useMemo(() => rows.filter((r) => filter === "all" || (filter === "members" ? r.user_id : !r.user_id)), [rows, filter]);
@@ -81,7 +81,7 @@ export function LiveVisitors({ initial, offlineSeconds }: { initial: LiveRow[]; 
                 <td className="whitespace-nowrap">{formatDuration((now - new Date(r.session_started_at).getTime()) / 1000)}<span className="block text-xs text-muted">since {new Date(r.session_started_at).toISOString().slice(11, 16)} UTC</span></td>
                 <td>{formatDuration(r.session_engaged_seconds ?? 0)}</td>
                 <td className="whitespace-nowrap">{r.user_id ? <>{formatDuration(r.today_engaged_seconds ?? 0)}<span className="block text-xs text-muted">{r.today_sessions ?? 0} sessions</span></> : "—"}</td>
-                <td className="whitespace-nowrap text-muted">{r.last_interaction_at ? `${Math.round((now - new Date(r.last_interaction_at).getTime()) / 1000)}s ago` : "—"}</td>
+                <td className="whitespace-nowrap text-muted">{r.last_interaction_at ? `${Math.max(0, Math.round((now - new Date(r.last_interaction_at).getTime()) / 1000))}s ago` : "—"}</td>
                 <td><span className="flex items-center gap-1.5"><DeviceIcon d={r.device_category} />{r.browser}</span></td>
                 <td>{r.country ?? "—"}</td>
                 <td className="capitalize">{r.traffic_source ?? "—"}</td>

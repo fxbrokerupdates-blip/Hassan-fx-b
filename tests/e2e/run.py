@@ -30,7 +30,7 @@ with sync_playwright() as p:
     ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=BASE)
     page = ctx.new_page()
     console_errors = []
-    page.on("pageerror", lambda e: console_errors.append(str(e)))
+    page.on("pageerror", lambda e: console_errors.append(f"{page.url}: {e}"))
 
     # ---- member signup & dashboard
     url = signup(page, "Alice Member", "alice@test.local")

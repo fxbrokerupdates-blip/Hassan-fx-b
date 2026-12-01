@@ -18,6 +18,8 @@ ROUTES = (
     "/search?q=gold", "/about", "/contact", "/legal", "/advertise",
     "/newsletter", "/privacy", "/terms", "/disclaimer",
     "/free-tools/banner-prompts", "/free-tools/video-scripts",
+    "/brokers/atlas-fx", "/news/sample-northbridge-markets-publishes-quarterly-trading-volume-report",
+    "/category/broker-news", "/maintenance", "/setup-required", "/account-suspended",
 )
 WIDTHS = (1024, 1280, 1366, 1440, 1920)
 MEMBER_ROUTES = (
@@ -37,7 +39,8 @@ def available_state(key):
     return state if state and Path(state).is_file() else None
 MEMBER_STATE = available_state("FX_DESKTOP_MEMBER_STATE")
 ADMIN_STATE = available_state("FX_DESKTOP_ADMIN_STATE")
-AUTH_ROUTES = ("/login", "/signup", "/forgot-password", "/reset-password", "/verify-email", "/signup/success")
+AUTH_ROUTES = ("/login", "/signup", "/forgot-password", "/reset-password", "/verify-email", "/signup/success", "/login/mfa")
+ADMIN_NAV = ["/admin","/admin/live","/admin/analytics","/admin/rankings","/admin/content-performance","/admin/r/segments","/admin/reports","/admin/users","/admin/staff","/admin/r/requests","/admin/r/news?news_type=broker","/admin/r/news?news_type=trading","/admin/r/categories","/admin/r/brokers","/admin/r/regulations","/admin/r/promotions","/admin/r/reviews","/admin/ib","/admin/r/prompts","/admin/r/scripts","/admin/r/reports","/admin/community","/admin/media","/admin/r/sources","/admin/jobs","/admin/ai-studio","/admin/ai-settings","/admin/automation","/admin/homepage","/admin/r/ads","/admin/notifications","/admin/r/campaigns","/admin/r/subscribers","/admin/r/messages","/admin/r/enquiries","/admin/settings","/admin/r/flags","/admin/r/redirects","/admin/audit","/admin/health"]
 ADMIN_EXTRA = ("/admin/analytics?tab=funnels", "/admin/analytics?tab=retention", "/admin/settings?tab=analytics",
                "/admin/r/news/new", "/admin/r/templates", "/admin/r/navigation", "/admin/r/footer", "/admin/r/social")
 failures = []
@@ -91,7 +94,8 @@ with sync_playwright() as p:
                     page.locator("main#main").wait_for(state="visible", timeout=10000)
                     page.evaluate("document.fonts.ready")
                     check(response is not None and response.ok, label + " HTTP")
-                    check(page.locator(".fx-public-terminal-sidebar").is_visible(), label + " sidebar")
+                    if route not in ("/maintenance", "/setup-required", "/account-suspended"):
+                        check(page.locator(".fx-public-terminal-sidebar").is_visible(), label + " sidebar")
                     dimensions = page.evaluate("""() => ({
                         viewport: document.documentElement.clientWidth,
                         content: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
@@ -176,8 +180,21 @@ with sync_playwright() as p:
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(BASE + "/admin")
             page.locator(".fx-admin-shell").wait_for()
-            links = page.locator(".fx-terminal-sidebar nav a").evaluate_all("(nodes) => nodes.map(n => n.getAttribute('href'))")
-            routes = list(dict.fromkeys(["/admin", *links, *ADMIN_EXTRA]))
+            sidebar = page.locator(".fx-terminal-sidebar nav a")
+            page.wait_for_function("(n) => document.querySelectorAll('.fx-terminal-sidebar nav a').length >= n", arg=len(ADMIN_NAV), timeout=15000)
+            links = sidebar.evaluate_all("(nodes) => nodes.map(n => n.getAttribute('href'))")
+            check(set(links) == set(ADMIN_NAV), f"{width}px admin all {len(ADMIN_NAV)} sidebar links")
+            routes = list(dict.fromkeys([*ADMIN_NAV, *ADMIN_EXTRA]))
+            # Include the real disposable member profile and an existing CMS record.
+            page.goto(BASE + "/admin/users")
+            user_link = page.locator("main a[href^='/admin/users/']").first
+            user_link.wait_for(state="visible")
+            routes.append(user_link.get_attribute("href"))
+            page.goto(BASE + "/admin/r/brokers")
+            edit_link = page.locator("main tbody a[href^='/admin/r/brokers/']").first
+            edit_link.wait_for(state="visible")
+            routes.append(edit_link.get_attribute("href"))
+            check(len(routes) == 50, f"{width}px admin fixed 50-route inventory")
             for route in routes:
                 errors.clear()
                 label = f"{width}px admin {route}"
@@ -190,6 +207,7 @@ with sync_playwright() as p:
                     check(not errors, label + " runtime errors: " + "; ".join(errors))
                     name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-")
                     prepare_capture(page)
+                    check(not errors, label + " post-render runtime errors: " + "; ".join(errors))
                     page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
                 except Exception as exc:
                     check(False, label + " " + str(exc))
