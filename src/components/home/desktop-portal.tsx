@@ -14,7 +14,7 @@ const signed=(v:number|null)=>v===null?"—":(v>=0?"+":"")+v.toFixed(2)+"%";
 const trend=(v:number|null)=>v===null?"":v>=0?"fx-up":"fx-down";
 const fmt=(v:number|null,d=5)=>v===null?"—":v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 function PanelTitle({title,href,Icon}:{title:string;href:string;Icon:typeof Newspaper}){return <div className="fx-pro-title"><Icon size={18}/><h2>{title}</h2><Link href={href}>View all <ArrowRight size={12}/></Link></div>}
-export async function DesktopPortal({hero,articles,showHero,showNews,partners,daily,flags={}}:{hero:HomepageContent["hero"];articles:Article[];showHero:boolean;showNews:boolean;partners?:HomepageContent["social_cards"];daily?:HomepageContent["daily_tools"];flags?:Record<string,boolean>}){
+export async function DesktopPortal({now,hero,articles,showHero,showNews,partners,daily,flags={}}:{now:number;hero:HomepageContent["hero"];articles:Article[];showHero:boolean;showNews:boolean;partners?:HomepageContent["social_cards"];daily?:HomepageContent["daily_tools"];flags?:Record<string,boolean>}){
 const db=createSupabasePublic();
 const [rateResult,cotResult,allBrokers,licenses]=await Promise.all([
 db?db.from("fx_reference_rates").select("currency,period,units_per_eur").in("currency",["AUD","CAD","CHF","GBP","JPY","NZD","USD"]).order("period",{ascending:false}).limit(350):Promise.resolve({data:[]}),
@@ -24,7 +24,7 @@ const snapshots=rateSnapshots((rateResult.data??[]) as Rate[]);const [current,pr
 const rates=pairs.map(([base,quote])=>({symbol:base+"/"+quote,value:current?crossRate(current,base,quote):null,change:current&&previous?crossChange(current,previous,base,quote):null,digits:quote==="JPY"?3:5}));
 const brokers=allBrokers.filter(b=>!b.is_sample);const checked=new Set(licenses.map(r=>r.broker_id));const selected=brokers.filter(b=>checked.has(b.id)).sort((a,b)=>Number(b.is_featured)-Number(a.is_featured)||a.name.localeCompare(b.name)).slice(0,5);
 const cot=cotSnapshots((cotResult.data??[]) as Cot[])[0];
-const upcoming=events.filter(e=>e.utc?Date.parse(e.utc)>=Date.now():e.date>=new Date().toISOString().slice(0,10)).slice(0,5);
+const upcoming=events.filter(e=>e.utc?Date.parse(e.utc)>=now:e.date>=new Date(now).toISOString().slice(0,10)).slice(0,5);
 const news=[...new Map(articles.filter(a=>!a.is_sample).map(a=>[a.id,a])).values()].sort((a,b)=>(b.original_published_at??b.published_at??"").localeCompare(a.original_published_at??a.published_at??"")).slice(0,4);
 const shortcuts=[{label:"Markets",sub:"FX reference",href:"/market-quotes",Icon:BarChart3},{label:"Brokers",sub:brokers.length+" profiles",href:"/brokers",Icon:Landmark},{label:"News",sub:"Latest updates",href:"/news",Icon:Newspaper},{label:"Calendar",sub:"Events",href:"/economic-calendar",Icon:CalendarDays},{label:"Tools",sub:"Calculators",href:"/free-tools",Icon:Calculator},...(flags.ai_studio?[{label:"AI Studio",sub:"Create",href:"/dashboard/studio",Icon:Sparkles}]:[]),{label:"IB Center",sub:"Partner",href:"/ib-programs",Icon:Users}];
 const tools=[{label:"Risk & position size",href:"/trading-calculators",Icon:Calculator},{label:"Currency strength",href:"/currency-strength",Icon:BarChart3},{label:"Broker comparison",href:"/compare-brokers",Icon:Landmark},{label:"License checker",href:"/broker-regulation",Icon:Shield},{label:"Market research",href:"/market-intelligence",Icon:Globe},{label:"Trading journal",href:"/dashboard/trader",Icon:TrendingUp},{label:"Price alerts",href:"/dashboard/trader#alerts",Icon:Bell},{label:"Saved content",href:"/dashboard/saved",Icon:Bookmark}];

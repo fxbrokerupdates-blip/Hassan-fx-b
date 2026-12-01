@@ -66,11 +66,22 @@ jobs:
           done
           cat "$RUNNER_TEMP/fx-next.log"
           exit 1
-      - name: Desktop browser acceptance with disposable accounts
+      - name: Guest desktop browser acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
+        env:
+          FX_DESKTOP_MODE: guest
+        run: |
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
+      - name: Prepare disposable authenticated sessions and diagnostics
         if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
         run: |
           source .stack/app.env
-          "$RUNNER_TEMP/fx-venv/bin/python" tests/e2e/prepare_desktop_sessions.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+      - name: Authenticated desktop browser acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
+        env:
+          FX_DESKTOP_MODE: auth
+        run: |
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
       - name: Existing functional E2E suite (reset only disposable stack)
         if: ${{ !cancelled() && steps.stack.outcome == 'success' }}

@@ -16,7 +16,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={organizationJsonLd(config)} />
-      <DesktopPortal hero={h.hero} articles={[...news.trading,...news.broker]} showHero={v.hero} showNews={v.todays_updates} partners={v.social_cards?h.social_cards:undefined} daily={v.daily_tools?{cards:h.daily_tools.cards.filter(c=>c.key==="banner"?config.flags.banner_prompts:c.key==="video"?config.flags.video_scripts:true)}:undefined} flags={config.flags}/>
+      <DesktopPortal now={Date.now()} hero={h.hero} articles={[...news.trading,...news.broker]} showHero={v.hero} showNews={v.todays_updates} partners={v.social_cards?h.social_cards:undefined} daily={v.daily_tools?{cards:h.daily_tools.cards.filter(c=>c.key==="banner"?config.flags.banner_prompts:c.key==="video"?config.flags.video_scripts:true)}:undefined} flags={config.flags}/>
       <div className="fx-home-extras">{v.news_bar&&<NewsBar data={h.news_bar}/>}{v.categories&&<CategoryCards categories={config.categories}/>}</div>
       <div className="fx-legacy-home">
       {v.hero && <Hero data={h.hero} />}
