@@ -227,7 +227,7 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "priority", label: "Priority (0–100)", type: "number", default: 50 }, { name: "refresh_minutes", label: "Refresh every (minutes, ≥2)", type: "number", default: 15 },
       { name: "collection_permitted", label: "I confirm automated collection is permitted for this source", type: "boolean" },
       { name: "enabled", label: "Enabled", type: "boolean" }, { name: "trusted", label: "Trusted source", type: "boolean" },
-      { name: "auto_publish", label: "Auto-publish (trusted sources only; high-risk items still go to review)", type: "boolean" },
+      { name: "auto_publish", label: "Auto-publish (trusted non-regulator sources only; high-risk and regulator items require review)", type: "boolean" },
     ],
     list: [{ name: "name", label: "Name" }, { name: "source_type", label: "Type", kind: "badge" }, { name: "enabled", label: "On", kind: "bool" }, { name: "trusted", label: "Trusted", kind: "bool" },
       { name: "last_success_at", label: "Last success", kind: "date" }, { name: "error_count", label: "Errors" }, { name: "articles_collected", label: "Collected" }],

@@ -21,9 +21,12 @@ export async function runSourceNowAction(sourceId: string): Promise<AdminState> 
   const db = createSupabaseAdmin();
   if (!db) return { error: "Service role not configured" };
   const settings = await loadPipelineSettings(db);
-  const { data } = await db.rpc("claim_due_sources", { p_limit: 1, p_lock_seconds: 120, p_source: sourceId });
+  const { data:configured,error:lookup } = await db.from("news_sources").select("collection_permitted").eq("id",sourceId).maybeSingle();
+  if(lookup||!configured) return {error:"Source could not be loaded."};
+  if(!configured.collection_permitted) return {error:"Confirm documented collection permission before running this source."};
+  const { data,error:claimError } = await db.rpc("claim_due_sources", { p_limit: 1, p_lock_seconds: 120, p_source: sourceId });
   const src = (data ?? [])[0];
-  if (!src) return { error: "Source is locked by a running job. Try again shortly." };
+  if (claimError||!src) return { error: "Source is unavailable, not permitted or locked by a running job." };
   const r = await ingestSource(db, src, settings, "manual");
   await audit("run_source", "news_sources", sourceId, { status: r.status, inserted: r.inserted });
   revalidatePath(`/admin/r/sources/${sourceId}`);
