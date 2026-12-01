@@ -184,11 +184,14 @@ export async function setCollectionAction(savedId: string, collectionId: string 
   revalidatePath("/dashboard/saved");
 }
 
-export async function toggleBrokerNotifyAction(brokerId: string, notify: boolean) {
+export async function toggleBrokerNotifyAction(brokerId: string, notify: boolean):Promise<ActionState> {
   const viewer = await requireUser();
+  if(!z.string().uuid().safeParse(brokerId).success || typeof notify!=="boolean") return {error:"Invalid notification preference."};
   const supabase = await createSupabaseServer();
-  await supabase.from("favourite_brokers").update({ notify }).eq("user_id", viewer.id).eq("broker_id", brokerId);
+  const {data,error}=await supabase.from("favourite_brokers").update({ notify }).eq("user_id", viewer.id).eq("broker_id", brokerId).select("broker_id").maybeSingle();
+  if(error||!data)return {error:"Could not update broker notifications."};
   revalidatePath("/dashboard/brokers");
+  return {ok:true};
 }
 
 export async function deleteGenerationAction(id: string): Promise<ActionState> {

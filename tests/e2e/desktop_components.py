@@ -597,6 +597,25 @@ with sync_playwright() as p:
             finally:
                 sql("update profiles set status='active' where id='"+member_id+"'")
             passed("direct REST RLS ownership, pending visibility, moderation refusal, duplicate, feature flag, retired and suspended eligibility")
+            # Verify the member-facing management page, not only its REST boundary.
+            ui_broker=sql("select id from brokers where slug='phase2-fixture-04'")
+            assert m.request.post(follow_url,data={"broker_id":ui_broker,"notify":True},headers=headers).status==200
+            m.goto(BASE+"/dashboard/brokers")
+            row=m.locator("li").filter(has_text="Phase2 Fixture 04")
+            expect(row.get_by_role("button",name="Turn off notifications")).to_be_visible()
+            row.get_by_role("button",name="Turn off notifications").click()
+            expect(row.get_by_role("button",name="Turn on notifications")).to_be_visible(timeout=15000)
+            assert sql("select notify::text from favourite_brokers where broker_id='"+ui_broker+"' and user_id='"+member_id+"'")=="false"
+            expect(m.locator('a[href="/brokers/atlas-fx"]')).to_have_count(0)
+            sql("update brokers set status='archived' where id='"+ui_broker+"'")
+            m.goto(BASE+"/dashboard/brokers")
+            retired=m.locator("li").filter(has_text="Unavailable broker")
+            expect(retired).to_have_count(1)
+            expect(retired.get_by_role("button",name="Turn on notifications")).to_have_count(0)
+            retired.get_by_role("button",name="Following",exact=True).click()
+            expect(retired).to_have_count(0,timeout=15000)
+            assert sql("select count(*) from favourite_brokers where broker_id='"+ui_broker+"' and user_id='"+member_id+"'")=="0"
+            passed("member dashboard notification preference and retired broker removal through UI")
         finally:
             sql("update feature_flags set enabled="+("true" if old_review_flag=="true" else "false")+" where key='user_reviews'")
 
