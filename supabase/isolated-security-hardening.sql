@@ -26,4 +26,8 @@ do $hardening$ declare f record; begin
   execute format('revoke execute on function %s from public,anon,authenticated',f.signature);
  end loop;
 end $hardening$;
+-- pg_trgm is relocatable; existing indexes retain their operator class OIDs.
+-- No application SQL routines call its functions by unqualified name.
+create schema if not exists extensions;
+alter extension pg_trgm set schema extensions;
 commit;
