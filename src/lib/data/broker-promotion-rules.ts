@@ -5,6 +5,10 @@ export type PromotionEvidence = {
   ends_at: string | null;
   source_url: string | null;
   terms_url: string | null;
+  legal_entity?: string | null;
+  eligible_regions?: string | null;
+  public_listing_permitted?: boolean;
+  checked_at?: string | null;
 };
 
 export function isHttpsEvidence(url: string | null): boolean {
@@ -20,10 +24,17 @@ export function isHttpsEvidence(url: string | null): boolean {
 
 /** Only explicitly verified, dated offers with both evidence and terms are
  * eligible for the current-offers display. Missing expiry is not perpetual. */
-export function isCurrentPromotion(p: PromotionEvidence, now = Date.now()): boolean {
-  if (p.status !== undefined && p.status !== "active") return false;
+export function hasPromotionEvidence(p: PromotionEvidence, now = Date.now()): boolean {
+  if(p.public_listing_permitted!==true||!p.legal_entity?.trim()||!p.eligible_regions?.trim()||!p.checked_at)return false;
+  const checked=Date.parse(p.checked_at);
+  if(!Number.isFinite(checked)||checked>now)return false;
   if (!p.is_verified || !isHttpsEvidence(p.source_url) || !isHttpsEvidence(p.terms_url)) return false;
   if (!p.starts_at || !p.ends_at) return false;
   const starts = Date.parse(p.starts_at), ends = Date.parse(p.ends_at);
-  return Number.isFinite(starts) && Number.isFinite(ends) && starts <= now && now < ends;
+  return Number.isFinite(starts) && Number.isFinite(ends) && starts<ends;
+}
+export function isCurrentPromotion(p: PromotionEvidence, now = Date.now()): boolean {
+  if (p.status !== undefined && p.status !== "active") return false;
+  if(!hasPromotionEvidence(p,now))return false;
+  return Date.parse(p.starts_at!)<=now && now<Date.parse(p.ends_at!);
 }
