@@ -20,6 +20,9 @@ records=[
     ("swissquote","Swissquote","Swissquote Capital Markets Limited","422/22","93739/"),
     ("plus500","Plus500","Plus500CY Ltd","250/14","40631/"),
     ("capital-com","Capital.com","Capital Com SV Investments Ltd","319/17","42294/"),
+    ("admirals","Admirals","Admirals Europe Ltd (ex Admiral Markets Cyprus Ltd)","201/13","37716"),
+    ("hfm","HFM","HF Markets (Europe) Ltd","183/12","37662/"),
+    ("fxopen","FXOpen","FXOpen EU Ltd","194/13","37576/"),
 ]
 for slug,brand,_,_,_ in records:
     assert sql(f"select count(*) from brokers where slug='{slug}'")=="0"

@@ -17,7 +17,7 @@ export default async function IBProgramsPage({searchParams}:{searchParams:Promis
  const kind=str(sp,"kind",20);
  const db=createSupabasePublic();
  const [brokers,result]=await Promise.all([listBrokers(),db ? db.from("ib_programs").select("id,broker_id,program_kind,title,description,official_url,commission_basis,region_note,source_checked_at").eq("active",true).order("title").limit(500) : Promise.resolve({data:[]})]);
- const directory=db ? await db.from("ib_directory_profiles").select("display_name,region,bio").eq("status","approved").order("display_name").limit(100) : {data:[]};
+ const directory=db ? await db.from("ib_directory_public").select("display_name,region,bio").order("display_name").limit(100) : {data:[]};
  const names=new Map(brokers.filter(b=>!b.is_sample).map(b=>[b.id,b]));
  const rows=((result.data??[]) as Program[]).filter(p=>names.has(p.broker_id));
  const filtered=rows.filter(p=>(!kind || p.program_kind===kind)&&(!q || (p.title+" "+names.get(p.broker_id)?.name).toLowerCase().includes(q)));

@@ -131,6 +131,10 @@ def run_ib(browser):
         g.goto(BASE+"/ib-directory")
         expect(g.get_by_role("heading",name="Private IB Workflow Fixture")).to_be_visible()
         expect(g.get_by_text("Private fixture partnership enquiry",exact=True)).to_have_count(0)
+        g.goto(BASE+"/ib-programs")
+        expect(g.get_by_role("heading",name="Private IB Workflow Fixture",exact=True)).to_be_visible()
+        expect(g.get_by_text("Private fixture partnership enquiry",exact=True)).to_have_count(0)
+        g.goto(BASE+"/ib-directory")
         # Approved display fields may be public; private identifiers and evidence are not.
         sql("begin;set local role anon;do $privacy$ begin perform user_id from public.ib_directory_profiles;raise exception 'Anonymous private identifier read succeeded';exception when insufficient_privilege then null;end; $privacy$; rollback;")
         rows=sql(f"begin;set local role authenticated;select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000009',true);select count(*) from public.ib_directory_profiles where user_id='{uid}';rollback;").splitlines()
