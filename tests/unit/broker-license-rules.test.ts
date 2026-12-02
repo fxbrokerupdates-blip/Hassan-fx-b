@@ -24,3 +24,8 @@ describe("recorded license evidence", () => {
     expect(recordedLicenseStatus({...valid,status:"expired"},now)).toBe("Recorded expired");
   });
 });
+
+it("never treats a pre-migration legacy verified record without an entity as checked",()=>{
+ const legacy={status:"verified",regulator:"FCA",license_number:"123456",jurisdiction:"GB",verification_url:"https://register.fca.org.uk/",verified_at:"2026-11-25T00:00:00Z"};
+ expect(hasRecordedLicenseCheck(legacy,Date.parse("2026-12-02T00:00:00Z"))).toBe(false);
+});

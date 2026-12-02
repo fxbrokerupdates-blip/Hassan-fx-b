@@ -57,7 +57,9 @@ export const getBroker = cache(async (slug: string): Promise<BrokerDetail | null
 export const listVerifiedLicenseRecords = cache(async (): Promise<{broker_id:string;regulator:string;legal_entity:string|null;jurisdiction:string|null;license_number:string|null;verified_at:string|null;verification_url:string}[]> => {
   const db = createSupabasePublic();
   if (!db) return [];
-  const { data } = await db.from("broker_regulations").select("broker_id,regulator,legal_entity,jurisdiction,license_number,verified_at,status,verification_url").eq("status","verified").not("verified_at","is",null).limit(1000);
+  const { data } = await db.from("broker_regulations").select("*").eq("status","verified").not("verified_at","is",null).limit(1000);
+  // Legacy production schema may not have legal_entity yet. Retain fail-closed
+  // evidence semantics while the additive migration is pending.
   return (data ?? []).filter(r => hasRecordedLicenseCheck(r));
 });
 

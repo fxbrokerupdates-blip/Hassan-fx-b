@@ -3,7 +3,7 @@ begin;
 create schema if not exists fx_news_private;
 \ir ../../supabase/official-news-worker.sql
 do $$
-declare sid uuid; denied uuid; dt text; item text; payload text; stats jsonb; rejected boolean;
+declare sid uuid; denied uuid; ecb_id uuid; dt text; item text; payload text; stats jsonb; rejected boolean;
 begin
  insert into public.news_sources(name,feed_url,source_type,news_type,enabled,collection_permitted,trusted,auto_publish)
  values('Isolated official RSS fixture','https://www.federalreserve.gov/feeds/press_monetary.xml','central_bank','trading',true,true,true,true) returning id into sid;
@@ -28,6 +28,11 @@ begin
  rejected:=false;
  begin perform fx_news_private.ingest_rss(denied,payload);exception when others then rejected:=true;end;
  if not rejected then raise exception 'Source permission bypass';end if;
+ insert into public.news_sources(name,feed_url,source_type,news_type,enabled,collection_permitted)
+ values('Isolated ECB RDF fixture','https://www.ecb.europa.eu/rss/statpress.html','institution','trading',true,true) returning id into ecb_id;
+ payload:='<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Isolated ECB RDF</title></channel><item><title>Isolated ECB statistical release</title><link>https://www.ecb.europa.eu/fixture/phase4-rdf</link><dc:date>'||dt||'</dc:date></item></rdf:RDF>';
+ stats:=fx_news_private.ingest_rss(ecb_id,payload);
+ if (stats->>'inserted')::int<>1 then raise exception 'Existing RDF feed support regressed: %',stats;end if;
  if has_function_privilege('anon','fx_news_private.ingest_rss(uuid,text)','EXECUTE') or has_function_privilege('authenticated','fx_news_private.refresh()','EXECUTE') then raise exception 'Private worker execution exposed';end if;
 end $$;
 rollback;
