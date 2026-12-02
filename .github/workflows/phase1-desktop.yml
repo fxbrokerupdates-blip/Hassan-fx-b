@@ -106,6 +106,9 @@ jobs:
         run: |
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+      - name: Isolated notification delivery acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: psql -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f tests/db/notification_delivery.sql
       - name: Focused independent member, IB and recovery workflows
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
