@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { createPortal } from "react-dom";
+import { useMobileDrawer } from "@/components/layout/use-mobile-drawer";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Bell, ChevronDown, LayoutDashboard, LogOut, Menu, Search, Shield, User, X } from "lucide-react";
@@ -19,6 +21,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const { dialogRef, triggerRef } = useMobileDrawer(open, setOpen);
   const [menu, setMenu] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -160,7 +163,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
             </div>
           )}
 
-          <button type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}
+          <button ref={triggerRef} type="button" aria-label="Open menu" aria-expanded={open} aria-controls="public-mobile-menu" onClick={() => setOpen(true)}
             className="grid size-[34px] place-items-center rounded-lg text-white lg:hidden">
             <Menu className="size-6" />
           </button>
@@ -188,13 +191,13 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
       )}
 
       {/* Mobile drawer */}
-      {open && (
-        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <button aria-label="Close menu" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
+      {open && createPortal(
+        <div ref={dialogRef} id="public-mobile-menu" className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <button tabIndex={-1} aria-label="Dismiss menu backdrop" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col overflow-y-auto border-l border-gold-500/40 bg-navy-900 p-5">
             <div className="mb-4 flex items-center justify-between">
               <span className="font-display font-bold text-gold-400">Menu</span>
-              <button aria-label="Close menu" onClick={() => setOpen(false)} className="p-1"><X className="size-6" /></button>
+              <button type="button" data-drawer-initial-focus aria-label="Close menu" onClick={() => setOpen(false)} className="grid min-h-11 min-w-11 place-items-center"><X className="size-6" /></button>
             </div>
             <form onSubmit={onSearch} className="mb-4 flex gap-2">
               <input name="q" placeholder="Search…" className="input" aria-label="Search news" />
@@ -202,10 +205,10 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
             <nav aria-label="Mobile" className="flex flex-col">
               {top.map((item) => (
                 <div key={item.id} className="border-b border-white/10 py-1">
-                  <Link href={item.href} onClick={navigate}
+                  <Link href={item.href} onClick={navigate} aria-current={pathname === item.href ? "page" : undefined}
                     className={cn("block py-2 font-condensed text-lg", isActive(item.href) ? "text-gold-400" : "text-white")}>{item.label}</Link>
                   {children(item.id).map((k) => (
-                    <Link key={k.id} href={k.href} onClick={navigate} className="block py-1.5 pl-4 text-[15px] text-white/75">{k.label}</Link>
+                    <Link key={k.id} href={k.href} onClick={navigate} aria-current={pathname === k.href ? "page" : undefined} className="block min-h-11 py-3 pl-4 text-[15px] text-white/75">{k.label}</Link>
                   ))}
                 </div>
               ))}
@@ -217,7 +220,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
               </div>
             )}
           </div>
-        </div>
+        </div>, document.body
       )}
     </header>
   );

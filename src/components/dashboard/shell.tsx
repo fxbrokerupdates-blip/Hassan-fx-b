@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { createPortal } from "react-dom";
+import { useMobileDrawer } from "@/components/layout/use-mobile-drawer";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import {
@@ -52,6 +54,7 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
   children: React.ReactNode; variant?: "member" | "admin"; topLinks?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const { dialogRef, triggerRef } = useMobileDrawer(open, setOpen);
   const profileRef = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
   useEffect(() => {
@@ -85,7 +88,7 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
 
       <div className="min-w-0">
         <header className="fx-terminal-topbar sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-white/10 bg-navy-900/95 px-4 backdrop-blur lg:px-8">
-          <button className="lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu className="size-6" /></button>
+          <button ref={triggerRef} type="button" className="grid min-h-11 min-w-11 place-items-center lg:hidden" aria-label="Open menu" aria-expanded={open} aria-controls="member-mobile-menu" onClick={() => setOpen(true)}><Menu className="size-6" /></button>
           <h1 className="fx-terminal-top-title truncate font-display text-lg font-bold">{title}</h1><form action="/search" className="fx-terminal-global-search" role="search"><Search size={17}/><input name="q" maxLength={120} aria-label="Search website" placeholder="Search brokers, news, markets, tools…"/><button type="submit">Search</button></form><div className="fx-terminal-top-links">{allowSaved&&<Link href="/dashboard/saved" aria-label="Saved content"><Bookmark size={19}/></Link>}{allowNotifications&&<Link href="/dashboard/notifications" aria-label="Notifications"><Bell size={19}/>{unread>0&&<span>{Math.min(unread,99)}</span>}</Link>}</div>
           <div className="ml-auto flex items-center gap-3">
             {topLinks}
@@ -105,8 +108,9 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
         <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/10 bg-navy-900/98 pb-[env(safe-area-inset-bottom)] lg:hidden">
           {bottom.map((it) => {
             const Icon = ICONS[it.icon] ?? FileText;
+            const active = pathname === it.href || (it.href !== "/dashboard" && pathname.startsWith(it.href + "/"));
             return (
-              <Link key={it.href} href={it.href} className="flex flex-col items-center gap-0.5 py-2 text-[11px] text-white/80 hover:text-gold-400">
+              <Link key={it.href} href={it.href} aria-current={active ? "page" : undefined} className={cn("flex min-h-12 flex-col items-center justify-center gap-0.5 py-2 text-[11px]", active ? "font-semibold text-gold-400" : "text-white/80 hover:text-gold-400")}>
                 <Icon className="size-5" />{it.label}
               </Link>
             );
@@ -114,17 +118,18 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
         </nav>
       )}
 
-      {open && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
-          <button aria-label="Close menu" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
+      {open && createPortal(
+        <div ref={dialogRef} id="member-mobile-menu" className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Member menu">
+          <button tabIndex={-1} aria-label="Dismiss menu backdrop" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
           <div className="absolute left-0 top-0 h-full w-[82%] max-w-xs overflow-y-auto bg-navy-900 p-4">
-            <div className="mb-4 flex items-center justify-between"><Logo /><button onClick={() => setOpen(false)} aria-label="Close"><X className="size-6" /></button></div>
+            <div className="mb-4 flex items-center justify-between"><Logo className="min-w-0 shrink" /><button type="button" data-drawer-initial-focus className="grid min-h-11 min-w-11 shrink-0 place-items-center" onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-6" /></button></div>
+            <form action="/search" role="search" className="mb-4 flex gap-2"><input name="q" aria-label="Search website" className="input min-w-0 flex-1" placeholder="Search…" maxLength={120} required/><button type="submit" className="btn-gold px-3" aria-label="Submit search"><Search className="size-5"/></button></form>
             <Suspense><Nav items={items} onNavigate={() => setOpen(false)} /></Suspense>
             <form action="/auth/signout" method="post" className="mt-4 border-t border-white/10 pt-3">
               <button className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-white/85"><LogOut className="size-[18px]" />Logout</button>
             </form>
           </div>
-        </div>
+        </div>, document.body
       )}
     </div>
   );
