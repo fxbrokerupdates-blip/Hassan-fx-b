@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Activity, BarChart3, Building2, Calculator, CalendarDays, ChartNoAxesCombined, Globe2, Users } from "lucide-react";
 import {DesktopPortal} from "@/components/home/desktop-portal";
+import {MobileMarketSummary} from "@/components/home/mobile-market-summary";
 import { CategoryCards, DailyTools, Hero, NewsBar, SocialCards, UpdatesPanel } from "@/components/home/sections";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { getSiteConfig } from "@/lib/data/site";
@@ -22,6 +23,7 @@ export default async function HomePage() {
       <DesktopPortal now={Date.now()} hero={h.hero} articles={[...news.trading,...news.broker]} showHero={v.hero} showNews={v.todays_updates} updates={h.todays_updates} partners={v.social_cards?h.social_cards:undefined} daily={v.daily_tools?{cards:h.daily_tools.cards.filter(c=>c.key==="banner"?config.flags.banner_prompts:c.key==="video"?config.flags.video_scripts:true)}:undefined} newsBar={v.news_bar?h.news_bar:undefined} categories={v.categories?config.categories:undefined} flags={config.flags}/>
       <div className="fx-legacy-home">
       {v.hero && <Hero data={h.hero} />}
+      <MobileMarketSummary/>
       <section className="container-site mt-4 fx-mobile-market-tools" aria-label="Market tools"><div className="fx-section-heading"><h2>Market tools</h2><Link href="/free-tools">All tools →</Link></div><div className="fx-market-grid">{[{href:"/market-quotes",title:"Market Quotes",desc:"Forex, gold & crypto",Icon:Activity},{href:"/economic-calendar",title:"Economic Calendar",desc:"Upcoming releases",Icon:CalendarDays},{href:"/currency-strength",title:"Currency Strength",desc:"FX heatmap",Icon:ChartNoAxesCombined},{href:"/market-sentiment",title:"Market Sentiment",desc:"COT positioning",Icon:BarChart3},{href:"/market-intelligence",title:"Market Intelligence",desc:"Macro & central banks",Icon:Globe2},{href:"/trading-calculators",title:"Calculators",desc:"Risk & position size",Icon:Calculator},{href:"/brokers",title:"Broker Directory",desc:"Compare brokers",Icon:Building2},{href:"/ib-programs",title:"IB Intelligence",desc:"Partnership programs",Icon:Users}].map(({href,title,desc,Icon})=><Link key={href} href={href} className="fx-market-card"><span className="fx-mobile-tool-icon"><Icon size={20} aria-hidden="true"/></span><span className="min-w-0"><strong>{title}</strong><small>{desc}</small></span><span aria-hidden="true" className="fx-arrow">›</span></Link>)}</div></section>
       {v.news_bar && <NewsBar data={h.news_bar} />}
       {v.todays_updates && (

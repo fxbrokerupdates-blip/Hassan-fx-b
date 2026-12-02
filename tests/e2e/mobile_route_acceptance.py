@@ -68,6 +68,12 @@ with sync_playwright() as p:
                     assert dimensions["content"] <= width + 1, f"Horizontal overflow {dimensions}"
                     assert not errors, errors
                     if path == "/":
+                        summary = page.get_by_role("region", name="Mobile market summary")
+                        expect(summary.get_by_text("Historical snapshot", exact=False)).to_be_visible()
+                        expect(summary.get_by_role("link").filter(has_text="EUR/USD")).to_contain_text("1.10550")
+                        brokers = page.get_by_role("region", name="Mobile broker research")
+                        expect(brokers.get_by_role("link", name="Compare brokers", exact=True)).to_be_visible()
+                        expect(brokers.get_by_text("Research listings, not rankings or endorsements.")).to_be_visible()
                         tools = page.get_by_role("region", name="Market tools")
                         expect(tools.get_by_role("link")).to_have_count(9)
                         expect(tools.get_by_role("link", name="Market Quotes Forex, gold & crypto")).to_be_visible()

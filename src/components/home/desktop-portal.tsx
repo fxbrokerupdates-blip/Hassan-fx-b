@@ -5,25 +5,22 @@ import {CategoryCards,DesktopPartnerCards,NewsBar} from "@/components/home/secti
 import {NamedIcon} from "@/components/ui/icon";
 import {MarketTerminal} from "@/components/dashboard/market-terminal";
 import {createSupabasePublic} from "@/lib/supabase/server";
-import {listBrokers,listVerifiedLicenseRecords} from "@/lib/data/brokers";
-import {rateSnapshots,crossRate,crossChange,cotSnapshots,positioning,type Rate,type Cot} from "@/lib/data/market-metrics";
+import {homeMarketData} from "@/lib/data/home-market";
+import {cotSnapshots,positioning,type Cot} from "@/lib/data/market-metrics";
 import {events} from "@/lib/data/economic-events";
 import type {Article,Category} from "@/types/db";
 import type {HomepageContent} from "@/lib/defaults";
-const pairs=[["EUR","USD"],["GBP","USD"],["USD","JPY"],["AUD","USD"],["USD","CAD"],["USD","CHF"],["NZD","USD"]];
 const signed=(v:number|null)=>v===null?"—":(v>=0?"+":"")+v.toFixed(2)+"%";
 const trend=(v:number|null)=>v===null?"":v>=0?"fx-up":"fx-down";
 const fmt=(v:number|null,d=5)=>v===null?"—":v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 function PanelTitle({title,href,Icon}:{title:string;href:string;Icon:typeof Newspaper}){return <div className="fx-pro-title"><Icon size={18}/><h2>{title}</h2><Link href={href}>View all <ArrowRight size={12}/></Link></div>}
 export async function DesktopPortal({now,hero,articles,showHero,showNews,updates,partners,daily,newsBar,categories,flags={}}:{now:number;hero:HomepageContent["hero"];articles:Article[];showHero:boolean;showNews:boolean;updates:HomepageContent["todays_updates"];partners?:HomepageContent["social_cards"];daily?:HomepageContent["daily_tools"];newsBar?:HomepageContent["news_bar"];categories?:Category[];flags?:Record<string,boolean>}){
 const db=createSupabasePublic();
-const [rateResult,cotResult,allBrokers,licenses]=await Promise.all([
-db?db.from("fx_reference_rates").select("currency,period,units_per_eur").in("currency",["AUD","CAD","CHF","GBP","JPY","NZD","USD"]).order("period",{ascending:false}).limit(350):Promise.resolve({data:[]}),
-db?db.from("cot_currency_positions").select("currency,period,open_interest,asset_long,asset_short,leveraged_long,leveraged_short").order("period",{ascending:false}).limit(100):Promise.resolve({data:[]}),
-listBrokers(),listVerifiedLicenseRecords()]);
-const snapshots=rateSnapshots((rateResult.data??[]) as Rate[]);const [current,previous]=snapshots;
-const rates=pairs.map(([base,quote])=>({symbol:base+"/"+quote,value:current?crossRate(current,base,quote):null,change:current&&previous?crossChange(current,previous,base,quote):null,digits:quote==="JPY"?3:5}));
-const brokers=allBrokers.filter(b=>!b.is_sample);const checked=new Set(licenses.map(r=>r.broker_id));const selected=brokers.filter(b=>checked.has(b.id)).sort((a,b)=>Number(b.is_featured)-Number(a.is_featured)||a.name.localeCompare(b.name)).slice(0,5);
+const [{snapshots,current,rates,brokers,checked,licenses},cotResult]=await Promise.all([
+homeMarketData(),
+db?db.from("cot_currency_positions").select("currency,period,open_interest,asset_long,asset_short,leveraged_long,leveraged_short").order("period",{ascending:false}).limit(100):Promise.resolve({data:[]})
+]);
+const selected=brokers.filter(b=>checked.has(b.id)).sort((a,b)=>Number(b.is_featured)-Number(a.is_featured)||a.name.localeCompare(b.name)).slice(0,5);
 const cot=cotSnapshots((cotResult.data??[]) as Cot[])[0];
 const upcoming=events.filter(e=>e.utc?Date.parse(e.utc)>=now:e.date>=new Date(now).toISOString().slice(0,10)).slice(0,5);
 const news=[...new Map(articles.filter(a=>!a.is_sample).map(a=>[a.id,a])).values()].sort((a,b)=>(b.original_published_at??b.published_at??"").localeCompare(a.original_published_at??a.published_at??""));
