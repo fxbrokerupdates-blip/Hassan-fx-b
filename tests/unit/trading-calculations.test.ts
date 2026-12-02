@@ -8,3 +8,4 @@ describe("linear trading calculations",()=>{
  it("rounds down and preserves tiny lot increments",()=>{expect(calc({balance:"999"}).size).toBeCloseTo(.01);expect(calc({balance:"1"}).size).toBe(0);expect(floorLots(1e-14,1e-12)).toBe(0);expect(floorLots(1,1e-20)).toBeNull();});
  it("invalid input",()=>{expect(calc({stop:"1.12"}).size).toBeNull();expect(calc({risk:"101"}).riskCash).toBeNull();expect(calc({conversion:""}).size).toBeNull();expect(calc({target:"1.09"}).pnl).toBeNull();});
 });
+it("does not round an exact decimal budget up or down at a lot boundary",()=>{expect(calc().size).toBe(.02);expect(calc({balance:"999.999999999999"}).size).toBe(.01);expect(calc({balance:"1000.000000000001"}).size).toBe(.02);});
