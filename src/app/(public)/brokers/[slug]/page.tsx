@@ -29,8 +29,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const d = await getBroker(slug);
-  if (!d) return { title: "Broker not found" };
-  return pageMetadata({ title: `${d.broker.name} — Broker Profile, News & Review`, description: d.broker.short_description ?? undefined,
+  if (!d) return { title: "Broker not found",robots:{index:false,follow:false} };
+  return pageMetadata({ title: `${d.broker.name} — Broker Profile, News & Review`, description: d.broker.short_description ?? `Research ${d.broker.name}: broker profile, recorded source checks, news and available reviews.`,
     path: `/brokers/${slug}`, image: d.broker.logo_url, noindex: d.broker.is_sample });
 }
 

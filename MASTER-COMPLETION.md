@@ -13,7 +13,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 7 | User Accounts & Member Dashboard | 6 | 1 | In progress |
 | 8 | Admin & Super Admin | 8 | 1 | In progress |
 | 9 | Notifications | 4 | 1 | In progress |
-| 10 | SEO & Website Growth | 6 | 0 | Not started in this program |
+| 10 | SEO & Website Growth | 6 | 0 | In progress |
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
@@ -351,3 +351,8 @@ Recovered original Phase 8 sequence: admin dashboard, broker management, news/ar
 **9.4 Complete — notification preferences/history.** Exact functional job 143210355259 verifies persisted notification preferences, actual manual in-app delivery, populated member notification page, read and mark-all-read backed by real DB rows. Prior exact desktop component member navigation and broker-specific notification preference workflow passed. Email and push delivery, broker news/economic-event alert automation remain separately open; no provider claim. No new runtime implementation required for these already completed requirements.
 
 Run 46807872819 exact desktop terminal failure limited to independent IB lifecycle; all remaining mandatory steps succeeded, screenshot artifact 15569084287. User requested independent closure where tested implementations are unchanged; complete release regression still mandatory. 8.5 and 9.4 accepted, Phase 8 1/8, Phase 9 1/4. **Overall 18/82, remaining 64.** Current IB correction ab50078 run 46808990989 active; this evidence-only tracker update does not touch CI push path filters or cancel the run. No production change.
+
+
+## Phase 10 focused candidate (prepared during active IB run)
+
+Actual defects corrected: static sitemap fabricated current last-modified values; canonicalized copies appeared in both sitemaps; Google News location was not XML-escaped; absolute external article/logo URLs were incorrectly concatenated with site origin in JSON-LD; social Twitter images were omitted; auth route metadata and preview crawl policy were incomplete. Add pure URL/indexing/XML helpers and five unit cases, canonical filtering and explicit future cutoff, surface data-query failures, safe social/structured URLs, broker missing profile noindex and description fallback, auth noindex, preview X-Robots-Tag/robots deny. Retain existing cached sitemap design (current catalog within configured caps; larger PostgREST pagination remains separate). Add explicit isolated pre-build synthetic article fixtures and independent actual HTTP/XML + browser canonical/social/JSON-LD/noindex/robots acceptance; no production data or external search index changes. Current IB run remains active; staged only until terminal. No additional checkpoint certified yet. Overall 18/82.

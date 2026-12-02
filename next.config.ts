@@ -8,7 +8,9 @@ const supabaseHost = (() => {
   }
 })();
 
+const nonIndexableDeployment=process.env.VERCEL_ENV!==undefined&&process.env.VERCEL_ENV!=="production";
 const securityHeaders = [
+  ...(nonIndexableDeployment?[{key:"X-Robots-Tag",value:"noindex, nofollow"}]:[]),
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
