@@ -22,7 +22,7 @@ export interface BrokerDetail {
   unavailable?: {regulations:boolean;promotions:boolean;reviews:boolean;sources:boolean};
   sources: { label: string; url: string; source_kind: string; checked_at: string }[];
   regulations: { id: string; regulator: string; legal_entity: string | null; license_number: string | null; jurisdiction: string | null; status: string; verification_url: string; verified_at: string | null }[];
-  promotions: { id: string; title: string; description: string | null; terms_url: string | null; source_url: string | null; starts_at: string | null; ends_at: string | null; is_verified: boolean }[];
+  promotions: { id: string; title: string; description: string | null; terms_url: string | null; source_url: string | null; starts_at: string | null; ends_at: string | null; is_verified: boolean; legal_entity?:string|null; eligible_regions?:string|null; public_listing_permitted?:boolean; checked_at?:string|null }[];
   reviews: { id: string; review_type: "editorial" | "user" | "sponsored"; rating: number | null; title: string; body: string; created_at: string }[];
 }
 
