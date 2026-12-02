@@ -50,7 +50,7 @@ export async function saveResourceAction(key: string, id: string | null, _: Save
   if (resource.table === "news_articles") {
     if (!values.reading_minutes) values.reading_minutes = readingMinutes(`${values.summary ?? ""} ${values.content ?? ""}`);
     if (isNew) values.author_id = viewer.id;
-    if (values.status === "scheduled" && !values.scheduled_at) return { error: "Choose a schedule time.", errors: { scheduled_at: "Required when scheduling" } };
+    if (values.status === "scheduled" && (!values.scheduled_at || !Number.isFinite(Date.parse(String(values.scheduled_at))) || Date.parse(String(values.scheduled_at)) <= Date.now())) return { error: "Choose a future schedule time (UTC).", errors: { scheduled_at: "A future UTC time is required when scheduling" } };
   }
   if ((resource.table === "banner_prompts" || resource.table === "video_scripts") && isNew) values.created_by = viewer.id;
   if (resource.table === "navigation_items" && values.parent_id === id) return { error: "An item cannot be its own parent." };
@@ -64,8 +64,8 @@ export async function saveResourceAction(key: string, id: string | null, _: Save
   } else {
     const { data: prev } = await supabase.from(resource.table).select("*").eq(pk, id).maybeSingle();
     before = prev;
-    const { error } = await supabase.from(resource.table).update(values).eq(pk, id);
-    if (error) return { error: friendly(error) };
+    const { data: changed, error } = await supabase.from(resource.table).update(values).eq(pk, id).select(pk).maybeSingle();
+    if (error || !changed) return { error: error ? friendly(error) : "Record was not updated." };
   }
 
   if (resource.table === "news_articles" && savedId) {

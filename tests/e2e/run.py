@@ -1,4 +1,5 @@
 import re, subprocess, time, json, sys, os
+from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright, expect
 
 BASE = "http://localhost:3100"
@@ -200,6 +201,18 @@ with sync_playwright() as p:
     page.goto(f"{BASE}/admin/homepage"); page.locator("button:has-text('Save section')").first.click(); page.wait_for_timeout(1200)
     check("homepage section save works", page.locator("text=Section saved").count() > 0)
 
+    # Schedule an article through the real CMS, verify it is not public early.
+    page.goto(f"{BASE}/admin/r/news/new?news_type=broker")
+    page.fill("#f-title", "E2E scheduled editorial fixture")
+    page.fill("#f-summary", "Disposable scheduled publication acceptance.")
+    page.select_option("#f-status", "scheduled")
+    page.fill("#f-scheduled_at", (datetime.now(timezone.utc)+timedelta(days=1)).strftime("%Y-%m-%dT%H:%M"))
+    page.click("form button[type=submit]:has-text('Save'), form button:text-is('Save')")
+    page.wait_for_url(re.compile(r"saved=1"),timeout=15000)
+    check("CMS schedules future article",sql("select status from news_articles where slug='e2e-scheduled-editorial-fixture'")=="scheduled")
+    guest=browser.new_context()
+    check("scheduled article hidden from guest",guest.request.get(BASE+"/news/e2e-scheduled-editorial-fixture").status==404)
+    sql("update news_articles set scheduled_at=now()-interval '1 minute' where slug='e2e-scheduled-editorial-fixture'")
     # jobs via cron endpoint
     rr = page.request.get(f"{BASE}/api/cron/run")
     check("cron endpoint rejects without secret", rr.status == 401)
@@ -207,6 +220,9 @@ with sync_playwright() as p:
     rr = page.request.get(f"{BASE}/api/cron/run", headers={"Authorization": "Bearer local-cron-secret-0123456789abcdef"})
     body = rr.json(); keys = [x["key"] for x in body.get("ran", [])]
     check("cron runs due jobs", rr.status == 200 and "analytics_rollup" in keys, json.dumps(body)[:300])
+    check("scheduled article published by actual cron",sql("select status from news_articles where slug='e2e-scheduled-editorial-fixture'")=="published")
+    check("scheduled article public after publish",guest.request.get(BASE+"/news/e2e-scheduled-editorial-fixture").status==200)
+    guest.close()
     page.goto(f"{BASE}/admin/rankings?range=today"); page.wait_for_timeout(800)
     check("rankings show the member", page.locator("text=Alice M.").count() > 0)
     rr = page.request.get(f"{BASE}/api/admin/export?report=users")
