@@ -9,7 +9,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 3 | Live Financial Data | 8 | 1 | In progress |
 | 4 | News & AI Automation | 8 | 0 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
-| 6 | IB Portal | 5 | 2 | In progress |
+| 6 | IB Portal | 5 | 3 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 3 | In progress |
 | 8 | Admin & Super Admin | 8 | 3 | In progress |
 | 9 | Notifications | 4 | 1 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **24** | |
+| **Total** | | **82** | **25** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -365,7 +365,7 @@ Actual defects corrected: static sitemap fabricated current last-modified values
 | ID | Original requirement | Status | Evidence / boundary |
 |---|---|---|---|
 | 6.1 | IB registration/profile | Complete | Existing authenticated member submits consented directory profile, pending DB row, not public; staff approval, published profile and owner removal passed end-to-end. Member IB registration uses normal account registration plus separate IB profile, no fabricated broker affiliation. |
-| 6.2 | Broker partnership programs | Open | Populated synthetic program acceptance passed, actual recorded program terms/source currency and release data still to inspect. |
+| 6.2 | Broker partnership programs | Complete | Eight source-backed existing active program rows cross-checked against official broker material; isolated populated browser acceptance and exact preview passed. See source evidence below. |
 | 6.3 | IB programs/commission comparison | Complete | Browser compares two actual isolated eligible DB programs; comparison table, distinct volume/CPA models, official terms and eligibility. Commission basis comparison, no guaranteed or invented monetary rates. |
 | 6.4 | IB application and broker contact system | Partial | Private enquiry creation, staff review and member status passed; explicit no external broker transmission. Real contact/forwarding workflow remains unverified. |
 | 6.5 | Verified IB directory | Partial | Moderation and visibility/removal passed, professional or identity verification not proven; no false endorsement. |
@@ -379,3 +379,21 @@ Actual defects corrected: static sitemap fabricated current last-modified values
 | 8.3 | News/article management | Complete | Real CMS create/publish, tag sync, public article, audit entry, pending review approval, future scheduling hidden from guest and actual due cron publish. Earlier edit and component checks passed; release-wide news automation and external sources separately tracked. |
 
 **Newly accepted 6.1, 6.3, 7.3, 7.4, 8.1, 8.3. Overall 24/82; remaining 58.** Original IDs preserved. No closure for live alerts, external broker contact, verification of IB identity, Google, email inbox delivery or incomplete permissions. SEO candidate remains unaccepted pending mandatory CI and preview. Prior code unchanged except IB accessible field correction and staged SEO changes. Integrate successor after prior run terminal; do not cancel a live run.
+
+
+## Phase 6 — real broker partnership program source acceptance (6.2)
+
+Read-only database inspection on 2026-12-02 confirms eight active program rows from seven active non-sample broker profiles, recorded source dates 2026-11-25. Every recorded program title, broad commission basis, description and jurisdiction caveat was checked against broker-published material. No data changed and no account or affiliate referral used.
+
+| Existing row | Recorded model | Broker-published corroboration |
+|---|---|---|
+| AvaTrade hybrid | Not confirmed | [Official help](https://support.avatrade.com/hc/en-001/articles/360001760712-Can-I-become-an-Introducing-Broker-or-Affiliate) confirms partnership types and variable structures; conservatively no rate asserted. |
+| Axi IB | Volume | [Official IB program](https://www.axi.com/int/partnerships/introducing-broker-program) describes trading activity-based commissions. |
+| Exness hybrid | Varies | [Official partnership article](https://www.exness.com/blog/community/why-choose-exness-partnership-program/) indexed excerpt matches trading activity; direct page retrieval cache miss. [Official affiliate information](https://www.exness.com/blog/community/earn-more-exness-affiliate/) independently corroborates affiliate CPA model. |
+| FP Markets IB | Volume | [Official partner hub](https://partnershub.fpmarkets.com/ib-program-details) describes volume rebates and multi-tier arrangements. |
+| Pepperstone affiliate | CPA | [Official affiliate program](https://partnership.pepperstone.com/en/affiliates-program/) distinguishes acquisition-based payments. |
+| Pepperstone IB | Volume | [Official IB program](https://partnership.pepperstone.com/en/introducing-broker-program/) and affiliate FAQ distinguish volume-based rebates. |
+| Tickmill IB | Volume | [Official IB FAQ](https://www.tickmill.com/about/faq/topics/introducing-broker-program) describes qualifying trading volume. |
+| XM affiliate | Varies | [Official partner payment plans](https://partners.xm.com/paymentplans) describes several commission models, subject to availability. |
+
+Seven exact pages retrieved; one exact Exness URL corroborated by indexed official excerpt and independent official affiliate page rather than a successful fresh direct fetch. This accepts the source-backed existing program catalog, **not** all current contractual rates, individual eligibility, guaranteed earnings or external application delivery. Existing ab50078 mandatory browser acceptance verified populated public IB listing/compare against real isolated DB rows and member request lifecycle. Exact non-production ab50078 preview READY. Close 6.2 for the original broker partnership programs requirement. 6.4 external application/contact and 6.5 verified directory remain partial. **Phase 6 3/5; overall 25/82, remaining 57.** No runtime change, no production release. Latest SEO acceptance is separate and currently not fully green.
