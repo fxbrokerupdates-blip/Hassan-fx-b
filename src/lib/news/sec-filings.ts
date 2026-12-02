@@ -5,7 +5,7 @@ export const SEC_BROKER={
  cik:"0001381197",issuer:"Interactive Brokers Group, Inc.",slug:"interactive-brokers",brand:"Interactive Brokers",
  feed:"https://data.sec.gov/submissions/CIK0001381197.json",
 } as const;
-type FilingItem={title:string;link:string;publishedAt:string;summary:string};
+type FilingItem={title:string;link:string;publishedAt:string;summary:string;author?:string};
 export function isSecBrokerFeed(raw:string):boolean{return raw===SEC_BROKER.feed;}
 export function secBrokerMapping(b:{slug:string;name:string;is_sample:boolean;status:string}|null):boolean{
  return !!b&&b.slug===SEC_BROKER.slug&&b.name.trim().toLowerCase()===SEC_BROKER.brand.toLowerCase()&&b.is_sample===false&&b.status==="active";
