@@ -2,6 +2,7 @@ import { z } from "zod";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { getViewer } from "@/lib/auth";
 import {memberFeatureEnabled} from "@/lib/features";
+import {rateLimit} from "@/lib/security/rate-limit";
 import { error, json, parseBody, sameOrigin } from "@/lib/security/http";
 
 const Body = z.object({
@@ -16,6 +17,7 @@ async function guard(req: Request) {
   if(!viewer)return {res:error("Please log in",401)};
   if(viewer.profile?.status!=="active"||!await memberFeatureEnabled("saved_content"))return {res:error("Saved content is unavailable for this account",403)};
   const userId=viewer.id;
+  if(!await rateLimit(`saved:${userId}`,60,60))return {res:error("Too many saved-content requests",429)};
   const { data, error: err } = await parseBody(req, Body, 2_000);
   if (!data) return { res: error(err ?? "Invalid input") };
   return { userId, data };

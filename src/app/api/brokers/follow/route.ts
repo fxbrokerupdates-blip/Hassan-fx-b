@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { getViewerId } from "@/lib/auth-lite";
+import {rateLimit} from "@/lib/security/rate-limit";
 import { error, json, parseBody, sameOrigin } from "@/lib/security/http";
 
 const Body = z.object({ broker_id: z.string().uuid(), notify: z.boolean().optional() });
@@ -19,6 +20,7 @@ export async function POST(req: Request) {
   if (!sameOrigin(req)) return error("Forbidden", 403);
   const userId = await getViewerId();
   if (!userId) return error("Please log in", 401);
+  if(!await rateLimit(`follow:${userId}`,60,60))return error("Too many follow requests",429);
   const { data, error: err } = await parseBody(req, Body, 1_000);
   if (!data) return error(err ?? "Invalid input");
   const supabase = await createSupabaseServer();
@@ -39,6 +41,7 @@ export async function DELETE(req: Request) {
   if (!sameOrigin(req)) return error("Forbidden", 403);
   const userId = await getViewerId();
   if (!userId) return error("Please log in", 401);
+  if(!await rateLimit(`follow:${userId}`,60,60))return error("Too many follow requests",429);
   const { data, error: err } = await parseBody(req, Body, 1_000);
   if (!data) return error(err ?? "Invalid input");
   const supabase = await createSupabaseServer();

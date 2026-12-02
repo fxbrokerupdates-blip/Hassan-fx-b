@@ -13,7 +13,15 @@ export function sameOrigin(req: Request): boolean {
   const origin = req.headers.get("origin");
   if (!origin) return true; // non-browser clients / sendBeacon without Origin
   try {
-    return new URL(origin).host === new URL(req.url).host || new URL(origin).host === req.headers.get("x-forwarded-host");
+    const supplied=new URL(origin),request=new URL(req.url);
+    if(!["http:","https:"].includes(supplied.protocol)||supplied.username||supplied.password||supplied.pathname!=="/"||supplied.search||supplied.hash)return false;
+    if(supplied.origin===request.origin)return true;
+    // Vercel forwards HTTPS host/proto; never accept a different protocol or an arbitrary forwarded host.
+    const forwardedHost=req.headers.get("x-forwarded-host"),forwardedProto=req.headers.get("x-forwarded-proto");
+    const configured=process.env.NEXT_PUBLIC_SITE_URL;
+    if(!configured||!forwardedHost||!forwardedProto)return false;
+    const trusted=new URL(configured);
+    return supplied.origin===trusted.origin&&supplied.host===forwardedHost&&supplied.protocol===forwardedProto+":";
   } catch {
     return false;
   }

@@ -243,6 +243,38 @@ def run_admin_operations(browser):
     finally:
         sql(f"delete from user_roles where user_id='{uid}' and role_key<>'member';delete from user_feature_access where user_id='{uid}' and feature_key='saved_content';update profiles set ai_daily_limit=null where id='{uid}';delete from admin_notes where user_id='{uid}' and note='Isolated admin support note';delete from brokers where slug='admin-broker-lifecycle-fixture';")
         admin.close();member.close();guest.close()
+def run_api_security(browser):
+    member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"])
+    uid=sql("select id from profiles where email='desktop-member@test.local'")
+    article=sql("select id from news_articles where status='published' order by id limit 1")
+    try:
+        path=BASE+"/api/saved"
+        body={"content_type":"article","content_id":article}
+        assert member.request.post(path,headers={"Origin":"https://foreign.invalid"},data=body).status==403
+        assert member.request.post(path,headers={"Origin":"https://localhost:3100"},data=body).status==403
+        assert member.request.post(path,headers={"Origin":BASE},data={"content_type":"invalid","content_id":article}).status==400
+        assert member.request.post(path,headers={"Origin":BASE},data={**body,"title":"é"*1500}).status==400
+        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
+        # Deterministic shared DB quota: consume the actual 60-request window in the
+        # disposable DB, then verify the real app returns 429 (not a mock limiter).
+        sql(f"delete from rate_limits where key='saved:{uid}'; select public.rate_limit_hit('saved:{uid}',60,60) from generate_series(1,60);")
+        response=member.request.post(path,headers={"Origin":BASE},data=body)
+        if response.status!=429:
+            # A UTC minute boundary may have reset the fixed window; refill once.
+            sql(f"select public.rate_limit_hit('saved:{uid}',60,60) from generate_series(1,60);")
+            response=member.request.post(path,headers={"Origin":BASE},data=body)
+        assert response.status==429
+        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
+        sql(f"delete from rate_limits where key='saved:{uid}'")
+        assert member.request.post(path,headers={"Origin":BASE},data=body).status==200
+        assert member.request.delete(path,headers={"Origin":BASE},data=body).status==200
+        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
+        assert sql("select has_function_privilege('authenticated','public.rate_limit_hit(text,int,int)','execute')")=="f"
+        assert sql("select has_function_privilege('anon','public.rate_limit_hit(text,int,int)','execute')")=="f"
+        ok("actual API cross-origin/input/UTF8 size rejection, shared database rate limit and recovery, private quota RPC")
+    finally:
+        sql(f"delete from rate_limits where key='saved:{uid}'; delete from saved_content where user_id='{uid}'")
+        member.close()
 def run_preferences(browser):
     member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"],viewport={"width":1440,"height":900})
     p=member.new_page();uid=sql("select id from profiles where email='desktop-member@test.local'")
@@ -268,7 +300,7 @@ def run_preferences(browser):
 with sync_playwright() as p:
     browser=p.chromium.launch()
     failures=[]
-    for name,fn in [("IB lifecycle",run_ib),("Account recovery",run_recovery),("Personalized dashboard",run_preferences),("Member feature permissions",run_access),("Admin operations and roles",run_admin_operations)]:
+    for name,fn in [("IB lifecycle",run_ib),("Account recovery",run_recovery),("Personalized dashboard",run_preferences),("Member feature permissions",run_access),("Admin operations and roles",run_admin_operations),("API security and rate limits",run_api_security)]:
         try:fn(browser)
         except Exception as exc:
             # Auth tokens never printed by recovery diagnostics.
