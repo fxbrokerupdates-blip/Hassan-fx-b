@@ -16,6 +16,7 @@ records=[
     ("fp-markets","FP Markets","First Prudential Markets Ltd","371/18","82198/"),
     ("fxpro","FxPro","FXPRO Financial Services Ltd","078/07","37670/"),
     ("etoro","eToro","Etoro (Europe) Ltd","109/10","37683/"),
+    ("tickmill","Tickmill","Tickmill Europe Ltd","278/15","74706/"),
 ]
 for slug,brand,_,_,_ in records:
     assert sql(f"select count(*) from brokers where slug='{slug}'")=="0"
