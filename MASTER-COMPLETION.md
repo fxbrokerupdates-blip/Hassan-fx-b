@@ -6,7 +6,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 4 | In progress |
-| 3 | Live Financial Data | 8 | 3 | In progress |
+| 3 | Live Financial Data | 8 | 5 | In progress |
 | 4 | News & AI Automation | 8 | 4 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 3 | In progress |
@@ -14,10 +14,10 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 8 | Admin & Super Admin | 8 | 8 | Complete |
 | 9 | Notifications | 4 | 1 | In progress |
 | 10 | SEO & Website Growth | 6 | 4 | In progress |
-| 11 | Security & Performance | 6 | 2 | In progress |
+| 11 | Security & Performance | 6 | 3 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **44** | |
+| **Total** | | **82** | **47** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -522,3 +522,14 @@ Run 46818349862 exact abd0e05: functional SUCCESS, desktop failed only populated
 **11.3 Complete — website speed optimization and measured isolated acceptance.** Exact abd0e05 production build and browser performance step PASS, measured four navigations per route, repeat median TTFB/DOM/load in ms: home 108/145/212, brokers 53/71/99, market intelligence 13/36/66, quotes 9/42/60, economic calendar 44/75/104; first loads 61–767 ms. The existing ISR/read-only cache paths, bounded retrieval and session formatter reuse are retained. Independent Node microbenchmark of 4,000 Intl operations observed fresh 293 ms versus reused 33 ms with identical parts counts (44,000); not an end-to-end site speedup claim. Exact application preview READY as above. This accepts original measured optimization scope, not field CWV, public network latency or peak load capacity. No external widgets loaded in the isolated timing measurement. Run 46819424449 now testing COT rowheader fix and atomic AI quota; no 11.4 acceptance until it passes. **Overall 44/82, remaining 38; Phase 2 4/7, Phase 11 2/6.**
 
 External research: direct official Google Search Console OAuth API and Analytics Data API support free authorized access without GSC Wizard (https://developers.google.com/webmaster-tools/v1/how-tos/authorizing and https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart). No authorized property/credentials confirmed. Twelve Data public display requires appropriate business rights; Alpha Vantage personal access does not authorize public redistribution (see https://twelvedata.com/pricing and https://www.alphavantage.co/terms_of_service/). Gemini API selected models have limited free tier https://ai.google.dev/gemini-api/docs/pricing, but actual key/project tier is unverified, and private data must not be sent without permission. No paid services purchased or live provider calls performed.
+
+
+## Independent financial and quota acceptance — e83055a
+
+Exact e83055af9e238e0f0c8245318b3832fdeded63f9 preview dpl_5Lq9wPcQNQhaUMwGTE7Kza258bC4 READY, target null. Run [46819424449](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46819424449), functional job 143249134833 SUCCESS, desktop job 143249134454 independently PASSED populated financial observations, concurrent AI request budget, isolated notification eligibility, build/lint/typecheck/units and guest/SEO/performance steps; remaining authenticated sweep in progress at recording time. Do not represent whole desktop job as successful before terminal result.
+
+**3.7 Complete — historical CFTC futures positioning.** Seven actual read-only production currency rows for 2026-11-24 inspected; fetched 2026-12-01. Original CFTC financial futures-only source https://www.cftc.gov/dea/futures/financial_lf.htm indexed matching report; official retrieved HTML was stale August, not misrepresented as current. Earlier indexed comparison matches six currency open-interest and participant counts; NZD open interest 170016 and asset/leveraged pairs 10935/62545 and 13914/34986 independently corroborated via https://www.myfxbook.com/commitments-of-traders/historical-view/2026-11-24 and https://www.cotdata.net/cot/fx/tff/new-zealand-dollar. Direct official NZD API response unavailable; disclose secondary cross-check. Populated isolated browser acceptance now passed exact net/delta, seven rows, historical label and read-only grants after accessible row header fix. Not retail broker sentiment, USD index/gold/crypto sentiment or live trading signals.
+
+**3.8 Complete — central bank rates and economic indicators (historical observations).** Read-only actual macro_latest rows checked: all eight BIS area policy values corroborated against official central banks, AU 4.85 (https://www.rba.gov.au/statistics/cash-rate/), CA 2.5 (https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/), CH 0 (https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924), GB 4 (https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026), JP 1.25 (https://www.boj.or.jp/en/), NZ 2.75 (https://www.rbnz.govt.nz/en/monetary-policy/monetary-policy-decisions), US 3.875 midpoint of official 3.75–4.00 range (https://www.federalreserve.gov/economy-at-a-glance-policy-rate.htm), XM 2.5 corroborated by ECB deposit facility (https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html). Actual ECB observation December 1 2.5 matched. World Bank annual observations sampled against US 2025 GDP 2.161 and unemployment 4.2 rounded and Australia inflation 2.9 rounded, https://data.worldbank.org/country/united-states and https://data.worldbank.org/country/australia; not a full audit of all historical rows. Real production records fetched Dec 1; independent isolated macro browser test passed latest-only observation rendering and date attribution. No live executable quotes or live release forecasts implied.
+
+**11.4 Complete — provider resource/attempt optimization, not external free-tier account entitlement.** Exact successor concurrent isolated database attempt test passed, with per-member/global caps, service-only reservation RPC and no provider calls. All existing callProvider paths reserve centrally before requests including automation/fallback, UTC day/month limits, conservative usage backfill, bounded worker batches, bounded memory and old reservation cleanup. No paid service activated. Actual external AI account model, quotas and authorization still required for AI output. **Overall 47/82, remaining 35; Phase 3 5/8; Phase 11 3/6.** Economic-reminder candidate write failed connector argument validation and was not committed; keep 4.5,9.3,5.7 open. No production migration or data writes.
