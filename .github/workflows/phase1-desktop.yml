@@ -53,6 +53,9 @@ jobs:
       - name: Unit tests
         if: ${{ !cancelled() && matrix.suite == 'desktop' }}
         run: npm test
+      - name: Production dependency advisory gate
+        if: ${{ !cancelled() && matrix.suite == 'desktop' }}
+        run: npm audit --omit=dev --audit-level=high
       - name: Typecheck
         if: ${{ !cancelled() && matrix.suite == 'desktop' }}
         run: npm run typecheck
