@@ -113,8 +113,23 @@ with sync_playwright() as p:
     levels=page.get_by_role("region",name="Price level tracker")
     levels.get_by_label("Price level",exact=True).fill("1.2")
     levels.get_by_role("button",name="Save level").click()
-    expect(levels.get_by_text("EURUSD above 1.2 · No data",exact=False)).to_be_visible()
-    check("price tracker persisted (not live alerts)",sql(f"select count(*) from personal_alert_rules where user_id='{uid}' and threshold=1.2")=="1")
+    assert sql("select count(*) from fx_reference_rates")=="0"
+    expect(levels.get_by_text("EURUSD above 1.2 · No data · —",exact=True)).to_be_visible()
+    assert sql(f"select count(*) from personal_alert_rules where user_id='{uid}' and symbol='EURUSD' and direction='above' and threshold=1.2 and enabled")=="1"
+    page.goto(BASE+"/dashboard")
+    expect(page.locator(".fx-terminal:visible").first.get_by_text("Chart data unavailable.",exact=True)).to_be_visible()
+    check("genuine no-data chart and persisted price tracker",True)
+    fixture=os.path.join(os.path.dirname(__file__),"..","db","historical-fx-fixtures.sql")
+    subprocess.run(["psql","-X","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",fixture],check=True)
+    assert sql("select count(*) from fx_reference_rates")=="42"
+    assert sql("select units_per_eur=1.1055 from fx_reference_rates where currency='USD' and period='2000-01-06'")=="t"
+    page.goto(BASE+"/dashboard/trader")
+    level=levels.get_by_text("EURUSD above 1.2 · Not met · 1.1055",exact=False)
+    expect(level).to_be_visible()
+    expect(level).to_contain_text("ECB 2000-01-06 · Historical snapshot")
+    expect(level).to_contain_text("not live or executable")
+    expect(levels.get_by_text("Reference observations never trigger automatic price alerts.",exact=False)).to_be_visible()
+    check("historical price tracker persisted (not live alerts)",sql(f"select count(*) from personal_alert_rules where user_id='{uid}' and symbol='EURUSD' and direction='above' and threshold=1.2 and enabled")=="1")
     levels.get_by_role("button",name="Remove").click()
     expect(levels.get_by_text("EURUSD above 1.2",exact=False)).to_have_count(0)
     response=page.goto(BASE+"/dashboard/saved")
