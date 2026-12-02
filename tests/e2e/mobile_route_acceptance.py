@@ -60,6 +60,14 @@ with sync_playwright() as p:
                     assert dimensions["viewport"] == width, f"Incorrect viewport {dimensions}"
                     assert dimensions["content"] <= width + 1, f"Horizontal overflow {dimensions}"
                     assert not errors, errors
+                    if path == "/":
+                        tools = page.get_by_role("region", name="Market tools")
+                        expect(tools.get_by_role("link")).to_have_count(9)
+                        expect(tools.get_by_role("link", name="Market Quotes Forex, gold & crypto")).to_be_visible()
+                    if path == "/dashboard":
+                        shortcuts = page.get_by_role("navigation", name="Member workspace shortcuts")
+                        expect(shortcuts.get_by_role("link", name="Markets", exact=True)).to_be_visible()
+                        expect(shortcuts.get_by_role("link", name="Journal", exact=True)).to_be_visible()
                     if path == "/trading-calculators":
                         account = page.get_by_label("Account balance", exact=True)
                         expect(account).to_be_visible()

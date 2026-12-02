@@ -70,29 +70,19 @@ function SocialIcon({ k, image }: { k: string; image?: string }) {
   );
 }
 
+function valid(href:string){try{const u=new URL(href);return u.protocol==="https:"&&u.hostname!=="example.com"&&u.hostname!=="www.example.com"&&!((u.hostname==="www.facebook.com"||u.hostname==="facebook.com"||u.hostname==="www.linkedin.com"||u.hostname==="linkedin.com")&&u.pathname==="/");}catch{return false;}}
+
 export function SocialCards({ data }: { data: HomepageContent["social_cards"] }) {
-  const cards = data.cards.filter((c) => c.visible !== false);
+  const cards = data.cards.filter(c => c.visible !== false);
+  if (!cards.length) return null;
   return (
-    <section aria-label="Community and partner links" className="container-site mt-4 grid gap-4 md:grid-cols-3 md:gap-[18px]">
-      {cards.map((c) => (
-        <TrackedLink key={c.key} href={c.href} external={c.external}
-          event={c.key === "dott_plus" ? "dott_plus_click" : c.key === "facebook" ? "facebook_click" : c.key === "linkedin" ? "linkedin_click" : "external_link_click"}
-          meta={{ placement: "home_cards" }}
-          className="card-navy group flex min-h-[86px] items-center gap-4 px-6 py-3 transition hover:border-gold-400 hover:shadow-[var(--shadow-gold)]">
-          <SocialIcon k={c.key} image={"image_url" in c ? (c.image_url as string) : undefined} />
-          <span className="min-w-0 flex-1">
-            <span className="block font-condensed text-[23px] font-semibold leading-7">{c.title}</span>
-            <span className="block text-[15px] leading-[18px] text-white/90">{c.description}</span>
-          </span>
-          {c.key === "dott_plus" ? (
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gold-500 text-navy-950"><Download className="size-[18px]" /></span>
-          ) : (
-            <span className="grid size-8 shrink-0 place-items-center rounded-full border-[1.5px] border-white/90 transition group-hover:border-gold-400 group-hover:text-gold-400">
-              <ArrowRight className="size-4" />
-            </span>
-          )}
-        </TrackedLink>
-      ))}
+    <section aria-label="Community and partner links" className="container-site mt-4 grid gap-3 fx-mobile-partners md:grid-cols-3">
+      {cards.map(c => {
+        const enabled = valid(c.href);
+        const cls = "card-navy fx-mobile-partner group flex min-h-[86px] items-center gap-3 px-4 py-3" + (c.key === "dott_plus" ? " fx-mobile-partner-feature" : "");
+        const body = <><SocialIcon k={c.key} image={"image_url" in c ? String(c.image_url) : undefined}/><span className="min-w-0 flex-1"><span className="block font-condensed text-xl font-semibold">{c.title}</span><span className="block text-sm text-white/85">{c.description}</span>{!enabled && <span className="block text-xs text-muted">Link coming soon</span>}</span>{enabled && <ArrowRight className="size-5 shrink-0 text-gold-400" aria-hidden="true"/>}</>;
+        return enabled ? <TrackedLink key={c.key} href={c.href} external={c.external} event={c.key === "dott_plus" ? "dott_plus_click" : c.key === "facebook" ? "facebook_click" : c.key === "linkedin" ? "linkedin_click" : "external_link_click"} meta={{placement:"home_cards"}} className={cls}>{body}</TrackedLink> : <div key={c.key} className={cls}>{body}</div>;
+      })}
       <p className="sr-only">Dott Plus is an external partner application. FX Broker Updates does not provide courses or trading signals.</p>
     </section>
   );
@@ -103,7 +93,6 @@ export function DesktopPartnerCards({data}:{data:HomepageContent["social_cards"]
  const order=["facebook","dott_plus","linkedin"];
  const cards=data.cards.filter(c=>c.visible!==false&&order.includes(c.key)).sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key));
  if(!cards.length)return null;
- function valid(href:string){try{const u=new URL(href);return u.protocol==="https:"&&u.hostname!=="example.com"&&u.hostname!=="www.example.com"&&!((u.hostname==="www.facebook.com"||u.hostname==="facebook.com"||u.hostname==="www.linkedin.com"||u.hostname==="linkedin.com")&&u.pathname==="/");}catch{return false;}}
  return <section aria-label="Community and partner links" className="fx-partner-strip" style={{gridTemplateColumns:cards.length===3?"1fr 1.15fr 1fr":`repeat(${cards.length},minmax(0,1fr))`}}>{cards.map(c=>{
  const enabled=valid(c.href);const center=c.key==="dott_plus";
  const body=<><SocialIcon k={c.key} image={"image_url" in c?String(c.image_url):undefined}/><span className="fx-partner-copy"><strong>{c.title}</strong><small>{c.description}</small>{!enabled&&<small className="fx-partner-pending">Link coming soon</small>}</span><span className="fx-partner-action" aria-hidden="true">{center?<Download size={18}/>:<ArrowRight size={17}/>}</span></>;

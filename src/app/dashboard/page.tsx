@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {DesktopOverview} from "@/components/dashboard/desktop-overview";
-import { Bell, Flame, Settings2, Sparkles } from "lucide-react";
+import { Bell, Flame, Settings2, Sparkles, BarChart3, CalendarDays, Calculator, Building2, BookOpen, Bookmark } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import {memberFeatureEnabled} from "@/lib/features";
 import { createSupabaseServer } from "@/lib/supabase/server";
@@ -43,7 +43,7 @@ export default async function DashboardHome() {
 
   return (
     <><DesktopOverview allowSaved={allowSaved} allowNotifications={allowNotifications} now={Date.now()} name={first} userId={viewer.id} articles={[...(broker.data??[]),...(trading.data??[]),...(hot.data??[])] as unknown as Article[]} markets={markets} personalArticles={(trading.data??[]) as unknown as Article[]} followedArticles={(followed.data??[]) as unknown as Article[]}/><div className="space-y-6 fx-member-legacy">
-      <section className="card-navy flex flex-wrap items-center gap-4 p-6">
+      <section className="card-navy flex flex-wrap items-center gap-4 p-6 fx-mobile-member-welcome">
         <div className="flex-1">
           <p className="text-sm text-muted">{new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: tz }).format(new Date())}</p>
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Welcome back, <span className="gold-text">{first}</span></h2>
@@ -56,6 +56,7 @@ export default async function DashboardHome() {
         </div>
       </section>
 
+      <nav aria-label="Member workspace shortcuts" className="fx-mobile-member-shortcuts lg:hidden">{[{label:"Markets",href:"/dashboard/market-watch",Icon:BarChart3},{label:"Calendar",href:"/dashboard/calendar",Icon:CalendarDays},{label:"Calculators",href:"/dashboard/tools",Icon:Calculator},{label:"Brokers",href:"/dashboard/broker-directory",Icon:Building2},{label:"Journal",href:"/dashboard/trader#journal",Icon:BookOpen},...(allowSaved?[{label:"Saved",href:"/dashboard/saved",Icon:Bookmark}]:[]),...(allowNotifications?[{label:"Alerts",href:"/dashboard/notifications",Icon:Bell}]:[])].map(({label,href,Icon})=><Link key={href} href={href}><Icon size={21} aria-hidden="true"/><span>{label}</span></Link>)}</nav>
       <div className="grid gap-6 xl:grid-cols-3">
         <Panel title="HOT" gold="Headlines" href="/dashboard/news?type=all" className="xl:col-span-1">
           {(hot.data ?? []).length ? (

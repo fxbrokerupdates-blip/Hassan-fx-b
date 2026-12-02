@@ -1283,3 +1283,22 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
   .fx-privacy-actions button{height:auto;min-height:44px;padding:8px;white-space:normal;text-align:center}
   .fx-member-quick-nav a{min-width:0;text-align:center;overflow-wrap:anywhere}
 }
+
+/* App-style home and member navigation, strictly below desktop breakpoint. */
+@media(max-width:1023px){
+  .fx-legacy-home .fx-mobile-market-tools .fx-market-grid{gap:9px}
+  .fx-mobile-market-tools .fx-market-card{min-height:86px;align-items:flex-start;flex-wrap:wrap;padding:10px;background:linear-gradient(145deg,var(--secondary-navy),var(--deep-navy));border-color:#405b75}
+  .fx-mobile-market-tools .fx-market-card>span:nth-child(2){flex:1 1 60%;overflow-wrap:anywhere}
+  .fx-mobile-tool-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;color:var(--bright-gold);background:#ffffff0b;border:1px solid #ffffff1a;border-radius:8px}
+  .fx-mobile-market-tools .fx-arrow{display:none}
+  .fx-mobile-partner-feature{border-color:var(--primary-gold);background:linear-gradient(135deg,#3b2d1c,var(--deep-navy));box-shadow:0 6px 18px #0003}
+  .fx-mobile-partner{overflow-wrap:anywhere}
+  .fx-mobile-member-welcome{padding:16px;min-width:0;border-color:#826b3d;background:linear-gradient(135deg,var(--secondary-navy),var(--deep-navy))}
+  .fx-mobile-member-welcome>div{min-width:0}
+  .fx-mobile-member-welcome a{height:auto;min-height:44px;white-space:normal;text-align:center;padding:8px 12px}
+  .fx-mobile-member-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .fx-mobile-member-shortcuts a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:74px;min-width:0;padding:8px;border:1px solid #405b75;border-radius:10px;background:var(--secondary-navy);font-size:13px;text-align:center;overflow-wrap:anywhere}
+  .fx-mobile-member-shortcuts a svg{color:var(--bright-gold);flex:none}
+  .fx-mobile-member-shortcuts a:focus-visible,.fx-mobile-market-tools a:focus-visible{outline:2px solid var(--bright-gold);outline-offset:2px}
+}
+@media(max-width:359px){.fx-mobile-market-tools .fx-market-card{min-height:104px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}}
