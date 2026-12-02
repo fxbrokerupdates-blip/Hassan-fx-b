@@ -7,7 +7,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
 | 3 | Live Financial Data | 8 | 1 | In progress |
-| 4 | News & AI Automation | 8 | 0 | In progress |
+| 4 | News & AI Automation | 8 | 1 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 3 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 4 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **30** | |
+| **Total** | | **82** | **31** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -431,3 +431,9 @@ Run 46811509687 both jobs failed during isolated DB bootstrap: PostgreSQL syntax
 ## Admin role, broker and job monitoring candidate
 
 Atomic invoker role replacement, old and new privileged role protection, no self-super-admin removal, active role-map write check, zero-row administrative operations rejected, source refresh failure and execution-log errors surfaced, production shared rate limiter fails closed on unavailable DB rather than silently per-instance fallback. Added real browser role grant/revoke, editor access and denial, direct DB denied escalation/self-removal, admin member limits/features/note, broker create/edit/archive and public visibility. No new accepted checkpoint pending exact isolated CI and preview. Previous full green 7961c9e remains rollback/test baseline.
+
+## Phase 4 scheduled collection acceptance and cross-worker deduplication candidate
+
+4.1 Complete — automatic financial news updates (collection scope). Read-only live source/run inspection 2026-12-02: eight enabled permitted official sources successful on schedule at 05:00–05:05 UTC (Fed monetary, Fed speeches, Fed regulatory, ECB press, ECB stats, Bank of Canada press, Bank of Canada speeches, SEC). These contain 74 stored source-linked records including four published records; actual recent scheduled runs show fetched and duplicate counts. RBA media and speeches have 48 consecutive failures each; BLS disabled. This accepts working automatic collection from authorized sources and existing published source-linked news, not every feed, automatic publishing, broker-specific articles or AI. Existing exact 7961c9e official RSS worker integration and full CI passed, preview READY. 4.1 does not require universal feed availability. **Overall 31/82, remaining 51.**
+
+4.6 remains open until shared URL uniqueness acceptance. New candidate migration uses a common source-excerpt URL key (case-normalized host, www alias, trailing slash, fragments and tracking parameters removed; meaningful query parameters retained), rejects cross-worker duplicate rows independently of producer hash. Existing historic collisions would block migration, not silently delete content. Worker checks same canonical key; tests replay Node-style existing row into actual RSS ingest, direct duplicate insertion rejected, meaningful parameter distinction retained. No production writes or migration. Candidate staged while admin run 46814814695 active.

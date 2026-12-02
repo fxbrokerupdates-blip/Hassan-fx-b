@@ -18,7 +18,7 @@ for item in select * from xmltable('/*[local-name()="rss"]/*[local-name()="chann
  begin published:=item.published::timestamptz;exception when others then published:=null;end;
  if published is null or published>now() or published<now()-interval '30 days' then continue;end if;
  hash:=left(encode(sha256(convert_to(url,'UTF8')),'hex'),40);fingerprint:=lower(ttl);
- if exists(select 1 from public.news_articles n where n.original_url=url or (n.source_id=s.id and n.original_published_at=published and lower(trim(regexp_replace(n.title,'[[:space:]]+',' ','g')))=fingerprint)) then dup:=dup+1;continue;end if;
+ if exists(select 1 from public.news_articles n where public.news_source_url_key(n.original_url)=public.news_source_url_key(url) or (n.source_id=s.id and n.original_published_at=published and lower(trim(regexp_replace(n.title,'[[:space:]]+',' ','g')))=fingerprint)) then dup:=dup+1;continue;end if;
  insert into public.news_articles(news_type,slug,title,content_origin,source_id,source_name,original_url,original_published_at,category_id,market,country,priority,status,needs_review_reason,dedupe_hash,title_fingerprint,is_sample)
  values(s.news_type,'official-'||left(hash,32),ttl,'source_excerpt',s.id,s.name,url,published,s.category_id,case when s.source_type='central_bank' then 'central_banks' when s.source_type='institution' then 'economic_data' else 'other' end,s.country,'normal','pending_review','Official RSS headline and link; editorial verification required',hash,fingerprint,false)
  on conflict do nothing;

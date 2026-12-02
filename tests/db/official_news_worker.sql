@@ -17,6 +17,19 @@ begin
  if (select count(*) from public.news_articles where source_id=sid and status='pending_review' and published_at is null)<>2 then raise exception 'Official sources must remain pending editorial review';end if;
  stats:=fx_news_private.ingest_rss(sid,payload);
  if (stats->>'inserted')::int<>0 or (stats->>'duplicates')::int<>2 then raise exception 'Duplicate replay failed: %',stats;end if;
+ -- Simulate an already-ingested Node worker row with a differently normalized URL and hash.
+ insert into public.news_articles(news_type,slug,title,content_origin,original_url,dedupe_hash,status,is_sample)
+ values('trading','cross-worker-existing-fixture','Cross worker existing release','source_excerpt','https://federalreserve.gov/fixture/cross-worker','node-fixture-hash','pending_review',false);
+ payload:='<rss><channel><item><title>Cross worker differently titled release</title><link>https://www.federalreserve.gov/fixture/cross-worker/?utm_source=fixture</link><pubDate>'||dt||'</pubDate></item></channel></rss>';
+ stats:=fx_news_private.ingest_rss(sid,payload);
+ if (stats->>'inserted')::int<>0 or (stats->>'duplicates')::int<>1 then raise exception 'Cross-worker URL dedupe failed: %',stats;end if;
+ rejected:=false;
+ begin
+ insert into public.news_articles(news_type,slug,title,content_origin,original_url,dedupe_hash,status,is_sample)
+ values('trading','cross-worker-race-fixture','Distinct hash must not bypass shared URL uniqueness','source_excerpt','https://www.federalreserve.gov/fixture/cross-worker#anchor','different-fixture-hash','pending_review',false);
+ exception when unique_violation then rejected:=true;end;
+ if not rejected then raise exception 'Database URL dedupe bypass';end if;
+ if public.news_source_url_key('https://www.federalreserve.gov/fixture?a=1')=public.news_source_url_key('https://www.federalreserve.gov/fixture?a=2') then raise exception 'Meaningful query parameter incorrectly collapsed';end if;
  stats:=fx_news_private.ingest_rss(sid,'<rss><channel><title>Empty official feed</title></channel></rss>');
  if (stats->>'fetched')::int<>0 then raise exception 'Valid empty RSS should be recognized';end if;
  rejected:=false;
