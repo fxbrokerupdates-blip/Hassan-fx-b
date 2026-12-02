@@ -6,7 +6,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
-| 3 | Live Financial Data | 8 | 1 | In progress |
+| 3 | Live Financial Data | 8 | 3 | In progress |
 | 4 | News & AI Automation | 8 | 4 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 3 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 1 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **40** | |
+| **Total** | | **82** | **42** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -488,3 +488,8 @@ Run [46816004720](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/ru
 - Search Console (10.4) and Google Analytics (10.5): read-only connected account checks returned payment_required (GSC Wizard subscription inactive). No billing change, external property activation or tracking script enabled. Site verification metadata support exists; actual verified Search Console property and sitemap submission evidence remain unavailable. First-party analytics is already accepted separately; existing privacy disclosure explicitly describes first-party only, so do not enable third-party GA without authorized measurement property and corresponding consent/disclosure.
 - 11.1 database/security: tested atomic staff role replacement and direct RLS protection retained; additional privileged-profile/session boundary change was not committed because tool execution was blocked. Do not claim this correction or bypass the restriction. 11.5 backup: isolated full archive/restore accepted as evidence, production automated backup retention/offsite recovery remains unverified. 11.3/11.4 resource candidate staged, no performance or free quota certification yet.
 - Run 46816004720 remains active in authenticated desktop sweep; functional and focused workflows succeeded, exact application preview READY. Keep active run intact. Current counts remain 40/82.
+
+
+## Phase 3 — independent original calendar and session acceptance
+
+Exact 4712a379934798a3191105dbfd1fff89274118aa fully successful run [46816004720](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46816004720), functional 143237656124 and desktop 143237656305; exact preview dpl_6fwE1DinbH3hYBAsvbJE1HUYaCxD READY. Actual public/member calendar filter and timezone tests passed: USD/high-impact/Malaysia time, Dec 4 21:30, FOMC date-only preserved, EUR meeting excluded. Official BLS December schedule (https://www.bls.gov/schedule/2026/12_sched_list.htm), BEA release schedule (https://www.bea.gov/news/schedule/), Fed calendar (https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm), ECB calendar (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html) cross-checked on Dec 2. No forecast/actual values invented. **3.3 Complete — economic calendar with impact filters**, scoped to selected official schedule snapshot, not real-time global releases, forecasts or alert delivery. **3.4 Complete — indicative market sessions/countdown**: exact four session unit regressions (summer/winter New York, London DST/weekend, Sydney UTC midnight, close and multi-day countdown), actual functional member session clock rendered; venue-specific holidays and broker hours expressly excluded. Prior 3.6 currency strength preserved. Phase 3 now 3/8, **42/82 total, remaining 40**. No live prices or third-party chart delivery accepted. Updated schedule date and clock formatter optimization staged separately; previous exact evidence remains valid. Active run 46817363307 preserved. Production broker inventory read-only check: 100 active non-sample profiles, 91 HTTPS websites, 100 descriptions, zero logos and zero recorded profile verification dates, 11 with platforms, 6 with account types; no broker promotions and no scam-alert category articles. 2.2/2.4/2.5/2.6 remain open, not satisfied by fixture tests alone.
