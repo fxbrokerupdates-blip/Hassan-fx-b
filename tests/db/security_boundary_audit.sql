@@ -3,6 +3,14 @@ begin read only;
 do $audit$
 declare t text; sig text; r text;
 begin
+ -- Verify RLS for the complete installed application table inventory,
+ -- including the separately reproduced trader, IB and financial schemas.
+ for t in select c.relname from pg_class c join pg_namespace n on n.oid=c.relnamespace
+  where n.nspname='public' and c.relkind in ('r','p') and not c.relrowsecurity
+  and not exists(select 1 from pg_depend d where d.classid='pg_class'::regclass and d.objid=c.oid and d.deptype='e')
+ loop
+  raise exception 'Installed application table without RLS: %',t;
+ end loop;
  foreach t in array array['profiles','user_roles','role_permissions','user_feature_access','user_notifications','saved_content','user_collections','collection_items','personal_trade_journal','personal_watchlist','personal_alert_rules','personal_trading_plan','ai_attempt_reservations','ib_directory_profiles','ib_partnership_requests'] loop
   if not exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname=t and c.relrowsecurity) then
    raise exception 'Expected RLS missing on %',t;
@@ -13,8 +21,27 @@ begin
    if has_table_privilege('anon','public.'||t,r) then raise exception 'Unexpected anonymous grant on %: %',t,r;end if;
   end loop;
  end loop;
- foreach sig in array array['public.reserve_ai_attempt(uuid,boolean)','public.ai_quota_status(uuid)'] loop
-  if has_function_privilege('anon',sig,'EXECUTE') or has_function_privilege('authenticated',sig,'EXECUTE') or not has_function_privilege('service_role',sig,'EXECUTE') then raise exception 'Private quota RPC grants invalid: %',sig;end if;
+ -- Every service-only function declared in the foundation and later quota
+ -- migrations must remain uncallable through either browser database role.
+ foreach sig in array array[
+  'public.rate_limit_hit(text,integer,integer)',
+  'public.bootstrap_super_admin(text)',
+  'public.analytics_ingest(jsonb,jsonb)',
+  'public.analytics_heartbeat(jsonb)',
+  'public.analytics_prune_presence(integer)',
+  'public.analytics_rollup_day(date)',
+  'public.refresh_engagement_scores()',
+  'public.try_lock_job(text,integer,boolean)',
+  'public.release_job(text,text,text)',
+  'public.claim_due_sources(integer,integer,uuid)',
+  'public.publish_due_content()',
+  'public.purge_analytics(integer)',
+  'public.setting_json(text,jsonb)',
+  'public.ensure_today_rollup()',
+  'public.reserve_ai_attempt(uuid,boolean)',
+  'public.ai_quota_status(uuid)'
+ ] loop
+  if has_function_privilege('anon',sig,'EXECUTE') or has_function_privilege('authenticated',sig,'EXECUTE') or not has_function_privilege('service_role',sig,'EXECUTE') then raise exception 'Private service RPC grants invalid: %',sig;end if;
  end loop;
  if has_function_privilege('anon','public.replace_member_roles(uuid,text[])','EXECUTE') then raise exception 'Anonymous role replacement exposed';end if;
 end;
