@@ -23,6 +23,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const [allowSaved,allowNotifications]=await Promise.all([memberFeatureEnabled("saved_content"),memberFeatureEnabled("notifications")]);
   const items: (ShellItem | false)[] = [
     { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
+    { href: "/dashboard/market-watch", label: "Market Watch", icon: "market" },
+    { href: "/dashboard/calendar", label: "Economic Calendar", icon: "calendar" },
+    { href: "/dashboard/tools", label: "Trading Tools", icon: "tools" },
     { href: "/dashboard/news?type=broker", label: "Broker Updates", icon: "broker" },
     { href: "/dashboard/news?type=trading", label: "Trading Updates", icon: "trading" },
     { href: "/dashboard/news?type=all", label: "All News", icon: "news" },
@@ -43,8 +46,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const bottom: ShellItem[] = [
     { href: "/dashboard", label: "Home", icon: "home" },
     { href: "/dashboard/news?type=all", label: "News", icon: "news" },
-    { href: "/dashboard/prompts", label: "Free Tools", icon: "prompts" },
-    { href: "/dashboard/studio", label: "AI Studio", icon: "studio" },
+    { href: "/dashboard/tools", label: "Tools", icon: "tools" },
+    f.ai_studio && !blocked.has("ai_studio") ? { href: "/dashboard/studio", label: "AI Studio", icon: "studio" } : { href: "/dashboard/trader", label: "Workspace", icon: "trading" },
     { href: "/dashboard/profile", label: "Profile", icon: "user" },
   ];
   const desktop: (ShellItem|false)[] = [

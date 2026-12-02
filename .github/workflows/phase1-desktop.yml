@@ -147,6 +147,10 @@ jobs:
           FX_DESKTOP_MODE: auth
         run: |
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
+      - name: Mobile drawer and quick navigation acceptance (isolated)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/mobile_drawer_acceptance.py
       - name: Desktop component and CMS acceptance
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |

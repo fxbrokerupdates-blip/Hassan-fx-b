@@ -1,7 +1,7 @@
 """Isolated mobile drawer interaction smoke; requires disposable member state."""
 import os
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("FX_DESKTOP_BASE", "http://localhost:3100").rstrip("/")
 assert BASE in ("http://localhost:3100", "http://127.0.0.1:3100"), "Loopback only"
@@ -28,19 +28,26 @@ with sync_playwright() as p:
             dialog = page.get_by_role("dialog", name=label, exact=True)
             dialog.wait_for()
             assert trigger.get_attribute("aria-expanded") == "true"
-            assert page.evaluate("document.body.style.overflow") == "hidden"
-            assert dialog.get_by_role("button", name="Close menu", exact=True).evaluate("(el) => document.activeElement === el")
+            page.wait_for_function("document.body.style.overflow === 'hidden'")
+            expect(dialog.get_by_role("button", name="Close menu", exact=True)).to_be_focused()
             for _ in range(50):
                 page.keyboard.press("Tab")
                 assert dialog.evaluate("(el) => el.contains(document.activeElement)"), "Focus escaped drawer"
             page.keyboard.press("Escape")
             dialog.wait_for(state="hidden")
-            assert trigger.evaluate("(el) => document.activeElement === el")
-            assert page.evaluate("document.body.style.overflow") != "hidden"
+            expect(trigger).to_be_focused()
+            page.wait_for_function("document.body.style.overflow !== 'hidden'")
             trigger.click()
             dialog.get_by_role("button", name="Close menu", exact=True).click()
             dialog.wait_for(state="hidden")
             assert trigger.get_attribute("aria-expanded") == "false"
+            if state:
+                quick = page.get_by_role("navigation", name="Quick navigation")
+                expect(quick.get_by_role("link", name="Home", exact=True)).to_have_attribute("aria-current", "page")
+                quick.get_by_role("link", name="News", exact=True).click()
+                page.wait_for_url("**/dashboard/news?type=all")
+                expect(quick.get_by_role("link", name="News", exact=True)).to_have_attribute("aria-current", "page")
+                expect(quick.get_by_role("link", name="Home", exact=True)).not_to_have_attribute("aria-current", "page")
             assert not errors, errors
             print(f"PASS {width}px {route} mobile focus, dismissal and scroll restoration")
             context.close()

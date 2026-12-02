@@ -108,7 +108,8 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
         <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/10 bg-navy-900/98 pb-[env(safe-area-inset-bottom)] lg:hidden">
           {bottom.map((it) => {
             const Icon = ICONS[it.icon] ?? FileText;
-            const active = pathname === it.href || (it.href !== "/dashboard" && pathname.startsWith(it.href + "/"));
+            const path = it.href.split("?")[0];
+            const active = pathname === path || (path !== "/dashboard" && pathname.startsWith(path + "/"));
             return (
               <Link key={it.href} href={it.href} aria-current={active ? "page" : undefined} className={cn("flex min-h-12 flex-col items-center justify-center gap-0.5 py-2 text-[11px]", active ? "font-semibold text-gold-400" : "text-white/80 hover:text-gold-400")}>
                 <Icon className="size-5" />{it.label}
