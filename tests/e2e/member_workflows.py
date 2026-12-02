@@ -123,7 +123,7 @@ def run_ib(browser):
         expect(p.get_by_role("status")).to_contain_text("Private request submitted")
         assert sql(f"select count(*) from ib_partnership_requests where user_id='{uid}' and program_id='{program}' and status='pending'")=="1"
         a.goto(BASE+"/admin/ib")
-        card=a.locator("article").filter(has_text="Private IB Workflow Fixture")
+        card=a.locator("article").filter(has_text="Private IB Workflow Fixture").filter(has=a.get_by_label("Moderation decision"))
         card.get_by_label("Moderation decision").select_option("approved")
         card.get_by_role("button",name="Save",exact=True).click()
         expect(a.get_by_role("status")).to_contain_text("Moderation saved")
@@ -145,6 +145,43 @@ def run_ib(browser):
         expect(g.get_by_role("heading",name="Private IB Workflow Fixture")).to_have_count(0)
         expect(g.get_by_text("No matching approved listings",exact=True)).to_be_visible()
         ok("Approved public fields remain visible; private identifiers denied, public IB region/search filtering")
+        # A second, explicitly consented review exercises the public projection.
+        # This uses a synthetic applicant and an official URL string in a
+        # disposable local stack; no genuine authorization is asserted.
+        p.goto(BASE+"/dashboard/ib")
+        evidence.get_by_label("Official source URL").fill("https://www.cysec.gov.cy/en-GB/home/")
+        evidence.get_by_label("Evidence explanation").fill("Disposable applicant, synthetic review workflow only.")
+        evidence.get_by_label("If approved, I consent",exact=False).check()
+        evidence.get_by_role("button",name="Submit private evidence").click()
+        expect(evidence.get_by_text("Evidence status: pending",exact=True)).to_be_visible()
+        a.goto(BASE+"/admin/ib")
+        ecard=a.locator("article").filter(has_text="Disposable applicant, synthetic review workflow only.")
+        ecard.get_by_label("Evidence decision").select_option("verified")
+        ecard.get_by_label("Private review rationale").fill("Synthetic isolated decision; no real applicant authorization asserted.")
+        ecard.get_by_label("I independently checked",exact=False).check()
+        ecard.get_by_role("button",name="Save evidence decision").click()
+        expect(a.get_by_role("status")).to_have_text("Evidence verified.")
+        assert sql(f"select public_review_confirmed::text from ib_verification_evidence where user_id='{uid}'")=="true"
+        g.goto(BASE+"/ib-directory")
+        expect(g.get_by_text("Official evidence reviewed by FX staff",exact=False)).to_be_visible()
+        expect(g.get_by_text("Disposable applicant, synthetic review workflow only.",exact=True)).to_have_count(0)
+        expect(g.get_by_text("https://www.cysec.gov.cy/en-GB/home/",exact=True)).to_have_count(0)
+        # Stale evidence cannot retain the public status.
+        # Assert the stale-date constraint at the read boundary without
+        # bypassing the immutable review transition. A direct repeat review
+        # must be refused, and the displayed status persists.
+        sql(f"begin; do $stale$ begin update public.ib_verification_evidence set reviewed_at=now()-interval '181 days' where user_id='{uid}'; raise exception 'Repeat review unexpectedly allowed'; exception when raise_exception then if sqlerrm<>'Invalid evidence review transition' then raise; end if; end; $stale$; rollback;")
+        g.reload()
+        expect(g.get_by_text("Official evidence reviewed by FX staff",exact=False)).to_be_visible()
+        a.goto(BASE+"/admin/ib")
+        ecard=a.locator("article").filter(has_text="Disposable applicant, synthetic review workflow only.")
+        ecard.get_by_label("Evidence decision").select_option("revoked")
+        ecard.get_by_label("Private review rationale").fill("Synthetic isolated review revoked after test.")
+        ecard.get_by_role("button",name="Save evidence decision").click()
+        expect(a.get_by_role("status")).to_have_text("Evidence revoked.")
+        g.reload()
+        expect(g.get_by_text("Official evidence reviewed by FX staff",exact=False)).to_have_count(0)
+        ok("Consent-gated public evidence review, immutable and revoked status; no private fields")
         card=a.locator("article").filter(has_text="Private fixture partnership enquiry")
         card.get_by_label("Moderation decision").select_option("reviewed")
         card.get_by_role("button",name="Save",exact=True).click()

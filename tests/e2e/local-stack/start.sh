@@ -80,6 +80,7 @@ $P -d app -f "$ROOT/supabase/ib-portal-schema.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/ib-verification-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/financial-observation-schema.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/isolated-schema-reconciliation.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/ib-public-review-candidate.sql" >/dev/null
 # Real-profile route fixture for production-mode browser acceptance, never live data.
 if [ "${FX_ISOLATED_STACK:-0}" = "1" ]; then
   $P -d app -c "insert into brokers(slug,name,is_sample) values ('desktop-profile-fixture','Desktop Profile Fixture',false);" >/dev/null
