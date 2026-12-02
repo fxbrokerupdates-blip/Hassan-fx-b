@@ -86,6 +86,11 @@ jobs:
         run: |
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+      - name: Focused independent member, IB and recovery workflows
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/member_workflows.py
       - name: Authenticated desktop browser acceptance
         id: authenticated
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}

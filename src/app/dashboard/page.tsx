@@ -40,7 +40,7 @@ export default async function DashboardHome() {
     s.content_type === "article" ? `/dashboard/saved` : s.content_type === "ai_generation" ? `/dashboard/history?id=${s.content_id}` : "/dashboard/saved";
 
   return (
-    <><DesktopOverview now={Date.now()} name={first} userId={viewer.id} articles={[...(broker.data??[]),...(trading.data??[]),...(hot.data??[])] as unknown as Article[]}/><div className="space-y-6 fx-member-legacy">
+    <><DesktopOverview now={Date.now()} name={first} userId={viewer.id} articles={[...(broker.data??[]),...(trading.data??[]),...(hot.data??[])] as unknown as Article[]} markets={markets} personalArticles={(trading.data??[]) as unknown as Article[]} followedArticles={(followed.data??[]) as unknown as Article[]}/><div className="space-y-6 fx-member-legacy">
       <section className="card-navy flex flex-wrap items-center gap-4 p-6">
         <div className="flex-1">
           <p className="text-sm text-muted">{new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: tz }).format(new Date())}</p>

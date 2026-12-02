@@ -9,10 +9,10 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 3 | Live Financial Data | 8 | 1 | In progress |
 | 4 | News & AI Automation | 8 | 0 | In progress |
 | 5 | Trader Workspace | 7 | 0 | In progress |
-| 6 | IB Portal | 5 | 0 | Not started in this program |
+| 6 | IB Portal | 5 | 0 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 0 | In progress |
-| 8 | Admin & Super Admin | 8 | 0 | Not started in this program |
-| 9 | Notifications | 4 | 0 | Not started in this program |
+| 8 | Admin & Super Admin | 8 | 0 | In progress |
+| 9 | Notifications | 4 | 0 | In progress |
 | 10 | SEO & Website Growth | 6 | 0 | Not started in this program |
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
@@ -290,3 +290,7 @@ Recovered prior Phase 5 sequence: watchlist, journal, position size, pip/profit/
 ## Checkpoint closure candidate — populated member views (2026-12-02)
 
 Run [46805338506](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46805338506): desktop SUCCESS; functional 143201825708 passed journal opening/closing and P/L, watchlist add/remove, persisted plan/checklist and price-level tracking, then Collection name locator timed out. Exact 1b32436 preview READY target null. Source inspection found server components passing ordinary arrow functions into client ActionButton only when saved rows/collections or unread notifications exist; empty sweeps did not exercise this serialization path. Replace with bound exported server actions, preserve original locator, assert populated HTTP/render and row before interaction, add bounded isolated Next server diagnostics on failure. Also verify collection deletion retains saved item, actual saved-item removal, populated notification read and mark-all-read, and direct cross-account journal RLS. Add error feedback and affected-row checks. Root-cause hypothesis is concrete source defect; exact prior server exception unavailable because previous workflow did not capture server log. No checkpoint promoted before corrected acceptance. No production changes.
+
+### Independent closure coverage candidate
+
+Reproduced existing IB program/directory/enquiry contracts from read-only live schema/policy inspection in isolated SQL only; no production writes. Public anon directory reads limited to public fields. Member IB actions check source program, actual affected row and report DB read errors. Desktop dashboard now explicitly renders preference-filtered market news and followed-broker updates, independently from latest-news panel. Added independent focused browser acceptance for actual two-program comparison, consent/pending visibility, member moderation denial, enquiry submission, staff approval/review, removal, real one-use GoTrue recovery token/reset/new-password login and old-password denial, and actual preference-driven personalized news. Real email inbox delivery and Google OAuth not verified by isolated recovery token. Focused groups continue independently on failure; existing mandatory suites retained. Correct RLS fixture command output with quiet psql and ON_ERROR_STOP. All new tests require exact CI; no new certification or production changes.

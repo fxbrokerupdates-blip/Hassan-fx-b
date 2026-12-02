@@ -168,7 +168,8 @@ with sync_playwright() as p:
     admin_uid=sql("select id from profiles where email='admin@test.local'")
     # Test as authenticated database role; service-role and postgres are not valid RLS actors.
     isolated=f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','{admin_uid}',true); select count(*) from personal_trade_journal where user_id='{uid}';rollback;"
-    check("second account cannot see member journal",sql(isolated).splitlines()[-1]=="0")
+    rows=subprocess.check_output(["psql","-h","localhost","-p","55433","-U","postgres","-d","app","-q","-v","ON_ERROR_STOP=1","-tAc",isolated],text=True).strip().splitlines()
+    check("second account cannot see member journal",rows==[admin_uid,"0"])
     page.goto(f"{BASE}/admin"); page.wait_for_timeout(1500)
     check("admin overview renders", page.locator("text=Total registered").count() > 0 and not errors_on(page))
     pages = ["/admin/live", "/admin/analytics", "/admin/analytics?tab=funnels", "/admin/analytics?tab=retention", "/admin/rankings", "/admin/content-performance",

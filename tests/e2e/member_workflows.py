@@ -1,0 +1,176 @@
+"""Focused independent populated workflow acceptance, disposable stack only."""
+import os, subprocess, re, json, sys
+from urllib.request import Request, urlopen
+from playwright.sync_api import sync_playwright, expect
+BASE="http://localhost:3100"
+AUTH="http://localhost:54321"
+if os.environ.get("FX_ISOLATED_STACK")!="1" or os.environ.get("NEXT_PUBLIC_SUPABASE_URL")!=AUTH:
+    raise SystemExit("Refusing member fixtures outside isolated stack")
+PSQL=["psql","-h","localhost","-p","55433","-U","postgres","-d","app","-q","-v","ON_ERROR_STOP=1","-tAc"]
+def sql(q):return subprocess.check_output(PSQL+[q],text=True).strip()
+def ok(msg):print("PASS "+msg,flush=True)
+def login(page,email,password):
+    page.goto(BASE+"/login")
+    page.fill("#email",email)
+    page.fill("input[name=password]",password)
+    page.get_by_role("button",name="Login",exact=True).click()
+    page.wait_for_url("**/dashboard",timeout=15000)
+def consent(page):
+    button=page.get_by_role("button",name="Essential only",exact=True)
+    if button.is_visible():
+        button.click()
+        expect(page.get_by_role("region",name="Privacy choices")).not_to_be_visible()
+def local_auth(path, payload):
+    service=os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+    request=Request(AUTH+"/auth/v1"+path,data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","apikey":service,"Authorization":"Bearer "+service})
+    # Do not print token, link, response headers, or request body.
+    with urlopen(request,timeout=10) as resp:return json.load(resp)
+def run_ib(browser):
+    member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"],viewport={"width":1440,"height":900})
+    admin=browser.new_context(storage_state=os.environ["FX_DESKTOP_ADMIN_STATE"],viewport={"width":1440,"height":900})
+    guest=browser.new_context()
+    p,a,g=member.new_page(),admin.new_page(),guest.new_page()
+    uid=sql("select id from profiles where email='desktop-member@test.local'")
+    assert uid
+    try:
+        sql("insert into brokers(slug,name,is_sample) values ('ib-acceptance-fixture','IB Acceptance Fixture',false);")
+        bid=sql("select id from brokers where slug='ib-acceptance-fixture'")
+        sql(f"insert into ib_programs(broker_id,program_kind,title,description,official_url,commission_basis,active) values ('{bid}','ib','IB Workflow Fixture','Isolated synthetic program only','https://example.invalid/fixture','volume',true),('{bid}','affiliate','Affiliate Workflow Fixture','Isolated synthetic program only','https://example.invalid/fixture2','cpa',true);")
+        program=sql("select id from ib_programs where title='IB Workflow Fixture'")
+        g.goto(BASE+"/ib-programs?q=Workflow%20Fixture");consent(g)
+        expect(g.get_by_role("heading",name="IB Workflow Fixture",exact=True)).to_be_visible()
+        expect(g.get_by_role("heading",name="Affiliate Workflow Fixture",exact=True)).to_be_visible()
+        g.locator("input[name=compare]").first.check();g.locator("input[name=compare]").last.check()
+        g.get_by_role("button",name="Compare",exact=True).click()
+        expect(g.get_by_role("heading",name="Program comparison")).to_be_visible()
+        expect(g.get_by_role("table")).to_contain_text("IB Workflow Fixture")
+        expect(g.get_by_role("table")).to_contain_text("Affiliate Workflow Fixture")
+        ok("IB programs comparison with two real isolated DB rows")
+        p.goto(BASE+"/dashboard/ib");consent(p)
+        profile=p.get_by_role("region",name="IB directory profile")
+        profile.get_by_label("Display name").fill("Private IB Workflow Fixture")
+        profile.get_by_label("Region").fill("Fixture region")
+        profile.get_by_label("Bio").fill("Disposable public profile, no contact details.")
+        profile.get_by_label("I consent to publication",exact=False).check()
+        profile.get_by_role("button",name="Submit for review").click()
+        expect(profile.get_by_text("Status: pending")).to_be_visible()
+        assert sql(f"select status from ib_directory_profiles where user_id='{uid}'")=="pending"
+        g.goto(BASE+"/ib-directory")
+        expect(g.get_by_role("heading",name="Private IB Workflow Fixture")).to_have_count(0)
+        assert p.request.get(BASE+"/admin/ib").status==404
+        ok("IB pending profile not publicly visible; ordinary member cannot moderate")
+        request=p.get_by_role("region",name="Partnership enquiry")
+        request.get_by_label("Program",exact=True).select_option(program)
+        request.get_by_label("Message").fill("Private fixture partnership enquiry")
+        request.get_by_role("button",name="Submit private enquiry").click()
+        expect(p.get_by_role("status")).to_contain_text("Private request submitted")
+        assert sql(f"select count(*) from ib_partnership_requests where user_id='{uid}' and program_id='{program}' and status='pending'")=="1"
+        a.goto(BASE+"/admin/ib")
+        card=a.locator("article").filter(has_text="Private IB Workflow Fixture")
+        card.get_by_label("Moderation decision").select_option("approved")
+        card.get_by_role("button",name="Save",exact=True).click()
+        expect(a.get_by_role("status")).to_contain_text("Moderation saved")
+        assert sql(f"select status from ib_directory_profiles where user_id='{uid}'")=="approved"
+        g.goto(BASE+"/ib-directory")
+        expect(g.get_by_role("heading",name="Private IB Workflow Fixture")).to_be_visible()
+        expect(g.get_by_text("Private fixture partnership enquiry",exact=True)).to_have_count(0)
+        card=a.locator("article").filter(has_text="Private fixture partnership enquiry")
+        card.get_by_label("Moderation decision").select_option("reviewed")
+        card.get_by_role("button",name="Save",exact=True).click()
+        expect(a.get_by_role("status")).to_contain_text("Moderation saved")
+        p.goto(BASE+"/dashboard/ib")
+        expect(p.get_by_text("IB Workflow Fixture · reviewed",exact=False)).to_be_visible()
+        assert sql(f"select status from ib_partnership_requests where user_id='{uid}' and program_id='{program}'")=="reviewed"
+        p.get_by_role("button",name="Remove my listing").click()
+        expect(p.get_by_role("status")).to_contain_text("Directory profile removed")
+        g.goto(BASE+"/ib-directory")
+        expect(g.get_by_role("heading",name="Private IB Workflow Fixture")).to_have_count(0)
+        ok("IB enquiry lifecycle, moderation, approved publication and listing removal")
+    finally:
+        sql(f"delete from ib_partnership_requests where user_id='{uid}';delete from ib_directory_profiles where user_id='{uid}';delete from brokers where slug='ib-acceptance-fixture';")
+        for ctx in [member,admin,guest]:ctx.close()
+def run_recovery(browser):
+    # A real, separate disposable user. GoTrue admin generates a one-use recovery token,
+    # rather than requiring an external SMTP inbox. This does NOT prove email delivery.
+    email="recovery-fixture@test.local"
+    old="RecoveryFixture123"
+    new="RecoveryFixture456"
+    context=browser.new_context(viewport={"width":1440,"height":900})
+    p=context.new_page()
+    try:
+        p.goto(BASE+"/signup")
+        p.fill("#full_name","Recovery Fixture")
+        p.fill("#email",email)
+        p.select_option("#country","AE")
+        p.select_option("#profession","other")
+        p.fill("#phone","501234567")
+        p.fill("input[name=password]",old)
+        p.fill("input[name=confirm_password]",old)
+        p.check("input[name=terms]")
+        p.get_by_role("button",name="Create Account").click()
+        p.wait_for_url("**/dashboard",timeout=15000)
+        assert sql(f"select (email_verified_at is not null)::text from profiles where email='{email}'")=="true"
+        context.close()
+        context=browser.new_context(viewport={"width":1440,"height":900})
+        p=context.new_page()
+        p.goto(BASE+"/forgot-password")
+        p.get_by_label("Email",exact=True).fill(email)
+        p.get_by_role("button",name="Send reset link").click()
+        expect(p.get_by_text("If an account exists for that email",exact=False)).to_be_visible()
+        data=local_auth("/admin/generate_link",{"type":"recovery","email":email})
+        token=data.get("hashed_token") or data.get("properties",{}).get("hashed_token")
+        assert token,"Isolated Auth did not return a recovery hash"
+        try:
+            response=context.request.get(BASE+"/auth/confirm",params={"token_hash":token,"type":"recovery","next":"/reset-password"},max_redirects=0)
+            assert response.status in (302,303,307,308) and response.headers.get("location","").endswith("/reset-password"),"Recovery confirmation failed"
+        except Exception:
+            raise AssertionError("Disposable recovery confirmation did not establish a reset session") from None
+        p.goto(BASE+"/reset-password")
+        p.fill("input[name=password]",new)
+        p.fill("input[name=confirm_password]",new)
+        p.get_by_role("button",name="Update password").click()
+        expect(p.get_by_text("Password updated.",exact=False)).to_be_visible()
+        context.close()
+        context=browser.new_context(viewport={"width":1440,"height":900})
+        p=context.new_page()
+        login(p,email,new)
+        ok("real GoTrue recovery token, reset UI and subsequent new-password login")
+        # Old password must no longer authenticate (never log response bodies or token).
+        rejected=context.request.post(AUTH+"/auth/v1/token?grant_type=password",headers={"apikey":os.environ["NEXT_PUBLIC_SUPABASE_ANON_KEY"]},data={"email":email,"password":old})
+        assert rejected.status in (400,401,422)
+        ok("old password rejected after recovery")
+    finally:
+        context.close()
+        sql(f"delete from auth.users where email='{email}';")
+def run_preferences(browser):
+    member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"],viewport={"width":1440,"height":900})
+    p=member.new_page();uid=sql("select id from profiles where email='desktop-member@test.local'")
+    old=sql(f"select market_categories::text from user_preferences where user_id='{uid}'")
+    try:
+        sql("insert into news_articles(slug,title,news_type,status,market,priority,is_sample,published_at) values ('personal-gold-fixture','Personal Gold Workflow Fixture','trading','published','gold','warm',false,now()),('personal-forex-fixture','Personal Forex Workflow Fixture','trading','published','forex','warm',false,now());")
+        p.goto(BASE+"/dashboard/settings");consent(p)
+        prefs=p.locator("#preferences")
+        for box in prefs.locator("input[name=markets]").all():box.uncheck()
+        prefs.locator("input[name=markets][value=gold]").check()
+        prefs.get_by_role("button",name="Save",exact=True).click()
+        expect(prefs.get_by_role("status")).to_contain_text("Preferences saved")
+        p.goto(BASE+"/dashboard")
+        section=p.get_by_role("region",name="Personalized news")
+        expect(section.get_by_text("Gold",exact=True)).to_be_visible()
+        expect(section.get_by_role("link",name="Personal Gold Workflow Fixture")).to_be_visible()
+        expect(section.get_by_role("link",name="Personal Forex Workflow Fixture")).to_have_count(0)
+        ok("saved market preference actually changes desktop personalized news")
+    finally:
+        sql("delete from news_articles where slug in ('personal-gold-fixture','personal-forex-fixture');")
+        if old:sql(f"update user_preferences set market_categories='{old}'::text[] where user_id='{uid}'")
+        member.close()
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    failures=[]
+    for name,fn in [("IB lifecycle",run_ib),("Account recovery",run_recovery),("Personalized dashboard",run_preferences)]:
+        try:fn(browser)
+        except Exception as exc:
+            # Auth tokens never printed by recovery diagnostics.
+            print("FAIL "+name+" "+str(exc)[:1800],flush=True);failures.append(name)
+    browser.close()
+    if failures:raise SystemExit("Focused failures: "+", ".join(failures))
