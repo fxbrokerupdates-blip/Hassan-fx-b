@@ -10,14 +10,14 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 4 | News & AI Automation | 8 | 0 | In progress |
 | 5 | Trader Workspace | 7 | 5 | In progress |
 | 6 | IB Portal | 5 | 0 | In progress |
-| 7 | User Accounts & Member Dashboard | 6 | 0 | In progress |
+| 7 | User Accounts & Member Dashboard | 6 | 1 | In progress |
 | 8 | Admin & Super Admin | 8 | 0 | In progress |
 | 9 | Notifications | 4 | 0 | In progress |
 | 10 | SEO & Website Growth | 6 | 0 | Not started in this program |
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **14** | |
+| **Total** | | **82** | **15** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -328,3 +328,8 @@ Functional job [143210355259](https://github.com/fxbrokerupdates-blip/Hassan-fx-
 | Outstanding visual approval | 1.1 | Exact approved member reference and owner visual parity sign-off unavailable |
 
 No production DB writes, billing changes, production merge/promotion or active run cancellation. Continue independent local acceptance rather than treating external blockers as global blockers.
+
+
+## Phase 7 — independent profile/preference acceptance
+
+**7.5 Complete — profile and notification preferences.** Exact 11649e7 functional job 143210355259 in run 46807872819 verifies actual profile edit (Alice M. persisted), market preference save (gold in authenticated user's preferences), notification preference save (new_prompt false), actual in-app read and mark-all-read, with no client runtime errors. Earlier populated-member settings acceptance passed. Profile and settings actions/UI unchanged between f70dc1a and 11649e7; previous desktop sweep succeeded and exact preview READY. Accept existing profile/preferences scope only, not avatar storage delivery, password recovery, external email confirmation, MFA or full account-security acceptance. Those separate requirements remain open. Newly accepted IDs across this batch: 5.1,5.2,5.3,5.4,5.6,7.5. Overall 15/82, remaining 67; 5.5 is still open pending focused evidence. Release-wide regression remains mandatory and current focused group failed; do not promote. This tracker-only documentation update is outside the mandatory workflow's push path filters and does not cancel the active desktop job.
