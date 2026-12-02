@@ -15,7 +15,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 9 | Notifications | 4 | 2 | In progress |
 | 10 | SEO & Website Growth | 6 | 4 | In progress |
 | 11 | Security & Performance | 6 | 3 | In progress |
-| 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
+| 12 | Premium Mobile UI | 5 | 0 | In progress |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
 | **Total** | | **82** | **50** | |
 
@@ -655,3 +655,5 @@ While 47b88c8 CI is active, added loopback-only encrypted PostgreSQL archive and
 47b88c8 run [46851104803](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46851104803) all four jobs independently confirmed SUCCESS (mobile 143355733587, desktop 143355733738, functional 143355733802, email 143355734066). Mobile logs contain 12 guest/member drawer and consent passes across all six widths and 150 route-width passes. Artifact 15589322110 available; visual inspection still required. Exact preview dpl_8SUmyrLbhpDZq3X166aGRJN4fPzZ requested because no existing matching deployment; BUILDING on exact SHA, no production target. Integrated both prior staged commits to 45bebd4 with zero behind, active successor run 46853876561. Preserve 50/82 until original checkpoint and exact preview gates satisfied.
 
 Independent 6.5 candidate: private IB evidence table with owner/staff RLS, applicant submission and resubmission, explicit staff decision/rationale, revocation and transition guard; separate from existing editorial listing approval. No public verification badge or actual authorization claim. SQL candidate applied by disposable test stack only, not deployed database. Extended IB browser lifecycle fixture tests. Actual PostgreSQL, browser and direct security acceptance pending; staging only while active CI runs. Real evidence review and approved public verification projection remain open. No production writes.
+
+Exact prior preview dpl_8SUmyrLbhpDZq3X166aGRJN4fPzZ verified READY with git SHA 47b88c8bf588aa5ac4b3a65577a9f939b6738605 and target null. Downloaded all 36 genuine mobile PNGs from artifact 15589322110 and reviewed six-width contact sheet plus 320/390 detailed captures: quick nav unobstructed; privacy choice overlay still covers some content until user chooses, as expected; narrow hero headline and compact workspace need refinement. Not full mobile design approval. Successor staging adds actual mobile search via drawer, touch account/profile navigation, 44px public menu controls, clean post-consent screenshots and IB evidence RLS/anonymous-grant inventory. New acceptance not run yet; no 12.2 closure until missing original interactions pass. 50/82 remains.

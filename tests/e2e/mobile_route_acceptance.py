@@ -5,7 +5,7 @@ This does not test actual iOS hardware or third-party market providers.
 import os
 from pathlib import Path
 from urllib.parse import urlparse
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright, expect, TimeoutError as PlaywrightTimeout
 
 BASE = os.environ.get("FX_DESKTOP_BASE", "http://localhost:3100").rstrip("/")
 assert BASE in ("http://localhost:3100", "http://127.0.0.1:3100"), "Loopback only"
@@ -51,8 +51,15 @@ with sync_playwright() as p:
                     expect(page.locator("main#main")).to_be_visible()
                     page.evaluate("document.fonts.ready")
                     consent = page.get_by_role("button", name="Essential only", exact=True)
+                    if path in ("/", "/dashboard"):
+                        # Wait for real client hydration before capturing a clean post-choice view.
+                        try:
+                            consent.wait_for(state="visible", timeout=3000)
+                        except PlaywrightTimeout:
+                            pass
                     if consent.is_visible():
                         consent.click()
+                        expect(consent).to_be_hidden()
                     dimensions = page.evaluate("""() => ({
                         viewport: document.documentElement.clientWidth,
                         content: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)

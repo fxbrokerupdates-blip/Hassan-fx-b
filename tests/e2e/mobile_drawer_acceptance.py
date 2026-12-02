@@ -77,8 +77,26 @@ with sync_playwright() as p:
                 expect(quick.get_by_role("link", name="News", exact=True)).to_be_visible()
                 assert page.evaluate("localStorage.getItem('fxbu_analytics_consent')") == value
                 expect(consent).to_be_hidden()
+                # Real touch navigation to profile/account, then search via the drawer.
+                quick.get_by_role("link", name="Profile" if state else "Account", exact=True).tap()
+                if state:
+                    page.wait_for_url("**/dashboard/profile")
+                    expect(page.locator("main#main")).to_be_visible()
+                else:
+                    page.wait_for_url("**/login?**")
+                page.goto(BASE + home, wait_until="domcontentloaded")
+                expect(trigger).to_be_visible()
+                assert trigger.bounding_box()["height"] >= 44
+                trigger.tap()
+                expect(dialog).to_be_visible()
+                search = dialog.get_by_role("textbox", name="Search website" if state else "Search news")
+                search.fill("gold")
+                search.press("Enter")
+                page.wait_for_url("**/search?q=gold")
+                expect(page.locator("main#main")).to_be_visible()
+                expect(dialog).to_be_hidden()
                 assert not errors, errors
-                print(f"PASS {width}px {home} pre/post consent navigation, {value}, drawer focus and dismissal")
+                print(f"PASS {width}px {home} pre/post consent, {value}, focus, touch account/profile and drawer search")
             except Exception as error:
                 failures.append(f"{width}px {home}: {error}")
                 print("FAIL " + failures[-1])

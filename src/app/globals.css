@@ -1302,3 +1302,14 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
   .fx-mobile-member-shortcuts a:focus-visible,.fx-mobile-market-tools a:focus-visible{outline:2px solid var(--bright-gold);outline-offset:2px}
 }
 @media(max-width:359px){.fx-mobile-market-tools .fx-market-card{min-height:104px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* Mobile search/menu touch targets without crowding the compact logo. */
+@media(max-width:639px){
+  .fx-pro-header .fx-pro-header-main{gap:8px}
+  .fx-pro-header .fx-pro-header-main>a{min-width:0;flex-shrink:1}
+  .fx-pro-header .fx-pro-header-main>a img{width:clamp(104px,40vw,190px);max-width:100%}
+  .fx-pro-header-main>div:last-child{gap:4px;flex-shrink:0}
+  .fx-pro-header-main button[aria-label="Search"],.fx-pro-header-main button[aria-label="Open menu"],.fx-pro-header-main a[aria-label^="Notifications"]{width:44px;height:44px}
+  .fx-pro-header-main button[aria-label="Account menu"]{min-height:44px;min-width:44px;padding-inline:6px}
+  .fx-legacy-home h1{overflow-wrap:break-word}
+}
