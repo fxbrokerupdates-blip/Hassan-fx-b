@@ -7,7 +7,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 4 | In progress |
 | 3 | Live Financial Data | 8 | 5 | In progress |
-| 4 | News & AI Automation | 8 | 4 | In progress |
+| 4 | News & AI Automation | 8 | 5 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 3 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 4 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 3 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **47** | |
+| **Total** | | **82** | **48** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -568,3 +568,9 @@ Exact integration c3500bbef0ef3b28d86a39ccb7b6b0cb0558903d: both jobs terminal, 
 
 - Integration d9b85172141e16c241dae7cff1d40b0688c0f0ca is fast-forwarded on PR #5 (122 commits). Exact Vercel preview dpl_GfoN84cixdLifrDUx4jgTtJq8URd READY, target null, https://fx-broker-updates-nextjs-test-r9paybqz2.vercel.app. Economic scheduler runtime unchanged from independently passing c3500bb. Successor mandatory push-run ID/result unavailable through the connected PR-run listing and status endpoint; do not claim a full pass. Keep 4.5 scoped to verified isolated scheduled in-app reminders, with actual production activation/scheduling still pending. No premature checkpoint-count increment; 47/82 remains the last certified total.
 - Independent staged 9.3 work: 7860d4989ac618afc7473441c76b39d44e836043 / b40ecbb7603e7b7e0779586ca48596d501a4fc56 strict source/article eligibility; a6696e54153fd866bca5bb4868fe80acee5ba44e regression suite; de762ef3360c5e8e9015e34d34571d7cd1e9cf3f bounded scheduler; 7b5fc93b94274e139bc795528880cec5efddd7e4 wiring; a544c5bbf44cf8ff6e6edf28bd8c136d4f36c17c actual isolated cron-to-browser acceptance candidate; b7e2d97ea2d980c8ba5010819a8fd6abbc773fa1 independent workflow step after existing tests. Allows only active non-sample exact broker and currently enabled, collection-permitted, trusted, auto-publish broker RSS/press source, HTTPS same host, recent already published excerpts without a review reason. Reuses manual article dedupe key, honors cancellation/scheduled status and existing follower preferences via delivery RPC, no external sends. Bounded to 200 sources, 500 recent article rows and 20 new notices per run; backlog above scan limits requires follow-up. No actual source entitlement or broker-news provider verified by this code. Exact policy Git blob 576c36588739e77e6c7816b1ab9a510942dca1ed independently copied and hash-verified locally; strict TypeScript and 24 direct policy cases PASS. Full scheduler/database/browser fixture not run yet; staging only. Preserve active integration CI, do not promote or change billing. External TradingView browser acceptance remains blocked by local DNS and missing connected browser context.
+
+## Exact accepted regression — 46825125298
+
+Both mandatory jobs SUCCESS: desktop 143268202164 (95/95 units, lint, typecheck, build, all isolated acceptance steps), functional 143268202562 (59/59). Exact integration d9b85172141e16c241dae7cff1d40b0688c0f0ca preview dpl_GfoN84cixdLifrDUx4jgTtJq8URd READY, target null. Functional log explicitly passed genuine no-data chart and persisted price tracker and historical price tracker (not live alerts). Desktop actual cron endpoint, opted-in persistence, opt-out exclusion, repeat dedupe, notification navigation/read persistence passed. Public FX chart and isolated retention/secondary local recovery passed. No rerun of unchanged revision needed.
+
+**4.5 Complete — high-impact event alerts**, scoped to timed, recently checked curated official schedule, 30-minute in-app reminder, eligible member preferences and actual isolated scheduler-to-browser behavior on exact fully green revision with READY preview. This is the original high-impact event alert implementation requirement, not global real-time feed or external delivery. Production scheduler activation/coverage remains a launch gate; 9.3 broker-news automation, 5.7 licensed live price alerts, 11.5 production scheduled retention/offsite and 3.5 external chart rendering remain open. Phase 4 5/8; **48/82, remaining 34**. No production change.
