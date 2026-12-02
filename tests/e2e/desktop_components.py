@@ -402,8 +402,8 @@ with sync_playwright() as p:
         passed("no data chart state")
         # The market tables belong to later production data phases. This fixture is
         # only a minimal local read contract, never a production migration or feed.
-        assert sql("select to_regclass('public.fx_reference_rates') is null")=="t"
-        sql("create table public.fx_reference_rates(currency text,period date,units_per_eur numeric); grant select on public.fx_reference_rates to anon,authenticated; insert into public.fx_reference_rates select c, date '2001-01-01'+d, base*(1+d::numeric/1000) from (values ('AUD',1.5),('CAD',1.4),('CHF',0.9),('GBP',0.8),('JPY',150.0),('NZD',1.6),('USD',1.1)) s(c,base) cross join generate_series(0,5) d; notify pgrst, 'reload schema';")
+        assert sql("select count(*) from public.fx_reference_rates")=="0"
+        sql("insert into public.fx_reference_rates(currency,period,units_per_eur) select c, date '2001-01-01'+d, base*(1+d::numeric/1000) from (values ('AUD',1.5),('CAD',1.4),('CHF',0.9),('GBP',0.8),('JPY',150.0),('NZD',1.6),('USD',1.1)) s(c,base) cross join generate_series(0,5) d; notify pgrst, 'reload schema';")
         fixture_created=True
         for attempt in range(20):
             try:
@@ -645,7 +645,7 @@ with sync_playwright() as p:
         if broker_fixture_created:
             sql("delete from brokers where slug like 'phase2-fixture-%';")
         if fixture_created:
-            sql("drop table public.fx_reference_rates; notify pgrst, 'reload schema';")
+            sql("delete from public.fx_reference_rates where period between date '2001-01-01' and date '2001-01-06';")
         if "social" in changed:section_save(a,"Social & promotion cards",social,visible=social_visible)
         if "daily" in changed:section_save(a,"Daily free content tools",daily,visible=daily_visible)
         if "updates" in changed:section_save(a,"Today\u0027s updates panels",updates,visible=updates_visible)

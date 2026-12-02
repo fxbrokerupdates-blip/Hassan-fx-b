@@ -66,7 +66,8 @@ export function cotSnapshots(rows:Cot[],asOf=new Date()){
  const grouped=new Map<string,Map<string,Cot>>(),invalid=new Set<string>();
  for(const row of rows){
   if(!COT_CURRENCIES.some(c=>c===row.currency)||observationStatus(row.period,10,asOf)==="unavailable")continue;
-  if(contractCount(row.open_interest)===null||!positioning(row.asset_long,row.asset_short)||!positioning(row.leveraged_long,row.leveraged_short)){invalid.add(row.period);continue;}
+  const oi=contractCount(row.open_interest);
+  if(oi===null||oi<=0||!positioning(row.asset_long,row.asset_short)||!positioning(row.leveraged_long,row.leveraged_short)||[row.asset_long,row.asset_short,row.leveraged_long,row.leveraged_short].some(v=>(contractCount(v)??Infinity)>oi)){invalid.add(row.period);continue;}
   const byCurrency=grouped.get(row.period)??new Map<string,Cot>();
   if(byCurrency.has(row.currency))invalid.add(row.period);
   byCurrency.set(row.currency,row);grouped.set(row.period,byCurrency);

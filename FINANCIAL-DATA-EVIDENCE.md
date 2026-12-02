@@ -21,3 +21,8 @@ Official ECB December 1 indexed reference table cross-check: AUD 1.6403, CAD 1.5
 ### 2026-12-02 CFTC numerical cross-check
 
 Production read-only query returned all seven 2026-11-24 futures-only rows. Official CFTC financial futures long-report indexed excerpts (https://www.cftc.gov/dea/futures/financial_lf.htm) matched EUR, AUD, CAD, CHF and JPY open interest and both long/short participant pairs, and GBP/NZD participant pairs. The directly retrieved report was stale and GBP/NZD open interest was not independently confirmed in the excerpts. Do not mark full numerical source acceptance or live refresh based on this partial comparison. No production records altered.
+
+
+## December 2 successor acceptance candidate
+
+Production read-only inspection reproduced exact columns, primary keys, value checks, public SELECT RLS and security-invoker latest macro view in isolated financial-observation-schema.sql. No new production migration. New independent browser/DB acceptance uses explicitly synthetic historical fixtures (not real prices), verifies actual COT table net and change arithmetic, latest macro projection, historical labels, public read-only authorization and session clock. Existing chart fixture now uses actual isolated schema and deletes only its own rows; no DROP or production writes. Source comparison update: current indexed CFTC November 24 futures-only report confirms GBP open interest 258,288; NZD open interest still not independently matched. Exact acceptance pending.
