@@ -1,12 +1,12 @@
 # FX Broker Updates — master completion tracker
 
-Updated 2026-12-01. Completion requires implementation, actual acceptance evidence and deployment verification. Owner authorized Phase 2 development while Phase 1 owner-dependent gates remain pending (2026-12-01). No mobile redesign or production promotion.
+Updated 2026-12-02. Completion requires implementation, actual acceptance evidence and deployment verification. Owner authorized Phase 2 development while Phase 1 owner-dependent gates remain pending (2026-12-01). No mobile redesign or production promotion.
 
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
-| 3 | Live Financial Data | 8 | 0 | In progress |
+| 3 | Live Financial Data | 8 | 1 | In progress |
 | 4 | News & AI Automation | 8 | 0 | In progress |
 | 5 | Trader Workspace | 7 | 0 | Not started in this program |
 | 6 | IB Portal | 5 | 0 | Not started in this program |
@@ -17,7 +17,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **8** | |
+| **Total** | | **82** | **9** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -263,3 +263,11 @@ Prior 7cf968e acceptance confirmed both jobs SUCCESS in run 46800797017, 56/56 u
 ### Production schema and official-worker compatibility evidence
 
 Read-only 2026-12-02 production inspection: 100 active non-sample broker profiles, 82 legacy regulation rows marked verified with date/URL and 13 unverified rows, but broker_regulations.legal_entity is not installed yet. No broker promotion rows. Do not count legacy recorded status as entity-level verification or invent offers. Candidate reads legacy regulation rows in the checker without selecting a nonexistent column and labels missing legal entity as evidence incomplete; exact entity predicate remains fail-closed. Final release needs reviewed additive migration and independently matched official evidence. Actual production news source inventory: 10 enabled permitted sources, 8 with recorded recent success, two RBA feeds no success. Deployed private RSS functions had 11-source allowlist and RDF support not present in repository snapshot. Candidate reconciles existing allowlist, exact provider host checks and ECB RDF parsing; added isolated RDF regression. Existing collection flags are not independent legal permission evidence. No production worker or schema changed. Reconcile live source permissions and refresh health before rollout. Remaining 74 checkpoints; no new closure yet.
+
+### Phase 3 currency-strength acceptance — exact 8b8dc7e
+
+Both mandatory jobs in [run 46801792228](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46801792228) succeeded (desktop 143189806685, functional 143189807084). Lint, TypeScript, build, 62/62 units, guest/authenticated desktop sweeps and component acceptance passed. Screenshot artifact 15567531138. Exact non-production preview dpl_EFfTuxBvQPTc4fkAizvFyx3yAuWi READY, target null, https://fx-broker-updates-nextjs-test-hj6x0nwfo.vercel.app . Browser acceptance exercised populated chart data and controls, public/member calendar filters/timezone, complete historical FX basket and missing interval. Read-only production query returned 21 complete seven-currency positive-rate dates, with EUR normalized to one. All seven latest observations match the official ECB publication for December 1. Independent equal-weight geometric mean recalculation produced finite eight-currency results for 1, 5 and 20 published observation intervals: strongest/weakest AUD +0.562789% / CHF -0.464362% (Nov 30), CAD +0.830942% / CHF -0.443984% (Nov 24), USD +2.762002% / AUD -2.842317% (Nov 3). ECB public statistical reuse policy applies subject to attribution/disclaimer; source link and non-live labels present. Accept currency strength (3.5 in user-provided sequence) for daily reference-based scope only; no intraday/executable quote claim, positive 20-interval browser fixture not separately exercised. Phase 3 1/8, overall 9/82, remaining 73. Other Phase 3 checkpoints remain open; calendar is a dated schedule snapshot, COT numeric source comparison and full live provider acceptance outstanding.
+
+### Next integrated candidate
+
+Staged Phase 4 SQL RSS and AI advisory changes plus broker legacy-schema compatibility in f8e3cf1 and 7bfec99 integrated only after run 46801792228 terminated successfully. Candidate includes isolated SQL worker acceptance, preserved 11-source allowlist and RDF, strict AI permission/quota/schema controls, and fail-closed legacy legal-entity presentation. New mandatory CI and exact preview acceptance pending. No production migration, deployment promotion, paid service, or external AI invocation. No Phase 4 or additional Phase 2 closure claimed. Temporary staging ref phase-3-4-acceptance-candidate preserved during active prior CI; existing PR #5 remains the integration PR.

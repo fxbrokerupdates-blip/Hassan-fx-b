@@ -11,3 +11,8 @@ Read-only production database inspection; no refresh triggered or records change
 - TradingView display widgets: https://www.tradingview.com/widget/ and https://www.tradingview.com/policies/ . Default branding retained, explicit user load, display only, not extraction, database input, automated alerts, or universal live quotes. Data may be delayed or unavailable. No new paid entitlement or direct exchange data agreement. Actual third-party render and symbol coverage acceptance still outstanding.
 
 Production FX, COT, macro observations and source-health tables have RLS enabled with public SELECT policies; macro_latest is a security-invoker view. No database changes in this batch. Existing worker SQL and schema reproducibility, provider terms, data accuracy, freshness monitoring and live/official-source acceptance must be completed before full Phase 3 signoff.
+
+
+## Additional acceptance — 2026-12-02
+
+Official ECB December 1 indexed reference table cross-check: AUD 1.6403, CAD 1.5550, CHF 0.9193, GBP 0.83543, JPY 174.37, NZD 2.0037, USD 1.0907, all seven match stored values. ECB ESCB statistical reuse policy: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/escb_public_commitment_on_european_statistics.en.html ; see also site copyright/disclaimer and source attribution. Read-only query returned 21 complete positive-rate dates; independent eight-currency basket calculations for 1/5/20 intervals finite (comparison dates Nov 30, Nov 24, Nov 3). Full exact 8b8dc7e CI and preview accepted; currency strength only marked complete under daily reference-based scope. No production data mutation.
