@@ -78,7 +78,9 @@ def run_ib(browser):
         ecard.get_by_label("Evidence decision").select_option("rejected")
         ecard.get_by_label("Private review rationale").fill("Fixture rejection: no genuine source supplied.")
         ecard.get_by_role("button",name="Save evidence decision").click()
-        expect(a.get_by_role("status")).to_contain_text("Moderation saved")
+        expect(a.get_by_role("status")).to_have_text("Evidence rejected.")
+        assert sql(f"select status from ib_verification_evidence where user_id='{uid}'")=="rejected", "Evidence transaction did not persist rejected"
+        assert sql(f"select count(*) from ib_verification_evidence where user_id='{uid}' and reviewed_at is not null and reviewed_by is not null and length(review_note)>=20")=="1"
         p.goto(BASE+"/dashboard/ib")
         expect(evidence.get_by_text("Evidence status: rejected")).to_be_visible()
         evidence.get_by_label("Evidence explanation").fill("Synthetic resubmission for isolated lifecycle testing.")
@@ -89,14 +91,26 @@ def run_ib(browser):
         ecard.get_by_label("Evidence decision").select_option("verified")
         ecard.get_by_label("Private review rationale").fill("Isolated fixture decision only, not a real authorization.")
         ecard.get_by_role("button",name="Save evidence decision").click()
-        expect(a.get_by_role("status")).to_contain_text("Moderation saved")
+        expect(a.get_by_role("status")).to_have_text("Evidence verified.")
+        assert sql(f"select status from ib_verification_evidence where user_id='{uid}'")=="verified", "Evidence transaction did not persist verified"
+        assert sql(f"select count(*) from ib_verification_evidence where user_id='{uid}' and reviewed_at is not null and reviewed_by is not null and length(review_note)>=20")=="1"
+        p.goto(BASE+"/dashboard/ib")
+        expect(evidence.get_by_text("Evidence status: verified",exact=True)).to_be_visible()
         ecard=a.locator("article").filter(has_text="Synthetic resubmission")
+        expect(ecard.get_by_role("heading")).to_contain_text("· verified")
         ecard.get_by_label("Evidence decision").select_option("revoked")
         ecard.get_by_label("Private review rationale").fill("Isolated fixture revocation of internal evidence decision.")
         ecard.get_by_role("button",name="Save evidence decision").click()
-        expect(a.get_by_role("status")).to_contain_text("Moderation saved")
+        expect(a.get_by_role("status")).to_have_text("Evidence revoked.")
+        assert sql(f"select status from ib_verification_evidence where user_id='{uid}'")=="revoked", "Evidence transaction did not persist revoked"
+        assert sql(f"select count(*) from ib_verification_evidence where user_id='{uid}' and reviewed_at is not null and reviewed_by is not null and length(review_note)>=20")=="1"
         p.goto(BASE+"/dashboard/ib")
-        expect(evidence.get_by_text("Evidence status: revoked")).to_be_visible()
+        expect(evidence.get_by_text("Evidence status: revoked",exact=True)).to_be_visible()
+        expect(evidence.get_by_text("Isolated fixture revocation of internal evidence decision.",exact=True)).to_be_visible()
+        p.reload()
+        expect(evidence.get_by_text("Evidence status: revoked",exact=True)).to_be_visible()
+        g.goto(BASE+"/ib-directory")
+        expect(g.get_by_text("Synthetic resubmission",exact=False)).to_have_count(0)
         ok("IB private evidence submission, rejection, resubmission, internal review and revocation")
         request=p.get_by_role("region",name="Partnership enquiry")
         field=request.get_by_label("Program",exact=True)
