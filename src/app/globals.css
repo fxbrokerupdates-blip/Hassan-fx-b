@@ -1341,3 +1341,13 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-member-notifications li{flex-wrap:wrap}
  .fx-member-notifications li>button{min-height:44px}
 }
+
+/* Keep overflow tables keyboard-accessible and visible focus outside mobile-only layout. */
+.fx-scroll-region:focus-visible{outline:2px solid var(--bright-gold);outline-offset:2px}
+@media(max-width:767px){
+ .fx-member-trader .input,.fx-news-filters .input{font-size:16px;min-height:44px;min-width:0;max-width:100%}
+ .fx-member-trader button,.fx-news-filters button{min-height:44px}
+ .fx-member-trader form>label{min-width:0}
+ .fx-member-trader textarea{min-height:90px}
+ .fx-member-trader form input[type=checkbox]{min-width:20px;min-height:20px;flex:none}
+}

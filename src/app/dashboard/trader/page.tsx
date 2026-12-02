@@ -39,7 +39,7 @@ async function plan(form:FormData){"use server";
 }
 const msg:Record<string,string>={saved:"Saved successfully.",verify:"An active email-verified account is required to save.",invalid:"Please check the values and dates.",failed:"Unable to save. Check the values or try again."};
 const fmt=(v:unknown)=>v===null||v===undefined?"—":Number(v).toLocaleString("en-US",{maximumFractionDigits:5});
-function Field({name,label,type="text",value,required=true}:{name:string;label:string;type?:string;value?:string|number;required?:boolean}){return <label className="block text-xs text-muted">{label}<input className="input mt-1" name={name} type={type} step={type==="number"?"any":undefined} defaultValue={value} required={required}/></label>}
+function Field({name,label,type="text",value,required=true}:{name:string;label:string;type?:string;value?:string|number;required?:boolean}){return <label className="block text-xs text-muted">{label}<input className="input mt-1" name={name} type={type} step={type==="number"?"any":undefined} inputMode={type==="number"?"decimal":undefined} defaultValue={value} required={required}/></label>}
 function Options({name,label,values,value}:{name:string;label:string;values:readonly string[];value?:string}){return <label className="block text-xs text-muted">{label}<select className="input mt-1" name={name} defaultValue={value}>{values.map(v=><option key={v} value={v}>{v}</option>)}</select></label>}
 export default async function Trader({searchParams}:{searchParams:Promise<{result?:string;range?:string}>}){
  const viewer=await requireUser(URL);const db=await createSupabaseServer();const params=await searchParams;const range=params.range==="week"?7:params.range==="month"?30:0;const cutoff=new Date(Date.now()-range*86400000).toISOString();

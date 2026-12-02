@@ -1,5 +1,5 @@
 """Touch and persistence acceptance on the disposable stack; no external providers."""
-import os, subprocess, time
+import os, subprocess, time, re
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright, expect
 
@@ -27,6 +27,58 @@ def choice(page):
 def bounded(page,width):
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth")<=width+1,page.url
+def check_table_scroll(region):
+    region.focus()
+    expect(region).to_be_focused()
+    if region.evaluate("(el) => el.scrollWidth > el.clientWidth"):
+        region.press("ArrowRight")
+        page=region.page
+        page.wait_for_function("(el) => el.scrollLeft > 0",arg=region.element_handle(),timeout=3000)
+        assert region.evaluate("(el) => el.scrollLeft > 0"),"Table cannot scroll independently"
+        region.evaluate("(el) => { el.scrollLeft = 0; }")
+def calculator(page,width):
+    goto(page,"/trading-calculators")
+    calc=page.locator(".fx-calculator-board")
+    def result(label,value):
+        card=calc.locator(".fx-calculator-result").filter(has=page.get_by_text(label,exact=True))
+        expect(card).to_have_count(1)
+        expect(card.locator("p").last).to_have_text(value)
+    expected={"Risk budget":"10","Risk per 1 lot":"500","Risk-based lots":"0.02","Stop distance (pips)":"50","Pip value (example lots)":"0.2","Estimated margin":"22","Target P/L (gross)":"20","Stop loss amount (gross)":"10","Reward : risk":"2 : 1"}
+    for label,value in expected.items(): result(label,value)
+    stop=calc.get_by_label("Stop loss",exact=True)
+    stop.tap()
+    expect(stop).to_be_focused()
+    assert stop.get_attribute("inputmode")=="decimal" and stop.bounding_box()["height"]>=44
+    stop.fill("1.12")
+    result("Risk-based lots","—")
+    expect(calc.get_by_role("status")).to_contain_text("Enter a stop below entry")
+    stop.fill("1.095")
+    result("Risk-based lots","0.02")
+    calc.get_by_label("Instrument preset").select_option("XAUUSD")
+    expect(calc.get_by_label("Price units per pip")).to_have_value("0.1")
+    calc.get_by_label("Entry price").fill("2600")
+    stop.fill("2595")
+    calc.get_by_label("Take profit").fill("2610")
+    result("Risk-based lots","0.02")
+    result("Stop distance (pips)","50")
+    result("Pip value (example lots)","0.2")
+    result("Target P/L (gross)","20")
+    bounded(page,width)
+def news_filters(page,width):
+    goto(page,"/dashboard/news?type=broker")
+    filters=page.get_by_role("search",name="Filter news")
+    field=filters.get_by_role("textbox",name="Search",exact=True)
+    field.tap()
+    expect(field).to_be_focused()
+    field.fill("fxmobileisolatednomatchingheadline")
+    filters.get_by_role("combobox",name="Priority").select_option("hot")
+    filters.get_by_role("button",name="Apply",exact=True).tap()
+    expect(page).to_have_url(re.compile(r"type=broker.*q=fxmobileisolatednomatchingheadline.*priority=hot"))
+    expect(page.get_by_text("No articles match these filters yet.",exact=False)).to_be_visible()
+    filters.get_by_role("button",name="Clear filters").tap()
+    expect(page).to_have_url(BASE+"/dashboard/news?type=broker")
+    expect(filters.get_by_role("textbox",name="Search",exact=True)).to_have_value("")
+    bounded(page,width)
 def financial(page,width):
     goto(page,"/market-quotes")
     chart=page.get_by_role("region",name="Historical FX charts")
@@ -50,6 +102,7 @@ def financial(page,width):
     page.get_by_role("button",name="Apply",exact=True).tap()
     page.wait_for_url("**/economic-calendar?*currency=USD*impact=High*")
     expect(page.get_by_role("table").locator("tbody tr").first).to_be_visible()
+    check_table_scroll(page.get_by_role("region",name="Economic calendar results"))
     for row in page.get_by_role("table").locator("tbody tr").all():
         expect(row.locator("td").nth(1)).to_have_text("USD")
         expect(row.locator("td").nth(2)).to_have_text("High")
@@ -58,6 +111,7 @@ def financial(page,width):
     page.get_by_role("navigation",name="Observation period").get_by_role("link",name="5D").tap()
     expect(page.get_by_role("navigation",name="Observation period").get_by_role("link",name="5D")).to_have_attribute("aria-current","page")
     expect(page.get_by_role("table").locator("tbody tr")).to_have_count(8)
+    check_table_scroll(page.get_by_role("region",name="FX performance heatmap table"))
     bounded(page,width)
     goto(page,"/compare-brokers")
     page.get_by_label("Broker 1",exact=True).select_option("desktop-profile-fixture")
@@ -65,16 +119,23 @@ def financial(page,width):
     page.get_by_role("button",name="Compare",exact=True).tap()
     expect(page.get_by_role("table").first).to_contain_text("Mobile Interaction Fixture")
     expect(page.get_by_role("table").first).to_contain_text("Desktop Profile Fixture")
+    check_table_scroll(page.get_by_role("region",name="Broker comparison"))
     bounded(page,width)
     goto(page,"/market-sentiment")
     expect(page.locator(".fx-cot-table tbody tr")).to_have_count(7)
     bounded(page,width)
-    print(f"PASS {width}px historical chart controls, local advanced-chart wrapper, calendar filters, currency strength, broker comparison and COT",flush=True)
+    calculator(page,width)
+    news_filters(page,width)
+    print(f"PASS {width}px historical chart, calendar filters, currency strength, broker comparison, COT, all nine calculator results, news filters and focusable scrolling tables",flush=True)
 def member(page,width,uid):
     goto(page,"/dashboard/trader")
     journal=page.get_by_role("region",name="Trade journal")
     note=f"Mobile isolated {width}"
-    journal.get_by_label("Entry price").fill("1.25")
+    entry=journal.get_by_label("Entry price")
+    entry.tap()
+    expect(entry).to_be_focused()
+    assert entry.get_attribute("inputmode")=="decimal" and entry.bounding_box()["height"]>=44
+    entry.fill("1.25")
     journal.get_by_label("Lots",exact=True).fill("0.02")
     journal.get_by_label("Notes",exact=True).fill(note)
     journal.get_by_role("button",name="Record trade").tap()

@@ -6,7 +6,7 @@ type License=Awaited<ReturnType<typeof listVerifiedLicenseRecords>>[number];
 export function BrokerComparison({compared,licenses,clearHref="/brokers"}:{compared:Broker[];licenses:License[];clearHref?:string}){
 const records=(id:string)=>licenses.filter(r=>r.broker_id===id);
 const val=(x:string|number|string[]|null|undefined)=>Array.isArray(x)?x.join(", ")||"Not disclosed":x??"Not disclosed";
-return <>{compared.length > 0 && <section className="card-plain mb-6 overflow-x-auto p-4" aria-label="Broker comparison">
+return <>{compared.length > 0 && <section className="card-plain mb-6 overflow-x-auto p-4 fx-scroll-region" aria-label="Broker comparison" tabIndex={0}>
           <div className="mb-3 flex items-center justify-between"><h2 className="section-title">Broker comparison</h2><Link href={clearHref} className="text-sm text-gold-400">Clear</Link></div>
           <table className="table-clean"><thead><tr><th>Feature</th>{compared.map(b=><th key={b.id}><Link href={`/brokers/${b.slug}`}>{b.name}</Link></th>)}</tr></thead>
           <tbody>
