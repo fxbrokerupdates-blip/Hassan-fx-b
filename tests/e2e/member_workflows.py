@@ -209,6 +209,10 @@ def run_ib(browser):
         p.goto(BASE+"/dashboard/ib")
         expect(p.get_by_text("IB Workflow Fixture · reviewed",exact=False)).to_be_visible()
         assert sql(f"select status from ib_partnership_requests where user_id='{uid}' and program_id='{program}'")=="reviewed"
+        enquiry_id=sql(f"select id from ib_partnership_requests where user_id='{uid}' and program_id='{program}'")
+        expect(p.get_by_text("Internal reference: "+enquiry_id,exact=True)).to_be_visible()
+        expect(p.get_by_text("Broker delivery not confirmed.",exact=False)).to_be_visible()
+        expect(p.get_by_role("link",name="Open official program details")).to_have_attribute("href","https://example.invalid/fixture")
         p.get_by_role("button",name="Remove my listing").click()
         expect(p.get_by_role("status")).to_contain_text("Directory profile removed")
         g.goto(BASE+"/ib-directory")
