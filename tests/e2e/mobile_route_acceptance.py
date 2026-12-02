@@ -77,6 +77,17 @@ with sync_playwright() as p:
                         tools = page.get_by_role("region", name="Market tools")
                         expect(tools.get_by_role("link")).to_have_count(9)
                         expect(tools.get_by_role("link", name="Market Quotes Forex, gold & crypto")).to_be_visible()
+                        mobile=page.locator(".fx-legacy-home")
+                        expect(mobile.get_by_role("heading",level=1)).to_be_visible()
+                        expect(brokers.get_by_role("link",name="Desktop Profile Fixture",exact=False)).to_be_visible()
+                        for kind in ("broker","trading"):
+                            panel=mobile.locator(f"section[aria-labelledby=panel-{kind}]")
+                            expect(panel).to_be_visible()
+                            expect(panel.get_by_role("link",name="View All",exact=True)).to_have_attribute("href",f"/{kind}-updates")
+                        creators=mobile.get_by_role("region",name="Daily free content tools")
+                        expect(creators.locator('a[href="/free-tools/banner-prompts"]')).to_be_visible()
+                        expect(creators.locator('a[href="/free-tools/video-scripts"]')).to_be_visible()
+                        expect(mobile.get_by_role("region",name="Community and partner links")).to_be_visible()
                     if path == "/dashboard":
                         shortcuts = page.get_by_role("navigation", name="Member workspace shortcuts")
                         expect(shortcuts.get_by_role("link", name="Markets", exact=True)).to_be_visible()
@@ -92,6 +103,15 @@ with sync_playwright() as p:
                     if path in CAPTURE:
                         filename = path.strip("/").replace("/", "-") or "home"
                         page.screenshot(path=str(OUT / f"{width}-{filename}.png"), animations="disabled")
+                        if path in ("/", "/dashboard"):
+                            page.wait_for_load_state("load",timeout=30000)
+                            timing=page.evaluate("""()=>{const n=performance.getEntriesByType("navigation")[0];return {dom:Math.round(n.domContentLoadedEventEnd-n.startTime),load:Math.round(n.loadEventEnd-n.startTime),transfer:n.transferSize}}""")
+                            assert timing["dom"]>0 and timing["load"]>=timing["dom"],timing
+                            print(f"MOBILE PERF {width}px {path}: {timing}",flush=True)
+                            # Trigger lazy image loading normally; restore top before full-page evidence.
+                            page.locator("main#main").locator("img:visible").last.scroll_into_view_if_needed() if page.locator("main#main").locator("img:visible").count() else None
+                            page.evaluate("window.scrollTo(0,0)")
+                            page.screenshot(path=str(OUT / f"{width}-{filename}-full.png"), full_page=True, animations="disabled")
                     print("PASS " + label)
                 except Exception as error:
                     failures.append(label + " " + str(error))
