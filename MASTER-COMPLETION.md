@@ -7,17 +7,17 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
 | 3 | Live Financial Data | 8 | 1 | In progress |
-| 4 | News & AI Automation | 8 | 3 | In progress |
+| 4 | News & AI Automation | 8 | 4 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 3 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 4 | In progress |
-| 8 | Admin & Super Admin | 8 | 6 | In progress |
+| 8 | Admin & Super Admin | 8 | 8 | Complete |
 | 9 | Notifications | 4 | 1 | In progress |
 | 10 | SEO & Website Growth | 6 | 4 | In progress |
-| 11 | Security & Performance | 6 | 0 | In progress |
+| 11 | Security & Performance | 6 | 1 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **36** | |
+| **Total** | | **82** | **40** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -467,3 +467,17 @@ Run 46816004720 desktop job 143237656305: isolated DB migration SUCCESS, officia
 ## Resource optimization and job error handling candidate
 
 Actual source-claim batch bound to 120s conservative request budget instead of 50 sequential requests within a 180s lease; one fetch abort signal across redirect chain. Memory tracking limiter refuses new keys at bounded capacity rather than unlimited growth. Scheduled notification and daily analytics errors now fail the job instead of false success. AI member generation fails closed on unavailable quota, automation checks daily/monthly recorded usage before each call and verifies draft insert before counting. No external AI invocation or billing change; configured limits do not prove atomic cross-worker quota reservation, which remains open. Added pure budget regression tests. Staged during active run 46816004720. No new acceptance counts.
+
+
+## Exact 4712a37 focused acceptance — 40/82 milestone
+
+Run [46816004720](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46816004720) functional job 143237656124 SUCCESS. Desktop job 143237656305 has independently completed the focused member/IB/recovery/admin/security/job workflow step SUCCESS, following successful lint, units, typecheck, isolated DB/build, backup restore, RSS, SEO, guest and session preparation. Exact candidate preview dpl_6fwE1DinbH3hYBAsvbJE1HUYaCxD READY target null. Remaining desktop steps still in progress at inspection; full release acceptance not inferred.
+
+| ID | Original requirement | Verified acceptance |
+|---|---|---|
+| 8.2 | Broker management | Complete: actual browser new broker record, persisted slug, public active profile, edit/archive persisted, archived profile unavailable to guest; existing broker regulation/promotion/review management regression accepted on predecessor. Prior broker timeout resolved by successor browser acceptance; exact earlier cause not proven. |
+| 8.7 | API and automation monitoring | Complete: real manual source refresh refuses private-address fixture before network request, stores source run/error, records job failure and lock release/backoff, visible failed-source and job monitoring. Existing system-health/configuration and job controls retained; no claim of external AI or email delivery. |
+| 4.8 | Automatic publishing, scheduled jobs and failure monitoring | Complete: existing actual future scheduled content hidden, authenticated cron publishes due article and guest route visible (functional regression), plus focused real source/job failure persistence and backoff. Automatic publication is limited to existing approved publication policy; source verification/AI analysis not inferred. |
+| 11.2 | API security and rate limits | Complete: real cross-origin and protocol mismatch refusal, invalid schema and oversized UTF-8 rejection, distributed persisted rate-limit denial/recovery, quota RPC private; existing unit coverage for bounded streaming body, malformed cron secret, safe redirects, SSRF and CSV injection. Existing high-volume analytics uses bounded per-instance limiter, not claimed distributed. Wider session/database/performance security remains separate. |
+
+**Newly accepted 8.2, 8.7, 4.8, 11.2. Overall 40/82, remaining 42. Phase 8 8/8; Phase 4 4/8; Phase 11 1/6.** Keep isolated backup restoration evidence credited as partial 11.5, no production backup retention claim. Staged resource-limit corrections are not accepted yet. No production changes or active CI cancellation.
