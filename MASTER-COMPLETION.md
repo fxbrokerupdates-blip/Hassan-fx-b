@@ -8,7 +8,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
 | 3 | Live Financial Data | 8 | 1 | In progress |
 | 4 | News & AI Automation | 8 | 0 | In progress |
-| 5 | Trader Workspace | 7 | 0 | In progress |
+| 5 | Trader Workspace | 7 | 5 | In progress |
 | 6 | IB Portal | 5 | 0 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 0 | In progress |
 | 8 | Admin & Super Admin | 8 | 0 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **9** | |
+| **Total** | | **82** | **14** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -298,3 +298,33 @@ Reproduced existing IB program/directory/enquiry contracts from read-only live s
 ### Corrected populated member acceptance — exact f70dc1a
 
 [Run 46806511578](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46806511578), functional job 143205794646: PASS actual journal open/close/P&L, watchlist persistence/removal, plan/checklist, price-level tracking, populated saved route, collection create/assign/filter/delete retaining article, remove saved article, market and notification preference writes, member session clock, member denied admin/export, all 44 admin pages, CMS immediate publish/tags/notification/audit, admin settings and homepage saves. Exact f70dc1a preview dpl_B2rAkhaCGjXcCmRkzCCSyePo8YQg READY target null. This confirms saved-content runtime correction, not just locator repair. Functional job remained failed: direct journal RLS result parser did not account for psql command tags, already fixed in staged successor with quiet psql and ON_ERROR_STOP; browser second account saw no private trade. Future scheduling fixture omitted required priority; resource form had no default and select lacked HTML required. Explicitly select priority/news type, give safe normal default (matches DB) and use native required plus existing server validation; log bounded form error field names if scheduling fails again. No weakening of assertions, no new completion count until mandatory regression and preview. Prior server logs after corrected saved route contain no runtime exception.
+
+## Phase 5 — independent checkpoint acceptance, exact 11649e7 (2026-12-02)
+
+Functional job [143210355259](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46807872819/job/143210355259) SUCCESS, 55/55 actual checks. Exact preview dpl_2cDWueXKVFCtGkfub8ZJnpNX2N42 READY, target null, https://fx-broker-updates-nextjs-test-ht4lt0pwg.vercel.app . Desktop lint, unit tests, TypeScript, isolated application and RSS acceptance passed. Independent focused member/IB/recovery step FAILED; overall release regression is not green. Checkpoint acceptance below is limited to already successful, unchanged module evidence; no release authorization. Compared f70dc1a...11649e7: no calculator, trader page, saved-content, broker follow or notification action runtime changes. Prior f70dc1a desktop job 143205794422 SUCCESS (78/78 units; actual calculator UI valid/invalid/recovery and broker follow/notify/unfollow). New exact functional suite passed every assertion including corrected cross-account journal test and scheduled publishing. Preserve all mandatory regression assertions.
+
+| ID | Requirement | Status | Acceptance evidence |
+|---|---|---|---|
+| 5.1 | Personal watchlist | Complete | Real member adds BTCUSD, DB row persists, absent provider price stays unavailable, remove persists; owner-filtered UI and owner-only RLS in isolated reproduced workspace schema. No live quote entitlement claimed. |
+| 5.2 | Trading journal | Complete | Real member records open trade, closes with manually entered USD net P/L 20, overview reflects result, second account cannot read journal (browser and authenticated database role checks). Isolated production-mode stack. |
+| 5.3 | Position-size calculator | Complete | Exact decimal risk sizing, EURUSD $1000 at 1% and 50 pips gives 0.02 lot; short, JPY, gold, minimum lot, just-below-boundary and invalid values covered by seven unit cases; actual public UI valid/invalid/recovery passed prior unchanged module acceptance. |
+| 5.4 | Pip, profit, margin and risk calculators | Complete | Independent numerical unit expectations for EURUSD, GBPUSD short, converted JPY and gold with explicit contract/pip/leverage/account conversion, margin and P/L; prior calculator browser acceptance and latest exact unit step pass. Linear contract scope, not broker-specific margin schedules. |
+| 5.5 | Personalized trader dashboard | Open | Explicit preference-filtered news and followed-broker panel implemented; focused populated acceptance result not yet inspected. |
+| 5.6 | Favorite brokers and saved articles | Complete | Actual article save, populated saved view, collection assignment/filter/deletion preserving item, removal and broker follow all pass exact functional job. Prior accepted 2.7 and unchanged f70dc1a component tests verify follow eligibility/CSRF/idempotence/notify/unfollow and ownership. |
+| 5.7 | Price and economic-event alerts | Open | Level tracking only; no background live alert delivery certified. |
+
+**Newly accepted: 5.1, 5.2, 5.3, 5.4, 5.6. Phase 5: 5/7. Overall 14/82, remaining 68.** Certification applies to tested candidate modules, not production promotion. Existing Phase 1 reference approvals remain open. Full regression remains mandatory before release. Current focused group failure must be investigated before any 5.5 or IB/recovery closure.
+
+## Consolidated external blocker register
+
+| Dependency | Affected scope | Status |
+|---|---|---|
+| Google authentication | 7.2 | External OAuth authorization/configuration and real sign-in unverified |
+| Live email delivery | 7.1, 7.3, notification delivery | Isolated Auth is not a real inbox delivery test |
+| Authorized financial quote providers | Phase 3 | Daily reference observations are not live executable prices |
+| Live financial alert delivery | 5.7 | Genuine scheduled/background price and event alerts unverified |
+| External AI authorization | Phase 4 and creator integration | No authorized real provider invocation accepted |
+| Official partner URLs | 1.2 | Owner destinations unconfirmed |
+| Outstanding visual approval | 1.1 | Exact approved member reference and owner visual parity sign-off unavailable |
+
+No production DB writes, billing changes, production merge/promotion or active run cancellation. Continue independent local acceptance rather than treating external blockers as global blockers.
