@@ -35,6 +35,13 @@ with sync_playwright() as p:
         assert sql(f"select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug='{slug}'")=="0"
         if slug=="exness":
             expect(section.get_by_text("do not provide trading services to retail clients",exact=False)).to_be_visible()
+    page.goto(BASE+"/broker-regulation?q=078%2F07&jurisdiction=Cyprus")
+    research=page.get_by_role("region",name="Cached regulator research")
+    expect(research.get_by_role("row").filter(has_text="FXPRO Financial Services Ltd")).to_be_visible()
+    expect(research.get_by_role("row").filter(has_text="Exness")).to_have_count(0)
+    expect(research.get_by_text("do not establish current authorization",exact=False)).to_be_visible()
+    page.goto(BASE+"/broker-regulation?q=078%2F07&jurisdiction=Australia")
+    expect(page.get_by_role("region",name="Cached regulator research")).to_have_count(0)
     page.goto(BASE+"/brokers/desktop-profile-fixture")
     expect(page.get_by_role("region",name="Official register research")).to_have_count(0)
     browser.close()
