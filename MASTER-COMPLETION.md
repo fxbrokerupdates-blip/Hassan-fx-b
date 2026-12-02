@@ -15,9 +15,9 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 9 | Notifications | 4 | 2 | In progress |
 | 10 | SEO & Website Growth | 6 | 4 | In progress |
 | 11 | Security & Performance | 6 | 3 | In progress |
-| 12 | Premium Mobile UI | 5 | 0 | In progress |
+| 12 | Premium Mobile UI | 5 | 1 | In progress |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **50** | |
+| **Total** | | **82** | **51** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -664,3 +664,15 @@ Successor exact 45bebd4 run 46853876561 independently observed mobile 1433652683
 
 ## Successor integration and checkpoint-directed closure
 Exact 45bebd4 run 46853876561 all four mandatory jobs SUCCESS; encrypted PostgreSQL restoration and retention/recovery steps passed. Four existing staging commits fast-forwarded to 525ce415 without conflict, run 46855351977 active; exact preview dpl_3t47N4mXPxPGFHE584gUZxP1JGof requested, target null. Preserve previous exact evidence. Original 12.1 requires actual market summary and broker sections, not only shortcut cards: staged shared cached home data loader, mobile ECB reference snapshot with explicit historical/unavailable label and real non-sample broker research cards, preserves desktop output and CMS. Expanded 150-visit suite to assert fixture source/date and visible summary/broker links. No new live-price or authorization claim. This closes a specific implementation gap; CI and preview still needed before credit. 50/82 retained.
+
+## Phase 12 — checkpoint closure ledger
+
+| ID | Original requirement | Status | Exact evidence / remaining gate |
+|---|---|---|---|
+| 12.1 | Premium mobile homepage | Partial | Hero, creator cards, news, tools and partner layout implemented; market snapshot and broker research candidate 3898819 awaits acceptance and visual review. |
+| 12.2 | Mobile navigation and app-style experience | Complete (525ce415) | Original requirements: intuitive navigation, search/profile access, bottom navigation/secondary menus, touch targets, smooth navigation/active states and no horizontal overflow. Exact [mobile job 143370369252](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46855351977/job/143370369252) SUCCESS, logs independently confirmed 12/12 public/member six-width cases: real pre/post privacy choices, focus trapping/restoration, drawer dismissal, touch account/profile links, 44px menu controls, actual drawer search and active-state transitions. All 150 mobile route-width checks passed with zero overflow failures. Exact preview dpl_3t47N4mXPxPGFHE584gUZxP1JGof READY, target null. Predecessor 45bebd4 full four-job regression SUCCESS. Successor broader desktop and functional jobs still running at credit; if a relevant regression occurs, reopen. Scope is navigation, not 12.5 or complete mobile phase. |
+| 12.3 | Mobile trading tools and financial pages | Partial | Six-width route and calculator checks passed; actual mobile chart, market/calendar, filters and journal workflows require targeted acceptance; live feed/TradingView external availability separate. |
+| 12.4 | Mobile member and IB dashboard | Partial | Six-width member route and shortcut checks passed; actual mobile forms, persisted member workflows and IB acceptance outstanding. |
+| 12.5 | Complete mobile testing and optimization | Partial | Six widths, screenshots, navigation/route tests passed; full forms, modal, filter/table/chart, mobile keyboard, accessibility/loading and successor desktop regression outstanding. |
+
+**Verified overall 51/82 (62.20%), remaining 31. Phase 12 1/5.** No previous credit removed. This is a focused, independently successful exact checkpoint and preview, not a declaration that the entire successor run or mobile phase passed. The ledger is saved on staging while mandatory integration CI runs; do not cancel CI or push unrelated source to integration until terminal.
