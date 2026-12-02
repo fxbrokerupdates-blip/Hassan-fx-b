@@ -5,6 +5,7 @@ import { fingerprint, normalizeDate, normalizeUrl, parseFeed, similarStory, vali
 import { classify } from "@/lib/news/classify";
 import { sameRegulatorHost,requiresRegulatorReview,isDatedNotice } from "@/lib/news/regulatory-notices";
 import { slugify, truncate } from "@/lib/utils";
+import {isSecBrokerFeed,parseSecBrokerFilings,secBrokerMapping,secContactUserAgent} from "@/lib/news/sec-filings";
 
 interface Source {
   id: string; name: string; feed_url: string; news_type: "broker" | "trading"; category_id: string | null; broker_id: string | null;
@@ -28,6 +29,15 @@ export async function ingestSource(db: SupabaseClient, source: Source, settings:
     if(!source.collection_permitted) throw new Error("Source collection permission required");
     const regulator=requiresRegulatorReview(source.source_type);
     const headers: Record<string, string> = {};
+    const secFeed=isSecBrokerFeed(source.feed_url);
+    if(secFeed){
+      const agent=secContactUserAgent(process.env.SEC_EDGAR_CONTACT_EMAIL);
+      if(!agent)throw new Error("SEC EDGAR contact email not configured");
+      if(source.source_type!=="institution"||source.news_type!=="broker"||!source.broker_id)throw new Error("SEC issuer source configuration invalid");
+      const {data:broker,error}=await db.from("brokers").select("slug,name,is_sample,status").eq("id",source.broker_id).maybeSingle();
+      if(error||!secBrokerMapping(broker))throw new Error("SEC issuer broker mapping not confirmed");
+      headers["User-Agent"]=agent;
+    }
     if (source.etag) headers["If-None-Match"] = source.etag;
     if (source.last_modified) headers["If-Modified-Since"] = source.last_modified;
     const res = await safeFetch(source.feed_url, { timeoutMs: settings.fetch_timeout_ms, headers });
@@ -38,7 +48,7 @@ export async function ingestSource(db: SupabaseClient, source: Source, settings:
     } else if (res.status >= 400) {
       throw Object.assign(new Error(`HTTP ${res.status}`), { http: res.status });
     } else {
-      const items = parseFeed(res.body).slice(0, settings.max_items_per_source);
+      const items = (secFeed?parseSecBrokerFilings(res.body):parseFeed(res.body)).slice(0, settings.max_items_per_source);
       result.fetched = items.length;
       const [brokerResult, recentResult] = await Promise.all([
         db.from("brokers").select("id,name").eq("status", "active").eq("is_sample",false).limit(2000),
@@ -59,7 +69,7 @@ export async function ingestSource(db: SupabaseClient, source: Source, settings:
           brokers: brokers ?? [], hotKeywords: settings.hot_keywords, riskKeywords: settings.high_risk_keywords });
         const originalDate=normalizeDate(item.publishedAt);
         const gate=publicationGate({regulator,trusted:source.trusted,autoPublish:source.auto_publish,highRisk:c.highRisk,originalDate,link});
-        const publish=gate.publish;
+        const publish=gate.publish&&!secFeed;
         const base = slugify(item.title, 120) || "news";
         const row = {
           news_type: source.news_type, slug: `${base}-${hash.slice(0, 6)}`, title: truncate(item.title, 300),
@@ -67,7 +77,7 @@ export async function ingestSource(db: SupabaseClient, source: Source, settings:
           category_id: source.category_id, broker_id: regulator?null:(source.broker_id ?? c.brokerId), market: c.market, market_impact:c.marketImpact, country: source.country,
           source_id: source.id, source_name: source.name, original_url: link, original_published_at: originalDate,
           author_name: item.author ? truncate(item.author, 120) : null, priority: c.priority,
-          status: publish ? "published" : "pending_review", needs_review_reason: publish?null:[gate.reason,...c.reasons].filter(Boolean).join("; "),
+          status: publish ? "published" : "pending_review", needs_review_reason: publish?null:[secFeed?"SEC filing metadata: review parent entity and original filing before publication":gate.reason,...c.reasons].filter(Boolean).join("; "),
           published_at: publish ? new Date().toISOString() : null, dedupe_hash: hash, title_fingerprint: fingerprint(item.title), show_on_home: true,
         };
         const { error } = await db.from("news_articles").insert(row);
