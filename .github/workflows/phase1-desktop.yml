@@ -161,6 +161,11 @@ jobs:
         run: |
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/broker_news_alert_acceptance.py
+      - name: Official broker entity research presentation (isolated profiles)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/broker_entity_acceptance.py
       - name: Generate full 1440px desktop review sheets
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.authenticated.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
