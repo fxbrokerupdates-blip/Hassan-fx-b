@@ -2,6 +2,7 @@ import "server-only";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { ingestSource, loadPipelineSettings } from "@/lib/news/ingest";
 import { runDailyAutomation } from "@/lib/jobs/automation";
+import {sourceBatchLimit} from "@/lib/jobs/budget";
 
 type Handler = (trigger: "schedule" | "manual") => Promise<Record<string, unknown>>;
 
@@ -9,7 +10,7 @@ const handlers: Record<string, Handler> = {
   async news_refresh(trigger) {
     const db = createSupabaseAdmin()!;
     const settings = await loadPipelineSettings(db);
-    const { data: due,error: claimError } = await db.rpc("claim_due_sources", { p_limit: settings.max_sources_per_run, p_lock_seconds: 180 });
+    const { data: due,error: claimError } = await db.rpc("claim_due_sources", { p_limit: sourceBatchLimit(settings.max_sources_per_run,settings.fetch_timeout_ms), p_lock_seconds: 180 });
     if(claimError)throw new Error("Could not claim permitted news sources");
     const results = [];
     for (const s of (due ?? []) as Parameters<typeof ingestSource>[1][]) results.push(await ingestSource(db, s, settings, trigger));
@@ -30,9 +31,10 @@ const handlers: Record<string, Handler> = {
   },
   async notifications_dispatch() {
     const db = createSupabaseAdmin()!;
-    const { data } = await db.from("notifications").select("id").eq("status", "scheduled").lte("scheduled_at", new Date().toISOString()).limit(20);
-    let delivered = 0;
-    for (const n of data ?? []) { const { data: c } = await db.rpc("deliver_notification", { p_notification: n.id }); delivered += Number(c ?? 0); }
+    const {data,error}=await db.from("notifications").select("id").eq("status","scheduled").lte("scheduled_at",new Date().toISOString()).limit(20);
+    if(error)throw new Error("Could not load scheduled notifications");
+    let delivered=0;
+    for(const n of data??[]){const {data:c,error:failure}=await db.rpc("deliver_notification",{p_notification:n.id});if(failure)throw new Error("Scheduled notification delivery failed");delivered+=Number(c??0);}
     return { notifications: data?.length ?? 0, delivered };
   },
   async analytics_rollup() {
@@ -46,10 +48,8 @@ const handlers: Record<string, Handler> = {
   async analytics_daily() {
     const db = createSupabaseAdmin()!;
     const y = new Date(Date.now() - 86400_000).toISOString().slice(0, 10);
-    await db.rpc("analytics_rollup_day", { p_day: y });
-    await db.rpc("refresh_engagement_scores");
-    await db.rpc("compute_retention_cohorts", { p_type: "week", p_count: 8 });
-    await db.rpc("compute_retention_cohorts", { p_type: "month", p_count: 6 });
+    const results=[await db.rpc("analytics_rollup_day",{p_day:y}),await db.rpc("refresh_engagement_scores"),await db.rpc("compute_retention_cohorts",{p_type:"week",p_count:8}),await db.rpc("compute_retention_cohorts",{p_type:"month",p_count:6})];
+    if(results.some(r=>r.error))throw new Error("Daily analytics aggregation failed");
     return { day: y };
   },
   async analytics_purge() {

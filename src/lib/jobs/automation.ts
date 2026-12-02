@@ -29,7 +29,8 @@ export function parseScriptSections(text: string) {
 export async function runDailyAutomation(force = false): Promise<Record<string, unknown>> {
   const db = createSupabaseAdmin();
   if (!db) throw new Error("Service role not configured");
-  const { data: s } = await db.from("website_settings").select("value").eq("key", "automation.daily").maybeSingle();
+  const {data:s,error:settingsError}=await db.from("website_settings").select("value").eq("key","automation.daily").maybeSingle();
+  if(settingsError)throw new Error("Automation settings unavailable");
   const cfg = (s?.value ?? {}) as AutomationSettings;
   if (!cfg.enabled && !force) return { skipped: "automation disabled" };
   const [hh, mm] = (cfg.publish_time_utc ?? "06:00").split(":").map(Number);
@@ -54,6 +55,10 @@ export async function runDailyAutomation(force = false): Promise<Record<string, 
   const langs = cfg.languages?.length ? cfg.languages : ["en"];
   let prompts = 0, scripts = 0;
   const call = async (contentType: string, a: (typeof items)[number], extra: Record<string, unknown>) => {
+    const now=new Date();const day=now.toISOString().slice(0,10);const month=day.slice(0,7)+"-01";
+    const [daily,monthly]=await Promise.all([db.from("ai_usage_logs").select("id",{count:"exact",head:true}).gte("created_at",day+"T00:00:00Z"),db.from("ai_usage_logs").select("id",{count:"exact",head:true}).gte("created_at",month+"T00:00:00Z")]);
+    if(daily.error||monthly.error||daily.count===null||monthly.count===null)throw new Error("AI automation quota unavailable");
+    if(daily.count>=ai.global_daily_limit||monthly.count>=ai.global_monthly_limit)throw new Error("AI automation quota exhausted");
     const started = Date.now();
     const user = buildUserPrompt({ content_type: contentType, tone: "Professional", include_cta: true, include_hashtags: false, ...extra },
       { kind: "article", title: a.title, body: [a.summary, a.content].filter(Boolean).join("\n\n"), source_name: a.source_name, source_url: a.original_url, published_at: a.published_at });
@@ -73,8 +78,9 @@ export async function runDailyAutomation(force = false): Promise<Record<string, 
     const text = await call("banner_prompt", a, { aspect_ratio: ratio, language: lang });
     if (!text) continue;
     const category = a.news_type === "broker" ? "broker_news" : a.market === "gold" ? "gold" : a.market === "forex" ? "forex" : a.market === "crypto" ? "crypto" : "trading_news";
-    await db.from("banner_prompts").insert({ title: truncate(`Banner: ${a.title}`, 200), prompt_text: text.slice(0, 8000), category, aspect_ratio: ratio, language: lang,
+    const {error:insertError}=await db.from("banner_prompts").insert({ title: truncate(`Banner: ${a.title}`, 200), prompt_text: text.slice(0, 8000), category, aspect_ratio: ratio, language: lang,
       related_article_id: a.id, publish_date: today, status, published_at: status === "published" ? now.toISOString() : null, tags: ["auto"] });
+    if(insertError)throw new Error("Could not store automated banner draft");
     prompts++;
   }
   const durations = cfg.durations?.length ? cfg.durations : [40];
@@ -85,9 +91,10 @@ export async function runDailyAutomation(force = false): Promise<Record<string, 
     const text = await call(d >= 90 ? "long_video_script" : "short_video_script", a, { duration_seconds: d, language: lang });
     if (!text) continue;
     const sec = parseScriptSections(text);
-    await db.from("video_scripts").insert({ title: truncate(a.title, 200), topic: a.news_type === "broker" ? "Broker news" : "Market update",
+    const {error:insertError}=await db.from("video_scripts").insert({ title: truncate(a.title, 200), topic: a.news_type === "broker" ? "Broker news" : "Market update",
       hook: sec.hook.slice(0, 2000), body: sec.body.slice(0, 8000), closing: sec.closing, cta: sec.cta, duration_seconds: [15, 30, 40, 60, 90, 120].includes(d) ? d : 40,
       language: lang, related_article_id: a.id, publish_date: today, status, published_at: status === "published" ? now.toISOString() : null });
+    if(insertError)throw new Error("Could not store automated script draft");
     scripts++;
   }
   return { prompts, scripts, status };

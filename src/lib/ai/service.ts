@@ -70,7 +70,8 @@ export async function generateContent(params: {
     throw new GenerationError("The AI provider has not been configured yet. An administrator must add an API key.", 503, "not_configured");
   }
 
-  const { data: quota } = await admin.rpc("ai_quota_status", { p_user: params.userId });
+  const {data:quota,error:quotaError}=await admin.rpc("ai_quota_status",{p_user:params.userId});
+  if(quotaError||!quota)throw new GenerationError("AI usage limits could not be verified.",503,"quota_unavailable");
   const q = quota as { allowed: boolean; user_used: number; user_limit: number; global_day: number; global_day_limit: number; global_month: number; global_month_limit: number } | null;
   if (q) {
     const globalBlocked = q.global_day >= q.global_day_limit || q.global_month >= q.global_month_limit;

@@ -5,6 +5,12 @@ import { serverEnv } from "@/lib/server-env";
 import {env} from "@/lib/env";
 
 const memory = new Map<string, { reset: number; hits: number }>();
+const MEMORY_MAX=10000;
+function hasCapacity(now:number){
+  if(memory.size<MEMORY_MAX)return true;
+  for(const [k,v] of memory)if(v.reset<=now)memory.delete(k);
+  return memory.size<MEMORY_MAX;
+}
 
 /**
  * Fixed-window rate limit. Uses the database (shared across serverless instances)
@@ -21,8 +27,8 @@ export async function rateLimit(key: string, windowSeconds: number, max: number)
   const now = Date.now();
   const entry = memory.get(key);
   if (!entry || entry.reset < now) {
-    memory.set(key, { reset: now + windowSeconds * 1000, hits: 1 });
-    if (memory.size > 10_000) for (const [k, v] of memory) if (v.reset < now) memory.delete(k);
+    if(!entry&&!hasCapacity(now))return false;
+    memory.set(key,{reset:now+windowSeconds*1000,hits:1});
     return true;
   }
   entry.hits += 1;
@@ -33,7 +39,7 @@ export async function rateLimit(key: string, windowSeconds: number, max: number)
 export function memoryRateLimit(key: string, windowSeconds: number, max: number): boolean {
   const now = Date.now();
   const entry = memory.get(key);
-  if (!entry || entry.reset < now) { memory.set(key, { reset: now + windowSeconds * 1000, hits: 1 }); return true; }
+  if(!entry||entry.reset<now){if(!entry&&!hasCapacity(now))return false;memory.set(key,{reset:now+windowSeconds*1000,hits:1});return true;}
   entry.hits += 1;
   return entry.hits <= max;
 }

@@ -36,10 +36,12 @@ export async function assertPublicUrl(raw: string): Promise<URL> {
  */
 export async function safeFetch(raw: string, opts: { timeoutMs?: number; maxBytes?: number; headers?: Record<string, string> } = {}) {
   let current = raw;
+  const signal=AbortSignal.timeout(opts.timeoutMs??10_000);
   for (let hop = 0; hop < 4; hop++) {
+    signal.throwIfAborted();
     const url = await assertPublicUrl(current);
     const res = await fetch(url, {
-      redirect: "manual", signal: AbortSignal.timeout(opts.timeoutMs ?? 10_000),
+      redirect: "manual", signal,
       headers: { "User-Agent": "FXBrokerUpdatesBot/1.0 (+https://www.fxbrokerupdates.com/about)", Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, application/json;q=0.9, */*;q=0.5", ...opts.headers },
     });
     if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {
