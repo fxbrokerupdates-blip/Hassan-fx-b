@@ -544,3 +544,10 @@ Staged public historical FX chart extension: cookie-less bounded daily ECB read,
 
 
 11.5 staged isolated backup generation and retention acceptance: three complete checksummed archives published atomically, newest two retained, second local recovery copy verified, restore from copy after simulated loss of newest primary archive, stable data counts compared. Uses only disposable loopback stack, no production backups, no external storage or credential exposure. Actual scheduled production retention and authorized offsite restore remain open. No count awarded before acceptance.
+
+
+## Handover recovery — 2026-12-02
+
+- Run 46822329008 on d74602325d7b7ce0e7e6aabcf042082b844eca76: functional job 143258854555 SUCCESS; desktop job 143258854914 FAILURE only at economic reminder browser locator. SQL assertions before the failure prove cron dispatch, member row persistence, opt-out exclusion and repeat deduplication. NotificationLink renders a button, not a link; commit 4c9565d616d40c371923daa09f2cfb5766ba8313 corrects the role and adds click-to-calendar and persisted read-state assertions. No assertion removed. Full browser acceptance still pending.
+- Historical charts: staging source and backup recovery commits recovered; 5479133df90efe5f837d3ce5c5ba403d36628522 adds official ECB attribution and ff9fc75f1126117833bcaa84026dd6d72b6a4b2a asserts guest visibility, source link, exact reference value and period controls. This is not TradingView authorization or live executable quotes.
+- Isolated backup retention/recovery remains pending on the combined mandatory run; secondary local copy is not offsite storage. Preserve 47/82 until independent acceptance and exact preview. No production promotion, billing changes or production DB mutation.
