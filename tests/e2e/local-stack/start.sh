@@ -61,6 +61,8 @@ export GOTRUE_API_HOST=localhost PORT=9999 GOTRUE_MAILER_AUTOCONFIRM=true GOTRUE
 export GOTRUE_MFA_TOTP_ENROLL_ENABLED=true GOTRUE_MFA_TOTP_VERIFY_ENABLED=true GOTRUE_RATE_LIMIT_EMAIL_SENT=1000 GOTRUE_LOG_LEVEL=warn
 ./auth migrate >/dev/null && (./auth serve > auth.log 2>&1 &)
 for f in "$ROOT"/supabase/migrations/*.sql "$ROOT"/supabase/seed.sql; do $P -d app -f "$f" >/dev/null; done
+# Reproduce existing workspace schema in isolated stack only.
+$P -d app -f "$ROOT/supabase/personal-trader-schema.sql" >/dev/null
 # Real-profile route fixture for production-mode browser acceptance, never live data.
 if [ "${FX_ISOLATED_STACK:-0}" = "1" ]; then
   $P -d app -c "insert into brokers(slug,name,is_sample) values ('desktop-profile-fixture','Desktop Profile Fixture',false);" >/dev/null

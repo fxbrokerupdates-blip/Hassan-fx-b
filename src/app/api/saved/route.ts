@@ -23,8 +23,13 @@ export async function POST(req: Request) {
   const g = await guard(req);
   if (g.res) return g.res;
   const supabase = await createSupabaseServer();
+  const {content_type,content_id}=g.data!;
+  const table={article:"news_articles",banner_prompt:"banner_prompts",video_script:"video_scripts",ai_generation:"ai_generations",broker:"brokers"}[content_type];
+  let eligible=supabase.from(table).select(content_type==="broker"?"id,name":"id,title").eq("id",content_id);
+  if(content_type==="broker")eligible=eligible.eq("status","active").eq("is_sample",false);else if(content_type==="ai_generation")eligible=eligible.eq("user_id",g.userId!);else eligible=eligible.eq("status","published");
+  const {data:source,error:sourceError}=await eligible.maybeSingle();if(sourceError)return error("Could not verify item",503);if(!source)return error("Item unavailable",404);const record=source as unknown as {title?:string;name?:string};
   const { error: dbErr } = await supabase.from("saved_content")
-    .upsert({ user_id: g.userId, content_type: g.data!.content_type, content_id: g.data!.content_id, title: g.data!.title ?? null },
+    .upsert({ user_id: g.userId, content_type: g.data!.content_type, content_id: g.data!.content_id, title: (record.title??record.name??"").slice(0,300)||null },
       { onConflict: "user_id,content_type,content_id", ignoreDuplicates: true });
   if (dbErr) return error("Could not save", 500);
   if (g.data!.content_type === "ai_generation") {
@@ -37,7 +42,7 @@ export async function DELETE(req: Request) {
   const g = await guard(req);
   if (g.res) return g.res;
   const supabase = await createSupabaseServer();
-  await supabase.from("saved_content").delete().eq("user_id", g.userId!).eq("content_type", g.data!.content_type).eq("content_id", g.data!.content_id);
+  const {error:dbErr}=await supabase.from("saved_content").delete().eq("user_id", g.userId!).eq("content_type", g.data!.content_type).eq("content_id", g.data!.content_id);if(dbErr)return error("Could not remove saved item",500);
   if (g.data!.content_type === "ai_generation") {
     await supabase.from("ai_generations").update({ is_saved: false }).eq("id", g.data!.content_id).eq("user_id", g.userId!);
   }

@@ -8,9 +8,9 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
 | 3 | Live Financial Data | 8 | 1 | In progress |
 | 4 | News & AI Automation | 8 | 0 | In progress |
-| 5 | Trader Workspace | 7 | 0 | Not started in this program |
+| 5 | Trader Workspace | 7 | 0 | In progress |
 | 6 | IB Portal | 5 | 0 | Not started in this program |
-| 7 | User Accounts & Member Dashboard | 6 | 0 | Not started in this program |
+| 7 | User Accounts & Member Dashboard | 6 | 0 | In progress |
 | 8 | Admin & Super Admin | 8 | 0 | Not started in this program |
 | 9 | Notifications | 4 | 0 | Not started in this program |
 | 10 | SEO & Website Growth | 6 | 0 | Not started in this program |
@@ -271,3 +271,7 @@ Both mandatory jobs in [run 46801792228](https://github.com/fxbrokerupdates-blip
 ### Next integrated candidate
 
 Staged Phase 4 SQL RSS and AI advisory changes plus broker legacy-schema compatibility in f8e3cf1 and 7bfec99 integrated only after run 46801792228 terminated successfully. Candidate includes isolated SQL worker acceptance, preserved 11-source allowlist and RDF, strict AI permission/quota/schema controls, and fail-closed legacy legal-entity presentation. New mandatory CI and exact preview acceptance pending. No production migration, deployment promotion, paid service, or external AI invocation. No Phase 4 or additional Phase 2 closure claimed. Temporary staging ref phase-3-4-acceptance-candidate preserved during active prior CI; existing PR #5 remains the integration PR.
+
+## Accelerated workspace/account candidate (2026-12-02)
+
+Recovered prior Phase 5 sequence: watchlist, journal, position size, pip/profit/margin/risk, personalized dashboard, favorite brokers/saved articles, price/economic event alerts. Phase 7 sequence: login/signup/email verification, Google login, recovery, member dashboard, profile/notification preferences, public/member permissions. Prior Phase 3 order puts currency strength sixth; correct earlier 3.5 label to 3.6 without changing total. Actual changes: shared calculator module, six independent-value regressions, isolated reproduction of existing four private trader table contracts with owner RLS, future journal date rejection, actual browser journal/close, watchlist add/remove, plan, level tracker, saved collection and preference workflows, second-account journal isolation. Saved source eligibility and canonical title, collection move error handling, profile write and privacy/session error handling. No live alert delivery, no production migration. Existing production RLS permits own rows; active/verified enforcement currently app-level; release hardening remains. New exact CI and preview required; 9/82 until acceptance.

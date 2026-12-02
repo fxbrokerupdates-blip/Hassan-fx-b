@@ -27,11 +27,11 @@ export async function updateProfileAction(_: ActionState, fd: FormData): Promise
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
   const d = parsed.data;
   const supabase = await createSupabaseServer();
-  const { error } = await supabase.from("profiles").update({
+  const { data:saved,error } = await supabase.from("profiles").update({
     full_name: d.full_name, phone_country_code: d.phone_country_code || null, phone: d.phone || null, country: d.country || null,
     profession: d.profession || null, preferred_language: d.preferred_language, timezone: d.timezone,
-  }).eq("id", viewer.id);
-  if (error) return { error: "Could not save profile." };
+  }).eq("id", viewer.id).select("id").maybeSingle();
+  if (error||!saved) return { error: "Could not save profile." };
   await recordServerEvent(viewer.id, "profile_updated", { feature: "profile" });
   revalidatePath("/dashboard", "layout");
   return { ok: true, message: "Profile saved." };
@@ -76,7 +76,8 @@ export async function changePasswordAction(_: ActionState, fd: FormData): Promis
   if (authErr) return { error: "Current password is incorrect." };
   const { error } = await supabase.auth.updateUser({ password: next });
   if (error) return { error: error.message };
-  await supabase.auth.signOut({ scope: "others" });
+  const {error:sessionError}=await supabase.auth.signOut({ scope: "others" });
+  if(sessionError)return {error:"Password changed, but other sessions could not be signed out."};
   return { ok: true, message: "Password changed. Other sessions were signed out." };
 }
 
@@ -116,11 +117,13 @@ export async function updatePrivacyAction(_: ActionState, fd: FormData): Promise
   const analytics = fd.get("analytics") === "on";
   const marketing = fd.get("marketing") === "on";
   const supabase = await createSupabaseServer();
-  await supabase.from("user_preferences").upsert({ user_id: viewer.id, analytics_consent: analytics });
-  await supabase.from("user_consents").insert([
+  const {error:prefError}=await supabase.from("user_preferences").upsert({ user_id: viewer.id, analytics_consent: analytics });
+  if(prefError)return {error:"Could not save activity preference."};
+  const {error:consentError}=await supabase.from("user_consents").insert([
     { user_id: viewer.id, consent_type: "analytics", granted: analytics, source: "settings" },
     { user_id: viewer.id, consent_type: "marketing", granted: marketing, source: "settings" },
   ]);
+  if(consentError)return {error:"Activity preference saved; consent history could not be recorded. Please retry."};
   return { ok: true, message: "Privacy preferences saved." };
 }
 
@@ -174,14 +177,14 @@ export async function deleteCollectionAction(id: string) {
   revalidatePath("/dashboard/saved");
 }
 
-export async function setCollectionAction(savedId: string, collectionId: string | null) {
+export async function setCollectionAction(savedId: string, collectionId: string | null):Promise<ActionState> {
   const viewer = await requireUser();
   const supabase = await createSupabaseServer();
   const { data: owned } = await supabase.from("saved_content").select("id").eq("id", savedId).eq("user_id", viewer.id).maybeSingle();
-  if (!owned) return;
-  await supabase.from("collection_items").delete().eq("saved_id", savedId);
-  if (collectionId) await supabase.from("collection_items").insert({ collection_id: collectionId, saved_id: savedId });
-  revalidatePath("/dashboard/saved");
+  if (!owned) return {error:"Saved item not found."};
+  if(collectionId){const {data:target,error}=await supabase.from("user_collections").select("id").eq("id",collectionId).eq("user_id",viewer.id).maybeSingle();if(error||!target)return {error:"Collection unavailable."};const {error:add}=await supabase.from("collection_items").upsert({collection_id:collectionId,saved_id:savedId},{onConflict:"collection_id,saved_id",ignoreDuplicates:true});if(add)return {error:"Could not assign collection."};}
+  let remove=supabase.from("collection_items").delete().eq("saved_id",savedId);if(collectionId)remove=remove.neq("collection_id",collectionId);const {error}=await remove;if(error)return {error:"Could not remove previous collection. Please retry."};
+  revalidatePath("/dashboard/saved");return {ok:true};
 }
 
 export async function toggleBrokerNotifyAction(brokerId: string, notify: boolean):Promise<ActionState> {
