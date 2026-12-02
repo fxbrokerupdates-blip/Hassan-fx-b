@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [desktop, functional, email]
+        suite: [desktop, functional, email, mobile]
     timeout-minutes: 25
     env:
       FX_ISOLATED_STACK: '1'
@@ -118,7 +118,7 @@ jobs:
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
       - name: Prepare disposable authenticated sessions and diagnostics
         id: sessions
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && (matrix.suite == 'desktop' || matrix.suite == 'mobile') }}
         run: |
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
@@ -148,9 +148,23 @@ jobs:
         run: |
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
       - name: Mobile drawer and quick navigation acceptance (isolated)
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'mobile' }}
         run: |
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/mobile_drawer_acceptance.py
+      - name: Mobile public and member route acceptance (150 visits)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'mobile' }}
+        env:
+          FX_MOBILE_ARTIFACTS: ${{ runner.temp }}/fx-mobile
+        run: |
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/mobile_route_acceptance.py
+      - name: Upload bounded mobile screenshot evidence
+        if: ${{ always() && matrix.suite == 'mobile' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mobile-isolated-screenshots
+          path: ${{ runner.temp }}/fx-mobile/*.png
+          retention-days: 1
+          if-no-files-found: warn
       - name: Desktop component and CMS acceptance
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |

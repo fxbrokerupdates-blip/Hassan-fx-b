@@ -67,7 +67,7 @@ with sync_playwright() as p:
                         assert account.bounding_box()["height"] >= 44
                         account.fill("10000")
                         page.get_by_label("Risk %", exact=True).fill("1")
-                        expect(page.locator(".fx-calculator-result").filter(has_text="Risk budget")).to_contain_text("100")
+                        expect(page.locator(".fx-calculator-result").filter(has_text="Risk budget").locator("p").last).to_have_text("100")
                     if path in CAPTURE:
                         filename = path.strip("/").replace("/", "-") or "home"
                         page.screenshot(path=str(OUT / f"{width}-{filename}.png"), animations="disabled")

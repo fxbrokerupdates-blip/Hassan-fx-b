@@ -1261,7 +1261,7 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 /* Mobile trading calculator preparation; desktop rules remain unchanged. */
 @media(max-width:767px){
   .fx-calculator-board,.fx-calculator-inputs,.fx-calculator-inputs label,.fx-calculator-results,.fx-calculator-result{min-width:0}
-  .fx-calculator-inputs .input{min-width:0;width:100%;min-height:44px;font-size:16px}
+  .fx-calculator-inputs .input,.fx-public-main .fx-calculator-inputs .input,.fx-terminal-main .fx-calculator-inputs .input{min-width:0;width:100%;min-height:44px;font-size:16px}
   .fx-calculator-inputs label,.fx-calculator-result p{overflow-wrap:anywhere}
   .fx-calculator-results{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fx-calculator-result{padding:12px;min-height:80px}
@@ -1270,4 +1270,16 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 @media(max-width:359px){
   .fx-calculator-inputs>div.grid{grid-template-columns:minmax(0,1fr)}
   .fx-calculator-results{gap:8px}
+}
+
+/* Keep the non-modal privacy choice reachable without covering either mobile
+   quick-navigation bar. Drawers and sticky headers remain above this card.
+   Desktop consent layout and analytics consent behavior are unchanged. */
+@media(max-width:1023px){
+  .fx-privacy-choices{z-index:35;bottom:calc(12px + env(safe-area-inset-bottom));max-height:calc(100dvh - 100px - env(safe-area-inset-bottom));overflow-y:auto}
+  body:has(.fx-mobile-nav) .fx-privacy-choices,
+  body:has(.fx-member-quick-nav) .fx-privacy-choices{bottom:calc(76px + env(safe-area-inset-bottom));max-height:calc(100dvh - 150px - env(safe-area-inset-bottom))}
+  .fx-privacy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fx-privacy-actions button{height:auto;min-height:44px;padding:8px;white-space:normal;text-align:center}
+  .fx-member-quick-nav a{min-width:0;text-align:center;overflow-wrap:anywhere}
 }

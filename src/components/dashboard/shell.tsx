@@ -105,7 +105,7 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
       </div>
 
       {bottom && (
-        <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/10 bg-navy-900/98 pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <nav aria-label="Quick navigation" className="fx-member-quick-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/10 bg-navy-900/98 pb-[env(safe-area-inset-bottom)] lg:hidden">
           {bottom.map((it) => {
             const Icon = ICONS[it.icon] ?? FileText;
             const path = it.href.split("?")[0];
