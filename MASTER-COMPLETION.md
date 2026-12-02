@@ -541,3 +541,6 @@ Previous exact e83055a acceptance run 46819424449 now confirmed both jobs SUCCES
 
 
 Staged public historical FX chart extension: cookie-less bounded daily ECB read, existing chart/period/table controls reused with guest-safe presentation, unique SVG gradient IDs, six synthetic historical observations pre-build in disposable acceptance, existing missing-interval assertions preserved. Actual TradingView external display and executable quote entitlement remain open. No new count. Staged during 46822329008.
+
+
+11.5 staged isolated backup generation and retention acceptance: three complete checksummed archives published atomically, newest two retained, second local recovery copy verified, restore from copy after simulated loss of newest primary archive, stable data counts compared. Uses only disposable loopback stack, no production backups, no external storage or credential exposure. Actual scheduled production retention and authorized offsite restore remain open. No count awarded before acceptance.
