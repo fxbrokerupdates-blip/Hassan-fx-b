@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { createSupabaseServer } from "@/lib/supabase/server";
-import { getViewerId } from "@/lib/auth-lite";
+import { getViewer } from "@/lib/auth";
+import {memberFeatureEnabled} from "@/lib/features";
 import { error, json, parseBody, sameOrigin } from "@/lib/security/http";
 
 const Body = z.object({
@@ -11,8 +12,10 @@ const Body = z.object({
 
 async function guard(req: Request) {
   if (!sameOrigin(req)) return { res: error("Forbidden", 403) };
-  const userId = await getViewerId();
-  if (!userId) return { res: error("Please log in", 401) };
+  const viewer=await getViewer();
+  if(!viewer)return {res:error("Please log in",401)};
+  if(viewer.profile?.status!=="active"||!await memberFeatureEnabled("saved_content"))return {res:error("Saved content is unavailable for this account",403)};
+  const userId=viewer.id;
   const { data, error: err } = await parseBody(req, Body, 2_000);
   if (!data) return { res: error(err ?? "Invalid input") };
   return { userId, data };
@@ -24,6 +27,8 @@ export async function POST(req: Request) {
   if (g.res) return g.res;
   const supabase = await createSupabaseServer();
   const {content_type,content_id}=g.data!;
+  const feature=content_type==="banner_prompt"?"banner_prompts":content_type==="video_script"?"video_scripts":content_type==="ai_generation"?"ai_studio":null;
+  if(feature&&!await memberFeatureEnabled(feature))return error("Item unavailable",403);
   const table={article:"news_articles",banner_prompt:"banner_prompts",video_script:"video_scripts",ai_generation:"ai_generations",broker:"brokers"}[content_type];
   let eligible=supabase.from(table).select(content_type==="broker"?"id,name":"id,title").eq("id",content_id);
   if(content_type==="broker")eligible=eligible.eq("status","active").eq("is_sample",false);else if(content_type==="ai_generation")eligible=eligible.eq("user_id",g.userId!);else eligible=eligible.eq("status","published");

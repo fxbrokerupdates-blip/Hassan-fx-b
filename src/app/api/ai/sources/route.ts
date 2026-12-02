@@ -1,4 +1,5 @@
 import { getViewer } from "@/lib/auth";
+import {memberFeatureEnabled} from "@/lib/features";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { error, json } from "@/lib/security/http";
 
@@ -6,11 +7,13 @@ import { error, json } from "@/lib/security/http";
 export async function GET(req: Request) {
   const viewer = await getViewer();
   if (!viewer) return error("Please log in", 401);
+  if(viewer.profile?.status!=="active"||!await memberFeatureEnabled("ai_studio"))return error("Studio unavailable",403);
   const url = new URL(req.url);
   const kind = url.searchParams.get("kind") ?? "article";
   const q = (url.searchParams.get("q") ?? "").replace(/[%_]/g, "").slice(0, 80);
   const supabase = await createSupabaseServer();
   if (kind === "banner_prompt" || kind === "video_script") {
+    if(!await memberFeatureEnabled(kind==="banner_prompt"?"banner_prompts":"video_scripts"))return error("Source unavailable",403);
     const table = kind === "banner_prompt" ? "banner_prompts" : "video_scripts";
     let query = supabase.from(table).select("id,title,publish_date").eq("status", "published");
     if (q) query = query.ilike("title", `%${q}%`);

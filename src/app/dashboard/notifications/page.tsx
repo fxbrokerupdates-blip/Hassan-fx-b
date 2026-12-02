@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Bell, CheckCheck } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import {notFound} from "next/navigation";
+import {memberFeatureEnabled} from "@/lib/features";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { ActionButton } from "@/components/member/action-button";
 import { markAllNotificationsAction, markNotificationAction } from "@/app/dashboard/actions";
@@ -17,6 +19,7 @@ const CATEGORY: Record<string, string> = { breaking_broker: "Breaking broker new
 
 export default async function NotificationsPage({ searchParams }: { searchParams: Promise<RawParams> }) {
   const viewer = await requireUser();
+  if(!await memberFeatureEnabled("notifications"))notFound();
   const page = pageNum(await searchParams);
   const supabase = await createSupabaseServer();
   const { data, count,error } = await supabase.from("user_notifications").select("id,read_at,created_at,notifications(title,body,link,category)", { count: "exact" })

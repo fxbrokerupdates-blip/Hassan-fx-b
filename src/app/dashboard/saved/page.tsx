@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { FolderPlus, Trash2 } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import {notFound} from "next/navigation";
+import {memberFeatureEnabled} from "@/lib/features";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { ActionButton } from "@/components/member/action-button";
 import { ActionForm } from "@/components/member/form-action";
@@ -16,6 +18,7 @@ const TYPES = [["all", "All"], ["article", "News"], ["banner_prompt", "Banner pr
 
 export default async function SavedPage({ searchParams }: { searchParams: Promise<RawParams> }) {
   const viewer = await requireUser();
+  if(!await memberFeatureEnabled("saved_content"))notFound();
   const sp = await searchParams;
   const type = oneOf(sp, "type", TYPES.map((t) => t[0])) ?? "all";
   const sort = oneOf(sp, "sort", ["new", "old"] as const) ?? "new";

@@ -40,7 +40,7 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
 export async function requireUser(next = "/dashboard"): Promise<Viewer> {
   const viewer = await getViewer();
   if (!viewer) redirect(`/login?next=${encodeURIComponent(next)}`);
-  if (viewer.profile?.status === "suspended") redirect("/account-suspended");
+  if (viewer.profile?.status !== "active") redirect("/account-suspended");
   return viewer;
 }
 

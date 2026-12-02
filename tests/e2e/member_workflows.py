@@ -146,6 +146,32 @@ def run_recovery(browser):
     finally:
         context.close()
         sql(f"delete from auth.users where email='{email}';")
+def run_access(browser):
+    member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"],viewport={"width":1440,"height":900})
+    guest=browser.new_context()
+    p=member.new_page();uid=sql("select id from profiles where email='desktop-member@test.local'")
+    assert uid
+    article=sql("select id from news_articles where status='published' order by id limit 1")
+    assert article
+    keys=("banner_prompts","video_scripts","ai_studio","saved_content","notifications")
+    try:
+        assert guest.request.get(BASE+"/dashboard/saved",max_redirects=0).status in (302,303,307,308)
+        assert guest.request.get(BASE+"/api/ai/sources").status==401
+        p.goto(BASE+"/dashboard/prompts")
+        expect(p.get_by_role("button",name="Copy Prompt").first).to_be_visible()
+        for key in keys:
+            sql(f"insert into user_feature_access(user_id,feature_key,enabled) values ('{uid}','{key}',false) on conflict(user_id,feature_key) do update set enabled=false")
+        for route in ("prompts","scripts","studio","saved","notifications"):
+            assert member.request.get(BASE+"/dashboard/"+route).status==404,route
+        p.goto(BASE+"/free-tools/banner-prompts")
+        expect(p.get_by_role("button",name="Copy Prompt")).to_have_count(0)
+        assert member.request.get(BASE+"/api/ai/sources").status==403
+        assert member.request.post(BASE+"/api/saved",headers={"Origin":BASE},data={"content_type":"article","content_id":article}).status==403
+        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
+        ok("guest/member permissions and disabled feature routes, source picker, saved mutation and public preview")
+    finally:
+        sql(f"delete from user_feature_access where user_id='{uid}' and feature_key in ('banner_prompts','video_scripts','ai_studio','saved_content','notifications')")
+        member.close();guest.close()
 def run_preferences(browser):
     member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"],viewport={"width":1440,"height":900})
     p=member.new_page();uid=sql("select id from profiles where email='desktop-member@test.local'")
@@ -171,7 +197,7 @@ def run_preferences(browser):
 with sync_playwright() as p:
     browser=p.chromium.launch()
     failures=[]
-    for name,fn in [("IB lifecycle",run_ib),("Account recovery",run_recovery),("Personalized dashboard",run_preferences)]:
+    for name,fn in [("IB lifecycle",run_ib),("Account recovery",run_recovery),("Personalized dashboard",run_preferences),("Member feature permissions",run_access)]:
         try:fn(browser)
         except Exception as exc:
             # Auth tokens never printed by recovery diagnostics.

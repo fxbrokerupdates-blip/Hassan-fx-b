@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth";
+import {memberFeatureEnabled} from "@/lib/features";
 import { passwordSchema, PROFESSION_VALUES } from "@/lib/validation/auth";
 import { COUNTRY_CODES } from "@/lib/countries";
 import { recordServerEvent } from "@/lib/analytics/ingest";
@@ -139,6 +140,7 @@ export async function requestAccountAction(type: "data_export" | "account_deleti
 
 export async function markNotificationAction(id: string, opened = false):Promise<ActionState> {
   const viewer = await requireUser();
+  if(!await memberFeatureEnabled("notifications"))return {error:"This feature is unavailable for your account."};
   const supabase = await createSupabaseServer();
   const now = new Date().toISOString();
   const {data,error}=await supabase.from("user_notifications").update(opened ? { read_at: now, opened_at: now } : { read_at: now }).eq("id", id).eq("user_id", viewer.id).select("id").maybeSingle();
@@ -148,6 +150,7 @@ export async function markNotificationAction(id: string, opened = false):Promise
 
 export async function markAllNotificationsAction():Promise<ActionState> {
   const viewer = await requireUser();
+  if(!await memberFeatureEnabled("notifications"))return {error:"This feature is unavailable for your account."};
   const supabase = await createSupabaseServer();
   const {error}=await supabase.from("user_notifications").update({ read_at: new Date().toISOString() }).eq("user_id", viewer.id).is("read_at", null);
   if(error)return {error:"Could not mark notifications read."};
@@ -156,6 +159,7 @@ export async function markAllNotificationsAction():Promise<ActionState> {
 
 export async function removeSavedAction(id: string):Promise<ActionState> {
   const viewer = await requireUser();
+  if(!await memberFeatureEnabled("saved_content"))return {error:"This feature is unavailable for your account."};
   const supabase = await createSupabaseServer();
   const {data:row,error}=await supabase.from("saved_content").delete().eq("id", id).eq("user_id", viewer.id).select("content_type,content_id").maybeSingle();
   if(error||!row)return {error:"Could not remove saved item."};
@@ -165,6 +169,7 @@ export async function removeSavedAction(id: string):Promise<ActionState> {
 
 export async function createCollectionAction(_: ActionState, fd: FormData): Promise<ActionState> {
   const viewer = await requireUser();
+  if(!await memberFeatureEnabled("saved_content"))return {error:"This feature is unavailable for your account."};
   const name = fd.get("name")?.toString().trim() ?? "";
   if (!name || name.length > 60) return { error: "Collection name must be 1–60 characters." };
   const supabase = await createSupabaseServer();
@@ -176,6 +181,7 @@ export async function createCollectionAction(_: ActionState, fd: FormData): Prom
 
 export async function deleteCollectionAction(id: string):Promise<ActionState> {
   const viewer = await requireUser();
+  if(!await memberFeatureEnabled("saved_content"))return {error:"This feature is unavailable for your account."};
   const supabase = await createSupabaseServer();
   const {data,error}=await supabase.from("user_collections").delete().eq("id", id).eq("user_id", viewer.id).select("id").maybeSingle();
   if(error||!data)return {error:"Could not delete collection."};
@@ -184,6 +190,7 @@ export async function deleteCollectionAction(id: string):Promise<ActionState> {
 
 export async function setCollectionAction(savedId: string, collectionId: string | null):Promise<ActionState> {
   const viewer = await requireUser();
+  if(!await memberFeatureEnabled("saved_content"))return {error:"This feature is unavailable for your account."};
   const supabase = await createSupabaseServer();
   const { data: owned } = await supabase.from("saved_content").select("id").eq("id", savedId).eq("user_id", viewer.id).maybeSingle();
   if (!owned) return {error:"Saved item not found."};

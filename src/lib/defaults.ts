@@ -198,7 +198,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
 
 export const DEFAULT_FLAGS: Record<string, boolean> = {
   banner_prompts: true, video_scripts: true, ai_studio: true, broker_directory: true, user_reviews: false,
-  newsletter: true, notifications: true, advertisements: true, tools_templates: false, pwa: true, registration: true,
+  newsletter: true, notifications: true, saved_content:true, advertisements: true, tools_templates: false, pwa: true, registration: true,
 };
 
 export const MARKETS = [
