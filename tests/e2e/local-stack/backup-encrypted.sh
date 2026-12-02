@@ -18,16 +18,18 @@ export GNUPGHOME="$root/gnupg"
 openssl rand -hex 32 > "$root/keys/key"
 openssl rand -hex 32 > "$root/keys/wrong"
 gpg_options=(--batch --no-tty --no-symkey-cache --pinentry-mode loopback)
-# Stream plaintext directly into encryption. Never publish a plaintext backup.
-pg_dump --format=custom --no-owner app |
-  gpg "${gpg_options[@]}" --passphrase-file "$root/keys/key" --cipher-algo AES256 --s2k-digest-algo SHA256 --symmetric --output "$root/primary/app.dump.gpg"
-test -s "$root/primary/app.dump.gpg"
-(cd "$root/primary" && sha256sum app.dump.gpg > manifest.sha256 && sha256sum -c manifest.sha256)
-# Simulate loss of primary using a second local encrypted copy, with keys separate.
-cp "$root/primary/app.dump.gpg" "$root/primary/manifest.sha256" "$root/secondary/"
-(cd "$root/secondary" && sha256sum -c manifest.sha256)
-rm -- "$root/primary/app.dump.gpg" "$root/primary/manifest.sha256"
-archive="$root/secondary/app.dump.gpg"
+# Use the same executable backup implementation intended for the operator's
+# development runner. Actual offsite mounting remains a separate gate.
+export FX_BACKUP_MODE=isolated-test FX_BACKUP_PRIMARY_DIR="$root/primary" FX_BACKUP_SECONDARY_DIR="$root/secondary" FX_BACKUP_KEY_FILE="$root/keys/key" FX_BACKUP_KEEP=2
+runner="$(cd "$(dirname "$0")/../../.." && pwd)/scripts/backup/create-encrypted-backup.sh"
+if FX_BACKUP_MODE=development bash "$runner" >/dev/null 2>&1; then echo "Unsafe development target accepted" >&2; exit 1; fi
+generation="$(bash "$runner")"
+test -s "$root/primary/$generation/app.dump.gpg"
+(cd "$root/primary/$generation" && sha256sum -c manifest.sha256)
+(cd "$root/secondary/$generation" && sha256sum -c manifest.sha256)
+# Simulate primary loss; restore from independently copied encrypted archive.
+rm -- "$root/primary/$generation/app.dump.gpg" "$root/primary/$generation/manifest.sha256"
+archive="$root/secondary/$generation/app.dump.gpg"
 if gpg "${gpg_options[@]}" --passphrase-file "$root/keys/wrong" --decrypt "$archive" >/dev/null 2>&1; then
   echo "Wrong encryption key was accepted" >&2; exit 1
 fi
