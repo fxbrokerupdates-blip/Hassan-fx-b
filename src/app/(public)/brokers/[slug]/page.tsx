@@ -5,7 +5,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { BadgeCheck, Building2, ExternalLink, ShieldAlert } from "lucide-react";
 import { pricingFor, roundTurnUsd } from "@/lib/data/broker-pricing";
-import {entityEvidenceFor,ENTITY_EVIDENCE_RESEARCH_DATE} from "@/lib/data/broker-entity-evidence";
+import {entityEvidenceFor,entityDisclosureLabel,ENTITY_EVIDENCE_RESEARCH_DATE} from "@/lib/data/broker-entity-evidence";
 import { getBroker } from "@/lib/data/brokers";
 import {hasRecordedLicenseCheck,recordedLicenseStatus} from "@/lib/data/broker-license-rules";
 import {isHttpsEvidence} from "@/lib/data/broker-promotion-rules";
@@ -137,7 +137,7 @@ export default async function BrokerProfilePage({ params }: Props) {
               <p className="text-xs text-muted">{e.registerSnapshot}. Confirm current status, permissions, domain and contracting entity directly.</p>
               <a className="text-gold-400 underline" href={e.register} target="_blank" rel="noopener noreferrer nofollow">Official regulator entry</a>
               <p>{e.disclosure}</p>
-              <a className="text-gold-400 underline" href={e.disclosureUrl} target="_blank" rel="noopener noreferrer nofollow">Official broker disclosure</a>
+              <a className="text-gold-400 underline" href={e.disclosureUrl} target="_blank" rel="noopener noreferrer nofollow">{entityDisclosureLabel(e)}</a>
             </article>)}
           </section>}
           <section id="broker-pricing">
