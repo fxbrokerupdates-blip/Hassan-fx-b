@@ -7,7 +7,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
 | 3 | Live Financial Data | 8 | 1 | In progress |
-| 4 | News & AI Automation | 8 | 2 | In progress |
+| 4 | News & AI Automation | 8 | 3 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 3 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 4 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **35** | |
+| **Total** | | **82** | **36** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -457,3 +457,8 @@ Exact e5737ebfc0f938d7466cb85fb4595af2a262a912 functional job 143233697784 SUCCE
 ## 4.7 — verified source provenance
 
 Read-only live inspection 2026-12-02: all 74 source-linked article rows have matching source name, original publication timestamp, original URL, matching configured source host after www normalization, no future timestamp and no unpermitted source. Exact official worker tests in runs 46811860631 and 46814814695 verify permitted source, foreign host/date/unsafe XML rejection and pending editorial review; regulatory notice/disabled-source component tests passed. Exact e5737eb preview READY. Close 4.7 existing source verification/provenance workflow, not universal legal/licence verification or all feed availability. RBA remains blocked by 403, BLS disabled. **Overall 35/82, remaining 47.** Documentation-only update does not disturb active run 46816004720.
+
+
+## Independent deduplication acceptance — exact 4712a37
+
+Run 46816004720 desktop job 143237656305: isolated DB migration SUCCESS, official RSS database worker acceptance SUCCESS, lint/units/typecheck/build SUCCESS, isolated backup/restore step SUCCESS, SEO SUCCESS. Exact Vercel preview dpl_6fwE1DinbH3hYBAsvbJE1HUYaCxD READY, target null, https://fx-broker-updates-nextjs-test-7j9a91njn.vercel.app. **4.6 Complete**: shared canonical source-excerpt URL uniqueness, distinct producer hash rejection, cross-worker replay suppression, meaningful query distinction, existing similar-title numeric/directional protections and replay tests; all real database assertions in tests/db/official_news_worker.sql passed. Full regression still in progress at this inspection. **36/82, remaining 46.** 11.5 isolated automated rehearsal passed (pg_dump custom archive, manifest, separate restore, count/policy parity and anonymous RLS). Production scheduled backup retention and actual offsite recovery remain open; do not count 11.5 yet. No production changes.
