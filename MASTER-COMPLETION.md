@@ -11,13 +11,13 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 3 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 4 | In progress |
-| 8 | Admin & Super Admin | 8 | 4 | In progress |
+| 8 | Admin & Super Admin | 8 | 6 | In progress |
 | 9 | Notifications | 4 | 1 | In progress |
-| 10 | SEO & Website Growth | 6 | 3 | In progress |
+| 10 | SEO & Website Growth | 6 | 4 | In progress |
 | 11 | Security & Performance | 6 | 0 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **31** | |
+| **Total** | | **82** | **34** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -447,3 +447,8 @@ Phase 11 API candidate: constant-time scheduler comparison now checks UTF-8 buff
 ## 11.5 isolated backup and restoration rehearsal candidate
 
 Added mandatory desktop-job isolated PostgreSQL custom archive, local SHA256 verification, separate database restore, stable table count and policy comparison plus restored anonymous authorization. Temporary archive is private and deleted on exit; source DB not altered, no credentials or backups uploaded. This is not yet a passing result and does not establish automated production backup retention or offsite recovery. Production backup automation remains separate, no billing changes. RBA two sources: live read-only logs record HTTP 403 and 48 consecutive failures each; official RBA RSS FAQ https://www.rba.gov.au/qa/rss.html confirms WAF controls and contact rbainfo@rba.gov.au. Do not circumvent controls. BLS remains disabled. No new acceptance count.
+
+
+## Run 46814814695 terminal independent closures
+
+Exact e5737ebfc0f938d7466cb85fb4595af2a262a912 functional job 143233697784 SUCCESS; desktop job 143233698205 FAILED only focused admin broker creation redirect. Exact preview dpl_VZCuSyLV1oDvd8qe9SyNKLvEurHe READY target null. All other desktop steps including component/CMS and SEO passed. Close **8.4 user/IB management** from real admin member limit, feature disable/re-enable, private note, earlier suspend/login denial and IB approval/removal/enquiry lifecycle; **8.6 roles/permissions** from actual Super Admin assignment/revocation, editor route authorization, denied unrelated modules, direct escalation and self-removal rejection. Close **10.1 technical SEO** from exact repeated actual SEO route acceptance (valid public XML, canonical, robots, auth noindex/nofollow, internal routes/browser sweeps and metadata). External Search Console and GA not included; performance remains separate. Overall **34/82**, remaining 48. Broker creation timeout root cause not yet proven: no earlier form-error diagnostic. Explicitly fill slug and status, assert native form validity, inspect actual form errors on failure; retain persisted row and guest visibility/archive assertions. Found independent broker slug maximum mismatch (80 DB vs 150 generated); correct and add form unit tests. New focused job failure acceptance intentionally rejects loopback source before networking and verifies source run/error/backoff, failed scheduler status and visible admin monitoring. No production changes. New runtime candidate requires actual acceptance.

@@ -227,9 +227,20 @@ def run_admin_operations(browser):
         ok("Admin member limit, feature access and private note persisted through actual UI")
         a.goto(BASE+"/admin/r/brokers/new")
         a.fill("#f-name","Admin Broker Lifecycle Fixture")
+        a.fill("#f-slug","admin-broker-lifecycle-fixture")
         a.fill("#f-short_description","Isolated synthetic record for administration only.")
+        a.select_option("#f-status","active")
+        expect(a.locator("#f-name")).to_have_value("Admin Broker Lifecycle Fixture")
+        expect(a.locator("#f-status")).to_have_value("active")
+        invalid=a.locator("form").filter(has=a.locator("#f-name")).evaluate("(form)=>Array.from(form.elements).filter(e=>e.validity&&!e.validity.valid).map(e=>({id:e.id,message:e.validationMessage}))")
+        assert not invalid,invalid
         a.get_by_role("button",name="Save",exact=True).click()
-        a.wait_for_url("**?saved=1")
+        try:
+            expect(a.get_by_text("Created successfully.",exact=True)).to_be_visible()
+        except Exception:
+            print("BROKER SAVE DIAGNOSTIC",a.url,a.get_by_role("alert").all_inner_texts(),a.locator("[aria-invalid=true]").evaluate_all("els=>els.map(e=>e.id)"),flush=True)
+            raise
+        assert "saved=1" in a.url
         bid=sql("select id from brokers where slug='admin-broker-lifecycle-fixture'")
         assert bid
         assert guest.request.get(BASE+"/brokers/admin-broker-lifecycle-fixture").status==200
@@ -275,6 +286,30 @@ def run_api_security(browser):
     finally:
         sql(f"delete from rate_limits where key='saved:{uid}'; delete from saved_content where user_id='{uid}'")
         member.close()
+def run_jobs_failure(browser):
+    admin=browser.new_context(storage_state=os.environ["FX_DESKTOP_ADMIN_STATE"],viewport={"width":1440,"height":900})
+    a=admin.new_page()
+    try:
+        # Private-address source is intentionally refused before any network access.
+        sql("insert into news_sources(name,feed_url,source_type,news_type,enabled,collection_permitted,trusted,auto_publish,priority,refresh_minutes,next_run_at) values ('Blocked Source Acceptance Fixture','https://127.0.0.1/fixture','financial_rss','trading',true,true,false,false,100,15,now()-interval '1 minute')")
+        sid=sql("select id from news_sources where name='Blocked Source Acceptance Fixture'")
+        # All existing seeded sources remain disabled; do not contact external systems.
+        assert sql(f"select count(*) from news_sources where id<>'{sid}' and enabled and collection_permitted and next_run_at<=now()")=="0"
+        a.goto(BASE+"/admin/jobs");consent(a)
+        a.get_by_role("button",name="Refresh all due sources",exact=True).click()
+        expect(a.get_by_role("status").filter(has_text="sources failed")).to_be_visible()
+        assert sql(f"select status from news_source_runs where source_id='{sid}' order by started_at desc limit 1")=="failed"
+        assert sql(f"select count(*) from news_source_errors where source_id='{sid}'")=="1"
+        assert sql(f"select (consecutive_failures=1 and locked_until is null and next_run_at>now())::text from news_sources where id='{sid}'")=="true"
+        assert sql("select last_status from scheduled_jobs where key='news_refresh'")=="failed"
+        a.reload()
+        expect(a.get_by_text("Blocked Source Acceptance Fixture",exact=True)).to_be_visible()
+        expect(a.get_by_text("1 failures (backing off)",exact=True)).to_be_visible()
+        assert sql("select count(*) from job_execution_logs where job_key='news_refresh' and status='failed'")!="0"
+        ok("Real manual source refresh SSRF rejection, recorded source/job failure, backoff and admin monitoring")
+    finally:
+        sql("delete from news_sources where name='Blocked Source Acceptance Fixture'")
+        admin.close()
 def run_preferences(browser):
     member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"],viewport={"width":1440,"height":900})
     p=member.new_page();uid=sql("select id from profiles where email='desktop-member@test.local'")
@@ -300,7 +335,7 @@ def run_preferences(browser):
 with sync_playwright() as p:
     browser=p.chromium.launch()
     failures=[]
-    for name,fn in [("IB lifecycle",run_ib),("Account recovery",run_recovery),("Personalized dashboard",run_preferences),("Member feature permissions",run_access),("Admin operations and roles",run_admin_operations),("API security and rate limits",run_api_security)]:
+    for name,fn in [("IB lifecycle",run_ib),("Account recovery",run_recovery),("Personalized dashboard",run_preferences),("Member feature permissions",run_access),("Admin operations and roles",run_admin_operations),("API security and rate limits",run_api_security),("Job failure monitoring",run_jobs_failure)]:
         try:fn(browser)
         except Exception as exc:
             # Auth tokens never printed by recovery diagnostics.

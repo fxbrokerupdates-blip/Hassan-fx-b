@@ -118,7 +118,7 @@ export const RESOURCES: Record<string, Resource> = {
     key: "brokers", table: "brokers", title: "Broker Directory", singular: "Broker", permission: "brokers.manage",
     description: "Only add information you can verify. Regulatory claims require a source link (see Regulations).",
     fields: [
-      { name: "name", label: "Broker name", type: "text", required: true, section: "Profile" }, { name: "slug", label: "Slug", type: "slug", slugFrom: "name", section: "Profile" },
+      { name: "name", label: "Broker name", type: "text", required: true, section: "Profile" }, { name: "slug", label: "Slug", type: "slug", slugFrom: "name", max:80, section: "Profile" },
       { name: "logo_url", label: "Logo", type: "image", section: "Profile" }, { name: "website_url", label: "Official website", type: "url", section: "Profile" },
       { name: "short_description", label: "Short description", type: "textarea", max: 300, section: "Profile" },
       { name: "founded_year", label: "Founding year", type: "number", section: "Details" }, { name: "headquarters", label: "Headquarters", type: "text", section: "Details" },

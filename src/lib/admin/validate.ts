@@ -70,8 +70,8 @@ export function buildRecord(resource: Resource, fd: FormData, isNew: boolean): B
       }
       case "slug": {
         const from = f.slugFrom ? String(fd.get(f.slugFrom) ?? "") : "";
-        const s = slugify(str || from, 150);
-        if (s.length < 2) { if (isNew || str) fail("Could not create a valid slug"); break; }
+        const s = slugify(str || from, f.max ?? 150);
+        if (s.length < (resource.table === "news_articles" ? 3 : 2)) { if (isNew || str) fail("Could not create a valid slug"); break; }
         target[f.name] = s;
         break;
       }
