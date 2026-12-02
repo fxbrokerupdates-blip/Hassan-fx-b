@@ -9,15 +9,15 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 3 | Live Financial Data | 8 | 1 | In progress |
 | 4 | News & AI Automation | 8 | 0 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
-| 6 | IB Portal | 5 | 0 | In progress |
-| 7 | User Accounts & Member Dashboard | 6 | 1 | In progress |
-| 8 | Admin & Super Admin | 8 | 1 | In progress |
+| 6 | IB Portal | 5 | 2 | In progress |
+| 7 | User Accounts & Member Dashboard | 6 | 3 | In progress |
+| 8 | Admin & Super Admin | 8 | 3 | In progress |
 | 9 | Notifications | 4 | 1 | In progress |
 | 10 | SEO & Website Growth | 6 | 0 | In progress |
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **18** | |
+| **Total** | | **82** | **24** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -356,3 +356,26 @@ Run 46807872819 exact desktop terminal failure limited to independent IB lifecyc
 ## Phase 10 focused candidate (prepared during active IB run)
 
 Actual defects corrected: static sitemap fabricated current last-modified values; canonicalized copies appeared in both sitemaps; Google News location was not XML-escaped; absolute external article/logo URLs were incorrectly concatenated with site origin in JSON-LD; social Twitter images were omitted; auth route metadata and preview crawl policy were incomplete. Add pure URL/indexing/XML helpers and five unit cases, canonical filtering and explicit future cutoff, surface data-query failures, safe social/structured URLs, broker missing profile noindex and description fallback, auth noindex, preview X-Robots-Tag/robots deny. Retain existing cached sitemap design (current catalog within configured caps; larger PostgREST pagination remains separate). Add explicit isolated pre-build synthetic article fixtures and independent actual HTTP/XML + browser canonical/social/JSON-LD/noindex/robots acceptance; no production data or external search index changes. Current IB run remains active; staged only until terminal. No additional checkpoint certified yet. Overall 18/82.
+
+
+## Exact ab50078 full mandatory acceptance — 2026-12-02
+
+[Run 46808990989](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46808990989) both jobs SUCCESS: functional 143214127349 (55/55), desktop 143214127713 (78/78 units, lint/typecheck/build, RSS, guest/auth sweeps, independent member/IB/recovery workflows, desktop components/CMS, screenshot generation/upload). Exact preview dpl_FR9FJc69upTY2F9ceBvz97NaR9RJ READY target null at https://fx-broker-updates-nextjs-test-l2y9cgdmr.vercel.app. No production promotion. All prior Phase 5 closures reconfirmed.
+
+| ID | Original requirement | Status | Evidence / boundary |
+|---|---|---|---|
+| 6.1 | IB registration/profile | Complete | Existing authenticated member submits consented directory profile, pending DB row, not public; staff approval, published profile and owner removal passed end-to-end. Member IB registration uses normal account registration plus separate IB profile, no fabricated broker affiliation. |
+| 6.2 | Broker partnership programs | Open | Populated synthetic program acceptance passed, actual recorded program terms/source currency and release data still to inspect. |
+| 6.3 | IB programs/commission comparison | Complete | Browser compares two actual isolated eligible DB programs; comparison table, distinct volume/CPA models, official terms and eligibility. Commission basis comparison, no guaranteed or invented monetary rates. |
+| 6.4 | IB application and broker contact system | Partial | Private enquiry creation, staff review and member status passed; explicit no external broker transmission. Real contact/forwarding workflow remains unverified. |
+| 6.5 | Verified IB directory | Partial | Moderation and visibility/removal passed, professional or identity verification not proven; no false endorsement. |
+| 7.1 | Login/signup/email verification | Partial | Actual signup/login/profile timestamp passed; isolated GoTrue auto-confirm means real inbox delivery not proven. |
+| 7.2 | Google login | Blocked | External OAuth authorization/configuration. |
+| 7.3 | Forgot password/account recovery | Complete | Actual isolated GoTrue one-use recovery token, confirmation route, reset UI and new-password login; old password rejected. External SMTP inbox delivery remains separate release/notification gate, not claimed. |
+| 7.4 | Member dashboard completion | Complete | Actual personalized market preference, watchlist, saved content, member navigation and auth sweeps at five widths; working dashboard with genuine data/unavailable states. Approved exact visual parity separately open 1.1. |
+| 7.5 | Profile and notification preferences | Complete | Prior evidence reconfirmed. |
+| 7.6 | Public vs login-required permissions | Open | Guest/member/admin route tests pass; existing per-user feature-access enforcement needs further correction and focused tests. |
+| 8.1 | Complete admin dashboard | Complete | Actual admin overview, all 44 admin pages, five-width admin sweep, navigation/search and real live visitor/ranking widgets, user timeline and CSV export. Dashboard scope only; individual admin modules have separate gates. |
+| 8.3 | News/article management | Complete | Real CMS create/publish, tag sync, public article, audit entry, pending review approval, future scheduling hidden from guest and actual due cron publish. Earlier edit and component checks passed; release-wide news automation and external sources separately tracked. |
+
+**Newly accepted 6.1, 6.3, 7.3, 7.4, 8.1, 8.3. Overall 24/82; remaining 58.** Original IDs preserved. No closure for live alerts, external broker contact, verification of IB identity, Google, email inbox delivery or incomplete permissions. SEO candidate remains unaccepted pending mandatory CI and preview. Prior code unchanged except IB accessible field correction and staged SEO changes. Integrate successor after prior run terminal; do not cancel a live run.
