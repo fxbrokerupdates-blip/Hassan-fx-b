@@ -14,6 +14,7 @@ export async function createNotification(n: {
     const {data:existing,error:lookupError}=await supabase.from("notifications").select("id,status,recipients").eq("dedupe_key",n.dedupeKey).maybeSingle();
     if(lookupError)return {error:"Could not check notification duplication"};
     if(existing){
+      if(existing.status==="cancelled")return {error:"This notification was cancelled."};
       if(existing.status==="draft"&&!n.scheduledAt){const {data:count,error}=await supabase.rpc("deliver_notification",{p_notification:existing.id});return error?{id:existing.id,error:error.message}:{id:existing.id,recipients:Number(count??0)};}
       return {id:existing.id,recipients:existing.recipients??0};
     }

@@ -12,7 +12,7 @@ import { createNotification, type Audience } from "@/lib/admin/notify";
 import { env } from "@/lib/env";
 import {safeNextPath} from "@/lib/utils";
 import { emailConfigured, escapeHtml, sendEmail } from "@/lib/email";
-import { DEFAULT_SETTINGS } from "@/lib/defaults";
+import { DEFAULT_SETTINGS,MARKETS } from "@/lib/defaults";
 
 export interface AdminState { ok?: boolean; error?: string; message?: string }
 
@@ -302,7 +302,12 @@ export async function createNotificationAction(_: AdminState, fd: FormData): Pro
   if (type === "market") audience = { type: "market", market: String(fd.get("market") ?? "") };
   if(type==="segment"&&!z.string().uuid().safeParse(fd.get("segment_id")).success)return {error:"Select a valid segment."};
   if(type==="broker_followers"&&!z.string().uuid().safeParse(fd.get("broker_id")).success)return {error:"Select a valid broker."};
-  if(type==="market"&&!["gold","forex","crypto","indices","commodities","economy"].includes(String(fd.get("market"))))return {error:"Select a valid market."};
+  if(type==="market"&&!MARKETS.some(m=>m.value===String(fd.get("market"))))return {error:"Select a valid market."};
+  if(type==="segment"||type==="broker_followers"){
+    const db=await createSupabaseServer();
+    const selected=type==="segment"?await db.from("user_segments").select("id").eq("id",String(fd.get("segment_id"))).maybeSingle():await db.from("brokers").select("id").eq("id",String(fd.get("broker_id"))).eq("status","active").eq("is_sample",false).maybeSingle();
+    if(selected.error||!selected.data)return {error:"Selected audience is unavailable."};
+  }
   const date=when?new Date(`${when}Z`):null;
   if(date&&(!Number.isFinite(date.getTime())||date.getTime()<=Date.now()))return {error:"Choose a valid future UTC date."};
   const scheduledAt=date?.toISOString()??null;
