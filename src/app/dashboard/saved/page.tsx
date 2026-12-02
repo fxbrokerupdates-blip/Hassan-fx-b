@@ -22,11 +22,11 @@ export default async function SavedPage({ searchParams }: { searchParams: Promis
   const q = str(sp, "q", 80);
   const col = str(sp, "collection", 40);
   const supabase = await createSupabaseServer();
-  const { data: collections } = await supabase.from("user_collections").select("id,name").eq("user_id", viewer.id).order("name");
+  const { data: collections,error:collectionError } = await supabase.from("user_collections").select("id,name").eq("user_id", viewer.id).order("name");
   let query = supabase.from("saved_content").select("id,content_type,content_id,title,created_at,collection_items(collection_id)").eq("user_id", viewer.id);
   if (type !== "all") query = query.eq("content_type", type);
   if (q) query = query.ilike("title", `%${q.replace(/[%_]/g, "")}%`);
-  const { data } = await query.order("created_at", { ascending: sort === "old" }).limit(300);
+  const { data,error:savedError } = await query.order("created_at", { ascending: sort === "old" }).limit(300);
   let rows = (data ?? []) as unknown as { id: string; content_type: string; content_id: string; title: string | null; created_at: string; collection_items: { collection_id: string }[] }[];
   if (col) rows = rows.filter((r) => r.collection_items.some((c) => c.collection_id === col));
 
@@ -47,6 +47,7 @@ export default async function SavedPage({ searchParams }: { searchParams: Promis
   return (
     <div className="space-y-5 fx-member-saved">
       <h2 className="font-display text-2xl font-bold">Saved <span className="gold-text">Content</span></h2>
+      {(collectionError||savedError)&&<p role="alert" className="text-amber-300">Saved items or collections could not be loaded. Please retry.</p>}
       <div className="flex flex-wrap gap-2">
         {TYPES.map(([k, l]) => <Link key={k} href={link({ type: k })} className={cn("rounded-full px-3 py-1.5 text-sm ring-1", type === k ? "bg-gold-500 font-semibold text-navy-950 ring-gold-500" : "ring-white/15")}>{l}</Link>)}
       </div>
@@ -65,11 +66,11 @@ export default async function SavedPage({ searchParams }: { searchParams: Promis
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id}>
-                    <td><Link href={hrefFor(r)} className="font-medium hover:text-gold-400">{r.title ?? "Untitled"}</Link></td>
+                    <td>{hrefFor(r)==="#"?<span>{r.title??"Untitled"} <small className="text-muted">(Unavailable)</small></span>:<Link href={hrefFor(r)} className="font-medium hover:text-gold-400">{r.title ?? "Untitled"}</Link>}</td>
                     <td className="capitalize text-muted">{r.content_type.replace("_", " ")}</td>
                     <td className="whitespace-nowrap text-muted">{formatDate(r.created_at)}</td>
                     <td><CollectionSelect savedId={r.id} value={r.collection_items[0]?.collection_id ?? ""} collections={collections ?? []} /></td>
-                    <td><ActionButton action={() => removeSavedAction(r.id)} title="Remove from saved" className="rounded p-1.5 text-red-300 hover:bg-white/10"><Trash2 className="size-4" /></ActionButton></td>
+                    <td><ActionButton action={removeSavedAction.bind(null,r.id)} title="Remove from saved" className="rounded p-1.5 text-red-300 hover:bg-white/10"><Trash2 className="size-4" /></ActionButton></td>
                   </tr>
                 ))}
               </tbody>
@@ -82,7 +83,7 @@ export default async function SavedPage({ searchParams }: { searchParams: Promis
             {(collections ?? []).map((c) => (
               <li key={c.id} className="flex items-center justify-between gap-2 text-sm">
                 <Link href={link({ collection: c.id })} className="hover:text-gold-400">{c.name}</Link>
-                <ActionButton action={() => deleteCollectionAction(c.id)} confirmText={`Delete collection “${c.name}”? Saved items are kept.`} title="Delete collection" className="rounded p-1 text-white/50 hover:text-red-300"><Trash2 className="size-3.5" /></ActionButton>
+                <ActionButton action={deleteCollectionAction.bind(null,c.id)} confirmText={`Delete collection “${c.name}”? Saved items are kept.`} title="Delete collection" className="rounded p-1 text-white/50 hover:text-red-300"><Trash2 className="size-3.5" /></ActionButton>
               </li>
             ))}
           </ul>

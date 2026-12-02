@@ -137,26 +137,30 @@ export async function requestAccountAction(type: "data_export" | "account_deleti
   return { ok: true, message: type === "account_deletion" ? "Deletion request received. Our team will confirm by email." : "Export request recorded." };
 }
 
-export async function markNotificationAction(id: string, opened = false) {
+export async function markNotificationAction(id: string, opened = false):Promise<ActionState> {
   const viewer = await requireUser();
   const supabase = await createSupabaseServer();
   const now = new Date().toISOString();
-  await supabase.from("user_notifications").update(opened ? { read_at: now, opened_at: now } : { read_at: now }).eq("id", id).eq("user_id", viewer.id);
-  revalidatePath("/dashboard", "layout");
+  const {data,error}=await supabase.from("user_notifications").update(opened ? { read_at: now, opened_at: now } : { read_at: now }).eq("id", id).eq("user_id", viewer.id).select("id").maybeSingle();
+  if(error||!data)return {error:"Could not mark notification read."};
+  revalidatePath("/dashboard", "layout");return {ok:true};
 }
 
-export async function markAllNotificationsAction() {
+export async function markAllNotificationsAction():Promise<ActionState> {
   const viewer = await requireUser();
   const supabase = await createSupabaseServer();
-  await supabase.from("user_notifications").update({ read_at: new Date().toISOString() }).eq("user_id", viewer.id).is("read_at", null);
-  revalidatePath("/dashboard", "layout");
+  const {error}=await supabase.from("user_notifications").update({ read_at: new Date().toISOString() }).eq("user_id", viewer.id).is("read_at", null);
+  if(error)return {error:"Could not mark notifications read."};
+  revalidatePath("/dashboard", "layout");return {ok:true};
 }
 
-export async function removeSavedAction(id: string) {
+export async function removeSavedAction(id: string):Promise<ActionState> {
   const viewer = await requireUser();
   const supabase = await createSupabaseServer();
-  await supabase.from("saved_content").delete().eq("id", id).eq("user_id", viewer.id);
-  revalidatePath("/dashboard/saved");
+  const {data:row,error}=await supabase.from("saved_content").delete().eq("id", id).eq("user_id", viewer.id).select("content_type,content_id").maybeSingle();
+  if(error||!row)return {error:"Could not remove saved item."};
+  if(row.content_type==="ai_generation"){const {error:sync}=await supabase.from("ai_generations").update({is_saved:false}).eq("id",row.content_id).eq("user_id",viewer.id);if(sync){revalidatePath("/dashboard/saved");return {error:"Item removed; AI generation status could not be synchronized."};}}
+  revalidatePath("/dashboard/saved");return {ok:true};
 }
 
 export async function createCollectionAction(_: ActionState, fd: FormData): Promise<ActionState> {
@@ -170,11 +174,12 @@ export async function createCollectionAction(_: ActionState, fd: FormData): Prom
   return { ok: true };
 }
 
-export async function deleteCollectionAction(id: string) {
+export async function deleteCollectionAction(id: string):Promise<ActionState> {
   const viewer = await requireUser();
   const supabase = await createSupabaseServer();
-  await supabase.from("user_collections").delete().eq("id", id).eq("user_id", viewer.id);
-  revalidatePath("/dashboard/saved");
+  const {data,error}=await supabase.from("user_collections").delete().eq("id", id).eq("user_id", viewer.id).select("id").maybeSingle();
+  if(error||!data)return {error:"Could not delete collection."};
+  revalidatePath("/dashboard/saved");return {ok:true};
 }
 
 export async function setCollectionAction(savedId: string, collectionId: string | null):Promise<ActionState> {

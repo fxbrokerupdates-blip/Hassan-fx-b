@@ -117,7 +117,10 @@ with sync_playwright() as p:
     check("price tracker persisted (not live alerts)",sql(f"select count(*) from personal_alert_rules where user_id='{uid}' and threshold=1.2")=="1")
     levels.get_by_role("button",name="Remove").click()
     expect(levels.get_by_text("EURUSD above 1.2",exact=False)).to_have_count(0)
-    page.goto(BASE+"/dashboard/saved")
+    response=page.goto(BASE+"/dashboard/saved")
+    check("populated saved page renders",response.status==200 and page.url.endswith("/dashboard/saved") and not errors_on(page),f"HTTP {response.status}, URL {page.url}")
+    assert response.status==200 and not errors_on(page),"Populated saved-content route failed"
+    expect(page.locator("tbody tr")).to_have_count(1)
     page.get_by_label("Collection name").fill("Research fixture")
     page.get_by_role("button",name="Create",exact=True).click()
     expect(page.get_by_role("link",name="Research fixture",exact=True)).to_be_visible()
@@ -127,6 +130,15 @@ with sync_playwright() as p:
     check("saved item collection assignment",sql(f"select count(*) from collection_items where collection_id='{colid}'")=="1")
     page.get_by_role("link",name="Research fixture",exact=True).click()
     expect(page.locator("tbody tr")).to_have_count(1)
+    # Delete collection through UI; saved item must survive, then remove saved item.
+    page.once("dialog",lambda d:d.accept())
+    page.get_by_role("button",name="Delete collection").click()
+    expect(page.get_by_role("link",name="Research fixture",exact=True)).to_have_count(0)
+    check("collection deletion retains saved item",sql(f"select count(*) from saved_content where user_id='{uid}'")=="1")
+    page.goto(BASE+"/dashboard/saved")
+    page.get_by_role("button",name="Remove from saved").click()
+    expect(page.get_by_text("No saved items here yet.",exact=False)).to_be_visible()
+    check("saved item removal persisted",sql(f"select count(*) from saved_content where user_id='{uid}'")=="0")
     page.goto(BASE+"/dashboard/settings")
     prefs=page.locator("#preferences")
     prefs.locator("input[name=markets][value=gold]").check()
@@ -153,7 +165,10 @@ with sync_playwright() as p:
     page.goto(BASE+"/dashboard/trader")
     expect(page.get_by_text("Private trader fixture",exact=True)).to_have_count(0)
     expect(page.get_by_text("No trades recorded yet.",exact=True)).to_be_visible()
-    check("second account cannot see member journal",True)
+    admin_uid=sql("select id from profiles where email='admin@test.local'")
+    # Test as authenticated database role; service-role and postgres are not valid RLS actors.
+    isolated=f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','{admin_uid}',true); select count(*) from personal_trade_journal where user_id='{uid}';rollback;"
+    check("second account cannot see member journal",sql(isolated).splitlines()[-1]=="0")
     page.goto(f"{BASE}/admin"); page.wait_for_timeout(1500)
     check("admin overview renders", page.locator("text=Total registered").count() > 0 and not errors_on(page))
     pages = ["/admin/live", "/admin/analytics", "/admin/analytics?tab=funnels", "/admin/analytics?tab=retention", "/admin/rankings", "/admin/content-performance",
@@ -230,6 +245,25 @@ with sync_playwright() as p:
     # notification to all
     page.goto(f"{BASE}/admin/notifications"); page.fill("#title", "Hello members"); page.click("button:has-text('Send / schedule')"); page.wait_for_timeout(1500)
     check("manual notification delivered", page.locator("text=Delivered to").count() > 0)
+    # Populated notification UI with a real member session, not an admin impersonation.
+    member_ctx=browser.new_context(viewport={"width":1366,"height":900})
+    member_page=member_ctx.new_page()
+    member_page.goto(BASE+"/login")
+    member_page.fill("#email","alice@test.local")
+    member_page.fill("input[name=password]","StrongPass123")
+    member_page.click("button:has-text('Login')")
+    member_page.wait_for_url(re.compile(r"/dashboard"),timeout=15000)
+    response=member_page.goto(BASE+"/dashboard/notifications")
+    assert response.status==200 and not errors_on(member_page),"Populated notification route failed"
+    row=member_page.locator("li").filter(has=member_page.get_by_role("button",name="Hello members",exact=True))
+    expect(row).to_have_count(1)
+    row.get_by_role("button",name="Mark read",exact=True).click()
+    expect(row.get_by_role("button",name="Mark read",exact=True)).to_have_count(0)
+    check("member marks actual notification read",sql(f"select count(*) from user_notifications u join notifications n on n.id=u.notification_id where u.user_id='{uid}' and n.title='Hello members' and u.read_at is not null")=="1")
+    member_page.get_by_role("button",name="Mark all as read").click()
+    expect(member_page.get_by_role("button",name="Mark read",exact=True)).to_have_count(0)
+    check("member marks all notifications read",sql(f"select count(*) from user_notifications where user_id='{uid}' and read_at is null")=="0")
+    member_ctx.close()
     # suspend alice
     page.goto(f"{BASE}/admin/users/{uid}")
     page.once("dialog", lambda d: d.accept("e2e test"))

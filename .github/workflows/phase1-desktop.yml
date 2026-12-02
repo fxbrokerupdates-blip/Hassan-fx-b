@@ -103,6 +103,11 @@ jobs:
         run: |
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/run.py
+      - name: Functional server failure diagnostics (isolated only)
+        if: ${{ failure() && matrix.suite == 'functional' && steps.stack.outcome == 'success' }}
+        run: |
+          # Only disposable loopback logs, no environment dump, cookies or auth logs.
+          tail -n 80 "$RUNNER_TEMP/fx-next.log" | sed -E 's/(eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)/[REDACTED JWT]/g'
       - name: Generate full 1440px desktop review sheets
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.authenticated.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
