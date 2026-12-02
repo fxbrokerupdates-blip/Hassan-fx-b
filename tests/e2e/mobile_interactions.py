@@ -1,0 +1,178 @@
+"""Touch and persistence acceptance on the disposable stack; no external providers."""
+import os, subprocess, time
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright, expect
+
+BASE="http://localhost:3100"
+assert os.environ.get("FX_ISOLATED_STACK")=="1" and os.environ.get("NEXT_PUBLIC_SUPABASE_URL")=="http://localhost:54321"
+STATE=os.environ["FX_DESKTOP_MEMBER_STATE"]
+WIDTHS=(320,390,430)
+def sql(q):
+    return subprocess.check_output(["psql","-X","-qAt","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-c",q],text=True).strip()
+def guard(route):
+    url=urlparse(route.request.url)
+    if url.scheme in ("http","https") and url.hostname not in ("localhost","127.0.0.1"):
+        route.abort()
+    else:
+        route.continue_()
+def goto(page,path):
+    r=page.goto(BASE+path,wait_until="domcontentloaded")
+    assert r and r.ok, path
+    expect(page.locator("main#main")).to_be_visible()
+def choice(page):
+    banner=page.get_by_role("region",name="Privacy choices")
+    expect(banner).to_be_visible(timeout=10000)
+    banner.get_by_role("button",name="Essential only").tap()
+    expect(banner).to_be_hidden()
+def bounded(page,width):
+    page.evaluate("document.fonts.ready")
+    assert page.evaluate("document.documentElement.scrollWidth")<=width+1,page.url
+def financial(page,width):
+    goto(page,"/market-quotes")
+    chart=page.get_by_role("region",name="Historical FX charts")
+    expect(chart.get_by_role("img",name="EURUSD daily reference chart")).to_be_visible()
+    chart.get_by_role("button",name="5D",exact=True).tap()
+    chart.get_by_role("button",name="Show chart values").tap()
+    expect(chart.get_by_role("table").locator("tbody tr")).to_have_count(5)
+    expect(chart.get_by_role("row").filter(has_text="2000-01-06")).to_contain_text("1.10550")
+    advanced=page.get_by_role("region",name="TradingView advanced chart")
+    expect(advanced.locator("iframe")).to_have_count(0)
+    advanced.get_by_role("button",name="Load interactive chart").tap()
+    expect(advanced.locator("iframe")).to_have_attribute("src","/widgets/advanced-chart.html")
+    assert advanced.locator("iframe").bounding_box()["width"]<=advanced.bounding_box()["width"]
+    advanced.get_by_role("button",name="Hide interactive chart").tap()
+    expect(advanced.locator("iframe")).to_have_count(0)
+    bounded(page,width)
+    goto(page,"/economic-calendar")
+    page.get_by_label("Date range").select_option("all")
+    page.get_by_label("Currency",exact=True).select_option("USD")
+    page.get_by_label("Impact",exact=True).select_option("High")
+    page.get_by_role("button",name="Apply",exact=True).tap()
+    expect(page.get_by_role("table").locator("tbody tr").first).to_be_visible()
+    for row in page.get_by_role("table").locator("tbody tr").all():
+        expect(row.locator("td").nth(1)).to_have_text("USD")
+        expect(row.locator("td").nth(2)).to_have_text("High")
+    bounded(page,width)
+    goto(page,"/currency-strength")
+    page.get_by_role("navigation",name="Observation period").get_by_role("link",name="5D").tap()
+    expect(page.get_by_role("navigation",name="Observation period").get_by_role("link",name="5D")).to_have_attribute("aria-current","page")
+    expect(page.get_by_role("table").locator("tbody tr")).to_have_count(8)
+    bounded(page,width)
+    goto(page,"/compare-brokers")
+    page.get_by_label("Broker 1",exact=True).select_option("desktop-profile-fixture")
+    page.get_by_label("Broker 2",exact=True).select_option("mobile-interaction-fixture")
+    page.get_by_role("button",name="Compare",exact=True).tap()
+    expect(page.get_by_role("table").first).to_contain_text("Mobile Interaction Fixture")
+    expect(page.get_by_role("table").first).to_contain_text("Desktop Profile Fixture")
+    bounded(page,width)
+    goto(page,"/market-sentiment")
+    expect(page.locator(".fx-cot-table tbody tr")).to_have_count(7)
+    bounded(page,width)
+    print(f"PASS {width}px historical chart controls, local advanced-chart wrapper, calendar filters, currency strength, broker comparison and COT",flush=True)
+def member(page,width,uid):
+    goto(page,"/dashboard/trader")
+    journal=page.get_by_role("region",name="Trade journal")
+    note=f"Mobile isolated {width}"
+    journal.get_by_label("Entry price").fill("1.25")
+    journal.get_by_label("Lots",exact=True).fill("0.02")
+    journal.get_by_label("Notes",exact=True).fill(note)
+    journal.get_by_role("button",name="Record trade").tap()
+    expect(journal.get_by_text(note,exact=True)).to_be_visible()
+    assert sql(f"select count(*) from personal_trade_journal where user_id='{uid}' and notes='{note}' and closed_at is null")=="1"
+    journal.get_by_label("Exit price").fill("1.26")
+    journal.get_by_label("Net P/L (USD)",exact=True).fill("20")
+    journal.get_by_role("button",name="Record close").tap()
+    expect(journal.get_by_text("net 20 USD",exact=False).first).to_be_visible()
+    assert sql(f"select count(*) from personal_trade_journal where user_id='{uid}' and notes='{note}' and closed_at is not null and net_pnl=20")=="1"
+    watch=page.get_by_role("region",name="Watchlist")
+    watch.get_by_label("Instrument").select_option("BTCUSD")
+    watch.get_by_role("button",name="Add",exact=True).tap()
+    expect(watch.get_by_text("BTCUSD · —",exact=True)).to_be_visible()
+    assert sql(f"select count(*) from personal_watchlist where user_id='{uid}' and symbol='BTCUSD'")=="1"
+    watch.get_by_role("button",name="Remove").tap()
+    expect(watch.get_by_text("BTCUSD · —",exact=True)).to_have_count(0)
+    bounded(page,width)
+    goto(page,"/dashboard/profile")
+    page.locator("#full_name").fill(f"Mobile Fixture {width}")
+    page.get_by_role("button",name="Save profile").tap()
+    expect(page.locator("#full_name")).to_have_value(f"Mobile Fixture {width}")
+    assert sql(f"select full_name from profiles where id='{uid}'")==f"Mobile Fixture {width}"
+    goto(page,"/dashboard/settings")
+    prefs=page.locator("#preferences")
+    prefs.locator("input[name=markets][value=gold]").check()
+    prefs.get_by_role("button",name="Save",exact=True).tap()
+    expect(prefs.get_by_role("status")).to_contain_text("Preferences saved.")
+    assert sql(f"select ('gold'=any(market_categories))::text from user_preferences where user_id='{uid}'")=="true"
+    notify=page.locator("#notifications")
+    notify.get_by_label("New daily banner prompts").uncheck()
+    notify.get_by_role("button",name="Save",exact=True).tap()
+    expect(notify.get_by_role("status")).to_contain_text("Notification preferences saved.")
+    assert sql(f"select new_prompt::text from notification_preferences where user_id='{uid}'")=="false"
+    goto(page,"/broker-updates")
+    page.get_by_role("button",name="Save",exact=True).first.tap()
+    deadline=time.monotonic()+10
+    while sql(f"select count(*) from saved_content where user_id=\x27{uid}\x27")!="1" and time.monotonic()<deadline:
+        time.sleep(.2)
+    assert sql(f"select count(*) from saved_content where user_id=\x27{uid}\x27")=="1"
+    goto(page,"/dashboard/saved")
+    expect(page.locator("tbody tr")).to_have_count(1)
+    page.get_by_role("button",name="Remove from saved").tap()
+    expect(page.get_by_text("No saved items here yet.",exact=False)).to_be_visible()
+    assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
+    goto(page,"/brokers/mobile-interaction-fixture")
+    page.get_by_role("button",name="Follow broker",exact=True).tap()
+    expect(page.get_by_role("button",name="Unfollow broker",exact=True)).to_be_visible()
+    assert sql(f"select count(*) from favourite_brokers where user_id='{uid}'")=="1"
+    page.get_by_role("button",name="Unfollow broker",exact=True).tap()
+    expect(page.get_by_role("button",name="Follow broker",exact=True)).to_be_visible()
+    nid=sql("insert into notifications(title,category,audience,status) values ('Mobile isolated notification','announcement','{\"type\":\"all\"}','draft') returning id")
+    sql(f"select public.deliver_notification('{nid}')")
+    goto(page,"/dashboard/notifications")
+    expect(page.get_by_text("Mobile isolated notification",exact=True).first).to_be_visible()
+    page.get_by_role("button",name="Mark all as read").tap()
+    expect(page.get_by_role("button",name="Mark read",exact=True)).to_have_count(0)
+    assert sql(f"select count(*) from user_notifications where user_id='{uid}' and read_at is null")=="0"
+    sql(f"delete from notifications where id='{nid}'")
+    goto(page,"/dashboard/ib")
+    profile=page.get_by_role("region",name="IB directory profile")
+    profile.get_by_label("Display name").fill("Mobile IB Fixture")
+    profile.get_by_label("Region").fill("Isolated region")
+    profile.get_by_label("Bio").fill("Disposable listing only.")
+    profile.get_by_label("I consent to publication",exact=False).check()
+    profile.get_by_role("button",name="Submit for review").tap()
+    expect(profile.get_by_text("Status: pending")).to_be_visible()
+    evidence=page.get_by_role("region",name="Private verification evidence")
+    evidence.get_by_label("Official source URL").fill("https://example.invalid/mobile-fixture")
+    evidence.get_by_label("Evidence explanation").fill("Synthetic private evidence for touch testing only.")
+    evidence.get_by_role("button",name="Submit private evidence").tap()
+    expect(evidence.get_by_text("Evidence status: pending")).to_be_visible()
+    profile.get_by_role("button",name="Remove my listing").tap()
+    expect(page.get_by_role("status").filter(has_text="Directory profile removed")).to_be_visible()
+    assert sql(f"select count(*) from ib_verification_evidence where user_id='{uid}'")=="0"
+    bounded(page,width)
+    assert page.request.get(BASE+"/admin/ib").status==404
+    print(f"PASS {width}px mobile journal, watchlist, profile, preferences, saved articles, favourite brokers, notifications and private IB forms",flush=True)
+
+uid=sql("select id from profiles where email='desktop-member@test.local'")
+assert uid
+sql("insert into brokers(slug,name,is_sample) values ('mobile-interaction-fixture','Mobile Interaction Fixture',false)")
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    try:
+        for width in WIDTHS:
+            context=browser.new_context(viewport={"width":width,"height":844},is_mobile=True,has_touch=True,storage_state=STATE)
+            context.route("**/*",guard)
+            page=context.new_page()
+            errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            try:
+                goto(page,"/dashboard")
+                choice(page)
+                financial(page,width)
+                member(page,width,uid)
+                assert not errors,errors
+            finally:
+                context.close()
+    finally:
+        browser.close()
+        sql(f"delete from personal_trade_journal where user_id='{uid}' and notes like 'Mobile isolated %'; delete from personal_watchlist where user_id='{uid}' and symbol='BTCUSD'; delete from saved_content where user_id='{uid}'; delete from ib_directory_profiles where user_id='{uid}'; delete from notifications where title='Mobile isolated notification'; delete from brokers where slug='mobile-interaction-fixture';")

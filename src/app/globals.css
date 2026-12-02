@@ -1329,3 +1329,15 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-mobile-broker-row>svg{color:var(--bright-gold);flex:none}
  .fx-mobile-summary a:focus-visible{outline:2px solid var(--bright-gold);outline-offset:2px}
 }
+
+/* Real mobile forms: readable keyboard size and usable touch targets. Keep tables
+   horizontally scrollable within their own containers, not the document. */
+@media(max-width:767px){
+ .fx-research-filter .input,.fx-member-ib .input,.fx-member-legacy .input,.fx-terminal-main .input,.fx-auth-shell .input{font-size:16px;min-height:44px;min-width:0}
+ .fx-research-filter button,.fx-member-ib form button,.fx-member-notifications button{min-height:44px}
+ .fx-member-ib textarea{min-height:100px}
+ .fx-member-ib form label{overflow-wrap:anywhere}
+ .fx-member-ib form input[type=checkbox]{min-width:20px;min-height:20px;flex:none}
+ .fx-member-notifications li{flex-wrap:wrap}
+ .fx-member-notifications li>button{min-height:44px}
+}

@@ -162,6 +162,11 @@ jobs:
           FX_MOBILE_ARTIFACTS: ${{ runner.temp }}/fx-mobile
         run: |
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/mobile_route_acceptance.py
+      - name: Mobile financial and authenticated workflow interactions
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'mobile' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/mobile_interactions.py
       - name: Upload bounded mobile screenshot evidence
         if: ${{ always() && matrix.suite == 'mobile' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
