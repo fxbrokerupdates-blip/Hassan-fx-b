@@ -31,7 +31,7 @@ export function ResourceForm({ action, fields, extra, notifyOption, submitLabel 
                 ) : f.type === "readonly" ? (
                   <div className="whitespace-pre-wrap rounded-lg bg-white/5 px-3 py-2 text-sm text-white/85">{f.value || "—"}</div>
                 ) : f.type === "select" || f.type === "relation" ? (
-                  <select id={id} name={f.name} defaultValue={f.value} className="input" aria-invalid={Boolean(err) || undefined}>
+                  <select id={id} name={f.name} defaultValue={f.value} required={f.required} className="input" aria-invalid={Boolean(err) || undefined}>
                     <option value="">{f.required ? "Select…" : "— none —"}</option>
                     {(f.type === "relation" ? f.relOptions ?? [] : f.options ?? []).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>

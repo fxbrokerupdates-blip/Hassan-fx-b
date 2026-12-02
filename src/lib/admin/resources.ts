@@ -67,7 +67,7 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "broker_id", label: "Broker", type: "relation", relation: { table: "brokers", label: "name" }, section: "Classification" },
       { name: "market", label: "Market", type: "select", options: [...MARKETS, { value: "other", label: "Other" }], section: "Classification" },
       { name: "market_impact", label: "Market impact", type: "select", options: opts("high", "medium", "low"), section: "Classification" },
-      { name: "priority", label: "Priority", type: "select", required: true, options: [{ value: "hot", label: "HOT" }, { value: "warm", label: "WARM" }, { value: "normal", label: "NORMAL" }], help: "HOT only for significant, time-sensitive verified updates", section: "Classification" },
+      { name: "priority", label: "Priority", type: "select", required: true, default: "normal", options: [{ value: "hot", label: "HOT" }, { value: "warm", label: "WARM" }, { value: "normal", label: "NORMAL" }], help: "HOT only for significant, time-sensitive verified updates", section: "Classification" },
       { name: "country", label: "Country code", type: "text", max: 2, section: "Classification" },
       { name: "_tags", label: "Tags", type: "tags", help: "Comma-separated", section: "Classification" },
       { name: "source_name", label: "Source name", type: "text", max: 120, section: "Source" },

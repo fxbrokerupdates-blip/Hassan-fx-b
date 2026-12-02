@@ -171,6 +171,7 @@ with sync_playwright() as p:
         try:fn(browser)
         except Exception as exc:
             # Auth tokens never printed by recovery diagnostics.
-            print("FAIL "+name+" "+str(exc)[:1800],flush=True);failures.append(name)
+            message="See isolated browser/auth failure" if name=="Account recovery" else str(exc)[:1800]
+            print("FAIL "+name+" "+message,flush=True);failures.append(name)
     browser.close()
     if failures:raise SystemExit("Focused failures: "+", ".join(failures))

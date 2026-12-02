@@ -169,7 +169,7 @@ with sync_playwright() as p:
     # Test as authenticated database role; service-role and postgres are not valid RLS actors.
     isolated=f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','{admin_uid}',true); select count(*) from personal_trade_journal where user_id='{uid}';rollback;"
     rows=subprocess.check_output(["psql","-h","localhost","-p","55433","-U","postgres","-d","app","-q","-v","ON_ERROR_STOP=1","-tAc",isolated],text=True).strip().splitlines()
-    check("second account cannot see member journal",rows==[admin_uid,"0"])
+    check("second account cannot see member journal",rows==[admin_uid,"0"],"Unexpected isolated psql result shape or visible row")
     page.goto(f"{BASE}/admin"); page.wait_for_timeout(1500)
     check("admin overview renders", page.locator("text=Total registered").count() > 0 and not errors_on(page))
     pages = ["/admin/live", "/admin/analytics", "/admin/analytics?tab=funnels", "/admin/analytics?tab=retention", "/admin/rankings", "/admin/content-performance",
@@ -221,10 +221,16 @@ with sync_playwright() as p:
     page.goto(f"{BASE}/admin/r/news/new?news_type=broker")
     page.fill("#f-title", "E2E scheduled editorial fixture")
     page.fill("#f-summary", "Disposable scheduled publication acceptance.")
+    page.select_option("#f-news_type","broker")
+    page.select_option("#f-priority","normal")
     page.select_option("#f-status", "scheduled")
     page.fill("#f-scheduled_at", (datetime.now(timezone.utc)+timedelta(days=1)).strftime("%Y-%m-%dT%H:%M"))
     page.click("form button[type=submit]:has-text('Save'), form button:text-is('Save')")
-    page.wait_for_url(re.compile(r"saved=1"),timeout=15000)
+    try:
+        page.wait_for_url(re.compile(r"saved=1"),timeout=15000)
+    except Exception:
+        print("SCHEDULE SAVE ERRORS:",page.locator("main [role=alert]").all_inner_texts(),page.locator("main [aria-invalid=true]").evaluate_all("els=>els.map(e=>e.id)"),flush=True)
+        raise
     check("CMS schedules future article",sql("select status from news_articles where slug='e2e-scheduled-editorial-fixture'")=="scheduled")
     guest=browser.new_context()
     check("scheduled article hidden from guest",guest.request.get(BASE+"/news/e2e-scheduled-editorial-fixture").status==404)
