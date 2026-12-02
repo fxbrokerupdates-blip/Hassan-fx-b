@@ -5,6 +5,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { BadgeCheck, Building2, ExternalLink, ShieldAlert } from "lucide-react";
 import { pricingFor, roundTurnUsd } from "@/lib/data/broker-pricing";
+import {entityEvidenceFor,ENTITY_EVIDENCE_RESEARCH_DATE} from "@/lib/data/broker-entity-evidence";
 import { getBroker } from "@/lib/data/brokers";
 import {hasRecordedLicenseCheck,recordedLicenseStatus} from "@/lib/data/broker-license-rules";
 import {isHttpsEvidence} from "@/lib/data/broker-promotion-rules";
@@ -49,6 +50,7 @@ export default async function BrokerProfilePage({ params }: Props) {
   if (!d) notFound();
   const { broker: b, regulations, promotions, reviews, sources, unavailable } = d;
   const [news, config] = await Promise.all([listNews({ broker: slug, pageSize: 6 }),getSiteConfig()]);
+  const entitySources=entityEvidenceFor(b);
   const editorial = reviews.filter((r) => r.review_type === "editorial");
   const userReviews = reviews.filter((r) => r.review_type === "user");
   const sponsored = reviews.filter((r) => r.review_type === "sponsored");
@@ -125,6 +127,19 @@ export default async function BrokerProfilePage({ params }: Props) {
             <p className="mt-2 text-xs text-muted">Always confirm license status directly on the regulator’s official register.</p>
           </section>
 
+          {entitySources.length>0&&<section aria-label="Official register research" id="broker-entity-research">
+            <h2 className="section-title mb-3">Official register <span className="gold-text">research</span></h2>
+            <p className="mb-3 text-xs text-muted">Research retrieved {ENTITY_EVIDENCE_RESEARCH_DATE}. Cached public records may be outdated; this section does not change the recorded licence status above or establish current authorization.</p>
+            {entitySources.map(e=><article key={e.licence} className="card-plain p-4 space-y-2 text-sm">
+              <h3 className="font-semibold">{e.entity}</h3>
+              <p>CySEC · Cyprus · Licence {e.licence}</p>
+              <p className="text-muted">Domains in retrieved register: {e.domains.join(", ")}</p>
+              <p className="text-xs text-muted">{e.registerSnapshot}. Confirm current status, permissions, domain and contracting entity directly.</p>
+              <a className="text-gold-400 underline" href={e.register} target="_blank" rel="noopener noreferrer nofollow">Official regulator entry</a>
+              <p>{e.disclosure}</p>
+              <a className="text-gold-400 underline" href={e.disclosureUrl} target="_blank" rel="noopener noreferrer nofollow">Official broker disclosure</a>
+            </article>)}
+          </section>}
           <section id="broker-pricing">
             <h2 className="section-title mb-3">EUR/USD <span className="gold-text">trading costs</span></h2>
             {!b.is_sample && pricingFor(b.slug).length > 0 ? <div className="card-plain overflow-x-auto"><table className="table-clean"><thead><tr><th>Entity &amp; account</th><th>Min / avg spread</th><th>USD commission / side</th><th>Retail leverage</th><th>Estimated avg round turn</th></tr></thead><tbody>{pricingFor(b.slug).map(p=><tr key={p.entity+"-"+p.account+"-"+p.platform}><td>{p.entity}<br/>{p.account} · {p.platform}<br/><span className="text-xs text-muted">USD account · {p.checkedOn} · {p.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="mr-2 text-gold-400 underline">{s.label}</a>)}</span></td><td>{p.minPips ?? "—"} / {p.avgPips ?? "—"} pips</td><td>{p.commissionUsdPerLotSide === null ? "—" : "$"+p.commissionUsdPerLotSide}</td><td>{p.retailLeverage ?? "Not recorded"}</td><td>{roundTurnUsd(p,"average") === null ? "—" : "$"+roundTurnUsd(p,"average")?.toFixed(2)}</td></tr>)}</tbody></table></div> : <p className="text-sm text-muted">Entity-specific pricing not yet recorded.</p>}
