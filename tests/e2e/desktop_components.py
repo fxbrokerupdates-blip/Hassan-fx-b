@@ -506,12 +506,14 @@ with sync_playwright() as p:
         expect(g.get_by_role("row").filter(has_text="FIXTURE-INCOMPLETE")).to_contain_text("Evidence incomplete")
         passed("Phase 2 populated directory pagination, filters, preserved comparison, three-valid cap and license evidence consistency")
         # Isolated offer fixtures exercise real public eligibility, not actual broker promotions.
-        sql("insert into broker_promotions(broker_id,title,terms_url,source_url,starts_at,ends_at,is_verified,status) select id,'Phase2 fixture valid offer','https://www.fca.org.uk/fixture-terms','https://www.fca.org.uk/fixture-offer',now()-interval '1 day',now()+interval '1 day',true,'active' from brokers where slug='phase2-fixture-01';")
-        sql("insert into broker_promotions(broker_id,title,terms_url,source_url,starts_at,ends_at,is_verified,status) select id,'Phase2 fixture '||label,'https://www.fca.org.uk/fixture-terms',source,now()-interval '2 days',now()+expiry,verified,'active' from brokers cross join (values ('expired','https://www.fca.org.uk/fixture-offer',interval '-1 day',true),('placeholder','https://example.com/offer',interval '1 day',true),('unverified','https://www.fca.org.uk/fixture-offer',interval '1 day',false)) v(label,source,expiry,verified) where slug='phase2-fixture-01';")
+        sql("insert into broker_promotions(broker_id,title,terms_url,source_url,starts_at,ends_at,is_verified,status,legal_entity,eligible_regions,public_listing_permitted,checked_at) select id,'Phase2 fixture valid offer','https://www.fca.org.uk/fixture-terms','https://www.fca.org.uk/fixture-offer',now()-interval '1 day',now()+interval '1 day',true,'active','Fixture offering entity','Fixture jurisdiction only',true,now()-interval '1 hour' from brokers where slug='phase2-fixture-01';")
+        sql("insert into broker_promotions(broker_id,title,terms_url,source_url,starts_at,ends_at,is_verified,status,legal_entity,eligible_regions,public_listing_permitted,checked_at) select id,'Phase2 fixture '||label,'https://www.fca.org.uk/fixture-terms',source,now()-interval '2 days',now()+expiry,verified,'active','Fixture offering entity','Fixture jurisdiction only',allowed,now()-interval '1 hour' from brokers cross join (values ('expired','https://www.fca.org.uk/fixture-offer',interval '-1 day',true,true),('placeholder','https://example.com/offer',interval '1 day',true,true),('unverified','https://www.fca.org.uk/fixture-offer',interval '1 day',false,true),('restricted','https://www.fca.org.uk/fixture-offer',interval '1 day',true,false)) v(label,source,expiry,verified,allowed) where slug='phase2-fixture-01';")
         for route in ("/broker-promotions?q=Phase2%20fixture","/brokers/phase2-fixture-01"):
             g.goto(BASE+route)
             expect(g.get_by_text("Phase2 fixture valid offer",exact=True)).to_be_visible()
-            for label in ("expired","placeholder","unverified"):
+            expect(g.get_by_text("Fixture offering entity",exact=False)).to_be_visible()
+            expect(g.get_by_text("Fixture jurisdiction only",exact=False)).to_be_visible()
+            for label in ("expired","placeholder","unverified","restricted"):
                 expect(g.get_by_text("Phase2 fixture "+label,exact=True)).to_have_count(0)
         g.goto(BASE+"/brokers/phase2-fixture-02")
         expect(g.locator("#broker-regulation")).to_contain_text("Fixture legal entity")
