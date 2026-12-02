@@ -34,3 +34,15 @@ export function eventStatus(event:EconomicEvent,now:Date):"scheduled"|"date-only
 export function selectEconomicEvents(rows:EconomicEvent[],filters:{currency?:string;impact?:string;range:"upcoming"|"all"},now:Date){
  return rows.filter(e=>(!filters.currency||e.currency===filters.currency)&&(!filters.impact||e.impact===filters.impact)&&(filters.range==="all"||eventStatus(e,now)!=="elapsed")).sort((a,b)=>a.date.localeCompare(b.date)||(a.utc??"").localeCompare(b.utc??"")||a.name.localeCompare(b.name));
 }
+
+/** Curated schedule reminders; no release result or price prediction. */
+export function upcomingEconomicReminders(rows:readonly EconomicEvent[],checked:string,now:Date){
+ const verified=Date.parse(checked+"T00:00:00Z"),age=now.getTime()-verified;
+ if(!Number.isFinite(age)||age<0||age>7*86400000)return [];
+ return rows.filter(e=>{if(e.impact!=="High"||!e.utc)return false;const remaining=Date.parse(e.utc)-now.getTime();return remaining>0&&remaining<=30*60000;}).map(e=>({
+  dedupe_key:"economic-reminder:"+e.provider+":"+e.currency+":"+e.name+":"+e.utc,
+  title:(e.currency+" scheduled: "+e.name).slice(0,160),
+  body:"High-impact schedule reminder: "+e.utc+" (UTC). Official source: "+e.provider+". Snapshot checked "+checked+". Release times may change; no actual result or price signal is implied.",
+  category:"trading",link:"/dashboard/calendar",audience:{type:"market",market:"economic_data"},channels:["in_app"],status:"draft"
+ }));
+}
