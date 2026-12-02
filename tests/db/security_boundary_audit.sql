@@ -19,5 +19,17 @@ begin
  if has_function_privilege('anon','public.replace_member_roles(uuid,text[])','EXECUTE') then raise exception 'Anonymous role replacement exposed';end if;
 end;
 $audit$;
+-- Direct SQL parity checks use the same cases as the TypeScript offer policy.
+do $offer_urls$
+declare u text;
+begin
+ foreach u in array array['https://broker.co.uk/terms','https://WWW.BROKER.COM/path?x=1#terms','https://sub.broker.com','https://broker.com/a%20b'] loop
+  if not public.is_public_offer_evidence(u) then raise exception 'Valid evidence URL denied: %',u;end if;
+ end loop;
+ foreach u in array array[null,'','https://user@broker.com/','https://broker.com:443/','https://broker.com./','https://-broker.com/','https://broker-.com/','https://example.com/','https://a.example.net/','https://localhost/','https://foo.internal/','https://127.0.0.1/','https://0x7f000001/','https://[::1]/','https://broker.com'||chr(92)||'evil','https://broker.com/a b','https://broker.com/'||chr(10),'http://broker.com/'] loop
+  if public.is_public_offer_evidence(u) is distinct from false then raise exception 'Invalid evidence URL accepted';end if;
+ end loop;
+end;
+$offer_urls$;
 rollback;
 select 'PASS protected-table RLS, anonymous trader/quota grants and private RPC boundary inventory';
