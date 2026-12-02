@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [desktop, functional]
+        suite: [desktop, functional, email]
     timeout-minutes: 25
     env:
       FX_ISOLATED_STACK: '1'
@@ -61,6 +61,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           if [ "${{ matrix.suite }}" = functional ]; then export FX_SEED_HISTORICAL_RATES=0; fi
+          if [ "${{ matrix.suite }}" = email ]; then
+            export FX_TEST_EMAIL_VERIFICATION=1 FX_EMAIL_CAPTURE_DIR="$RUNNER_TEMP/fx-email-capture"
+            mkdir -m 700 "$FX_EMAIL_CAPTURE_DIR"
+            echo "FX_TEST_EMAIL_VERIFICATION=1" >> "$GITHUB_ENV"
+            echo "FX_EMAIL_CAPTURE_DIR=$FX_EMAIL_CAPTURE_DIR" >> "$GITHUB_ENV"
+          fi
           bash tests/e2e/local-stack/start.sh
           source .stack/app.env
           mv pages "$RUNNER_TEMP/fx-static-pages"
@@ -146,6 +152,18 @@ jobs:
         run: |
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_components.py
+      - name: Actual loopback SMTP signup and confirmation acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'email' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/email_verification_acceptance.py
+      - name: Remove disposable email evidence
+        if: ${{ always() && matrix.suite == 'email' }}
+        run: |
+          if [ -d "$RUNNER_TEMP/fx-email-capture" ]; then
+            find "$RUNNER_TEMP/fx-email-capture" -maxdepth 1 -type f -name '*.eml' -delete
+            find "$RUNNER_TEMP/fx-email-capture" -maxdepth 1 -type f -name '*.tmp' -delete
+          fi
       - name: Existing functional E2E suite on independent fresh stack
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'functional' }}
         run: |

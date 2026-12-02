@@ -58,6 +58,19 @@ export GOTRUE_DB_DRIVER=postgres DATABASE_URL="postgres://supabase_auth_admin:au
 export GOTRUE_JWT_SECRET="$SECRET" GOTRUE_JWT_EXP=3600 GOTRUE_JWT_AUD=authenticated GOTRUE_JWT_DEFAULT_GROUP_NAME=authenticated GOTRUE_JWT_ADMIN_ROLES=service_role
 export API_EXTERNAL_URL=http://localhost:54321/auth/v1 GOTRUE_SITE_URL=http://localhost:3100 GOTRUE_URI_ALLOW_LIST="http://localhost:3100/**"
 export GOTRUE_API_HOST=localhost PORT=9999 GOTRUE_MAILER_AUTOCONFIRM=true GOTRUE_EXTERNAL_EMAIL_ENABLED=true GOTRUE_SMTP_ADMIN_EMAIL=admin@example.com
+if [ "${FX_TEST_EMAIL_VERIFICATION:-0}" = "1" ]; then
+  test "${FX_ISOLATED_STACK:-0}" = "1"
+  test -n "${FX_EMAIL_CAPTURE_DIR:-}" && test -d "$FX_EMAIL_CAPTURE_DIR"
+  export GOTRUE_MAILER_AUTOCONFIRM=false GOTRUE_SMTP_HOST=127.0.0.1 GOTRUE_SMTP_PORT=25252
+  export GOTRUE_SMTP_ADMIN_EMAIL=fixture-sender@test.local GOTRUE_SMTP_MAX_FREQUENCY=1s
+  export GOTRUE_MAILER_TEMPLATES_CONFIRMATION=http://127.0.0.1:25253/confirmation.html
+  python3 "$ROOT/tests/e2e/local-stack/smtp-capture.py" > "$S/email-fixture.log" 2>&1 &
+  for i in $(seq 1 20); do
+    if curl -fsS http://127.0.0.1:25253/ready >/dev/null 2>&1; then break; fi
+    sleep .25
+  done
+  curl -fsS http://127.0.0.1:25253/ready >/dev/null
+fi
 export GOTRUE_MFA_TOTP_ENROLL_ENABLED=true GOTRUE_MFA_TOTP_VERIFY_ENABLED=true GOTRUE_RATE_LIMIT_EMAIL_SENT=1000 GOTRUE_LOG_LEVEL=warn
 ./auth migrate >/dev/null && (./auth serve > auth.log 2>&1 &)
 for f in "$ROOT"/supabase/migrations/*.sql "$ROOT"/supabase/seed.sql; do $P -d app -f "$f" >/dev/null; done
