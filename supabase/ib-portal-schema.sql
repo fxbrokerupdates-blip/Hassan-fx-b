@@ -12,7 +12,11 @@ grant select on public.ib_programs to anon,authenticated;
 grant select(display_name,region,bio,status) on public.ib_directory_profiles to anon;
 grant select,insert,update,delete on public.ib_directory_profiles,public.ib_partnership_requests to authenticated;
 create policy programs_read on public.ib_programs for select to anon,authenticated using(active and exists(select 1 from public.brokers b where b.id=ib_programs.broker_id and b.status='active' and not b.is_sample));
-create policy directory_public on public.ib_directory_profiles for select to anon,authenticated using(status='approved');
+-- Only the cookie-less public client can read other approved listings, and
+-- its column grant excludes private user identifiers and timestamps. Signed-in
+-- visitors use the same public rendering path; authenticated direct access is
+-- restricted to owner or authorized staff by the separate policy below.
+create policy directory_public on public.ib_directory_profiles for select to anon using(status='approved');
 create policy directory_owner_read on public.ib_directory_profiles for select to authenticated using(user_id=(select auth.uid()) or public.has_permission('brokers.manage'));
 create policy directory_owner_insert on public.ib_directory_profiles for insert to authenticated with check(user_id=(select auth.uid()) and status='pending');
 create policy directory_owner_edit on public.ib_directory_profiles for update to authenticated using(user_id=(select auth.uid()) and status='pending') with check(user_id=(select auth.uid()) and status='pending');
