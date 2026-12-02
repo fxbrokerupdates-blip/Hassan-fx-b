@@ -4,6 +4,7 @@ import { ingestSource, loadPipelineSettings } from "@/lib/news/ingest";
 import { runDailyAutomation } from "@/lib/jobs/automation";
 import {sourceBatchLimit} from "@/lib/jobs/budget";
 import {dispatchEconomicReminders} from "@/lib/jobs/economic-reminders";
+import {dispatchBrokerNewsAlerts} from "@/lib/jobs/broker-news-alerts";
 
 type Handler = (trigger: "schedule" | "manual") => Promise<Record<string, unknown>>;
 
@@ -37,7 +38,8 @@ const handlers: Record<string, Handler> = {
     if(error)throw new Error("Could not load scheduled notifications");
     let delivered=0;
     for(const n of data??[]){const {data:c,error:failure}=await db.rpc("deliver_notification",{p_notification:n.id});if(failure)throw new Error("Scheduled notification delivery failed");delivered+=Number(c??0);}
-    return { notifications: data?.length ?? 0, delivered, ...reminderStats };
+    const brokerStats=await dispatchBrokerNewsAlerts(db);
+    return { notifications: data?.length ?? 0, delivered, ...reminderStats, ...brokerStats };
   },
   async analytics_rollup() {
     const db = createSupabaseAdmin()!;
