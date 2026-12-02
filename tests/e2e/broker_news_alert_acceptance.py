@@ -27,6 +27,7 @@ sample=article("isolated-broker-alert-sample","published",True)
 cancelled=article("isolated-broker-alert-cancelled","published")
 retry=article("isolated-broker-alert-retry","published")
 scheduled=article("isolated-broker-alert-scheduled","published")
+editorial=article("isolated-broker-alert-editorial","published")
 other=sql("insert into brokers(slug,name,is_sample) values ('isolated-broker-alert-other','Isolated unrelated broker',false) returning id")
 mismatch=article("isolated-broker-alert-mismatch","published")
 sql(f"update news_articles set broker_id='{other}' where id='{mismatch}'")
@@ -35,7 +36,9 @@ values('Cancelled isolated broker notice','followed_broker','cancelled','article
 sql(f"""insert into notifications(title,category,status,dedupe_key,audience,link)
 values('Recovered isolated broker notice','followed_broker','draft','article:{retry}',jsonb_build_object('type','broker_followers','broker_id','{bid}'),'/news/isolated-broker-alert-retry');
 insert into notifications(title,category,status,dedupe_key,audience,scheduled_at)
-values('Future isolated broker notice','followed_broker','scheduled','article:{scheduled}',jsonb_build_object('type','broker_followers','broker_id','{bid}'),now()+interval '1 hour')""")
+values('Future isolated broker notice','followed_broker','scheduled','article:{scheduled}',jsonb_build_object('type','broker_followers','broker_id','{bid}'),now()+interval '1 hour');
+insert into notifications(title,category,status,dedupe_key,audience,link)
+values('Editorial isolated draft','breaking_broker','draft','article:{editorial}',jsonb_build_object('type','all'),'/news/isolated-broker-alert-editorial')""")
 sql("update scheduled_jobs set enabled=false where key<>'notifications_dispatch'")
 def tick():
     sql("update scheduled_jobs set enabled=true,next_run_at=now()-interval '1 second',locked_until=null where key='notifications_dispatch'")
@@ -53,6 +56,7 @@ assert sql(f"select count(*) from notifications where dedupe_key in ('article:{p
 assert sql(f"select status from notifications where dedupe_key='article:{cancelled}'")=="cancelled"
 assert sql(f"select status from notifications where dedupe_key='article:{scheduled}'")=="scheduled"
 assert sql(f"select count(*) from user_notifications u join notifications n on n.id=u.notification_id where n.dedupe_key='article:{retry}' and u.user_id='{uid}'")=="1"
+assert sql(f"select status from notifications where dedupe_key='article:{editorial}'")=="draft"
 assert tick()["broker_news_notices"]==0
 assert sql(f"select count(*) from user_notifications where notification_id='{nid}'")=="1"
 with sync_playwright() as p:
