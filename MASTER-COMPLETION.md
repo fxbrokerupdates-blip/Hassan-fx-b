@@ -11,13 +11,13 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 0 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 1 | In progress |
-| 8 | Admin & Super Admin | 8 | 0 | In progress |
-| 9 | Notifications | 4 | 0 | In progress |
+| 8 | Admin & Super Admin | 8 | 1 | In progress |
+| 9 | Notifications | 4 | 1 | In progress |
 | 10 | SEO & Website Growth | 6 | 0 | Not started in this program |
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **16** | |
+| **Total** | | **82** | **18** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -340,3 +340,14 @@ No production DB writes, billing changes, production merge/promotion or active r
 Exact 11649e7 functional 55/55, desktop 78/78 unit, lint/typecheck/build, official RSS, guest and authenticated sweeps and calculator component acceptance passed. Full desktop job 143210355583 failed due to **only the independent IB lifecycle group**; log records PASS IB programs comparison with two actual isolated rows, PASS pending profile private and member moderation denied, PASS real GoTrue recovery token/reset/new-password login, PASS old password rejected, PASS saved market preference actually changes desktop personalized news. Close 5.5 on that genuine focused browser acceptance and exact verified preview. **Phase 5 6/7, total 16/82, remaining 66.** All original first six trader checkpoints accepted; 5.7 remains open. Recovery token flow accepted in isolation, but actual external email delivery and recovery security acceptance remain open separately. No claim of fully green release regression.
 
 IB failure root cause reproduced locally in Chromium with the exact implicit wrapping label and fixture options: Playwright get_by_label('Program', exact=True) matched zero, partial label matched one, role combobox exact name matched one. Separating label with htmlFor and select id produced one exact label match and successful selection of fixture value. Changed actual markup, kept exact locator, added positive option/count/value assertions. No timeout increase, no removed security check. Full IB lifecycle acceptance still required. Terminal previous job permits normal branch integration without cancellation. No production data/billing changes.
+
+
+## Independent Phase 8 and Phase 9 closures — exact 11649e7
+
+Recovered original Phase 8 sequence: admin dashboard, broker management, news/article management, user/IB management, homepage banners/creator cards management, roles/permissions, API/automation monitoring, analytics/activity logs. Phase 9: web push, email, broker news/economic event alerts, notification preferences/history. Phase 6: IB registration/profile, partnership programs, program/commission comparison, application/broker contact, verified directory. Phase 10: technical SEO, broker-page SEO, dynamic sitemap, Search Console, Google Analytics, structured data/metadata/social sharing. Prior original-plan conversation dated 2026-12-01, not invented replacement checkpoints.
+
+**8.5 Complete — homepage banners/creator cards management.** Actual functional 55/55 run confirms homepage builder save. Exact desktop component step SUCCESS: real persisted anonymous-readable social_cards and daily_tools settings, guest and member safe external destination rendering, center Dott Plus positioning, image replacement/two-card layout, visibility changes, creator customization on guest and member, paired news title/item cap/destination/visibility, and restore. Earlier accepted structured URL/title editing and raw CMS roundtrip under 1.2; real partner destinations and visual parity remain separate 1.1/1.2 blockers. This accepts administrator controls and their live rendering in isolated production-mode preview acceptance, not owner URL verification.
+
+**9.4 Complete — notification preferences/history.** Exact functional job 143210355259 verifies persisted notification preferences, actual manual in-app delivery, populated member notification page, read and mark-all-read backed by real DB rows. Prior exact desktop component member navigation and broker-specific notification preference workflow passed. Email and push delivery, broker news/economic-event alert automation remain separately open; no provider claim. No new runtime implementation required for these already completed requirements.
+
+Run 46807872819 exact desktop terminal failure limited to independent IB lifecycle; all remaining mandatory steps succeeded, screenshot artifact 15569084287. User requested independent closure where tested implementations are unchanged; complete release regression still mandatory. 8.5 and 9.4 accepted, Phase 8 1/8, Phase 9 1/4. **Overall 18/82, remaining 64.** Current IB correction ab50078 run 46808990989 active; this evidence-only tracker update does not touch CI push path filters or cancel the run. No production change.
