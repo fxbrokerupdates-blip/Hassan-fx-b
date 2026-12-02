@@ -538,3 +538,6 @@ Exact e83055af9e238e0f0c8245318b3832fdeded63f9 preview dpl_5Lq9wPcQNQhaUMwGTE7Kz
 ## Economic reminder candidate
 
 Previous exact e83055a acceptance run 46819424449 now confirmed both jobs SUCCESS. Preserved 47/82. Recovered reminder implementation via documented tree/commit/ref arguments. Existing scheduler dispatches timed high-impact curated events within 30 minutes and only for a snapshot checked within seven days. Existing market/trading preferences, eligibility and unique key apply. Added isolated build-only relative event fixture (no production runtime override) and actual authorized loopback cron-to-database-to-member browser test. No BLS automated collection, live quote alerts, external sends or production mutation. Candidate acceptance pending.
+
+
+Staged public historical FX chart extension: cookie-less bounded daily ECB read, existing chart/period/table controls reused with guest-safe presentation, unique SVG gradient IDs, six synthetic historical observations pre-build in disposable acceptance, existing missing-interval assertions preserved. Actual TradingView external display and executable quote entitlement remain open. No new count. Staged during 46822329008.

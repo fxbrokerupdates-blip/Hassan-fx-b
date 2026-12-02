@@ -402,7 +402,7 @@ with sync_playwright() as p:
         passed("no data chart state")
         # The market tables belong to later production data phases. This fixture is
         # only a minimal local read contract, never a production migration or feed.
-        assert sql("select count(*) from public.fx_reference_rates")=="0"
+        assert sql("select count(*) from public.fx_reference_rates where period between date '2001-01-01' and date '2001-01-06'")=="0"
         sql("insert into public.fx_reference_rates(currency,period,units_per_eur) select c, date '2001-01-01'+d, base*(1+d::numeric/1000) from (values ('AUD',1.5),('CAD',1.4),('CHF',0.9),('GBP',0.8),('JPY',150.0),('NZD',1.6),('USD',1.1)) s(c,base) cross join generate_series(0,5) d; notify pgrst, 'reload schema';")
         fixture_created=True
         for attempt in range(20):
