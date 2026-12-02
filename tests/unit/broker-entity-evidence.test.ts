@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {ENTITY_EVIDENCE,entityEvidenceFor} from "../../src/lib/data/broker-entity-evidence";
+import {ENTITY_EVIDENCE,entityEvidenceFor,searchEntityEvidence,entityDisclosureLabel} from "../../src/lib/data/broker-entity-evidence";
 describe("entity-specific public register evidence",()=>{
  it("keeps seven different exact legal entities and licence references",()=>{
   expect(ENTITY_EVIDENCE).toHaveLength(7);
@@ -20,5 +20,23 @@ describe("entity-specific public register evidence",()=>{
   const exness=entityEvidenceFor({slug:"exness",name:"Exness",is_sample:false})[0];
   expect(exness.disclosure).toContain("do not provide trading services to retail clients");
   expect(exness.domains).toEqual(["www.exness.eu"]);
+ });
+});
+
+describe("regulator research search",()=>{
+ const brokers=ENTITY_EVIDENCE.map(e=>({slug:e.slug,name:e.brand,is_sample:false}));
+ it("searches by legal entity, licence, domain and jurisdiction",()=>{
+  expect(searchEntityEvidence(brokers,"078/07").map(e=>e.slug)).toEqual(["fxpro"]);
+  expect(searchEntityEvidence(brokers,"First Prudential").map(e=>e.slug)).toEqual(["fp-markets"]);
+  expect(searchEntityEvidence(brokers,"www.exness.eu").map(e=>e.slug)).toEqual(["exness"]);
+  expect(searchEntityEvidence(brokers,"cysec","Cyprus")).toHaveLength(7);
+  expect(searchEntityEvidence(brokers,"","Australia")).toEqual([]);
+ });
+ it("excludes sample, mismatched and absent profiles; differentiates source links",()=>{
+  expect(searchEntityEvidence([{slug:"etoro",name:"eToro",is_sample:true}],"109/10")).toEqual([]);
+  expect(searchEntityEvidence([{slug:"etoro",name:"Unrelated",is_sample:false}],"")).toEqual([]);
+  expect(searchEntityEvidence([],"")).toEqual([]);
+  expect(entityDisclosureLabel(ENTITY_EVIDENCE.find(e=>e.slug==="fxpro")!)).toBe("Official regulator reference");
+  expect(entityDisclosureLabel(ENTITY_EVIDENCE.find(e=>e.slug==="exness")!)).toBe("Official broker disclosure");
  });
 });
