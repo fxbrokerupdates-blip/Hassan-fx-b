@@ -1,6 +1,20 @@
 -- Review candidate for IB evidence. Apply to the disposable stack only until
 -- separately approved for the deployed schema. Listing approval != verification.
 begin;
+-- Production metadata audit confirmed this legacy policy exists with SELECT
+-- for anon AND authenticated. Apply the correction atomically with evidence.
+-- Unexpected schema drift must fail the transaction rather than silently pass.
+do $preflight$
+begin
+ if not exists(select 1 from pg_policies where schemaname='public' and tablename='ib_directory_profiles' and policyname='directory_public' and cmd='SELECT' and roles @> array['anon'::name]) then
+  raise exception 'Unexpected IB public directory policy; review schema before proceeding';
+ end if;
+ if has_column_privilege('anon','public.ib_directory_profiles','user_id','SELECT') then
+  raise exception 'Unexpected anonymous private identifier grant; review schema before proceeding';
+ end if;
+end;
+$preflight$;
+alter policy directory_public on public.ib_directory_profiles to anon using(status='approved');
 create table public.ib_verification_evidence (
  user_id uuid primary key references public.ib_directory_profiles(user_id) on delete cascade,
  source_url text not null check (length(source_url) between 12 and 500 and source_url ~ '^https://[A-Za-z0-9]'),

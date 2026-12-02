@@ -56,6 +56,9 @@ jobs:
       - name: Production dependency advisory gate
         if: ${{ !cancelled() && matrix.suite == 'desktop' }}
         run: npm audit --omit=dev --audit-level=high
+      - name: Release isolation preflight unit checks (no environment secrets)
+        if: ${{ !cancelled() && matrix.suite == 'desktop' }}
+        run: node --test scripts/check-release-isolation.test.mjs
       - name: Typecheck
         if: ${{ !cancelled() && matrix.suite == 'desktop' }}
         run: npm run typecheck

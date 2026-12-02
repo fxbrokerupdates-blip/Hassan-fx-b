@@ -16,7 +16,9 @@ create policy programs_read on public.ib_programs for select to anon,authenticat
 -- its column grant excludes private user identifiers and timestamps. Signed-in
 -- visitors use the same public rendering path; authenticated direct access is
 -- restricted to owner or authorized staff by the separate policy below.
-create policy directory_public on public.ib_directory_profiles for select to anon using(status='approved');
+-- Reproduce the deployed legacy policy for migration rehearsal only.
+-- ib-verification-candidate.sql immediately narrows this policy before app startup.
+create policy directory_public on public.ib_directory_profiles for select to anon,authenticated using(status='approved');
 create policy directory_owner_read on public.ib_directory_profiles for select to authenticated using(user_id=(select auth.uid()) or public.has_permission('brokers.manage'));
 create policy directory_owner_insert on public.ib_directory_profiles for insert to authenticated with check(user_id=(select auth.uid()) and status='pending');
 create policy directory_owner_edit on public.ib_directory_profiles for update to authenticated using(user_id=(select auth.uid()) and status='pending') with check(user_id=(select auth.uid()) and status='pending');
