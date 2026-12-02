@@ -77,6 +77,7 @@ for f in "$ROOT"/supabase/migrations/*.sql "$ROOT"/supabase/seed.sql; do $P -d a
 # Reproduce existing workspace schema in isolated stack only.
 $P -d app -f "$ROOT/supabase/personal-trader-schema.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/ib-portal-schema.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/ib-verification-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/financial-observation-schema.sql" >/dev/null
 # Real-profile route fixture for production-mode browser acceptance, never live data.
 if [ "${FX_ISOLATED_STACK:-0}" = "1" ]; then
