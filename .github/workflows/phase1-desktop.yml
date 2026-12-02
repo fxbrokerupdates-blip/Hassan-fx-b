@@ -90,18 +90,26 @@ jobs:
         run: |
           source .stack/app.env
           bash tests/e2e/local-stack/preview-guard.sh
+      - name: Mandatory backup shell syntax validation
+        if: ${{ !cancelled() && matrix.suite == 'desktop' }}
+        id: backup_syntax
+        run: |
+          bash -n scripts/backup/create-encrypted-backup.sh
+          bash -n tests/e2e/local-stack/backup-restore.sh
+          bash -n tests/e2e/local-stack/backup-retention.sh
+          bash -n tests/e2e/local-stack/backup-encrypted.sh
       - name: Isolated database backup and restore rehearsal
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.backup_syntax.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
           source .stack/app.env
           bash tests/e2e/local-stack/backup-restore.sh
       - name: Isolated backup retention and secondary recovery rehearsal
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.backup_syntax.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
           source .stack/app.env
           bash tests/e2e/local-stack/backup-retention.sh
       - name: Isolated encrypted backup and recovery rehearsal
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.backup_syntax.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
           source .stack/app.env
           bash tests/e2e/local-stack/backup-encrypted.sh

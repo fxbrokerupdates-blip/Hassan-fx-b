@@ -23,7 +23,26 @@ gpg_options=(--batch --no-tty --no-symkey-cache --pinentry-mode loopback)
 export FX_BACKUP_MODE=isolated-test FX_BACKUP_PRIMARY_DIR="$root/primary" FX_BACKUP_SECONDARY_DIR="$root/secondary" FX_BACKUP_KEY_FILE="$root/keys/key" FX_BACKUP_KEEP=2
 runner="$(cd "$(dirname "$0")/../../.." && pwd)/scripts/backup/create-encrypted-backup.sh"
 if FX_BACKUP_MODE=development bash "$runner" >/dev/null 2>&1; then echo "Unsafe development target accepted" >&2; exit 1; fi
+bash -n "$runner"
+# Verify actual runner retention, preserving unrelated and corrupt generations.
+mkdir -m 700 "$root/primary/unrelated" "$root/secondary/unrelated"
+for dir in "$root/primary" "$root/secondary"; do
+  mkdir -m 700 "$dir/20000101T000000-aaaaaaaaaaaa"
+  printf 'corrupt archive' > "$dir/20000101T000000-aaaaaaaaaaaa/app.dump.gpg"
+  printf '%064d  app.dump.gpg\n' 0 > "$dir/20000101T000000-aaaaaaaaaaaa/manifest.sha256"
+done
+first="$(bash "$runner")"
+sleep 1
+second="$(bash "$runner")"
+sleep 1
 generation="$(bash "$runner")"
+for dir in "$root/primary" "$root/secondary"; do
+  [[ ! -e "$dir/$first" && -d "$dir/$second" && -d "$dir/$generation" ]]
+  [[ -d "$dir/unrelated" && -f "$dir/20000101T000000-aaaaaaaaaaaa/app.dump.gpg" ]]
+  (cd "$dir/$second" && sha256sum -c manifest.sha256)
+  (cd "$dir/$generation" && sha256sum -c manifest.sha256)
+done
+echo "PASS actual reusable backup retention and corrupt/unrelated generation preservation"
 test -s "$root/primary/$generation/app.dump.gpg"
 (cd "$root/primary/$generation" && sha256sum -c manifest.sha256)
 (cd "$root/secondary/$generation" && sha256sum -c manifest.sha256)

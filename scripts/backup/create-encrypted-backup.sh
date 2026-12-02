@@ -65,23 +65,14 @@ for dir in "$primary" "$secondary"; do
  mapfile -t complete < <(find "$dir" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | LC_ALL=C sort -r | while IFS= read -r n; do
    [[ "$n" =~ ^[0-9]{8}T[0-9]{6}-[a-f0-9]{12}$ ]] || continue
    [[ -f "$dir/$n/app.dump.gpg" && -f "$dir/$n/manifest.sha256" && ! -L "$dir/$n/app.dump.gpg" && ! -L "$dir/$n/manifest.sha256" ]] || continue
-   [[ "$(wc -l < "$dir/$n/manifest.sha256")" == 1 ]] && grep -Eq '^[a-f0-9]{64}  app\.dump\.gpg
-   printf '%s\n' "$n"
- done)
- for ((i=keep;i<${#complete[@]};i++)); do
-   n="${complete[i]}"
-   [[ "$n" != "$stamp" ]] || continue
-   rm -- "$dir/$n/app.dump.gpg" "$dir/$n/manifest.sha256"
-   rmdir -- "$dir/$n" || true
- done
-done
-printf '%s\n' "$stamp"
- "$dir/$n/manifest.sha256" || continue
+   [[ "$(wc -l < "$dir/$n/manifest.sha256")" == 1 ]] || continue
+   grep -Eq '^[a-f0-9]{64}  app\.dump\.gpg$' "$dir/$n/manifest.sha256" || continue
    (cd "$dir/$n" && sha256sum -c manifest.sha256 >/dev/null 2>&1) || continue
    printf '%s\n' "$n"
  done)
  for ((i=keep;i<${#complete[@]};i++)); do
    n="${complete[i]}"
+   [[ "$n" != "$stamp" ]] || continue
    rm -- "$dir/$n/app.dump.gpg" "$dir/$n/manifest.sha256"
    rmdir -- "$dir/$n" || true
  done
