@@ -230,6 +230,7 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "language", label: "Language", type: "text", default: "en" }, { name: "country", label: "Country", type: "text", max: 2 },
       { name: "priority", label: "Priority (0–100)", type: "number", default: 50 }, { name: "refresh_minutes", label: "Refresh every (minutes, ≥2)", type: "number", default: 15 },
       { name: "collection_permitted", label: "I confirm automated collection is permitted for this source", type: "boolean" },
+      { name: "ai_derivatives_permitted", label: "Source terms permit AI-assisted derivative drafts", type: "boolean", help:"Separate from collection permission. Enable only after checking the publisher terms." },
       { name: "enabled", label: "Enabled", type: "boolean" }, { name: "trusted", label: "Trusted source", type: "boolean" },
       { name: "auto_publish", label: "Auto-publish (trusted non-regulator sources only; high-risk and regulator items require review)", type: "boolean" },
     ],
