@@ -1,0 +1,25 @@
+import {describe,it,expect} from "vitest";
+import {eventStatus,selectEconomicEvents,calendarDate,type EconomicEvent} from "../../src/lib/data/economic-events";
+const meeting:EconomicEvent={date:"2026-12-09",utc:null,currency:"USD",name:"Fixture meeting",provider:"Fixture",url:"https://example.invalid",impact:"High"};
+const release:EconomicEvent={...meeting,utc:"2026-12-09T13:30:00Z",name:"Fixture release",impact:"Medium"};
+describe("economic schedule selection",()=>{
+ it("keeps a date-only US meeting visible until the publisher's local day ends",()=>{
+  expect(eventStatus(meeting,new Date("2026-12-10T04:59:59Z"))).toBe("date-only");
+  expect(eventStatus(meeting,new Date("2026-12-10T05:00:00Z"))).toBe("elapsed");
+ });
+ it("filters timed events at the exact UTC boundary",()=>{
+  expect(eventStatus(release,new Date("2026-12-09T13:30:00Z"))).toBe("scheduled");
+  expect(eventStatus(release,new Date("2026-12-09T13:30:01Z"))).toBe("elapsed");
+ });
+ it("retains elapsed schedule rows in all mode and applies filters",()=>{
+  const now=new Date("2026-12-10T12:00:00Z");
+  expect(selectEconomicEvents([release,meeting],{range:"upcoming"},now)).toEqual([]);
+  expect(selectEconomicEvents([release,meeting],{range:"all",impact:"High"},now)).toEqual([meeting]);
+  expect(selectEconomicEvents([release,meeting],{range:"all",currency:"EUR"},now)).toEqual([]);
+ });
+ it("uses local dates across UTC day boundaries",()=>{
+  const now=new Date("2026-12-09T18:00:00Z");
+  expect(calendarDate(now,"Asia/Kuala_Lumpur")).toBe("2026-12-10");
+  expect(calendarDate(now,"America/New_York")).toBe("2026-12-09");
+ });
+});

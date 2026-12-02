@@ -6,7 +6,7 @@ Updated 2026-12-01. Completion requires implementation, actual acceptance eviden
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
-| 3 | Live Financial Data | 8 | 0 | Not started in this program |
+| 3 | Live Financial Data | 8 | 0 | In progress |
 | 4 | News & AI Automation | 8 | 0 | Not started in this program |
 | 5 | Trader Workspace | 7 | 0 | Not started in this program |
 | 6 | IB Portal | 5 | 0 | Not started in this program |
@@ -247,3 +247,7 @@ Run 46687078042 both jobs SUCCESS (desktop 142783885160, functional 142783885985
 ## Phase 2 checkpoint closure — 2.7 Broker member/admin management
 
 **Complete — accepted revision 53943fcceab397b63784c930bdcd775ea4aeb328.** Both jobs in [run 46688889952](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46688889952) succeeded: functional 142790458637 (35/35), desktop 142790459317 (46/46 units, zero guest/auth sweep failures). Component acceptance confirms follow eligibility/CSRF/idempotence/notification/unfollow, review flag/sample/guest/duplicate rejection, private pending review and actual admin approval, direct REST ownership and moderation refusal, retired/suspended eligibility, actual member dashboard notification preference change and archived follow removal via UI. Artifact 15510224782. Exact non-production preview dpl_9Yb7pKgKrfVTgCkRWDZ3z6UXiHAq READY at https://fx-broker-updates-nextjs-test-locxmmmwx.vercel.app; verified GitHub commit metadata. No production data migration, live credentials or production promotion. Existing production review duplicate preflight and deployment migration remain final release prerequisites. Phase 2 complete 2.1,2.3,2.7 (3/7); 2.2,2.4,2.5,2.6 remain open; total 8/82, remaining 74.
+
+## Phase 3 — observation integrity and schedule candidate (2026-12-02)
+
+Existing 8/82 accepted checkpoints retained. Independent Phase 3 implementation started while Phase 1 owner inputs and real broker evidence remain outstanding. Reject impossible/future FX and COT dates, conflicting rates, malformed contract counts and incomplete baskets; guard nonfinite calculations. Market intelligence uses coherent same-date complete datasets rather than mixing latest rows from different periods. Public strength, positioning and intelligence show observation-age labels (4-day FX and 14-day COT conservative calendar-day thresholds, not guarantees of freshness); no live data claim. Public and member economic calendar share validated filters, exact UTC time boundaries and publisher-local date-only meeting handling; elapsed scheduled times do not imply confirmed release. Added 10 focused unit cases. Existing source snapshot unchanged; no new provider, fabricated observation, production data mutation or billing. Candidate acceptance pending exact CI and preview; 0 new verified checkpoints, total 8/82. Next: inspect mandatory tests and actual provider permissions/refresh pipeline; verify data retrieval, provenance and stale/error behavior.
