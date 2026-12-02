@@ -48,6 +48,7 @@ def financial(page,width):
     page.get_by_label("Currency",exact=True).select_option("USD")
     page.get_by_label("Impact",exact=True).select_option("High")
     page.get_by_role("button",name="Apply",exact=True).tap()
+    page.wait_for_url("**/economic-calendar?*currency=USD*impact=High*")
     expect(page.get_by_role("table").locator("tbody tr").first).to_be_visible()
     for row in page.get_by_role("table").locator("tbody tr").all():
         expect(row.locator("td").nth(1)).to_have_text("USD")
@@ -96,6 +97,9 @@ def member(page,width,uid):
     page.locator("#full_name").fill(f"Mobile Fixture {width}")
     page.get_by_role("button",name="Save profile").tap()
     expect(page.locator("#full_name")).to_have_value(f"Mobile Fixture {width}")
+    deadline=time.monotonic()+10
+    while sql(f"select full_name from profiles where id=\x27{uid}\x27")!=f"Mobile Fixture {width}" and time.monotonic()<deadline:
+        time.sleep(.2)
     assert sql(f"select full_name from profiles where id='{uid}'")==f"Mobile Fixture {width}"
     goto(page,"/dashboard/settings")
     prefs=page.locator("#preferences")
@@ -121,9 +125,9 @@ def member(page,width,uid):
     assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
     goto(page,"/brokers/mobile-interaction-fixture")
     page.get_by_role("button",name="Follow broker",exact=True).tap()
-    expect(page.get_by_role("button",name="Unfollow broker",exact=True)).to_be_visible()
+    expect(page.get_by_role("button",name="Following",exact=True)).to_be_visible()
     assert sql(f"select count(*) from favourite_brokers where user_id='{uid}'")=="1"
-    page.get_by_role("button",name="Unfollow broker",exact=True).tap()
+    page.get_by_role("button",name="Following",exact=True).tap()
     expect(page.get_by_role("button",name="Follow broker",exact=True)).to_be_visible()
     nid=sql("insert into notifications(title,category,audience,status) values ('Mobile isolated notification','announcement','{\"type\":\"all\"}','draft') returning id")
     sql(f"select public.deliver_notification('{nid}')")
@@ -146,6 +150,14 @@ def member(page,width,uid):
     evidence.get_by_label("Evidence explanation").fill("Synthetic private evidence for touch testing only.")
     evidence.get_by_role("button",name="Submit private evidence").tap()
     expect(evidence.get_by_text("Evidence status: pending")).to_be_visible()
+    enquiry=page.get_by_role("region",name="Partnership enquiry")
+    program=sql("select id from ib_programs where title='Mobile isolated partnership'")
+    enquiry.get_by_label("Program",exact=True).select_option(program)
+    enquiry.get_by_label("Message").fill("Disposable mobile enquiry to platform staff.")
+    enquiry.get_by_role("button",name="Submit private enquiry").tap()
+    expect(page.get_by_role("status").filter(has_text="Private request submitted")).to_be_visible()
+    assert sql(f"select count(*) from ib_partnership_requests where user_id='{uid}' and program_id='{program}' and status='pending'")=="1"
+    sql(f"delete from ib_partnership_requests where user_id='{uid}' and program_id='{program}'")
     profile.get_by_role("button",name="Remove my listing").tap()
     expect(page.get_by_role("status").filter(has_text="Directory profile removed")).to_be_visible()
     assert sql(f"select count(*) from ib_verification_evidence where user_id='{uid}'")=="0"
@@ -156,6 +168,7 @@ def member(page,width,uid):
 uid=sql("select id from profiles where email='desktop-member@test.local'")
 assert uid
 sql("insert into brokers(slug,name,is_sample) values ('mobile-interaction-fixture','Mobile Interaction Fixture',false)")
+sql("insert into ib_programs(broker_id,program_kind,title,description,official_url,commission_basis,active) select id,'ib','Mobile isolated partnership','Synthetic fixture only','https://example.invalid/mobile-ib','volume',true from brokers where slug='mobile-interaction-fixture'")
 with sync_playwright() as p:
     browser=p.chromium.launch()
     try:
@@ -175,4 +188,4 @@ with sync_playwright() as p:
                 context.close()
     finally:
         browser.close()
-        sql(f"delete from personal_trade_journal where user_id='{uid}' and notes like 'Mobile isolated %'; delete from personal_watchlist where user_id='{uid}' and symbol='BTCUSD'; delete from saved_content where user_id='{uid}'; delete from ib_directory_profiles where user_id='{uid}'; delete from notifications where title='Mobile isolated notification'; delete from brokers where slug='mobile-interaction-fixture';")
+        sql(f"delete from personal_trade_journal where user_id='{uid}' and notes like 'Mobile isolated %'; delete from personal_watchlist where user_id='{uid}' and symbol='BTCUSD'; delete from saved_content where user_id='{uid}'; delete from ib_partnership_requests where user_id='{uid}'; delete from ib_directory_profiles where user_id='{uid}'; delete from notifications where title='Mobile isolated notification'; delete from brokers where slug='mobile-interaction-fixture';")
