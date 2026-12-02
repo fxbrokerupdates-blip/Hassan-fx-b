@@ -442,3 +442,8 @@ Original Phase 11 sequence: database security/access policies; API security/rate
 
 
 Phase 11 API candidate: constant-time scheduler comparison now checks UTF-8 buffer lengths (malformed multibyte Authorization no longer throws); origin validation includes scheme and trusted configured forwarded origin; add shared rate limits to saved/follow mutations. Existing shared DB limiter fails closed in production and existing streaming byte limit retained. Focused isolated browser/API verifies cross-origin rejection, schema rejection, UTF-8 oversized rejection, actual persisted quota denial/recovery and rate RPC not public. Unit tests cover malformed cron secret and origin checks. No closure for 11.2 until actual tests pass; MFA/session and other security requirements still separate. Staged, no active CI cancellation or production changes.
+
+
+## 11.5 isolated backup and restoration rehearsal candidate
+
+Added mandatory desktop-job isolated PostgreSQL custom archive, local SHA256 verification, separate database restore, stable table count and policy comparison plus restored anonymous authorization. Temporary archive is private and deleted on exit; source DB not altered, no credentials or backups uploaded. This is not yet a passing result and does not establish automated production backup retention or offsite recovery. Production backup automation remains separate, no billing changes. RBA two sources: live read-only logs record HTTP 403 and 48 consecutive failures each; official RBA RSS FAQ https://www.rba.gov.au/qa/rss.html confirms WAF controls and contact rbainfo@rba.gov.au. Do not circumvent controls. BLS remains disabled. No new acceptance count.
