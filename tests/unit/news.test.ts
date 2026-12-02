@@ -90,3 +90,13 @@ describe("news collection and review safety",()=>{
   expect(classify({...base,title:"Breaking: broker fraud investigation",hotKeywords:["breaking"],riskKeywords:["fraud"]})).toMatchObject({priority:"warm",highRisk:true});
  });
 });
+
+it("assigns editorial event importance only to trusted non-promotional trading headlines",()=>{
+ const base={summary:"",trusted:true,newsType:"trading",brokers:[],hotKeywords:[],riskKeywords:["fraud"]};
+ expect(classify({...base,title:"US CPI release"}).marketImpact).toBe("high");
+ expect(classify({...base,title:"GDP report released"}).marketImpact).toBe("medium");
+ expect(classify({...base,title:"US CPI release",trusted:false}).marketImpact).toBeNull();
+ expect(classify({...base,title:"CPI bonus offer"}).marketImpact).toBeNull();
+ expect(classify({...base,title:"US CPI fraud investigation"}).marketImpact).toBeNull();
+ expect(classify({...base,title:"Gold rises"}).marketImpact).toBeNull();
+});

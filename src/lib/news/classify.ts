@@ -3,6 +3,7 @@ export interface Classification {
   brokerId: string | null;
   priority: "hot" | "warm" | "normal";
   highRisk: boolean;
+  marketImpact: "high"|"medium"|null;
   reasons: string[];
 }
 
@@ -40,5 +41,10 @@ export function classify(input: { title: string; summary: string; trusted: boole
   const hot = containsKeyword(input.hotKeywords);
   if (hot && input.trusted && !highRisk && !promotional && !/[!]{2,}|shocking|you won'?t believe/i.test(input.title)) priority = "hot";
   else if (hot || market === "central_banks" || market === "economic_data" || broker) priority = "warm";
-  return { market, brokerId: broker?.id ?? null, priority, highRisk: highRisk || promotional, reasons };
+  // Editorial event importance, never a prediction of price direction or magnitude.
+  const marketImpact = input.newsType==="trading" && input.trusted && !highRisk && !promotional
+    ? /\b(fomc|non-farm payrolls|nonfarm payrolls|nfp|consumer price index|cpi|policy rate decision|interest rate decision)\b/i.test(input.title) ? "high"
+      : market==="central_banks"||market==="economic_data" ? "medium" : null
+    : null;
+  return { market, brokerId: broker?.id ?? null, priority, highRisk: highRisk || promotional, marketImpact, reasons };
 }

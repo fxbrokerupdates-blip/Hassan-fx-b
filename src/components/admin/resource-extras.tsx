@@ -4,6 +4,7 @@ import { Card } from "@/components/admin/ui";
 import { formatDate, formatNumber } from "@/lib/utils";
 import { RunSourceButton } from "@/components/admin/run-buttons";
 import { CampaignSendButton } from "@/components/admin/campaign-send";
+import {NewsClassification} from "@/components/admin/news-classification";
 
 async function perf(type: string, id: string) {
   const supabase = await createSupabaseServer();
@@ -44,6 +45,7 @@ export async function ResourceExtras({ resourceKey, id, row }: { resourceKey: st
         <Card title="AI assistance">
           <Link href={`/admin/ai-studio?source=article&id=${id}`} className="btn-gold h-9 w-full px-3 text-sm">Generate summary / posts</Link>
           <p className="mt-2 text-xs text-muted">Generated text opens in the admin studio for review — nothing is published automatically.</p>
+          <NewsClassification id={id}/>
         </Card>
         <PerfCard p={p} />
         <Card title="Revision history">

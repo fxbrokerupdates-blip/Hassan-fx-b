@@ -77,7 +77,7 @@ const SETTING_SCHEMAS: Record<string, z.ZodTypeAny> = {
   "content.access": z.object({ guest_preview: z.boolean() }),
   "news.pipeline": z.object({ default_refresh_minutes: z.number().int().min(2).max(1440), max_sources_per_run: z.number().int().min(1).max(50),
     fetch_timeout_ms: z.number().int().min(2000).max(30000), max_items_per_source: z.number().int().min(1).max(100),
-    high_risk_keywords: z.array(z.string().max(40)).max(100), hot_keywords: z.array(z.string().max(40)).max(100), similarity_threshold: z.number().min(0.5).max(1) }),
+    high_risk_keywords: z.array(z.string().max(40)).max(100), hot_keywords: z.array(z.string().max(40)).max(100), similarity_threshold: z.number().min(0.5).max(1), ai_classification_enabled:z.boolean().default(false),ai_classification_sources:z.array(z.string().uuid()).max(100).default([]) }),
   "automation.daily": z.object({ enabled: z.boolean(), publish_time_utc: z.string().regex(/^\d{2}:\d{2}$/), prompts_count: z.number().int().min(0).max(10),
     scripts_count: z.number().int().min(0).max(10), languages: z.array(z.enum(["en", "ur", "roman_ur", "hi", "ar"])).min(1), categories: z.array(z.string().max(40)),
     durations: z.array(z.number().int()).min(1), auto_generate_drafts: z.boolean(), require_approval: z.boolean(), auto_publish: z.boolean() }),

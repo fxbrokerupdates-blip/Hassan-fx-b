@@ -64,7 +64,7 @@ export async function ingestSource(db: SupabaseClient, source: Source, settings:
         const row = {
           news_type: source.news_type, slug: `${base}-${hash.slice(0, 6)}`, title: truncate(item.title, 300),
           summary: truncate(item.summary, 300) || null, content: null, content_origin: "source_excerpt",
-          category_id: source.category_id, broker_id: regulator?null:(source.broker_id ?? c.brokerId), market: c.market, country: source.country,
+          category_id: source.category_id, broker_id: regulator?null:(source.broker_id ?? c.brokerId), market: c.market, market_impact:c.marketImpact, country: source.country,
           source_id: source.id, source_name: source.name, original_url: link, original_published_at: originalDate,
           author_name: item.author ? truncate(item.author, 120) : null, priority: c.priority,
           status: publish ? "published" : "pending_review", needs_review_reason: publish?null:[gate.reason,...c.reasons].filter(Boolean).join("; "),

@@ -1,0 +1,34 @@
+-- Disposable local stack only. No HTTP request or production connection.
+begin;
+create schema if not exists fx_news_private;
+\ir ../../supabase/official-news-worker.sql
+do $$
+declare sid uuid; denied uuid; dt text; item text; payload text; stats jsonb; rejected boolean;
+begin
+ insert into public.news_sources(name,feed_url,source_type,news_type,enabled,collection_permitted,trusted,auto_publish)
+ values('Isolated official RSS fixture','https://www.federalreserve.gov/feeds/press_monetary.xml','central_bank','trading',true,true,true,true) returning id into sid;
+ insert into public.news_sources(name,feed_url,source_type,news_type,enabled,collection_permitted)
+ values('Isolated forbidden RSS fixture','https://www.federalreserve.gov/feeds/press_monetary.xml','central_bank','trading',true,false) returning id into denied;
+ dt:=to_char((now()-interval '1 hour') at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"');
+ item:='<item><title>Isolated fixture release rises to 2.1 percent</title><link>https://www.federalreserve.gov/fixture/phase4-1</link><pubDate>'||dt||'</pubDate></item>';
+ payload:='<rss><channel>'||item||replace(replace(item,'2.1','21'),'phase4-1','phase4-2')||replace(replace(item,'phase4-1','future'),dt,'2999-01-01T00:00:00Z')||replace(item,'www.federalreserve.gov','www.example.invalid')||'</channel></rss>';
+ stats:=fx_news_private.ingest_rss(sid,payload);
+ if (stats->>'inserted')::int<>2 then raise exception 'Distinct values must be retained, future and foreign source rejected: %',stats; end if;
+ if (select count(*) from public.news_articles where source_id=sid and status='pending_review' and published_at is null)<>2 then raise exception 'Official sources must remain pending editorial review';end if;
+ stats:=fx_news_private.ingest_rss(sid,payload);
+ if (stats->>'inserted')::int<>0 or (stats->>'duplicates')::int<>2 then raise exception 'Duplicate replay failed: %',stats;end if;
+ stats:=fx_news_private.ingest_rss(sid,'<rss><channel><title>Empty official feed</title></channel></rss>');
+ if (stats->>'fetched')::int<>0 then raise exception 'Valid empty RSS should be recognized';end if;
+ rejected:=false;
+ begin perform fx_news_private.ingest_rss(sid,'<html>not a feed</html>');exception when others then rejected:=true;end;
+ if not rejected then raise exception 'Non-RSS document accepted';end if;
+ rejected:=false;
+ begin perform fx_news_private.ingest_rss(sid,'<!DOCTYPE rss [<!ENTITY x "bad">]><rss><channel/></rss>');exception when others then rejected:=true;end;
+ if not rejected then raise exception 'Unsafe XML accepted';end if;
+ rejected:=false;
+ begin perform fx_news_private.ingest_rss(denied,payload);exception when others then rejected:=true;end;
+ if not rejected then raise exception 'Source permission bypass';end if;
+ if has_function_privilege('anon','fx_news_private.ingest_rss(uuid,text)','EXECUTE') or has_function_privilege('authenticated','fx_news_private.refresh()','EXECUTE') then raise exception 'Private worker execution exposed';end if;
+end $$;
+rollback;
+\echo PASS: isolated official RSS worker permission, dedupe, date, document and review gates
