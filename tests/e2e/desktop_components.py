@@ -398,8 +398,12 @@ with sync_playwright() as p:
         passed("supported theme setting saved and rendered, then restored")
         m.goto(BASE+"/dashboard")
         terminal=m.locator(".fx-terminal:visible").first
-        expect(terminal.get_by_text("Chart data unavailable.")).to_be_visible()
-        passed("no data chart state")
+        # Empty chart acceptance is independently exercised on the functional stack
+        # before the shared historical fixture is seeded.
+        assert sql("select count(*) from public.fx_reference_rates where period between '2000-01-01' and '2000-01-06'")=="42"
+        expect(terminal.get_by_role("img",name="EURUSD daily reference chart")).to_be_visible()
+        expect(terminal.locator(".fx-terminal-date")).to_contain_text("2000-01-06")
+        passed("pre-seeded historical chart state")
         # The market tables belong to later production data phases. This fixture is
         # only a minimal local read contract, never a production migration or feed.
         assert sql("select count(*) from public.fx_reference_rates where period between date '2001-01-01' and date '2001-01-06'")=="0"
