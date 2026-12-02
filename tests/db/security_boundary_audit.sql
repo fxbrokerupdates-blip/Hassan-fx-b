@@ -51,6 +51,16 @@ begin
   if has_column_privilege('anon','public.'||t,'user_id','SELECT') then raise exception 'Anonymous private community ID grant';end if;
  end loop;
  if has_table_privilege('anon','public.community_post_reports','SELECT') then raise exception 'Anonymous report grant';end if;
+ if has_schema_privilege('anon','public','CREATE') or has_schema_privilege('authenticated','public','CREATE') then raise exception 'Untrusted schema creation grant';end if;
+ for sig in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname=any(array['admin_overview_stats','analytics_breakdown','analytics_feature_popularity','analytics_funnel','analytics_heatmap','analytics_retention','analytics_timeseries','analytics_top_pages','assert_permission','broker_follower_stats','compute_retention_cohorts','content_performance','deliver_notification','get_leaderboard','get_live_visitors','log_admin_action','notification_stats','segment_user_ids','user_analytics_summary','guard_news_publication','handle_new_user','handle_user_email_change','protect_profile_columns','protect_role_changes','record_editorial_revision']) loop
+  if has_function_privilege('anon',sig,'EXECUTE') then raise exception 'Anonymous administrative/trigger RPC exposed: %',sig;end if;
+ end loop;
+ for sig in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname=any(array['guard_news_publication','handle_new_user','handle_user_email_change','protect_profile_columns','protect_role_changes','record_editorial_revision']) loop
+  if has_function_privilege('authenticated',sig,'EXECUTE') then raise exception 'Authenticated trigger RPC exposed: %',sig;end if;
+ end loop;
+ for sig in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname=any(array['set_updated_at','is_trusted_backend','news_set_updated_at','content_publish_defaults','block_audit_mutation']) and not exists(select 1 from unnest(coalesce(p.proconfig,array[]::text[])) cfg where cfg like 'search_path=%') loop
+  raise exception 'Mutable search path: %',sig;
+ end loop;
 end;
 $audit$;
 -- Direct SQL parity checks use the same cases as the TypeScript offer policy.

@@ -182,6 +182,22 @@ def run_ib(browser):
         g.reload()
         expect(g.get_by_text("Official evidence reviewed by FX staff",exact=False)).to_have_count(0)
         ok("Consent-gated public evidence review, immutable and revoked status; no private fields")
+        # Separate historical fixture in a single rolled-back transaction.
+        # No trigger is disabled and no existing review is rewritten.
+        sql(f"""begin;
+        insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data,raw_app_meta_data,created_at,updated_at,aud,role)
+        values ('10000000-0000-4000-8000-000000000019','expired-ib-fixture@test.local',now(),'{{"full_name":"Expired IB Fixture"}}'::jsonb,'{{}}'::jsonb,now(),now(),'authenticated','authenticated');
+        insert into public.ib_directory_profiles(user_id,display_name,region,bio,status)
+        values ('10000000-0000-4000-8000-000000000019','Expired IB Fixture','Fixture region','Historical synthetic review','approved');
+        insert into public.ib_verification_evidence(user_id,source_url,evidence_note,status,publish_review_status,public_review_confirmed,submitted_at,reviewed_at,reviewed_by,review_note)
+        values ('10000000-0000-4000-8000-000000000019','https://www.cysec.gov.cy/en-GB/home/','Historical synthetic official-source fixture','verified',true,true,now()-interval '182 days',now()-interval '181 days','{uid}','Synthetic historic staff review, not a real identity');
+        set local role anon;
+        do $expiry$ begin
+         if (select reviewed_evidence from public.ib_directory_public where display_name='Expired IB Fixture') is distinct from false then raise exception 'Expired review still public';end if;
+        end $expiry$;
+        reset role;
+        rollback;""")
+        ok("Expired public evidence review suppressed by actual anonymous database read")
         card=a.locator("article").filter(has_text="Private fixture partnership enquiry")
         card.get_by_label("Moderation decision").select_option("reviewed")
         card.get_by_role("button",name="Save",exact=True).click()
