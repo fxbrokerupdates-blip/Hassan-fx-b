@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { databaseEnvironmentAllowed } from "@/lib/security/preview-isolation";
 
 const PROTECTED = ["/dashboard", "/admin"];
 
@@ -26,6 +27,16 @@ async function findRedirect(path: string, url: string, key: string) {
  * server-side in each layout and by database RLS.
  */
 export async function proxy(request: NextRequest) {
+  // Must run before cookie/session refresh, redirects or API handlers.
+  if (!databaseEnvironmentAllowed()) {
+    return new NextResponse("Preview unavailable: isolated database configuration required.", {
+      status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "300", "X-Robots-Tag": "noindex, nofollow", "Content-Type": "text/plain; charset=utf-8" },
+    });
+  }
+  // Preserve the original no-session-refresh behavior for machine endpoints,
+  // but never exempt them from the environment boundary above.
+  const machinePath = request.nextUrl.pathname;
+  if (["/api/track", "/api/heartbeat", "/api/cron"].some(p => machinePath === p || machinePath.startsWith(p + "/"))) return NextResponse.next();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const path = request.nextUrl.pathname;
@@ -70,5 +81,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.png|images/|icons/|sw.js|manifest.webmanifest|robots.txt|sitemap.xml|api/track|api/heartbeat|api/cron).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.png|images/|icons/|sw.js|manifest.webmanifest|robots.txt|sitemap.xml).*)"],
 };

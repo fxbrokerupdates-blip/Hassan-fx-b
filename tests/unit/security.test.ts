@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { previewIsolationAllowed } from "@/lib/security/preview-isolation";
 import { safeCell, toCsv } from "@/lib/admin/csv";
 import { isPrivateAddress, assertPublicUrl } from "@/lib/news/ssrf";
 import { sanitizeUntrusted, buildUserPrompt, buildSystemPrompt } from "@/lib/ai/prompt-builder";
@@ -75,5 +76,26 @@ describe("analytics privacy", () => {
     expect(trafficSource(referrerHost("https://m.facebook.com/"), "fxbrokerupdates.com")).toBe("social");
     expect(trafficSource(null, "x.com")).toBe("direct");
     expect(trafficSource("example.org", "x.com", "cpc")).toBe("paid");
+  });
+});
+
+
+describe("Vercel preview database boundary", () => {
+  const productionUrl = "https://aaaaaaaaaaaaaaaaaaaa.supabase.co";
+  const previewUrl = "https://bbbbbbbbbbbbbbbbbbbb.supabase.co";
+  const approvedPreviewRef = "bbbbbbbbbbbbbbbbbbbb";
+  it("fails closed on absent, shared, malformed, or unapproved preview configuration", () => {
+    expect(previewIsolationAllowed({vercelEnv:"preview"})).toBe(false);
+    expect(previewIsolationAllowed({vercelEnv:"preview", productionUrl, previewUrl:productionUrl, approvedPreviewRef:"aaaaaaaaaaaaaaaaaaaa"})).toBe(false);
+    expect(previewIsolationAllowed({vercelEnv:"preview", productionUrl, previewUrl})).toBe(false);
+    expect(previewIsolationAllowed({vercelEnv:"preview", productionUrl, previewUrl, approvedPreviewRef:"aaaaaaaaaaaaaaaaaaaa"})).toBe(false);
+    for (const bad of ["http://localhost:54321", previewUrl + "/rest/v1", previewUrl + "?token=private", "https://user@bbbbbbbbbbbbbbbbbbbb.supabase.co"]) {
+      expect(previewIsolationAllowed({vercelEnv:"preview",productionUrl,previewUrl:bad,approvedPreviewRef})).toBe(false);
+    }
+  });
+  it("permits only a distinctly configured and reviewed preview without changing production or isolated local behavior", () => {
+    expect(previewIsolationAllowed({vercelEnv:"preview",productionUrl,previewUrl,approvedPreviewRef})).toBe(true);
+    expect(previewIsolationAllowed({vercelEnv:"production",productionUrl,previewUrl:productionUrl})).toBe(true);
+    expect(previewIsolationAllowed({})).toBe(true);
   });
 });
