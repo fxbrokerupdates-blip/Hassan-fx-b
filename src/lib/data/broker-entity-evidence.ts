@@ -16,3 +16,14 @@ export function entityEvidenceFor(b:{slug:string;name:string;is_sample:boolean})
  if(b.is_sample!==false)return [];
  return ENTITY_EVIDENCE.filter(e=>e.slug===b.slug&&e.brand.toLowerCase()===b.name.trim().toLowerCase());
 }
+
+/** Search research snapshots only for exact, non-sample profiles present in the active directory.
+ * Research is not a recorded check and must not inflate verified-license totals. */
+export function searchEntityEvidence(brokers:readonly {slug:string;name:string;is_sample:boolean}[],query:string,jurisdiction?:string|null):EntityEvidence[]{
+ if(jurisdiction&&jurisdiction!=="Cyprus")return [];
+ const q=query.trim().toLowerCase();
+ return brokers.flatMap(b=>entityEvidenceFor(b)).filter(e=>!q||[e.brand,e.entity,e.licence,"CySEC","Cyprus",...e.domains].join(" ").toLowerCase().includes(q));
+}
+export function entityDisclosureLabel(e:EntityEvidence):string{
+ return new URL(e.disclosureUrl).hostname==="www.cysec.gov.cy"?"Official regulator reference":"Official broker disclosure";
+}
