@@ -15,9 +15,9 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 9 | Notifications | 4 | 2 | In progress |
 | 10 | SEO & Website Growth | 6 | 4 | In progress |
 | 11 | Security & Performance | 6 | 3 | In progress |
-| 12 | Premium Mobile UI | 5 | 1 | In progress |
+| 12 | Premium Mobile UI | 5 | 5 | Complete |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **51** | |
+| **Total** | | **82** | **55** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -695,3 +695,16 @@ Exact 7546834 mobile job 143455530167: six-width drawer and 150-route sweep SUCC
 
 ## Exact current acceptance and follow-up integration
 Run 46879806137 final jobs desktop 143455529621 SUCCESS (IB persisted verification/revocation and full regression), functional 143455530296 SUCCESS, email 143455530223 SUCCESS; mobile 143455530167 FAILURE only in new comparison interaction at semantic label. Navigation and 150 route visits SUCCESS. Exact preview READY. Downloaded and visually reviewed all 36 viewport screenshots from artifact 15603031850, including six-width homepage hero/snapshot, member dashboard, IB form, journal, market and calculator views. Full-page lower-section visual evidence still absent; add real six-width homepage assertions for hero, source-labelled market cards, fixture broker, news panels, creator/partner sections and capture full home/member screenshots in existing sweep, plus measured load timing. No claim of full native mobile/device or external provider acceptance. 12.2 remains accepted; 12.1 and others not credited until their missing gates pass. Candidate preserves 51/82.
+
+## Phase 12 final acceptance — exact d33fa9b (2026-12-02)
+Original requirements reviewed against the supplied Master Autonomous Development Prompt. Exact [run 46881294980](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46881294980): all four mandatory jobs terminal SUCCESS; exact non-production preview dpl_99kSQQZFczPhCehw7ERAUGFxpQJ8 READY, git SHA d33fa9b9a598e9a1a7ee72f9d79e8177f64f3c63. [Mobile job 143460750105](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46881294980/job/143460750105) logs independently inspected: 12 guest/member drawer cases, 150 route-width passes, 3 financial and 3 authenticated touch workflow passes (320/390/430), no mobile failures. [Artifact 15601959604](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46881294980/artifacts/15601959604) downloaded, 48 real isolated Chromium PNGs; reviewed all 36 viewport and 12 full-page screenshots. Full mobile home/member layouts show brand-consistent navy/gold hero, dated market snapshot, broker research, news, creator/partner sections, shortcuts and forms; no consent obstruction or clipping in examined viewports. Full-page captures include sticky header at capture scroll position (not duplicate actual header). Fixture data, not live data.
+
+| ID | Requirement | Final status / evidence |
+|---|---|---|
+| 12.1 | Premium mobile homepage | Complete: all six widths, visual full-page review, real market/broker fixture and CMS content assertions. |
+| 12.2 | Navigation and app-style experience | Complete: existing credit preserved; exact successor consent/search/profile/focus/touch and 150-route checks passed. |
+| 12.3 | Mobile trading tools | Complete for responsive UI: chart controls, gated advanced chart wrapper, calendar, strength, quotes, broker directory/comparison, news filters, nine calculator outputs, COT and journal passed; external live-feed and vendor rendering remain separately tracked in Phase 3. |
+| 12.4 | Member and IB dashboard | Complete for mobile UI and internal workflows: visual review, journal/watchlist/favorite/saved/notification/settings/profile and private IB evidence/enquiry forms with DB persistence, ordinary-member admin denial; external forwarding remains 6.4. |
+| 12.5 | Mobile testing and optimization | Complete for representative browser-emulated screen sizes: six specified widths, drawer/modal, focus restoration, keyboard focus and decimal input hints, forms/filters/scrollable tables, touch/chart controls, accessibility checks, 48 screenshots, loopback home/dashboard load 142–250 ms, full desktop/functional/email regression PASS. No assertion of native iOS/Android hardware, on-screen keyboard geometry, comprehensive accessibility certification, third-party availability or real-world internet speed. |
+
+**Phase 12 5/5; overall 55/82 (67.07%), remaining 27.** Four newly accepted checkpoints; no prior credit removed. This is UI acceptance, not a declaration of live financial data, external broker delivery, production activation or exact desktop owner design approval. Desktop job also confirms zero npm production advisory vulnerabilities, protected-table boundary audit, encrypted restore, IB lifecycle and approved-field/identifier privacy. Other original checkpoint requirements remain separately tracked. No production mutation.
