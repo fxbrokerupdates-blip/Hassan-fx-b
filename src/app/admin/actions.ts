@@ -164,15 +164,22 @@ async function userAdmin() {
 export async function setUserStatusAction(userId: string, status: "active" | "suspended", reason?: string): Promise<AdminState> {
   const { viewer, admin } = await userAdmin();
   if (userId === viewer.id) return { error: "You cannot change your own status." };
-  const { data: target } = await admin.from("user_roles").select("role_key").eq("user_id", userId);
+  if (status !== "active" && status !== "suspended") return { error: "Invalid account status." };
+  const { data: target, error: roleError } = await admin.from("user_roles").select("role_key").eq("user_id", userId);
+  if (roleError) return { error: "Cannot verify target account permissions." };
   if ((target ?? []).some((r) => r.role_key === "super_admin") && !viewer.roles.includes("super_admin")) return { error: "Only a Super Admin can suspend a Super Admin." };
   const supabase = await createSupabaseServer();
-  const { error } = await supabase.from("profiles").update({ status, suspended_reason: status === "suspended" ? (reason ?? "").slice(0, 300) || null : null }).eq("id", userId);
-  if (error) return { error: error.message };
-  await admin.auth.admin.updateUserById(userId, { ban_duration: status === "suspended" ? "876000h" : "none" });
+  const { data: changed, error } = await supabase.from("profiles").update({ status, suspended_reason: status === "suspended" ? (reason ?? "").slice(0, 300) || null : null }).eq("id", userId).select("id").maybeSingle();
+  if (error || !changed) return { error: error?.message ?? "Account was not updated." };
+  const { error: authError } = await admin.auth.admin.updateUserById(userId, { ban_duration: status === "suspended" ? "876000h" : "none" });
+  if (authError) {
+    await audit("account_auth_update_failed", "profiles", userId, { status });
+    revalidatePath(`/admin/users/${userId}`);
+    return { error: "Profile status changed, but authentication status could not be updated. Retry the account action." };
+  }
   await audit(status === "suspended" ? "suspend_user" : "reactivate_user", "profiles", userId, { reason: reason ?? null });
   revalidatePath(`/admin/users/${userId}`);
-  return { ok: true, message: status === "suspended" ? "User suspended and signed out." : "User reactivated." };
+  return { ok: true, message: status === "suspended" ? "User suspended; new sign-ins are blocked." : "User reactivated." };
 }
 
 export async function bulkUserStatusAction(ids: string[], status: "active" | "suspended"): Promise<AdminState> {

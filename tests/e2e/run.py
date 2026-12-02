@@ -73,6 +73,11 @@ with sync_playwright() as p:
     check("engaged time accumulated", int(sql(f"select coalesce(sum(engaged_seconds),0) from daily_user_activity where user_id='{uid}'") or 0) >= 0)
     check("no IP stored", sql("select count(*) from information_schema.columns where table_schema='public' and column_name ilike '%ip%addr%'") == "0")
 
+    # Exercise the real consent choice before below-fold actions; no forced clicks.
+    consent=page.get_by_role('button',name='Accept analytics',exact=True)
+    if consent.is_visible():
+        consent.click()
+        expect(page.get_by_role('region',name='Privacy choices')).not_to_be_visible()
     # Real workspace workflows on the disposable stack.
     page.goto(BASE+"/dashboard/trader")
     journal=page.get_by_role("region",name="Trade journal")
@@ -132,6 +137,10 @@ with sync_playwright() as p:
     notify.get_by_role("button",name="Save",exact=True).click()
     expect(notify.get_by_role("status")).to_contain_text("Notification preferences saved.")
     check("notification preferences saved",sql(f"select new_prompt::text from notification_preferences where user_id='{uid}'")=="false")
+    page.goto(BASE+'/dashboard/market-watch')
+    expect(page.get_by_role('region',name='Market sessions')).to_be_visible()
+    expect(page.get_by_role('region',name='Market sessions').get_by_text('London',exact=True)).to_be_visible()
+    check('member market session clock renders',True)
     # member cannot open admin
     r = page.goto(f"{BASE}/admin"); check("member gets 404 on /admin", r.status == 404, str(r.status))
     rr = page.request.get(f"{BASE}/api/admin/export?report=users"); check("member blocked from admin export", rr.status == 404, str(rr.status))
