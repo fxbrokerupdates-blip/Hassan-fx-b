@@ -645,3 +645,7 @@ Exact 5c0c3ed run [46847580145](https://github.com/fxbrokerupdates-blip/Hassan-f
 
 ## Independent mobile homepage/member candidate
 While exact 47b88c8 run 46851104803 is active, staging adds app-style market tool icons, compact touch-friendly member shortcuts, feature-aware public daily creator cards and safe non-clickable pending partner destinations using the same existing validation as desktop. Original desktop markup and official URL requirements remain. Added mobile route assertions for actual visible market/member shortcuts. This is implementation preparation for 12.1/12.4 and partial 12.3, not a claim of premium visual acceptance. Do not integrate until active mandatory CI is terminal. 50/82 remains unchanged.
+
+
+## Independent encrypted backup candidate (11.5)
+While 47b88c8 CI is active, added loopback-only encrypted PostgreSQL archive and recovery acceptance: AES256 OpenPGP symmetric encryption, random disposable key held separately, ciphertext checksums, secondary local copy, simulated primary loss, wrong-key and truncated-ciphertext rejection, decrypt verification before restore to a new DB, count and policy parity. Local GPG primitive exercise using disposable text passed correct-key recovery, wrong-key rejection and truncated-ciphertext rejection. Full PostgreSQL rehearsal requires CI; local environment has GPG/OpenSSL but no PostgreSQL client. Existing backup tests retained. This is not an offsite backup or production backup automation; no checkpoint closure, no production key or storage activation. Count remains 50/82.

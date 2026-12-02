@@ -89,6 +89,11 @@ jobs:
         run: |
           source .stack/app.env
           bash tests/e2e/local-stack/backup-retention.sh
+      - name: Isolated encrypted backup and recovery rehearsal
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          bash tests/e2e/local-stack/backup-encrypted.sh
       - name: Read-only protected database boundary audit
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
         run: psql -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f tests/db/security_boundary_audit.sql
