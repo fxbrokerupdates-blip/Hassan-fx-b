@@ -12,6 +12,7 @@ import { recordServerEvent } from "@/lib/analytics/ingest";
 import { safeNextPath } from "@/lib/utils";
 import { DEFAULT_SETTINGS } from "@/lib/defaults";
 import { createHash } from "node:crypto";
+import { configuredEmailAuthOrigin } from "@/lib/security/preview-isolation";
 
 export interface FormState { ok?: boolean; error?: string; fieldErrors?: Record<string, string>; message?: string }
 
@@ -39,6 +40,8 @@ function notConfigured(): FormState {
 
 export async function signUpAction(_: FormState, formData: FormData): Promise<FormState> {
   if (!isSupabaseConfigured) return notConfigured();
+  const emailOrigin=configuredEmailAuthOrigin(env.siteUrl);
+  if(!emailOrigin) return {error:"Email authentication is not enabled for this isolated preview."};
   if (formData.get("company_website")) return { error: "Registration failed." }; // honeypot
   const settings = await registrationSettings();
   if (!settings.enabled) return { error: "New registrations are temporarily closed." };
@@ -57,7 +60,7 @@ export async function signUpAction(_: FormState, formData: FormData): Promise<Fo
     email: d.email,
     password: d.password,
     options: {
-      emailRedirectTo: `${env.siteUrl}/auth/confirm?next=/dashboard`,
+      emailRedirectTo: `${emailOrigin}/auth/confirm?next=/dashboard`,
       data: {
         full_name: d.full_name, phone_country_code: d.phone_country_code, phone: d.phone, country: d.country,
         profession: d.profession, terms_accepted: true, terms_version: settings.terms_version ?? "1.0",
@@ -132,11 +135,13 @@ export async function verifyMfaAction(_: FormState, formData: FormData): Promise
 
 export async function forgotPasswordAction(_: FormState, formData: FormData): Promise<FormState> {
   if (!isSupabaseConfigured) return notConfigured();
+  const emailOrigin=configuredEmailAuthOrigin(env.siteUrl);
+  if(!emailOrigin) return {error:"Email authentication is not enabled for this isolated preview."};
   const email = formData.get("email")?.toString().trim().toLowerCase() ?? "";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "Enter a valid email." };
   if (!(await rateLimit(`reset:${await ipKey()}`, 3600, 5))) return { error: "Too many requests. Please try later." };
   const supabase = await createSupabaseServer();
-  await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${env.siteUrl}/auth/confirm?next=/reset-password` });
+  await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${emailOrigin}/auth/confirm?next=/reset-password` });
   return { ok: true, message: "If an account exists for that email, a reset link is on its way." };
 }
 
@@ -156,10 +161,12 @@ export async function resetPasswordAction(_: FormState, formData: FormData): Pro
 
 export async function resendVerificationAction(_: FormState, formData: FormData): Promise<FormState> {
   if (!isSupabaseConfigured) return notConfigured();
+  const emailOrigin=configuredEmailAuthOrigin(env.siteUrl);
+  if(!emailOrigin) return {error:"Email authentication is not enabled for this isolated preview."};
   const email = formData.get("email")?.toString().trim().toLowerCase() ?? "";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "Enter a valid email." };
   if (!(await rateLimit(`resend:${email}`, 3600, 3))) return { error: "Please wait before requesting another email." };
   const supabase = await createSupabaseServer();
-  await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: `${env.siteUrl}/auth/confirm?next=/dashboard` } });
+  await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: `${emailOrigin}/auth/confirm?next=/dashboard` } });
   return { ok: true, message: "If this email is awaiting verification, a new link has been sent." };
 }

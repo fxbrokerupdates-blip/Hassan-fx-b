@@ -85,6 +85,11 @@ jobs:
           done
           cat "$RUNNER_TEMP/fx-next.log"
           exit 1
+      - name: Actual fail-closed preview HTTP acceptance (isolated)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          bash tests/e2e/local-stack/preview-guard.sh
       - name: Isolated database backup and restore rehearsal
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |

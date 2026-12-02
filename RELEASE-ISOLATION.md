@@ -19,3 +19,5 @@ The server proxy now returns a generic 503 before any auth refresh, redirect loo
 
 ## Development project
 Created fxbrokerupdates-development on the existing FX Free organization in the same region. Initial schema installed only in development; no production user, broker, or financial data copied. Catalog reconciliation is schema-only and must not run against existing production tables. Before enabling preview, verify all schema changes, distinct endpoints and preview-only keys. Old deployed previews remain unchanged.
+
+Preview-only public endpoint/anon key and server guard attestation now configured and read-back verified distinct. Original production endpoint unchanged. Preview email signup/recovery/resend disabled until actual redirect/SMTP readiness; never fall back to production origin. No development service-role secret is provisioned by available connector. Existing older deployments have immutable old env snapshots and must not be used for writes. The new guard is tested by a loopback-only second Next server, not by sending writes to production.

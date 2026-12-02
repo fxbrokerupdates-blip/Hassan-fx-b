@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { previewIsolationAllowed } from "@/lib/security/preview-isolation";
+import { previewIsolationAllowed, emailAuthOrigin } from "@/lib/security/preview-isolation";
 import { safeCell, toCsv } from "@/lib/admin/csv";
 import { isPrivateAddress, assertPublicUrl } from "@/lib/news/ssrf";
 import { sanitizeUntrusted, buildUserPrompt, buildSystemPrompt } from "@/lib/ai/prompt-builder";
@@ -97,5 +97,20 @@ describe("Vercel preview database boundary", () => {
     expect(previewIsolationAllowed({vercelEnv:"preview",productionUrl,previewUrl,approvedPreviewRef})).toBe(true);
     expect(previewIsolationAllowed({vercelEnv:"production",productionUrl,previewUrl:productionUrl})).toBe(true);
     expect(previewIsolationAllowed({})).toBe(true);
+  });
+});
+
+describe("Preview authentication callback boundary",()=>{
+  const siteUrl="https://forexbrokerupdates.com";
+  it("uses app-level preview flag even if platform environment is absent",()=>{
+    expect(previewIsolationAllowed({appEnv:"preview"})).toBe(false);
+    expect(previewIsolationAllowed({appEnv:"preview",productionUrl:"https://aaaaaaaaaaaaaaaaaaaa.supabase.co",previewUrl:"https://bbbbbbbbbbbbbbbbbbbb.supabase.co",approvedPreviewRef:"bbbbbbbbbbbbbbbbbbbb"})).toBe(true);
+  });
+  it("refuses preview email until approved and never falls back to production",()=>{
+    expect(emailAuthOrigin({siteUrl,appEnv:"preview",deploymentHost:"test.vercel.app"})).toBeNull();
+    expect(emailAuthOrigin({siteUrl,vercelEnv:"preview",deploymentHost:"forexbrokerupdates.com",emailReady:"1"})).toBeNull();
+    expect(emailAuthOrigin({siteUrl,vercelEnv:"preview",deploymentHost:"test.vercel.app/path",emailReady:"1"})).toBeNull();
+    expect(emailAuthOrigin({siteUrl,appEnv:"preview",deploymentHost:"test.vercel.app",emailReady:"1"})).toBe("https://test.vercel.app");
+    expect(emailAuthOrigin({siteUrl,appEnv:"production"})).toBe(siteUrl);
   });
 });
