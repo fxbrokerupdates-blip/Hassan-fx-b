@@ -31,13 +31,14 @@ export function classify(input: { title: string; summary: string; trusted: boole
   const broker = input.brokers
     .filter((b) => b.name.length >= 3)
     .find((b) => new RegExp(`\\b${b.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(input.title));
-  const highRisk = input.riskKeywords.some((k) => lower.includes(k.toLowerCase()));
+  const containsKeyword = (keywords:string[]) => keywords.some(k => typeof k === "string" && k.trim().length > 0 && lower.includes(k.trim().toLowerCase()));
+  const highRisk = containsKeyword(input.riskKeywords);
   if (highRisk) reasons.push("Contains high-risk wording (scam/regulatory/legal) — editorial review required");
   const promotional = PROMO.test(input.title);
   if (promotional) reasons.push("Promotional wording — verify the offer before publishing");
   let priority: Classification["priority"] = "normal";
-  const hot = input.hotKeywords.some((k) => lower.includes(k.toLowerCase()));
-  if (hot && input.trusted && !promotional && !/[!]{2,}|shocking|you won'?t believe/i.test(input.title)) priority = "hot";
+  const hot = containsKeyword(input.hotKeywords);
+  if (hot && input.trusted && !highRisk && !promotional && !/[!]{2,}|shocking|you won'?t believe/i.test(input.title)) priority = "hot";
   else if (hot || market === "central_banks" || market === "economic_data" || broker) priority = "warm";
   return { market, brokerId: broker?.id ?? null, priority, highRisk: highRisk || promotional, reasons };
 }

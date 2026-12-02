@@ -9,13 +9,15 @@ const handlers: Record<string, Handler> = {
   async news_refresh(trigger) {
     const db = createSupabaseAdmin()!;
     const settings = await loadPipelineSettings(db);
-    const { data: due } = await db.rpc("claim_due_sources", { p_limit: settings.max_sources_per_run, p_lock_seconds: 180 });
+    const { data: due,error: claimError } = await db.rpc("claim_due_sources", { p_limit: settings.max_sources_per_run, p_lock_seconds: 180 });
+    if(claimError)throw new Error("Could not claim permitted news sources");
     const results = [];
     for (const s of (due ?? []) as Parameters<typeof ingestSource>[1][]) results.push(await ingestSource(db, s, settings, trigger));
     return { sources: results.length, inserted: results.reduce((a, r) => a + r.inserted, 0), failed: results.filter((r) => r.status === "failed").length };
   },
   async publish_scheduled() {
-    const { data } = await createSupabaseAdmin()!.rpc("publish_due_content");
+    const { data,error } = await createSupabaseAdmin()!.rpc("publish_due_content");
+    if(error)throw new Error("Scheduled publication failed");
     return (data ?? {}) as Record<string, unknown>;
   },
   async presence_prune() {
@@ -67,7 +69,8 @@ export async function runJob(key: string, trigger: "schedule" | "manual" = "sche
   if (!db) return { ok: false, error: "Service role not configured" };
   const handler = handlers[key];
   if (!handler) return { ok: false, error: "Unknown job" };
-  const { data: locked } = await db.rpc("try_lock_job", { p_key: key, p_seconds: 300, p_force: trigger === "manual" });
+  const { data: locked,error:lockError } = await db.rpc("try_lock_job", { p_key: key, p_seconds: 300, p_force: trigger === "manual" });
+  if(lockError)return {ok:false,error:"Could not acquire job lock"};
   if (!locked) return { ok: true, skipped: true };
   const { data: log } = await db.from("job_execution_logs").insert({ job_key: key, trigger }).select("id").single();
   try {
