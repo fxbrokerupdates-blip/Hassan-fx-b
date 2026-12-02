@@ -159,6 +159,7 @@ export default async function BrokerProfilePage({ params }: Props) {
                   <div key={p.id} className="card-plain p-4">
                     <p className="font-semibold">{p.title}</p><p className="mt-1 text-xs text-muted">Source-checked offer · Confirm eligibility and terms for your region.</p>
                     {p.description && <p className="mt-1 text-sm text-white/75">{p.description}</p>}
+                    <p className="text-xs text-muted">Offering entity: {p.legal_entity} · Eligibility: {p.eligible_regions}</p><p className="text-xs text-muted">Source checked {p.checked_at?.slice(0,10)}</p>
                     <p className="mt-2 text-xs text-muted">{p.ends_at ? `Ends ${formatDate(p.ends_at)}` : "End date not recorded"} {p.terms_url && <a className="ml-2 text-gold-400" href={p.terms_url} target="_blank" rel="noopener noreferrer nofollow">Terms</a>} {p.source_url && <a className="ml-2 text-gold-400" href={p.source_url} target="_blank" rel="noopener noreferrer nofollow">Official source</a>}</p>
                   </div>
                 ))}
