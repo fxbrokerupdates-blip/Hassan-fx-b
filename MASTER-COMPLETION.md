@@ -6,7 +6,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
-| 3 | Live Financial Data | 8 | 1 | In progress |
+| 3 | Live Financial Data | 8 | 3 | In progress |
 | 4 | News & AI Automation | 8 | 4 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 3 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 1 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **40** | |
+| **Total** | | **82** | **42** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -496,3 +496,8 @@ Staged during run 46817363307. Reproduced existing production financial tables a
 
 
 Financial follow-up: seed COT/macro fixtures before the production build for ISR correctness; preserve actual isolated schema and no fixture cleanup race. Rechecked all 13 existing schedule records against official BLS December list, BEA schedule, Fed and ECB meeting calendars on 2026-12-02; publish updated manual snapshot date, not live forecast/actual or automatic refresh. Retain BLS RSS disabled. Session clock reuses four fixed Intl formatters rather than creating new formatters each tick. Add actual navigation timing measurement (TTFB, DOM, load, transfer) for five public production-build routes, four visits each, no external widget/resource calls. Performance results pending; no artificial claim of speedup or field Core Web Vitals. No production writes.
+
+
+## Phase 3 — independent original calendar and session acceptance
+
+Exact 4712a379934798a3191105dbfd1fff89274118aa fully successful run [46816004720](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46816004720), functional 143237656124 and desktop 143237656305; exact preview dpl_6fwE1DinbH3hYBAsvbJE1HUYaCxD READY. Actual public/member calendar filter and timezone tests passed: USD/high-impact/Malaysia time, Dec 4 21:30, FOMC date-only preserved, EUR meeting excluded. Official BLS December schedule (https://www.bls.gov/schedule/2026/12_sched_list.htm), BEA release schedule (https://www.bea.gov/news/schedule/), Fed calendar (https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm), ECB calendar (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html) cross-checked on Dec 2. No forecast/actual values invented. **3.3 Complete — economic calendar with impact filters**, scoped to selected official schedule snapshot, not real-time global releases, forecasts or alert delivery. **3.4 Complete — indicative market sessions/countdown**: exact four session unit regressions (summer/winter New York, London DST/weekend, Sydney UTC midnight, close and multi-day countdown), actual functional member session clock rendered; venue-specific holidays and broker hours expressly excluded. Prior 3.6 currency strength preserved. Phase 3 now 3/8, **42/82 total, remaining 40**. No live prices or third-party chart delivery accepted. Updated schedule date and clock formatter optimization staged separately; previous exact evidence remains valid. Active run 46817363307 preserved. Production broker inventory read-only check: 100 active non-sample profiles, 91 HTTPS websites, 100 descriptions, zero logos and zero recorded profile verification dates, 11 with platforms, 6 with account types; no broker promotions and no scam-alert category articles. 2.2/2.4/2.5/2.6 remain open, not satisfied by fixture tests alone.
