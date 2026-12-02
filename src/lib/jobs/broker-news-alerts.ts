@@ -29,10 +29,12 @@ export async function dispatchBrokerNewsAlerts(db:SupabaseClient,now=new Date())
    if(!candidate)continue;
    const {error:enqueueError}=await db.from("notifications").upsert(candidate,{onConflict:"dedupe_key",ignoreDuplicates:true});
    if(enqueueError)throw new Error("Broker alert enqueue failed");
-   const {data:existing,error:lookupError}=await db.from("notifications").select("id,status").eq("dedupe_key",candidate.dedupe_key).single();
+   const {data:existing,error:lookupError}=await db.from("notifications").select("id,status,category,audience,link,scheduled_at").eq("dedupe_key",candidate.dedupe_key).single();
    if(lookupError||!existing)throw new Error("Broker alert dedupe lookup failed");
    // Never re-send, override a cancellation or accelerate an editorial schedule.
-   if(existing.status!=="draft")continue;
+   if(existing.status!=="draft"||existing.scheduled_at!==null)continue;
+   // Do not auto-send an editorial draft addressed to a different audience.
+   if(existing.category!==candidate.category||existing.link!==candidate.link||existing.audience?.type!=="broker_followers"||existing.audience?.broker_id!==article.broker_id)continue;
    const {data:count,error:deliveryError}=await db.rpc("deliver_notification",{p_notification:existing.id});
    if(deliveryError)throw new Error("Broker alert delivery failed");
    delivered++;recipients+=Number(count??0);
