@@ -1257,3 +1257,17 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header-search{max-width:none}
  .fx-reference-home .fx-reference-hero-copy{padding:22px}
 }
+
+/* Mobile trading calculator preparation; desktop rules remain unchanged. */
+@media(max-width:767px){
+  .fx-calculator-board,.fx-calculator-inputs,.fx-calculator-inputs label,.fx-calculator-results,.fx-calculator-result{min-width:0}
+  .fx-calculator-inputs .input{min-width:0;width:100%;min-height:44px;font-size:16px}
+  .fx-calculator-inputs label,.fx-calculator-result p{overflow-wrap:anywhere}
+  .fx-calculator-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fx-calculator-result{padding:12px;min-height:80px}
+  .fx-calculator-result:nth-child(3){border-color:#a5873a;background:linear-gradient(145deg,#28301f,#132234)}
+}
+@media(max-width:359px){
+  .fx-calculator-inputs>div.grid{grid-template-columns:minmax(0,1fr)}
+  .fx-calculator-results{gap:8px}
+}

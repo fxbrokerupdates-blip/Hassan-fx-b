@@ -1,0 +1,81 @@
+"""Mobile baseline for public financial routes and member workspace.
+Run on the existing isolated stack only; browser screenshots are private local evidence.
+This does not test actual iOS hardware or third-party market providers.
+"""
+import os
+from pathlib import Path
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright, expect
+
+BASE = os.environ.get("FX_DESKTOP_BASE", "http://localhost:3100").rstrip("/")
+assert BASE in ("http://localhost:3100", "http://127.0.0.1:3100"), "Loopback only"
+STATE = os.environ["FX_DESKTOP_MEMBER_STATE"]
+assert Path(STATE).is_file(), "Disposable member session required"
+OUT = Path(os.environ.get("FX_MOBILE_ARTIFACTS", "/tmp/fx-mobile-baseline"))
+OUT.mkdir(parents=True, exist_ok=True)
+WIDTHS = (320, 360, 375, 390, 414, 430)
+PUBLIC = ("/", "/market-quotes", "/market-intelligence", "/economic-calendar", "/currency-strength",
+          "/market-sentiment", "/brokers", "/compare-brokers", "/broker-regulation", "/news",
+          "/trading-calculators", "/ib-programs", "/ib-directory", "/login", "/signup")
+MEMBER = ("/dashboard", "/dashboard/market-watch", "/dashboard/trader", "/dashboard/calendar",
+          "/dashboard/news?type=all", "/dashboard/tools", "/dashboard/ib",
+          "/dashboard/profile", "/dashboard/settings", "/dashboard/notifications")
+CAPTURE = {"/", "/market-quotes", "/trading-calculators", "/dashboard", "/dashboard/trader", "/dashboard/ib"}
+failures = []
+
+def route_guard(route):
+    url = urlparse(route.request.url)
+    if url.scheme in ("http", "https") and url.hostname not in ("localhost", "127.0.0.1"):
+        route.abort()
+    else:
+        route.continue_()
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    for width in WIDTHS:
+        for routes, state in ((PUBLIC, None), (MEMBER, STATE)):
+            context = browser.new_context(viewport={"width": width, "height": 844},
+                                          is_mobile=True, has_touch=True,
+                                          **({"storage_state": state} if state else {}))
+            context.route("**/*", route_guard)
+            page = context.new_page()
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            for path in routes:
+                errors.clear()
+                label = f"{width}px {path}"
+                try:
+                    response = page.goto(BASE + path, wait_until="domcontentloaded", timeout=30000)
+                    assert response and response.ok, "HTTP failed"
+                    assert urlparse(page.url).path == urlparse(path).path, "Unexpected route redirect"
+                    expect(page.locator("main#main")).to_be_visible()
+                    page.evaluate("document.fonts.ready")
+                    consent = page.get_by_role("button", name="Essential only", exact=True)
+                    if consent.is_visible():
+                        consent.click()
+                    dimensions = page.evaluate("""() => ({
+                        viewport: document.documentElement.clientWidth,
+                        content: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
+                    })""")
+                    assert dimensions["viewport"] == width, f"Incorrect viewport {dimensions}"
+                    assert dimensions["content"] <= width + 1, f"Horizontal overflow {dimensions}"
+                    assert not errors, errors
+                    if path == "/trading-calculators":
+                        account = page.get_by_label("Account balance", exact=True)
+                        expect(account).to_be_visible()
+                        assert account.get_attribute("inputmode") == "decimal"
+                        assert account.bounding_box()["height"] >= 44
+                        account.fill("10000")
+                        page.get_by_label("Risk %", exact=True).fill("1")
+                        expect(page.locator(".fx-calculator-result").filter(has_text="Risk budget")).to_contain_text("100")
+                    if path in CAPTURE:
+                        filename = path.strip("/").replace("/", "-") or "home"
+                        page.screenshot(path=str(OUT / f"{width}-{filename}.png"), animations="disabled")
+                    print("PASS " + label)
+                except Exception as error:
+                    failures.append(label + " " + str(error))
+                    print("FAIL " + failures[-1])
+            context.close()
+    browser.close()
+if failures:
+    raise SystemExit(f"{len(failures)} mobile baseline failures")
