@@ -43,5 +43,7 @@ describe("market observation integrity",()=>{
   expect(cotSnapshots([...newer,...older],asOf).map(x=>x.period)).toEqual(["2026-12-01","2026-11-24"]);
   expect(cotSnapshots([...newer,newer[0],...older],asOf).map(x=>x.period)).toEqual(["2026-11-24"]);
   expect(cotSnapshots([{...newer[0],asset_long:-1},...newer.slice(1)],asOf)).toEqual([]);
+  expect(cotSnapshots([{...newer[0],open_interest:0},...newer.slice(1)],asOf)).toEqual([]);
+  expect(cotSnapshots([{...newer[0],asset_long:1001},...newer.slice(1)],asOf)).toEqual([]);
  });
 });

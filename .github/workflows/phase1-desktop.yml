@@ -79,6 +79,11 @@ jobs:
       - name: Official RSS database worker acceptance (isolated)
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
         run: psql -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f tests/db/official_news_worker.sql
+      - name: Measure actual production-build route performance (isolated)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/performance_measurement.py
       - name: Populated financial observations acceptance (isolated)
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |

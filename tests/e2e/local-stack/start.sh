@@ -69,6 +69,7 @@ $P -d app -f "$ROOT/supabase/financial-observation-schema.sql" >/dev/null
 if [ "${FX_ISOLATED_STACK:-0}" = "1" ]; then
   $P -d app -c "insert into brokers(slug,name,is_sample) values ('desktop-profile-fixture','Desktop Profile Fixture',false);" >/dev/null
   $P -d app -f "$ROOT/tests/db/seo-fixtures.sql" >/dev/null
+  $P -d app -f "$ROOT/tests/db/financial-fixtures.sql" >/dev/null
 fi
 printf 'db-uri = "postgres://authenticator:authpw@localhost:55433/app"\ndb-schemas = "public"\ndb-anon-role = "anon"\njwt-secret = "%s"\nserver-port = 3002\nserver-host = "127.0.0.1"\n' "$SECRET" > pgrst.conf
 (./postgrest pgrst.conf > pgrst.log 2>&1 &); (node "$ROOT/tests/e2e/local-stack/proxy.mjs" > proxy.log 2>&1 &); sleep 3

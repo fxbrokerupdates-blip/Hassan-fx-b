@@ -6,8 +6,11 @@ export const sessions=[
 ] as const;
 type Session=(typeof sessions)[number];
 const DAY=86400000;
+// Only four fixed market zones. Reuse Intl formatters across one-second ticks.
+const formatters=new Map<string,Intl.DateTimeFormat>(sessions.map(s=>[s.zone,new Intl.DateTimeFormat("en-CA",{timeZone:s.zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"})]));
 function parts(ms:number,zone:string){
- const out=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(ms).filter(p=>p.type!=="literal").map(p=>[p.type,Number(p.value)]));
+ const formatter=formatters.get(zone);if(!formatter)throw Error("Unsupported market zone");
+ const out=Object.fromEntries(formatter.formatToParts(ms).filter(p=>p.type!=="literal").map(p=>[p.type,Number(p.value)]));
  return {year:out.year,month:out.month,day:out.day,hour:out.hour,minute:out.minute,second:out.second};
 }
 function utcForLocal(y:number,m:number,d:number,h:number,zone:string){
