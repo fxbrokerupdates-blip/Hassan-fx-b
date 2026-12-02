@@ -3,7 +3,7 @@ import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { ingestSource, loadPipelineSettings } from "@/lib/news/ingest";
 import { runDailyAutomation } from "@/lib/jobs/automation";
 import {sourceBatchLimit} from "@/lib/jobs/budget";
-import {events,ECONOMIC_SCHEDULE_CHECKED,upcomingEconomicReminders} from "@/lib/data/economic-events";
+import {dispatchEconomicReminders} from "@/lib/jobs/economic-reminders";
 
 type Handler = (trigger: "schedule" | "manual") => Promise<Record<string, unknown>>;
 
@@ -32,23 +32,12 @@ const handlers: Record<string, Handler> = {
   },
   async notifications_dispatch() {
     const db = createSupabaseAdmin()!;
-    const reminders=upcomingEconomicReminders(events,ECONOMIC_SCHEDULE_CHECKED,new Date());
-    let reminderRecipients=0;
-    for(const reminder of reminders){
-      const {error:enqueueError}=await db.from("notifications").upsert(reminder,{onConflict:"dedupe_key",ignoreDuplicates:true});
-      if(enqueueError)throw new Error("Economic reminder enqueue failed");
-      const {data:existing,error:readError}=await db.from("notifications").select("id,status").eq("dedupe_key",reminder.dedupe_key).single();
-      if(readError||!existing)throw new Error("Economic reminder lookup failed");
-      if(existing.status!=="draft")continue;
-      const {data:count,error:deliveryError}=await db.rpc("deliver_notification",{p_notification:existing.id});
-      if(deliveryError)throw new Error("Economic reminder delivery failed");
-      reminderRecipients+=Number(count??0);
-    }
+    const reminderStats=await dispatchEconomicReminders(db);
     const {data,error}=await db.from("notifications").select("id").eq("status","scheduled").lte("scheduled_at",new Date().toISOString()).limit(20);
     if(error)throw new Error("Could not load scheduled notifications");
     let delivered=0;
     for(const n of data??[]){const {data:c,error:failure}=await db.rpc("deliver_notification",{p_notification:n.id});if(failure)throw new Error("Scheduled notification delivery failed");delivered+=Number(c??0);}
-    return { notifications: data?.length ?? 0, delivered, economic_reminders: reminders.length, economic_reminder_recipients: reminderRecipients };
+    return { notifications: data?.length ?? 0, delivered, ...reminderStats };
   },
   async analytics_rollup() {
     const db = createSupabaseAdmin()!;

@@ -63,6 +63,7 @@ jobs:
           bash tests/e2e/local-stack/start.sh
           source .stack/app.env
           mv pages "$RUNNER_TEMP/fx-static-pages"
+          if [ "${{ matrix.suite }}" = desktop ]; then node tests/e2e/local-stack/seed-economic-reminder.mjs; fi
           npm run build
           nohup node_modules/.bin/next start -p 3100 > "$RUNNER_TEMP/fx-next.log" 2>&1 &
           for i in $(seq 1 60); do
@@ -114,6 +115,11 @@ jobs:
       - name: Isolated notification delivery acceptance
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
         run: psql -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f tests/db/notification_delivery.sql
+      - name: Actual scheduler economic reminder acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/economic_reminder_acceptance.py
       - name: Focused independent member, IB and recovery workflows
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
