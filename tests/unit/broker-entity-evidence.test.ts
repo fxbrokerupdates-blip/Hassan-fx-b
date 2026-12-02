@@ -1,9 +1,9 @@
 import {describe,it,expect} from "vitest";
 import {ENTITY_EVIDENCE,entityEvidenceFor,searchEntityEvidence,entityDisclosureLabel} from "../../src/lib/data/broker-entity-evidence";
 describe("entity-specific public register evidence",()=>{
- it("keeps eight different exact legal entities and licence references",()=>{
-  expect(ENTITY_EVIDENCE).toHaveLength(8);
-  expect(new Set(ENTITY_EVIDENCE.map(e=>e.licence)).size).toBe(8);
+ it("keeps eleven different exact legal entities and licence references",()=>{
+  expect(ENTITY_EVIDENCE).toHaveLength(11);
+  expect(new Set(ENTITY_EVIDENCE.map(e=>e.licence)).size).toBe(11);
   for(const row of ENTITY_EVIDENCE){
    expect(new URL(row.register).hostname).toBe("www.cysec.gov.cy");
    expect(new URL(row.disclosureUrl).protocol).toBe("https:");
@@ -29,8 +29,11 @@ describe("regulator research search",()=>{
   expect(searchEntityEvidence(brokers,"078/07").map(e=>e.slug)).toEqual(["fxpro"]);
   expect(searchEntityEvidence(brokers,"First Prudential").map(e=>e.slug)).toEqual(["fp-markets"]);
   expect(searchEntityEvidence(brokers,"278/15").map(e=>e.slug)).toEqual(["tickmill"]);
+  expect(searchEntityEvidence(brokers,"422/22").map(e=>e.slug)).toEqual(["swissquote"]);
+  expect(searchEntityEvidence(brokers,"250/14").map(e=>e.slug)).toEqual(["plus500"]);
+  expect(searchEntityEvidence(brokers,"319/17").map(e=>e.slug)).toEqual(["capital-com"]);
   expect(searchEntityEvidence(brokers,"www.exness.eu").map(e=>e.slug)).toEqual(["exness"]);
-  expect(searchEntityEvidence(brokers,"cysec","Cyprus")).toHaveLength(8);
+  expect(searchEntityEvidence(brokers,"cysec","Cyprus")).toHaveLength(11);
   expect(searchEntityEvidence(brokers,"","Australia")).toEqual([]);
  });
  it("excludes sample, mismatched and absent profiles; differentiates source links",()=>{

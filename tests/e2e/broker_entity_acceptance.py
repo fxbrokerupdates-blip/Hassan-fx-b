@@ -17,6 +17,9 @@ records=[
     ("fxpro","FxPro","FXPRO Financial Services Ltd","078/07","37670/"),
     ("etoro","eToro","Etoro (Europe) Ltd","109/10","37683/"),
     ("tickmill","Tickmill","Tickmill Europe Ltd","278/15","74706/"),
+    ("swissquote","Swissquote","Swissquote Capital Markets Limited","422/22","93739/"),
+    ("plus500","Plus500","Plus500CY Ltd","250/14","40631/"),
+    ("capital-com","Capital.com","Capital Com SV Investments Ltd","319/17","42294/"),
 ]
 for slug,brand,_,_,_ in records:
     assert sql(f"select count(*) from brokers where slug='{slug}'")=="0"
