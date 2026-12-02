@@ -5,7 +5,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
-| 2 | Broker Directory & Safety | 7 | 3 | In progress |
+| 2 | Broker Directory & Safety | 7 | 4 | In progress |
 | 3 | Live Financial Data | 8 | 3 | In progress |
 | 4 | News & AI Automation | 8 | 4 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
@@ -14,10 +14,10 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 8 | Admin & Super Admin | 8 | 8 | Complete |
 | 9 | Notifications | 4 | 1 | In progress |
 | 10 | SEO & Website Growth | 6 | 4 | In progress |
-| 11 | Security & Performance | 6 | 1 | In progress |
+| 11 | Security & Performance | 6 | 2 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **42** | |
+| **Total** | | **82** | **44** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -513,3 +513,12 @@ Run 46817363307 exact af505ef completed both jobs SUCCESS (functional 1432422548
 
 
 Run 46818349862 exact abd0e05: functional SUCCESS, desktop failed only populated financial rowheader locator (seven rows rendered, accessible row header missing). Added explicit scope=row; numeric tests unchanged. Notification delivery test passed. Measured isolated production navigation (repeat median TTFB/DOM/load ms): home 108/145/212; brokers 53/71/99; intelligence 13/36/66; quotes 9/42/60; calendar 44/75/104. First load 61–767 ms. These are local CI browser timings, not field performance. Exact preview READY dpl_3FA2kFyM49KQZPxnVWq4DvxeCJa3. No production changes.
+
+
+## Independent checkpoint acceptance — safety information and measured speed
+
+**2.5 Complete — broker warnings and safety information (curated official references and reviewed notices, not automated warning ingestion).** Exact abd0e05749221d35655c01100cbb04ee3748bed3 preview READY dpl_3FA2kFyM49KQZPxnVWq4DvxeCJa3; desktop job 143245522036 passed the actual reviewed-notice projection, excluded pending/unofficial notices, and verified that the unpermitted regulator feed is disabled and cannot be claimed. The existing safety center links five official regulator resources, warns against brand-wide authorization and includes a genuine dated Securities Commission Malaysia investor-alert announcement, https://www.sc.com.my/resources/media/investor-alert-updates/investor-alert-list-as-at-30112026 (reverified 2026-12-02). This accepts the original safety-information requirement, not production automated warning articles, universal regulator coverage or absence-of-warning safety certification. Production scam-alert article count remains zero; no database changes. The actual tested and published-reference safety functionality is independently accepted despite unrelated COT accessibility failure.
+
+**11.3 Complete — website speed optimization and measured isolated acceptance.** Exact abd0e05 production build and browser performance step PASS, measured four navigations per route, repeat median TTFB/DOM/load in ms: home 108/145/212, brokers 53/71/99, market intelligence 13/36/66, quotes 9/42/60, economic calendar 44/75/104; first loads 61–767 ms. The existing ISR/read-only cache paths, bounded retrieval and session formatter reuse are retained. Independent Node microbenchmark of 4,000 Intl operations observed fresh 293 ms versus reused 33 ms with identical parts counts (44,000); not an end-to-end site speedup claim. Exact application preview READY as above. This accepts original measured optimization scope, not field CWV, public network latency or peak load capacity. No external widgets loaded in the isolated timing measurement. Run 46819424449 now testing COT rowheader fix and atomic AI quota; no 11.4 acceptance until it passes. **Overall 44/82, remaining 38; Phase 2 4/7, Phase 11 2/6.**
+
+External research: direct official Google Search Console OAuth API and Analytics Data API support free authorized access without GSC Wizard (https://developers.google.com/webmaster-tools/v1/how-tos/authorizing and https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart). No authorized property/credentials confirmed. Twelve Data public display requires appropriate business rights; Alpha Vantage personal access does not authorize public redistribution (see https://twelvedata.com/pricing and https://www.alphavantage.co/terms_of_service/). Gemini API selected models have limited free tier https://ai.google.dev/gemini-api/docs/pricing, but actual key/project tier is unverified, and private data must not be sent without permission. No paid services purchased or live provider calls performed.
