@@ -9,11 +9,11 @@ import {truncate} from "@/lib/utils";
 /** Explicitly opted-in editorial drafts only. Provider calls retain central atomic quota. */
 export async function runNewsDrafts(db:SupabaseClient,flags:{market:boolean;broker:boolean},now=new Date()){
  if(!flags.market&&!flags.broker)return {news_drafts:0};
- const {data:sourceRows,error:sourceError}=await db.from("news_sources").select("id,name,broker_id,enabled,trusted,collection_permitted,ai_derivatives_permitted").eq("enabled",true).eq("trusted",true).eq("collection_permitted",true).eq("ai_derivatives_permitted",true).order("id").limit(200);
+ const {data:sourceRows,error:sourceError}=await db.from("news_sources").select("id,name,feed_url,broker_id,enabled,trusted,collection_permitted,ai_derivatives_permitted").eq("enabled",true).eq("trusted",true).eq("collection_permitted",true).eq("ai_derivatives_permitted",true).order("id").limit(200);
  if(sourceError)throw new Error("AI draft source permissions unavailable");
  const sources=new Map<string,DraftSource>((sourceRows??[]).map(s=>[s.id,s as DraftSource]));
  if(!sources.size)return {news_drafts:0,news_draft_skip:"no explicitly licensed sources"};
- const {data:articles,error:articleError}=await db.from("news_articles").select("id,title,summary,source_id,broker_id,news_type,market,status,content_origin,is_sample,original_url,original_published_at,published_at").in("source_id",[...sources.keys()]).eq("status","published").eq("is_sample",false).eq("content_origin","source_excerpt").gte("original_published_at",new Date(now.getTime()-48*3600000).toISOString()).order("original_published_at",{ascending:false}).limit(60);
+ const {data:articles,error:articleError}=await db.from("news_articles").select("id,title,summary,source_id,broker_id,news_type,market,status,content_origin,is_sample,needs_review_reason,original_url,original_published_at,published_at").in("source_id",[...sources.keys()]).eq("status","published").eq("is_sample",false).eq("content_origin","source_excerpt").gte("original_published_at",new Date(now.getTime()-48*3600000).toISOString()).order("original_published_at",{ascending:false}).limit(60);
  if(articleError)throw new Error("AI draft source articles unavailable");
  const input:DraftInput[]=[];
  for(const raw of articles??[]){const article=raw as DraftArticle;const source=article.source_id?sources.get(article.source_id):null;if(source)input.push({article,source});}
