@@ -64,6 +64,13 @@ def run_ib(browser):
         evidence.get_by_label("Evidence explanation").fill("Synthetic isolated evidence, not real verification.")
         evidence.get_by_role("button",name="Submit private evidence").click()
         expect(evidence.get_by_text("Evidence status: pending")).to_be_visible()
+        # Isolated direct database-role checks: application checks alone are insufficient.
+        sql("begin; set local role anon; do $privacy$ begin perform 1 from public.ib_verification_evidence; raise exception 'Anonymous evidence read succeeded'; exception when insufficient_privilege then null; end; $privacy$; rollback;")
+        sql(f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','{uid}',true); do $privacy$ begin update public.ib_verification_evidence set status='verified',reviewed_at=now(),reviewed_by='{uid}',review_note='Unauthorized fixture self review' where user_id='{uid}'; raise exception 'Member self-verification succeeded'; exception when insufficient_privilege then null; end; $privacy$; rollback;")
+        assert sql(f"select status from ib_verification_evidence where user_id='{uid}'")=="pending"
+        # Distinct synthetic JWT subject cannot read another applicant's evidence.
+        rows=sql(f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000009',true); select count(*) from public.ib_verification_evidence where user_id='{uid}'; rollback;").splitlines()
+        assert rows[-1]=="0","Another member could read private evidence"
         g.goto(BASE+"/ib-directory")
         expect(g.get_by_text("Synthetic isolated evidence",exact=False)).to_have_count(0)
         a.goto(BASE+"/admin/ib")
