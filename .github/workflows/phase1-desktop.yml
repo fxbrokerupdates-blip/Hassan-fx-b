@@ -60,6 +60,7 @@ jobs:
         id: stack
         if: ${{ !cancelled() }}
         run: |
+          if [ "${{ matrix.suite }}" = functional ]; then export FX_SEED_HISTORICAL_RATES=0; fi
           bash tests/e2e/local-stack/start.sh
           source .stack/app.env
           mv pages "$RUNNER_TEMP/fx-static-pages"
