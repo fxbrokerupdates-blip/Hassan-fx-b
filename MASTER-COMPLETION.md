@@ -10,14 +10,14 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 4 | News & AI Automation | 8 | 5 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 3 | In progress |
-| 7 | User Accounts & Member Dashboard | 6 | 4 | In progress |
+| 7 | User Accounts & Member Dashboard | 6 | 5 | In progress |
 | 8 | Admin & Super Admin | 8 | 8 | Complete |
 | 9 | Notifications | 4 | 2 | In progress |
 | 10 | SEO & Website Growth | 6 | 4 | In progress |
 | 11 | Security & Performance | 6 | 3 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **49** | |
+| **Total** | | **82** | **50** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -320,7 +320,7 @@ Functional job [143210355259](https://github.com/fxbrokerupdates-blip/Hassan-fx-
 | Dependency | Affected scope | Status |
 |---|---|---|
 | Google authentication | 7.2 | External OAuth authorization/configuration and real sign-in unverified |
-| Live email delivery | 7.1, 7.3, notification delivery | Isolated Auth is not a real inbox delivery test |
+| External production email delivery | 7.3, notification delivery, production launch | 7.1 actual disposable SMTP inbox acceptance passed; external delivery and production SMTP configuration not certified. |
 | Authorized financial quote providers | Phase 3 | Daily reference observations are not live executable prices |
 | Live financial alert delivery | 5.7 | Genuine scheduled/background price and event alerts unverified |
 | External AI authorization | Phase 4 and creator integration | No authorized real provider invocation accepted |
@@ -369,7 +369,7 @@ Actual defects corrected: static sitemap fabricated current last-modified values
 | 6.3 | IB programs/commission comparison | Complete | Browser compares two actual isolated eligible DB programs; comparison table, distinct volume/CPA models, official terms and eligibility. Commission basis comparison, no guaranteed or invented monetary rates. |
 | 6.4 | IB application and broker contact system | Partial | Private enquiry creation, staff review and member status passed; explicit no external broker transmission. Real contact/forwarding workflow remains unverified. |
 | 6.5 | Verified IB directory | Partial | Moderation and visibility/removal passed, professional or identity verification not proven; no false endorsement. |
-| 7.1 | Login/signup/email verification | Partial | Actual signup/login/profile timestamp passed; isolated GoTrue auto-confirm means real inbox delivery not proven. |
+| 7.1 | Login/signup/email verification | Complete — isolated application acceptance | Exact 6877b139 run 46834466202: real GoTrue confirmation-required registration, actual loopback SMTP inbox delivery, unverified login refusal, resend, stale/invalid/replayed token rejection, verified profile and subsequent login. Prior login and registration acceptance preserved. Exact preview READY. External production SMTP delivery remains a separate unverified launch requirement. |
 | 7.2 | Google login | Blocked | External OAuth authorization/configuration. |
 | 7.3 | Forgot password/account recovery | Complete | Actual isolated GoTrue one-use recovery token, confirmation route, reset UI and new-password login; old password rejected. External SMTP inbox delivery remains separate release/notification gate, not claimed. |
 | 7.4 | Member dashboard completion | Complete | Actual personalized market preference, watchlist, saved content, member navigation and auth sweeps at five widths; working dashboard with genuine data/unavailable states. Approved exact visual parity separately open 1.1. |
@@ -616,3 +616,9 @@ Exact de380a48661d2db22099c0e1c13051ce05f4ed6e mandatory run [46832453180](https
 - Previously staged AI implementation remains opt-in and pending review. No activation of provider, public offer, source permission, production SMTP or database migration.
 - Integrate the combined candidate on the existing draft review branch for mandatory CI only after the prior run completed; expected SHA protection, no merge or production deployment. Verify exact successor CI and preview before closure.
 - Ledger remains 49/82, 33 outstanding until new genuine original gate acceptance. Target 60/82 not yet reached.
+
+## December 2 — exact 6877b139 acceptance reconciliation
+
+**7.1 Complete — application registration, login and actual isolated email verification. Verified overall 50/82 (60.98%); remaining 32. Phase 7 5/6.** Run 46834466202 all three jobs SUCCESS: functional 143299374579, email 143299374750, desktop 143299374962. Email logs show actual registration and SMTP delivery with confirmation required, unverified login refused; resend delivery and stale/invalid/replayed token rejection, profile sync and new login. Exact Vercel preview dpl_65H3huaf2BWRjMYoPtHWx7QhkwMV READY, target null, https://fx-broker-updates-nextjs-test-73tgd9rcx.vercel.app. External production SMTP, OAuth and notification channels remain unverified. Expanded all-table RLS/private RPC audit passed; #11.1 remains open for unresolved broader security boundaries. Backup and retention rehearsals passed; #11.5 remains open for actual offsite and production schedule. No claim of real AI provider execution.
+
+Read-only actual broker inventory: 100 active non-sample records, 91 website URLs, 11 recorded platforms, 6 account types, zero countries-served entries and zero profile verification dates; 95 regulation rows, 82 legacy verified flags, 71 complete legacy licence-number/URL/date records; zero actual promotion rows. Legacy flags do not establish current authorization. Staging candidate 14c9f5d5d6c9695ae68d9dc2c83cc4b46dd91aad adds dated official research for FP Markets, FxPro and eToro and expands unit/browser fixtures. Exact matching production broker slugs were read-only confirmed, including Interactive Brokers for existing disabled SEC candidate. SEC operator contact and activation remain open. Newly staged evidence is not yet accepted by CI or included in the accepted application tree. No production write, paid service, main merge, or production promotion. Ten additional genuinely completed checkpoints are still needed for 60/82.
