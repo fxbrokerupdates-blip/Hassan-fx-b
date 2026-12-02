@@ -2,7 +2,7 @@
 begin;
 create or replace function public.member_feature_allowed(p_key text)
 returns boolean language plpgsql stable security invoker set search_path=''
-as $
+as $feature$
 begin
   if p_key is null or p_key not in ('banner_prompts','video_scripts','ai_studio','saved_content','notifications') then return false; end if;
   if not coalesce((select f.enabled from public.feature_flags f where f.key=p_key),true) then return false; end if;
@@ -10,8 +10,8 @@ begin
   if auth.uid() is null then return true; end if;
   return exists(select 1 from public.profiles p where p.id=auth.uid() and p.status='active')
     and not exists(select 1 from public.user_feature_access a where a.user_id=auth.uid() and a.feature_key=p_key and not a.enabled);
-end
-$;
+end;
+$feature$;
 revoke all on function public.member_feature_allowed(text) from public;
 grant execute on function public.member_feature_allowed(text) to anon,authenticated,service_role;
 drop policy if exists banner_prompts_read on public.banner_prompts;

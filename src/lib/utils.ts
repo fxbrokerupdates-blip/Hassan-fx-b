@@ -70,8 +70,13 @@ export const isExternal = (href: string) => /^https?:\/\//i.test(href);
 
 /** Only allow same-site relative redirects (prevents open redirects). */
 export function safeNextPath(next: string | null | undefined, fallback = "/dashboard"): string {
-  if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return fallback;
-  return next;
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("\\") ||
+      Array.from(next).some(c=>c.charCodeAt(0)<33||c.charCodeAt(0)===127)) return fallback;
+  try {
+    const origin="https://same-site.invalid";
+    if(new URL(next,origin).origin!==origin)return fallback;
+    return next;
+  } catch {return fallback;}
 }
 
 export function durationLabel(seconds: number): string {

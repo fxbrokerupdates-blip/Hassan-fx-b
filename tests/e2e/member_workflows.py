@@ -176,7 +176,7 @@ def run_access(browser):
         # positive owner identity and fail-closed data policies without service-role reads.
         rows=sql(f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','{uid}',true); select count(*) from banner_prompts where access_level='members'; select public.member_feature_allowed('saved_content'); rollback;").splitlines()
         assert rows==[uid,"0","f"],"Disabled member received full creator rows or enabled feature"
-        sql(f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','{uid}',true); do $ begin insert into saved_content(user_id,content_type,content_id,title) values ('{uid}','article','{article}','Denied fixture'); raise exception 'Disabled save unexpectedly accepted'; exception when insufficient_privilege then null; end $; rollback;")
+        sql(f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','{uid}',true); do $policy_test$ begin insert into saved_content(user_id,content_type,content_id,title) values ('{uid}','article','{article}','Denied fixture'); raise exception 'Disabled save unexpectedly accepted'; exception when insufficient_privilege then null; end; $policy_test$; rollback;")
         assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
         ok("guest/member permissions and disabled feature routes, source picker, saved mutation and public preview")
     finally:
