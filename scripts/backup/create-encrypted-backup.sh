@@ -53,10 +53,10 @@ pg_dump --format=custom --no-owner --dbname="$db" |
 test -s "$work/app.dump.gpg"
 (cd "$work" && sha256sum app.dump.gpg > manifest.sha256 && sha256sum -c manifest.sha256 >/dev/null)
 # Authenticate ciphertext and prove the payload is a readable PG archive.
-gpg "${gpg_options[@]}" --passphrase-file "$key" --decrypt "$work/app.dump.gpg" | pg_restore --list >/dev/null
+gpg "${gpg_options[@]}" --passphrase-file "$key" --decrypt "$work/app.dump.gpg" | { pg_restore --list >/dev/null && cat >/dev/null; }
 cp -- "$work/app.dump.gpg" "$work/manifest.sha256" "$copy/"
 (cd "$copy" && sha256sum -c manifest.sha256 >/dev/null)
-gpg "${gpg_options[@]}" --passphrase-file "$key" --decrypt "$copy/app.dump.gpg" | pg_restore --list >/dev/null
+gpg "${gpg_options[@]}" --passphrase-file "$key" --decrypt "$copy/app.dump.gpg" | { pg_restore --list >/dev/null && cat >/dev/null; }
 mv -T -- "$copy" "$secondary/$stamp"
 mv -T -- "$work" "$primary/$stamp"
 # Only prune complete, checksummed, strictly named generations after both new
@@ -65,6 +65,18 @@ for dir in "$primary" "$secondary"; do
  mapfile -t complete < <(find "$dir" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | LC_ALL=C sort -r | while IFS= read -r n; do
    [[ "$n" =~ ^[0-9]{8}T[0-9]{6}-[a-f0-9]{12}$ ]] || continue
    [[ -f "$dir/$n/app.dump.gpg" && -f "$dir/$n/manifest.sha256" && ! -L "$dir/$n/app.dump.gpg" && ! -L "$dir/$n/manifest.sha256" ]] || continue
+   [[ "$(wc -l < "$dir/$n/manifest.sha256")" == 1 ]] && grep -Eq '^[a-f0-9]{64}  app\.dump\.gpg
+   printf '%s\n' "$n"
+ done)
+ for ((i=keep;i<${#complete[@]};i++)); do
+   n="${complete[i]}"
+   [[ "$n" != "$stamp" ]] || continue
+   rm -- "$dir/$n/app.dump.gpg" "$dir/$n/manifest.sha256"
+   rmdir -- "$dir/$n" || true
+ done
+done
+printf '%s\n' "$stamp"
+ "$dir/$n/manifest.sha256" || continue
    (cd "$dir/$n" && sha256sum -c manifest.sha256 >/dev/null 2>&1) || continue
    printf '%s\n' "$n"
  done)

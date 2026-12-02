@@ -180,11 +180,18 @@ def member(page,width,uid):
     expect(notify.get_by_role("status")).to_contain_text("Notification preferences saved.")
     assert sql(f"select new_prompt::text from notification_preferences where user_id='{uid}'")=="false"
     goto(page,"/broker-updates")
-    page.get_by_role("button",name="Save",exact=True).first.tap()
-    deadline=time.monotonic()+10
-    while sql(f"select count(*) from saved_content where user_id=\x27{uid}\x27")!="1" and time.monotonic()<deadline:
-        time.sleep(.2)
-    assert sql(f"select count(*) from saved_content where user_id=\x27{uid}\x27")=="1"
+    item=page.locator("article.fx-news-card").filter(has=page.get_by_role("link",name="Mobile isolated saved article",exact=True))
+    expect(item).to_have_count(1)
+    save=item.get_by_role("button",name="Save",exact=True)
+    expect(save).to_be_enabled()
+    with page.expect_response(lambda r: urlparse(r.url).path=="/api/saved" and r.request.method=="POST",timeout=15000) as response:
+        save.tap()
+    assert response.value.ok, f"Save API failed: HTTP {response.value.status}"
+    assert response.value.json()=={"ok":True,"saved":True}
+    expect(item.get_by_role("button",name="Remove from saved")).to_have_attribute("aria-pressed","true")
+    aid=sql("select id from news_articles where slug='mobile-isolated-saved-article'")
+    assert sql(f"select count(*) from saved_content where user_id='{uid}' and content_id='{aid}' and content_type='article'")=="1"
+    assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="1"
     goto(page,"/dashboard/saved")
     expect(page.locator("tbody tr")).to_have_count(1)
     page.get_by_role("button",name="Remove from saved").tap()
@@ -235,6 +242,7 @@ def member(page,width,uid):
 uid=sql("select id from profiles where email='desktop-member@test.local'")
 assert uid
 sql("insert into brokers(slug,name,is_sample) values ('mobile-interaction-fixture','Mobile Interaction Fixture',false)")
+sql("insert into news_articles(slug,title,news_type,status,published_at,is_sample,noindex) values ('mobile-isolated-saved-article','Mobile isolated saved article','broker','published',now(),false,true)")
 sql("insert into ib_programs(broker_id,program_kind,title,description,official_url,commission_basis,active) select id,'ib','Mobile isolated partnership','Synthetic fixture only','https://example.invalid/mobile-ib','volume',true from brokers where slug='mobile-interaction-fixture'")
 with sync_playwright() as p:
     browser=p.chromium.launch()
@@ -255,4 +263,4 @@ with sync_playwright() as p:
                 context.close()
     finally:
         browser.close()
-        sql(f"delete from personal_trade_journal where user_id='{uid}' and notes like 'Mobile isolated %'; delete from personal_watchlist where user_id='{uid}' and symbol='BTCUSD'; delete from saved_content where user_id='{uid}'; delete from ib_partnership_requests where user_id='{uid}'; delete from ib_directory_profiles where user_id='{uid}'; delete from notifications where title='Mobile isolated notification'; delete from brokers where slug='mobile-interaction-fixture';")
+        sql(f"delete from personal_trade_journal where user_id='{uid}' and notes like 'Mobile isolated %'; delete from personal_watchlist where user_id='{uid}' and symbol='BTCUSD'; delete from saved_content where user_id='{uid}'; delete from ib_partnership_requests where user_id='{uid}'; delete from ib_directory_profiles where user_id='{uid}'; delete from notifications where title='Mobile isolated notification'; delete from news_articles where slug='mobile-isolated-saved-article'; delete from brokers where slug='mobile-interaction-fixture';")
