@@ -51,6 +51,8 @@ begin
   if has_column_privilege('anon','public.'||t,'user_id','SELECT') then raise exception 'Anonymous private community ID grant';end if;
  end loop;
  if has_table_privilege('anon','public.community_post_reports','SELECT') then raise exception 'Anonymous report grant';end if;
+ if has_column_privilege('anon','public.ib_directory_profiles','display_name','SELECT') then raise exception 'Legacy IB base table exposed';end if;
+ if has_column_privilege('authenticated','public.ib_partnership_requests','message','UPDATE') then raise exception 'Enquiry message update grant';end if;
  if not exists(select 1 from pg_extension e join pg_namespace n on n.oid=e.extnamespace where e.extname='pg_trgm' and n.nspname='extensions') then raise exception 'pg_trgm remains exposed in public';end if;
  if (select count(*) from pg_index i join pg_class c on c.oid=i.indexrelid where c.relname in ('profiles_name_trgm_idx','profiles_email_trgm_idx','brokers_name_trgm_idx') and i.indisvalid and i.indisready)<>3 then raise exception 'Trigram indexes not ready';end if;
  if has_schema_privilege('anon','public','CREATE') or has_schema_privilege('authenticated','public','CREATE') then raise exception 'Untrusted schema creation grant';end if;
