@@ -81,7 +81,7 @@ const SETTING_SCHEMAS: Record<string, z.ZodTypeAny> = {
     high_risk_keywords: z.array(z.string().max(40)).max(100), hot_keywords: z.array(z.string().max(40)).max(100), similarity_threshold: z.number().min(0.5).max(1), ai_classification_enabled:z.boolean().default(false),ai_classification_sources:z.array(z.string().uuid()).max(100).default([]) }),
   "automation.daily": z.object({ enabled: z.boolean(), publish_time_utc: z.string().regex(/^\d{2}:\d{2}$/), prompts_count: z.number().int().min(0).max(10),
     scripts_count: z.number().int().min(0).max(10), languages: z.array(z.enum(["en", "ur", "roman_ur", "hi", "ar"])).min(1), categories: z.array(z.string().max(40)),
-    durations: z.array(z.number().int()).min(1), auto_generate_drafts: z.boolean(), require_approval: z.boolean(), auto_publish: z.boolean() }),
+    durations: z.array(z.number().int()).min(1), market_analysis_drafts:z.boolean().default(false),broker_article_drafts:z.boolean().default(false), auto_generate_drafts: z.boolean(), require_approval: z.boolean(), auto_publish: z.boolean() }),
   "notifications.config": z.object({ email_provider: z.string().max(40), push_provider: z.string().max(40), dedupe_minutes: z.number().int().min(0).max(1440) }),
   "storage.uploads": z.object({ max_upload_mb: z.number().min(1).max(50), allowed_types: z.array(z.string().max(60)) }),
 };
