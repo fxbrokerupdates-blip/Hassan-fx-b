@@ -8,7 +8,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
 | 3 | Live Financial Data | 8 | 1 | In progress |
 | 4 | News & AI Automation | 8 | 0 | In progress |
-| 5 | Trader Workspace | 7 | 5 | In progress |
+| 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 0 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 1 | In progress |
 | 8 | Admin & Super Admin | 8 | 0 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **15** | |
+| **Total** | | **82** | **16** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -309,7 +309,7 @@ Functional job [143210355259](https://github.com/fxbrokerupdates-blip/Hassan-fx-
 | 5.2 | Trading journal | Complete | Real member records open trade, closes with manually entered USD net P/L 20, overview reflects result, second account cannot read journal (browser and authenticated database role checks). Isolated production-mode stack. |
 | 5.3 | Position-size calculator | Complete | Exact decimal risk sizing, EURUSD $1000 at 1% and 50 pips gives 0.02 lot; short, JPY, gold, minimum lot, just-below-boundary and invalid values covered by seven unit cases; actual public UI valid/invalid/recovery passed prior unchanged module acceptance. |
 | 5.4 | Pip, profit, margin and risk calculators | Complete | Independent numerical unit expectations for EURUSD, GBPUSD short, converted JPY and gold with explicit contract/pip/leverage/account conversion, margin and P/L; prior calculator browser acceptance and latest exact unit step pass. Linear contract scope, not broker-specific margin schedules. |
-| 5.5 | Personalized trader dashboard | Open | Explicit preference-filtered news and followed-broker panel implemented; focused populated acceptance result not yet inspected. |
+| 5.5 | Personalized trader dashboard | Complete | Exact 11649e7 focused browser acceptance passed: saved gold market preference changes actual desktop personalized news, excludes forex fixture. Member dashboard renders actual personalized feed and own watchlist, previous exact functional journal/plan/follow evidence retained. |
 | 5.6 | Favorite brokers and saved articles | Complete | Actual article save, populated saved view, collection assignment/filter/deletion preserving item, removal and broker follow all pass exact functional job. Prior accepted 2.7 and unchanged f70dc1a component tests verify follow eligibility/CSRF/idempotence/notify/unfollow and ownership. |
 | 5.7 | Price and economic-event alerts | Open | Level tracking only; no background live alert delivery certified. |
 
@@ -333,3 +333,10 @@ No production DB writes, billing changes, production merge/promotion or active r
 ## Phase 7 — independent profile/preference acceptance
 
 **7.5 Complete — profile and notification preferences.** Exact 11649e7 functional job 143210355259 in run 46807872819 verifies actual profile edit (Alice M. persisted), market preference save (gold in authenticated user's preferences), notification preference save (new_prompt false), actual in-app read and mark-all-read, with no client runtime errors. Earlier populated-member settings acceptance passed. Profile and settings actions/UI unchanged between f70dc1a and 11649e7; previous desktop sweep succeeded and exact preview READY. Accept existing profile/preferences scope only, not avatar storage delivery, password recovery, external email confirmation, MFA or full account-security acceptance. Those separate requirements remain open. Newly accepted IDs across this batch: 5.1,5.2,5.3,5.4,5.6,7.5. Overall 15/82, remaining 67; 5.5 is still open pending focused evidence. Release-wide regression remains mandatory and current focused group failed; do not promote. This tracker-only documentation update is outside the mandatory workflow's push path filters and does not cancel the active desktop job.
+
+
+## Terminal run 46807872819 — independent 5.5 closure and IB correction
+
+Exact 11649e7 functional 55/55, desktop 78/78 unit, lint/typecheck/build, official RSS, guest and authenticated sweeps and calculator component acceptance passed. Full desktop job 143210355583 failed due to **only the independent IB lifecycle group**; log records PASS IB programs comparison with two actual isolated rows, PASS pending profile private and member moderation denied, PASS real GoTrue recovery token/reset/new-password login, PASS old password rejected, PASS saved market preference actually changes desktop personalized news. Close 5.5 on that genuine focused browser acceptance and exact verified preview. **Phase 5 6/7, total 16/82, remaining 66.** All original first six trader checkpoints accepted; 5.7 remains open. Recovery token flow accepted in isolation, but actual external email delivery and recovery security acceptance remain open separately. No claim of fully green release regression.
+
+IB failure root cause reproduced locally in Chromium with the exact implicit wrapping label and fixture options: Playwright get_by_label('Program', exact=True) matched zero, partial label matched one, role combobox exact name matched one. Separating label with htmlFor and select id produced one exact label match and successful selection of fixture value. Changed actual markup, kept exact locator, added positive option/count/value assertions. No timeout increase, no removed security check. Full IB lifecycle acceptance still required. Terminal previous job permits normal branch integration without cancellation. No production data/billing changes.

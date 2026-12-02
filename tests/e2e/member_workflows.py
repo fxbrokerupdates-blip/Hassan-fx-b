@@ -60,7 +60,11 @@ def run_ib(browser):
         assert p.request.get(BASE+"/admin/ib").status==404
         ok("IB pending profile not publicly visible; ordinary member cannot moderate")
         request=p.get_by_role("region",name="Partnership enquiry")
-        request.get_by_label("Program",exact=True).select_option(program)
+        field=request.get_by_label("Program",exact=True)
+        expect(field).to_have_count(1)
+        expect(field.locator("option",has_text="IB Workflow Fixture")).to_have_count(1)
+        field.select_option(program)
+        expect(field).to_have_value(program)
         request.get_by_label("Message").fill("Private fixture partnership enquiry")
         request.get_by_role("button",name="Submit private enquiry").click()
         expect(p.get_by_role("status")).to_contain_text("Private request submitted")
