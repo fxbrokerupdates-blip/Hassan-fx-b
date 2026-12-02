@@ -44,6 +44,13 @@ begin
   if has_function_privilege('anon',sig,'EXECUTE') or has_function_privilege('authenticated',sig,'EXECUTE') or not has_function_privilege('service_role',sig,'EXECUTE') then raise exception 'Private service RPC grants invalid: %',sig;end if;
  end loop;
  if has_function_privilege('anon','public.replace_member_roles(uuid,text[])','EXECUTE') then raise exception 'Anonymous role replacement exposed';end if;
+ foreach t in array array['banner_prompts_preview','video_scripts_preview','macro_latest'] loop
+  if not exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname=t and c.reloptions @> array['security_invoker=true']) then raise exception 'Non-invoker exposed view: %',t;end if;
+ end loop;
+ foreach t in array array['community_posts','community_comments'] loop
+  if has_column_privilege('anon','public.'||t,'user_id','SELECT') then raise exception 'Anonymous private community ID grant';end if;
+ end loop;
+ if has_table_privilege('anon','public.community_post_reports','SELECT') then raise exception 'Anonymous report grant';end if;
 end;
 $audit$;
 -- Direct SQL parity checks use the same cases as the TypeScript offer policy.
