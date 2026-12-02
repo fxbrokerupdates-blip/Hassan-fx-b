@@ -153,6 +153,11 @@ jobs:
         run: |
           # Only disposable loopback logs, no environment dump, cookies or auth logs.
           tail -n 80 "$RUNNER_TEMP/fx-next.log" | sed -E 's/(eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)/[REDACTED JWT]/g'
+      - name: Scheduled broker news alerts acceptance (isolated, no external delivery)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/broker_news_alert_acceptance.py
       - name: Generate full 1440px desktop review sheets
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.authenticated.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
