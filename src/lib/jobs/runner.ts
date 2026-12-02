@@ -56,8 +56,11 @@ const handlers: Record<string, Handler> = {
     const db = createSupabaseAdmin()!;
     const { data: s } = await db.from("website_settings").select("value").eq("key", "analytics.tracking").maybeSingle();
     const days = Number((s?.value as { retention_days?: number })?.retention_days ?? 90);
-    const { data } = await db.rpc("purge_analytics", { p_event_days: days });
-    return { retention_days: days, ...(data as object) };
+    const {data,error}=await db.rpc("purge_analytics",{p_event_days:days});
+    if(error)throw new Error("Analytics retention cleanup failed");
+    const {error:quotaError}=await db.from("ai_attempt_reservations").delete().lt("created_at",new Date(Date.now()-40*86400_000).toISOString());
+    if(quotaError)throw new Error("AI attempt retention cleanup failed");
+    return {retention_days:days,...(data as object)};
   },
   async daily_content(trigger) {
     return runDailyAutomation(trigger === "manual");

@@ -95,7 +95,7 @@ export async function generateContent(params: {
     if (!isProviderConfigured(provider)) continue;
     const started = Date.now();
     try {
-      const res = await callProvider(provider, { system, user, model, temperature: Number(settings.temperature), maxTokens: settings.max_output_tokens, timeoutMs: settings.timeout_ms });
+      const res = await callProvider(provider, { system, user, model, temperature: Number(settings.temperature), maxTokens: settings.max_output_tokens, timeoutMs: settings.timeout_ms },{userId:params.userId,enforceUserLimit:!params.isAdminStudio});
       const cost = ((res.inputTokens ?? 0) * Number(settings.cost_input_per_million) + (res.outputTokens ?? 0) * Number(settings.cost_output_per_million)) / 1_000_000;
       const label = CONTENT_TYPES.find((c) => c.value === params.options.content_type)?.label ?? params.options.content_type;
       const { data: gen, error } = await admin.from("ai_generations").insert({

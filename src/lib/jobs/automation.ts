@@ -1,7 +1,7 @@
 import "server-only";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { getAiSettings } from "@/lib/ai/service";
-import { callProvider, isProviderConfigured } from "@/lib/ai/providers";
+import { callProvider, isProviderConfigured,ProviderError } from "@/lib/ai/providers";
 import { buildSystemPrompt, buildUserPrompt } from "@/lib/ai/prompt-builder";
 import { truncate } from "@/lib/utils";
 
@@ -55,10 +55,6 @@ export async function runDailyAutomation(force = false): Promise<Record<string, 
   const langs = cfg.languages?.length ? cfg.languages : ["en"];
   let prompts = 0, scripts = 0;
   const call = async (contentType: string, a: (typeof items)[number], extra: Record<string, unknown>) => {
-    const now=new Date();const day=now.toISOString().slice(0,10);const month=day.slice(0,7)+"-01";
-    const [daily,monthly]=await Promise.all([db.from("ai_usage_logs").select("id",{count:"exact",head:true}).gte("created_at",day+"T00:00:00Z"),db.from("ai_usage_logs").select("id",{count:"exact",head:true}).gte("created_at",month+"T00:00:00Z")]);
-    if(daily.error||monthly.error||daily.count===null||monthly.count===null)throw new Error("AI automation quota unavailable");
-    if(daily.count>=ai.global_daily_limit||monthly.count>=ai.global_monthly_limit)throw new Error("AI automation quota exhausted");
     const started = Date.now();
     const user = buildUserPrompt({ content_type: contentType, tone: "Professional", include_cta: true, include_hashtags: false, ...extra },
       { kind: "article", title: a.title, body: [a.summary, a.content].filter(Boolean).join("\n\n"), source_name: a.source_name, source_url: a.original_url, published_at: a.published_at });
@@ -67,6 +63,7 @@ export async function runDailyAutomation(force = false): Promise<Record<string, 
       await db.from("ai_usage_logs").insert({ feature: "automation", provider: ai.active_provider, model: ai.model, status: "success", input_tokens: r.inputTokens ?? null, output_tokens: r.outputTokens ?? null, latency_ms: Date.now() - started });
       return r.text.trim();
     } catch (e) {
+      if(e instanceof ProviderError&&e.code==="rate_limited")throw new Error("AI automation attempt limit reached");
       await db.from("ai_usage_logs").insert({ feature: "automation", provider: ai.active_provider, model: ai.model, status: "failed", error_code: String(e).slice(0, 200), latency_ms: Date.now() - started });
       return null;
     }

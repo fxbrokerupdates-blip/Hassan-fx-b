@@ -35,7 +35,7 @@ export async function suggestNewsClassificationAction(id:string):Promise<{sugges
  const started=Date.now();
  try{
   const prompt=classificationPrompt(article.title,article.summary??"");
-  const result=await callProvider("gemini",{...prompt,model:ai.model,temperature:0,maxTokens:256,timeoutMs:Math.min(ai.timeout_ms,15000)});
+  const result=await callProvider("gemini",{...prompt,model:ai.model,temperature:0,maxTokens:256,timeoutMs:Math.min(ai.timeout_ms,15000)},{userId:viewer.id,enforceUserLimit:true});
   const suggestion=parseNewsSuggestion(result.text.trim());
   const {error:logError}=await db.from("ai_usage_logs").insert({user_id:viewer.id,feature:"news_classification",provider:"gemini",model:ai.model,status:suggestion?"success":"failed",error_code:suggestion?null:"invalid_classification",input_tokens:result.inputTokens??null,output_tokens:result.outputTokens??null,latency_ms:Date.now()-started});
   if(logError)return {error:"AI result could not be logged"};
