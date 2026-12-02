@@ -7,7 +7,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 1 | Premium Desktop UI | 7 | 5 | In progress |
 | 2 | Broker Directory & Safety | 7 | 3 | In progress |
 | 3 | Live Financial Data | 8 | 1 | In progress |
-| 4 | News & AI Automation | 8 | 1 | In progress |
+| 4 | News & AI Automation | 8 | 2 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 3 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 4 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 0 | In progress |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **34** | |
+| **Total** | | **82** | **35** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -452,3 +452,8 @@ Added mandatory desktop-job isolated PostgreSQL custom archive, local SHA256 ver
 ## Run 46814814695 terminal independent closures
 
 Exact e5737ebfc0f938d7466cb85fb4595af2a262a912 functional job 143233697784 SUCCESS; desktop job 143233698205 FAILED only focused admin broker creation redirect. Exact preview dpl_VZCuSyLV1oDvd8qe9SyNKLvEurHe READY target null. All other desktop steps including component/CMS and SEO passed. Close **8.4 user/IB management** from real admin member limit, feature disable/re-enable, private note, earlier suspend/login denial and IB approval/removal/enquiry lifecycle; **8.6 roles/permissions** from actual Super Admin assignment/revocation, editor route authorization, denied unrelated modules, direct escalation and self-removal rejection. Close **10.1 technical SEO** from exact repeated actual SEO route acceptance (valid public XML, canonical, robots, auth noindex/nofollow, internal routes/browser sweeps and metadata). External Search Console and GA not included; performance remains separate. Overall **34/82**, remaining 48. Broker creation timeout root cause not yet proven: no earlier form-error diagnostic. Explicitly fill slug and status, assert native form validity, inspect actual form errors on failure; retain persisted row and guest visibility/archive assertions. Found independent broker slug maximum mismatch (80 DB vs 150 generated); correct and add form unit tests. New focused job failure acceptance intentionally rejects loopback source before networking and verifies source run/error/backoff, failed scheduler status and visible admin monitoring. No production changes. New runtime candidate requires actual acceptance.
+
+
+## 4.7 — verified source provenance
+
+Read-only live inspection 2026-12-02: all 74 source-linked article rows have matching source name, original publication timestamp, original URL, matching configured source host after www normalization, no future timestamp and no unpermitted source. Exact official worker tests in runs 46811860631 and 46814814695 verify permitted source, foreign host/date/unsafe XML rejection and pending editorial review; regulatory notice/disabled-source component tests passed. Exact e5737eb preview READY. Close 4.7 existing source verification/provenance workflow, not universal legal/licence verification or all feed availability. RBA remains blocked by 403, BLS disabled. **Overall 35/82, remaining 47.** Documentation-only update does not disturb active run 46816004720.
