@@ -38,8 +38,10 @@ with sync_playwright() as p:
     page.goto(BASE+"/brokers/desktop-profile-fixture")
     expect(page.locator("link[rel=canonical]")).to_have_attribute("href",BASE+"/brokers/desktop-profile-fixture")
     assert "Desktop Profile Fixture" in page.title()
-    page.goto(BASE+"/login")
-    expect(page.locator("meta[name=robots]")).to_have_attribute("content","noindex, nofollow")
+    expect(page.locator("meta[name=description]")).to_have_attribute("content","Research Desktop Profile Fixture: broker profile, recorded source checks, news and available reviews.")
+    for route in ("/login","/signup","/signup/success","/verify-email","/forgot-password","/reset-password","/login/mfa"):
+        page.goto(BASE+route)
+        expect(page.locator("meta[name=robots]")).to_have_attribute("content","noindex, nofollow")
     robots=ctx.request.get(BASE+"/robots.txt").text()
     assert "Disallow: /admin" in robots and "Disallow: /dashboard" in robots
     assert "Sitemap: "+BASE+"/sitemap.xml" in robots

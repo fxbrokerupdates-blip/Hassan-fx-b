@@ -166,6 +166,7 @@ def run_access(browser):
         p.goto(BASE+"/free-tools/banner-prompts")
         expect(p.get_by_role("button",name="Copy Prompt")).to_have_count(0)
         assert member.request.get(BASE+"/api/ai/sources").status==403
+        assert member.request.get(BASE+"/api/ai/sources?admin_studio=1").status==403
         assert member.request.post(BASE+"/api/saved",headers={"Origin":BASE},data={"content_type":"article","content_id":article}).status==403
         assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
         p.goto(BASE+"/dashboard")
@@ -175,6 +176,8 @@ def run_access(browser):
         # positive owner identity and fail-closed data policies without service-role reads.
         rows=sql(f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','{uid}',true); select count(*) from banner_prompts where access_level='members'; select public.member_feature_allowed('saved_content'); rollback;").splitlines()
         assert rows==[uid,"0","f"],"Disabled member received full creator rows or enabled feature"
+        sql(f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','{uid}',true); do $ begin insert into saved_content(user_id,content_type,content_id,title) values ('{uid}','article','{article}','Denied fixture'); raise exception 'Disabled save unexpectedly accepted'; exception when insufficient_privilege then null; end $; rollback;")
+        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
         ok("guest/member permissions and disabled feature routes, source picker, saved mutation and public preview")
     finally:
         sql(f"delete from user_feature_access where user_id='{uid}' and feature_key in ('banner_prompts','video_scripts','ai_studio','saved_content','notifications')")

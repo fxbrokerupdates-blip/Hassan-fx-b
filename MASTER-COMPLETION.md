@@ -13,11 +13,11 @@ Updated 2026-12-02. Completion requires implementation, actual acceptance eviden
 | 7 | User Accounts & Member Dashboard | 6 | 3 | In progress |
 | 8 | Admin & Super Admin | 8 | 3 | In progress |
 | 9 | Notifications | 4 | 1 | In progress |
-| 10 | SEO & Website Growth | 6 | 0 | In progress |
+| 10 | SEO & Website Growth | 6 | 1 | In progress |
 | 11 | Security & Performance | 6 | 0 | Not started in this program |
 | 12 | Premium Mobile UI | 5 | 0 | Not started in this program |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **25** | |
+| **Total** | | **82** | **26** | |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -376,7 +376,7 @@ Actual defects corrected: static sitemap fabricated current last-modified values
 | 7.5 | Profile and notification preferences | Complete | Prior evidence reconfirmed. |
 | 7.6 | Public vs login-required permissions | Open | Guest/member/admin route tests pass; existing per-user feature-access enforcement needs further correction and focused tests. |
 | 8.1 | Complete admin dashboard | Complete | Actual admin overview, all 44 admin pages, five-width admin sweep, navigation/search and real live visitor/ranking widgets, user timeline and CSV export. Dashboard scope only; individual admin modules have separate gates. |
-| 8.3 | News/article management | Complete | Real CMS create/publish, tag sync, public article, audit entry, pending review approval, future scheduling hidden from guest and actual due cron publish. Earlier edit and component checks passed; release-wide news automation and external sources separately tracked. |
+| 8.3 | News/article management | Complete | Real CMS create/publish, tag sync, public article, audit entry, future scheduling hidden from guest and actual due cron publish; release-wide news automation and external sources separately tracked. |
 
 **Newly accepted 6.1, 6.3, 7.3, 7.4, 8.1, 8.3. Overall 24/82; remaining 58.** Original IDs preserved. No closure for live alerts, external broker contact, verification of IB identity, Google, email inbox delivery or incomplete permissions. SEO candidate remains unaccepted pending mandatory CI and preview. Prior code unchanged except IB accessible field correction and staged SEO changes. Integrate successor after prior run terminal; do not cancel a live run.
 
@@ -403,3 +403,8 @@ Read-only database inspection on 2026-12-02 confirms eight active program rows f
 | XM affiliate | Varies | [Official partner payment plans](https://partners.xm.com/paymentplans) describes several commission models, subject to availability. |
 
 Seven exact pages retrieved; one exact Exness URL corroborated by indexed official excerpt and independent official affiliate page rather than a successful fresh direct fetch. This accepts the source-backed existing program catalog, **not** all current contractual rates, individual eligibility, guaranteed earnings or external application delivery. Existing ab50078 mandatory browser acceptance verified populated public IB listing/compare against real isolated DB rows and member request lifecycle. Exact non-production ab50078 preview READY. Close 6.2 for the original broker partnership programs requirement. 6.4 external application/contact and 6.5 verified directory remain partial. **Phase 6 3/5; overall 25/82, remaining 57.** No runtime change, no production release. Latest SEO acceptance is separate and currently not fully green.
+
+
+## 10.3 dynamic sitemap acceptance and exact SEO regression correction
+
+Exact a5ca629 run [46810382158](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/46810382158): functional job 143218804880 SUCCESS 55/55; desktop job 143218805138 passed 83/83 units, lint, typecheck, build, RSS, guest/auth sweeps, member/IB/recovery and desktop components. Independent focused SEO step explicitly passed actual HTTP standard/news XML inclusion, old news exclusion, draft/noindex/sample/canonical/future exclusion, correct escaped title and current broker profile inclusion. Exact preview dpl_7BQy3ctajXkifM9jPuwsvFo7hWkG READY target null. Close **10.3 dynamic sitemap** for existing current catalog; larger-scale pagination remains a future capacity concern. Overall 26/82, remaining 56. Metadata assertions before the failure also passed, but broader technical SEO remains open. Only desktop failed step: login meta robots actual "noindex" vs required "noindex, nofollow". Four auth page-level overrides replaced parent metadata; fix all four, retain exact assertion and extend it to all auth routes. Additional independent actual analytics KPI vs persisted rollup and filtered audit log acceptance added for 8.8; no closure yet. Staff-only studio source-picker mode now uses explicit server permission, not a member flag override; test ordinary member denied admin mode. Feature policy helper uses invoker and anonymous short circuit, and new direct insert-denial test preserves existing ownership constraints. No production migration or paid/external API call. Integrate after terminal predecessor, no active cancellation.
