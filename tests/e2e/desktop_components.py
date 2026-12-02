@@ -508,17 +508,34 @@ with sync_playwright() as p:
         # Isolated offer fixtures exercise real public eligibility, not actual broker promotions.
         sql("insert into broker_promotions(broker_id,title,terms_url,source_url,starts_at,ends_at,is_verified,status,legal_entity,eligible_regions,public_listing_permitted,checked_at) select id,'Phase2 fixture valid offer','https://www.fca.org.uk/fixture-terms','https://www.fca.org.uk/fixture-offer',now()-interval '1 day',now()+interval '1 day',true,'active','Fixture offering entity','Fixture jurisdiction only',true,now()-interval '1 hour' from brokers where slug='phase2-fixture-01';")
         sql("insert into broker_promotions(broker_id,title,terms_url,source_url,starts_at,ends_at,is_verified,status,legal_entity,eligible_regions,public_listing_permitted,checked_at) select id,'Phase2 fixture '||label,'https://www.fca.org.uk/fixture-terms',source,now()-interval '2 days',now()+expiry,verified,'active','Fixture offering entity','Fixture jurisdiction only',allowed,now()-interval '1 hour' from brokers cross join (values ('expired','https://www.fca.org.uk/fixture-offer',interval '-1 day',true,true),('placeholder','https://example.com/offer',interval '1 day',true,true),('unverified','https://www.fca.org.uk/fixture-offer',interval '1 day',false,true),('restricted','https://www.fca.org.uk/fixture-offer',interval '1 day',true,false)) v(label,source,expiry,verified,allowed) where slug='phase2-fixture-01';")
+        # Database and REST must apply the same evidence rules as the public page.
+        sql("""insert into broker_promotions(broker_id,title,terms_url,source_url,starts_at,ends_at,is_verified,status,legal_entity,eligible_regions,public_listing_permitted,checked_at)
+        select id,'Phase2 fixture '||v.label,v.terms,v.source,now()-interval '1 day',now()+interval '1 day',true,'active',v.entity,'Fixture jurisdiction only',true,now()-interval '1 hour'
+        from brokers cross join (values
+          ('invalid-terms','http://www.fca.org.uk/terms','https://www.fca.org.uk/offer','Fixture entity'),
+          ('credentials','https://www.fca.org.uk/terms','https://user@www.fca.org.uk/offer','Fixture entity'),
+          ('numeric-host','https://www.fca.org.uk/terms','https://127.0.0.1/offer','Fixture entity'),
+          ('missing-source','https://www.fca.org.uk/terms',null,'Fixture entity'),
+          ('incomplete','https://www.fca.org.uk/terms','https://www.fca.org.uk/offer',null)
+        ) v(label,terms,source,entity) where slug='phase2-fixture-01';""")
+        offer_endpoint="/rest/v1/broker_promotions?select=title&title=like.Phase2%20fixture*&order=title"
+        for token in (None,local_token("desktop-member@test.local")[0]):
+            status,rows=local_rest(offer_endpoint,token)
+            assert status==200 and [r["title"] for r in rows]==["Phase2 fixture valid offer"], "Public offer REST eligibility mismatch"
+        staff_token,_=local_token("desktop-admin@test.local")
+        status,rows=local_rest(offer_endpoint,staff_token)
+        assert status==200 and len(rows)==10,"Staff offer management access not preserved"
         sql("""begin;set local role anon;
         do $offer_scope$ begin
+         if (select count(*) from broker_promotions where title like 'Phase2 fixture %')<>1 then raise exception 'Public offer evidence policy mismatch';end if;
          if not exists(select 1 from broker_promotions where title='Phase2 fixture valid offer') then raise exception 'Eligible public offer unavailable';end if;
-         if exists(select 1 from broker_promotions where title='Phase2 fixture restricted') then raise exception 'Restricted offer exposed via database';end if;
         end; $offer_scope$;rollback;""")
         for route in ("/broker-promotions?q=Phase2%20fixture","/brokers/phase2-fixture-01"):
             g.goto(BASE+route)
             expect(g.get_by_text("Phase2 fixture valid offer",exact=True)).to_be_visible()
             expect(g.get_by_text("Fixture offering entity",exact=False)).to_be_visible()
             expect(g.get_by_text("Fixture jurisdiction only",exact=False)).to_be_visible()
-            for label in ("expired","placeholder","unverified","restricted"):
+            for label in ("expired","placeholder","unverified","restricted","invalid-terms","credentials","numeric-host","missing-source","incomplete"):
                 expect(g.get_by_text("Phase2 fixture "+label,exact=True)).to_have_count(0)
         g.goto(BASE+"/brokers/phase2-fixture-02")
         expect(g.locator("#broker-regulation")).to_contain_text("Fixture legal entity")
