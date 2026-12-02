@@ -111,10 +111,11 @@ export async function deleteResourcesAction(key: string, ids: string[]): Promise
   const pk = PK[resource.table] ?? "id";
   const { error, count } = await supabase.from(resource.table).delete({ count: "exact" }).in(pk, ids);
   if (error) return { error: friendly(error) };
-  await audit("delete", resource.table, ids.length === 1 ? ids[0] : null, { count: count ?? ids.length, ids: ids.slice(0, 20) });
+  if(!count)return {error:"No records were deleted."};
+  await audit("delete", resource.table, ids.length === 1 ? ids[0] : null, { count, ids: ids.slice(0, 20) });
   revalidatePath(`/admin/r/${key}`);
   revalidatePath("/", "layout");
-  return { ok: true, message: `Deleted ${count ?? ids.length} record(s).` };
+  return { ok: true, message: `Deleted ${count} record(s).` };
 }
 
 export async function bulkStatusAction(key: string, ids: string[], value: string): Promise<SaveState> {
@@ -127,8 +128,9 @@ export async function bulkStatusAction(key: string, ids: string[], value: string
   const pk = PK[resource.table] ?? "id";
   const { error, count } = await supabase.from(resource.table).update({ [resource.bulkStatus.field]: value }, { count: "exact" }).in(pk, ids);
   if (error) return { error: friendly(error) };
-  await audit(`bulk_${resource.bulkStatus.field}`, resource.table, null, { value, count: count ?? ids.length, ids: ids.slice(0, 20) });
+  if(!count)return {error:"No records were updated."};
+  await audit(`bulk_${resource.bulkStatus.field}`, resource.table, null, { value, count, ids: ids.slice(0, 20) });
   revalidatePath(`/admin/r/${key}`);
   revalidatePath("/", "layout");
-  return { ok: true, message: `Updated ${count ?? ids.length} record(s).` };
+  return { ok: true, message: `Updated ${count} record(s).` };
 }

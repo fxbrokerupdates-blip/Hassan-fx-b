@@ -2,6 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { serverEnv } from "@/lib/server-env";
+import {env} from "@/lib/env";
 
 const memory = new Map<string, { reset: number; hits: number }>();
 
@@ -14,8 +15,9 @@ export async function rateLimit(key: string, windowSeconds: number, max: number)
   const admin = createSupabaseAdmin();
   if (admin) {
     const { data, error } = await admin.rpc("rate_limit_hit", { p_key: key, p_window_seconds: windowSeconds, p_max: max });
-    if (!error) return Boolean(data);
-  }
+    if(!error)return Boolean(data);
+    if(env.appEnv==="production")return false;
+  }else if(env.appEnv==="production")return false;
   const now = Date.now();
   const entry = memory.get(key);
   if (!entry || entry.reset < now) {

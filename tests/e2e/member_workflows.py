@@ -182,6 +182,67 @@ def run_access(browser):
     finally:
         sql(f"delete from user_feature_access where user_id='{uid}' and feature_key in ('banner_prompts','video_scripts','ai_studio','saved_content','notifications')")
         member.close();guest.close()
+def run_admin_operations(browser):
+    admin=browser.new_context(storage_state=os.environ["FX_DESKTOP_ADMIN_STATE"],viewport={"width":1440,"height":900})
+    member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"],viewport={"width":1440,"height":900})
+    guest=browser.new_context()
+    a,p=admin.new_page(),member.new_page()
+    uid=sql("select id from profiles where email='desktop-member@test.local'")
+    aid=sql("select id from profiles where email='desktop-admin@test.local'")
+    try:
+        a.goto(BASE+"/admin/users/"+uid);consent(a)
+        a.get_by_label("Editor",exact=True).check()
+        a.once("dialog",lambda d:d.accept())
+        a.get_by_role("button",name="Save roles",exact=True).click()
+        expect(a.get_by_role("status").filter(has_text="Roles updated.")).to_be_visible()
+        assert sql(f"select string_agg(role_key,',' order by role_key) from user_roles where user_id='{uid}'")=="editor,member"
+        assert member.request.get(BASE+"/admin/r/brokers").status==200
+        assert member.request.get(BASE+"/admin/users").status==404
+        assert member.request.get(BASE+"/admin/jobs").status==404
+        sql(f"begin;set local role authenticated;select set_config('request.jwt.claim.sub','{uid}',true);do $denied$ begin perform public.replace_member_roles('{uid}',array['super_admin']);raise exception 'Unauthorized role replacement succeeded';exception when insufficient_privilege then null;end; $denied$;rollback;")
+        assert sql(f"select string_agg(role_key,',' order by role_key) from user_roles where user_id='{uid}'")=="editor,member"
+        sql(f"begin;set local role authenticated;select set_config('request.jwt.claim.sub','{aid}',true);do $denied$ begin perform public.replace_member_roles('{aid}',array['member']);raise exception 'Own Super Admin removal succeeded';exception when insufficient_privilege then null;end; $denied$;rollback;")
+        a.reload()
+        a.get_by_label("Editor",exact=True).uncheck()
+        a.once("dialog",lambda d:d.accept())
+        a.get_by_role("button",name="Save roles",exact=True).click()
+        expect(a.get_by_role("status").filter(has_text="Roles updated.")).to_be_visible()
+        assert sql(f"select string_agg(role_key,',' order by role_key) from user_roles where user_id='{uid}'")=="member"
+        assert member.request.get(BASE+"/admin/r/brokers").status==404
+        ok("Super Admin role assignment/revocation, editor allowed broker scope, denied unrelated modules and direct escalation/self-removal")
+        a.get_by_label("AI limit",exact=True).fill("7")
+        a.locator("div").filter(has=a.get_by_label("AI limit",exact=True)).filter(has=a.get_by_role("button",name="Save",exact=True)).last.get_by_role("button",name="Save",exact=True).click()
+        expect(a.get_by_role("status").filter(has_text="AI limit saved.")).to_be_visible()
+        assert sql(f"select ai_daily_limit from profiles where id='{uid}'")=="7"
+        a.get_by_label("saved content",exact=True).uncheck()
+        expect(a.get_by_role("status").filter(has_text="Feature access saved.")).to_be_visible()
+        assert member.request.get(BASE+"/dashboard/saved").status==404
+        a.get_by_label("saved content",exact=True).check()
+        expect(a.get_by_role("status").filter(has_text="Feature access saved.")).to_be_visible()
+        assert member.request.get(BASE+"/dashboard/saved").status==200
+        a.get_by_label("Note",exact=True).fill("Isolated admin support note")
+        a.get_by_role("button",name="Add note",exact=True).click()
+        expect(a.get_by_text("Isolated admin support note",exact=True)).to_be_visible()
+        assert sql(f"select count(*) from admin_notes where user_id='{uid}' and note='Isolated admin support note'")=="1"
+        ok("Admin member limit, feature access and private note persisted through actual UI")
+        a.goto(BASE+"/admin/r/brokers/new")
+        a.fill("#f-name","Admin Broker Lifecycle Fixture")
+        a.fill("#f-short_description","Isolated synthetic record for administration only.")
+        a.get_by_role("button",name="Save",exact=True).click()
+        a.wait_for_url("**?saved=1")
+        bid=sql("select id from brokers where slug='admin-broker-lifecycle-fixture'")
+        assert bid
+        assert guest.request.get(BASE+"/brokers/admin-broker-lifecycle-fixture").status==200
+        a.fill("#f-short_description","Updated isolated broker fixture.")
+        a.select_option("#f-status","archived")
+        a.get_by_role("button",name="Save",exact=True).click()
+        expect(a.get_by_text("Saved.",exact=True)).to_be_visible()
+        assert sql(f"select status from brokers where id='{bid}'")=="archived"
+        assert guest.request.get(BASE+"/brokers/admin-broker-lifecycle-fixture").status==404
+        ok("Admin broker creation, editing, archive and public visibility")
+    finally:
+        sql(f"delete from user_roles where user_id='{uid}' and role_key<>'member';delete from user_feature_access where user_id='{uid}' and feature_key='saved_content';update profiles set ai_daily_limit=null where id='{uid}';delete from admin_notes where user_id='{uid}' and note='Isolated admin support note';delete from brokers where slug='admin-broker-lifecycle-fixture';")
+        admin.close();member.close();guest.close()
 def run_preferences(browser):
     member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"],viewport={"width":1440,"height":900})
     p=member.new_page();uid=sql("select id from profiles where email='desktop-member@test.local'")
@@ -207,7 +268,7 @@ def run_preferences(browser):
 with sync_playwright() as p:
     browser=p.chromium.launch()
     failures=[]
-    for name,fn in [("IB lifecycle",run_ib),("Account recovery",run_recovery),("Personalized dashboard",run_preferences),("Member feature permissions",run_access)]:
+    for name,fn in [("IB lifecycle",run_ib),("Account recovery",run_recovery),("Personalized dashboard",run_preferences),("Member feature permissions",run_access),("Admin operations and roles",run_admin_operations)]:
         try:fn(browser)
         except Exception as exc:
             # Auth tokens never printed by recovery diagnostics.

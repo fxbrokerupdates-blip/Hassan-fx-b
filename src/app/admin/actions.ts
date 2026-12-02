@@ -46,8 +46,8 @@ export async function updateJobAction(key: string, enabled: boolean, interval: n
   await assertPermission("jobs.manage");
   if (!Number.isInteger(interval) || interval < 1 || interval > 10080) return { error: "Interval must be 1–10080 minutes" };
   const supabase = await createSupabaseServer();
-  const { error } = await supabase.from("scheduled_jobs").update({ enabled, interval_minutes: interval }).eq("key", key);
-  if (error) return { error: error.message };
+  const {data,error}=await supabase.from("scheduled_jobs").update({enabled,interval_minutes:interval}).eq("key",key).select("key").maybeSingle();
+  if(error||!data)return {error:"Job was not updated."};
   await audit("update_job", "scheduled_jobs", key, { enabled, interval });
   revalidatePath("/admin/jobs");
   return { ok: true, message: "Saved." };
@@ -224,8 +224,8 @@ export async function setAiLimitAction(userId: string, limit: number | null): Pr
   await userAdmin();
   if (limit !== null && (!Number.isInteger(limit) || limit < 0 || limit > 10000)) return { error: "Limit must be 0–10000" };
   const supabase = await createSupabaseServer();
-  const { error } = await supabase.from("profiles").update({ ai_daily_limit: limit }).eq("id", userId);
-  if (error) return { error: error.message };
+  const {data,error}=await supabase.from("profiles").update({ai_daily_limit:limit}).eq("id",userId).select("id").maybeSingle();
+  if(error||!data)return {error:"Account limit was not updated."};
   await audit("set_ai_limit", "profiles", userId, { limit });
   revalidatePath(`/admin/users/${userId}`);
   return { ok: true, message: "AI limit saved." };
@@ -239,7 +239,7 @@ export async function setFeatureAccessAction(userId: string, feature: string, en
   if (error) return { error: error.message };
   await audit("set_feature_access", "user_feature_access", userId, { feature, enabled });
   revalidatePath(`/admin/users/${userId}`);
-  return { ok: true };
+  return {ok:true,message:"Feature access saved."};
 }
 
 export async function addAdminNoteAction(userId: string, _: AdminState, fd: FormData): Promise<AdminState> {
@@ -255,23 +255,14 @@ export async function addAdminNoteAction(userId: string, _: AdminState, fd: Form
 }
 
 export async function setRolesAction(userId: string, roles: string[]): Promise<AdminState> {
-  const viewer = await assertPermission("roles.manage");
-  const supabase = await createSupabaseServer();
-  const { data: valid } = await supabase.from("roles").select("key");
-  const allowed = new Set((valid ?? []).map((r) => r.key));
-  const wanted = new Set(roles.filter((r) => allowed.has(r)));
-  wanted.add("member");
-  if (userId === viewer.id && viewer.roles.includes("super_admin") && !wanted.has("super_admin")) return { error: "You cannot remove your own Super Admin role." };
-  const { data: current } = await supabase.from("user_roles").select("role_key").eq("user_id", userId);
-  const have = new Set((current ?? []).map((r) => r.role_key));
-  const add = [...wanted].filter((r) => !have.has(r));
-  const remove = [...have].filter((r) => !wanted.has(r));
-  if (add.length) { const { error } = await supabase.from("user_roles").insert(add.map((r) => ({ user_id: userId, role_key: r, assigned_by: viewer.id }))); if (error) return { error: error.message }; }
-  if (remove.length) { const { error } = await supabase.from("user_roles").delete().eq("user_id", userId).in("role_key", remove); if (error) return { error: error.message }; }
-  await audit("change_roles", "user_roles", userId, { added: add, removed: remove });
-  revalidatePath(`/admin/users/${userId}`);
-  revalidatePath("/admin/staff");
-  return { ok: true, message: "Roles updated." };
+  const viewer=await assertPermission("roles.manage");
+  if(!z.string().uuid().safeParse(userId).success||!Array.isArray(roles)||roles.length>30||roles.some(role=>typeof role!=="string"))return {error:"Invalid role selection."};
+  const db=await createSupabaseServer();
+  const {data,error}=await db.rpc("replace_member_roles",{p_user:userId,p_roles:roles});
+  if(error)return {error:error.code==="42501"?"Role change not permitted.":error.message};
+  await audit("change_roles","user_roles",userId,{changed_roles:data,actor:viewer.id});
+  revalidatePath("/admin/users/"+userId);revalidatePath("/admin/staff");
+  return {ok:true,message:"Roles updated."};
 }
 
 export async function deleteUserAccountAction(userId: string, confirmEmail: string): Promise<AdminState> {
