@@ -1,7 +1,7 @@
 -- Candidate migration, not applied to production. Keep staff management and public previews.
 begin;
 create or replace function public.member_feature_allowed(p_key text)
-returns boolean language sql stable security definer set search_path=''
+returns boolean language sql stable security invoker set search_path=''
 as $$
   select p_key in ('banner_prompts','video_scripts','ai_studio','saved_content','notifications')
     and coalesce((select f.enabled from public.feature_flags f where f.key=p_key),true)

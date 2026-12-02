@@ -168,6 +168,13 @@ def run_access(browser):
         assert member.request.get(BASE+"/api/ai/sources").status==403
         assert member.request.post(BASE+"/api/saved",headers={"Origin":BASE},data={"content_type":"article","content_id":article}).status==403
         assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
+        p.goto(BASE+"/dashboard")
+        for route in ("saved","notifications"):
+            expect(p.locator(f".fx-terminal-top-links a[href='/dashboard/{route}']")).to_have_count(0)
+        # Direct authenticated PostgreSQL role, separate from application routes. Verify
+        # positive owner identity and fail-closed data policies without service-role reads.
+        rows=sql(f"begin; set local role authenticated; select set_config('request.jwt.claim.sub','{uid}',true); select count(*) from banner_prompts where access_level='members'; select public.member_feature_allowed('saved_content'); rollback;").splitlines()
+        assert rows==[uid,"0","f"],"Disabled member received full creator rows or enabled feature"
         ok("guest/member permissions and disabled feature routes, source picker, saved mutation and public preview")
     finally:
         sql(f"delete from user_feature_access where user_id='{uid}' and feature_key in ('banner_prompts','video_scripts','ai_studio','saved_content','notifications')")

@@ -47,8 +47,8 @@ function Nav({ items, onNavigate }: { items: ShellItem[]; onNavigate?: () => voi
   );
 }
 
-export function Shell({ items, desktopItems, unread=0, bottom, title, user, children, variant = "member", topLinks }: {
-  items: ShellItem[]; desktopItems?:ShellItem[]; unread?:number; bottom?: ShellItem[]; title: string; user: { name: string; email: string; isStaff: boolean };
+export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNotifications=true,bottom, title, user, children, variant = "member", topLinks }: {
+  items: ShellItem[]; desktopItems?:ShellItem[]; unread?:number;allowSaved?:boolean;allowNotifications?:boolean; bottom?: ShellItem[]; title: string; user: { name: string; email: string; isStaff: boolean };
   children: React.ReactNode; variant?: "member" | "admin"; topLinks?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -86,7 +86,7 @@ export function Shell({ items, desktopItems, unread=0, bottom, title, user, chil
       <div className="min-w-0">
         <header className="fx-terminal-topbar sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-white/10 bg-navy-900/95 px-4 backdrop-blur lg:px-8">
           <button className="lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu className="size-6" /></button>
-          <h1 className="fx-terminal-top-title truncate font-display text-lg font-bold">{title}</h1><form action="/search" className="fx-terminal-global-search" role="search"><Search size={17}/><input name="q" maxLength={120} aria-label="Search website" placeholder="Search brokers, news, markets, tools…"/><button type="submit">Search</button></form><div className="fx-terminal-top-links"><Link href="/dashboard/saved" aria-label="Saved content"><Bookmark size={19}/></Link><Link href="/dashboard/notifications" aria-label="Notifications"><Bell size={19}/>{unread>0&&<span>{Math.min(unread,99)}</span>}</Link></div>
+          <h1 className="fx-terminal-top-title truncate font-display text-lg font-bold">{title}</h1><form action="/search" className="fx-terminal-global-search" role="search"><Search size={17}/><input name="q" maxLength={120} aria-label="Search website" placeholder="Search brokers, news, markets, tools…"/><button type="submit">Search</button></form><div className="fx-terminal-top-links">{allowSaved&&<Link href="/dashboard/saved" aria-label="Saved content"><Bookmark size={19}/></Link>}{allowNotifications&&<Link href="/dashboard/notifications" aria-label="Notifications"><Bell size={19}/>{unread>0&&<span>{Math.min(unread,99)}</span>}</Link>}</div>
           <div className="ml-auto flex items-center gap-3">
             {topLinks}
             <Link href="/" className="hidden text-sm text-white/70 hover:text-gold-400 sm:inline">View website</Link>
