@@ -1,9 +1,9 @@
 import {describe,it,expect} from "vitest";
 import {ENTITY_EVIDENCE,entityEvidenceFor} from "../../src/lib/data/broker-entity-evidence";
 describe("entity-specific public register evidence",()=>{
- it("keeps four different exact legal entities and licence references",()=>{
-  expect(ENTITY_EVIDENCE).toHaveLength(4);
-  expect(new Set(ENTITY_EVIDENCE.map(e=>e.licence)).size).toBe(4);
+ it("keeps seven different exact legal entities and licence references",()=>{
+  expect(ENTITY_EVIDENCE).toHaveLength(7);
+  expect(new Set(ENTITY_EVIDENCE.map(e=>e.licence)).size).toBe(7);
   for(const row of ENTITY_EVIDENCE){
    expect(new URL(row.register).hostname).toBe("www.cysec.gov.cy");
    expect(new URL(row.disclosureUrl).protocol).toBe("https:");
