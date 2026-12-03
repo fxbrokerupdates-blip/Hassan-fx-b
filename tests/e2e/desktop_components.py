@@ -84,8 +84,8 @@ def verify_card(page,path,expected):
         expect(card).to_have_attribute("target","_blank")
         assert "noopener" in card.get_attribute("rel")
     if len(expected["cards"])==3:
-        assert strip.locator(".fx-partner-card").nth(1).evaluate("el=>el.classList.contains('fx-partner-feature')")
-    passed(path+" CMS partner links, safe external targets and central Dott Plus positioning")
+        assert strip.locator(".fx-partner-card").nth(0 if path=="/" else 1).evaluate("el=>el.classList.contains('fx-partner-feature')")
+    passed(path+" CMS partner links, safe external targets and owner-approved Dott Plus positioning")
 def contrast(page,selector):
     return page.locator(selector).evaluate("""el=>{
       const s=getComputedStyle(el),ctx=document.createElement('canvas').getContext('2d');
@@ -177,7 +177,7 @@ with sync_playwright() as p:
         g.keyboard.press("Escape")
         expect(broker_menu).to_be_focused()
         expect(landing_nav.get_by_role("link",name="All Broker News",exact=True)).not_to_be_visible()
-        g.goto(BASE+"/brokers")
+        g.goto(BASE+"/compare-brokers")
         nav=g.locator(".fx-public-terminal-sidebar")
         summary=nav.locator("summary[aria-label='Brokers subpages']")
         summary.focus()
@@ -187,7 +187,7 @@ with sync_playwright() as p:
         compare.click()
         expect(g).to_have_url(re.compile("/compare-brokers$"))
         passed("keyboard-expandable sidebar submenu and working destination")
-        g.goto(BASE+"/brokers")
+        g.goto(BASE+"/compare-brokers")
         active_summary=g.locator(".fx-public-sidebar-item:has(>a.fx-side-active)>details>summary")
         expect(active_summary).to_have_count(1)
         expect(active_summary).to_have_css("color","rgb(23, 35, 53)")

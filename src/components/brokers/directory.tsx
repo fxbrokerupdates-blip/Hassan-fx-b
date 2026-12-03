@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Building2 } from "lucide-react";
+import { Building2,Scale,ShieldCheck,Newspaper,BookOpen,Landmark } from "lucide-react";
+import {PremiumPanel} from "@/components/layout/premium-v2";
 import {ResearchStats} from "@/components/layout/research-widgets";
 import { PageHeader } from "@/components/news/page-header";
 import { directoryInventory, listVerifiedLicenseRecords } from "@/lib/data/brokers";
@@ -32,10 +33,10 @@ export async function BrokerDirectory({searchParams,basePath="/brokers"}:{search
   const val = (x: string | number | string[] | null | undefined) => Array.isArray(x) ? x.join(", ") || "Not disclosed" : x ?? "Not disclosed";
   return (
     <>
-      <PageHeader title="Broker" gold="Intelligence" description="Research broker profiles and compare published information. A listing is not an endorsement or proof of a license."
+      <PageHeader title="Find" gold="Broker Profiles Easily" description="Research broker profiles and compare published information. A listing is not an endorsement or proof of a license."
         crumbs={[{name:"Home",path:"/"},{name:"Brokers",path:"/brokers"}]} />
-      <div className="container-site py-8 fx-directory">
-        <nav aria-label="Broker intelligence sections" className="mb-5 flex flex-wrap gap-3"><Link href="/compare-brokers" className="btn-gold px-4 py-2">Compare brokers</Link><Link href="/broker-regulation" className="btn-outline px-4 py-2">License checker</Link><Link href="/broker-promotions" className="btn-outline px-4 py-2">Promotions</Link><Link href="/ib-programs" className="btn-outline px-4 py-2">IB Intelligence Center</Link><Link href="/broker-warnings" className="btn-outline px-4 py-2">Regulatory warnings</Link></nav>
+      <div className="container-site py-8 fx-directory fx-v2-directory">
+        <nav aria-label="Broker intelligence sections" className="fx-v2-featurelinks">{[{href:"/compare-brokers",label:"Compare Brokers",desc:"Compare published trading conditions",Icon:Scale},{href:"/broker-regulation",label:"Regulation Check",desc:"Find official license records",Icon:ShieldCheck},{href:"/brokers",label:"Broker Reviews",desc:"Explore broker profiles and reviews",Icon:Newspaper},{href:"/broker-warnings",label:"Broker Safety",desc:"Research regulator warnings",Icon:ShieldCheck},{href:"/broker-promotions",label:"Broker Offers",desc:"Review source-checked offers",Icon:BookOpen}].map(({href,label,desc,Icon})=><Link href={href} key={label}><Icon size={31}/><span><b>{label}</b><small>{desc}</small></span></Link>)}</nav>
         <div className="card-plain mb-5 p-4 text-sm text-white/75 fx-directory-overview">
           <strong className="text-gold-400">{inventory.unavailable?"Broker inventory unavailable":`${all.filter(b=>!b.is_sample).length} broker profiles`}</strong> · {all.filter(b=>!b.is_sample && records(b.id).length>0).length} profiles with checked entity license records.
           <p className="mt-1">Products, costs and eligibility depend on the legal entity and country. Confirm licenses directly with the regulator before opening an account.</p>
@@ -51,7 +52,7 @@ export async function BrokerDirectory({searchParams,basePath="/brokers"}:{search
           <button className="btn-gold px-5">Filter</button>
         </form>
         <BrokerComparison compared={compared} licenses={licenses} clearHref={basePath+"?"+new URLSearchParams(Object.entries({q,platform,jurisdiction,sort}).filter(([,v])=>v!==undefined) as [string,string][]).toString()}/>
-        <form>
+        <div className="fx-v2-directory-grid"><section className="fx-v2-panel"><h2 className="section-title mb-3">Broker Directory</h2><form>
           {selected.filter(slug=>!visible.some(b=>b.slug===slug)).map(slug=><input type="hidden" name="compare" value={slug} key={slug}/>)}
           <input type="hidden" name="page" value={page}/><input type="hidden" name="jurisdiction" value={jurisdiction ?? ""}/><input type="hidden" name="q" value={q ?? ""}/><input type="hidden" name="platform" value={platform ?? ""}/><input type="hidden" name="sort" value={sort ?? ""}/>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-muted">{brokers.length} results · Select up to 3 for comparison</p><button className="btn-gold px-5">Compare selected</button></div>
@@ -64,7 +65,7 @@ export async function BrokerDirectory({searchParams,basePath="/brokers"}:{search
             <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3 fx-directory-actions"><label className="flex items-center gap-2 text-sm"><input type="checkbox" aria-label={`Compare ${b.name}`} name="compare" value={b.slug} disabled={b.is_sample} defaultChecked={selected.includes(b.slug)}/> Compare</label><Link href={`/brokers/${b.slug}`} className="text-sm text-gold-400">View profile</Link></div>
           </article>)}</div>}
         </form>
-        {pages>1&&<nav aria-label="Broker directory pages" className="mt-5 flex flex-wrap items-center justify-center gap-4">{page>1&&<Link className="btn-outline px-3 py-2" href={hrefForPage(page-1)}>Previous</Link>}<span className="text-sm text-muted">Page {page} of {pages}</span>{page<pages&&<Link className="btn-outline px-3 py-2" href={hrefForPage(page+1)}>Next</Link>}</nav>}
+        {pages>1&&<nav aria-label="Broker directory pages" className="mt-5 flex flex-wrap items-center justify-center gap-4">{page>1&&<Link className="btn-outline px-3 py-2" href={hrefForPage(page-1)}>Previous</Link>}<span className="text-sm text-muted">Page {page} of {pages}</span>{page<pages&&<Link className="btn-outline px-3 py-2" href={hrefForPage(page+1)}>Next</Link>}</nav>}</section><aside className="fx-v2-directory-rail"><PremiumPanel title="Featured comparison" href="/compare-brokers" Icon={Landmark}><div className="fx-v2-compare-cards">{all.filter(b=>!b.is_sample).slice(0,3).map(b=><Link key={b.id} href={"/brokers/"+b.slug}><b>{b.name}</b><small>{records(b.id).length?"Recorded licence check":"Verification pending"}</small><dl><dt>Minimum deposit</dt><dd>{val(b.min_deposit)}</dd><dt>Platforms</dt><dd>{val(b.platforms)}</dd></dl></Link>)}</div>{!all.some(b=>!b.is_sample)&&<p className="fx-v2-empty">No profiles available for comparison.</p>}</PremiumPanel><PremiumPanel title="Broker Safety & Tips" href="/broker-warnings" Icon={ShieldCheck}><div className="fx-v2-tip-links"><Link href="/broker-regulation">How to verify regulation →</Link><Link href="/broker-warnings">Regulatory red flags →</Link><Link href="/disclaimer">Risk disclaimer →</Link></div></PremiumPanel></aside></div>
       </div>
     </>
   );

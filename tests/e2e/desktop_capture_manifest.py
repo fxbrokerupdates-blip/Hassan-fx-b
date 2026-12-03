@@ -17,7 +17,7 @@ ROUTES = (
     "/brokers/desktop-profile-fixture", "/news/sample-northbridge-markets-publishes-quarterly-trading-volume-report",
     "/category/broker-news", "/maintenance", "/setup-required", "/account-suspended",
 )
-WIDTHS = (1024, 1280, 1366, 1440, 1920)
+WIDTHS = (1024, 1280, 1366, 1440, 1536, 1648, 1920)
 MEMBER_ROUTES = (
     "/dashboard", "/dashboard/market-watch", "/dashboard/broker-directory",
     "/dashboard/brokers", "/dashboard/trader", "/dashboard/calendar",

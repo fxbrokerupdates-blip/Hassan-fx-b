@@ -55,7 +55,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
     const esc = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (window.matchMedia("(min-width: 1024px)").matches && profilePanelRef.current) profileButtonRef.current?.focus();
-        else if (window.matchMedia("(min-width: 1024px)").matches) headerRef.current?.querySelector<HTMLButtonElement>('.fx-pro-original-nav button[aria-expanded="true"]')?.focus();
+        else if (window.matchMedia("(min-width: 1024px)").matches) headerRef.current?.querySelector<HTMLButtonElement>('.fx-pro-header-main button[aria-expanded="true"]')?.focus();
         setMenu(null); setProfileOpen(false); setSearchOpen(false); setOpen(false); if(moreRef.current)moreRef.current.open=false;
       }
     };
@@ -114,6 +114,17 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
             );
           })}
         </nav>
+      {premium && <nav className="fx-pro-nav" aria-label="Main desktop navigation">{[
+ {label:"Home",href:"/",links:[]},
+ {label:"Brokers",href:"/brokers",links:[["Broker directory","/brokers"],["Compare brokers","/compare-brokers"],["Promotions & bonuses","/broker-promotions"],["License checker","/broker-regulation"],["Broker updates","/broker-updates"],["Regulatory warnings","/broker-warnings"]]},
+ {label:"Markets",href:"/market-quotes",links:[["Market overview","/market-intelligence"],["Prices & charts","/market-quotes"],["Currency strength","/currency-strength"],["Sentiment & COT","/market-sentiment"],["Central banks","/central-banks"],["Macroeconomic data","/macroeconomic-data"]]},
+ {label:"News",href:"/news",links:[["All news","/news"],["Trading updates","/trading-updates"],["Broker updates","/broker-updates"]]},
+ {label:"Calendar",href:"/economic-calendar",links:[]},
+ {label:"Trading Tools",href:"/trading-calculators",links:[["All tools","/free-tools"],["Trading calculators","/trading-calculators"],["Banner prompts","/free-tools/banner-prompts"],["Video scripts","/free-tools/video-scripts"]]},
+ {label:"IB Network",href:"/ib-programs",links:[["IB programs","/ib-programs"],["IB directory","/ib-directory"]]},
+ {label:"My Workspace",href:"/dashboard",links:[["Trading journal","/dashboard/trader#journal"],["Watchlist","/dashboard/trader#watchlist"],["Trading plan","/dashboard/trader#plan"],["Saved articles","/dashboard/saved"],["Community","/community"]]}
+ ].map(n=>{const active=isActive(n.href)||n.links.some(([,href])=>isActive(href));return <div className="fx-pro-nav-group" key={n.href}><Link href={n.href} onClick={navigate} aria-current={pathname===n.href?"page":undefined} className={active?"fx-pro-nav-active":""}>{n.label}</Link>{n.links.length>0&&<><button type="button" className="fx-pro-nav-toggle" aria-label={n.label+" submenu"} aria-expanded={menu===n.href} onClick={()=>setMenu(menu===n.href?null:n.href)}><ChevronDown size={13}/></button>{menu===n.href&&<div className="fx-pro-dropdown">{n.links.map(([label,href])=><Link key={href} href={href} onClick={navigate}>{label}</Link>)}</div>}</>}</div>})}<details ref={moreRef} className="fx-pro-more"><summary>More</summary><div className="fx-pro-dropdown"><Link href="/legal" onClick={navigate}>Legal &amp; policies</Link>{top.map(n=><div key={n.id}><Link href={n.href} onClick={navigate}>{n.label}</Link>{children(n.id).map(k=><Link className="fx-pro-sub" key={k.id} href={k.href} onClick={navigate}>{k.label}</Link>)}</div>)}</div></details></nav>}
+
         {premium && <form onSubmit={onSearch} role="search" className="fx-pro-header-search"><Search size={18}/><input name="q" aria-label="Search the website" placeholder="Search brokers, news, charts, tools…" maxLength={120}/><button type="submit">Search</button></form>}
 
         <div className="ml-auto flex items-center gap-2 lg:ml-3">
@@ -170,16 +181,6 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
         </div>
       </div>
 
-      {premium && <nav className="fx-pro-nav" aria-label="Main desktop navigation">{[
- {label:"Home",href:"/",links:[]},
- {label:"Brokers",href:"/brokers",links:[["Broker directory","/brokers"],["Compare brokers","/compare-brokers"],["Promotions & bonuses","/broker-promotions"],["License checker","/broker-regulation"],["Broker updates","/broker-updates"],["Regulatory warnings","/broker-warnings"]]},
- {label:"Markets",href:"/market-intelligence",links:[["Market overview","/market-intelligence"],["Prices & charts","/market-quotes"],["Currency strength","/currency-strength"],["Sentiment & COT","/market-sentiment"],["Central banks","/central-banks"],["Macroeconomic data","/macroeconomic-data"]]},
- {label:"News",href:"/news",links:[["All news","/news"],["Trading updates","/trading-updates"],["Broker updates","/broker-updates"]]},
- {label:"Calendar",href:"/economic-calendar",links:[]},
- {label:"Tools",href:"/free-tools",links:[["All tools","/free-tools"],["Trading calculators","/trading-calculators"],["Banner prompts","/free-tools/banner-prompts"],["Video scripts","/free-tools/video-scripts"]]},
- {label:"IB Center",href:"/ib-programs",links:[["IB programs","/ib-programs"],["IB directory","/ib-directory"]]},
- {label:"Community",href:"/community",links:[]}
- ].map(n=>{const active=isActive(n.href)||n.links.some(([,href])=>isActive(href));return <div className="fx-pro-nav-group" key={n.href}><Link href={n.href} onClick={navigate} aria-current={pathname===n.href?"page":undefined} className={active?"fx-pro-nav-active":""}>{n.label}</Link>{n.links.length>0&&<><button type="button" className="fx-pro-nav-toggle" aria-label={n.label+" submenu"} aria-expanded={menu===n.href} onClick={()=>setMenu(menu===n.href?null:n.href)}><ChevronDown size={13}/></button>{menu===n.href&&<div className="fx-pro-dropdown">{n.links.map(([label,href])=><Link key={href} href={href} onClick={navigate}>{label}</Link>)}</div>}</>}</div>})}<Link className="fx-pro-nav-ai" href="/dashboard/studio">AI Studio</Link><details ref={moreRef} className="fx-pro-more"><summary>More</summary><div className="fx-pro-dropdown"><Link href="/legal" onClick={navigate}>Legal &amp; policies</Link>{top.map(n=><div key={n.id}><Link href={n.href} onClick={navigate}>{n.label}</Link>{children(n.id).map(k=><Link className="fx-pro-sub" key={k.id} href={k.href} onClick={navigate}>{k.label}</Link>)}</div>)}</div></details></nav>}
       {searchOpen && (
         <div className="border-t border-white/10 bg-navy-900">
           <form onSubmit={onSearch} role="search" className="container-site flex gap-2 py-3">

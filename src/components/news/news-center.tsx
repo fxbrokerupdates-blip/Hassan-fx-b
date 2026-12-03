@@ -7,6 +7,8 @@ import { Pagination } from "@/components/news/pagination";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { listNews, type NewsQuery } from "@/lib/data/news";
 import { dateParam, flatParams, oneOf, pageNum, str, type RawParams } from "@/lib/params";
+import {PremiumPanel,PremiumNewsRows} from "@/components/layout/premium-v2";
+import {events,selectEconomicEvents} from "@/lib/data/economic-events";
 import { TrackOnMount } from "@/components/analytics/track-on-mount";
 
 export async function NewsCenter({ basePath, sp, base, filters, showFeatured = true }: {
@@ -31,11 +33,13 @@ export async function NewsCenter({ basePath, sp, base, filters, showFeatured = t
     pageSize: 12,
   };
   const filtered = Object.keys(sp).some((k) => k !== "page");
-  const [result, featured] = await Promise.all([
+  const [result, featured, brokerNews, topStories] = await Promise.all([
     listNews(query),
     showFeatured && !filtered && query.page === 1 ? listNews({ ...base, type: query.type, featured: true, pageSize: 1 }) : null,
+    listNews({type:"broker",pageSize:3}), listNews({trending:true,pageSize:3}),
   ]);
   const feature = featured?.items[0];
+  const upcoming=selectEconomicEvents(events,{range:"upcoming"},new Date()).slice(0,3);
   const items = feature ? result.items.filter((i) => i.id !== feature.id) : result.items;
 
   return (
@@ -65,7 +69,7 @@ export async function NewsCenter({ basePath, sp, base, filters, showFeatured = t
       )}
       <AdSlot placement="news_listing" className="mt-8" />
       <Pagination page={result.page} total={result.total} pageSize={result.pageSize} basePath={basePath} params={flatParams(sp)} />
-      </div><aside className="fx-news-rail"><section className="card-plain fx-rail-panel"><h2><Newspaper size={17}/> News desk</h2>{[{label:"All news",href:"/news"},{label:"Trading news",href:"/trading-updates"},{label:"Broker updates",href:"/broker-updates"}].map(x=><Link key={x.href} href={x.href} aria-current={basePath===x.href?"page":undefined}>{x.label}<ArrowRight size={13}/></Link>)}</section><section className="card-plain fx-rail-panel"><h2><BarChart3 size={17}/> Research tools</h2>{[{label:"Market overview",href:"/market-intelligence",Icon:BarChart3},{label:"Economic calendar",href:"/economic-calendar",Icon:CalendarDays},{label:"License checker",href:"/broker-regulation",Icon:ShieldCheck}].map(({label,href,Icon})=><Link key={href} href={href}><span><Icon size={14}/>{label}</span><ArrowRight size={13}/></Link>)}</section></aside></div>
+      </div><aside className="fx-news-rail"><PremiumPanel title="Market Impact Today" href="/economic-calendar" Icon={CalendarDays}>{upcoming.map(e=><Link href="/economic-calendar" className="fx-v2-event" key={e.date+e.name}><small>{e.date.slice(5)}</small><b>{e.currency} · {e.name}</b><span>{e.impact}</span></Link>)}{!upcoming.length&&<p className="fx-v2-empty">No upcoming events in saved schedule.</p>}</PremiumPanel><PremiumPanel title="Top Stories" href="/news?tab=trending" Icon={Newspaper}><PremiumNewsRows articles={topStories.items}/></PremiumPanel><PremiumPanel title="Broker Updates" href="/broker-updates" Icon={ShieldCheck}><PremiumNewsRows articles={brokerNews.items}/></PremiumPanel><section className="card-plain fx-rail-panel"><h2><Newspaper size={17}/> News desk</h2>{[{label:"All news",href:"/news"},{label:"Trading news",href:"/trading-updates"},{label:"Broker updates",href:"/broker-updates"}].map(x=><Link key={x.href} href={x.href} aria-current={basePath===x.href?"page":undefined}>{x.label}<ArrowRight size={13}/></Link>)}</section><section className="card-plain fx-rail-panel"><h2><BarChart3 size={17}/> Research tools</h2>{[{label:"Market overview",href:"/market-intelligence",Icon:BarChart3},{label:"Economic calendar",href:"/economic-calendar",Icon:CalendarDays},{label:"License checker",href:"/broker-regulation",Icon:ShieldCheck}].map(({label,href,Icon})=><Link key={href} href={href}><span><Icon size={14}/>{label}</span><ArrowRight size={13}/></Link>)}</section></aside></div>
     </div>
   );
 }

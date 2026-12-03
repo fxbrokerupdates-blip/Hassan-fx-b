@@ -87,11 +87,11 @@ export function SocialCards({ data }: { data: HomepageContent["social_cards"] })
 }
 
 /** Desktop-only partner strip, using the existing admin-managed homepage cards. */
-export function DesktopPartnerCards({data}:{data:HomepageContent["social_cards"]}){
- const order=["facebook","dott_plus","linkedin"];
+export function DesktopPartnerCards({data,premiumLanding=false}:{data:HomepageContent["social_cards"];premiumLanding?:boolean}){
+ const order=premiumLanding?["dott_plus","facebook","linkedin"]:["facebook","dott_plus","linkedin"];
  const cards=data.cards.filter(c=>c.visible!==false&&order.includes(c.key)).sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key));
  if(!cards.length)return null;
- return <section aria-label="Community and partner links" className="fx-partner-strip" style={{gridTemplateColumns:cards.length===3?"1fr 1.15fr 1fr":`repeat(${cards.length},minmax(0,1fr))`}}>{cards.map(c=>{
+ return <section aria-label="Community and partner links" className={"fx-partner-strip"+(premiumLanding?" fx-v2-partner-strip":"")} style={{gridTemplateColumns:cards.length===3?(premiumLanding?"2.8fr 1fr 1fr":"1fr 1.15fr 1fr"):`repeat(${cards.length},minmax(0,1fr))`}}>{cards.map(c=>{
  const enabled=safePartnerDestination(c.href);const center=c.key==="dott_plus";
  const body=<><SocialIcon k={c.key} image={c.image_url}/><span className="fx-partner-copy"><strong>{c.title}</strong><small>{c.description}</small>{!enabled&&<small className="fx-partner-pending">Link coming soon</small>}{enabled&&c.cta_label?.trim()&&<small className="fx-partner-cta">{c.cta_label}</small>}</span><span className="fx-partner-action" aria-hidden="true">{center?<Download size={18}/>:<ArrowRight size={17}/>}</span></>;
  const cls="fx-partner-card"+(center?" fx-partner-feature":"")+(!enabled?" fx-partner-unavailable":"");

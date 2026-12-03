@@ -120,6 +120,9 @@ with sync_playwright() as p:
                     if route == "/":
                         check(page.get_by_role("navigation",name="Main",exact=True).is_visible(), label + " horizontal CMS navigation")
                         check(not page.locator(".fx-public-terminal-sidebar").is_visible(), label + " full-width landing")
+                    elif route in ("/brokers","/market-quotes","/market-intelligence","/news","/economic-calendar","/trading-calculators","/ib-directory","/ib-programs"):
+                        check(not page.locator(".fx-public-terminal-sidebar").is_visible(), label + " full-width reference layout")
+                        check(page.get_by_role("navigation",name="Main desktop navigation").is_visible(), label + " desktop navigation")
                     elif route not in ("/maintenance", "/setup-required", "/account-suspended"):
                         check(page.locator(".fx-public-terminal-sidebar").is_visible(), label + " sidebar")
                     dimensions = page.evaluate("""() => ({
