@@ -203,7 +203,7 @@
           "entity": "CFI Financial Markets LLC",
           "jurisdiction": "UAE",
           "source": "https://cfi.trade/en/uae/company/regulations",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
@@ -260,7 +260,7 @@
           "entity": "Colmex Pro Ltd",
           "jurisdiction": "Cyprus",
           "source": "https://www.colmexpro.com/pricing/",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms.",
           "account": "Multi-asset trading account"
@@ -272,7 +272,7 @@
           "entity": "Colmex Pro Ltd",
           "jurisdiction": "Cyprus",
           "source": "https://www.colmexpro.com/faq/",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
@@ -329,7 +329,7 @@
           "entity": "Not established",
           "jurisdiction": "Not established",
           "source": "https://www.easy-markets.com/int/en-my/platforms/",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
@@ -582,7 +582,7 @@
           "entity": "Not established",
           "jurisdiction": "Not established",
           "source": "https://fxgt.com/account-types/",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Do not infer EU retail eligibility; publisher expressly excludes EU retail from GT Investment Services Ltd."
         }
@@ -764,7 +764,7 @@
           "entity": "IC Markets (EU) Ltd",
           "jurisdiction": "Cyprus",
           "source": "https://www.icmarkets.eu/en/help-resources/faqs",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms.",
           "account": "Standard"
@@ -776,7 +776,7 @@
           "entity": "IC Markets (EU) Ltd",
           "jurisdiction": "Cyprus",
           "source": "https://www.icmarkets.eu/en/trading-pricing/trading-costs",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms.",
           "account": "Raw Spread"
@@ -1002,7 +1002,7 @@
           "entity": "Not established",
           "jurisdiction": "Not established",
           "source": "https://www.markets.com/en/about/global-offering/",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
@@ -1101,7 +1101,7 @@
           "entity": "Not established",
           "jurisdiction": "Not established",
           "source": "https://en.octabroker.com/downloads/compare-platforms/",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "International site names Versustrategy Inc. as website operator; not evidence of Cyprus entity availability. Check restrictions."
         }
@@ -1185,7 +1185,7 @@
           "entity": "Pepperstone EU Limited",
           "jurisdiction": "Cyprus",
           "source": "https://pepperstone.com/en-eu/",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Platform availability differs by account; do not infer Standard availability on MT4 or cTrader."
         },
@@ -1196,7 +1196,7 @@
           "entity": "Pepperstone EU Limited",
           "jurisdiction": "Cyprus",
           "source": "https://pepperstone.com/en-eu/go/evergreen-ways-to-trade-gold/",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
@@ -1449,7 +1449,7 @@
           "entity": "Trading 212 Markets Ltd",
           "jurisdiction": "Cyprus",
           "source": "https://www.trading212.com/trading-instruments/cfd",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
@@ -1478,7 +1478,7 @@
           "entity": "Not established",
           "jurisdiction": "United States",
           "source": "https://www.trading.com/us/",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "US offering only; do not apply to EU entity."
         }
@@ -1577,7 +1577,7 @@
           "entity": "Not established",
           "jurisdiction": "Not established",
           "source": "https://www.xtb.com/en/help-center/trading-account/opening-an-additional-account",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }

@@ -13,7 +13,7 @@ export function profileFacts(value:unknown,now=new Date()):ProfileFact[]|null{
    if(typeof x[k]!=="string"||!(x[k] as string).trim()||(x[k] as string).length>(k==="source"?2048:500))return null;
   }
   if(x.account!==undefined&&(typeof x.account!=="string"||!x.account.trim()||x.account.length>150))return null;
-  if(x.category==="account"&&(!x.account||x.entity==="Not established"||x.jurisdiction==="Not established"))return null;
+  if(x.category==="account"&&(!x.account||String(x.entity).trim()==="Not established"||String(x.jurisdiction).trim()==="Not established"))return null;
   if(!isPublicOfferEvidence(String(x.source))||!/^\d{4}-\d{2}-\d{2}$/.test(String(x.checkedOn)))return null;
   const date=new Date(String(x.checkedOn)+"T00:00:00Z");if(!Number.isFinite(date.getTime())||date>now||date.toISOString().slice(0,10)!==x.checkedOn)return null;
   const key=[x.category,x.entity,x.jurisdiction,x.account??"",x.field,x.source].map(s=>String(s).trim().toLowerCase()).join("|");if(seen.has(key))return null;seen.add(key);

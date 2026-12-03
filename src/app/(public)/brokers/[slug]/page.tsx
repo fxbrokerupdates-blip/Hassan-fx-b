@@ -106,7 +106,7 @@ export default async function BrokerProfilePage({ params }: Props) {
             </dl>
           </section>
 
-          <BrokerProfileFacts data={(b as unknown as Record<string,unknown>).profile_facts}/>
+          <BrokerProfileFacts data={b.profile_facts}/>
           <section id="broker-regulation">
             <h2 className="section-title mb-3">Regulation <span className="gold-text">& licenses</span></h2>
             {regulations.length === 0 ? (

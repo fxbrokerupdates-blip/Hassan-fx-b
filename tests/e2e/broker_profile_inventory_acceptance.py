@@ -1,5 +1,6 @@
 """Exercise every active public inventory identity in disposable CI, never production."""
 import json,os,subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 assert os.environ.get("FX_ISOLATED_STACK")=="1" and os.environ.get("NEXT_PUBLIC_SUPABASE_URL")=="http://localhost:54321"
@@ -21,6 +22,10 @@ with sync_playwright() as p:
   response=page.goto("http://localhost:3100/brokers/"+r["slug"],wait_until="domcontentloaded")
   assert response and response.status==200,r["slug"]
   expect(page.locator("#broker-profile-facts")).to_be_visible()
+  if r["research"]:
+   expect(page.get_by_role("link",name="Official-source reference").first).to_be_visible()
+  else:
+   expect(page.get_by_text("No source-backed information recorded.",exact=True).first).to_be_visible()
   assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),r["slug"]
  for w in (390,430,1024,1280,1366,1440,1920):
   page.set_viewport_size({"width":w,"height":900})
@@ -30,5 +35,43 @@ with sync_playwright() as p:
    assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),(w,slug)
    page.screenshot(path=str(out/f"profile-{w}-{slug}.png"),full_page=True,animations="disabled")
  assert page.goto("http://localhost:3100/brokers/unknown-profile-fixture").status==404
+ # Exercise existing authorized editor and public publication boundary with one disposable row.
+ slug="profile-management-fixture"
+ sql("insert into brokers(slug,name,is_sample) values ('"+slug+"','Profile management fixture',false)")
+ broker_id=sql("select id from brokers where slug='"+slug+"'")
+ admin=browser.new_context(storage_state=os.environ["FX_DESKTOP_ADMIN_STATE"],viewport={"width":1440,"height":900}).new_page()
+ member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"]).new_page()
+ edit="http://localhost:3100/admin/r/brokers/"+broker_id
+ member.goto(edit)
+ expect(member.locator("#f-profile_facts")).to_have_count(0)
+ admin.goto(edit)
+ expect(admin.get_by_text("Profile research gaps",exact=True)).to_be_visible()
+ data=[{"category":"account","field":"Minimum deposit","value":"Not recorded","entity":"Isolated fixture entity A","jurisdiction":"Fixture A","account":"Standard","source":"https://www.icmarkets.eu/en/trading-accounts/overview","checkedOn":datetime.now(timezone.utc).date().isoformat(),"status":"unverified","restrictions":"Synthetic acceptance only, no broker claim"},{"category":"account","field":"Minimum deposit","value":"Not recorded","entity":"Isolated fixture entity B","jurisdiction":"Fixture B","account":"Raw","source":"https://www.icmarkets.eu/en/trading-accounts/overview","checkedOn":datetime.now(timezone.utc).date().isoformat(),"status":"unverified","restrictions":"Synthetic acceptance only, no broker claim"}]
+ admin.locator("#f-profile_facts").fill(json.dumps(data))
+ admin.locator("#f-website_url").fill("https://www.icmarkets.eu/en/")
+ admin.get_by_role("button",name="Save",exact=True).click()
+ expect(admin.get_by_role("status").filter(has_text="Saved.")).to_be_visible(timeout=15000)
+ assert json.loads(sql("select profile_facts::text from brokers where id='"+broker_id+"'"))==data
+ admin.reload()
+ assert json.loads(admin.locator("#f-profile_facts").input_value())==data
+ page.goto("http://localhost:3100/brokers/"+slug)
+ expect(page.get_by_text("Isolated fixture entity A · Fixture A",exact=True)).to_be_visible()
+ expect(page.get_by_text("Isolated fixture entity B · Fixture B",exact=True)).to_be_visible()
+ expect(page.get_by_text("Value not established",exact=True)).to_have_count(2)
+ admin.locator("#f-website_url").fill("https://example.com/")
+ admin.get_by_role("button",name="Save",exact=True).click()
+ expect(admin.get_by_role("alert").filter(has_text="Broker website must")).to_be_visible(timeout=15000)
+ assert sql("select website_url from brokers where id='"+broker_id+"'")=="https://www.icmarkets.eu/en/"
+ admin.reload()
+ admin.locator("#f-profile_facts").fill(json.dumps([{**data[0],"private_note":"must never publish"}]))
+ admin.get_by_role("button",name="Save",exact=True).click()
+ expect(admin.get_by_role("alert").filter(has_text="Invalid profile evidence")).to_be_visible(timeout=15000)
+ assert json.loads(sql("select profile_facts::text from brokers where id='"+broker_id+"'"))==data
+ admin.reload()
+ admin.locator("#f-status").select_option("archived")
+ admin.get_by_role("button",name="Save",exact=True).click()
+ expect(admin.get_by_role("status").filter(has_text="Saved.")).to_be_visible(timeout=15000)
+ assert page.goto("http://localhost:3100/brokers/"+slug).status==404
+ assert sql("select status from brokers where id='"+broker_id+"'")=="archived"
  browser.close()
 print("PASS 100 inventory profile routes and 21 responsive profile checks")
