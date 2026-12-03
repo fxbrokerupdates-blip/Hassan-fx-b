@@ -13,6 +13,7 @@ import { env } from "@/lib/env";
 import {safeNextPath} from "@/lib/utils";
 import { emailConfigured, escapeHtml, sendEmail } from "@/lib/email";
 import { DEFAULT_SETTINGS,MARKETS } from "@/lib/defaults";
+import {validateHomepageCards} from "@/lib/home-card-policy";
 
 export interface AdminState { ok?: boolean; error?: string; message?: string }
 
@@ -113,6 +114,8 @@ export async function saveHomepageSectionAction(key: string, _: AdminState, fd: 
   const s = JSON.stringify(content);
   if (s.length > 20000) return { error: "Content too large" };
   if (/javascript:/i.test(s)) return { error: "javascript: links are not allowed" };
+  const cardError=validateHomepageCards(key,content);
+  if(cardError) return {error:cardError};
   const supabase = await createSupabaseServer();
   const viewer = await getViewer();
   const visible = fd.get("is_visible") === "on";

@@ -322,9 +322,15 @@ with sync_playwright() as p:
         structured=json.loads(json.dumps(social))
         structured["cards"][0]["href"]="https://phase1.test.invalid/facebook-structured"
         structured["cards"][0]["title"]="Structured Facebook"
+        structured["cards"][0]["description"]="Fixture partner description"
+        structured["cards"][0]["cta_label"]="Visit fixture page"
+        structured["cards"][0]["image_url"]="/images/banner-prompt.png"
         structured["cards"][2]["visible"]=False
         group.get_by_label("Href",exact=True).fill(structured["cards"][0]["href"])
         group.get_by_label("Title",exact=True).fill(structured["cards"][0]["title"])
+        group.get_by_label("Description",exact=True).fill(structured["cards"][0]["description"])
+        group.get_by_label("Cta Label",exact=True).fill(structured["cards"][0]["cta_label"])
+        group.get_by_label("Image Url",exact=True).fill(structured["cards"][0]["image_url"])
         social_form.get_by_role("group",name="Cards item 3",exact=True).get_by_label("Visible",exact=True).uncheck()
         social_form.get_by_label("Section visible on the website").check()
         social_form.get_by_role("button",name="Save section",exact=True).click()
@@ -336,8 +342,21 @@ with sync_playwright() as p:
             edited=strip.locator(".fx-partner-card").filter(has_text="Structured Facebook")
             expect(edited).to_have_attribute("href",structured["cards"][0]["href"])
             expect(edited).to_have_attribute("target","_blank")
+            expect(edited).to_contain_text("Fixture partner description")
+            expect(edited).to_contain_text("Visit fixture page")
+            expect(edited.locator("img")).to_have_count(1)
+            assert "noreferrer" in edited.get_attribute("rel")
             expect(strip.locator(".fx-partner-card").filter(has_text="LinkedIn")).to_have_count(0)
-        passed("structured partner URL and per-card visibility saved and rendered on public and member desktop")
+        passed("structured partner URL, description, CTA, image and visibility saved and rendered on public and member desktop")
+        a.goto(BASE+"/admin/homepage")
+        social_form=a.locator(".fx-admin-card").filter(has=a.get_by_role("heading",name=re.compile("Social & promotion cards")))
+        group=social_form.get_by_role("group",name="Cards item 1",exact=True)
+        for unsafe in ("javascript:alert(1)","data:text/html,unsafe","https://user:pass@phase1.test.invalid/","https://example.org/placeholder","not-a-url"):
+            group.get_by_label("Href",exact=True).fill(unsafe)
+            social_form.get_by_role("button",name="Save section",exact=True).click()
+            expect(social_form.get_by_role("alert")).to_be_visible()
+            assert read_section("social_cards")==structured
+        passed("unsafe destination server-action rejection without database changes")
         section_save(a,"Social & promotion cards",custom,visible=True)
         verify_card(g,"/",custom)
         verify_card(m,"/dashboard",custom)
@@ -361,6 +380,8 @@ with sync_playwright() as p:
         changed.remove("social")
         custom_daily=json.loads(json.dumps(daily))
         custom_daily["cards"][0]["title_line2"]="Fixture Banner Prompt"
+        custom_daily["cards"][0]["cta_label"]="Browse fixture prompts"
+        custom_daily["cards"][1]["visible"]=False
         changed.append("daily")
         section_save(a,"Daily free content tools",custom_daily,visible=True)
         g.goto(BASE+"/")
@@ -368,6 +389,10 @@ with sync_playwright() as p:
         m.goto(BASE+"/dashboard")
         expect(m.locator(".fx-member-creators")).to_contain_text("Fixture Banner Prompt")
         expect(m.locator(".fx-member-creators a[href='/dashboard/prompts']")).to_be_visible()
+        expect(g.locator(".fx-reference-creators")).to_contain_text("Browse fixture prompts")
+        expect(m.locator(".fx-member-creators")).to_contain_text("Browse fixture prompts")
+        expect(g.locator(".fx-reference-creators a")).to_have_count(1)
+        expect(m.locator(".fx-member-creators a")).to_have_count(1)
         section_save(a,"Daily free content tools",daily,visible=daily_visible)
         changed.remove("daily")
         passed("admin creator customization reaches public and member views")

@@ -20,7 +20,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={organizationJsonLd(config)} />
-      <DesktopPortal now={Date.now()} hero={h.hero} articles={[...news.trading,...news.broker]} showHero={v.hero} showNews={v.todays_updates} updates={h.todays_updates} partners={v.social_cards?h.social_cards:undefined} daily={v.daily_tools?{cards:h.daily_tools.cards.filter(c=>c.key==="banner"?config.flags.banner_prompts:c.key==="video"?config.flags.video_scripts:true)}:undefined} newsBar={v.news_bar?h.news_bar:undefined} categories={v.categories?config.categories:undefined} flags={config.flags}/>
+      <DesktopPortal now={Date.now()} hero={h.hero} articles={[...news.trading,...news.broker]} showHero={v.hero} showNews={v.todays_updates} updates={h.todays_updates} partners={v.social_cards?h.social_cards:undefined} daily={v.daily_tools?{cards:h.daily_tools.cards.filter(c=>c.visible!==false&&(c.key==="banner"?config.flags.banner_prompts:c.key==="video"?config.flags.video_scripts:false))}:undefined} newsBar={v.news_bar?h.news_bar:undefined} categories={v.categories?config.categories:undefined} flags={config.flags}/>
       <div className="fx-legacy-home">
       {v.hero && <Hero data={h.hero} />}
       <MobileMarketSummary/>
@@ -33,7 +33,7 @@ export default async function HomePage() {
         </div>
       )}
       <section className="container-site mt-4 grid gap-3 sm:grid-cols-2"><Link href="/community" className="fx-market-card"><span><strong>Trader Community</strong><small>Moderated market discussions</small></span><span className="fx-arrow">›</span></Link><Link href="/dashboard/trader" className="fx-market-card"><span><strong>My Trader Workspace</strong><small>Journal, watchlist & trading plan</small></span><span className="fx-arrow">›</span></Link></section>
-      {v.daily_tools && <DailyTools data={{cards:h.daily_tools.cards.filter(c=>c.key==="banner"?config.flags.banner_prompts:c.key==="video"?config.flags.video_scripts:true)}} />}
+      {v.daily_tools && <DailyTools data={{cards:h.daily_tools.cards.filter(c=>c.visible!==false&&(c.key==="banner"?config.flags.banner_prompts:c.key==="video"?config.flags.video_scripts:false))}} />}
       {v.social_cards && <SocialCards data={h.social_cards} />}
       {v.categories && <CategoryCards categories={config.categories} />}
       </div>

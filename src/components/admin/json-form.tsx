@@ -50,6 +50,7 @@ function Editor({ value, onChange, name, path }: { value: J; onChange: (v: J) =>
               {Object.entries(item as Record<string, J>).map(([k, v]) => (
                 <Editor key={k} name={k} path={`${path}.${i}.${k}`} value={v} onChange={(nv) => onChange(value.map((x, j) => (j === i ? { ...(x as object), [k]: nv } : x)) as J)} />
               ))}
+              {path==="root.cards" && ["facebook","dott_plus","linkedin","banner","video"].includes(String((item as Record<string,J>).key)) && (["cta_label","image_url","visible"] as const).filter(k=>!(k in (item as Record<string,J>))).map(k=><Editor key={k} name={k} path={path+"."+i+"."+k} value={k==="visible"?true:""} onChange={nv=>onChange(value.map((x,j)=>j===i?{...(x as object),[k]:nv}:x) as J)}/>)}
             </div>
           </div>
         ))}

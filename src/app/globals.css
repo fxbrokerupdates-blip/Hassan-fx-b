@@ -1351,3 +1351,5 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
  .fx-member-trader textarea{min-height:90px}
  .fx-member-trader form input[type=checkbox]{min-width:20px;min-height:20px;flex:none}
 }
+
+@media (min-width:1024px){.fx-partner-copy small.fx-partner-cta{color:#f5ca66;font-weight:700}.fx-partner-feature .fx-partner-copy small.fx-partner-cta{color:#ffe199}}
