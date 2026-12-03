@@ -248,6 +248,8 @@ jobs:
             ${{ runner.temp }}/fx-desktop/*-brokers.png
             ${{ runner.temp }}/fx-desktop/*-market-quotes.png
             ${{ runner.temp }}/fx-desktop/*-chart-fixture.png
+            ${{ runner.temp }}/fx-desktop/*-sessions.png
+            ${{ runner.temp }}/fx-desktop/*-cms-*-partners.png
             ${{ runner.temp }}/fx-desktop/review-1440-*.jpg
           retention-days: 1
           if-no-files-found: warn

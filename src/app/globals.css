@@ -1353,3 +1353,5 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 }
 
 @media (min-width:1024px){.fx-partner-copy small.fx-partner-cta{color:#f5ca66;font-weight:700}.fx-partner-feature .fx-partner-copy small.fx-partner-cta{color:#ffe199}}
+
+@media (min-width:1024px){.fx-reference-home .fx-partner-card,.fx-member-overview .fx-partner-card{border-color:#9c804a}.fx-reference-home .fx-partner-feature,.fx-member-overview .fx-partner-feature{border-color:#dfbd66;box-shadow:0 5px 18px #0005,inset 0 0 12px #d9b45518}}

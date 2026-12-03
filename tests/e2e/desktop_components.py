@@ -344,6 +344,7 @@ with sync_playwright() as p:
             expect(edited).to_have_attribute("target","_blank")
             expect(edited).to_contain_text("Fixture partner description")
             expect(edited).to_contain_text("Visit fixture page")
+            strip.screenshot(path=str(OUT/("1440-cms-home-partners.png" if route=="/" else "1440-cms-member-partners.png")),animations="disabled")
             expect(edited.locator("img")).to_have_count(1)
             assert "noreferrer" in edited.get_attribute("rel")
             expect(strip.locator(".fx-partner-card").filter(has_text="LinkedIn")).to_have_count(0)
@@ -354,7 +355,8 @@ with sync_playwright() as p:
         for unsafe in ("javascript:alert(1)","data:text/html,unsafe","https://user:pass@phase1.test.invalid/","https://example.org/placeholder","not-a-url"):
             group.get_by_label("Href",exact=True).fill(unsafe)
             social_form.get_by_role("button",name="Save section",exact=True).click()
-            expect(social_form.get_by_role("alert")).to_be_visible()
+            expect(social_form.get_by_role("button",name="Save section",exact=True)).to_be_enabled()
+            expect(social_form.get_by_role("alert")).to_contain_text("javascript:" if unsafe.startswith("javascript:") else "valid non-placeholder HTTPS")
             assert read_section("social_cards")==structured
         passed("unsafe destination server-action rejection without database changes")
         section_save(a,"Social & promotion cards",custom,visible=True)
@@ -372,6 +374,13 @@ with sync_playwright() as p:
         g.wait_for_function("el=>el.complete&&el.naturalWidth>0",arg=img.element_handle())
         assert "banner-prompt" in img.get_attribute("src")
         passed("CMS partner image and two-card rendering")
+        custom["cards"][1]["image_url"]="/images/intentional-missing-artwork.png"
+        section_save(a,"Social & promotion cards",custom,visible=True)
+        strip=open_home(g,"/")
+        recovered=strip.locator(".fx-partner-feature img")
+        expect(recovered).to_have_attribute("src",re.compile("dott-plus"))
+        g.wait_for_function("el=>el.complete&&el.naturalWidth>0",arg=recovered.element_handle())
+        passed("missing CMS artwork falls back to existing Dott Plus image")
         section_save(a,"Social & promotion cards",custom,visible=False)
         expect(open_home(g,"/")).to_have_count(0)
         expect(open_home(m,"/dashboard")).to_have_count(0)
