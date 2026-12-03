@@ -5,6 +5,7 @@ import { formatDate, formatNumber } from "@/lib/utils";
 import { RunSourceButton } from "@/components/admin/run-buttons";
 import { CampaignSendButton } from "@/components/admin/campaign-send";
 import {NewsClassification} from "@/components/admin/news-classification";
+import {profileGaps} from "@/lib/data/broker-profile-facts";
 
 async function perf(type: string, id: string) {
   const supabase = await createSupabaseServer();
@@ -62,6 +63,7 @@ export async function ResourceExtras({ resourceKey, id, row }: { resourceKey: st
   if (resourceKey === "prompts") return <PerfCard p={await perf("banner_prompt", id)} copies />;
   if (resourceKey === "scripts") return <PerfCard p={await perf("video_script", id)} copies />;
   if (resourceKey === "brokers") {
+    const gaps=profileGaps(row??{});
     const [{ count: followers }, { count: articles }, p] = await Promise.all([
       supabase.from("favourite_brokers").select("user_id", { count: "exact", head: true }).eq("broker_id", id),
       supabase.from("news_articles").select("id", { count: "exact", head: true }).eq("broker_id", id),
@@ -69,6 +71,7 @@ export async function ResourceExtras({ resourceKey, id, row }: { resourceKey: st
     ]);
     return (
       <>
+        <Card title="Profile research gaps"><p className="text-xs text-muted">Completeness is not safety or verification.</p><ul className="list-disc pl-4 text-sm">{gaps.missing.map(m=><li key={m}>{m}</li>)}</ul><p className="text-xs text-muted mt-2">Stale/historical facts: {gaps.stale} · Conflicting: {gaps.conflicting} · Entity unresolved: {gaps.unresolvedEntity}</p></Card>
         <Card title="Audience">
           <p className="text-sm">Followers: <strong>{followers ?? "—"}</strong></p>
           <p className="text-sm">Related articles: <strong>{articles ?? 0}</strong></p>

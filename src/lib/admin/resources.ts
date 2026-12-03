@@ -126,6 +126,7 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "account_types", label: "Account types", type: "tags", section: "Details" }, { name: "min_deposit", label: "Minimum deposit", type: "text", section: "Details" },
       { name: "instruments", label: "Instruments", type: "tags", section: "Details" }, { name: "payment_methods", label: "Deposit & withdrawal methods", type: "tags", section: "Details" },
       { name: "social_links", label: "Official social links (JSON)", type: "json", help: '{"facebook":"https://…","linkedin":"https://…"}', section: "Details" },
+      { name: "profile_facts", label: "Source-backed profile facts (JSON array)", type: "json", max: 250000, wide: true, section: "Evidence", help: 'Each item: category, field, value, entity, jurisdiction, account (required for account facts), source, checkedOn, status, restrictions. Public evidence only; never include private notes. Use [] when unavailable.' },
       { name: "editorial_review", label: "Editorial review", type: "markdown", wide: true, section: "Review" },
       { name: "is_featured", label: "Featured", type: "boolean", section: "Placement" }, { name: "is_sponsored", label: "Sponsored placement (labelled publicly)", type: "boolean", section: "Placement" },
       { name: "affiliate_disclosure", label: "Affiliate disclosure", type: "textarea", section: "Placement" },

@@ -5,7 +5,9 @@ import { redirect } from "next/navigation";
 import { RESOURCES, PK } from "@/lib/admin/resources";
 import { buildRecord } from "@/lib/admin/validate";
 import {hasRecordedLicenseCheck} from "@/lib/data/broker-license-rules";
-import {hasPromotionEvidence} from "@/lib/data/broker-promotion-rules";
+import {hasPromotionEvidence,isPublicOfferEvidence} from "@/lib/data/broker-promotion-rules";
+import {profileFacts} from "@/lib/data/broker-profile-facts";
+import {safeCardImage} from "@/lib/home-card-policy";
 import { assertPermission } from "@/lib/auth";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { audit, diffKeys } from "@/lib/admin/audit";
@@ -43,6 +45,13 @@ export async function saveResourceAction(key: string, id: string | null, _: Save
   const { values, extras, errors } = buildRecord(resource, fd, isNew);
   if (Object.keys(errors).length) return { error: "Please fix the highlighted fields.", errors };
 
+  if(resource.table==="brokers"){
+    if(values.website_url&&!isPublicOfferEvidence(String(values.website_url)))return {error:"Broker website must be a non-placeholder HTTPS URL without credentials."};
+    if(values.logo_url&&!safeCardImage(values.logo_url))return {error:"Use an approved local image or configured public media storage URL."};
+    if(profileFacts(values.profile_facts)===null)return {error:"Invalid profile evidence: use scoped facts, safe official-source URLs, valid dates and no private notes."};
+    if(values.last_verified_at&&Date.parse(String(values.last_verified_at))>Date.now())return {error:"Profile verification date cannot be in the future."};
+    if(values.founded_year!=null&&(!Number.isInteger(values.founded_year)||Number(values.founded_year)>new Date().getUTCFullYear()))return {error:"Enter a valid founding year."};
+  }
   if(resource.table==="broker_regulations" && values.status==="verified" && !hasRecordedLicenseCheck({status:"verified",regulator:String(values.regulator??""),legal_entity:String(values.legal_entity??""),license_number:String(values.license_number??""),jurisdiction:String(values.jurisdiction??""),verification_url:String(values.verification_url??""),verified_at:String(values.verified_at??"")})) return {error:"Verified records require the exact legal entity, regulator, licence number, jurisdiction, non-placeholder HTTPS source and a valid past check date."};
   if(resource.table==="broker_promotions" && (values.status==="active"||values.is_verified) && !hasPromotionEvidence({is_verified:values.is_verified===true,source_url:String(values.source_url??""),terms_url:String(values.terms_url??""),starts_at:String(values.starts_at??""),ends_at:String(values.ends_at??""),legal_entity:String(values.legal_entity??""),eligible_regions:String(values.eligible_regions??""),checked_at:String(values.checked_at??""),public_listing_permitted:values.public_listing_permitted===true})) return {error:"Active or verified offers require exact entity, eligibility, public listing permission, dated verification, HTTPS evidence and ordered dates."};
   const supabase = await createSupabaseServer();

@@ -1,17 +1,19 @@
 import Link from "next/link";
 import {ResearchStats} from "@/components/layout/research-widgets";
 import type { Metadata } from "next";
-import Image from "next/image";
+import {BrokerLogo} from "@/components/brokers/broker-logo";
+import {BrokerProfileFacts} from "@/components/brokers/profile-facts";
+import {safeCardImage} from "@/lib/home-card-policy";
 import { notFound } from "next/navigation";
-import { BadgeCheck, Building2, ExternalLink, ShieldAlert } from "lucide-react";
+import { BadgeCheck, ExternalLink, ShieldAlert } from "lucide-react";
 import { pricingFor, roundTurnUsd } from "@/lib/data/broker-pricing";
 import {entityEvidenceFor,entityDisclosureLabel,ENTITY_EVIDENCE_RESEARCH_DATE} from "@/lib/data/broker-entity-evidence";
 import { getBroker } from "@/lib/data/brokers";
 import {hasRecordedLicenseCheck,recordedLicenseStatus} from "@/lib/data/broker-license-rules";
-import {isHttpsEvidence} from "@/lib/data/broker-promotion-rules";
+import {isHttpsEvidence,isPublicOfferEvidence} from "@/lib/data/broker-promotion-rules";
 import { listNews } from "@/lib/data/news";
 import { PageHeader } from "@/components/news/page-header";
-import { NewsCard } from "@/components/news/news-card";
+
 import { BrokerReviewForm } from "@/components/brokers/review-form";
 import { getSiteConfig } from "@/lib/data/site";
 import { FollowButton } from "@/components/brokers/follow-button";
@@ -32,14 +34,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = await getBroker(slug);
   if (!d) return { title: "Broker not found",robots:{index:false,follow:false} };
   return pageMetadata({ title: `${d.broker.name} — Broker Profile, News & Review`, description: d.broker.short_description ?? `Research ${d.broker.name}: broker profile, recorded source checks, news and available reviews.`,
-    path: `/brokers/${slug}`, image: d.broker.logo_url, noindex: d.broker.is_sample });
+    path: `/brokers/${slug}`, image: safeCardImage(d.broker.logo_url)?d.broker.logo_url:null, noindex: d.broker.is_sample });
 }
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
-  if (value === null || value === undefined || value === "" || (Array.isArray(value) && value.length === 0)) return null;
+  const missing = value === null || value === undefined || value === "" || (Array.isArray(value) && value.length === 0);
   return (
-    <div className="grid grid-cols-[150px_1fr] gap-3 border-b border-white/5 py-2.5 text-sm">
-      <dt className="text-muted">{label}</dt><dd>{Array.isArray(value) ? value.join(", ") : value}</dd>
+    <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,140px)_minmax(0,1fr)] gap-2 border-b border-white/5 py-2.5 text-sm">
+      <dt className="text-muted">{label}</dt><dd className="min-w-0 break-words">{missing?<span className="text-muted">Not recorded</span>:Array.isArray(value) && value.every(v=>typeof v==="string") ? value.join(", ") : value}</dd>
     </div>
   );
 }
@@ -61,9 +63,7 @@ export default async function BrokerProfilePage({ params }: Props) {
       <div className="container-site grid gap-8 py-8 lg:grid-cols-[1fr_340px] fx-broker-profile">
         <div className="min-w-0 space-y-8">
           <section className="card-plain flex flex-wrap items-center gap-5 p-6">
-            <span className="grid size-20 place-items-center overflow-hidden rounded-xl bg-white">
-              {b.logo_url ? <Image src={b.logo_url} alt={`${b.name} logo`} width={80} height={80} className="object-contain" /> : <Building2 className="size-10 text-navy-800" />}
-            </span>
+            <BrokerLogo name={b.name} url={b.logo_url}/>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="font-display text-2xl font-bold">{b.name}</h2>
@@ -76,9 +76,11 @@ export default async function BrokerProfilePage({ params }: Props) {
             <div className="flex flex-wrap gap-2">
               {!b.is_sample&&<FollowButton brokerId={b.id} />}
               <SaveButton type="broker" id={b.id} title={b.name} label />
-              {b.website_url && !b.is_sample && isHttpsEvidence(b.website_url) && (
+              {!b.is_sample&&<Link className="btn-outline h-10 px-4" href={"/compare-brokers?compare="+encodeURIComponent(b.slug)}>Compare broker</Link>}
+              <a className="btn-outline h-10 px-4" href="#broker-news">Broker news</a>
+              {b.website_url && !b.is_sample && isPublicOfferEvidence(b.website_url) && (
                 <TrackedLink href={b.website_url} external event="external_link_click" content_type="broker" content_id={b.id} className="btn-outline h-10 px-4">
-                  Official website <ExternalLink className="size-4" />
+                  {sources.some(s=>s.source_kind==="broker_disclosure"&&s.url===b.website_url)?"Broker website":"Recorded website — confirm identity"} <ExternalLink className="size-4" />
                 </TrackedLink>
               )}
             </div>
@@ -89,7 +91,7 @@ export default async function BrokerProfilePage({ params }: Props) {
           )}
 
           <section id="broker-details">
-            <h2 className="section-title mb-3">Key <span className="gold-text">information</span></h2>
+            <h2 className="section-title mb-3">Key <span className="gold-text">information</span></h2><p className="text-xs text-muted mb-2">Recorded directory fields; not necessarily source-verified or available under every entity. See the scoped evidence below.</p>
             <dl className="card-plain px-5 py-2">
               <Row label="Founded" value={b.founded_year} />
               <Row label="Headquarters" value={b.headquarters} />
@@ -104,6 +106,7 @@ export default async function BrokerProfilePage({ params }: Props) {
             </dl>
           </section>
 
+          <BrokerProfileFacts data={(b as unknown as Record<string,unknown>).profile_facts}/>
           <section id="broker-regulation">
             <h2 className="section-title mb-3">Regulation <span className="gold-text">& licenses</span></h2>
             {regulations.length === 0 ? (
@@ -198,10 +201,10 @@ export default async function BrokerProfilePage({ params }: Props) {
           <ReportButton contentType="broker" contentId={b.id} />
         </div>
         <aside className="fx-profile-aside">
-          <nav className="fx-profile-jump card-plain" aria-label="Broker profile sections"><h2>Profile overview</h2>{[["Key information","#broker-details"],["Regulation & licences","#broker-regulation"],["Trading costs","#broker-pricing"],["Evidence & sources","#broker-evidence"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}<Link href="/brokers">Compare brokers →</Link></nav>
-          <section className="card-plain p-4">
+          <nav className="fx-profile-jump card-plain" aria-label="Broker profile sections"><h2>Profile overview</h2>{[["Key information","#broker-details"],["Regulation & licences","#broker-regulation"],["Trading costs","#broker-pricing"],["Evidence & sources","#broker-evidence"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}<a href="#broker-profile-facts">Source-backed profile details</a><Link href={"/compare-brokers?compare="+encodeURIComponent(b.slug)}>Compare brokers →</Link></nav>
+          <section id="broker-news" className="card-plain p-4">
             <h2 className="mb-3 font-display text-lg font-bold">{b.name} <span className="gold-text">news</span></h2>
-            {news.items.length ? news.items.map((a) => <NewsCard key={a.id} a={a} variant="compact" />) : <p className="text-sm text-muted">No news yet.</p>}
+            {news.items.filter(a=>a.broker_id===b.id&&!a.is_sample).length ? news.items.filter(a=>a.broker_id===b.id&&!a.is_sample).map(a=><article key={a.id} className="border-b border-white/10 py-3 text-sm break-words"><Link className="font-semibold hover:text-gold-400" href={"/news/"+a.slug}>{a.title}</Link><p className="text-xs text-muted">{a.original_published_at||a.published_at?formatDate(a.original_published_at??a.published_at!):"Date unavailable"} · {a.source_name??"Source not recorded"} · {a.category?.name??"Category not recorded"}</p></article>) : <p className="text-sm text-muted">{news.error?"Broker news could not be loaded.":"No broker-specific news yet."}</p>}
           </section>
         </aside>
       </div>

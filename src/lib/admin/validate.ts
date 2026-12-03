@@ -64,7 +64,7 @@ export function buildRecord(resource: Resource, fd: FormData, isNew: boolean): B
         break;
       }
       case "json": {
-        if (!str) { target[f.name] = f.name === "items" ? [] : {}; break; }
+        if (!str) { target[f.name] = ["items","profile_facts"].includes(f.name) ? [] : {}; break; }
         try { target[f.name] = JSON.parse(str); } catch { fail("Invalid JSON"); }
         break;
       }
