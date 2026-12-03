@@ -177,7 +177,7 @@ with sync_playwright() as p:
         g.keyboard.press("Escape")
         expect(broker_menu).to_be_focused()
         expect(landing_nav.get_by_role("link",name="All Broker News",exact=True)).not_to_be_visible()
-        g.goto(BASE+"/compare-brokers")
+        g.goto(BASE+"/broker-updates")
         nav=g.locator(".fx-public-terminal-sidebar")
         summary=nav.locator("summary[aria-label='Brokers subpages']")
         summary.focus()

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {ArrowRight,BarChart3,CalendarDays,Calculator,Coins,Globe,Landmark,Newspaper,ShieldCheck,Users,Star,BookOpen,Bell,Bookmark,TrendingUp,Crown,Scale} from "lucide-react";
+import {ArrowRight,BarChart3,CalendarDays,Calculator,Globe,Newspaper,ShieldCheck,Users,BookOpen,Crown,Scale} from "lucide-react";
 import type {RateSnapshot} from "@/lib/data/market-metrics";
 import {crossRate,crossChange,currencyStrength,observationLabel} from "@/lib/data/market-metrics";
 import type {Article} from "@/types/db";
