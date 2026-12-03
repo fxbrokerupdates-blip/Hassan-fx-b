@@ -994,5 +994,245 @@
         "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
       }
     ]
+  },
+  {
+    "slug": "multibank-group",
+    "attemptedOn": "2026-12-03",
+    "source": "https://multibankfx.com/en/products/forex",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Historical platform menu",
+        "value": "MT4; MT5; web traders; MultiBank-Plus",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://multibankfx.com/en/products/forex",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "naga",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.nagamarkets.com",
+    "result": "insufficient_access_or_scope",
+    "note": "Official site inaccessible.",
+    "facts": []
+  },
+  {
+    "slug": "oanda",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.oanda.com/sg-en/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Singapore platform menu",
+        "value": "OANDA mobile and web; MT4; MT5; TradingView; OANDA API",
+        "entity": "Not established",
+        "jurisdiction": "Singapore",
+        "source": "https://www.oanda.com/sg-en/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "oexn",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.oexn.com",
+    "result": "insufficient_access_or_scope",
+    "note": "Redirect to oexn.global had no readable content.",
+    "facts": []
+  },
+  {
+    "slug": "oneroyal",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.oneroyal.eu",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Published platform menu",
+        "value": "MT4 and MT5",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.oneroyal.eu",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "oqtima",
+    "attemptedOn": "2026-12-03",
+    "source": "https://oqtima.com/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "instrument",
+        "field": "Historical market disclosure",
+        "value": "Forex and gold; redirected from EU site to global site; EU offering not established.",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://oqtima.com/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "orbex",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.orbex.com.cy",
+    "result": "insufficient_access_or_scope",
+    "note": "Official Cyprus site inaccessible.",
+    "facts": []
+  },
+  {
+    "slug": "phillip-nova",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.phillipnova.com.sg/products/",
+    "result": "insufficient_access_or_scope",
+    "note": "Official products page inaccessible.",
+    "facts": []
+  },
+  {
+    "slug": "plus500",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.plus500.com/en-sg/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "instrument",
+        "field": "Singapore product disclosure",
+        "value": "CFDs",
+        "entity": "Not established",
+        "jurisdiction": "Singapore",
+        "source": "https://www.plus500.com/en-sg/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "pu-prime",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.puprime.com/forex/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Platform menu",
+        "value": "PU Prime App; copy trading; web trader; MT4; MT5; PU Social",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.puprime.com/forex/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "purple-trading",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.purple-trading.com",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Platform menu",
+        "value": "TradingView; cTrader; MT4; MT5",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.purple-trading.com",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "roboforex",
+    "attemptedOn": "2026-12-03",
+    "source": "https://roboforex.com/forex-trading/assets/forex/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Published platform options",
+        "value": "MetaTrader 4 and MetaTrader 5 accounts",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://roboforex.com/forex-trading/assets/forex/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "saxo",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.home.saxo/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Published platform options",
+        "value": "SaxoInvestor and SaxoTrader",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.home.saxo/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "scope-markets",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.scopeprime.eu",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "restriction",
+        "field": "Legacy EU site redirect",
+        "value": "EU site redirected to Scope Prime prime brokerage and liquidity services; legacy retail offering not established.",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.scopeprime.eu",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "skilling",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.skilling.com",
+    "result": "insufficient_access_or_scope",
+    "note": "Official site inaccessible.",
+    "facts": []
   }
 ]
