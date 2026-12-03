@@ -120,6 +120,10 @@ with sync_playwright() as p:
                         check(actions.get_by_role("link",name="Get Daily Free Tools").is_visible() and actions.get_by_role("link",name="Get Daily Free Tools").get_attribute("href")=="/free-tools",label+" secondary CMS hero action")
                         check(page.locator(".fx-reference-news-bar a").is_visible(),label+" desktop gold news bar")
                         check(page.locator(".fx-reference-hero-chips a").count() == 4,label+" configured hero chips")
+                        clocks = page.locator(".fx-reference-home").get_by_role("region", name="Market sessions")
+                        check(clocks.is_visible(), label + " market sessions visible")
+                        for city in ("Sydney", "Tokyo", "London", "New York"):
+                            check(clocks.get_by_text(city, exact=True).is_visible(), label + " session " + city)
                         check(page.locator(".fx-reference-news-pair").bounding_box()["y"] < page.locator(".fx-pro-ticker").bounding_box()["y"],label+" news before research ticker")
                         check(not page.get_by_role("button",name="Essential only",exact=True).is_visible(),label+" capture consent resolved")
                         for selector in (".fx-reference-creators", ".fx-partner-strip"):
@@ -178,6 +182,13 @@ with sync_playwright() as p:
                         current = page.locator('.fx-terminal-sidebar nav a[aria-current="page"]')
                         check(current.count() == 1 and current.get_attribute("href") == route, label + " unique active link")
                     if route == "/dashboard":
+                        overview = page.locator(".fx-member-overview")
+                        clocks = overview.get_by_role("region", name="Market sessions")
+                        check(clocks.is_visible(), label + " market sessions visible")
+                        for city in ("Sydney", "Tokyo", "London", "New York"):
+                            check(clocks.get_by_text(city, exact=True).is_visible(), label + " session " + city)
+                        check(overview.get_by_role("link", name="Trading plan", exact=True).get_attribute("href") == "/dashboard/trader#plan", label + " trading plan shortcut")
+                        check(overview.get_by_role("link", name="Account settings", exact=True).get_attribute("href") == "/dashboard/settings", label + " settings shortcut")
                         menu = page.locator(".fx-member-profile-menu")
                         menu.locator("summary").click()
                         check(menu.get_by_role("link", name="My profile").is_visible(), label + " account menu opens")
