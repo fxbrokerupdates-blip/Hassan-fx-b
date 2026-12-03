@@ -754,5 +754,245 @@
         "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
       }
     ]
+  },
+  {
+    "slug": "ig",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.ig.com/en",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "instrument",
+        "field": "International CFD menu",
+        "value": "Forex, indices, shares and commodities",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.ig.com/en",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "ingot-brokers",
+    "attemptedOn": "2026-12-03",
+    "source": "https://ingotbrokers.eu",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Platform menu",
+        "value": "MetaTrader 5",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://ingotbrokers.eu",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "instaforex",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.instaforex.eu",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "instrument",
+        "field": "Published product",
+        "value": "CFDs and cryptocurrency CFDs",
+        "entity": "Instant Trading EU Ltd",
+        "jurisdiction": "Not established",
+        "source": "https://www.instaforex.eu",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "interactive-brokers",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.interactivebrokers.com/en/trading/products-spot-currencies.php?menu=B",
+    "result": "insufficient_access_or_scope",
+    "note": "Official product page inaccessible.",
+    "facts": []
+  },
+  {
+    "slug": "ironfx",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.ironfxglobal.com/en/markets/forex/",
+    "result": "insufficient_access_or_scope",
+    "note": "Official product page inaccessible.",
+    "facts": []
+  },
+  {
+    "slug": "jfd",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.jfdbrokers.com",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Platform menu",
+        "value": "MT4; MT5; Stock3",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.jfdbrokers.com",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "justmarkets",
+    "attemptedOn": "2026-12-03",
+    "source": "https://justmarkets.eu",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "EU platform menu",
+        "value": "MT5 desktop, mobile and WebTerminal; JustMarkets Trading App",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://justmarkets.eu",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "key-to-trading",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.keytotrading.com",
+    "result": "insufficient_access_or_scope",
+    "note": "Official site inaccessible.",
+    "facts": []
+  },
+  {
+    "slug": "libertex",
+    "attemptedOn": "2026-12-03",
+    "source": "https://libertex.com",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "instrument",
+        "field": "Published product",
+        "value": "CFDs and shares; entity-specific ownership and availability not established.",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://libertex.com",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "lirunex",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.lirunex.eu",
+    "result": "insufficient_access_or_scope",
+    "note": "Official site inaccessible.",
+    "facts": []
+  },
+  {
+    "slug": "liteforex",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.liteforex.eu",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "restriction",
+        "field": "Regional redirect disclosure",
+        "value": "Website directed Australian visitor to LiteFinance Global LLC, not the EU operator.",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.liteforex.eu",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "lmax-global",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.lmax.com/global/trading/",
+    "result": "insufficient_access_or_scope",
+    "note": "Official trading page inaccessible.",
+    "facts": []
+  },
+  {
+    "slug": "m4markets",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.m4markets.eu",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Published platform menu",
+        "value": "cTrader",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.m4markets.eu",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "mitrade",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.mitrade.eu",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "instrument",
+        "field": "Published CFD market menu",
+        "value": "Forex, commodities, cryptocurrencies, shares, indices and ETFs",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.mitrade.eu",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "moneta-markets",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.monetamarkets.com/trading/products/forex/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "restriction",
+        "field": "UK restriction disclosed by website",
+        "value": "Moneta Markets Ltd states that its website is not directed at UK residents and that it is not FCA-authorised.",
+        "entity": "Moneta Markets Ltd",
+        "jurisdiction": "United Kingdom (restriction)",
+        "source": "https://www.monetamarkets.com/trading/products/forex/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
   }
 ]
