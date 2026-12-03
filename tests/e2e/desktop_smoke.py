@@ -67,7 +67,14 @@ if MODE == "auth":
         raise SystemExit("Guest screenshot manifest belongs to a different run")
 records = []
 
+def reset_capture_scroll(page):
+    # CSS smooth scrolling can otherwise leave sticky headers halfway down a capture.
+    page.evaluate("window.scrollTo({top:0,left:0,behavior:'instant'})")
+    page.wait_for_function("window.scrollY === 0 && window.scrollX === 0")
+    page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+
 def capture_route(page, width, kind, route):
+    reset_capture_scroll(page)
     filename = route_filename(width, kind, route)
     path = OUT / filename
     if path.exists():
@@ -84,14 +91,15 @@ def capture_approval(page, prefix, creator_selector):
             img.scroll_into_view_if_needed()
             page.wait_for_function("(el)=>el.complete&&el.naturalWidth>0", arg=img.element_handle(), timeout=10000)
         section.screenshot(path=str(OUT / f"1440-{prefix}-{suffix}.png"), animations="disabled")
-    page.evaluate("window.scrollTo(0,0)")
+    reset_capture_scroll(page)
     page.evaluate("""async () => {
         const imgs=Array.from(document.images).filter(i=>i.getClientRects().length && i.clientWidth>0);
         imgs.forEach(i=>i.loading='eager');
         await Promise.race([Promise.all(imgs.map(i=>i.decode().catch(()=>{}))), new Promise(r=>setTimeout(r,5000))]);
     }""")
+    reset_capture_scroll(page)
     page.screenshot(path=str(OUT / f"1440-{prefix}-full.png"), full_page=True, animations="disabled")
-    page.evaluate("window.scrollTo(0,0)")
+    reset_capture_scroll(page)
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
@@ -148,7 +156,7 @@ with sync_playwright() as p:
                                     check(img.evaluate("(el) => el.naturalWidth > 0"), label + " loaded card image")
                         if width == 1440:
                             capture_approval(page, "home", ".fx-reference-creators")
-                        page.evaluate("window.scrollTo(0,0)")
+                        reset_capture_scroll(page)
                         search = page.get_by_role("search").filter(has=page.get_by_role("textbox", name="Search the website"))
                         search.get_by_role("textbox").fill("gold")
                         search.get_by_role("button", name="Search").click()
@@ -200,10 +208,18 @@ with sync_playwright() as p:
                         check(clocks.is_visible(), label + " market sessions visible")
                         for city in ("Sydney", "Tokyo", "London", "New York"):
                             check(clocks.get_by_text(city, exact=True).is_visible(), label + " session " + city)
+                        impact = overview.locator(".fx-member-calendar-impact")
+                        check(impact.count() > 0, label + " populated calendar impact labels")
+                        for item in impact.all():
+                            check(item.evaluate("""el => {
+                                const range = document.createRange(); range.selectNodeContents(el);
+                                return range.getClientRects().length === 1 &&
+                                    el.scrollWidth <= el.clientWidth + 1;
+                            }"""), label + " single-line calendar impact label")
                         check(overview.get_by_role("link", name="Trading plan", exact=True).get_attribute("href") == "/dashboard/trader#plan", label + " trading plan shortcut")
                         check(overview.get_by_role("link", name="Account settings", exact=True).get_attribute("href") == "/dashboard/settings", label + " settings shortcut")
                         clocks.screenshot(path=str(OUT / f"{width}-dashboard-sessions.png"),animations="disabled")
-                        page.evaluate("window.scrollTo(0,0)")
+                        reset_capture_scroll(page)
                         menu = page.locator(".fx-member-profile-menu")
                         menu.locator("summary").click()
                         check(menu.get_by_role("link", name="My profile").is_visible(), label + " account menu opens")
