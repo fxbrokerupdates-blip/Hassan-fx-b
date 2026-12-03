@@ -29,8 +29,9 @@ do $test$ declare changed integer; begin
  update public.brokers set status='archived' where slug='broker-profile-boundary-fixture';
 end $test$;
 reset role;
+select set_config('request.jwt.claim.sub','',true);
 set local role anon;
-do $test$ begin if exists(select 1 from public.brokers where slug='broker-profile-boundary-fixture') then raise exception 'Archived profile exposed';end if;end $test$;
+do $test$ begin if auth.uid() is not null then raise exception 'Anonymous fixture retained authenticated subject';end if; if exists(select 1 from public.brokers where slug='broker-profile-boundary-fixture') then raise exception 'Archived profile exposed';end if;end $test$;
 reset role;
 rollback;
 select 'PASS broker profile direct API write boundary, shape validation, identity and archived visibility';
