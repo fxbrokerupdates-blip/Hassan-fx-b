@@ -478,5 +478,281 @@
         "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
       }
     ]
+  },
+  {
+    "slug": "fxcm",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.fxcm.com/markets/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Platform menu",
+        "value": "Trading Station; TradingView Pro; MetaTrader 4",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.fxcm.com/markets/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "fxglobe",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.fxglobe.eu",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "overview",
+        "field": "Published trading services",
+        "value": "Website includes stock trading, account types, deposits and withdrawals; current scope not established.",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.fxglobe.eu",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "fxgrow",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.fxgrow.com",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Platform menu",
+        "value": "MetaTrader 5 (mobile and desktop)",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.fxgrow.com",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "fxopen",
+    "attemptedOn": "2026-12-03",
+    "source": "https://fxopen.com/en/forex-trading/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "overview",
+        "field": "Regional trading menu",
+        "value": "Separate EU, UK, Middle East, Asia Pacific and international sites; demo accounts and payment information.",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://fxopen.com/en/forex-trading/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "fxpesa",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.fxpesa.com/ke-en/about-us/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Kenya platform menu",
+        "value": "MetaTrader 4; MetaTrader 5; Equiti Trader App",
+        "entity": "Not established",
+        "jurisdiction": "Kenya",
+        "source": "https://www.fxpesa.com/ke-en/about-us/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "fxpro",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.fxpro.com/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Platform menu",
+        "value": "FxPro Mobile App; WebTrader; TradingView; MT5; MT4; cTrader",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.fxpro.com/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "fxtm",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.fxtm.com/trading-instruments/forex",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "instrument",
+        "field": "Published market menu",
+        "value": "Forex; spot metals; commodity CFDs; stock and index CFDs; crypto CFDs; futures CFDs.",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.fxtm.com/trading-instruments/forex",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "fxtrading-com",
+    "attemptedOn": "2026-12-03",
+    "source": "https://help.fxtrading.com/en/articles/11470819-introduction-to-fxtrading-com",
+    "result": "insufficient_access_or_scope",
+    "note": "Publisher help page inaccessible.",
+    "facts": []
+  },
+  {
+    "slug": "gbe-brokers",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.gbebrokers.com",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Platform menu",
+        "value": "MetaTrader 5; MetaTrader 4; TradingView",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.gbebrokers.com",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "global-prime",
+    "attemptedOn": "2026-12-03",
+    "source": "https://globalprime.com/trading/forex",
+    "result": "insufficient_access_or_scope",
+    "note": "Publisher page inaccessible.",
+    "facts": []
+  },
+  {
+    "slug": "go-markets",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.gomarkets.com/en/markets/forex-cfds",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "instrument",
+        "field": "Published product",
+        "value": "Forex CFDs",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.gomarkets.com/en/markets/forex-cfds",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "hantec-markets",
+    "attemptedOn": "2026-12-03",
+    "source": "https://hmarkets.com/trading-markets/currencies/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "instrument",
+        "field": "Published product",
+        "value": "Forex CFDs on major, minor and exotic pairs",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://hmarkets.com/trading-markets/currencies/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "hfm",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.hfm.com/int/",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "International platform menu",
+        "value": "New WebTrader; HFM platform; MT4; MT5",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.hfm.com/int/",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "hycm",
+    "attemptedOn": "2026-12-03",
+    "source": "https://hycm.com/en/products",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "platform",
+        "field": "Platform menu",
+        "value": "MetaTrader 4; MetaTrader 5; HYCM Trader",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://hycm.com/en/products",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
+  },
+  {
+    "slug": "iforex",
+    "attemptedOn": "2026-12-03",
+    "source": "https://www.iforex.eu",
+    "result": "historical_publisher_disclosure",
+    "note": "Cached publisher content; current entity-specific confirmation pending.",
+    "facts": [
+      {
+        "category": "instrument",
+        "field": "Published product",
+        "value": "CFDs on shares, commodities and forex",
+        "entity": "Not established",
+        "jurisdiction": "Not established",
+        "source": "https://www.iforex.eu",
+        "checkedOn": "2026-12-03",
+        "status": "historical",
+        "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+      }
+    ]
   }
 ]
