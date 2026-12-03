@@ -9,6 +9,7 @@ import { BulkBar } from "@/components/admin/bulk-table";
 import { Pagination } from "@/components/news/pagination";
 import { flatParams, pageNum, str, type RawParams } from "@/lib/params";
 import { formatDate } from "@/lib/utils";
+import {profileGaps} from "@/lib/data/broker-profile-facts";
 
 type Props = { params: Promise<{ resource: string }>; searchParams: Promise<RawParams> };
 
@@ -43,6 +44,7 @@ export default async function ResourceList({ params, searchParams }: Props) {
   const createHref = `/admin/r/${key}/new${r.filters?.length && str(sp, r.filters[0].name) ? `?${r.filters[0].name}=${str(sp, r.filters[0].name)}` : ""}`;
 
   const cell = (row: Record<string, unknown>, c: (typeof r.list)[number]) => {
+    if(key==="brokers"&&c.name==="profile_gaps"){const g=profileGaps(row);return <span className="text-xs text-muted">{g.missing.length} missing · {g.stale} historical · {g.conflicting} conflicting</span>;}
     const v = row[c.name];
     if (c.kind === "badge") return <StatusBadge value={v as string} />;
     if (c.kind === "date") return <span className="whitespace-nowrap text-muted">{v ? formatDate(v as string, "UTC", true) : "—"}</span>;

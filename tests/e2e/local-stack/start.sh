@@ -84,6 +84,7 @@ $P -d app -f "$ROOT/supabase/ib-public-review-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/isolated-security-hardening.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/ib-direct-boundary-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/broker-profile-facts-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/tests/db/broker_profile_boundary.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/ib_direct_boundary.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/privileged_rpc_boundary.sql" >/dev/null
 # Real-profile route fixture for production-mode browser acceptance, never live data.
