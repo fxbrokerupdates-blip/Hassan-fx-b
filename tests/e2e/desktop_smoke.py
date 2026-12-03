@@ -3,33 +3,13 @@ Usage: FX_DESKTOP_BASE=http://localhost:3100 python3 tests/e2e/desktop_smoke.py
 No database resets, signups, or admin writes. Screenshots are local artifacts.
 """
 import os
+import json
+from desktop_capture_manifest import ROUTES, WIDTHS, MEMBER_ROUTES, AUTH_ROUTES, ADMIN_NAV, ADMIN_EXTRA, route_filename, run_identity
 from pathlib import Path
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 BASE = os.environ.get("FX_DESKTOP_BASE", "http://localhost:3100").rstrip("/")
 OUT = Path(os.environ.get("FX_DESKTOP_ARTIFACTS", "/tmp/fx-desktop-smoke"))
-ROUTES = (
-    "/", "/brokers", "/compare-brokers", "/broker-regulation",
-    "/broker-warnings", "/broker-promotions", "/broker-updates",
-    "/trading-updates", "/news", "/economic-calendar", "/market-quotes",
-    "/market-intelligence", "/currency-strength", "/market-sentiment",
-    "/central-banks", "/macroeconomic-data", "/free-tools",
-    "/trading-calculators", "/ib-programs", "/ib-directory", "/community",
-    "/search?q=gold", "/about", "/contact", "/legal", "/advertise",
-    "/newsletter", "/privacy", "/terms", "/disclaimer",
-    "/free-tools/banner-prompts", "/free-tools/video-scripts",
-    "/brokers/desktop-profile-fixture", "/news/sample-northbridge-markets-publishes-quarterly-trading-volume-report",
-    "/category/broker-news", "/maintenance", "/setup-required", "/account-suspended",
-)
-WIDTHS = (1024, 1280, 1366, 1440, 1920)
-MEMBER_ROUTES = (
-    "/dashboard", "/dashboard/market-watch", "/dashboard/broker-directory",
-    "/dashboard/brokers", "/dashboard/trader", "/dashboard/calendar",
-    "/dashboard/news?type=all", "/dashboard/news?type=broker", "/dashboard/news?type=trading",
-    "/dashboard/tools", "/dashboard/prompts", "/dashboard/scripts", "/dashboard/studio",
-    "/dashboard/ib", "/dashboard/community", "/dashboard/saved", "/dashboard/history",
-    "/dashboard/notifications", "/dashboard/profile", "/dashboard/settings", "/dashboard/support",
-)
 # Use a disposable authorized test member session, never a production owner's session.
 MODE = os.environ.get("FX_DESKTOP_MODE", "all")
 if MODE not in ("all", "guest", "auth"):
@@ -39,10 +19,6 @@ def available_state(key):
     return state if state and Path(state).is_file() else None
 MEMBER_STATE = available_state("FX_DESKTOP_MEMBER_STATE")
 ADMIN_STATE = available_state("FX_DESKTOP_ADMIN_STATE")
-AUTH_ROUTES = ("/login", "/signup", "/forgot-password", "/reset-password", "/verify-email", "/signup/success", "/login/mfa")
-ADMIN_NAV = ["/admin","/admin/live","/admin/analytics","/admin/rankings","/admin/content-performance","/admin/r/segments","/admin/reports","/admin/users","/admin/staff","/admin/r/requests","/admin/r/news?news_type=broker","/admin/r/news?news_type=trading","/admin/r/categories","/admin/r/brokers","/admin/r/regulations","/admin/r/promotions","/admin/r/reviews","/admin/ib","/admin/r/prompts","/admin/r/scripts","/admin/r/reports","/admin/community","/admin/media","/admin/r/sources","/admin/jobs","/admin/ai-studio","/admin/ai-settings","/admin/automation","/admin/homepage","/admin/r/ads","/admin/notifications","/admin/r/campaigns","/admin/r/subscribers","/admin/r/messages","/admin/r/enquiries","/admin/settings","/admin/r/flags","/admin/r/redirects","/admin/audit","/admin/health"]
-ADMIN_EXTRA = ("/admin/analytics?tab=funnels", "/admin/analytics?tab=retention", "/admin/settings?tab=analytics",
-               "/admin/r/news/new", "/admin/r/templates", "/admin/r/navigation", "/admin/r/footer", "/admin/r/social")
 failures = []
 
 def check(condition, message):
@@ -83,6 +59,40 @@ def prepare_capture(page, first_home=False):
     }""")
 
 OUT.mkdir(parents=True, exist_ok=True)
+if MODE in ("guest", "all") and (list(OUT.glob("*.png")) or list(OUT.glob("route-manifest-*.json"))):
+    raise SystemExit("Refusing stale desktop capture directory")
+if MODE == "auth":
+    previous = json.loads((OUT / "route-manifest-guest.json").read_text())
+    if previous["run"] != run_identity():
+        raise SystemExit("Guest screenshot manifest belongs to a different run")
+records = []
+
+def capture_route(page, width, kind, route):
+    filename = route_filename(width, kind, route)
+    path = OUT / filename
+    if path.exists():
+        raise ValueError(f"Duplicate route screenshot: {filename}")
+    page.screenshot(path=str(path), animations="disabled")
+    records.append([width, kind, route, filename])
+
+def capture_approval(page, prefix, creator_selector):
+    # Decode lazy images before full-page capture, including below-fold cards.
+    for selector, suffix in ((".fx-partner-strip", "partners"), (creator_selector, "creators")):
+        section = page.locator(selector).filter(visible=True).first
+        section.scroll_into_view_if_needed()
+        for img in section.locator("img").all():
+            img.scroll_into_view_if_needed()
+            page.wait_for_function("(el)=>el.complete&&el.naturalWidth>0", arg=img.element_handle(), timeout=10000)
+        section.screenshot(path=str(OUT / f"1440-{prefix}-{suffix}.png"), animations="disabled")
+    page.evaluate("window.scrollTo(0,0)")
+    page.evaluate("""async () => {
+        const imgs=Array.from(document.images).filter(i=>i.getClientRects().length && i.clientWidth>0);
+        imgs.forEach(i=>i.loading='eager');
+        await Promise.race([Promise.all(imgs.map(i=>i.decode().catch(()=>{}))), new Promise(r=>setTimeout(r,5000))]);
+    }""")
+    page.screenshot(path=str(OUT / f"1440-{prefix}-full.png"), full_page=True, animations="disabled")
+    page.evaluate("window.scrollTo(0,0)")
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for width in WIDTHS:
@@ -111,9 +121,9 @@ with sync_playwright() as p:
                     check(dimensions["content"] <= dimensions["viewport"] + 1,
                           label + f" horizontal overflow: {dimensions}")
                     check(not errors, label + " runtime errors: " + "; ".join(errors))
-                    name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-") or "home"
+
                     prepare_capture(page, first_home=route == "/")
-                    page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
+                    capture_route(page, width, "public", route)
                     if route == "/":
                         actions = page.locator(".fx-reference-hero-actions")
                         check(actions.get_by_role("link",name="Explore Updates").is_visible() and actions.get_by_role("link",name="Explore Updates").get_attribute("href")=="/news",label+" primary CMS hero action")
@@ -136,6 +146,8 @@ with sync_playwright() as p:
                                     img.wait_for(state="visible")
                                     page.wait_for_function("(el) => el.complete", arg=img.element_handle(), timeout=10000)
                                     check(img.evaluate("(el) => el.naturalWidth > 0"), label + " loaded card image")
+                        if width == 1440:
+                            capture_approval(page, "home", ".fx-reference-creators")
                         page.evaluate("window.scrollTo(0,0)")
                         search = page.get_by_role("search").filter(has=page.get_by_role("textbox", name="Search the website"))
                         search.get_by_role("textbox").fill("gold")
@@ -160,7 +172,7 @@ with sync_playwright() as p:
                     check(response is not None and response.ok, label + " HTTP")
                     check(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), label + " no overflow")
                     check(not errors, label + " runtime errors")
-                    page.screenshot(path=str(OUT / f"{width}-auth-{route.strip('/').replace('/', '-')}.png"), animations="disabled")
+                    capture_route(page, width, "auth", route)
                 except Exception as exc:
                     check(False, label + " " + str(exc))
             context.close()
@@ -197,9 +209,11 @@ with sync_playwright() as p:
                         check(menu.get_by_role("link", name="My profile").is_visible(), label + " account menu opens")
                         page.keyboard.press("Escape")
                         check(not menu.get_by_role("link", name="My profile").is_visible(), label + " account menu closes with Escape")
-                    name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-")
+
                     prepare_capture(page)
-                    page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
+                    capture_route(page, width, "member", route)
+                    if width == 1440 and route == "/dashboard":
+                        capture_approval(page, "dashboard", ".fx-member-creators")
                 except Exception as exc:
                     check(False, label + " " + str(exc))
             member.close()
@@ -234,10 +248,10 @@ with sync_playwright() as p:
                     check(response is not None and response.ok, label + " HTTP")
                     no_document_overflow(page, label)
                     check(not errors, label + " runtime errors: " + "; ".join(errors))
-                    name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-")
+
                     prepare_capture(page)
                     check(not errors, label + " post-render runtime errors: " + "; ".join(errors))
-                    page.screenshot(path=str(OUT / f"{width}-{name}.png"), animations="disabled")
+                    capture_route(page, width, "admin", route)
                 except Exception as exc:
                     check(False, label + " " + str(exc))
             admin.close()
@@ -246,5 +260,11 @@ if MODE != "guest" and not MEMBER_STATE:
     check(False, "authenticated member session unavailable")
 if MODE != "guest" and not ADMIN_STATE:
     check(False, "authenticated admin session unavailable")
+if not failures:
+    for mode, kinds in (("guest", {"public","auth"}), ("auth", {"member","admin"})):
+        if MODE not in ("all", mode):
+            continue
+        path = OUT / f"route-manifest-{mode}.json"
+        path.write_text(json.dumps({"run":run_identity(),"mode":mode,"records":[r for r in records if r[1] in kinds]},indent=2))
 print(f"{len(failures)} failed checks; screenshots: {OUT}")
 raise SystemExit(1 if failures else 0)

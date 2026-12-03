@@ -7,21 +7,19 @@ import html
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from desktop_capture_manifest import validate_artifacts
 
 if os.environ.get("FX_ISOLATED_STACK") != "1":
     raise SystemExit("Desktop review requires the isolated fixture")
 root = Path(os.environ["FX_DESKTOP_ARTIFACTS"]).resolve()
-files = sorted(root.glob("1440-*.png"))
-# The component fixture is separate; the route inventory is exactly 116 captures.
-files = [p for p in files if p.name != "1440-chart-fixture.png"]
-if len(files) != 116:
-    raise SystemExit(f"Expected 116 actual 1440px route captures, found {len(files)}")
+files, supplemental = validate_artifacts(root)
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page(viewport={"width": 1500, "height": 1100}, device_scale_factor=1)
-    for start in range(0, len(files), 9):
-        group = files[start:start+9]
+    for label, captures in (("route", files), ("supplemental", supplemental)):
+      for start in range(0, len(captures), 9):
+        group = captures[start:start+9]
         cards = "".join(
             f'<article><h2>{html.escape(f.stem[5:])}</h2><img src="{html.escape(f.as_uri(), quote=True)}" alt=""></article>'
             for f in group
@@ -34,12 +32,12 @@ with sync_playwright() as p:
             'article{min-width:0;border:1px solid #42566b;border-radius:6px;background:#12243a;padding:7px}'
             'h2{font-size:13px;overflow-wrap:anywhere;min-height:32px;margin:0 0 5px}'
             'img{display:block;width:100%;height:auto}</style></head><body>'
-            f'<h1>Desktop route review • 1440px • {start+1}–{start+len(group)} of {len(files)}</h1><main>{cards}</main></body></html>',
+            f'<h1>Desktop {label} review • 1440px • {start+1}–{start+len(group)} of {len(captures)}</h1><main>{cards}</main></body></html>',
             encoding="utf-8",
         )
         page.goto(source.as_uri())
         page.evaluate("Promise.all(Array.from(document.images).map(i=>i.decode()))")
         assert page.locator("img").count() == len(group)
-        page.screenshot(path=str(root / f"review-1440-{start//9+1:02d}.jpg"), full_page=True, type="jpeg", quality=88)
+        page.screenshot(path=str(root / f"review-1440-{start//9+1:02d}.jpg" if label == "route" else f"review-1440-supplemental-{start//9+1:02d}.jpg"), full_page=True, type="jpeg", quality=88)
     browser.close()
-print(f"PASS: {len(files)} actual isolated desktop screenshots included in review sheets")
+print(f"PASS: {len(files)} route and {len(supplemental)} supplemental 1440px captures included in review sheets; all five widths validated")

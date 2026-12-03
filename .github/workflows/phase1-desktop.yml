@@ -135,6 +135,7 @@ jobs:
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/seo_acceptance.py
       - name: Guest desktop browser acceptance
+        id: guest_desktop
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
         env:
           FX_DESKTOP_MODE: guest
@@ -232,8 +233,9 @@ jobs:
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/broker_entity_acceptance.py
       - name: Generate full 1440px desktop review sheets
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.authenticated.outcome == 'success' && matrix.suite == 'desktop' }}
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.guest_desktop.outcome == 'success' && steps.authenticated.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_capture_manifest_test.py
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_review_sheets.py
       - name: Upload bounded screenshot evidence
         if: ${{ always() && matrix.suite == 'desktop' }}
@@ -250,6 +252,10 @@ jobs:
             ${{ runner.temp }}/fx-desktop/*-chart-fixture.png
             ${{ runner.temp }}/fx-desktop/*-sessions.png
             ${{ runner.temp }}/fx-desktop/*-cms-*-partners.png
+            ${{ runner.temp }}/fx-desktop/1440-*-full.png
+            ${{ runner.temp }}/fx-desktop/1440-*-partners.png
+            ${{ runner.temp }}/fx-desktop/1440-*-creators.png
+            ${{ runner.temp }}/fx-desktop/route-manifest-*.json
             ${{ runner.temp }}/fx-desktop/review-1440-*.jpg
           retention-days: 1
           if-no-files-found: warn
