@@ -1432,3 +1432,43 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 }
 @media(min-width:1536px){.fx-v2-tools-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.fx-v2-home-board .fx-v2-panel{padding:15px}.fx-v2-quick>a{min-height:76px;font-size:13px}}
 @media(max-width:1023px){.fx-v2-home-board,.fx-v2-hero-market,.fx-v2-quick,.fx-v2-bottom,.fx-v2-workspace-stats,.fx-v2-workspace-board{display:none}.fx-v2-directory-grid,.fx-v2-calendar-grid,.fx-v2-tools-layout,.fx-v2-markets-board{display:grid;gap:12px;min-width:0}.fx-v2-featurelinks,.fx-v2-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fx-v2-featurelinks a,.fx-v2-tool,.fx-v2-panel{border:1px solid #39546a;border-radius:10px;padding:12px;min-width:0}.fx-v2-tool{display:flex;flex-direction:column;gap:6px}.fx-v2-panel-head{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.fx-v2-panel-head h2{flex:1}.fx-v2-rate,.fx-v2-event,.fx-v2-newsrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0}.fx-v2-news-thumb{display:none}.fx-v2-strength{display:flex;gap:8px}.fx-v2-strength-track{flex:1}.fx-v2-compare-cards{display:grid;gap:8px}.fx-v2-compare-cards>a{padding:8px;border:1px solid #39546a}.fx-v2-tip-links{display:grid;gap:8px}.fx-v2-hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.fx-v2-calendar-main,.fx-v2-calendar-rail,.fx-v2-directory-rail{min-width:0}}
+
+@media(min-width:1024px){
+.fx-page-heading[data-premium-page]::after{inset:0 0 0 39%;background:linear-gradient(90deg,#001830 0%,#00183000 15%,#00183000 94%,#000f1d 100%),url('/images/premium-v2/globe-laptop.svg') center center/contain no-repeat}
+.fx-page-heading[data-premium-page="news"]::after{background-image:linear-gradient(90deg,#001830 0%,transparent 15%,transparent 94%,#000f1d 100%),url('/images/premium-v2/news-screen.svg')}
+.fx-page-heading[data-premium-page="calendar"]::after{background-image:linear-gradient(90deg,#001830 0%,transparent 15%,transparent 94%,#000f1d 100%),url('/images/premium-v2/economic-calendar.svg')}
+.fx-page-heading[data-premium-page="tools"]::after{background-image:linear-gradient(90deg,#001830 0%,transparent 15%,transparent 94%,#000f1d 100%),url('/images/premium-v2/trading-tools.svg')}
+.fx-page-heading[data-premium-page="ib"]::after{background-image:linear-gradient(90deg,#001830 0%,transparent 15%,transparent 94%,#000f1d 100%),url('/images/premium-v2/ib-network.svg')}
+.fx-member-overview .fx-member-hero{background:linear-gradient(90deg,#001830 0%,#001830 35%,#00183030 75%,#00183000 100%),url('/images/premium-v2/workspace.svg') right center/auto 100% no-repeat,#001830;min-height:180px}
+.fx-v2-home .fx-v2-partner-strip .fx-partner-feature{position:relative;isolation:isolate;overflow:hidden;padding-left:clamp(98px,10vw,175px);min-height:146px}
+.fx-v2-home .fx-v2-partner-strip .fx-partner-feature::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:clamp(95px,10vw,170px);background:url('/images/premium-v2/crown.svg') center/contain no-repeat;z-index:-1}
+.fx-reference-home.fx-v2-home .fx-reference-hero-art{inset:0 26% 0 42%}.fx-reference-home.fx-v2-home .fx-reference-hero-art img{filter:none;object-fit:contain}
+.fx-reference-home.fx-v2-home .fx-reference-hero:after{background:linear-gradient(90deg,#001830 0%,#001830 36%,transparent 48%,transparent 67%,#001830 77%)}
+.fx-v2-home .fx-reference-hero-secondary{background:#f5f8fc;color:#071426}
+.fx-v2-home .fx-reference-hero-secondary:is(:hover,:focus-visible,:active){color:#071426}
+.fx-v2-home .fx-reference-hero-secondary:focus-visible{outline-color:#ffbe27}
+.fx-public-main:has(>.fx-page-heading[data-premium-page]) .fx-directory-overview{margin-bottom:12px}
+.fx-v2-quick-calc .fx-calculator-inputs{color:#071426}
+.fx-v2-quick-calc .fx-calculator-results .fx-calculator-result{color:#071426}
+.fx-v2-quick-calc .fx-calculator-disclaimer{color:#d6e4f3!important;margin-top:10px}
+.fx-v2-tools-banner img{flex:none;width:110px;height:110px;object-fit:contain}
+.fx-v2-ib .fx-v2-featurelinks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fx-public-main:has(>.fx-page-heading[data-premium-page]) .fx-news-rail .fx-rail-panel h2{color:#071426}
+.fx-public-main:has(>.fx-page-heading[data-premium-page]) .fx-news-rail .fx-rail-panel>a{color:#071426}
+.fx-public-main:has(>.fx-page-heading[data-premium-page]) .fx-news-filters :is(label,summary){color:#071426}
+.fx-v2-dark .fx-v2-panel-head h2{color:#fff}
+.fx-v2-calendar-rail .fx-v2-dark .fx-v2-source{color:#d6e4f3}
+.fx-v2-home .fx-v2-panel :is(a,button):focus-visible,.fx-v2-featurelinks>a:focus-visible,.fx-v2-quick>a:focus-visible{outline:3px solid #287ac8;outline-offset:2px}
+}
+
+@media(max-width:1023px){.fx-v2-tools-grid,.fx-v2-tools-banner,.fx-v2-directory-rail,.fx-v2-calendar-rail,.fx-v2-markets-board,.fx-news-rail>.fx-v2-panel,.fx-v2-ib>.fx-v2-featurelinks{display:none}.fx-v2-tools-layout>section:first-child{display:none}.fx-v2-hero-actions{display:none}}
+
+@media(min-width:1024px){
+.fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-nav{display:flex;flex:1 1 auto;min-width:0;flex-wrap:wrap;background:none;border:0;gap:0;padding:0;justify-content:center}
+.fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-header-main{max-width:1920px}
+.fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-original-nav{order:5;flex:1 1 100%;justify-content:center;border-top:1px solid #23445f;padding-top:4px}
+.fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-original-nav>a,.fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-original-nav>div>button{font-size:12px;padding:4px 8px}
+.fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header-search{flex:0 1 190px;min-width:140px}
+.fx-public-terminal-shell:has(.fx-public-main>.fx-page-heading[data-premium-page]) .fx-pro-original-nav{display:none}
+.fx-public-terminal-shell:has(.fx-public-main>.fx-page-heading[data-premium-page]) .fx-pro-header-main>div:last-child,.fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header-main>div:last-child{flex-shrink:0}
+}
