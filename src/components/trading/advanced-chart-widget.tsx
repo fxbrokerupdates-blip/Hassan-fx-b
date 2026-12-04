@@ -17,7 +17,8 @@ function ProviderFrame({src}:{src:string}){
  },[]);
  // The third-party loader never executes in the application origin.
  // Only the validated cross-origin widget receives its own origin.
- return provider?<iframe src={provider} title="Interactive chart by TradingView" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerPolicy="origin" className="w-full rounded-lg border-0" style={{height:"clamp(360px,65vh,600px)"}}/>:<iframe ref={bootstrap} src={src} onLoad={()=>bootstrap.current?.contentWindow?.postMessage({type:"fxbu:request-tradingview-frame"},"*")} title="Interactive chart by TradingView" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" className="w-full rounded-lg border-0" style={{height:"clamp(360px,65vh,600px)"}} loading="lazy"/>;
+ // Distinct keys prevent React reusing the opaque loader browsing context during navigation.
+ return provider?<iframe key="provider-frame" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src={provider} title="Interactive chart by TradingView" referrerPolicy="origin" className="w-full rounded-lg border-0" style={{height:"clamp(360px,65vh,600px)"}}/>:<iframe key="opaque-bootstrap" ref={bootstrap} src={src} onLoad={()=>bootstrap.current?.contentWindow?.postMessage({type:"fxbu:request-tradingview-frame"},"*")} title="Interactive chart by TradingView" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" className="w-full rounded-lg border-0" style={{height:"clamp(360px,65vh,600px)"}} loading="lazy"/>;
 }
 export function AdvancedChartWidget(){
  const [enabled,setEnabled]=useState(false),[symbol,setSymbol]=useState(instruments[0][0]),[period,setPeriod]=useState("D"),[retry,setRetry]=useState(0);

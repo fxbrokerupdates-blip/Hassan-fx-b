@@ -1,0 +1,47 @@
+name: Focused regional promotion acceptance
+on:
+  push:
+    branches: [phase-1-desktop-completion]
+    paths: ['tests/e2e/promotion_regional_acceptance.py','.github/workflows/promotion-regional-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  regional:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      FX_ISOLATED_STACK: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install dependencies and browser
+        run: |
+          npm ci
+          python3 -m venv "$RUNNER_TEMP/fx-venv"
+          "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/fx-venv/bin/python" -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+      - name: Isolated stack, lint, typecheck and build
+        run: |
+          npm run lint
+          npm run typecheck
+          bash tests/e2e/local-stack/start.sh
+          source .stack/app.env
+          mv pages "$RUNNER_TEMP/fx-static-pages"
+          npm run build
+          nohup node_modules/.bin/next start -p 3100 > "$RUNNER_TEMP/fx-next.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3100/login >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Actual regional filtering on desktop and mobile
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/promotion_regional_acceptance.py
