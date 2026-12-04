@@ -12,12 +12,12 @@ Updated 2026-12-04. Completion requires implementation, actual acceptance eviden
 | 6 | IB Portal | 5 | 4 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 5 | In progress |
 | 8 | Admin & Super Admin | 8 | 8 | Complete |
-| 9 | Notifications | 4 | 2 | In progress |
+| 9 | Notifications | 4 | 3 | In progress |
 | 10 | SEO & Website Growth | 6 | 4 | In progress |
 | 11 | Security & Performance | 6 | 4 | In progress |
 | 12 | Premium Mobile UI | 5 | 5 | Complete |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **61** | **74.39% — 21 remaining** |
+| **Total** | | **82** | **62** | **75.61% — 20 remaining** |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -812,3 +812,6 @@ The nested sandbox originally prevented provider cookie/localStorage access. The
 
 ### 2026-12-04 — 11.1 COMPLETE
 All four mandatory jobs in [47344255219](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47344255219) SUCCESS on 636ad6ad972c73f4a8047d7f577f52ac948718a6; desktop job 145079721146 confirms protected table RLS/private grants, 19 privileged RPC boundaries, active owner, suspended/unverified denial and actual API cross-origin/input/UTF8 limits, database quota and recovery. Reviewed advisor findings remain intentional scoped helpers/service-only tables. Exact preview dpl_HdvhyEKWknGJjxEtyED7e6SkHKvf READY, target null, development database separated from production. The succeeding 844d93ea58f30c8668aa6674e4461efda5984bac changed only tracker documentation. Original database security development scope accepted, not a claim that all production migrations or final security audit are complete. Official 61/82 (74.39%), 21 remaining. 11.6 separate.
+
+### 2026-12-04 — 9.2 COMPLETE (Email notifications; original Phase 9 order)
+Original sequence recovered in this tracker: 9.1 Web Push, 9.2 email, 9.3 alerts, 9.4 preferences/history. Later working notes incorrectly called Push 9.2; correct that label without adding a checkpoint. Actual isolated email notification queue, eligibility/opt-in/targeting, private RLS, bounded idempotent retry and duplicate prevention accepted in [47349044298](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47349044298), job 145096318044. Actual scheduler -> local HTTP-to-SMTP adapter -> disposable inbox receipt after deliberate 503, with successful retry, link and one message only. Exact integrated 298324d9589ba2d6f950e9cbecb7f59d266ccf52 successor [47356041126](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47356041126) also SUCCESS, job 145120705098. Exact nonproduction Vercel preview dpl_E5B4QF2TFP9J7BsVNieYY9U8JCTs READY, https://fx-broker-updates-nextjs-test-bkgzc1d1b.vercel.app. Email delivery development acceptance, not external production inbox or Resend configuration verification; authorized sender/provider activation remains Phase 13 release gate. Official 62/82 (75.61%), 20 remaining. No production change.
