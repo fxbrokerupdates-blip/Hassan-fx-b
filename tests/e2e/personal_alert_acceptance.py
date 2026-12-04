@@ -37,7 +37,6 @@ try:
         page.locator("input[name=currencies][value=EUR]").uncheck()
         page.locator("input[name=impacts][value=High]").uncheck()
         page.locator("input[name=impacts][value=Medium]").check()
-        event=page.locator("input[name=event_keys]").filter(has_not_text="unused").locator("xpath=..").filter(has_text="Isolated personal release fixture")
         # Select via the exact input value, avoiding any dependence on visible event ordering.
         event=page.locator("input[name=event_keys][value*='Isolated personal release fixture']")
         expect(event).to_have_count(1);event.check()
