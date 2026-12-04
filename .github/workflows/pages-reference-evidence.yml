@@ -1,0 +1,63 @@
+name: Read-only GitHub Pages reference evidence recovery
+on:
+  push:
+    branches: [premium-v2-pages-refinement]
+    paths: ['.github/workflows/pages-reference-evidence.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [home, brokers, markets, news, calendar, tools, ib]
+    env:
+      PAGE: ${{ matrix.page }}
+      RUN_ID: '47292084827'
+      CAPTURE_SHA: 'c999202c293434727bdef7e0466ab8856f6b4943'
+    steps:
+      - name: Download exact genuine live and candidate evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID --jq '.head_sha')" = "$CAPTURE_SHA"
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" --name pages-v2-live-desktop --dir "$RUNNER_TEMP/live"
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" --name pages-v2-candidate-desktop --dir "$RUNNER_TEMP/candidate"
+      - name: Decode original screenshot pixels for visual review
+        run: |
+          python -m pip install --quiet Pillow==11.3.0
+          python - <<'PY'
+          import os, io, json, base64, hashlib
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          page=os.environ['PAGE'];root=Path(os.environ['RUNNER_TEMP'])
+          w,h=(1672,941) if page in ('home','brokers','markets') else (1536,1024)
+          pair=Image.new('RGB',(1440,560),'#f5f8fc');d=ImageDraw.Draw(pair)
+          meta=[]
+          for i,site in enumerate(('live','candidate')):
+              filename=f'{page}-{w}x{h}-reference.png'
+              hits=list((root/site).rglob(filename));assert len(hits)==1,(site,filename,hits)
+              blob=hits[0].read_bytes()
+              with Image.open(hits[0]) as im:
+                  im.load();assert im.size==(w,h),(im.size,(w,h))
+                  d.text((i*720+12,8),site+' | '+str(w)+' x '+str(h),fill='#001830')
+                  reduced=im.convert('RGB');reduced.thumbnail((700,522))
+                  pair.paste(reduced,(i*720+10,28))
+                  meta.append({'site':site,'page':page,'width':w,'height':h,'sha256':hashlib.sha256(blob).hexdigest()})
+          out=io.BytesIO();pair.save(out,format='JPEG',quality=82,optimize=True)
+          data=base64.b64encode(out.getvalue()).decode()
+          Path('comparison').mkdir(exist_ok=True);(Path('comparison')/(page+'.jpg')).write_bytes(out.getvalue())
+          print('FX_META '+json.dumps(meta))
+          for i in range(0,len(data),2048):print('FX_JPEG '+data[i:i+2048],flush=True)
+          print('FX_END',flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages-review-${{ matrix.page }}
+          path: comparison/
+          retention-days: 7
