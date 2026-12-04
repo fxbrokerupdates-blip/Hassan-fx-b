@@ -65,7 +65,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
   }, []);
 
   // Close the drawer when navigating — handled in link onClick handlers below.
-  const navigate = () => { setOpen(false); setMenu(null); setProfileOpen(false); if(moreRef.current)moreRef.current.open=false; };
+  const navigate = () => { headerRef.current?.querySelector<HTMLDetailsElement>(".fx-v2-cms-menu")?.removeAttribute("open"); setOpen(false); setMenu(null); setProfileOpen(false); if(moreRef.current)moreRef.current.open=false; };
 
   function onSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -79,6 +79,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
       <div className="container-site flex h-[62px] items-center gap-4 fx-pro-header-main">
         <Logo src={logoUrl} name={siteName} priority />
 
+        {premium&&<details className="fx-v2-cms-menu"><summary>More resources</summary></details>}
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex fx-pro-original-nav">
           {top.map((item) => {
             const kids = children(item.id);

@@ -36,13 +36,6 @@ export async function BrokerDirectory({searchParams,basePath="/brokers"}:{search
       <PageHeader title="Find" gold="Broker Profiles Easily" description="Research broker profiles and compare published information. A listing is not an endorsement or proof of a license."
         crumbs={[{name:"Home",path:"/"},{name:"Brokers",path:"/brokers"}]} />
       <div className="container-site py-8 fx-directory fx-v2-directory">
-        <nav aria-label="Broker intelligence sections" className="fx-v2-featurelinks">{[{href:"/compare-brokers",label:"Compare Brokers",desc:"Compare published trading conditions",Icon:Scale},{href:"/broker-regulation",label:"Regulation Check",desc:"Find official license records",Icon:ShieldCheck},{href:"/brokers",label:"Broker Reviews",desc:"Explore broker profiles and reviews",Icon:Newspaper},{href:"/broker-warnings",label:"Broker Safety",desc:"Research regulator warnings",Icon:ShieldCheck},{href:"/broker-promotions",label:"Broker Offers",desc:"Review source-checked offers",Icon:BookOpen}].map(({href,label,desc,Icon})=><Link href={href} key={label}><Icon size={31}/><span><b>{label}</b><small>{desc}</small></span></Link>)}</nav>
-        <div className="card-plain mb-5 p-4 text-sm text-white/75 fx-directory-overview">
-          <strong className="text-gold-400">{inventory.unavailable?"Broker inventory unavailable":`${all.filter(b=>!b.is_sample).length} broker profiles`}</strong> · {all.filter(b=>!b.is_sample && records(b.id).length>0).length} profiles with checked entity license records.
-          <p className="mt-1">Products, costs and eligibility depend on the legal entity and country. Confirm licenses directly with the regulator before opening an account.</p>
-        </div>
-        <ResearchStats items={[{label:"Broker profiles",value:inventory.unavailable?"Unavailable":all.filter(b=>!b.is_sample).length},{label:"Recorded license checks",value:all.filter(b=>!b.is_sample&&records(b.id).length>0).length},{label:"Matched profiles",value:inventory.unavailable?"Unavailable":brokers.length},{label:"Platforms listed",value:platforms.length}]}/>
-        {inventory.truncated&&<p role="status" className="mb-3 text-sm text-muted">Directory inventory is capped; results may be incomplete.</p>}
         <form className="mb-6 grid gap-2 sm:grid-cols-[2fr_1fr_1fr_1fr_auto] fx-directory-filters" role="search">
           {selected.map(slug=><input type="hidden" name="compare" value={slug} key={slug}/>)}
           <input name="q" defaultValue={q} placeholder="Search name or platform" className="input" aria-label="Search brokers" />
@@ -51,6 +44,14 @@ export async function BrokerDirectory({searchParams,basePath="/brokers"}:{search
           <select name="sort" defaultValue={sort} className="input" aria-label="Sort"><option value="">Featured first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select>
           <button className="btn-gold px-5">Filter</button>
         </form>
+        <nav aria-label="Broker intelligence sections" className="fx-v2-featurelinks">{[{href:"/compare-brokers",label:"Compare Brokers",desc:"Compare published trading conditions",Icon:Scale},{href:"/broker-regulation",label:"Regulation Check",desc:"Find official license records",Icon:ShieldCheck},{href:"/brokers",label:"Broker Reviews",desc:"Explore broker profiles and reviews",Icon:Newspaper},{href:"/broker-warnings",label:"Broker Safety",desc:"Research regulator warnings",Icon:ShieldCheck},{href:"/broker-promotions",label:"Broker Offers",desc:"Review source-checked offers",Icon:BookOpen}].map(({href,label,desc,Icon})=><Link href={href} key={label}><Icon size={31}/><span><b>{label}</b><small>{desc}</small></span></Link>)}</nav>
+        <div className="card-plain mb-5 p-4 text-sm text-white/75 fx-directory-overview">
+          <strong className="text-gold-400">{inventory.unavailable?"Broker inventory unavailable":`${all.filter(b=>!b.is_sample).length} broker profiles`}</strong> · {all.filter(b=>!b.is_sample && records(b.id).length>0).length} profiles with checked entity license records.
+          <p className="mt-1">Products, costs and eligibility depend on the legal entity and country. Confirm licenses directly with the regulator before opening an account.</p>
+        </div>
+        <ResearchStats items={[{label:"Broker profiles",value:inventory.unavailable?"Unavailable":all.filter(b=>!b.is_sample).length},{label:"Recorded license checks",value:all.filter(b=>!b.is_sample&&records(b.id).length>0).length},{label:"Matched profiles",value:inventory.unavailable?"Unavailable":brokers.length},{label:"Platforms listed",value:platforms.length}]}/>
+        {inventory.truncated&&<p role="status" className="mb-3 text-sm text-muted">Directory inventory is capped; results may be incomplete.</p>}
+
         <BrokerComparison compared={compared} licenses={licenses} clearHref={basePath+"?"+new URLSearchParams(Object.entries({q,platform,jurisdiction,sort}).filter(([,v])=>v!==undefined) as [string,string][]).toString()}/>
         <div className="fx-v2-directory-grid"><section className="fx-v2-panel"><h2 className="section-title mb-3">Broker Directory</h2><form>
           {selected.filter(slug=>!visible.some(b=>b.slug===slug)).map(slug=><input type="hidden" name="compare" value={slug} key={slug}/>)}

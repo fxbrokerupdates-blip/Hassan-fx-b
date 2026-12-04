@@ -167,6 +167,7 @@ with sync_playwright() as p:
         skip.focus()
         g.keyboard.press("Enter")
         expect(g).to_have_url(re.compile("#main$"))
+        g.locator(".fx-v2-cms-menu summary").click()
         landing_nav=g.get_by_role("navigation",name="Main",exact=True)
         expect(landing_nav).to_be_visible()
         expect(landing_nav.get_by_role("link",name="Home",exact=True)).to_have_attribute("aria-current","page")

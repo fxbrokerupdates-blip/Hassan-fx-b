@@ -2,6 +2,8 @@
 import json
 import os
 import re
+import struct
+import zlib
 from pathlib import Path
 
 ROUTES = (
@@ -31,6 +33,15 @@ ADMIN_NAV = ["/admin","/admin/live","/admin/analytics","/admin/rankings","/admin
 ADMIN_EXTRA = ("/admin/analytics?tab=funnels", "/admin/analytics?tab=retention", "/admin/settings?tab=analytics",
                "/admin/r/news/new", "/admin/r/templates", "/admin/r/navigation", "/admin/r/footer", "/admin/r/social")
 
+REFERENCE_CAPTURES = (
+    ('home','public','/',1672,941), ('brokers','public','/brokers',1672,941),
+    ('markets','public','/market-quotes',1672,941), ('news','public','/news',1536,1024),
+    ('calendar','public','/economic-calendar',1536,1024), ('tools','public','/trading-calculators',1536,1024),
+    ('ib','public','/ib-directory',1536,1024), ('workspace','member','/dashboard',1536,1024),
+)
+def reference_filename(name,w,h):
+    return f'reference-{name}-{w}x{h}.png'
+
 def route_filename(width, kind, route):
     name = route.strip("/").replace("/", "-").replace("?", "-").replace("=", "-") or "home"
     return f"{width}-{'auth-' if kind == 'auth' else ''}{name}.png"
@@ -43,6 +54,7 @@ def supplemental_names():
     names.update(("1440-chart-fixture.png", "1440-cms-home-partners.png", "1440-cms-member-partners.png",
         "1440-home-full.png", "1440-dashboard-full.png", "1440-home-partners.png",
         "1440-home-creators.png", "1440-dashboard-partners.png", "1440-dashboard-creators.png"))
+    names.update(reference_filename(name,w,h) for name,_,_,w,h in REFERENCE_CAPTURES)
     return names
 
 def validate_capture_records(records):
@@ -69,6 +81,26 @@ def validate_capture_records(records):
         dynamic = extra
     return names
 
+def png_dimensions(path):
+    with path.open('rb') as f:
+        if f.read(8)!=b'\x89PNG\r\n\x1a\n': raise ValueError(f'Invalid PNG: {path.name}')
+        dimensions=None; idat=False
+        while True:
+            header=f.read(8)
+            if len(header)!=8: raise ValueError(f'Truncated PNG: {path.name}')
+            size,kind=struct.unpack('>I4s',header)
+            if size>100_000_000: raise ValueError(f'Invalid PNG chunk: {path.name}')
+            data=f.read(size); crc=f.read(4)
+            if len(data)!=size or len(crc)!=4 or struct.unpack('>I',crc)[0]!=zlib.crc32(kind+data): raise ValueError(f'Corrupt PNG: {path.name}')
+            if dimensions is None:
+                if kind!=b'IHDR' or size!=13: raise ValueError(f'Missing IHDR: {path.name}')
+                dimensions=struct.unpack('>II',data[:8])
+                if min(dimensions)<=0: raise ValueError(f'Invalid dimensions: {path.name}')
+            if kind==b'IDAT': idat=True
+            if kind==b'IEND':
+                if size or not idat or f.read(1): raise ValueError(f'Invalid PNG ending: {path.name}')
+                return dimensions
+
 def validate_artifacts(root):
     records = []
     for mode, kinds in (("guest", {"public", "auth"}), ("auth", {"member", "admin"})):
@@ -87,8 +119,8 @@ def validate_artifacts(root):
     expected = names | supplemental
     if actual != expected:
         raise ValueError(f"Screenshot inventory mismatch: missing={sorted(expected-actual)}, unexpected={sorted(actual-expected)}")
+    refs={reference_filename(name,w,h):(w,h) for name,_,_,w,h in REFERENCE_CAPTURES}
     for filename in expected:
-        with (root / filename).open("rb") as f:
-            if f.read(8) != b"\x89PNG\r\n\x1a\n":
-                raise ValueError(f"Invalid PNG: {filename}")
+        dimensions=png_dimensions(root/filename)
+        if filename in refs and dimensions!=refs[filename]: raise ValueError(f'Reference dimensions mismatch: {filename}')
     return sorted(root / n for n in names if n.startswith("1440-")), sorted(root / n for n in supplemental if n.startswith("1440-"))

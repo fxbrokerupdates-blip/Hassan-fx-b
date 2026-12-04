@@ -53,6 +53,9 @@ jobs:
       - name: Unit tests
         if: ${{ !cancelled() && matrix.suite == 'desktop' }}
         run: npm test
+      - name: Desktop screenshot inventory preflight
+        if: matrix.suite == 'desktop'
+        run: python3 -u tests/e2e/desktop_capture_manifest_test.py
       - name: Production dependency advisory gate
         if: ${{ !cancelled() && matrix.suite == 'desktop' }}
         run: npm audit --omit=dev --audit-level=high
@@ -242,26 +245,15 @@ jobs:
         run: |
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_capture_manifest_test.py
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_review_sheets.py
-      - name: Upload bounded screenshot evidence
+      - name: Upload complete isolated desktop screenshot evidence
         if: ${{ always() && matrix.suite == 'desktop' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: phase1-desktop-screenshots
           path: |
-            ${{ runner.temp }}/fx-desktop/*-home.png
-            ${{ runner.temp }}/fx-desktop/*-dashboard.png
-            ${{ runner.temp }}/fx-desktop/*-admin.png
-            ${{ runner.temp }}/fx-desktop/*-auth-login.png
-            ${{ runner.temp }}/fx-desktop/*-brokers.png
-            ${{ runner.temp }}/fx-desktop/*-market-quotes.png
-            ${{ runner.temp }}/fx-desktop/*-chart-fixture.png
-            ${{ runner.temp }}/fx-desktop/*-sessions.png
-            ${{ runner.temp }}/fx-desktop/*-cms-*-partners.png
-            ${{ runner.temp }}/fx-desktop/1440-*-full.png
-            ${{ runner.temp }}/fx-desktop/1440-*-partners.png
-            ${{ runner.temp }}/fx-desktop/1440-*-creators.png
+            ${{ runner.temp }}/fx-desktop/*.png
             ${{ runner.temp }}/fx-desktop/route-manifest-*.json
             ${{ runner.temp }}/fx-desktop/review-1440-*.jpg
             ${{ runner.temp }}/fx-desktop/broker-profiles/*.png
           retention-days: 1
-          if-no-files-found: warn
+          if-no-files-found: error

@@ -7,7 +7,7 @@ import html
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from desktop_capture_manifest import validate_artifacts
+from desktop_capture_manifest import validate_artifacts, WIDTHS, REFERENCE_CAPTURES, reference_filename
 
 if os.environ.get("FX_ISOLATED_STACK") != "1":
     raise SystemExit("Desktop review requires the isolated fixture")
@@ -40,4 +40,4 @@ with sync_playwright() as p:
             assert page.locator("img").count() == len(group)
             page.screenshot(path=str(root / (f"review-1440-{start//9+1:02d}.jpg" if label == "route" else f"review-1440-supplemental-{start//9+1:02d}.jpg")), full_page=True, type="jpeg", quality=88)
     browser.close()
-print(f"PASS: {len(files)} route and {len(supplemental)} supplemental 1440px captures included in review sheets; all five widths validated")
+print(f"PASS: {len(files)} route and {len(supplemental)} supplemental 1440px captures included in review sheets; all {len(WIDTHS)} widths and {len(REFERENCE_CAPTURES)} exact reference captures validated")

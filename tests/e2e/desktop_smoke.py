@@ -4,7 +4,7 @@ No database resets, signups, or admin writes. Screenshots are local artifacts.
 """
 import os
 import json
-from desktop_capture_manifest import ROUTES, WIDTHS, MEMBER_ROUTES, AUTH_ROUTES, ADMIN_NAV, ADMIN_EXTRA, route_filename, run_identity
+from desktop_capture_manifest import ROUTES, WIDTHS, MEMBER_ROUTES, AUTH_ROUTES, ADMIN_NAV, ADMIN_EXTRA, route_filename, run_identity, REFERENCE_CAPTURES, reference_filename, png_dimensions
 from pathlib import Path
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
@@ -118,7 +118,10 @@ with sync_playwright() as p:
                     page.evaluate("document.fonts.ready")
                     check(response is not None and response.ok, label + " HTTP")
                     if route == "/":
-                        check(page.get_by_role("navigation",name="Main",exact=True).is_visible(), label + " horizontal CMS navigation")
+                        check(page.get_by_role("navigation",name="Main desktop navigation").is_visible(), label + " horizontal primary navigation")
+                        page.locator(".fx-v2-cms-menu summary").click()
+                        check(page.get_by_role("navigation",name="Main",exact=True).is_visible(), label + " accessible CMS navigation")
+                        page.locator(".fx-v2-cms-menu summary").click()
                         check(not page.locator(".fx-public-terminal-sidebar").is_visible(), label + " full-width landing")
                     elif route in ("/brokers","/market-quotes","/market-intelligence","/news","/economic-calendar","/trading-calculators","/ib-directory","/ib-programs"):
                         check(not page.locator(".fx-public-terminal-sidebar").is_visible(), label + " full-width reference layout")
@@ -274,6 +277,35 @@ with sync_playwright() as p:
                 except Exception as exc:
                     check(False, label + " " + str(exc))
             admin.close()
+    # Separate exact source-image dimensions, never approximated by the 900px sweep.
+    for name,kind,route,width,height in REFERENCE_CAPTURES:
+        if (MODE == "guest" and kind != "public") or (MODE == "auth" and kind != "member"):
+            continue
+        if kind == "member" and not MEMBER_STATE:
+            check(False, "Reference workspace session missing")
+            continue
+        context=browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1,**({"storage_state":MEMBER_STATE} if kind=="member" else {}))
+        page=context.new_page()
+        errors=[]
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        label=f"Exact reference {name} {width}x{height}"
+        try:
+            response=page.goto(BASE+route,wait_until="domcontentloaded",timeout=30000)
+            page.locator("main#main").wait_for(state="visible",timeout=10000)
+            page.evaluate("document.fonts.ready")
+            check(response is not None and response.ok and (kind!="member" or "/dashboard" in page.url),label+" HTTP")
+            prepare_capture(page,first_home=route=="/")
+            no_document_overflow(page,label)
+            reset_capture_scroll(page)
+            path=OUT/reference_filename(name,width,height)
+            if path.exists(): raise ValueError("Duplicate reference capture")
+            page.screenshot(path=str(path),animations="disabled")
+            check(png_dimensions(path)==(width,height),label+" exact dimensions")
+            check(not errors,label+" runtime errors")
+        except Exception as exc:
+            check(False,label+" "+str(exc))
+        finally:
+            context.close()
     browser.close()
 if MODE != "guest" and not MEMBER_STATE:
     check(False, "authenticated member session unavailable")
