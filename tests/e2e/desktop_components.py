@@ -18,7 +18,7 @@ def sql(query):
     return subprocess.check_output(["psql","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-tAc",query], text=True).strip()
 def passed(label):
     print("PASS " + label, flush=True)
-def local_rest(path, token=None, method="GET", payload=None):
+def local_rest(path, token=None, method="GET", payload=None, diagnostic=False):
     # Only loopback test stack; never print tokens or error bodies.
     anon=os.environ["NEXT_PUBLIC_SUPABASE_ANON_KEY"]
     req=Request("http://localhost:54321"+path,method=method,
@@ -29,7 +29,14 @@ def local_rest(path, token=None, method="GET", payload=None):
             raw=resp.read()
             return resp.status,json.loads(raw) if raw else None
     except HTTPError as err:
-        err.read()
+        raw=err.read()
+        if diagnostic:
+            # Only the bounded PostgreSQL/PostgREST code; never log request data or tokens.
+            try:
+                code=json.loads(raw).get("code", "")
+            except (ValueError, AttributeError):
+                code=""
+            return err.code,code if isinstance(code,str) and re.fullmatch(r"[A-Z0-9]{1,12}",code) else "unknown"
         return err.code,None
 def local_token(email):
     status,body=local_rest("/auth/v1/token?grant_type=password",method="POST",payload={"email":email,"password":"DesktopFixture123"})
@@ -724,8 +731,15 @@ with sync_playwright() as p:
             assert sql("select notify::text from favourite_brokers where broker_id='"+target+"' and user_id='"+other_id+"'")=="false"
             direct={**review,"broker_id":target,"user_id":member_id,"review_type":"user","status":"pending","title":"Phase2 direct review fixture"}
             assert local_rest(reviews,None,"POST",direct)[0] in (401,403)
-            for invalid in ({**direct,"user_id":other_id},{**direct,"status":"approved"},{**direct,"review_type":"editorial"},{**direct,"broker_id":sample_id},{**direct,"rating":2.5}):
-                assert local_rest(reviews,member_token,"POST",invalid)[0]==403
+            invalid_cases=(("foreign owner",{**direct,"user_id":other_id}),("self approval",{**direct,"status":"approved"}),("editorial impersonation",{**direct,"review_type":"editorial"}),("sample broker",{**direct,"broker_id":sample_id}),("fractional rating",{**direct,"rating":2.5}),("missing rating",{**direct,"rating":None}),("rating outside bounds",{**direct,"rating":6}),("short title",{**direct,"title":"x"}),("short body",{**direct,"body":"x"}))
+            for case,invalid in invalid_cases:
+                count_before=sql("select count(*) from broker_reviews")
+                status,detail=local_rest(reviews,member_token,"POST",invalid,diagnostic=True)
+                count_after=sql("select count(*) from broker_reviews")
+                code=detail if isinstance(detail,str) else "none"
+                assert status==403 and count_before==count_after, f"Direct review rejection {case}: HTTP {status}, database code {code}, unchanged={count_before==count_after}"
+            assert m.request.post(review_url,data={**review,"broker_id":target,"rating":2.5},headers=headers).status==400
+            assert sql("select count(*) from broker_reviews where broker_id='"+target+"' and user_id='"+member_id+"'")=="0"
             sql("update feature_flags set enabled=false where key='user_reviews'")
             assert local_rest(reviews,member_token,"POST",direct)[0]==403
             sql("update feature_flags set enabled=true where key='user_reviews'")
