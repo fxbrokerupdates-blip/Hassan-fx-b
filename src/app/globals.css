@@ -1531,3 +1531,48 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 
 .fx-v2-cms-menu{display:none}
 @media(min-width:1024px){.fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-v2-cms-menu{display:block}}
+
+@media(min-width:1024px){
+.fx-reference-home.fx-v2-home .fx-reference-hero-art{inset:0 28% 0 42%;min-width:0}
+.fx-reference-home.fx-v2-home .fx-reference-hero-art img{object-fit:contain;object-position:center}
+.fx-reference-home.fx-v2-home .fx-reference-hero:after{background:linear-gradient(90deg,#001830 0%,#001830 35%,transparent 47%,transparent 69%,#001830 78%)}
+.fx-page-heading[data-premium-page]::after{inset:0 0 0 43%;opacity:1;background-position:center right 8%;background-size:auto 100%;background-repeat:no-repeat}
+.fx-page-heading[data-premium-page="brokers"]::after{background-image:url('/images/premium-v2/raster/broker-globe.webp')}
+.fx-page-heading[data-premium-page="markets"]::after{background-image:url('/images/premium-v2/raster/markets-globe.webp')}
+.fx-page-heading[data-premium-page="news"]::after{background-image:url('/images/premium-v2/raster/news-screen.webp')}
+.fx-page-heading[data-premium-page="calendar"]::after{background-image:url('/images/premium-v2/raster/calendar.webp')}
+.fx-page-heading[data-premium-page="tools"]::after{background-image:url('/images/premium-v2/raster/trading-tools.webp')}
+.fx-page-heading[data-premium-page="ib"]::after{background-image:url('/images/premium-v2/raster/ib-network.webp')}
+.fx-member-overview .fx-member-hero{background:linear-gradient(90deg,#001830 0%,#001830 31%,#00183040 53%,#00183000 78%),url('/images/premium-v2/raster/workspace.webp') right center/auto 100% no-repeat,#001830}
+.fx-v2-home .fx-v2-partner-strip .fx-partner-feature::before{background-image:url('/images/premium-v2/raster/crown.webp');width:clamp(98px,11vw,180px);left:6px}
+.fx-v2-home .fx-v2-partner-strip{grid-template-rows:auto auto auto;align-items:stretch}
+.fx-v2-home .fx-v2-partner-strip .fx-v2-partner-dott_plus{grid-column:1;grid-row:1;min-height:140px;padding-left:clamp(104px,12vw,192px)}
+.fx-v2-home .fx-v2-partner-strip .fx-v2-partner-facebook{grid-column:1;grid-row:3}
+.fx-v2-home .fx-v2-partner-strip .fx-v2-partner-linkedin{grid-column:2/4;grid-row:3}
+.fx-v2-home .fx-v2-partner-strip .fx-v2-bottom{grid-column:1/-1;grid-row:2}
+.fx-v2-home .fx-v2-partner-strip .fx-partner-card:not(.fx-partner-feature){min-height:66px;padding:10px}
+.fx-v2-home .fx-v2-partner-strip .fx-v2-program-card{grid-row:1;min-width:0;display:flex;align-items:center;gap:10px;padding:14px;background:#fff;color:#071426;border:1px solid #dce5f1;border-radius:13px;box-shadow:0 3px 12px #00183014}
+.fx-v2-program-partner{grid-column:2}.fx-v2-program-creator{grid-column:3}
+.fx-v2-program-card>span{min-width:0;flex:1}.fx-v2-program-card b,.fx-v2-program-card small{display:block}.fx-v2-program-card b{font-size:16px}.fx-v2-program-card small{font-size:12px;color:#536780;line-height:1.35;margin-top:6px}.fx-v2-program-card>img{width:48px;height:43px;object-fit:contain;flex:none;border-radius:8px}.fx-v2-program-card>svg{flex:none}
+.fx-v2-home .fx-v2-partner-strip:not(:has(.fx-v2-partner-dott_plus)){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.fx-v2-home .fx-v2-partner-strip:not(:has(.fx-v2-partner-dott_plus)) .fx-v2-program-partner{grid-column:1}.fx-v2-home .fx-v2-partner-strip:not(:has(.fx-v2-partner-dott_plus)) .fx-v2-program-creator{grid-column:2/4}
+.fx-v2-tool>img{width:100px;height:76px;object-fit:contain;filter:none;flex:none}
+.fx-v2-tool{min-height:205px;gap:7px}.fx-v2-tool small{font-size:12px;font-weight:400;line-height:1.35;color:#e0e9f4}
+.fx-v2-tools-banner img{width:clamp(140px,18vw,300px);height:auto;max-height:145px}
+.fx-v2-session-art{display:block;margin:0 auto 5px;object-fit:contain;max-width:100%;height:auto}
+.fx-v2-session-card{text-align:center;background:linear-gradient(135deg,#0b2943,#000f1d);border-color:#365777}
+.fx-v2-ib-highlights{padding-right:clamp(112px,11vw,170px);background:linear-gradient(90deg,#001830 0%,#001830 45%,#00183022 100%),url('/images/premium-v2/raster/growth-bars.webp') right center/auto 92% no-repeat,#001830}
+.fx-v2-news-feature-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:stretch}
+.fx-v2-news-feature-row>*{min-width:0}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-v2-news-feature-row .fx-news-feature{position:relative;display:flex;flex-direction:column;background:#001830;color:#fff;min-height:310px}
+.fx-v2-news-feature-row .fx-news-feature>a:first-child{width:100%;height:190px;aspect-ratio:auto}
+.fx-v2-news-feature-row .fx-news-feature .fx-news-copy{padding:14px}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-v2-news-feature-row .fx-news-feature h3,.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-v2-news-feature-row .fx-news-feature h3 a{color:#fff}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-v2-news-feature-row .fx-news-feature :is(.text-muted,[class*="text-white/"]){color:#d5e4f3}
+.fx-v2-news-compact{display:grid;align-content:start;gap:4px;background:#fff;border:1px solid #dce5f1;border-radius:12px;padding:8px;box-shadow:0 3px 12px #00183014}
+.fx-v2-news-compact>a{color:#071426;border-bottom:1px solid #e8eef6;padding:7px}
+.fx-v2-news-compact>a>img{width:100px;height:64px;object-fit:cover;flex:none}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-v2-news-compact .text-muted{color:#536780}
+}
+@media(min-width:1024px) and (max-width:1279px){.fx-v2-home .fx-v2-partner-strip .fx-v2-program-card{flex-wrap:wrap;padding:10px}.fx-v2-home .fx-v2-partner-strip .fx-v2-program-card>img{width:36px;height:34px}.fx-v2-program-card b{font-size:14px}.fx-v2-home .fx-v2-partner-strip .fx-v2-partner-dott_plus{padding-left:108px}.fx-v2-news-feature-row{grid-template-columns:1fr}.fx-v2-news-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1023px){.fx-v2-session-art{display:none}.fx-v2-news-feature-row{display:grid;gap:12px}.fx-v2-news-compact{display:grid;gap:5px}}

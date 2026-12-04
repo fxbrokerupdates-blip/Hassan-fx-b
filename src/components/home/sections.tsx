@@ -87,16 +87,16 @@ export function SocialCards({ data }: { data: HomepageContent["social_cards"] })
 }
 
 /** Desktop-only partner strip, using the existing admin-managed homepage cards. */
-export function DesktopPartnerCards({data,premiumLanding=false}:{data:HomepageContent["social_cards"];premiumLanding?:boolean}){
+export function DesktopPartnerCards({data,premiumLanding=false,programLinks,bottomLinks}:{data:HomepageContent["social_cards"];premiumLanding?:boolean;programLinks?:React.ReactNode;bottomLinks?:React.ReactNode}){
  const order=premiumLanding?["dott_plus","facebook","linkedin"]:["facebook","dott_plus","linkedin"];
  const cards=data.cards.filter(c=>c.visible!==false&&order.includes(c.key)).sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key));
  if(!cards.length)return null;
- return <section aria-label="Community and partner links" className={"fx-partner-strip"+(premiumLanding?" fx-v2-partner-strip":"")} style={{gridTemplateColumns:cards.length===3?(premiumLanding?"2.8fr 1fr 1fr":"1fr 1.15fr 1fr"):`repeat(${cards.length},minmax(0,1fr))`}}>{cards.map(c=>{
+ return <section aria-label="Community and partner links" className={"fx-partner-strip"+(premiumLanding?" fx-v2-partner-strip":"")} style={{gridTemplateColumns:premiumLanding?"minmax(0,2.8fr) minmax(0,1fr) minmax(0,1fr)":cards.length===3?"1fr 1.15fr 1fr":`repeat(${cards.length},minmax(0,1fr))`}}>{cards.map(c=>{
  const enabled=safePartnerDestination(c.href);const center=c.key==="dott_plus";
  const body=<><SocialIcon k={c.key} image={c.image_url}/><span className="fx-partner-copy"><strong>{c.title}</strong><small>{c.description}</small>{!enabled&&<small className="fx-partner-pending">Link coming soon</small>}{enabled&&c.cta_label?.trim()&&<small className="fx-partner-cta">{c.cta_label}</small>}</span><span className="fx-partner-action" aria-hidden="true">{center?<Download size={18}/>:<ArrowRight size={17}/>}</span></>;
- const cls="fx-partner-card"+(center?" fx-partner-feature":"")+(!enabled?" fx-partner-unavailable":"");
+ const cls="fx-partner-card"+(center?" fx-partner-feature":"")+(premiumLanding?" fx-v2-partner-"+c.key:"")+(!enabled?" fx-partner-unavailable":"");
  return enabled?<TrackedLink key={c.key} href={c.href} external={c.external} event={center?"dott_plus_click":c.key==="facebook"?"facebook_click":"linkedin_click"} meta={{placement:"home_partner_strip"}} className={cls}>{body}</TrackedLink>:<div key={c.key} className={cls}>{body}</div>;
- })}</section>;
+ })}{premiumLanding&&programLinks}{premiumLanding&&bottomLinks}</section>;
 }
 
 /* ---------------- Daily free tools ---------------- */
