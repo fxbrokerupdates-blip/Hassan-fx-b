@@ -11,7 +11,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://www.activtrades.com/en/forex",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "ActivTrader; TradingView; MetaTrader 5",
+          "entity": "Not established",
+          "source": "https://www.activtrades.com/en/forex",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "acy",
@@ -25,7 +40,33 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:47:42.29031+00",
-    "research": null
+    "research": {
+      "url": "https://acy.com/en/products/forex/",
+      "facts": [
+        {
+          "field": "Australian entity disclosure",
+          "value": "ACY Securities Pty Ltd; broker-disclosed AFSL 403863",
+          "entity": "ACY Securities Pty Ltd",
+          "source": "https://acy.com.au/en/campaign/global-ambassadors",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Australia",
+          "restrictions": "Indexed official disclosure; current register status and account-level conditions not independently confirmed."
+        },
+        {
+          "field": "SVG entity disclosure",
+          "value": "Company registration 2610 LLC 2022",
+          "entity": "ACY Capital LLC",
+          "source": "https://acy.com/en/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "St Vincent and the Grenadines",
+          "restrictions": "Company incorporation is not forex authorization; exact client agreement must be checked."
+        }
+      ]
+    }
   },
   {
     "slug": "admirals",
@@ -39,7 +80,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 04:37:50.287652+00",
-    "research": null
+    "research": {
+      "url": "https://admiralmarkets.com/",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "MetaTrader 4; MetaTrader 5; Admirals Platform; WebTrader; mobile",
+          "entity": "Not established",
+          "source": "https://admiralmarkets.com/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "amana",
@@ -53,7 +109,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://amana.app/legal-documents",
+      "facts": [
+        {
+          "field": "Published platform options",
+          "value": "amana app; web; MetaTrader 4; MetaTrader 5",
+          "entity": "Not established",
+          "source": "https://amana.app/legal-documents",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "anzo-capital",
@@ -67,7 +138,33 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.anzocapital.com/en",
+      "facts": [
+        {
+          "field": "Website operator disclosure",
+          "value": "Anzo Capital (SVG) LLC, incorporated in St Vincent and the Grenadines",
+          "entity": "Anzo Capital (SVG) LLC",
+          "source": "https://www.anzocapital.com/en",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "St Vincent and the Grenadines",
+          "restrictions": "Official indexed disclosure; direct account pages lacked readable details. Incorporation is not proof of broker authorization."
+        },
+        {
+          "field": "Platform disclosure",
+          "value": "MT4 and MT5 listed on broker site",
+          "entity": "Anzo Capital (SVG) LLC",
+          "source": "https://www.anzocapital.com/en",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "St Vincent and the Grenadines",
+          "restrictions": "Website disclosure only; platform availability depends on the actual client contract."
+        }
+      ]
+    }
   },
   {
     "slug": "atfx",
@@ -81,7 +178,33 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.atfx.com/en/",
+      "facts": [
+        {
+          "field": "Cyprus entity disclosure",
+          "value": "ATFX Global Markets (CY) Ltd",
+          "entity": "ATFX Global Markets (CY) Ltd",
+          "source": "https://www.atfx.com/en/legal",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Official indexed legal disclosure; direct trading-account page unavailable. No independent current authorization check."
+        },
+        {
+          "field": "UK website audience restriction",
+          "value": "Website states it is not directed at US or Belgian residents or jurisdictions outside lawful distribution",
+          "entity": "AT Global Markets (UK) Limited",
+          "source": "https://www.atfx.com/en/legal",
+          "status": "historical",
+          "category": "restriction",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "United Kingdom",
+          "restrictions": "Indexed legal disclosure; separate entity and country-specific conditions apply."
+        }
+      ]
+    }
   },
   {
     "slug": "avatrade",
@@ -95,7 +218,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.avatrade.com/",
+      "facts": [
+        {
+          "field": "Published platform options",
+          "value": "MT4; MT5; WebTrader; AvaTrade app; AvaOptions",
+          "entity": "Not established",
+          "source": "https://www.avatrade.com/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "axi",
@@ -109,7 +247,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 04:36:14.493724+00",
-    "research": null
+    "research": {
+      "url": "https://www.axi.com/int",
+      "facts": [
+        {
+          "field": "Published platform options",
+          "value": "MT4; MT5; Axi app",
+          "entity": "Not established",
+          "source": "https://www.axi.com/int",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "axiory",
@@ -123,7 +276,22 @@
     "dated": false,
     "sources": 1,
     "latest": "2026-11-25 04:39:04.927728+00",
-    "research": null
+    "research": {
+      "url": "https://www.axiory.com/markets/forex/",
+      "facts": [
+        {
+          "field": "Published platform options",
+          "value": "MT4; MT5; cTrader; Axiory App",
+          "entity": "Not established",
+          "source": "https://www.axiory.com/markets/forex/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "blackbull",
@@ -137,7 +305,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://blackbull.com/en/trading/instruments/forex/",
+      "facts": [
+        {
+          "field": "New Zealand company disclosure",
+          "value": "Company number 5463921; NZBN 9429041417799",
+          "entity": "Black Bull Group Limited",
+          "source": "https://blackbull.com/en/platforms/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "New Zealand",
+          "restrictions": "Official indexed disclosure; compliance page presented a wait screen. Company registration is not proof of current financial authorization."
+        }
+      ]
+    }
   },
   {
     "slug": "blueberry",
@@ -151,7 +334,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:47:42.29031+00",
-    "research": null
+    "research": {
+      "url": "https://blueberrymarkets.com/trading/forex/",
+      "facts": [
+        {
+          "field": "Published platform options",
+          "value": "MT4; MT5; TradingView; Blueberry X; cTrader",
+          "entity": "Not established",
+          "source": "https://blueberrymarkets.com/trading/forex/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "capex",
@@ -165,7 +363,33 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.capex.com/eu",
+      "facts": [
+        {
+          "field": "Website operator disclosure",
+          "value": "Key Way Investments Ltd; broker-disclosed CySEC licence 292/16",
+          "entity": "Key Way Investments Ltd",
+          "source": "https://capex.com/en/invest/stocks",
+          "status": "source_disclosure",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Broker disclosure only; current regulator status and new-account availability not established."
+        },
+        {
+          "field": "Stock investing platform",
+          "value": "CAPEX WebTrader",
+          "entity": "Key Way Investments Ltd",
+          "source": "https://capex.com/en/invest/stocks",
+          "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Stock investing page, not a CFD-account specification. Current availability requires checking."
+        }
+      ]
+    }
   },
   {
     "slug": "capital-com",
@@ -179,7 +403,33 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 04:36:14.493724+00",
-    "research": null
+    "research": {
+      "url": "https://capital.com/",
+      "facts": [
+        {
+          "field": "EU legal entity disclosure",
+          "value": "Capital Com Group Ltd (Cyprus registration HE 446198; broker-disclosed CySEC number 463/25)",
+          "entity": "Capital Com Group Ltd",
+          "source": "https://capital.com/en-eu/privacy-policy-global-cceu",
+          "status": "source_disclosure",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "EU privacy policy identifies this entity; individual client agreement and regulator register must be checked separately. No current licence status independently established."
+        },
+        {
+          "field": "EU legal entity disclosure",
+          "value": "Capital Com SV Investments Limited (Cyprus registration HE 354252; broker-disclosed CySEC number 319/17)",
+          "entity": "Capital Com SV Investments Limited",
+          "source": "https://capital.com/en-eu/privacy-policy-global-cceu",
+          "status": "source_disclosure",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "EU privacy policy identifies this entity; individual client agreement and regulator register must be checked separately. No current licence status independently established."
+        }
+      ]
+    }
   },
   {
     "slug": "cfi",
@@ -197,14 +447,14 @@
       "url": "https://cfi.trade/en/trade/forex",
       "facts": [
         {
-          "category": "instrument",
           "field": "Product",
           "value": "Spot forex and OTC derivatives",
           "entity": "CFI Financial Markets LLC",
-          "jurisdiction": "UAE",
           "source": "https://cfi.trade/en/uae/company/regulations",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "UAE",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
       ]
@@ -222,7 +472,45 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:47:09.118514+00",
-    "research": null
+    "research": {
+      "url": "https://www.schwab.com/learn/story/what-is-forex-trading",
+      "facts": [
+        {
+          "field": "Forex platform",
+          "value": "thinkorswim desktop, web and mobile",
+          "entity": "Charles Schwab Futures and Forex LLC",
+          "source": "https://www.schwab.com/forex",
+          "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "United States",
+          "restrictions": "Forex account eligibility and regional restrictions apply."
+        },
+        {
+          "field": "Forex commissions",
+          "value": "No separate forex trading commission; costs included in bid-ask spread",
+          "entity": "Charles Schwab Futures and Forex LLC",
+          "source": "https://www.schwab.com/forex",
+          "status": "source_disclosure",
+          "account": "Forex",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "United States",
+          "restrictions": "Broker-published pricing; actual spreads vary; other costs may apply."
+        },
+        {
+          "field": "Forex product coverage",
+          "value": "More than 65 currency pairs disclosed",
+          "entity": "Charles Schwab Futures and Forex LLC",
+          "source": "https://www.schwab.com/forex",
+          "status": "source_disclosure",
+          "category": "instrument",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "United States",
+          "restrictions": "Broker disclosure; instrument availability may change."
+        }
+      ]
+    }
   },
   {
     "slug": "cmc-markets",
@@ -236,7 +524,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.cmcmarkets.com/",
+      "facts": [
+        {
+          "field": "Company history and platform disclosure",
+          "value": "Publisher reports founding in 1989 and advertises MetaTrader.",
+          "entity": "Not established",
+          "source": "https://www.cmcmarkets.com/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "colmex-pro",
@@ -254,26 +557,26 @@
       "url": "https://www.colmexpro.com/",
       "facts": [
         {
-          "category": "account",
           "field": "Platform and base currency",
           "value": "Colmex Pro 2.0; USD",
           "entity": "Colmex Pro Ltd",
-          "jurisdiction": "Cyprus",
           "source": "https://www.colmexpro.com/pricing/",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
-          "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms.",
-          "account": "Multi-asset trading account"
+          "account": "Multi-asset trading account",
+          "category": "account",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         },
         {
-          "category": "platform",
           "field": "Platform",
           "value": "Colmex Pro 2.0",
           "entity": "Colmex Pro Ltd",
-          "jurisdiction": "Cyprus",
           "source": "https://www.colmexpro.com/faq/",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Cyprus",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
       ]
@@ -291,7 +594,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:47:42.29031+00",
-    "research": null
+    "research": {
+      "url": "https://www.dooprime.com/",
+      "facts": [
+        {
+          "field": "Mobile application",
+          "value": "D Prime mobile app advertises account and funding functions.",
+          "entity": "Not established",
+          "source": "https://www.dooprime.com/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "dukascopy",
@@ -305,7 +623,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:47:09.118514+00",
-    "research": null
+    "research": {
+      "url": "https://www.dukascopy.com/swiss/english/forex/trading/",
+      "facts": [
+        {
+          "field": "Swiss platform options",
+          "value": "JForex; web; mobile; MT4; MT5",
+          "entity": "Dukascopy Bank SA",
+          "source": "https://www.dukascopy.com/swiss/english/forex/trading/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Switzerland",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "easymarkets",
@@ -323,14 +656,14 @@
       "url": "https://www.easy-markets.com/int/en-my/",
       "facts": [
         {
-          "category": "platform",
           "field": "Published platform options",
           "value": "easyMarkets platform; MT4; MT5; TradingView platform",
           "entity": "Not established",
-          "jurisdiction": "Not established",
           "source": "https://www.easy-markets.com/int/en-my/platforms/",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
       ]
@@ -348,7 +681,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.eightcap.com/en/traders/markets/forex/",
+      "facts": [
+        {
+          "field": "Published platform options",
+          "value": "MT4; MT5; TradingView; TradeLocker",
+          "entity": "Not established",
+          "source": "https://www.eightcap.com/en/traders/markets/forex/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "equiti",
@@ -362,7 +710,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://www.equiti.com/sc-en/products/forex/",
+      "facts": [
+        {
+          "field": "Published product",
+          "value": "Forex CFDs",
+          "entity": "Not established",
+          "source": "https://www.equiti.com/sc-en/products/forex/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "errante",
@@ -376,7 +739,105 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.errante.eu",
+      "facts": [
+        {
+          "field": "Minimum net deposit",
+          "value": "USD 50",
+          "entity": "Errante Securities (Seychelles) Ltd",
+          "source": "https://errante-global.com/account-types/",
+          "status": "source_disclosure",
+          "account": "Standard",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Seychelles",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Spread and commission",
+          "value": "From 1.5 pips; no separate commission",
+          "entity": "Errante Securities (Seychelles) Ltd",
+          "source": "https://errante-global.com/account-types/",
+          "status": "source_disclosure",
+          "account": "Standard",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Seychelles",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Minimum net deposit",
+          "value": "USD 1,000",
+          "entity": "Errante Securities (Seychelles) Ltd",
+          "source": "https://errante-global.com/account-types/",
+          "status": "source_disclosure",
+          "account": "Premium",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Seychelles",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Minimum net deposit",
+          "value": "USD 5,000",
+          "entity": "Errante Securities (Seychelles) Ltd",
+          "source": "https://errante-global.com/account-types/",
+          "status": "source_disclosure",
+          "account": "VIP",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Seychelles",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Minimum net deposit",
+          "value": "USD 15,000",
+          "entity": "Errante Securities (Seychelles) Ltd",
+          "source": "https://errante-global.com/account-types/",
+          "status": "source_disclosure",
+          "account": "Tailor Made",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Seychelles",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Platforms",
+          "value": "MT4, MT5, cTrader and TradingView listed",
+          "entity": "Errante Securities (Seychelles) Ltd",
+          "source": "https://errante-global.com/account-types/",
+          "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Seychelles",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Maximum leverage",
+          "value": "Conflicting indexed and rendered leverage limits; not established",
+          "entity": "Errante Securities (Seychelles) Ltd",
+          "source": "https://errante-global.com/account-types/",
+          "status": "conflicting",
+          "account": "Standard",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Seychelles",
+          "restrictions": "Obtain the applicable contract and current specification before displaying a numeric leverage limit."
+        },
+        {
+          "field": "Register identity",
+          "value": "CySEC register identifies Notely Trading Ltd, licence 383/20",
+          "entity": "Notely Trading Ltd",
+          "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86468/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Regulator page snapshot; EU terms separate from Seychelles, live authorization not certified."
+        }
+      ]
+    }
   },
   {
     "slug": "etoro",
@@ -390,7 +851,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 04:36:14.493724+00",
-    "research": null
+    "research": {
+      "url": "https://www.etoro.com/",
+      "facts": [
+        {
+          "field": "Product menu",
+          "value": "Stocks; crypto; ETFs; futures; copy trading. Product type and ownership not established for particular entities.",
+          "entity": "Not established",
+          "source": "https://www.etoro.com/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "exness",
@@ -404,7 +880,22 @@
     "dated": false,
     "sources": 5,
     "latest": "2026-11-25 04:36:14.493724+00",
-    "research": null
+    "research": {
+      "url": "https://www.exness.com/",
+      "facts": [
+        {
+          "field": "Published product categories",
+          "value": "CFDs on forex, commodities, stocks, indices and cryptocurrencies",
+          "entity": "Not established",
+          "source": "https://www.exness.com/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fbs",
@@ -418,7 +909,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://fbs.com/trading/specs/forex",
+      "facts": [
+        {
+          "field": "Published product categories",
+          "value": "Forex CFDs; menu also lists metals, indices, energies, stocks and crypto.",
+          "entity": "Not established",
+          "source": "https://fbs.com/trading/specs/forex",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "finansero",
@@ -432,7 +938,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.finansero.com",
+      "facts": [
+        {
+          "field": "Published product categories",
+          "value": "CFDs on commodities, ETFs, forex, indices, shares and synthetic products",
+          "entity": "Not established",
+          "source": "https://finansero.com/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "finpros",
@@ -446,7 +967,45 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.finpros.eu",
+      "facts": [
+        {
+          "field": "Website operator",
+          "value": "Seychelles entity, company number 8429300-1",
+          "entity": "FinPros Financial Ltd",
+          "source": "https://finpros.com/trading-accounts/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Seychelles",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Account type",
+          "value": "Pro account disclosed",
+          "entity": "FinPros Financial Ltd",
+          "source": "https://finpros.com/pro/",
+          "status": "historical",
+          "account": "Pro",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Seychelles",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "EU register identity",
+          "value": "Cyprus register lists 418/22 and finpros.eu",
+          "entity": "Finquotes Financial (Cyprus) Ltd",
+          "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/94428/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Separate EU entity; Seychelles trading terms cannot be applied to it."
+        }
+      ]
+    }
   },
   {
     "slug": "forex-com",
@@ -460,7 +1019,58 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.forex.com/en/",
+      "facts": [
+        {
+          "field": "Pricing",
+          "value": "Spread-only pricing, no separate commission",
+          "entity": "GAIN Capital Group LLC",
+          "source": "https://www.forex.com/en-us/trading-accounts/compare-trading-accounts/",
+          "status": "historical",
+          "account": "Spread-only",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "United States",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Commission",
+          "value": "USD 7 per USD 100,000 traded",
+          "entity": "GAIN Capital Group LLC",
+          "source": "https://www.forex.com/en-us/trading-accounts/compare-trading-accounts/",
+          "status": "historical",
+          "account": "RAW pricing",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "United States",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Initial deposit",
+          "value": "USD 100",
+          "entity": "GAIN Capital Group LLC",
+          "source": "https://www.forex.com/en-us/trading-accounts/new-trading-account/",
+          "status": "historical",
+          "account": "Spread-only / RAW pricing",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "United States",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Platforms",
+          "value": "FOREX.com; MT4 for spread-only, MT5 for RAW pricing",
+          "entity": "GAIN Capital Group LLC",
+          "source": "https://www.forex.com/en-us/trading-accounts/compare-trading-accounts/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "United States",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        }
+      ]
+    }
   },
   {
     "slug": "fortrade",
@@ -474,7 +1084,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.fortrade.com/",
+      "facts": [
+        {
+          "field": "Published product",
+          "value": "CFDs; demo facility",
+          "entity": "Fortrade (Mauritius) Ltd",
+          "source": "https://www.fortrade.com/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Mauritius",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fp-markets",
@@ -488,7 +1113,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 04:37:50.287652+00",
-    "research": null
+    "research": {
+      "url": "https://www.fpmarkets.com/",
+      "facts": [
+        {
+          "field": "Regional platform menu",
+          "value": "MT4; MT5; TradingView; cTrader; WebTrader",
+          "entity": "Not established",
+          "source": "https://www.fpmarkets.com/en-in/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fusion-markets",
@@ -502,7 +1142,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://fusionmarkets.com/Trading/Forex",
+      "facts": [
+        {
+          "field": "Published account menu",
+          "value": "Zero; Classic; Demo; swap-free. Entity and account conditions not established.",
+          "entity": "Not established",
+          "source": "https://fusionmarkets.com/Trading/Forex",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fxcc",
@@ -516,7 +1171,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.fxcc.eu",
+      "facts": [
+        {
+          "field": "Published mobile platform",
+          "value": "Trading app for iOS and Android",
+          "entity": "Not established",
+          "source": "https://www.fxcc.eu",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fxcm",
@@ -530,7 +1200,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.fxcm.com/markets/",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "Trading Station; TradingView Pro; MetaTrader 4",
+          "entity": "Not established",
+          "source": "https://www.fxcm.com/markets/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fxglobe",
@@ -544,7 +1229,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.fxglobe.eu",
+      "facts": [
+        {
+          "field": "Published trading services",
+          "value": "Website includes stock trading, account types, deposits and withdrawals; current scope not established.",
+          "entity": "Not established",
+          "source": "https://www.fxglobe.eu",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fxgrow",
@@ -558,7 +1258,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.fxgrow.com",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "MetaTrader 5 (mobile and desktop)",
+          "entity": "Not established",
+          "source": "https://www.fxgrow.com",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fxgt",
@@ -576,14 +1291,14 @@
       "url": "https://fxgt.com/account-types/",
       "facts": [
         {
-          "category": "overview",
           "field": "Account availability",
           "value": "Account conditions and promotions vary by country",
           "entity": "Not established",
-          "jurisdiction": "Not established",
           "source": "https://fxgt.com/account-types/",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "overview",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
           "restrictions": "Do not infer EU retail eligibility; publisher expressly excludes EU retail from GT Investment Services Ltd."
         }
       ]
@@ -601,7 +1316,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://fxopen.com/en/forex-trading/",
+      "facts": [
+        {
+          "field": "Regional trading menu",
+          "value": "Separate EU, UK, Middle East, Asia Pacific and international sites; demo accounts and payment information.",
+          "entity": "Not established",
+          "source": "https://fxopen.com/en/forex-trading/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fxpesa",
@@ -615,7 +1345,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.fxpesa.com/ke-en/about-us/",
+      "facts": [
+        {
+          "field": "Kenya platform menu",
+          "value": "MetaTrader 4; MetaTrader 5; Equiti Trader App",
+          "entity": "Not established",
+          "source": "https://www.fxpesa.com/ke-en/about-us/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Kenya",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fxpro",
@@ -629,7 +1374,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 04:36:14.493724+00",
-    "research": null
+    "research": {
+      "url": "https://www.fxpro.com/",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "FxPro Mobile App; WebTrader; TradingView; MT5; MT4; cTrader",
+          "entity": "Not established",
+          "source": "https://www.fxpro.com/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fxtm",
@@ -643,7 +1403,22 @@
     "dated": false,
     "sources": 1,
     "latest": "2026-11-25 04:39:04.927728+00",
-    "research": null
+    "research": {
+      "url": "https://www.fxtm.com/trading-instruments/forex",
+      "facts": [
+        {
+          "field": "Published market menu",
+          "value": "Forex; spot metals; commodity CFDs; stock and index CFDs; crypto CFDs; futures CFDs.",
+          "entity": "Not established",
+          "source": "https://www.fxtm.com/trading-instruments/forex",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "fxtrading-com",
@@ -657,7 +1432,44 @@
     "dated": false,
     "sources": 1,
     "latest": "2026-11-25 05:41:05.437484+00",
-    "research": null
+    "research": {
+      "url": "https://help.fxtrading.com/en/articles/11470819-introduction-to-fxtrading-com",
+      "facts": [
+        {
+          "field": "Australian entity",
+          "value": "Broker identifies AFSL 337985",
+          "entity": "Gleneagle Securities (Aust) Pty Limited",
+          "source": "https://help.fxtrading.com/en/articles/11476958-which-fxt-regulatory-entity-applies-to-my-account",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Australia",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Non-Australian entity",
+          "value": "Eligible non-Australian residents; disclosed licence 40256",
+          "entity": "Gleneagle Securities Pty Limited",
+          "source": "https://help.fxtrading.com/en/articles/11476958-which-fxt-regulatory-entity-applies-to-my-account",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Vanuatu",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Account names",
+          "value": "Standard, Standard Pro, Standard Plus and Raw Spread",
+          "entity": "Not established",
+          "source": "https://help.fxtrading.com/en/articles/11864119-which-trading-account-types-does-fxtrading-com-offer",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Not established",
+          "restrictions": "Account availability varies by entity, region and portal profile; no single entity-specific terms established."
+        }
+      ]
+    }
   },
   {
     "slug": "gbe-brokers",
@@ -671,7 +1483,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.gbebrokers.com",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "MetaTrader 5; MetaTrader 4; TradingView",
+          "entity": "Not established",
+          "source": "https://www.gbebrokers.com",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "global-prime",
@@ -685,7 +1512,94 @@
     "dated": false,
     "sources": 1,
     "latest": "2026-11-25 05:33:20.358442+00",
-    "research": null
+    "research": {
+      "url": "https://globalprime.com/trading/forex",
+      "facts": [
+        {
+          "field": "Spread",
+          "value": "From 0.9 pips",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "source": "https://globalprime.com.au/trading-accounts/account-types",
+          "status": "source_disclosure",
+          "account": "Standard",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Australia",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Commission",
+          "value": "No separate commission",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "source": "https://globalprime.com.au/trading-accounts/account-types",
+          "status": "source_disclosure",
+          "account": "Standard",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Australia",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Minimum deposit",
+          "value": "No minimum disclosed",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "source": "https://globalprime.com.au/trading-accounts/account-types",
+          "status": "source_disclosure",
+          "account": "Standard",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Australia",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Spread",
+          "value": "From 0.0 pips",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "source": "https://globalprime.com.au/trading-accounts/account-types",
+          "status": "source_disclosure",
+          "account": "Raw",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Australia",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Commission",
+          "value": "$3.50 per side (broker displays $3.5 per side; confirm base currency)",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "source": "https://globalprime.com.au/trading-accounts/account-types",
+          "status": "source_disclosure",
+          "account": "Raw",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Australia",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Minimum deposit",
+          "value": "No minimum disclosed",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "source": "https://globalprime.com.au/trading-accounts/account-types",
+          "status": "source_disclosure",
+          "account": "Raw",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Australia",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Platforms",
+          "value": "MT4 and MT5 listed",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "source": "https://globalprime.com.au/trading-accounts/account-types",
+          "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Australia",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        }
+      ]
+    }
   },
   {
     "slug": "go-markets",
@@ -699,7 +1613,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.gomarkets.com/en/markets/forex-cfds",
+      "facts": [
+        {
+          "field": "Published product",
+          "value": "Forex CFDs",
+          "entity": "Not established",
+          "source": "https://www.gomarkets.com/en/markets/forex-cfds",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "hantec-markets",
@@ -713,7 +1642,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://hmarkets.com/trading-markets/currencies/",
+      "facts": [
+        {
+          "field": "Published product",
+          "value": "Forex CFDs on major, minor and exotic pairs",
+          "entity": "Not established",
+          "source": "https://hmarkets.com/trading-markets/currencies/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "hfm",
@@ -727,7 +1671,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 04:36:14.493724+00",
-    "research": null
+    "research": {
+      "url": "https://www.hfm.com/",
+      "facts": [
+        {
+          "field": "International platform menu",
+          "value": "New WebTrader; HFM platform; MT4; MT5",
+          "entity": "Not established",
+          "source": "https://www.hfm.com/int/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "hycm",
@@ -741,7 +1700,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://hycm.com/en/products",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "MetaTrader 4; MetaTrader 5; HYCM Trader",
+          "entity": "Not established",
+          "source": "https://hycm.com/en/products",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "ic-markets",
@@ -756,30 +1730,31 @@
     "sources": 4,
     "latest": "2026-11-25 04:37:51.993691+00",
     "research": {
+      "url": "https://www.ic.com/en/",
       "facts": [
         {
-          "category": "account",
           "field": "Account name and spread model",
           "value": "Standard; spread-based pricing",
           "entity": "IC Markets (EU) Ltd",
-          "jurisdiction": "Cyprus",
           "source": "https://www.icmarkets.eu/en/help-resources/faqs",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
-          "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms.",
-          "account": "Standard"
+          "account": "Standard",
+          "category": "account",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         },
         {
-          "category": "account",
           "field": "Account name and spread model",
           "value": "Raw Spread; variable pricing",
           "entity": "IC Markets (EU) Ltd",
-          "jurisdiction": "Cyprus",
           "source": "https://www.icmarkets.eu/en/trading-pricing/trading-costs",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
-          "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms.",
-          "account": "Raw Spread"
+          "account": "Raw Spread",
+          "category": "account",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
       ]
     }
@@ -796,7 +1771,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.iforex.eu",
+      "facts": [
+        {
+          "field": "Published product",
+          "value": "CFDs on shares, commodities and forex",
+          "entity": "Not established",
+          "source": "https://www.iforex.eu",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "ig",
@@ -810,7 +1800,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.ig.com/en",
+      "facts": [
+        {
+          "field": "International CFD menu",
+          "value": "Forex, indices, shares and commodities",
+          "entity": "Not established",
+          "source": "https://www.ig.com/en",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "ingot-brokers",
@@ -824,7 +1829,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://ingotbrokers.eu",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "MetaTrader 5",
+          "entity": "Not established",
+          "source": "https://ingotbrokers.eu",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "instaforex",
@@ -838,7 +1858,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.instaforex.eu",
+      "facts": [
+        {
+          "field": "Published product",
+          "value": "CFDs and cryptocurrency CFDs",
+          "entity": "Instant Trading EU Ltd",
+          "source": "https://www.instaforex.eu",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "interactive-brokers",
@@ -852,7 +1887,45 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.interactivebrokers.com/en/trading/products-spot-currencies.php?menu=B",
+      "facts": [
+        {
+          "field": "Minimum opening deposit",
+          "value": "No minimum for cash account",
+          "entity": "Interactive Brokers LLC",
+          "source": "https://www.interactivebrokers.com/support/faq/content/minimum-deposit-open-account-interactive-32659392",
+          "status": "historical",
+          "account": "Cash",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "United States",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Leveraged forex",
+          "value": "US IBLLC clients generally need Eligible Contract Participant status",
+          "entity": "Interactive Brokers LLC",
+          "source": "https://www.interactivebrokers.com/support/faq/content/am-resident-u-s-trade-67416550",
+          "status": "historical",
+          "category": "restriction",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "United States",
+          "restrictions": "Cash conversion is not leveraged forex; specific permissions required."
+        },
+        {
+          "field": "Spot currency commission",
+          "value": "From 0.20 basis point times trade value; USD 2 minimum per order",
+          "entity": "Not established",
+          "source": "https://www.interactivebrokers.com/support/faq/content/43893342",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Not established",
+          "restrictions": "Group FAQ; exact entity, pricing tier and trading permissions must be checked."
+        }
+      ]
+    }
   },
   {
     "slug": "ironfx",
@@ -866,7 +1939,33 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.ironfxglobal.com/en/markets/forex/",
+      "facts": [
+        {
+          "field": "Website operator",
+          "value": "Broker states Marshall Islands company registration 120910",
+          "entity": "Notesco I Limited",
+          "source": "https://www.ironfxglobal.com/en/markets/forex/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Marshall Islands",
+          "restrictions": "Incorporation is not proof of financial-services authorization; separate entities may apply."
+        },
+        {
+          "field": "Account pricing options",
+          "value": "Commission-free and commission-based account options disclosed",
+          "entity": "Notesco I Limited",
+          "source": "https://www.ironfxglobal.com/en/trading/account-types/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Marshall Islands",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        }
+      ]
+    }
   },
   {
     "slug": "jfd",
@@ -880,7 +1979,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.jfdbrokers.com",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "MT4; MT5; Stock3",
+          "entity": "Not established",
+          "source": "https://www.jfdbrokers.com",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "justmarkets",
@@ -894,7 +2008,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://justmarkets.eu",
+      "facts": [
+        {
+          "field": "EU platform menu",
+          "value": "MT5 desktop, mobile and WebTerminal; JustMarkets Trading App",
+          "entity": "Not established",
+          "source": "https://justmarkets.eu",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "key-to-trading",
@@ -908,7 +2037,94 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.keytotrading.com",
+      "facts": [
+        {
+          "field": "Minimum opening deposit",
+          "value": "EUR 100",
+          "entity": "Kleis EU Ltd",
+          "source": "https://keytotrading.com/accounts-overview/",
+          "status": "source_disclosure",
+          "account": "Standard",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Spread",
+          "value": "Raw spread plus 1 pip",
+          "entity": "Kleis EU Ltd",
+          "source": "https://keytotrading.com/accounts-overview/",
+          "status": "source_disclosure",
+          "account": "Standard",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Commission",
+          "value": "No per-lot commission",
+          "entity": "Kleis EU Ltd",
+          "source": "https://keytotrading.com/accounts-overview/",
+          "status": "source_disclosure",
+          "account": "Standard",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Minimum opening deposit",
+          "value": "EUR 100",
+          "entity": "Kleis EU Ltd",
+          "source": "https://keytotrading.com/accounts-overview/",
+          "status": "source_disclosure",
+          "account": "ECN RAW",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Spread",
+          "value": "Raw market spread",
+          "entity": "Kleis EU Ltd",
+          "source": "https://keytotrading.com/accounts-overview/",
+          "status": "source_disclosure",
+          "account": "ECN RAW",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Commission",
+          "value": "EUR 8 per lot round trip",
+          "entity": "Kleis EU Ltd",
+          "source": "https://keytotrading.com/accounts-overview/",
+          "status": "source_disclosure",
+          "account": "ECN RAW",
+          "category": "account",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "field": "Platforms",
+          "value": "MT5 and WebTerminal",
+          "entity": "Kleis EU Ltd",
+          "source": "https://keytotrading.com/accounts-overview/",
+          "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        }
+      ]
+    }
   },
   {
     "slug": "libertex",
@@ -922,7 +2138,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://libertex.com",
+      "facts": [
+        {
+          "field": "Published product",
+          "value": "CFDs and shares; entity-specific ownership and availability not established.",
+          "entity": "Not established",
+          "source": "https://libertex.com",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "lirunex",
@@ -936,7 +2167,33 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.lirunex.eu",
+      "facts": [
+        {
+          "field": "Regional restrictions",
+          "value": "Malaysia, USA, Canada and Australia are among excluded jurisdictions",
+          "entity": "Lirunex Limited",
+          "source": "https://lirunex.eu/account-types/",
+          "status": "source_disclosure",
+          "category": "restriction",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Non-exhaustive exclusions; eligibility determined by the entity."
+        },
+        {
+          "field": "Funding methods",
+          "value": "Bank wire, cards and supported electronic payment systems",
+          "entity": "Lirunex Limited",
+          "source": "https://lirunex.eu/deposits-withdrawals/",
+          "status": "historical",
+          "category": "payment",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        }
+      ]
+    }
   },
   {
     "slug": "liteforex",
@@ -950,7 +2207,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.liteforex.eu",
+      "facts": [
+        {
+          "field": "Regional redirect disclosure",
+          "value": "Website directed Australian visitor to LiteFinance Global LLC, not the EU operator.",
+          "entity": "Not established",
+          "source": "https://www.liteforex.eu",
+          "status": "historical",
+          "category": "restriction",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "lmax-global",
@@ -964,7 +2236,33 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.lmax.com/global/trading/",
+      "facts": [
+        {
+          "field": "Initial deposit disclosure",
+          "value": "USD 10,000 or equivalent; entity-specific applicability unconfirmed",
+          "entity": "Not established",
+          "source": "https://www.lmax.com/global/faqs/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Not established",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Intended clients",
+          "value": "Institutional and professional clients; exact contracting entity required",
+          "entity": "LMAX Broker Limited / LMAX Broker Europe Limited / LMAX New Zealand Limited / LMAX Broker Mauritius Limited",
+          "source": "https://www.lmax.com/global/",
+          "status": "historical",
+          "category": "restriction",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Multiple jurisdictions",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        }
+      ]
+    }
   },
   {
     "slug": "m4markets",
@@ -978,7 +2276,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.m4markets.eu",
+      "facts": [
+        {
+          "field": "Published platform menu",
+          "value": "cTrader",
+          "entity": "Not established",
+          "source": "https://www.m4markets.eu",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "markets-com",
@@ -996,14 +2309,14 @@
       "url": "https://www.markets.com/en/about/global-offering/",
       "facts": [
         {
-          "category": "platform",
           "field": "Published platform options",
           "value": "markets.com Trader; MetaTrader 5; TradingView; mobile",
           "entity": "Not established",
-          "jurisdiction": "Not established",
           "source": "https://www.markets.com/en/about/global-offering/",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
       ]
@@ -1021,7 +2334,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.mitrade.eu",
+      "facts": [
+        {
+          "field": "Published CFD market menu",
+          "value": "Forex, commodities, cryptocurrencies, shares, indices and ETFs",
+          "entity": "Not established",
+          "source": "https://www.mitrade.eu",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "moneta-markets",
@@ -1035,7 +2363,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://www.monetamarkets.com/trading/products/forex/",
+      "facts": [
+        {
+          "field": "UK restriction disclosed by website",
+          "value": "Moneta Markets Ltd states that its website is not directed at UK residents and that it is not FCA-authorised.",
+          "entity": "Moneta Markets Ltd",
+          "source": "https://www.monetamarkets.com/trading/products/forex/",
+          "status": "historical",
+          "category": "restriction",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "United Kingdom (restriction)",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "multibank-group",
@@ -1049,7 +2392,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:47:42.29031+00",
-    "research": null
+    "research": {
+      "url": "https://multibankfx.com/en/products/forex",
+      "facts": [
+        {
+          "field": "Historical platform menu",
+          "value": "MT4; MT5; web traders; MultiBank-Plus",
+          "entity": "Not established",
+          "source": "https://multibankfx.com/en/products/forex",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "naga",
@@ -1063,7 +2421,33 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.nagamarkets.com",
+      "facts": [
+        {
+          "field": "Platforms",
+          "value": "NAGA mobile app, NAGA Web Trader and MT5",
+          "entity": "NAGA Markets Europe Ltd",
+          "source": "https://naga.com/eu/tight-spreads",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Regional scope",
+          "value": "European Economic Area excluding Belgium",
+          "entity": "NAGA Markets Europe Ltd",
+          "source": "https://naga.com/eu/platforms",
+          "status": "historical",
+          "category": "restriction",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        }
+      ]
+    }
   },
   {
     "slug": "oanda",
@@ -1077,7 +2461,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://www.oanda.com/",
+      "facts": [
+        {
+          "field": "Singapore platform menu",
+          "value": "OANDA mobile and web; MT4; MT5; TradingView; OANDA API",
+          "entity": "Not established",
+          "source": "https://www.oanda.com/sg-en/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Singapore",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "octa",
@@ -1095,14 +2494,14 @@
       "url": "https://en.octabroker.com/",
       "facts": [
         {
-          "category": "platform",
           "field": "Published platform options",
           "value": "OctaTrader; MT4; MT5",
           "entity": "Not established",
-          "jurisdiction": "Not established",
           "source": "https://en.octabroker.com/downloads/compare-platforms/",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
           "restrictions": "International site names Versustrategy Inc. as website operator; not evidence of Cyprus entity availability. Check restrictions."
         }
       ]
@@ -1120,7 +2519,33 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.oexn.com",
+      "facts": [
+        {
+          "field": "EU entity disclosure",
+          "value": "Broker cites CySEC licence 423/22",
+          "entity": "OEXN Limited",
+          "source": "https://oexn.com/complaints-policy",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Account margin terms",
+          "value": "Margin requirements differ by account type",
+          "entity": "OEXN Limited",
+          "source": "https://oexn.com/terms-and-conditions",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        }
+      ]
+    }
   },
   {
     "slug": "oneroyal",
@@ -1134,7 +2559,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.oneroyal.eu",
+      "facts": [
+        {
+          "field": "Published platform menu",
+          "value": "MT4 and MT5",
+          "entity": "Not established",
+          "source": "https://www.oneroyal.eu",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "oqtima",
@@ -1148,7 +2588,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.oqtima.eu",
+      "facts": [
+        {
+          "field": "Historical market disclosure",
+          "value": "Forex and gold; redirected from EU site to global site; EU offering not established.",
+          "entity": "Not established",
+          "source": "https://oqtima.com/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "orbex",
@@ -1162,7 +2617,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.orbex.com.cy",
+      "facts": [
+        {
+          "field": "Starter account disclosure",
+          "value": "USD 100 deposit; forex commission USD 0; spread advertised from 1.5 for EUR/USD; leverage up to 1:500",
+          "entity": "Not established",
+          "source": "https://support.orbex.com/en/articles/528444-what-type-of-account-should-i-register-for",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Not established",
+          "restrictions": "Group help article does not establish the contracting entity; not valid for Cyprus accounts without verification."
+        }
+      ]
+    }
   },
   {
     "slug": "pepperstone",
@@ -1177,27 +2647,28 @@
     "sources": 6,
     "latest": "2026-11-25 04:37:51.993691+00",
     "research": {
+      "url": "https://pepperstone.com/",
       "facts": [
         {
-          "category": "platform",
           "field": "Published EU platforms",
           "value": "MT4; MT5; cTrader; TradingView; proprietary platform",
           "entity": "Pepperstone EU Limited",
-          "jurisdiction": "Cyprus",
           "source": "https://pepperstone.com/en-eu/",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Cyprus",
           "restrictions": "Platform availability differs by account; do not infer Standard availability on MT4 or cTrader."
         },
         {
-          "category": "restriction",
           "field": "EU Standard platform restriction",
           "value": "Standard accounts no longer available on MT4 and cTrader from 26 September 2026",
           "entity": "Pepperstone EU Limited",
-          "jurisdiction": "Cyprus",
           "source": "https://pepperstone.com/en-eu/go/evergreen-ways-to-trade-gold/",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "restriction",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Cyprus",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
       ]
@@ -1215,7 +2686,33 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.phillipnova.com.sg/products/",
+      "facts": [
+        {
+          "field": "Account choices",
+          "value": "Multi Asset, Forex and CFD, Stocks Only Access",
+          "entity": "Phillip Nova Pte Ltd",
+          "source": "https://www.phillipnova.com.sg/faq/account-opening/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Singapore",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Product eligibility",
+          "value": "Assessment for specified investment products applies before offering such products",
+          "entity": "Phillip Nova Pte Ltd",
+          "source": "https://www.phillipnova.com.sg/open-an-account/",
+          "status": "historical",
+          "category": "restriction",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Singapore",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        }
+      ]
+    }
   },
   {
     "slug": "plus500",
@@ -1229,7 +2726,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 04:36:14.493724+00",
-    "research": null
+    "research": {
+      "url": "https://www.plus500.com/",
+      "facts": [
+        {
+          "field": "Singapore product disclosure",
+          "value": "CFDs",
+          "entity": "Not established",
+          "source": "https://www.plus500.com/en-sg/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Singapore",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "pu-prime",
@@ -1243,7 +2755,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://www.puprime.com/forex/",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "PU Prime App; copy trading; web trader; MT4; MT5; PU Social",
+          "entity": "Not established",
+          "source": "https://www.puprime.com/forex/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "purple-trading",
@@ -1257,7 +2784,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.purple-trading.com",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "TradingView; cTrader; MT4; MT5",
+          "entity": "Not established",
+          "source": "https://www.purple-trading.com",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "roboforex",
@@ -1271,7 +2813,22 @@
     "dated": false,
     "sources": 1,
     "latest": "2026-11-25 04:39:04.927728+00",
-    "research": null
+    "research": {
+      "url": "https://roboforex.com/forex-trading/assets/forex/",
+      "facts": [
+        {
+          "field": "Published platform options",
+          "value": "MetaTrader 4 and MetaTrader 5 accounts",
+          "entity": "Not established",
+          "source": "https://roboforex.com/forex-trading/assets/forex/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "saxo",
@@ -1285,7 +2842,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.home.saxo/",
+      "facts": [
+        {
+          "field": "Published platform options",
+          "value": "SaxoInvestor and SaxoTrader",
+          "entity": "Not established",
+          "source": "https://www.home.saxo/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "scope-markets",
@@ -1299,7 +2871,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.scopemarkets.eu",
+      "facts": [
+        {
+          "field": "Legacy EU site redirect",
+          "value": "EU site redirected to Scope Prime prime brokerage and liquidity services; legacy retail offering not established.",
+          "entity": "Not established",
+          "source": "https://www.scopeprime.eu",
+          "status": "historical",
+          "category": "restriction",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "skilling",
@@ -1313,7 +2900,33 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.skilling.com",
+      "facts": [
+        {
+          "field": "Deposit FAQ",
+          "value": "EUR 100 stated; specific entity and account scope not established",
+          "entity": "Not established",
+          "source": "https://support.skilling.com/hc/en-gb/articles/208388709-What-is-the-minimum-Deposit",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Not established",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Account and platform",
+          "value": "Skilling Trader Standard account listed",
+          "entity": "Not established",
+          "source": "https://support.skilling.com/hc/en-gb/articles/360021360400-What-account-types-do-you-offer",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Not established",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        }
+      ]
+    }
   },
   {
     "slug": "spreadex",
@@ -1327,7 +2940,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://www.spreadex.com/financials/markets/forex/",
+      "facts": [
+        {
+          "field": "Published product categories",
+          "value": "Spread betting and CFDs",
+          "entity": "Not established",
+          "source": "https://www.spreadex.com/financials/markets/forex/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "squaredfinancial",
@@ -1341,7 +2969,22 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.squaredfinancial.com",
+      "facts": [
+        {
+          "field": "Regulatory status warning",
+          "value": "Register entry flags examination for voluntary renunciation of authorization",
+          "entity": "Squared Financial (CY) Ltd",
+          "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/",
+          "status": "conflicting",
+          "category": "restriction",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Do not infer current authorisation or availability of new accounts from historic licence 329/17."
+        }
+      ]
+    }
   },
   {
     "slug": "swissquote",
@@ -1355,7 +2998,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.swissquote.com/en-ch/private/trade/products/forex",
+      "facts": [
+        {
+          "field": "Swiss platform menu",
+          "value": "CFXD, MetaTrader 4 and MetaTrader 5",
+          "entity": "Not established",
+          "source": "https://www.swissquote.com/en-ch/private/trade/products/forex",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Switzerland",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "tastyfx",
@@ -1369,7 +3027,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:47:09.118514+00",
-    "research": null
+    "research": {
+      "url": "https://www.tastyfx.com/markets/forex-trading/",
+      "facts": [
+        {
+          "field": "Published account menu",
+          "value": "Standard, Zero+, Prime, IRA, Corporate and Demo; current terms not established.",
+          "entity": "Not established",
+          "source": "https://www.tastyfx.com/markets/forex-trading/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "thinkmarkets",
@@ -1383,7 +3056,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.thinkmarkets.com/en/",
+      "facts": [
+        {
+          "field": "Published platform",
+          "value": "ThinkTrader",
+          "entity": "Not established",
+          "source": "https://www.thinkmarkets.com/en/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "tickmill",
@@ -1397,7 +3085,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:45:32.944537+00",
-    "research": null
+    "research": {
+      "url": "https://www.tickmill.com/",
+      "facts": [
+        {
+          "field": "Platform menu",
+          "value": "TradingView; MetaTrader 4; MetaTrader 5; Tickmill Trader",
+          "entity": "Not established",
+          "source": "https://www.tickmill.com/",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "tmgm",
@@ -1411,7 +3114,44 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://www.tmgm.com/en/trading/forex",
+      "facts": [
+        {
+          "field": "Vanuatu entity disclosure",
+          "value": "Broker discloses registration 40356; actual contracting entity depends on registration",
+          "entity": "Trademax Global Limited",
+          "source": "https://www.tmgm.com/en/about/legal-document",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Vanuatu",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        },
+        {
+          "field": "Cent account disclosure",
+          "value": "USD 15 minimum deposit advertised",
+          "entity": "Not established",
+          "source": "https://www.tmgm.com/en/trading/cent-account",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Not established",
+          "restrictions": "Exact contracting entity and regional availability not established."
+        },
+        {
+          "field": "Platform",
+          "value": "MetaTrader 5 listed",
+          "entity": "Not established",
+          "source": "https://www.tmgm.com/en/platform/metatrader-5",
+          "status": "historical",
+          "category": "platform",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Not established",
+          "restrictions": "Indexed official disclosure; recheck actual agreement, residence eligibility and current terms. No independent licence confirmation."
+        }
+      ]
+    }
   },
   {
     "slug": "trade-nation",
@@ -1425,7 +3165,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:46:03.966565+00",
-    "research": null
+    "research": {
+      "url": "https://tradenation.com/forex/",
+      "facts": [
+        {
+          "field": "Published product",
+          "value": "Forex trading",
+          "entity": "Not established",
+          "source": "https://tradenation.com/forex/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "trading-212",
@@ -1443,14 +3198,14 @@
       "url": "https://www.trading212.com/trading-instruments/cfd",
       "facts": [
         {
-          "category": "instrument",
           "field": "CFD categories",
           "value": "Stocks, indices, commodities and forex CFDs",
           "entity": "Trading 212 Markets Ltd",
-          "jurisdiction": "Cyprus",
           "source": "https://www.trading212.com/trading-instruments/cfd",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Cyprus",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
       ]
@@ -1472,14 +3227,14 @@
       "url": "https://www.trading.com/",
       "facts": [
         {
-          "category": "platform",
           "field": "US platform",
           "value": "MT5; WebTrader",
           "entity": "Not established",
-          "jurisdiction": "United States",
           "source": "https://www.trading.com/us/",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "United States",
           "restrictions": "US offering only; do not apply to EU entity."
         }
       ]
@@ -1497,7 +3252,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:47:42.29031+00",
-    "research": null
+    "research": {
+      "url": "https://www.trive.com/trading-forex-cfds",
+      "facts": [
+        {
+          "field": "Published product",
+          "value": "Forex CFDs",
+          "entity": "Trive Financial Services Europe Ltd",
+          "source": "https://www.trive.com/trading-forex-cfds",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "vantage",
@@ -1511,7 +3281,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:47:42.29031+00",
-    "research": null
+    "research": {
+      "url": "https://www.vantagemarkets.com/",
+      "facts": [
+        {
+          "field": "International website disclaimer",
+          "value": "International website is separate from UK Vantage Global Prime LLP; UK FCA protections do not apply to international website customers.",
+          "entity": "Not established",
+          "source": "https://www.vantagemarkets.com/en/",
+          "status": "historical",
+          "category": "restriction",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "vt-markets",
@@ -1525,7 +3310,22 @@
     "dated": false,
     "sources": 1,
     "latest": "2026-11-25 05:33:20.358442+00",
-    "research": null
+    "research": {
+      "url": "https://www.vtmarkets.com/en-asia/forex/",
+      "facts": [
+        {
+          "field": "Asia regional website",
+          "value": "Forex offering and copy trading menu; contracting entity and precise product type not established.",
+          "entity": "Not established",
+          "source": "https://www.vtmarkets.com/en-asia/forex/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "windsor-brokers",
@@ -1539,7 +3339,22 @@
     "dated": false,
     "sources": 2,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://en.windsorbrokers.com/contact/",
+      "facts": [
+        {
+          "field": "Published market menu",
+          "value": "Forex, indices, commodities, cryptocurrencies, shares, energies, treasuries, metals and ETFs; instrument structure not established.",
+          "entity": "Not established",
+          "source": "https://windsorbrokers.com/company/contact/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "xm",
@@ -1553,7 +3368,22 @@
     "dated": false,
     "sources": 5,
     "latest": "2026-11-25 04:36:14.493724+00",
-    "research": null
+    "research": {
+      "url": "https://www.xm.com/",
+      "facts": [
+        {
+          "field": "Published instrument examples",
+          "value": "EURUSD, US500, gold, coffee and Apple; exact product structure and account availability not established.",
+          "entity": "Not established",
+          "source": "https://www.xm.com/",
+          "status": "historical",
+          "category": "instrument",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
+          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        }
+      ]
+    }
   },
   {
     "slug": "xtb",
@@ -1571,14 +3401,14 @@
       "url": "https://www.xtb.com/en/account-and-fees",
       "facts": [
         {
-          "category": "platform",
           "field": "Platform transition",
           "value": "MT4 withdrawn April 19, 2024; existing accounts migrated to xStation",
           "entity": "Not established",
-          "jurisdiction": "Not established",
           "source": "https://www.xtb.com/en/help-center/trading-account/opening-an-additional-account",
-          "checkedOn": "2026-12-03",
           "status": "source_disclosure",
+          "category": "platform",
+          "checkedOn": "2026-12-03",
+          "jurisdiction": "Not established",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
         }
       ]
@@ -1596,6 +3426,21 @@
     "dated": false,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
-    "research": null
+    "research": {
+      "url": "https://www.xtrend.eu",
+      "facts": [
+        {
+          "field": "Register identity",
+          "value": "CySEC record identifies 303/16 and XTrend domain",
+          "entity": "Rynat Trading Ltd",
+          "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80163/",
+          "status": "historical",
+          "category": "overview",
+          "checkedOn": "2026-12-04",
+          "jurisdiction": "Cyprus",
+          "restrictions": "Do not conflate XTrend EU with separately operated XTrend Speed or Lite."
+        }
+      ]
+    }
   }
 ]

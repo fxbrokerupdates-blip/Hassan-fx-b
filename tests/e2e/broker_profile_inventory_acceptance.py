@@ -9,6 +9,7 @@ def sql(q):
 def lit(x): return "'"+str(x).replace("'","''")+"'"
 rows=json.loads((Path(__file__).parents[2]/"research/broker-profile-inventory-2026-12-04.json").read_text())
 assert len(rows)==100 and len({r["slug"] for r in rows})==100
+assert all(r['research'] and r['research']['facts'] for r in rows), 'Every broker must have explicit evidence or an explicitly identified unresolved source'
 for r in rows:
  research=r["research"] or {}
  # These rows are isolated test copies of publicly listed identities, not production writes.
@@ -22,14 +23,12 @@ with sync_playwright() as p:
   response=page.goto("http://localhost:3100/brokers/"+r["slug"],wait_until="domcontentloaded")
   assert response and response.status==200,r["slug"]
   expect(page.locator("#broker-profile-facts")).to_be_visible()
-  if r["research"]:
-   expect(page.get_by_role("link",name="Official-source reference").first).to_be_visible()
-  else:
-   expect(page.get_by_text("No source-backed information recorded.",exact=True).first).to_be_visible()
+  expect(page.get_by_role("link",name="Official-source reference").first).to_be_visible()
+  assert json.loads(sql("select profile_facts::text from brokers where slug="+lit(r["slug"])))==r["research"]["facts"]
   assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),r["slug"]
  for w in (390,430,1024,1280,1366,1440,1920):
   page.set_viewport_size({"width":w,"height":900})
-  for slug in ("ic-markets","cfi","activtrades"):
+  for slug in ("ic-markets","key-to-trading","squaredfinancial"):
    page.goto("http://localhost:3100/brokers/"+slug)
    expect(page.locator("#broker-profile-facts")).to_be_visible()
    assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),(w,slug)
@@ -74,4 +73,4 @@ with sync_playwright() as p:
  assert page.goto("http://localhost:3100/brokers/"+slug).status==404
  assert sql("select status from brokers where id='"+broker_id+"'")=="archived"
  browser.close()
-print("PASS 100 inventory profile routes and 21 responsive profile checks")
+print("PASS actual 100-record structured evidence persistence and public profile routes, 21 responsive checks, admin edit and member denial")
