@@ -10,7 +10,7 @@ uid=sql("select id from profiles where email='desktop-member@test.local'")
 assert uid
 title="Isolated browser push receipt fixture"
 nid=None
-invalid_nid=None
+invalid_nids=[]
 with sync_playwright() as p:
     profile=tempfile.TemporaryDirectory(prefix="fx-push-profile-")
     ctx=p.chromium.launch_persistent_context(profile.name,channel="chrome",headless=False,args=["--enable-features=NativeNotifications"],ignore_default_args=["--disable-background-networking"],permissions=["notifications"])
@@ -65,15 +65,28 @@ with sync_playwright() as p:
         assert page.evaluate("async()=>{const s=await (await navigator.serviceWorker.ready).pushManager.getSubscription();return !!s&&await s.unsubscribe()}")
         assert page.evaluate("async()=>!(await (await navigator.serviceWorker.ready).pushManager.getSubscription())")
         sql(f"update user_notifications set read_at=now() where user_id='{uid}' and notification_id='{nid}'")
-        invalid_nid=sql(f"insert into notifications(title,category,audience,status) values('Isolated revoked subscription fixture','trading',jsonb_build_object('type','user','user_id','{uid}'),'draft') returning id")
-        assert sql(f"select deliver_notification('{invalid_nid}')")=="1"
-        sql("update scheduled_jobs set enabled=true,next_run_at=now()-interval '1 second',locked_until=null where key='notifications_dispatch'")
-        with urlopen(req,timeout=60) as response:invalid_job=next(x for x in json.load(response)["ran"] if x["key"]=="notifications_dispatch")
-        assert invalid_job["ok"] and invalid_job["details"]["web_push_invalid"]==1, "Provider did not return actual expired-subscription rejection"
-        assert sql(f"select count(*) from web_push_subscriptions where user_id='{uid}'")=="0"
-        print("PASS actual provider invalid/expired subscription cleanup after browser revocation",flush=True)
+        # Browser unsubscribe is immediate locally; provider token invalidation can propagate later.
+        # Use a bounded sequence of separate disposable notifications after real revocation.
+        # Never treat an accepted provider request or a transport failure as 404/410.
+        for attempt,delay in enumerate((15,45,90),1):
+            page.wait_for_timeout(delay*1000)
+            invalid_nid=sql(f"insert into notifications(title,category,audience,status) values('Isolated revoked subscription fixture','trading',jsonb_build_object('type','user','user_id','{uid}'),'draft') returning id")
+            invalid_nids.append(invalid_nid)
+            assert sql(f"select deliver_notification('{invalid_nid}')")=="1"
+            sql("update scheduled_jobs set enabled=true,next_run_at=now()-interval '1 second',locked_until=null where key='notifications_dispatch'")
+            with urlopen(req,timeout=60) as response:invalid_job=next(x for x in json.load(response)["ran"] if x["key"]=="notifications_dispatch")
+            assert invalid_job["ok"],"Invalid subscription dispatch failed"
+            details=invalid_job["details"]
+            outcome=sql(f"select coalesce(d.response_status::text,'none') from web_push_deliveries d join user_notifications un on un.id=d.user_notification_id where un.notification_id='{invalid_nid}'")
+            print("REVOKED_PROVIDER_RESULT",attempt,{"sent":details.get("web_push_sent"),"invalid":details.get("web_push_invalid"),"failed":details.get("web_push_failed"),"response_status":outcome},flush=True)
+            if details["web_push_invalid"]==1:
+                assert sql(f"select count(*) from web_push_subscriptions where user_id='{uid}'")=="0"
+                print("PASS actual provider invalid/expired subscription cleanup after browser revocation",flush=True)
+                break
+            sql(f"update user_notifications set read_at=now() where user_id='{uid}' and notification_id='{invalid_nid}'")
+        else:raise AssertionError("Provider did not return expired-subscription rejection after bounded propagation window")
     finally:
-        if invalid_nid:sql(f"delete from notifications where id='{invalid_nid}' and title='Isolated revoked subscription fixture'")
+        for invalid_nid in invalid_nids:sql(f"delete from notifications where id='{invalid_nid}' and title='Isolated revoked subscription fixture'")
         if nid:sql(f"delete from notifications where id='{nid}' and title='{title}'")
         sql(f"select unregister_web_push('{uid}',null,true)")
         ctx.close()

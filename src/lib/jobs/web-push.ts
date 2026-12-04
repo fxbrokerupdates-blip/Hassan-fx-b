@@ -20,7 +20,7 @@ export async function dispatchWebPush(db:SupabaseClient){
    const allowed=await db.rpc("web_push_send_allowed",{p_delivery:c.delivery_id});
    if(allowed.error)throw Error("Web push eligibility check failed");
    if(!allowed.data){await complete(c,"suppressed");suppressed++;return;}
-   if(!validPushEndpoint(c.endpoint)||!validPushKeys(c.p256dh,c.auth_key)){await complete(c,"invalid");invalid++;return;}
+   if(!validPushEndpoint(c.endpoint)||!validPushKeys(c.p256dh,c.auth_key)){await complete(c,"invalid");const res=await db.from("web_push_subscriptions").delete().eq("id",c.subscription_id).eq("endpoint",c.endpoint).eq("p256dh",c.p256dh).eq("auth_key",c.auth_key);if(res.error)throw Error("Invalid push subscription cleanup failed");invalid++;return;}
    let status:number;
    try{
     const result=await sendNotification({endpoint:c.endpoint,keys:{p256dh:c.p256dh,auth:c.auth_key}},JSON.stringify({title:"FX Broker Updates",body:"You have a new update. Open your Notification Center.",url:"/dashboard/notifications",tag:c.delivery_id}),{TTL:300,urgency:"normal",timeout:5000,vapidDetails:config});status=result.statusCode;
@@ -29,7 +29,7 @@ export async function dispatchWebPush(db:SupabaseClient){
     status=typeof code==="number"&&code>=100&&code<=599?code:0;
    }
    if(status>=200&&status<300){await complete(c,"sent",status);sent++;}
-   else if(status===404||status===410){await complete(c,"invalid",status);const res=await db.from("web_push_subscriptions").delete().eq("id",c.subscription_id);if(res.error)throw Error("Expired push subscription cleanup failed");invalid++;}
+   else if(status===404||status===410){await complete(c,"invalid",status);const res=await db.from("web_push_subscriptions").delete().eq("id",c.subscription_id).eq("endpoint",c.endpoint).eq("p256dh",c.p256dh).eq("auth_key",c.auth_key);if(res.error)throw Error("Expired push subscription cleanup failed");invalid++;}
    else{await complete(c,"failed",status||undefined);failed++;}
   }));
  }
