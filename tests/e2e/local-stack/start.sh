@@ -85,6 +85,8 @@ $P -d app -f "$ROOT/supabase/isolated-security-hardening.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/ib-direct-boundary-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/broker-profile-facts-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/broker-promotion-open-identity-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/broker-promotion-archive-only-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/tests/db/broker_promotion_archive_only.sql"
 $P -d app -f "$ROOT/supabase/price-alert-engine-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/price_alert_engine.sql"
 $P -d app -f "$ROOT/supabase/economic-alert-preferences-candidate.sql" >/dev/null
