@@ -5,3 +5,6 @@
 - ATFX: https://www.atfx.com/en/trading-accounts direct open unavailable; no terms imported from the search snippet.
 - BlackBull: https://blackbull.com/en/our-company/account-comparison/ direct open unavailable; no terms imported from the search snippet.
 The earlier 100-row matrix is the pre-update baseline. Development now has 76 profiles with structured research, 24 without. These counts are not full field verification.
+
+## First group of six — follow-up
+Added scoped disclosures to ACY, Anzo Capital, ATFX, BlackBull, CAPEX and Charles Schwab in isolated development. Exact source URLs and restrictions recorded in broker-profile-group-one-candidate.sql. ACY account page redirected to Australia without full readable body; Anzo STP/ECN pages returned only titles; ATFX account page unavailable; BlackBull compliance wait screen. Indexed official entity disclosures retained as historical until direct recheck. CAPEX stock page and Schwab forex page directly readable; no account terms inferred beyond those pages. Remaining fields: entity-specific account names, deposits, leverage, spreads, commissions, payments/withdrawal and country eligibility where not explicitly established. Neither company incorporation nor broker disclosure establishes independent current authorization. No production updates.
