@@ -1,5 +1,5 @@
 import "server-only";
-import {events,ECONOMIC_SCHEDULE_CHECKED,upcomingEconomicReminders} from "@/lib/data/economic-events";
+import {events,ECONOMIC_SCHEDULE_CHECKED,upcomingEconomicReminders,economicEventKey,personalEconomicCandidates} from "@/lib/data/economic-events";
 import type {SupabaseClient} from "@supabase/supabase-js";
 export async function dispatchEconomicReminders(db:SupabaseClient,now=new Date()){
  const rows=events,checked=ECONOMIC_SCHEDULE_CHECKED;
@@ -15,5 +15,11 @@ export async function dispatchEconomicReminders(db:SupabaseClient,now=new Date()
   if(deliveryError)throw new Error("Economic reminder delivery failed");
   recipients+=Number(count??0);
  }
- return {economic_reminders:reminders.length,economic_reminder_recipients:recipients};
+ let personalRecipients=0;
+ for(const event of personalEconomicCandidates(rows,checked,now)){
+  const {data,error}=await db.rpc("dispatch_personal_economic_event",{p_event_key:economicEventKey(event),p_currency:event.currency,p_impact:event.impact,p_event_utc:event.utc,p_checked:checked,p_title:(event.currency+" scheduled: "+event.name).slice(0,160),p_body:event.impact+"-impact schedule reminder: "+event.utc+" (UTC). Official source: "+event.provider+". Snapshot checked "+checked+". Release times may change; no actual result or price signal is implied."});
+  if(error)throw new Error("Personal economic reminder dispatch failed");
+  personalRecipients+=Number(data??0);
+ }
+ return {economic_reminders:reminders.length,economic_reminder_recipients:recipients+personalRecipients,personal_economic_recipients:personalRecipients};
 }

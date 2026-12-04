@@ -46,3 +46,11 @@ export function upcomingEconomicReminders(rows:readonly EconomicEvent[],checked:
   category:"trading",link:"/dashboard/calendar",audience:{type:"market",market:"economic_data"},channels:["in_app"],status:"draft"
  }));
 }
+
+/** Stable identity shared with the legacy reminder and the user's explicit choices. */
+export function economicEventKey(e:EconomicEvent){return "economic-reminder:"+e.provider+":"+e.currency+":"+e.name+":"+e.utc;}
+export function personalEconomicCandidates(rows:readonly EconomicEvent[],checked:string,now:Date){
+ const day=now.toISOString().slice(0,10),age=Date.parse(day)-Date.parse(checked);
+ if(!Number.isFinite(age)||age<0||age>6*86400000)return [];
+ return rows.filter(e=>e.utc&&Date.parse(e.utc)>now.getTime()&&Date.parse(e.utc)<=now.getTime()+60*60000);
+}

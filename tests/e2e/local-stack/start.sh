@@ -87,6 +87,9 @@ $P -d app -f "$ROOT/supabase/broker-profile-facts-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/broker-promotion-open-identity-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/price-alert-engine-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/price_alert_engine.sql"
+$P -d app -f "$ROOT/supabase/economic-alert-preferences-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/economic-alert-dispatch-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/tests/db/economic_alert_preferences.sql"
 $P -d app -f "$ROOT/tests/db/broker_profile_boundary.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/ib_direct_boundary.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/privileged_rpc_boundary.sql" >/dev/null
