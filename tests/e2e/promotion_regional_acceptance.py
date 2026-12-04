@@ -21,8 +21,8 @@ try:
                 page=browser.new_page(viewport={"width":width,"height":900})
                 for country,entity,expected in [("MY","",["Region MY only","Region multi"]),("SG","",["Region multi","Region SG only"]),("US","",[]),("unknown","",[]),("MY","Entity A",["Region MY only"]),("MY","Entity B",["Region multi"]),("MY","Other Entity",[])]:
                     page.goto(BASE+"/broker-promotions")
-                consent=page.get_by_role("button",name="Essential only",exact=True)
-                if consent.is_visible():consent.click()
+                    consent=page.get_by_role("button",name="Essential only",exact=True)
+                    if consent.is_visible():consent.click()
                     page.get_by_role("textbox",name="Search offers").fill("Region")
                     page.get_by_label("Eligible country").select_option(country)
                     page.get_by_label("Offering legal entity").fill(entity)

@@ -1,7 +1,7 @@
 name: Focused regional promotion acceptance
 on:
   push:
-    branches: [phase-1-desktop-completion]
+    branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
     paths: ['tests/e2e/promotion_regional_acceptance.py','.github/workflows/promotion-regional-acceptance.yml']
 permissions:
   contents: read
@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Python syntax preflight
+        run: python3 -m py_compile tests/e2e/promotion_regional_acceptance.py
       - name: Install dependencies and browser
         run: |
           npm ci
