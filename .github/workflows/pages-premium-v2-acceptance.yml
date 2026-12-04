@@ -1,0 +1,58 @@
+name: GitHub Pages Premium V2 browser acceptance
+on:
+  push:
+    branches: [premium-v2-pages-acceptance]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [candidate, live]
+        group: [desktop, mobile]
+    env:
+      AUDIT_SITE: ${{ matrix.site }}
+      AUDIT_GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: JavaScript syntax and curated schedule behavior
+        run: |
+          set -euo pipefail
+          for file in pages/*.js; do node --check "$file"; done
+          node - <<'JS'
+          global.window={};require('./pages/schedule.js');
+          const assert=require('node:assert/strict'),s=window.FXSchedule;
+          assert.equal(s.events.length,13);
+          assert.equal(s.select({range:'all',currency:'EUR'}).length,1);
+          assert.equal(s.select({range:'today',zone:'Asia/Kuala_Lumpur'},new Date('2026-12-04T01:00:00Z')).length,1);
+          assert.equal(s.select({range:'tomorrow',zone:'Asia/Kuala_Lumpur'},new Date('2026-12-03T01:00:00Z')).length,1);
+          assert.equal(s.select({range:'all',impact:'High'}).every(e=>e.impact==='High'),true);
+          assert.equal(s.select({range:'upcoming'},new Date('2027-01-01T00:00:00Z')).length,0);
+          assert.equal(s.events.every(e=>e.url.startsWith('https://')&&!('actual' in e)),true);
+          JS
+      - name: Install actual Chromium browser
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Start local candidate without backend writes
+        if: matrix.site == 'candidate'
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/pages-server.log 2>&1 &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/pages/ >/dev/null
+      - name: Capture real browser pages and check overflow, errors, images and guest gates
+        run: python tests/pages/premium_v2_audit.py
+      - name: Upload original screenshots and acceptance manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-v2-${{ matrix.site }}-${{ matrix.group }}
+          path: audit-evidence/
+          if-no-files-found: error
+          retention-days: 7
