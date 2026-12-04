@@ -8,11 +8,11 @@ on:
       source_run:
         description: Exact completed isolated desktop acceptance run
         required: true
-        default: '47261284776'
+        default: '47264005229'
       source_sha:
         description: Exact application SHA of the isolated captures
         required: true
-        default: '712bf78ff2b154fd247b887da313db2fbb0451b2'
+        default: '5964a7a27fe8940ee64151616947acd246eaf39e'
 permissions:
   actions: read
   contents: read
@@ -24,10 +24,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        page: [home, brokers, markets, news, calendar, tools, ib, workspace]
+        page: [review-01, review-02, review-03, review-04, review-05, review-06, review-07, review-08, review-09, review-10, review-11, review-12, review-13, supplemental-01, supplemental-02]
     env:
-      SOURCE_RUN: ${{ inputs.source_run || '47261284776' }}
-      SOURCE_SHA: ${{ inputs.source_sha || '712bf78ff2b154fd247b887da313db2fbb0451b2' }}
+      SOURCE_RUN: ${{ inputs.source_run || '47264005229' }}
+      SOURCE_SHA: ${{ inputs.source_sha || '5964a7a27fe8940ee64151616947acd246eaf39e' }}
       PAGE: ${{ matrix.page }}
     steps:
       - name: Verify exact isolated capture run and download compact artifact only
@@ -51,13 +51,14 @@ jobs:
           root=Path(os.environ["RUNNER_TEMP"])/"visual-evidence"
           page=os.environ["PAGE"]
           size=(1672,941) if page in ("home","brokers","markets") else (1536,1024)
-          path=root/f"reference-{page}-{size[0]}x{size[1]}.png"
+          path=root/(f"review-1440-{page.removeprefix('review-')}.jpg" if page.startswith("review-") else f"review-1440-{page}.jpg" if page.startswith("supplemental-") else f"reference-{page}-{size[0]}x{size[1]}.png")
           original=path.read_bytes()
           with Image.open(path) as im:
               im.load()
-              assert im.size==size, (im.size,size)
+              if not page.startswith(('review-','supplemental-')): assert im.size==size, (im.size,size)
+              size=im.size
               review=im.convert("RGB")
-              review.thumbnail((1340,1024))
+              review.thumbnail((1500,1500))
               buf=io.BytesIO()
               review.save(buf,format="JPEG",quality=81,optimize=True)
               payload=buf.getvalue()
