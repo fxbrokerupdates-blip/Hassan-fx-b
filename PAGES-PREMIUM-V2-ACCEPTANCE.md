@@ -1,0 +1,4 @@
+# GitHub Pages Premium V2 acceptance candidate
+Base: 317be58863fc60bf66dc9797d51b499683578d2a (live deployment 47282740095 SUCCESS).
+Original reference sizes: home/brokers/markets 1672×941; other five 1536×1024. Source images recovered from owner conversation. This candidate is not published to main until acceptance passes.
+Changes: reference-shaped broker directory table and comparison, six market shortcuts and actual ECB panels, news feature/compact layout and public share, curated official schedule (2026-12-02) with real date/impact/currency/timezone filters, countdown and dated central bank observations, private saved state and removal. Existing static account backend and production database unchanged. Schedule is a dated snapshot, not a full live calendar. No made-up ratings, regulatory status, forecasts, sentiment or profiles. Workspace approval, IB redesign and complete secondary/administrator route acceptance remain open. 58/82 unchanged.
