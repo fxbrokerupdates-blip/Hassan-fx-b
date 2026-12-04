@@ -182,6 +182,19 @@ def member(page,width,uid):
     goto(page,"/broker-updates")
     item=page.locator("article.fx-news-card").filter(has=page.get_by_role("link",name="Mobile isolated saved article",exact=True))
     expect(item).to_have_count(1)
+    article_link=item.get_by_role("link",name="Mobile isolated saved article",exact=True)
+    article_link.tap()
+    expect(page).to_have_url(BASE+"/news/mobile-isolated-saved-article")
+    expect(page.get_by_role("heading",name="Mobile isolated saved article",exact=True)).to_be_visible()
+    goto(page,"/broker-updates")
+    item=page.locator("article.fx-news-card").filter(has=page.get_by_role("link",name="Mobile isolated saved article",exact=True))
+    expect(item).to_have_count(1)
+    share=item.get_by_role("button",name="Share",exact=True)
+    expect(share).to_be_visible()
+    page.context.grant_permissions(["clipboard-read","clipboard-write"],origin=BASE)
+    if not page.evaluate("Boolean(navigator.share)"):
+        share.tap()
+        page.wait_for_function("async () => (await navigator.clipboard.readText()).endsWith('/news/mobile-isolated-saved-article')")
     save=item.get_by_role("button",name="Save",exact=True)
     expect(save).to_be_enabled()
     with page.expect_response(lambda r: urlparse(r.url).path=="/api/saved" and r.request.method=="POST",timeout=15000) as response:
@@ -192,6 +205,17 @@ def member(page,width,uid):
     aid=sql("select id from news_articles where slug='mobile-isolated-saved-article'")
     assert sql(f"select count(*) from saved_content where user_id='{uid}' and content_id='{aid}' and content_type='article'")=="1"
     assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="1"
+    goto(page,"/broker-updates")
+    expect(page.locator("article.fx-news-card").filter(has=page.get_by_role("link",name="Mobile isolated saved article",exact=True)).get_by_role("button",name="Remove from saved")).to_have_attribute("aria-pressed","true")
+    # A separate anonymous context must not inherit the authenticated save state.
+    guest=page.context.browser.new_context(viewport={"width":width,"height":844},is_mobile=True,has_touch=True)
+    guest.route("**/*",guard)
+    try:
+        anonymous=guest.new_page()
+        goto(anonymous,"/broker-updates")
+        expect(anonymous.locator("article.fx-news-card").filter(has=anonymous.get_by_role("link",name="Mobile isolated saved article",exact=True)).get_by_role("button",name="Save",exact=True)).to_have_attribute("aria-pressed","false")
+    finally:
+        guest.close()
     goto(page,"/dashboard/saved")
     expect(page.locator("tbody tr")).to_have_count(1)
     page.get_by_role("button",name="Remove from saved").tap()

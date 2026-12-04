@@ -8,13 +8,13 @@ import { PriorityBadge, SampleBadge } from "@/components/news/badges";
 import { SaveButton } from "@/components/news/save-button";
 import { ShareButton } from "@/components/news/share-button";
 
-export function NewsCard({ a, variant = "default" }: { a: Article; variant?: "default" | "featured" | "compact" | "compact-actions" }) {
+export function NewsCard({ a, variant = "default", saved = false }: { a: Article; saved?: boolean; variant?: "default" | "featured" | "compact" | "compact-actions" }) {
   const tag = a.news_type === "broker" ? (a.broker?.name ?? a.category?.name) : labelOf(MARKETS, a.market);
   const img = a.featured_image_url || (a.news_type === "broker" ? "/images/sample-broker.webp" : "/images/sample-trading.webp");
   if (variant === "compact-actions") {
     return (
       <article className="fx-news-card fx-v2-compact-action-card">
-        <Link href={`/news/${a.slug}`} className="group flex min-w-0 gap-3 rounded-lg p-2">
+        <Link href={`/news/${a.slug}`} aria-label={a.title} className="group flex min-w-0 gap-3 rounded-lg p-2">
           <Image src={img} alt="" width={96} height={64} className="h-16 w-24 shrink-0 rounded object-cover" />
           <span className="min-w-0">
             <span className="line-clamp-2 font-condensed text-[15px] font-semibold leading-5 group-hover:text-gold-400">{a.title}</span>
@@ -24,7 +24,7 @@ export function NewsCard({ a, variant = "default" }: { a: Article; variant?: "de
         <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-2">
           <span className="text-xs text-muted">{a.source_name ?? ""}<SampleBadge show={a.is_sample} /></span>
           <span className="flex items-center gap-1">
-            <SaveButton type="article" id={a.id} title={a.title} />
+            <SaveButton type="article" id={a.id} title={a.title} initial={saved} />
             <ShareButton url={`/news/${a.slug}`} title={a.title} contentId={a.id} />
           </span>
         </div>
@@ -64,7 +64,7 @@ export function NewsCard({ a, variant = "default" }: { a: Article; variant?: "de
             {a.source_name && <span className="truncate">· {a.source_name}</span>}
           </span>
           <span className="flex items-center gap-1">
-            <SaveButton type="article" id={a.id} title={a.title} />
+            <SaveButton type="article" id={a.id} title={a.title} initial={saved} />
             <ShareButton url={`/news/${a.slug}`} title={a.title} contentId={a.id} />
           </span>
         </div>

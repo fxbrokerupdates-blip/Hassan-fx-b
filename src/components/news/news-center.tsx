@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Newspaper, CalendarDays, BarChart3, ShieldCheck, ArrowRight } from "lucide-react";
 import { Suspense } from "react";
+import {getViewer} from "@/lib/auth";
+import {memberFeatureEnabled} from "@/lib/features";
+import {createSupabaseServer} from "@/lib/supabase/server";
 import { NewsCard } from "@/components/news/news-card";
 import { NewsFilters, type FilterOption } from "@/components/news/news-filters";
 import { Pagination } from "@/components/news/pagination";
@@ -43,6 +46,14 @@ export async function NewsCenter({ basePath, sp, base, filters, showFeatured = t
   const allItems = feature ? result.items.filter((i) => i.id !== feature.id) : result.items;
   const compactItems=feature?allItems.filter(a=>!a.is_sample).slice(0,4):[];
   const items=allItems.filter(a=>!compactItems.some(c=>c.id===a.id));
+  const viewer=await getViewer();
+  const articleIds=[...new Set([...(feature?[feature]:[]),...allItems].map(a=>a.id).filter(id=>!id.startsWith("sample-")))];
+  const savedIds=new Set<string>();
+  if(viewer?.profile?.status==="active"&&articleIds.length&&await memberFeatureEnabled("saved_content")){
+    const db=await createSupabaseServer();
+    const {data}=await db.from("saved_content").select("content_id").eq("user_id",viewer.id).eq("content_type","article").in("content_id",articleIds);
+    for(const row of data??[])savedIds.add(row.content_id);
+  }
 
   return (
     <div className="container-site py-8 fx-newsroom">
@@ -52,7 +63,7 @@ export async function NewsCenter({ basePath, sp, base, filters, showFeatured = t
       </Suspense>
       <div className="fx-news-workspace"><div className="fx-news-main">
       {result.error && <p role="alert" className="mt-6 rounded-lg bg-red-500/10 p-4 text-red-300">{result.error}</p>}
-      {feature&&<div className="fx-v2-news-feature-row"><div><NewsCard a={feature} variant="featured"/></div><div className="fx-v2-news-compact">{compactItems.map(a=><NewsCard key={a.id} a={a} variant="compact-actions"/>)}</div></div>}
+      {feature&&<div className="fx-v2-news-feature-row"><div><NewsCard a={feature} variant="featured" saved={savedIds.has(feature.id)}/></div><div className="fx-v2-news-compact">{compactItems.map(a=><NewsCard key={a.id} a={a} variant="compact-actions" saved={savedIds.has(a.id)}/>)}</div></div>}
       <div className="mt-6 flex items-center justify-between text-sm text-muted">
         <span><strong className="fx-news-count">{result.total.toLocaleString()}</strong> {result.total === 1 ? "article" : "articles"} · latest first</span>
       </div>
@@ -64,7 +75,7 @@ export async function NewsCenter({ basePath, sp, base, filters, showFeatured = t
         <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 fx-news-feed">
           {items.map((a, i) => (
             <div key={a.id} className={i === 6 ? "contents" : undefined}>
-              <NewsCard a={a} />
+              <NewsCard a={a} saved={savedIds.has(a.id)} />
             </div>
           ))}
         </div>

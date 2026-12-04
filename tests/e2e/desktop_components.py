@@ -77,14 +77,17 @@ def open_home(page,path):
     return page.locator(".fx-partner-strip:visible")
 def verify_card(page,path,expected):
     strip=open_home(page,path)
-    expect(strip.locator(".fx-partner-card")).to_have_count(len(expected["cards"]))
-    for c in expected["cards"]:
+    cards=[c for c in expected["cards"] if c.get("visible",True) and (path=="/" or c["key"]!="dott_plus")]
+    expect(strip.locator(".fx-partner-card")).to_have_count(len(cards))
+    for c in cards:
         card=strip.locator(".fx-partner-card").filter(has_text=c["title"])
         expect(card).to_have_attribute("href",c["href"])
         expect(card).to_have_attribute("target","_blank")
         assert "noopener" in card.get_attribute("rel")
-    if len(expected["cards"])==3:
-        assert strip.locator(".fx-partner-card").nth(0 if path=="/" else 1).evaluate("el=>el.classList.contains('fx-partner-feature')")
+    if path=="/" and any(c["key"]=="dott_plus" for c in cards):
+        assert strip.locator(".fx-partner-card").first.evaluate("el=>el.classList.contains('fx-partner-feature')")
+    if path!="/":
+        expect(strip.locator(".fx-partner-feature")).to_have_count(0)
     passed(path+" CMS partner links, safe external targets and owner-approved Dott Plus positioning")
 def contrast(page,selector):
     return page.locator(selector).evaluate("""el=>{
@@ -115,8 +118,25 @@ with sync_playwright() as p:
     try:
         strip=open_home(g,"/")
         expect(strip.locator(".fx-partner-unavailable")).to_have_count(3)
-        expect(strip.locator("a")).to_have_count(0)
-        passed("unconfigured partner cards are not fake links")
+        expect(strip.locator(".fx-partner-card")).to_have_count(3)
+        expect(strip.locator(".fx-partner-unavailable a, a.fx-partner-unavailable, .fx-partner-card a, a.fx-partner-card")).to_have_count(0)
+        for key in ("dott_plus","facebook","linkedin"):
+            disabled=strip.locator(".fx-v2-partner-"+key)
+            expect(disabled).to_have_count(1)
+            expect(disabled).to_contain_text("Link coming soon")
+            assert disabled.evaluate("el=>!el.matches('a,button,[role=link],[tabindex]')&&!el.querySelector('a,button,[role=link],[tabindex]')")
+        links=strip.locator("a").evaluate_all("els=>els.map(e=>({href:e.getAttribute('href'),target:e.getAttribute('target'),origin:new URL(e.href).origin}))")
+        assert sorted(x["href"] for x in links)==sorted(["/ib-programs","/free-tools","/broker-regulation","/trading-calculators","/ib-programs"]),links
+        assert all(x["origin"]==BASE and x["target"] in (None,"_self") for x in links),links
+        for href in set(x["href"] for x in links):
+            response=g.request.get(BASE+href)
+            assert response.ok,(href,response.status)
+        passed("Option B: all three unconfigured promotional controls disabled; five actual internal destinations verified: "+str([x["href"] for x in links]))
+        member_strip=open_home(m,"/dashboard")
+        expect(member_strip.locator(".fx-partner-card")).to_have_count(2)
+        expect(member_strip.locator(".fx-partner-feature")).to_have_count(0)
+        expect(member_strip.locator("a")).to_have_count(0)
+        passed("Dott Plus is homepage-only; both unavailable member social destinations remain disabled")
         g.keyboard.press("Tab")
         skip=g.get_by_role("link",name="Skip to content")
         expect(skip).to_be_focused()
@@ -339,7 +359,8 @@ with sync_playwright() as p:
         assert read_section("social_cards")==structured
         for route,viewer in (("/",g),("/dashboard",m)):
             strip=open_home(viewer,route)
-            expect(strip.locator(".fx-partner-card")).to_have_count(2)
+            expect(strip.locator(".fx-partner-card")).to_have_count(2 if route=="/" else 1)
+            if route!="/": expect(strip.locator(".fx-partner-feature")).to_have_count(0)
             edited=strip.locator(".fx-partner-card").filter(has_text="Structured Facebook")
             expect(edited).to_have_attribute("href",structured["cards"][0]["href"])
             expect(edited).to_have_attribute("target","_blank")

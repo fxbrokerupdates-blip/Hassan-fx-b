@@ -88,7 +88,7 @@ export function SocialCards({ data }: { data: HomepageContent["social_cards"] })
 
 /** Desktop-only partner strip, using the existing admin-managed homepage cards. */
 export function DesktopPartnerCards({data,premiumLanding=false,programLinks,bottomLinks}:{data:HomepageContent["social_cards"];premiumLanding?:boolean;programLinks?:React.ReactNode;bottomLinks?:React.ReactNode}){
- const order=premiumLanding?["dott_plus","facebook","linkedin"]:["facebook","dott_plus","linkedin"];
+ const order=premiumLanding?["dott_plus","facebook","linkedin"]:["facebook","linkedin"];
  const cards=data.cards.filter(c=>c.visible!==false&&order.includes(c.key)).sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key));
  if(!cards.length)return null;
  return <section aria-label="Community and partner links" className={"fx-partner-strip"+(premiumLanding?" fx-v2-partner-strip":"")} style={{gridTemplateColumns:premiumLanding?"minmax(0,2.8fr) minmax(0,1fr) minmax(0,1fr)":cards.length===3?"1fr 1.15fr 1fr":`repeat(${cards.length},minmax(0,1fr))`}}>{cards.map(c=>{

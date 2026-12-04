@@ -1621,3 +1621,7 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 .fx-v2-compact-action-card>a>img{width:96px;height:64px;flex:none;object-fit:cover}
 @media(min-width:1024px){.fx-v2-news-compact>.fx-v2-compact-action-card{color:#071426}.fx-v2-compact-action-card .text-muted{color:#536780}}
 @media(max-width:1023px){.fx-v2-compact-action-card>a{gap:8px}.fx-v2-compact-action-card>a>img{width:80px;height:58px}.fx-v2-compact-action-card>div>span:last-child{margin-left:auto}}
+
+/* Accessible article actions on white premium cards. */
+@media(min-width:1024px){.fx-v2-compact-action-card button[aria-label="Share"],.fx-v2-compact-action-card button[aria-pressed="false"]{color:#31465e}.fx-v2-compact-action-card button[aria-pressed="true"]{color:#875b00}.fx-v2-compact-action-card button:hover{background:#e8eef6;color:#071426}}
+@media(max-width:1023px){.fx-v2-compact-action-card button[aria-label="Share"],.fx-v2-compact-action-card button[aria-pressed]{min-width:44px;min-height:44px;justify-content:center}}
