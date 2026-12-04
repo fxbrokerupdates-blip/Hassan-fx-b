@@ -1,0 +1,59 @@
+name: Scheduled encrypted backup and independent recovery
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate, phase-1-desktop-completion]
+    paths: ['scripts/backup/run-scheduled-backup.sh','tests/e2e/local-stack/backup-scheduled-offsite.sh','tests/e2e/local-stack/backup-remote-recovery.sh','tests/e2e/local-stack/rehearse-legacy-upgrade.sh','.github/workflows/scheduled-backup-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  backup:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      FX_ISOLATED_STACK: '1'
+      FX_REHEARSE_LEGACY: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Syntax and isolated stack
+        run: |
+          bash -n scripts/backup/run-scheduled-backup.sh tests/e2e/local-stack/backup-scheduled-offsite.sh tests/e2e/local-stack/backup-remote-recovery.sh tests/e2e/local-stack/rehearse-legacy-upgrade.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client gnupg
+          bash tests/e2e/local-stack/start.sh
+      - name: Actual legacy migration rehearsal
+        run: |
+          source .stack/app.env
+          bash tests/e2e/local-stack/rehearse-legacy-upgrade.sh
+      - name: Actual scheduled backup and failure monitoring
+        run: |
+          source .stack/app.env
+          bash tests/e2e/local-stack/backup-scheduled-offsite.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-encrypted-recovery
+          path: ${{ runner.temp }}/fx-scheduled-backup/offsite/
+          retention-days: 1
+          if-no-files-found: error
+  recovery:
+    needs: backup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: synthetic-encrypted-recovery
+          path: ${{ runner.temp }}/fx-remote-recovery
+      - name: Restore actual remote artifact on independent runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client gnupg
+          bash tests/e2e/local-stack/backup-remote-recovery.sh

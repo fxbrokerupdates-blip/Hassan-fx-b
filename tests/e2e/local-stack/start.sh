@@ -80,6 +80,14 @@ $P -d app -f "$ROOT/supabase/ib-portal-schema.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/ib-verification-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/financial-observation-schema.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/isolated-schema-reconciliation.sql" >/dev/null
+# Optional legacy rehearsal uses only generated fixture data, before the current candidate chain.
+if [ "${FX_REHEARSE_LEGACY:-0}" = 1 ]; then
+  test "${FX_ISOLATED_STACK:-0}" = 1
+  umask 077
+  $P -d app -c "insert into public.brokers(slug,name,is_sample) values ('legacy-recovery-fixture','Legacy Recovery Fixture',true)"
+  pg_dump -h localhost -p 55433 -U postgres --format=custom --no-owner -d app > "$S/legacy-fixture.dump"
+fi
+# BEGIN REVIEWABLE UPGRADE CHAIN
 $P -d app -f "$ROOT/supabase/ib-public-review-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/isolated-security-hardening.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/ib-direct-boundary-candidate.sql" >/dev/null
@@ -100,6 +108,7 @@ $P -d app -f "$ROOT/supabase/active-private-workspace-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/active_private_workspace.sql"
 $P -d app -f "$ROOT/supabase/web-push-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/notification-email-candidate.sql" >/dev/null
+# END REVIEWABLE UPGRADE CHAIN
 $P -d app -f "$ROOT/tests/db/web_push_boundary.sql"
 $P -d app -f "$ROOT/tests/db/notification_email_boundary.sql"
 $P -d app -f "$ROOT/tests/db/privileged_rpc_role_matrix.sql"
