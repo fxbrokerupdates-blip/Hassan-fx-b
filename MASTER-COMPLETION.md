@@ -7,7 +7,7 @@ Updated 2026-12-04. Completion requires implementation, actual acceptance eviden
 | 1 | Premium Desktop UI | 7 | 7 | Complete |
 | 2 | Broker Directory & Safety | 7 | 5 | In progress |
 | 3 | Live Financial Data | 8 | 6 | In progress |
-| 4 | News & AI Automation | 8 | 5 | In progress |
+| 4 | News & AI Automation | 8 | 6 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 4 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 5 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-04. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 4 | In progress |
 | 12 | Premium Mobile UI | 5 | 5 | Complete |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **62** | **75.61% — 20 remaining** |
+| **Total** | | **82** | **63** | **76.83% — 19 remaining** |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -815,3 +815,6 @@ All four mandatory jobs in [47344255219](https://github.com/fxbrokerupdates-blip
 
 ### 2026-12-04 — 9.2 COMPLETE (Email notifications; original Phase 9 order)
 Original sequence recovered in this tracker: 9.1 Web Push, 9.2 email, 9.3 alerts, 9.4 preferences/history. Later working notes incorrectly called Push 9.2; correct that label without adding a checkpoint. Actual isolated email notification queue, eligibility/opt-in/targeting, private RLS, bounded idempotent retry and duplicate prevention accepted in [47349044298](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47349044298), job 145096318044. Actual scheduler -> local HTTP-to-SMTP adapter -> disposable inbox receipt after deliberate 503, with successful retry, link and one message only. Exact integrated 298324d9589ba2d6f950e9cbecb7f59d266ccf52 successor [47356041126](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47356041126) also SUCCESS, job 145120705098. Exact nonproduction Vercel preview dpl_E5B4QF2TFP9J7BsVNieYY9U8JCTs READY, https://fx-broker-updates-nextjs-test-bkgzc1d1b.vercel.app. Email delivery development acceptance, not external production inbox or Resend configuration verification; authorized sender/provider activation remains Phase 13 release gate. Official 62/82 (75.61%), 20 remaining. No production change.
+
+### 2026-12-04 — 4.2 COMPLETE (Automatic broker-specific news collection)
+Actual authorized public SEC filing metadata for Interactive Brokers Group, Inc., CIK 0001381197; public operator contact from configured site settings; active exact broker mapping checked. [47354806115](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47354806115) job 145116358505 SUCCESS and exact integrated successor [47356040844](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47356040844) job 145120704715 SUCCESS: genuine scheduler ingestion (one eligible recent filing), matching source/date and broker attribution, second scheduler execution did not duplicate, authorized editorial CMS publication of the independently reviewed 2026-11-05 Form 10-Q, actual anonymous article render and original filing link. Exact integration 298324d9589ba2d6f950e9cbecb7f59d266ccf52 preview dpl_E5B4QF2TFP9J7BsVNieYY9U8JCTs READY. No claim of automatic unreviewed publication, general broker press-release rights or AI article generation (4.4). Isolated source activation only; production source enablement and scheduler configuration remain launch gates. Official 63/82 (76.83%), 19 remaining. No production mutation.
