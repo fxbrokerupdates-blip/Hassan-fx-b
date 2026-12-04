@@ -40,6 +40,24 @@ with sync_playwright() as p:
    if name=="workspace-guest":
     # The guest capture is never described as an authenticated workspace screenshot.
     if not ("login" in page.url.lower() or "sign in" in row["text"].lower() or "log in" in row["text"].lower() or "login" in row["text"].lower()):failures.append(f"{name} {w}: guest login gate not established")
+   if SITE=="candidate" and name=="home":
+    assert page.locator(".v2-dott a[href^=\"https:\"]").count()==0, "Unverified Dott Plus destination active"
+    assert page.locator(".v2-social .inactive").count()>=2, "Placeholder social destinations must remain disabled"
+   if SITE=="candidate" and name=="news":
+    feature=page.locator(".v2-news-feature .news-card")
+    if feature.count():
+     color=feature.evaluate("el=>getComputedStyle(el).backgroundColor")
+     assert color!="rgb(255, 255, 255)", "Feature background is white"
+   if SITE=="candidate" and name=="tools":
+    page.locator("#v2-quick-type").select_option("position-size")
+    page.locator("#v2-quick-calc [name=balance]").fill("10000")
+    page.locator("#v2-quick-calc [name=risk]").fill("1")
+    page.locator("#v2-quick-calc [name=stop]").fill("30")
+    page.locator("#v2-quick-calc button").click()
+    assert "0.333333" in page.locator("#v2-quick-result").inner_text()
+   if SITE=="candidate" and name=="ib":
+    page.locator("#v2-ib-program-search").fill("no-such-isolated-program")
+    assert "No programs match" in page.locator("#ib-cards").inner_text()
    if SITE=="candidate" and name=="calendar":
     page.locator('#v2-cal-filter select[name=range]').select_option('all')
     page.locator('#v2-cal-filter select[name=currency]').select_option('EUR')

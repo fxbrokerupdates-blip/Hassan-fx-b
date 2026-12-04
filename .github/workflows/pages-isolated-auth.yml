@@ -1,0 +1,58 @@
+name: Static Pages isolated authenticated acceptance
+on:
+  push:
+    branches: [premium-v2-pages-refinement]
+    paths: ['pages/**','tests/pages/isolated_auth.py','.github/workflows/pages-isolated-auth.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authenticated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FX_ISOLATED_STACK: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: beed56ca6a6575d144789da302e7f4822819f615
+          path: isolated-backend
+          persist-credentials: false
+      - name: Install Chromium and PostgreSQL
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pages-venv"
+          "$RUNNER_TEMP/pages-venv/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/pages-venv/bin/python" -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+      - name: Start disposable local stack using previously verified backend scripts
+        run: |
+          bash isolated-backend/tests/e2e/local-stack/start.sh
+          source isolated-backend/.stack/app.env
+          test "$NEXT_PUBLIC_SUPABASE_URL" = "http://localhost:54321"
+          node - <<'JS'
+          const fs=require('node:fs');const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
+          if(url!=='http://localhost:54321')throw Error('Not loopback');
+          fs.writeFileSync('pages/config.js','window.FX_CONFIG=Object.freeze('+JSON.stringify({url,key:process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY})+');');
+          JS
+          curl -fsSL --retry 3 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js' -o pages/isolated-supabase.js
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('pages/index.html');s=p.read_text();s=s.replace('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js','isolated-supabase.js');p.write_text(s)
+          PY
+          python3 -m http.server 3100 --bind 127.0.0.1 > "$RUNNER_TEMP/pages-server.log" 2>&1 &
+          curl --retry 5 --retry-connrefused -fsS http://localhost:3100/pages/ >/dev/null
+      - name: Execute actual authenticated browser acceptance
+        run: |
+          source isolated-backend/.stack/app.env
+          "$RUNNER_TEMP/pages-venv/bin/python" -u tests/pages/isolated_auth.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isolated-pages-workspace-and-admin
+          path: isolated-pages-evidence/
+          retention-days: 7
+          if-no-files-found: warn

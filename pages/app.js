@@ -46,7 +46,7 @@ async function home(id){
  (visible('todays_updates')?'<div id="updates" class="grid two" aria-busy="true"></div>':'')+'</div>';
  main.querySelector('[data-dott]')?.addEventListener('click',()=>document.getElementById('v2-dott')?.scrollIntoView({behavior:'auto',block:'center'}));
  const put=(key,html)=>{if(routeCurrent(id)){const node=document.getElementById(key);if(node)node.innerHTML=html;}};
- const results=await Promise.allSettled([brokerFetch({limit:'5'}),rest('fx_reference_rates',{select:'period,currency,units_per_eur',order:'period.desc',limit:'200'}),news({limit:'4'}),news({news_type:'eq.broker',show_on_home:'eq.true',limit:'4'}),news({news_type:'eq.trading',show_on_home:'eq.true',limit:'4'})]);if(!routeCurrent(id))return;
+ const results=await Promise.allSettled([brokerFetch({limit:'5'}),rest('fx_reference_rates',{select:'period,currency,units_per_eur',order:'period.desc',limit:'200'}),news({limit:'3'}),news({news_type:'eq.broker',show_on_home:'eq.true',limit:'4'}),news({news_type:'eq.trading',show_on_home:'eq.true',limit:'4'})]);if(!routeCurrent(id))return;
  const get=i=>results[i].status==='fulfilled'?results[i].value:[];
  put('v2-home-brokers',get(0).length?get(0).map(b=>'<div class="v2-rate">'+(image(b.logo_url)?'<img class="v2-broker-logo" src="'+esc(image(b.logo_url))+'" alt="" loading="lazy">':'')+a('/brokers/'+b.slug,esc(b.name))+'<small>'+esc((b.platforms||[]).join(', ')||'Details unavailable')+'</small></div>').join(''):empty('No published broker profiles available.'));
  const rates=v2Rates(get(1));put('v2-home-rates',rates.rowsHtml+'<small>'+esc(rates.source)+'</small>');

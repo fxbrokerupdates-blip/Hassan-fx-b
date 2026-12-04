@@ -1,7 +1,8 @@
 name: GitHub Pages Premium V2 browser acceptance
 on:
   push:
-    branches: [premium-v2-pages-acceptance]
+    branches: [premium-v2-pages-acceptance, premium-v2-pages-refinement]
+    paths: ['pages/**','tests/pages/**','.github/workflows/pages-premium-v2-acceptance.yml']
   workflow_dispatch:
 permissions:
   contents: read
