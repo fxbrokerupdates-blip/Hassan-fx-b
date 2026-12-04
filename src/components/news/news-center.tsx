@@ -63,7 +63,7 @@ export async function NewsCenter({ basePath, sp, base, filters, showFeatured = t
       </Suspense>
       <div className="fx-news-workspace"><div className="fx-news-main">
       {result.error && <p role="alert" className="mt-6 rounded-lg bg-red-500/10 p-4 text-red-300">{result.error}</p>}
-      {feature&&<div className="fx-v2-news-feature-row"><div><NewsCard a={feature} variant="featured" saved={savedIds.has(feature.id)}/></div><div className="fx-v2-news-compact">{compactItems.map(a=><NewsCard key={a.id} a={a} variant="compact-actions" saved={savedIds.has(a.id)}/>)}</div></div>}
+      {feature&&<div className={"fx-v2-news-feature-row"+(!compactItems.length?" fx-v2-news-feature-only":"")}><div><NewsCard a={feature} variant="featured" saved={savedIds.has(feature.id)}/></div>{compactItems.length>0&&<div className="fx-v2-news-compact">{compactItems.map(a=><NewsCard key={a.id} a={a} variant="compact-actions" saved={savedIds.has(a.id)}/>)}</div>}</div>}
       <div className="mt-6 flex items-center justify-between text-sm text-muted">
         <span><strong className="fx-news-count">{result.total.toLocaleString()}</strong> {result.total === 1 ? "article" : "articles"} · latest first</span>
       </div>

@@ -1647,3 +1647,23 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 .fx-v2-calendar-grid{grid-template-columns:minmax(0,.68fr) minmax(0,2.9fr) minmax(0,1fr)}.fx-v2-calendar-main .fx-calendar-table .table-clean{min-width:0;width:100%;table-layout:fixed}.fx-v2-calendar-main .fx-calendar-table .table-clean :is(th,td){min-width:0;white-space:normal;overflow-wrap:anywhere;padding:7px 5px;font-size:12px}.fx-v2-calendar-main .fx-calendar-table th:nth-child(1){width:15%}.fx-v2-calendar-main .fx-calendar-table th:nth-child(2){width:9%}.fx-v2-calendar-main .fx-calendar-table th:nth-child(3){width:9%}.fx-v2-calendar-main .fx-calendar-table th:nth-child(4){width:19%}.fx-v2-calendar-main .fx-calendar-table th:nth-child(5){width:14%}.fx-v2-calendar-main .fx-calendar-table th:nth-child(6),.fx-v2-calendar-main .fx-calendar-table th:nth-child(7),.fx-v2-calendar-main .fx-calendar-table th:nth-child(8){width:8%}.fx-v2-calendar-main .fx-calendar-table th:nth-child(9){width:10%}
 .fx-v2-quick-calc .fx-calculator-inputs>div.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fx-v2-quick-calc .fx-calculator-results{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Secondary route corrections from the actual 116-route contact sheets. */
+.fx-v2-news-feature-row.fx-v2-news-feature-only{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){
+.fx-v2-news-feature-row .fx-news-feature{display:flex;flex-direction:column;min-width:0;background:#001830;color:#f1f5f9}
+.fx-v2-news-feature-row .fx-news-feature .fx-news-copy{width:100%;min-width:0;overflow-wrap:anywhere}
+.fx-v2-news-feature-row .fx-news-feature .fx-news-copy h3 a{color:#f1f5f9}
+.fx-v2-news-feature-row .fx-news-feature .fx-news-copy :is(.text-muted,[class*="text-white/"]){color:#cddbec}
+.fx-v2-news-feature-row .fx-news-feature>a:first-child{flex-shrink:0}
+.fx-v2-news-feature-row.fx-v2-news-feature-only .fx-news-feature>a:first-child{height:clamp(190px,19vw,260px)}
+.fx-member-embedded .fx-v2-directory .fx-directory-row{background:#fff;color:#071426}
+.fx-member-embedded .fx-v2-directory .fx-directory-row:hover{background:#edf3fa}
+.fx-member-embedded .fx-v2-directory .fx-directory-row :is(.text-muted,[class*="text-white/"]){color:#425972}
+.fx-member-embedded .fx-v2-calendar-main .fx-v2-calendar-event-link{color:#c8e2ff;text-decoration-color:#7fa5c8}
+.fx-member-embedded .fx-v2-calendar-main .fx-calendar-table tbody tr:hover td{background:#16334b;color:#eaf3ff}
+.fx-member-embedded .fx-v2-calendar-main .fx-calendar-table tbody tr:hover .fx-v2-calendar-event-link{color:#d8ebff}
+.fx-news-rail .fx-v2-panel{min-width:0;overflow-wrap:normal}
+.fx-news-rail .fx-v2-panel-head{flex-wrap:wrap}
+.fx-news-rail .fx-v2-panel-head h2{flex:1 1 100px;word-break:normal}
+}
