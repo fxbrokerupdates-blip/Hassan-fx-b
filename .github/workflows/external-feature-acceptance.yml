@@ -1,0 +1,80 @@
+name: Isolated external feature browser acceptance
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths: ['.github/workflows/external-feature-acceptance.yml','tests/e2e/tradingview_app_acceptance.py','tests/e2e/web_push_real_acceptance.py']
+permissions:
+  contents: read
+jobs:
+  external:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        feature: [chart, push]
+    env:
+      FX_ISOLATED_STACK: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned dependencies and browser
+        run: |
+          npm ci
+          python3 -m venv "$RUNNER_TEMP/fx-venv"
+          "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/fx-venv/bin/python" -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+      - name: Typecheck and isolated production build
+        run: |
+          npm run typecheck
+          npm test
+          bash tests/e2e/local-stack/start.sh
+          source .stack/app.env
+          mv pages "$RUNNER_TEMP/fx-static-pages"
+          npm run build
+          if [ "${{ matrix.feature }}" = push ]; then
+            # Ephemeral keys exist only in a private runner-local file, never logs or artifacts.
+            umask 077
+            node -e 'const w=require("web-push"),k=w.generateVAPIDKeys();console.log("export FX_VAPID_PUBLIC_KEY="+k.publicKey+"\\nexport FX_VAPID_PRIVATE_KEY="+k.privateKey+"\\nexport FX_VAPID_SUBJECT=https://forexbrokerupdates.com")' > "$RUNNER_TEMP/push.env"
+            source "$RUNNER_TEMP/push.env"
+          fi
+          nohup node_modules/.bin/next start -p 3100 > "$RUNNER_TEMP/fx-next.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3100/login >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Genuine chart interaction
+        if: matrix.feature == 'chart'
+        env:
+          FX_CHART_ARTIFACTS: ${{ runner.temp }}/fx-chart
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/tradingview_app_acceptance.py
+      - name: Genuine browser push receipt and opt-out
+        if: matrix.feature == 'push'
+        env:
+          FX_TEST_SESSION_DIR: ${{ runner.temp }}/fx-sessions
+          FX_DESKTOP_MEMBER_STATE: ${{ runner.temp }}/fx-sessions/member.json
+          FX_DESKTOP_ADMIN_STATE: ${{ runner.temp }}/fx-sessions/admin.json
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/web_push_real_acceptance.py
+      - name: Remove ephemeral VAPID configuration
+        if: always()
+        run: rm -f "$RUNNER_TEMP/push.env"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && matrix.feature == 'chart'
+        with:
+          name: real-app-chart-evidence
+          path: ${{ runner.temp }}/fx-chart/*.png
+          retention-days: 1
+          if-no-files-found: warn

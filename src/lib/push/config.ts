@@ -10,6 +10,6 @@ export function validPushKeys(publicKey:string,auth:string){
 }
 export function pushConfig(){
  const publicKey=process.env.FX_VAPID_PUBLIC_KEY??"",privateKey=process.env.FX_VAPID_PRIVATE_KEY??"",subject=process.env.FX_VAPID_SUBJECT??"";
- if(!/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(subject)||!/^[A-Za-z0-9_-]{87}$/.test(publicKey)||!/^[A-Za-z0-9_-]{43}$/.test(privateKey))return null;
+ if(!(/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(subject)||/^https:\/\/[a-z0-9.-]+\.[a-z]{2,63}\/?$/i.test(subject))||!/^[A-Za-z0-9_-]{87}$/.test(publicKey)||!/^[A-Za-z0-9_-]{43}$/.test(privateKey))return null;
  try{const ecdh=createECDH("prime256v1");ecdh.setPrivateKey(Buffer.from(privateKey,"base64url"));if(ecdh.getPublicKey().toString("base64url")!==publicKey)return null;return {publicKey,privateKey,subject};}catch{return null;}
 }
