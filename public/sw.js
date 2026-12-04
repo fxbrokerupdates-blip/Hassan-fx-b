@@ -3,7 +3,7 @@
  * - Network-first for navigations with an offline fallback page.
  * - Bump CACHE_VERSION to invalidate safely on deploy.
  */
-const CACHE_VERSION = "fxbu-v2";
+const CACHE_VERSION = "fxbu-premium-v2-release";
 const STATIC = ["/offline.html", "/images/logo.png", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

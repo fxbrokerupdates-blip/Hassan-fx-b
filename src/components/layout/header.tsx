@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { createPortal } from "react-dom";
+import { useMobileDrawer } from "@/components/layout/use-mobile-drawer";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Bell, ChevronDown, LayoutDashboard, LogOut, Menu, Search, Shield, User, X } from "lucide-react";
@@ -19,11 +21,14 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const { dialogRef, triggerRef } = useMobileDrawer(open, setOpen);
   const [menu, setMenu] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const moreRef = useRef<HTMLDetailsElement>(null);
+  const profileButtonRef = useRef<HTMLButtonElement>(null);
+  const profilePanelRef = useRef<HTMLDivElement>(null);
 
   const top = nav.filter((n) => !n.parent_id).sort((a, b) => a.sort_order - b.sort_order);
   const children = (id: string) => nav.filter((n) => n.parent_id === id).sort((a, b) => a.sort_order - b.sort_order);
@@ -44,11 +49,16 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setMenu(null);
         setProfileOpen(false);
+        headerRef.current.querySelector<HTMLDetailsElement>(".fx-v2-cms-menu")?.removeAttribute("open");
         if(moreRef.current)moreRef.current.open=false;
       }
     };
     const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setMenu(null); setProfileOpen(false); setSearchOpen(false); setOpen(false); if(moreRef.current)moreRef.current.open=false; }
+      if (e.key === "Escape") {
+        if (window.matchMedia("(min-width: 1024px)").matches && profilePanelRef.current) profileButtonRef.current?.focus();
+        else if (window.matchMedia("(min-width: 1024px)").matches) headerRef.current?.querySelector<HTMLButtonElement>('.fx-pro-header-main button[aria-expanded="true"]')?.focus();
+        setMenu(null); setProfileOpen(false); setSearchOpen(false); setOpen(false); if(moreRef.current)moreRef.current.open=false;
+      }
     };
     document.addEventListener("mousedown", close);
     document.addEventListener("keydown", esc);
@@ -56,7 +66,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
   }, []);
 
   // Close the drawer when navigating — handled in link onClick handlers below.
-  const navigate = () => { setOpen(false); setMenu(null); setProfileOpen(false); if(moreRef.current)moreRef.current.open=false; };
+  const navigate = () => { headerRef.current?.querySelector<HTMLDetailsElement>(".fx-v2-cms-menu")?.removeAttribute("open"); setOpen(false); setMenu(null); setProfileOpen(false); if(moreRef.current)moreRef.current.open=false; };
 
   function onSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -70,14 +80,13 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
       <div className="container-site flex h-[62px] items-center gap-4 fx-pro-header-main">
         <Logo src={logoUrl} name={siteName} priority />
 
-        {premium && <form onSubmit={onSearch} role="search" className="fx-pro-header-search"><Search size={18}/><input name="q" aria-label="Search the website" placeholder="Search brokers, news, charts, tools…" maxLength={120}/><button type="submit">Search</button></form>}
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex fx-pro-original-nav">
           {top.map((item) => {
             const kids = children(item.id);
             const active = isActive(item.href);
             if (!kids.length) {
               return (
-                <Link key={item.id} href={item.href} onClick={navigate}
+                <Link key={item.id} href={item.href} onClick={navigate} aria-current={active ? "page" : undefined}
                   className={cn("rounded-md px-3 py-1.5 font-condensed text-[16px] font-medium transition-colors",
                     active ? "bg-gold-500 font-semibold text-navy-950" : "text-white hover:text-gold-400")}>
                   {item.label}
@@ -88,14 +97,13 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
               <div key={item.id} className="relative">
                 <button type="button" aria-expanded={menu === item.id} aria-haspopup="true"
                   onClick={() => setMenu(menu === item.id ? null : item.id)}
-                  onMouseEnter={() => setMenu(item.id)}
                   className={cn("flex items-center gap-1 rounded-md px-3 py-1.5 font-condensed text-[16px] font-medium transition-colors",
                     active ? "bg-gold-500 font-semibold text-navy-950" : "text-white hover:text-gold-400")}>
                   {item.label}
                   <ChevronDown className="size-4" aria-hidden />
                 </button>
                 {menu === item.id && (
-                  <div onMouseLeave={() => setMenu(null)}
+                  <div
                     className="absolute left-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-xl border border-gold-500/40 bg-navy-900 py-2 shadow-2xl">
                     {kids.map((k) => (
                       <Link key={k.id} href={k.href} onClick={navigate}
@@ -107,6 +115,19 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
             );
           })}
         </nav>
+      {premium && <nav className="fx-pro-nav" aria-label="Main desktop navigation">{[
+ {label:"Home",href:"/",links:[]},
+ {label:"Brokers",href:"/brokers",links:[["Broker directory","/brokers"],["Compare brokers","/compare-brokers"],["Promotions & bonuses","/broker-promotions"],["License checker","/broker-regulation"],["Broker updates","/broker-updates"],["Regulatory warnings","/broker-warnings"]]},
+ {label:"Markets",href:"/market-quotes",links:[["Market overview","/market-intelligence"],["Prices & charts","/market-quotes"],["Currency strength","/currency-strength"],["Sentiment & COT","/market-sentiment"],["Central banks","/central-banks"],["Macroeconomic data","/macroeconomic-data"]]},
+ {label:"News",href:"/news",links:[["All news","/news"],["Trading updates","/trading-updates"],["Broker updates","/broker-updates"]]},
+ {label:"Calendar",href:"/economic-calendar",links:[]},
+ {label:"Trading Tools",href:"/trading-calculators",links:[["All tools","/free-tools"],["Trading calculators","/trading-calculators"],["Banner prompts","/free-tools/banner-prompts"],["Video scripts","/free-tools/video-scripts"]]},
+ {label:"IB Network",href:"/ib-programs",links:[["IB programs","/ib-programs"],["IB directory","/ib-directory"]]},
+ {label:"My Workspace",href:"/dashboard",links:[["Trading journal","/dashboard/trader#journal"],["Watchlist","/dashboard/trader#watchlist"],["Trading plan","/dashboard/trader#plan"],["Saved articles","/dashboard/saved"],["Community","/community"]]}
+ ].map(n=>{const active=isActive(n.href)||n.links.some(([,href])=>isActive(href));return <div className="fx-pro-nav-group" key={n.href}><Link href={n.href} onClick={navigate} aria-current={pathname===n.href?"page":undefined} className={active?"fx-pro-nav-active":""}>{n.label}</Link>{n.links.length>0&&<><button type="button" className="fx-pro-nav-toggle" aria-label={n.label+" submenu"} aria-expanded={menu===n.href} onClick={()=>setMenu(menu===n.href?null:n.href)}><ChevronDown size={13}/></button>{menu===n.href&&<div className="fx-pro-dropdown">{n.links.map(([label,href])=><Link key={href} href={href} onClick={navigate}>{label}</Link>)}</div>}</>}</div>})}<details ref={moreRef} className="fx-pro-more"><summary>More</summary><div className="fx-pro-dropdown"><Link href="/legal" onClick={navigate}>Legal &amp; policies</Link>{top.map(n=><div key={n.id}><Link href={n.href} onClick={navigate}>{n.label}</Link>{children(n.id).map(k=><Link className="fx-pro-sub" key={k.id} href={k.href} onClick={navigate}>{k.label}</Link>)}</div>)}</div></details></nav>}
+
+        {premium&&<details className="fx-v2-cms-menu"><summary aria-label="More resources"><span aria-hidden="true">⋯</span></summary></details>}
+        {premium && <form onSubmit={onSearch} role="search" className="fx-pro-header-search"><Search size={18}/><input name="q" aria-label="Search the website" placeholder="Search brokers, news, charts, tools…" maxLength={120}/><button type="submit">Search</button></form>}
 
         <div className="ml-auto flex items-center gap-2 lg:ml-3">
           <button type="button" aria-label="Search" onClick={() => setSearchOpen((v) => !v)}
@@ -126,7 +147,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
                 )}
               </Link>
               <div className="relative">
-                <button type="button" onClick={() => setProfileOpen((v) => !v)} aria-expanded={profileOpen}
+                <button ref={profileButtonRef} type="button" onClick={() => setProfileOpen((v) => !v)} aria-expanded={profileOpen} aria-label="Account menu"
                   className="flex items-center gap-2 rounded-lg bg-gold-500 px-2.5 py-1.5 font-condensed font-semibold text-navy-950">
                   <span className="grid size-6 place-items-center rounded-full bg-navy-900 text-xs text-gold-400">
                     {viewer.name.slice(0, 1).toUpperCase() || "U"}
@@ -135,7 +156,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
                   <ChevronDown className="size-4" />
                 </button>
                 {profileOpen && (
-                  <div className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-gold-500/40 bg-navy-900 py-2 shadow-2xl">
+                  <div ref={profilePanelRef} className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-gold-500/40 bg-navy-900 py-2 shadow-2xl">
                     <Link href="/dashboard" onClick={navigate} className="flex items-center gap-2 px-4 py-2 hover:bg-white/5"><LayoutDashboard className="size-4" />Dashboard</Link>
                     <Link href="/dashboard/profile" onClick={navigate} className="flex items-center gap-2 px-4 py-2 hover:bg-white/5"><User className="size-4" />My Profile</Link>
                     {viewer.isStaff && (
@@ -155,23 +176,13 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
             </div>
           )}
 
-          <button type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}
+          <button ref={triggerRef} type="button" aria-label="Open menu" aria-expanded={open} aria-controls="public-mobile-menu" onClick={() => setOpen(true)}
             className="grid size-[34px] place-items-center rounded-lg text-white lg:hidden">
             <Menu className="size-6" />
           </button>
         </div>
       </div>
 
-      {premium && <nav className="fx-pro-nav" aria-label="Main desktop navigation">{[
- {label:"Home",href:"/",links:[]},
- {label:"Brokers",href:"/brokers",links:[["Broker directory","/brokers"],["Compare brokers","/compare-brokers"],["Promotions & bonuses","/broker-promotions"],["License checker","/broker-regulation"],["Broker updates","/broker-updates"],["Regulatory warnings","/broker-warnings"]]},
- {label:"Markets",href:"/market-intelligence",links:[["Market overview","/market-intelligence"],["Prices & charts","/market-quotes"],["Currency strength","/currency-strength"],["Sentiment & COT","/market-sentiment"],["Central banks","/central-banks"],["Macroeconomic data","/macroeconomic-data"]]},
- {label:"News",href:"/news",links:[["All news","/news"],["Trading updates","/trading-updates"],["Broker updates","/broker-updates"]]},
- {label:"Calendar",href:"/economic-calendar",links:[]},
- {label:"Tools",href:"/free-tools",links:[["All tools","/free-tools"],["Trading calculators","/trading-calculators"],["Banner prompts","/free-tools/banner-prompts"],["Video scripts","/free-tools/video-scripts"]]},
- {label:"IB Center",href:"/ib-programs",links:[["IB programs","/ib-programs"],["IB directory","/ib-directory"]]},
- {label:"Community",href:"/community",links:[]}
- ].map(n=>{const active=isActive(n.href)||n.links.some(([,href])=>isActive(href));return <div className="fx-pro-nav-group" key={n.href}><Link href={n.href} onClick={navigate} aria-current={pathname===n.href?"page":undefined} className={active?"fx-pro-nav-active":""}>{n.label}</Link>{n.links.length>0&&<><button type="button" className="fx-pro-nav-toggle" aria-label={n.label+" submenu"} aria-expanded={menu===n.href} onClick={()=>setMenu(menu===n.href?null:n.href)}><ChevronDown size={13}/></button>{menu===n.href&&<div className="fx-pro-dropdown">{n.links.map(([label,href])=><Link key={href} href={href} onClick={navigate}>{label}</Link>)}</div>}</>}</div>})}<Link className="fx-pro-nav-ai" href="/dashboard/studio">AI Studio</Link><details ref={moreRef} className="fx-pro-more"><summary>More</summary><div className="fx-pro-dropdown"><Link href="/legal" onClick={navigate}>Legal &amp; policies</Link>{top.map(n=><div key={n.id}><Link href={n.href} onClick={navigate}>{n.label}</Link>{children(n.id).map(k=><Link className="fx-pro-sub" key={k.id} href={k.href} onClick={navigate}>{k.label}</Link>)}</div>)}</div></details></nav>}
       {searchOpen && (
         <div className="border-t border-white/10 bg-navy-900">
           <form onSubmit={onSearch} role="search" className="container-site flex gap-2 py-3">
@@ -183,13 +194,13 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
       )}
 
       {/* Mobile drawer */}
-      {open && (
-        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <button aria-label="Close menu" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
+      {open && createPortal(
+        <div ref={dialogRef} id="public-mobile-menu" className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <button tabIndex={-1} aria-label="Dismiss menu backdrop" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col overflow-y-auto border-l border-gold-500/40 bg-navy-900 p-5">
             <div className="mb-4 flex items-center justify-between">
               <span className="font-display font-bold text-gold-400">Menu</span>
-              <button aria-label="Close menu" onClick={() => setOpen(false)} className="p-1"><X className="size-6" /></button>
+              <button type="button" data-drawer-initial-focus aria-label="Close menu" onClick={() => setOpen(false)} className="grid min-h-11 min-w-11 place-items-center"><X className="size-6" /></button>
             </div>
             <form onSubmit={onSearch} className="mb-4 flex gap-2">
               <input name="q" placeholder="Search…" className="input" aria-label="Search news" />
@@ -197,10 +208,10 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
             <nav aria-label="Mobile" className="flex flex-col">
               {top.map((item) => (
                 <div key={item.id} className="border-b border-white/10 py-1">
-                  <Link href={item.href} onClick={navigate}
+                  <Link href={item.href} onClick={navigate} aria-current={pathname === item.href ? "page" : undefined}
                     className={cn("block py-2 font-condensed text-lg", isActive(item.href) ? "text-gold-400" : "text-white")}>{item.label}</Link>
                   {children(item.id).map((k) => (
-                    <Link key={k.id} href={k.href} onClick={navigate} className="block py-1.5 pl-4 text-[15px] text-white/75">{k.label}</Link>
+                    <Link key={k.id} href={k.href} onClick={navigate} aria-current={pathname === k.href ? "page" : undefined} className="block min-h-11 py-3 pl-4 text-[15px] text-white/75">{k.label}</Link>
                   ))}
                 </div>
               ))}
@@ -212,7 +223,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
               </div>
             )}
           </div>
-        </div>
+        </div>, document.body
       )}
     </header>
   );

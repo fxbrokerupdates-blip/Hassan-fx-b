@@ -10,6 +10,16 @@ const COLUMN_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
   quick_links: Link2, news_insights: BarChart3, free_resources: Layers,
 };
 
+// Existing mobile presentation is unchanged. Desktop never presents a placeholder destination as a working link.
+function placeholderDestination(href: string) {
+  try {
+    const url = new URL(href);
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    return url.protocol !== "https:" || host === "example.com" || host.endsWith(".example.com") ||
+      (["facebook.com", "linkedin.com", "instagram.com", "youtube.com", "t.me"].includes(host) && url.pathname === "/");
+  } catch { return true; }
+}
+
 export function Footer({ config }: { config: SiteConfig }) {
   const f = config.settings["site.footer"];
   const g = config.settings["site.general"];
@@ -28,7 +38,7 @@ export function Footer({ config }: { config: SiteConfig }) {
             {config.social.filter((s) => s.show_in_footer).map((s) => {
               const Icon = SOCIAL_ICONS[s.platform];
               return (
-                <li key={s.id}>
+                <li key={s.id} className={placeholderDestination(s.url) ? "lg:hidden" : undefined}>
                   <TrackedLink href={s.url} event={s.platform === "facebook" ? "facebook_click" : s.platform === "linkedin" ? "linkedin_click" : "external_link_click"}
                     meta={{ placement: "footer", platform: s.platform }} external aria-label={s.label}
                     className="grid size-[38px] place-items-center rounded-md bg-gold-500 text-navy-950 transition hover:bg-gold-400">
@@ -53,7 +63,7 @@ export function Footer({ config }: { config: SiteConfig }) {
                   <li key={`${col.id}-${i.label}`}>
                     {i.external ? (
                       <TrackedLink href={i.href} external event={/dott/i.test(i.label) ? "dott_plus_click" : "external_link_click"}
-                        meta={{ placement: "footer" }} className="group flex items-center gap-1.5 text-[15px] text-white/90 hover:text-gold-400">
+                        meta={{ placement: "footer" }} className={`group flex items-center gap-1.5 text-[15px] text-white/90 hover:text-gold-400 ${placeholderDestination(i.href) ? "lg:hidden" : ""}`}>
                         <ChevronRight className="size-3.5 fill-gold-500 text-gold-500" />{i.label}
                       </TrackedLink>
                     ) : (
@@ -61,6 +71,7 @@ export function Footer({ config }: { config: SiteConfig }) {
                         <ChevronRight className="size-3.5 fill-gold-500 text-gold-500" />{i.label}
                       </Link>
                     )}
+                    {i.external && placeholderDestination(i.href) && <span className="hidden items-center gap-1.5 text-[15px] text-white/65 lg:flex"><ChevronRight className="size-3.5 text-gold-500" />{i.label} — coming soon</span>}
                   </li>
                 ))}
               </ul>

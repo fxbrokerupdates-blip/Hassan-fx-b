@@ -1,5 +1,6 @@
 "use server";
 
+import {validateHomepageCards} from "@/lib/home-card-policy";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { assertPermission, getViewer } from "@/lib/auth";
@@ -106,6 +107,7 @@ export async function saveHomepageSectionAction(key: string, _: AdminState, fd: 
   let content: unknown;
   try { content = JSON.parse(String(fd.get("content") ?? "{}")); } catch { return { error: "Invalid JSON content" }; }
   if (!content || typeof content !== "object" || Array.isArray(content)) return { error: "Content must be an object" };
+  const cardError=validateHomepageCards(key,content); if(cardError)return {error:cardError};
   const s = JSON.stringify(content);
   if (s.length > 20000) return { error: "Content too large" };
   if (/javascript:/i.test(s)) return { error: "javascript: links are not allowed" };
