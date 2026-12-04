@@ -3,7 +3,7 @@
  * - Network-first for navigations with an offline fallback page.
  * - Bump CACHE_VERSION to invalidate safely on deploy.
  */
-const CACHE_VERSION = "fxbu-v2";
+const CACHE_VERSION = "fxbu-v3";
 const STATIC = ["/offline.html", "/images/logo.png", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -29,11 +29,11 @@ self.addEventListener("fetch", (e) => {
     })));
   }
 });
-/* Web push (OneSignal or VAPID) — payload: {title, body, url} */
+/* Standards-based VAPID Web Push. No private content on the device lock screen. */
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { title: "FX Broker Updates", body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || "FX Broker Updates", { body: d.body || "", icon: "/icons/icon-192.png", data: { url: d.url || "/dashboard/notifications" } }));
+  e.waitUntil(self.registration.showNotification(d.title || "FX Broker Updates", { body: d.body || "", tag: typeof d.tag === "string" ? d.tag.slice(0,80) : undefined, icon: "/icons/icon-192.png", data: { url: d.url || "/dashboard/notifications" } }));
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
