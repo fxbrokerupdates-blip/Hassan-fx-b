@@ -17,7 +17,7 @@ jobs:
       - name: Install browser
         run: |
           python3 -m venv /tmp/fx-chart-venv
-          /tmp/fx-chart-venv/bin/pip install playwright==1.51.0
+          /tmp/fx-chart-venv/bin/pip install playwright==1.51.0 pillow==12.2.0
           /tmp/fx-chart-venv/bin/python -m playwright install --with-deps chromium
       - name: Actual external provider rendering
         env:

@@ -2,6 +2,7 @@
 import os,re
 from urllib.parse import urlparse
 from pathlib import Path
+from chart_visual import wait_painted
 from playwright.sync_api import sync_playwright,expect
 assert os.environ.get("FX_ISOLATED_STACK")=="1" and os.environ.get("NEXT_PUBLIC_SUPABASE_URL")=="http://localhost:54321"
 BASE="http://localhost:3100"
@@ -52,7 +53,7 @@ with sync_playwright() as p:
         chart=page.get_by_role("region",name="TradingView advanced chart")
         expect(chart.locator("iframe")).to_have_count(0)
         chart.get_by_role("button",name="Load interactive chart").click()
-        for symbol,period in (("FX:EURUSD","D"),("OANDA:XAUUSD","60"),("COINBASE:BTCUSD","240"),("TVC:USOIL","D"),("TVC:SPX","W")):
+        for symbol,period in (("FX:EURUSD","D"),("OANDA:XAUUSD","60"),("COINBASE:BTCUSD","240"),("TVC:USOIL","D"),("OANDA:SPX500USD","W")):
             chart.get_by_label("Chart instrument").select_option(symbol)
             chart.get_by_label("Chart timeframe").select_option(period)
             provider=chart.locator('iframe[src^="https://www.tradingview-widget.com/embed-widget/advanced-chart/"]')
@@ -77,6 +78,7 @@ with sync_playwright() as p:
             config_text=unquote(provider.get_attribute("src") or "")
             assert symbol in config_text, "Provider configuration lacks selected symbol"
             assert re.search(r'"interval"\s*:\s*"'+re.escape(period)+r'"',config_text), "Provider configuration lacks selected timeframe"
+            wait_painted(provider,out/("painted-"+symbol.replace(":","-")+"-"+period+"-"+str(width)+".png"))
             chart.screenshot(path=str(out/("app-"+symbol.replace(":","-")+"-"+period+"-"+str(width)+".png")))
             print("PASS app chart selection, actual external canvas and responsive layout",symbol,period,width,flush=True)
         chart.get_by_role("button",name="Hide interactive chart").click()

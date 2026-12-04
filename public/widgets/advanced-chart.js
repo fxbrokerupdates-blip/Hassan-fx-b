@@ -1,7 +1,7 @@
 /* TradingView's official advanced-chart embed. Fixed allowlist: URL parameters never become HTML. */
 (() => {
  const params=new URLSearchParams(location.search);
- const symbols=["FX:EURUSD","FX:GBPUSD","FX:USDJPY","OANDA:XAUUSD","OANDA:XAGUSD","COINBASE:BTCUSD","COINBASE:ETHUSD","TVC:USOIL","TVC:SPX","TVC:NDX"];
+ const symbols=["FX:EURUSD","FX:GBPUSD","FX:USDJPY","OANDA:XAUUSD","OANDA:XAGUSD","COINBASE:BTCUSD","COINBASE:ETHUSD","TVC:USOIL","OANDA:SPX500USD","OANDA:NAS100USD"];
  const intervals=["15","60","240","D","W"];
  const symbol=params.get("symbol")||"FX:EURUSD",interval=params.get("interval")||"D";
  const status=document.getElementById("chart-state");

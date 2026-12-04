@@ -5,7 +5,7 @@ Updated 2026-12-04. Completion requires implementation, actual acceptance eviden
 | Phase | Scope | Required | Verified complete | State |
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 7 | Complete |
-| 2 | Broker Directory & Safety | 7 | 4 | In progress |
+| 2 | Broker Directory & Safety | 7 | 5 | In progress |
 | 3 | Live Financial Data | 8 | 5 | In progress |
 | 4 | News & AI Automation | 8 | 5 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-04. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 3 | In progress |
 | 12 | Premium Mobile UI | 5 | 5 | Complete |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **58** | **70.73% — 24 remaining** |
+| **Total** | | **82** | **59** | **71.95% — 23 remaining** |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -801,3 +801,6 @@ Exact 995defe094870b6fa86ace2242fa9e1c328b90c0 [run 47312124787](https://github.
 - 9.2: pinned web-push 3.6.7 actual npm resolution and advisory audit (0 vulnerabilities) run 47318623831. Private subscription/durable claim schema applied to isolated development; actual rollback-only database acceptance PASS: service-only grants, two devices, cross-account endpoint takeover denial, unsafe URL denial, targeted claims, replay suppression and opt-out. Browser permission, registration, opt-out, actual sender, generic lock-screen payload, invalid endpoint cleanup and safe click route implemented. External test 47319597023 built and typechecked successfully, but button stayed disabled before registration; no actual browser receipt. Bounded API/config preflight diagnostics added. VAPID keys ephemeral in test only, no production push configuration.
 - 11.1/11.6: actual active private workspace RLS and has_role active-profile migration applied in development; rollback role tests PASS. Advisor findings reviewed individually; nineteen administrative RPCs denied ordinary members or returned no restricted stats; anonymous helpers and grants, analytics/editor/admin/Super Admin scopes and suspended Super Admin rejection PASS. See research/security-advisor-role-review-2026-12-04.csv. Explicit search paths recorded, service-only no-policy tables intentional. Do not certify comprehensive final security based on this subset. Exact integrated successor acceptance remains required.
 - Production-like upgrade rehearsal and remaining 18 profile/95 register record research not performed this execution; no production changes. Tracker 58/82 retained until original complete acceptance. No external service billing or main merge.
+
+### 2026-12-04 — 2.6 COMPLETE (regional broker promotions)
+Original functional scope accepted independently. Mandatory run [47318060214](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47318060214) all four jobs PASS, including real admin lifecycle, source/terms/expiry, public desktop/mobile, permissions, and six concurrent duplicate attempts (one insertion). Current run 47340615515 repeated lifecycle and concurrency successfully; its new regional browser step failed a duplicate Search locator, not the database query. Isolated development anonymous-role SQL acceptance passed eligible, ineligible, unknown, multi-country, exact entity, expired, draft, prohibited and ambiguous scope cases. Focused corrected [47343060079](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47343060079) job 145075591126 SUCCESS, lint/typecheck/build and actual desktop/mobile country/entity filtering; candidate cbc68cc77642e9fe2b38814ce7b1f8d042c923cf. All promotion implementation, SQL and admin source blobs are identical to integrated 881c346e96598a34e8c4f8c0520075b3c9c0a419; exact integrated preview dpl_8JiKLWUtFpJ5E2MCHhF3Amur3vzs READY at https://fx-broker-updates-nextjs-test-ojj136fd3.vercel.app (isolated development configuration, nonproduction target). Original scope requires safe functioning and unavailable states, not a minimum public offer inventory. Genuine Tickmill draft remains private; real campaign activation is operational content, not a claimed verification. Regional test syntax correction is in staging pending integration; do not cancel active mandatory run. 2.6 is accepted from the genuine focused evidence and identical deployed implementation. Official 59/82 (71.95%), 23 remaining. 11.1 and 3.5 remain open pending their distinct gates.

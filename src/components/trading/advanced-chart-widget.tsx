@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {tradingViewFrameUrl} from "@/lib/data/tradingview-frame";
-const instruments=[["FX:EURUSD","EUR/USD"],["FX:GBPUSD","GBP/USD"],["FX:USDJPY","USD/JPY"],["OANDA:XAUUSD","Gold"],["OANDA:XAGUSD","Silver"],["COINBASE:BTCUSD","Bitcoin"],["COINBASE:ETHUSD","Ethereum"],["TVC:USOIL","Crude oil"],["TVC:SPX","S&P 500"],["TVC:NDX","Nasdaq 100"]];
+const instruments=[["FX:EURUSD","EUR/USD"],["FX:GBPUSD","GBP/USD"],["FX:USDJPY","USD/JPY"],["OANDA:XAUUSD","Gold"],["OANDA:XAGUSD","Silver"],["COINBASE:BTCUSD","Bitcoin"],["COINBASE:ETHUSD","Ethereum"],["TVC:USOIL","Crude oil"],["OANDA:SPX500USD","S&P 500 CFD"],["OANDA:NAS100USD","Nasdaq 100 CFD"]];
 const periods=[["15","15 minutes"],["60","1 hour"],["240","4 hours"],["D","1 day"],["W","1 week"]];
 function ProviderFrame({src}:{src:string}){
  const bootstrap=useRef<HTMLIFrameElement>(null);

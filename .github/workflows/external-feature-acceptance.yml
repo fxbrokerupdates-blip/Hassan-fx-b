@@ -27,7 +27,7 @@ jobs:
         run: |
           npm ci
           python3 -m venv "$RUNNER_TEMP/fx-venv"
-          "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0 pillow==12.2.0
           "$RUNNER_TEMP/fx-venv/bin/python" -m playwright install --with-deps chromium
           sudo apt-get update -qq
           sudo apt-get install -y postgresql postgresql-client
