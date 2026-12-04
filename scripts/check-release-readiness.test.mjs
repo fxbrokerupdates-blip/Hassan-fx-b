@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {assessRelease,requiredPublic,requiredServer} from "./check-release-readiness.mjs";
-const fixture=()=>({candidate:{sha:"a".repeat(40),id:"dpl_candidate",state:"READY",target:null},production:{sha:"b".repeat(40),id:"dpl_previous",state:"READY",target:"production"},acceptance:{sha:"a".repeat(40),jobs:{desktop:"success",mobile:"success",functional:"success",email:"success"}},hosting:{domain:"forexbrokerupdates.com",verified:true,https:true},database:{productionUrl:"https://"+"a".repeat(20)+".supabase.co",previewUrl:"https://"+"b".repeat(20)+".supabase.co",previewRefApproved:true,productionReadOnlyConnectivity:true,previewConnectivity:true,productionMigrationCompatible:true,isolatedUpgradePassed:true,independentRestorePassed:true,operationalOffsiteReady:true},configuration:{productionNames:[...requiredPublic,...requiredServer],authRedirectsReviewed:true,runtimeSecretsVerified:true},external:Object.fromEntries(["financialData","ai","news","scheduler","email","push","oauth","analytics","searchConsole","ibContact"].map(k=>[k,true])),rollback:{isolatedRehearsalPassed:true},approval:{authorized:true,sha:"a".repeat(40)}});
+const fixture=()=>({candidate:{sha:"a".repeat(40),id:"dpl_candidate",state:"READY",target:null},production:{sha:"b".repeat(40),id:"dpl_previous",state:"READY",target:"production"},acceptance:{sha:"a".repeat(40),jobs:{desktop:"success",mobile:"success",functional:"success",email:"success"}},hosting:{domain:"forexbrokerupdates.com",verified:true,https:true},database:{productionUrl:"https://"+"a".repeat(20)+".supabase.co",previewUrl:"https://"+"b".repeat(20)+".supabase.co",previewRefApproved:true,productionReadOnlyConnectivity:true,previewConnectivity:true,productionMigrationCompatible:true,isolatedUpgradePassed:true,independentRestorePassed:true,operationalOffsiteReady:true},configuration:{productionNames:[...requiredPublic,...requiredServer],authRedirectsReviewed:true,runtimeSecretsVerified:true},external:Object.fromEntries(["financialData","ai","news","scheduler","email","push","oauth","analytics","searchConsole","ibContact"].map(k=>[k,true])),catalog:{brokerProfilesAccepted:true,regulatoryAuthorizationAccepted:true,partnerDestinationsVerified:true},rollback:{isolatedRehearsalPassed:true},approval:{authorized:true,sha:"a".repeat(40)}});
 test("valid synthetic release evidence only returns review verdict",()=>assert.deepEqual(assessRelease(fixture()),{ready:true,blockers:[],mode:"review-only"}));
 test("missing evidence fails closed",()=>{const r=assessRelease({});assert.equal(r.ready,false);assert.ok(r.blockers.length>15)});
 test("exact revision and four mandatory jobs",()=>{let m=fixture();m.acceptance.sha=m.production.sha;m.acceptance.jobs.email="in_progress";assert.ok(assessRelease(m).blockers.includes("MANDATORY_ACCEPTANCE_INCOMPLETE"));});
@@ -10,3 +10,14 @@ test("rollback previous deployment must be distinct",()=>{let m=fixture();m.prod
 test("missing secrets and independent offsite gate",()=>{let m=fixture();m.configuration.productionNames=requiredPublic;m.database.operationalOffsiteReady=false;const b=assessRelease(m).blockers;assert.ok(b.includes("MISSING_PRODUCTION_CRON_SECRET"));assert.ok(b.includes("MISSING_PRODUCTION_SUPABASE_SERVICE_ROLE_KEY"));assert.ok(b.includes("RECOVERY_NOT_READY"))});
 test("approval tied to exact commit; no implicit activation",()=>{let m=fixture();m.approval.sha=m.production.sha;assert.ok(assessRelease(m).blockers.includes("OWNER_RELEASE_APPROVAL_MISSING"))});
 test("result does not disclose URL, secret, malformed input or candidate SHA",()=>{let m=fixture();m.database.previewUrl="https://secret-token@example.org";m.configuration.productionNames.push("secret-token");m.candidate.sha="secret-token";const out=JSON.stringify(assessRelease(m));assert.ok(!out.includes("secret-token"));assert.ok(!out.includes("supabase.co"));});
+
+test("incomplete broker catalog or deferred destinations prevent production readiness",()=>{
+ const gates={brokerProfilesAccepted:"BROKER_PROFILE_VERIFICATION_INCOMPLETE",regulatoryAuthorizationAccepted:"REGULATORY_AUTHORIZATION_INCOMPLETE",partnerDestinationsVerified:"PARTNER_DESTINATIONS_UNVERIFIED"};
+ for(const [key,code] of Object.entries(gates)){
+  const m=fixture();delete m.catalog[key];
+  assert.ok(assessRelease(m).blockers.includes(code),key);
+  m.catalog[key]="true";
+  assert.ok(assessRelease(m).blockers.includes(code),key+" must be boolean true");
+ }
+ const m=fixture();delete m.catalog;assert.equal(assessRelease(m).ready,false);
+});

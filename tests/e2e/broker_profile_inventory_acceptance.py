@@ -24,6 +24,21 @@ with sync_playwright() as p:
   assert response and response.status==200,r["slug"]
   expect(page.locator("#broker-profile-facts")).to_be_visible()
   expect(page.get_by_role("link",name="Official-source reference").first).to_be_visible()
+  # Compare every rendered fact, including withheld values and safe source-link attributes.
+  # A section heading or one reference alone cannot prove complete rendering.
+  facts=r["research"]["facts"]
+  articles=page.locator("#broker-profile-facts article")
+  expect(articles).to_have_count(len(facts))
+  rendered=articles.evaluate_all("""nodes => nodes.map(node => {
+   const p=[...node.querySelectorAll("p")].map(x=>x.textContent);
+   const a=node.querySelector("a");
+   return [p[0],p[1],p[3],p[4],p[5],a?.getAttribute("href"),a?.getAttribute("target"),a?.getAttribute("rel")];
+  })""")
+  expected=[[((f["account"]+" · ") if f.get("account") else "")+f["field"],
+   f["entity"]+" · "+f["jurisdiction"],
+   "Value not established" if f["status"] in ("conflicting","unverified") else f["value"],
+   f["restrictions"],"Retrieved "+f["checkedOn"],f["source"],"_blank","noopener noreferrer nofollow"] for f in facts]
+  assert sorted(rendered)==sorted(expected),("profile evidence rendering mismatch",r["slug"])
   assert json.loads(sql("select profile_facts::text from brokers where slug="+lit(r["slug"])))==r["research"]["facts"]
   assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),r["slug"]
  for w in (390,430,1024,1280,1366,1440,1920):

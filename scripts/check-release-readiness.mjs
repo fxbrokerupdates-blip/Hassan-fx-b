@@ -27,6 +27,10 @@ export function assessRelease(m){
  check(configuration.authRedirectsReviewed===true,"AUTH_REDIRECTS_UNVERIFIED");
  check(configuration.runtimeSecretsVerified===true,"RUNTIME_SECRET_BINDINGS_UNVERIFIED");
  for(const k of ["financialData","ai","news","scheduler","email","push","oauth","analytics","searchConsole","ibContact"])check(external[k]===true,"INTEGRATION_"+k+"_NOT_ACCEPTED");
+ const catalog=m?.catalog??{};
+ check(catalog.brokerProfilesAccepted===true,"BROKER_PROFILE_VERIFICATION_INCOMPLETE");
+ check(catalog.regulatoryAuthorizationAccepted===true,"REGULATORY_AUTHORIZATION_INCOMPLETE");
+ check(catalog.partnerDestinationsVerified===true,"PARTNER_DESTINATIONS_UNVERIFIED");
  check(m?.rollback?.isolatedRehearsalPassed===true,"ROLLBACK_REHEARSAL_UNVERIFIED");
  check(m?.approval?.authorized===true&&m.approval.sha===a.sha,"OWNER_RELEASE_APPROVAL_MISSING");
  return {ready:blockers.length===0,blockers,mode:"review-only"};
