@@ -147,11 +147,16 @@ def member(page,width,uid):
     journal.get_by_role("button",name="Record trade").tap()
     expect(journal.get_by_text(note,exact=True)).to_be_visible()
     assert sql(f"select count(*) from personal_trade_journal where user_id='{uid}' and notes='{note}' and closed_at is null")=="1"
-    journal.get_by_label("Exit price").fill("1.26")
-    journal.get_by_label("Net P/L (USD)",exact=True).fill("20")
-    journal.get_by_role("button",name="Record close").tap()
-    expect(journal.get_by_text("net 20 USD",exact=False).first).to_be_visible()
-    assert sql(f"select count(*) from personal_trade_journal where user_id='{uid}' and notes='{note}' and closed_at is not null and net_pnl=20")=="1"
+    current=journal.locator("article").filter(has=journal.get_by_text(note,exact=True))
+    expect(current).to_have_count(1)
+    current.get_by_label("Exit price").fill("1.26")
+    current.get_by_label("Net P/L (USD)",exact=True).fill("20")
+    current.get_by_role("button",name="Record close").tap()
+    # Prior viewport entries also have net 20 USD; wait on this exact trade.
+    expect(current.get_by_text("net 20 USD",exact=False)).to_be_visible()
+    expect(current.get_by_role("button",name="Record close")).to_have_count(0)
+    actual=sql(f"select count(*) from personal_trade_journal where user_id='{uid}' and notes='{note}' and closed_at is not null and net_pnl=20")
+    assert actual=="1",f"Current {width}px trade did not persist: {actual}"
     watch=page.get_by_role("region",name="Watchlist")
     watch.get_by_label("Instrument").select_option("BTCUSD")
     watch.get_by_role("button",name="Add",exact=True).tap()
