@@ -47,10 +47,10 @@ export const getBroker = cache(async (slug: string): Promise<BrokerDetail | null
   };
 });
 
-export const listVerifiedLicenseRecords = cache(async (): Promise<{broker_id:string;regulator:string;legal_entity?:string|null;jurisdiction:string|null;license_number:string|null;verified_at:string|null}[]> => {
+export const listVerifiedLicenseRecords = cache(async (): Promise<{broker_id:string;regulator:string;legal_entity?:string|null;jurisdiction:string|null;license_number:string|null;verified_at:string|null;verification_url:string}[]> => {
   const db = createSupabasePublic();
   if (!db) return [];
-  const { data } = await db.from("broker_regulations").select("broker_id,regulator,jurisdiction,license_number,verified_at").eq("status","verified").not("verified_at","is",null).limit(1000);
+  const { data } = await db.from("broker_regulations").select("broker_id,regulator,jurisdiction,license_number,verified_at,verification_url").eq("status","verified").not("verified_at","is",null).limit(1000);
   return data ?? [];
 });
 
