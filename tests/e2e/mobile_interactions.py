@@ -147,7 +147,7 @@ def member(page,width,uid):
     journal.get_by_role("button",name="Record trade").tap()
     expect(journal.get_by_text(note,exact=True)).to_be_visible()
     assert sql(f"select count(*) from personal_trade_journal where user_id='{uid}' and notes='{note}' and closed_at is null")=="1"
-    current=journal.locator("article").filter(has=journal.get_by_text(note,exact=True))
+    current=journal.locator("article").filter(has=page.get_by_text(note,exact=True))
     expect(current).to_have_count(1)
     current.get_by_label("Exit price").fill("1.26")
     current.get_by_label("Net P/L (USD)",exact=True).fill("20")
