@@ -8,8 +8,8 @@
  if(!symbols.includes(symbol)||!intervals.includes(interval)){status.textContent="Unsupported chart selection. Choose an available instrument and timeframe.";return;}
  const holder=document.querySelector(".tradingview-widget-container");
  const link=document.querySelector(".tradingview-widget-copyright a");
- link.href="https://www.tradingview.com/symbols/"+symbol.replace(":","-")+"/";
- link.textContent=symbol.split(":")[1]+" chart";
+ link.href="https://www.tradingview.com/symbols/"+(symbol==="FX:EURUSD"?"EURUSD":symbol.replace(":","-"))+"/";
+ link.textContent=(symbol==="FX:EURUSD"?"EUR/USD":symbol.split(":")[1])+" chart";
  const script=document.createElement("script");
  script.type="text/javascript";
  script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";

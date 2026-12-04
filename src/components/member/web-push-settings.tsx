@@ -8,7 +8,7 @@ async function post(body:object){const res=await fetch("/api/push",{method:"POST
 function decode(key:string){const padded=(key+"=".repeat((4-key.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/");return Uint8Array.from(atob(padded),c=>c.charCodeAt(0));}
 export function WebPushSettings(){
  const router=useRouter();const [config,setConfig]=useState<Config|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[browserSupported,setBrowserSupported]=useState(false);
- useEffect(()=>{setBrowserSupported(supported());getConfig().then(setConfig).catch(()=>setConfig({available:false,count:0}));},[]);
+ useEffect(()=>{let active=true;getConfig().then(c=>{if(active){setBrowserSupported(supported());setConfig(c);}}).catch(()=>{if(active){setBrowserSupported(supported());setConfig({available:false,count:0});}});return ()=>{active=false;};},[]);
  async function change(mode:"register"|"remove"|"all"){
   setBusy(true);setMessage("");
   try{

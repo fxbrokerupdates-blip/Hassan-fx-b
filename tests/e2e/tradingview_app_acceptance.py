@@ -31,7 +31,13 @@ with sync_playwright() as p:
             source=urlparse(nested.get_attribute("src") or "")
             print("PROVIDER_FRAME",source.scheme,source.hostname,source.path,flush=True)
             canvas=nested.content_frame.locator("canvas:visible").first
-            expect(canvas).to_be_visible(timeout=60000)
+            try:expect(canvas).to_be_visible(timeout=60000)
+            except AssertionError:
+                # Report only structural browser state; never extract quotes or provider data.
+                print("FRAME_DIAGNOSTICS",[(urlparse(f.url).hostname,urlparse(f.url).path) for f in page.frames],flush=True)
+                print("FRAME_DIMENSIONS",wrapper.bounding_box(),nested.bounding_box(),flush=True)
+                chart.screenshot(path=str(out/("failed-"+str(width)+".png")))
+                raise
             assert canvas.bounding_box()["width"]>20 and canvas.bounding_box()["height"]>20
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             expect(wrapper.content_frame.locator(".tradingview-widget-copyright")).to_contain_text("TradingView")

@@ -42,7 +42,7 @@ jobs:
           if [ "${{ matrix.feature }}" = push ]; then
             # Ephemeral keys exist only in a private runner-local file, never logs or artifacts.
             umask 077
-            node -e 'const w=require("web-push"),k=w.generateVAPIDKeys();console.log("export FX_VAPID_PUBLIC_KEY="+k.publicKey+"\\nexport FX_VAPID_PRIVATE_KEY="+k.privateKey+"\\nexport FX_VAPID_SUBJECT=https://forexbrokerupdates.com")' > "$RUNNER_TEMP/push.env"
+            node -e 'const fs=require("node:fs"),w=require("web-push"),k=w.generateVAPIDKeys();fs.writeFileSync(process.argv[1],["export FX_VAPID_PUBLIC_KEY="+k.publicKey,"export FX_VAPID_PRIVATE_KEY="+k.privateKey,"export FX_VAPID_SUBJECT=https://forexbrokerupdates.com",""].join(String.fromCharCode(10)),{mode:0o600})' "$RUNNER_TEMP/push.env"
             source "$RUNNER_TEMP/push.env"
             node -e 'const {createECDH}=require("node:crypto"),e=createECDH("prime256v1");e.setPrivateKey(Buffer.from(process.env.FX_VAPID_PRIVATE_KEY,"base64url"));if(e.getPublicKey().toString("base64url")!==process.env.FX_VAPID_PUBLIC_KEY)throw Error("Invalid ephemeral VAPID pair");console.log("PASS ephemeral key pair validated without logging keys");'
           fi
