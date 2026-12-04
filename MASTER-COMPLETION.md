@@ -14,10 +14,10 @@ Updated 2026-12-04. Completion requires implementation, actual acceptance eviden
 | 8 | Admin & Super Admin | 8 | 8 | Complete |
 | 9 | Notifications | 4 | 2 | In progress |
 | 10 | SEO & Website Growth | 6 | 4 | In progress |
-| 11 | Security & Performance | 6 | 3 | In progress |
+| 11 | Security & Performance | 6 | 4 | In progress |
 | 12 | Premium Mobile UI | 5 | 5 | Complete |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **60** | **73.17% — 22 remaining** |
+| **Total** | | **82** | **61** | **74.39% — 21 remaining** |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -809,3 +809,6 @@ Original functional scope accepted independently. Mandatory run [47318060214](ht
 ### 2026-12-04 — 3.5 COMPLETE (genuine embedded TradingView chart)
 
 The nested sandbox originally prevented provider cookie/localStorage access. The official loader stays in an opaque sandbox, and its validated exact cross-origin provider URL is rendered in a separately keyed sandboxed iframe; no provider scripts run in the app origin, no app-origin sandbox bypass or broad CSP relaxation. Actual integrated Chromium [run 47343953920](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47343953920), job 145078655056 SUCCESS, [artifact 15847136456](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47343953920/artifacts/15847136456) downloaded and inspected: ten genuine painted charts at 1440 and 390 px, EUR/USD daily, gold hourly, BTC four-hour, crude oil daily, and S&P 500 CFD weekly. Actual selected symbol/timeframe, attribution, opt-in/hide, viewport width and sandbox checks passed. Earlier visible-canvas-only result was insufficient; visual gate now requires plotted colors and inspected screenshots. Restricted SPX/NDX index selections replaced by explicitly labeled OANDA index CFDs; tested S&P 500 CFD, no separate NAS100 claim. Standalone actual painted chart [run 47343953899](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47343953899) SUCCESS. Chart runtime and acceptance revision 34fd8abfee8cda3adbf3e3fc2370cad78854774e, exact stage preview dpl_3B1nSrekPhLqkZJy3Yw5R4awk7cv READY; integrated revision 636ad6ad972c73f4a8047d7f577f52ac948718a6 changes only member test diagnostics beyond that revision, exact preview dpl_HdvhyEKWknGJjxEtyED7e6SkHKvf READY at https://fx-broker-updates-nextjs-test-fi67pj5zv.vercel.app, nonproduction target. Display-only; no extracted financial data or automated signals. Cookie notice overlays a lower chart area in screenshots, dismissible using existing consent control; no UI redesign. 3.5 accepted independently; official 60/82 (73.17%), 22 remaining. 11.1 awaiting complete mandatory run 47344255219; previous API test failed without assertion label, now labeled without changing security checks. No production migration or merge.
+
+### 2026-12-04 — 11.1 COMPLETE
+All four mandatory jobs in [47344255219](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47344255219) SUCCESS on 636ad6ad972c73f4a8047d7f577f52ac948718a6; desktop job 145079721146 confirms protected table RLS/private grants, 19 privileged RPC boundaries, active owner, suspended/unverified denial and actual API cross-origin/input/UTF8 limits, database quota and recovery. Reviewed advisor findings remain intentional scoped helpers/service-only tables. Exact preview dpl_HdvhyEKWknGJjxEtyED7e6SkHKvf READY, target null, development database separated from production. The succeeding 844d93ea58f30c8668aa6674e4461efda5984bac changed only tracker documentation. Original database security development scope accepted, not a claim that all production migrations or final security audit are complete. Official 61/82 (74.39%), 21 remaining. 11.6 separate.
