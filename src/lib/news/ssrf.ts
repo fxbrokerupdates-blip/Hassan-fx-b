@@ -33,7 +33,7 @@ export async function assertPublicUrl(raw:string):Promise<URL>{return (await res
  * TLS SNI/certificate and HTTP host. No second DNS lookup or connection reuse. */
 function pinnedRequest(url:URL,address:LookupAddress,signal:AbortSignal,maxBytes:number,headers:Record<string,string>){
  return new Promise<{status:number;headers:Headers;body:string}>((resolve,reject)=>{
-  const req=request(url,{method:"GET",agent:false,family:address.family,autoSelectFamily:false,signal,
+  const req=request(url,{method:"GET",agent:false,family:address.family,signal,
    lookup:(_host,_options,callback)=>callback(null,address.address,address.family),
    headers:{"User-Agent":"FXBrokerUpdatesBot/1.0 (+https://forexbrokerupdates.com/about)",Accept:"application/rss+xml, application/atom+xml, application/xml, text/xml, application/json;q=0.9, */*;q=0.5","Accept-Encoding":"identity",...headers}
   },res=>{
