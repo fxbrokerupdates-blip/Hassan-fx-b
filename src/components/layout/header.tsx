@@ -49,6 +49,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setMenu(null);
         setProfileOpen(false);
+        headerRef.current.querySelector<HTMLDetailsElement>(".fx-v2-cms-menu")?.removeAttribute("open");
         if(moreRef.current)moreRef.current.open=false;
       }
     };
@@ -79,7 +80,6 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
       <div className="container-site flex h-[62px] items-center gap-4 fx-pro-header-main">
         <Logo src={logoUrl} name={siteName} priority />
 
-        {premium&&<details className="fx-v2-cms-menu"><summary>More resources</summary></details>}
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex fx-pro-original-nav">
           {top.map((item) => {
             const kids = children(item.id);
@@ -126,6 +126,7 @@ export function Header({ nav, logoUrl, siteName, premium = false }: { nav: NavIt
  {label:"My Workspace",href:"/dashboard",links:[["Trading journal","/dashboard/trader#journal"],["Watchlist","/dashboard/trader#watchlist"],["Trading plan","/dashboard/trader#plan"],["Saved articles","/dashboard/saved"],["Community","/community"]]}
  ].map(n=>{const active=isActive(n.href)||n.links.some(([,href])=>isActive(href));return <div className="fx-pro-nav-group" key={n.href}><Link href={n.href} onClick={navigate} aria-current={pathname===n.href?"page":undefined} className={active?"fx-pro-nav-active":""}>{n.label}</Link>{n.links.length>0&&<><button type="button" className="fx-pro-nav-toggle" aria-label={n.label+" submenu"} aria-expanded={menu===n.href} onClick={()=>setMenu(menu===n.href?null:n.href)}><ChevronDown size={13}/></button>{menu===n.href&&<div className="fx-pro-dropdown">{n.links.map(([label,href])=><Link key={href} href={href} onClick={navigate}>{label}</Link>)}</div>}</>}</div>})}<details ref={moreRef} className="fx-pro-more"><summary>More</summary><div className="fx-pro-dropdown"><Link href="/legal" onClick={navigate}>Legal &amp; policies</Link>{top.map(n=><div key={n.id}><Link href={n.href} onClick={navigate}>{n.label}</Link>{children(n.id).map(k=><Link className="fx-pro-sub" key={k.id} href={k.href} onClick={navigate}>{k.label}</Link>)}</div>)}</div></details></nav>}
 
+        {premium&&<details className="fx-v2-cms-menu"><summary aria-label="More resources"><span aria-hidden="true">⋯</span></summary></details>}
         {premium && <form onSubmit={onSearch} role="search" className="fx-pro-header-search"><Search size={18}/><input name="q" aria-label="Search the website" placeholder="Search brokers, news, charts, tools…" maxLength={120}/><button type="submit">Search</button></form>}
 
         <div className="ml-auto flex items-center gap-2 lg:ml-3">

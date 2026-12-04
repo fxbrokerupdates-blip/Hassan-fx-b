@@ -257,3 +257,14 @@ jobs:
             ${{ runner.temp }}/fx-desktop/broker-profiles/*.png
           retention-days: 1
           if-no-files-found: error
+      - name: Upload compact exact reference and route review evidence
+        if: ${{ always() && matrix.suite == 'desktop' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: premium-v2-visual-review
+          path: |
+            ${{ runner.temp }}/fx-desktop/reference-*.png
+            ${{ runner.temp }}/fx-desktop/review-1440-*.jpg
+            ${{ runner.temp }}/fx-desktop/route-manifest-*.json
+          retention-days: 1
+          if-no-files-found: error

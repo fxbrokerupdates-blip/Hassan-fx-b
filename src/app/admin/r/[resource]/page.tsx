@@ -61,7 +61,7 @@ export default async function ResourceList({ params, searchParams }: Props) {
     <div>
       <AdminHeader title={r.title} description={r.description}
         actions={r.canCreate !== false ? <Link href={createHref} className="btn-gold h-10 px-4"><Plus className="size-4" />New {r.singular}</Link> : undefined} />
-      <form className="card-plain mb-4 flex flex-wrap items-center gap-2 p-3">
+      <form className="card-plain mb-4 flex flex-wrap items-center gap-2 p-3 fx-v2-admin-resource-filter">
         {r.search && <input name="q" defaultValue={q} placeholder={`Search ${r.title.toLowerCase()}…`} className="input max-w-xs" aria-label="Search" />}
         {r.filters?.map((f) => (
           <select key={f.name} name={f.name} defaultValue={str(sp, f.name) ?? ""} className="input w-44" aria-label={f.label}>

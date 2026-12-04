@@ -41,8 +41,8 @@ export async function NewsCenter({ basePath, sp, base, filters, showFeatured = t
   const feature = featured?.items[0]??(showFeatured&&!filtered&&query.page===1?result.items.find(a=>!a.is_sample):undefined);
   const upcoming=selectEconomicEvents(events,{range:"upcoming"},new Date()).slice(0,3);
   const allItems = feature ? result.items.filter((i) => i.id !== feature.id) : result.items;
-  const compactItems=feature?allItems.slice(0,4):[];
-  const items=feature?allItems.slice(compactItems.length):allItems;
+  const compactItems=feature?allItems.filter(a=>!a.is_sample).slice(0,4):[];
+  const items=allItems.filter(a=>!compactItems.some(c=>c.id===a.id));
 
   return (
     <div className="container-site py-8 fx-newsroom">

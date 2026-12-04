@@ -1576,3 +1576,40 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 }
 @media(min-width:1024px) and (max-width:1279px){.fx-v2-home .fx-v2-partner-strip .fx-v2-program-card{flex-wrap:wrap;padding:10px}.fx-v2-home .fx-v2-partner-strip .fx-v2-program-card>img{width:36px;height:34px}.fx-v2-program-card b{font-size:14px}.fx-v2-home .fx-v2-partner-strip .fx-v2-partner-dott_plus{padding-left:108px}.fx-v2-news-feature-row{grid-template-columns:1fr}.fx-v2-news-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1023px){.fx-v2-session-art{display:none}.fx-v2-news-feature-row{display:grid;gap:12px}.fx-v2-news-compact{display:grid;gap:5px}}
+
+@media(min-width:1024px){
+.fx-public-terminal-shell:has(.fx-public-main>.fx-reference-home) .fx-pro-header .fx-pro-more{display:none}
+.fx-v2-cms-menu summary{font-size:22px;line-height:24px;padding:4px 7px;border-radius:6px}
+.fx-v2-cms-menu summary:focus-visible{outline:2px solid #ffbe27}
+.fx-v2-market-tabs a:first-child:not([aria-current=page]){background:#fff;color:#071426;border-color:#dce5f1}
+.fx-v2-market-tabs a[aria-current=page]{background:#001830;color:#ffce52;border-color:#e9a516}
+.fx-v2-calendar-filters .fx-v2-filter-caption{font-size:12px;color:#dce5f1;font-weight:700;margin-top:8px}
+.fx-v2-calendar-filters .fx-v2-filter-reset{color:#ffe18a;font-size:12px;text-align:center;padding:6px}
+.fx-v2-date-controls{display:flex;flex-wrap:wrap;gap:6px}
+.fx-v2-date-controls>a{flex:1 1 84px;text-align:center;padding:10px 7px;border-radius:9px;background:#001830;color:#fff;font-size:12px;font-weight:700}
+.fx-v2-date-controls>a[aria-current=page]{background:var(--fx-v2-gradient);color:#071426}
+.fx-v2-calendar-main .fx-calendar-table .table-clean td{font-size:12px;padding-inline:8px}
+.fx-v2-calendar-event-link{font-weight:650;color:#103455;text-decoration:underline;text-decoration-color:#a7b9ca;text-underline-offset:3px}
+.fx-v2-calendar-main .fx-research-stat{min-height:82px}
+.fx-v2-calendar-main .fx-research-stat>strong{font-size:clamp(15px,1.5vw,22px);overflow-wrap:anywhere}
+.fx-v2-event-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+.fx-v2-event-countdown>div{background:#103455;border:1px solid #31506e;border-radius:9px;text-align:center;padding:8px 3px;min-width:0}
+.fx-v2-event-countdown strong,.fx-v2-event-countdown small{display:block}
+.fx-v2-event-countdown strong{color:#ffce52;font-size:clamp(16px,1.45vw,24px);font-variant-numeric:tabular-nums}
+.fx-v2-event-countdown small{font-size:10px;color:#e8eef6}
+.fx-v2-policy-row{display:flex;gap:8px;align-items:center;border-bottom:1px solid #254969;padding:8px 0;font-size:12px}.fx-v2-policy-row>div{min-width:0;flex:1}.fx-v2-policy-row small{display:block;color:#b9cce1;font-size:10px}.fx-v2-policy-row strong{color:#ffce52;white-space:nowrap;font-size:15px}
+.fx-admin-shell .fx-terminal-main .fx-admin-resource-table{background:#fff;color:#071426;border-color:#dce5f1;box-shadow:0 3px 12px #00183030}
+.fx-admin-shell .fx-terminal-main .fx-admin-resource-table .table-clean th{background:#e8eef6;color:#263c53;border-color:#dce5f1}
+.fx-admin-shell .fx-terminal-main .fx-admin-resource-table .table-clean td{background:#fff;color:#071426;border-color:#dce5f1}
+.fx-admin-shell .fx-terminal-main .fx-admin-resource-table .table-clean tbody tr:nth-child(even) td{background:#f5f8fc}
+.fx-admin-shell .fx-terminal-main .fx-admin-resource-table .table-clean tbody tr:hover td{background:#e8eef6}
+.fx-admin-shell .fx-terminal-main .fx-admin-resource-table :is(.text-muted,[class*="text-white/"]){color:#536780}
+.fx-admin-shell .fx-terminal-main .fx-admin-resource-table .text-gold-400{color:#865800}
+.fx-admin-shell .fx-terminal-main .fx-admin-resource-table .text-emerald-400{color:#147b39}
+.fx-admin-shell .fx-terminal-main .fx-v2-admin-resource-filter{background:#fff;border-color:#dce5f1}
+.fx-admin-shell .fx-terminal-main .fx-v2-admin-resource-filter .input{background:#fff;color:#071426;border-color:#cbd7e6;width:auto;max-width:100%;flex:0 1 220px}
+.fx-admin-shell .fx-terminal-main .fx-v2-admin-resource-filter input[type=text],.fx-admin-shell .fx-terminal-main .fx-v2-admin-resource-filter input:not([type]){flex:1 1 270px}
+.fx-admin-shell .fx-terminal-main .fx-v2-admin-resource-filter .input::placeholder,.fx-admin-shell .fx-terminal-main .fx-v2-admin-resource-filter .text-muted{color:#536780}
+.fx-admin-shell .fx-terminal-main .fx-v2-admin-resource-filter .btn-gold{flex:none}
+}
+@media(max-width:1023px){.fx-v2-calendar-filters .fx-v2-filter-caption{font-size:12px}.fx-v2-date-controls{display:flex;flex-wrap:wrap;gap:6px}.fx-v2-date-controls>a{border:1px solid #39546a;border-radius:8px;padding:8px}.fx-v2-date-controls>a[aria-current=page]{background:#ffbe27;color:#071426}}
