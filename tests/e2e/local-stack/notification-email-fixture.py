@@ -12,9 +12,9 @@ class Capture(socketserver.StreamRequestHandler):
   self.request.settimeout(10);self.reply("220 localhost fixture");recipient=False
   for _ in range(30):
    line=self.rfile.readline(2049).decode("ascii",errors="replace").strip()
-   if line.startswith(("EHLO","HELO","MAIL FROM:<fixture-sender@test.local>")):self.reply("250 OK")
-   elif line=="RCPT TO:<desktop-member@test.local>":recipient=True;self.reply("250 OK")
-   elif line=="DATA" and recipient:
+   if line.upper().startswith(("EHLO","HELO","MAIL FROM:<FIXTURE-SENDER@TEST.LOCAL>")):self.reply("250 OK")
+   elif line.upper()=="RCPT TO:<DESKTOP-MEMBER@TEST.LOCAL>":recipient=True;self.reply("250 OK")
+   elif line.upper()=="DATA" and recipient:
     self.reply("354 End with dot");data=bytearray()
     while True:
      part=self.rfile.readline(65537)
@@ -23,7 +23,7 @@ class Capture(socketserver.StreamRequestHandler):
      data.extend(part[1:] if part.startswith(b"..") else part)
      if len(data)>65536:return
     (root/"received.eml").write_bytes(data);self.reply("250 Accepted")
-   elif line=="QUIT":self.reply("221 Bye");return
+   elif line.upper()=="QUIT":self.reply("221 Bye");return
    else:self.reply("550 Fixture only")
 class SMTP(socketserver.ThreadingTCPServer):
  allow_reuse_address=True;daemon_threads=True
@@ -48,7 +48,9 @@ class Adapter(BaseHTTPRequestHandler):
     with smtplib.SMTP("127.0.0.1",25255,timeout=10) as smtp:smtp.send_message(m)
     sent.add(k);(root/"receipt-count").write_text(str(len(sent)))
    return self.respond(200)
-  except Exception:return self.respond(500)
+  except Exception as exc:
+   print("SMTP fixture failure:",type(exc).__name__,flush=True)
+   return self.respond(500)
 with SMTP(("127.0.0.1",25255),Capture) as smtp:
  threading.Thread(target=smtp.serve_forever,daemon=True).start()
  ThreadingHTTPServer(("127.0.0.1",25254),Adapter).serve_forever()

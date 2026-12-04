@@ -2,7 +2,7 @@ name: Focused notification email and SSRF acceptance
 on:
   push:
     branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
-    paths: ['tests/e2e/notification_email_acceptance.py','.github/workflows/notification-email-acceptance.yml']
+    paths: ['tests/e2e/notification_email_acceptance.py','tests/e2e/local-stack/notification-email-fixture.py','.github/workflows/notification-email-acceptance.yml']
 permissions:
   contents: read
 jobs:

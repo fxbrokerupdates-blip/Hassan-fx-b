@@ -27,7 +27,8 @@ try:
  assert not (root/"received.eml").exists()
  sql(f"update notification_email_deliveries set next_attempt_at=now() where id='{d}'")
  tick()
- assert sql(f"select status||':'||attempts from notification_email_deliveries where id='{d}'")=="sent:2"
+ outcome=sql(f"select status||':'||attempts||':'||coalesce(response_status::text,'none') from notification_email_deliveries where id='{d}'")
+ assert outcome=="sent:2:200",outcome
  m=BytesParser(policy=policy.default).parsebytes((root/"received.eml").read_bytes())
  assert m["To"]=="desktop-member@test.local" and "new notification" in m["Subject"] and "/dashboard/notifications" in m.get_content()
  tick()
