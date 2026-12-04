@@ -12,12 +12,12 @@ Updated 2026-12-04. Completion requires implementation, actual acceptance eviden
 | 6 | IB Portal | 5 | 4 | In progress |
 | 7 | User Accounts & Member Dashboard | 6 | 5 | In progress |
 | 8 | Admin & Super Admin | 8 | 8 | Complete |
-| 9 | Notifications | 4 | 3 | In progress |
+| 9 | Notifications | 4 | 4 | Complete |
 | 10 | SEO & Website Growth | 6 | 4 | In progress |
 | 11 | Security & Performance | 6 | 4 | In progress |
 | 12 | Premium Mobile UI | 5 | 5 | Complete |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **63** | **76.83% — 19 remaining** |
+| **Total** | | **82** | **64** | **78.05% — 18 remaining** |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -818,3 +818,6 @@ Original sequence recovered in this tracker: 9.1 Web Push, 9.2 email, 9.3 alerts
 
 ### 2026-12-04 — 4.2 COMPLETE (Automatic broker-specific news collection)
 Actual authorized public SEC filing metadata for Interactive Brokers Group, Inc., CIK 0001381197; public operator contact from configured site settings; active exact broker mapping checked. [47354806115](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47354806115) job 145116358505 SUCCESS and exact integrated successor [47356040844](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47356040844) job 145120704715 SUCCESS: genuine scheduler ingestion (one eligible recent filing), matching source/date and broker attribution, second scheduler execution did not duplicate, authorized editorial CMS publication of the independently reviewed 2026-11-05 Form 10-Q, actual anonymous article render and original filing link. Exact integration 298324d9589ba2d6f950e9cbecb7f59d266ccf52 preview dpl_E5B4QF2TFP9J7BsVNieYY9U8JCTs READY. No claim of automatic unreviewed publication, general broker press-release rights or AI article generation (4.4). Isolated source activation only; production source enablement and scheduler configuration remain launch gates. Official 63/82 (76.83%), 19 remaining. No production mutation.
+
+### 2026-12-04 — 9.1 COMPLETE (Web Push; original Phase 9 order)
+Actual [external acceptance 47356270126](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47356270126) job 145121519491 SUCCESS, exact 831d5286d7a478d59e1e88ff6cbdbe75ecbd4e34. Real headed Chrome PushManager registration with persisted private subscription, actual provider delivery to service worker, native Dunst notification default action opened authenticated notification center, actual browser unsubscribe and database removal. A second real browser subscription was revoked directly; after 15 seconds the scheduler returned sent=0, invalid=1, failed=0 and deleted the stale registration. The dispatcher only records invalid for malformed keys/endpoint or actual provider 404/410; the test subscription was created through the real validated registration API, no fabricated endpoint or synthetic event. Delivery record is cascade-deleted on subscription removal; do not claim its exact 404 versus 410 persisted. Prior SQL acceptance confirms multiple devices, ownership, eligibility, opt-out, deduplication and service-only boundary. Exact staged preview dpl_C2GK3kN21pWTciQHGPR363St8mKe READY at https://fx-broker-updates-nextjs-test-m7lqipr90.vercel.app, target null. Production keys and device activation remain launch gates. Subsequent db5b348607ca3677248851aada5f3b7b506a05ee only changes mobile test/workflow and tracker relative to accepted push runtime. Accepted 9.1 independently, official 64/82 (78.05%), 18 remaining on staging; fast-forward integration after prior mandatory desktop run terminates. No production changes.
