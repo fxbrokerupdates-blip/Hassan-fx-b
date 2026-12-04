@@ -386,14 +386,16 @@ def run_api_security(browser):
     member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"])
     uid=sql("select id from profiles where email='desktop-member@test.local'")
     article=sql("select id from news_articles where status='published' order by id limit 1")
+    def require_status(response,expected,label):
+        assert response.status==expected, f"{label}: expected {expected}, got {response.status}"
     try:
         path=BASE+"/api/saved"
         body={"content_type":"article","content_id":article}
-        assert member.request.post(path,headers={"Origin":"https://foreign.invalid"},data=body).status==403
-        assert member.request.post(path,headers={"Origin":"https://localhost:3100"},data=body).status==403
-        assert member.request.post(path,headers={"Origin":BASE},data={"content_type":"invalid","content_id":article}).status==400
-        assert member.request.post(path,headers={"Origin":BASE},data={**body,"title":"é"*1500}).status==400
-        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
+        require_status(member.request.post(path,headers={"Origin":"https://foreign.invalid"},data=body),403,"foreign origin")
+        require_status(member.request.post(path,headers={"Origin":"https://localhost:3100"},data=body),403,"wrong protocol")
+        require_status(member.request.post(path,headers={"Origin":BASE},data={"content_type":"invalid","content_id":article}),400,"invalid content type")
+        require_status(member.request.post(path,headers={"Origin":BASE},data={**body,"title":"é"*1500}),400,"UTF8 body size")
+        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0","Unexpected saved-content row"
         # Deterministic shared DB quota: consume the actual 60-request window in the
         # disposable DB, then verify the real app returns 429 (not a mock limiter).
         sql(f"delete from rate_limits where key='saved:{uid}'; select public.rate_limit_hit('saved:{uid}',60,60) from generate_series(1,60);")
@@ -402,14 +404,14 @@ def run_api_security(browser):
             # A UTC minute boundary may have reset the fixed window; refill once.
             sql(f"select public.rate_limit_hit('saved:{uid}',60,60) from generate_series(1,60);")
             response=member.request.post(path,headers={"Origin":BASE},data=body)
-        assert response.status==429
-        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
+        require_status(response,429,"shared database quota")
+        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0","Unexpected saved-content row"
         sql(f"delete from rate_limits where key='saved:{uid}'")
-        assert member.request.post(path,headers={"Origin":BASE},data=body).status==200
-        assert member.request.delete(path,headers={"Origin":BASE},data=body).status==200
-        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0"
-        assert sql("select has_function_privilege('authenticated','public.rate_limit_hit(text,int,int)','execute')")=="f"
-        assert sql("select has_function_privilege('anon','public.rate_limit_hit(text,int,int)','execute')")=="f"
+        require_status(member.request.post(path,headers={"Origin":BASE},data=body),200,"save after quota reset")
+        require_status(member.request.delete(path,headers={"Origin":BASE},data=body),200,"delete after quota reset")
+        assert sql(f"select count(*) from saved_content where user_id='{uid}'")=="0","Unexpected saved-content row"
+        assert sql("select has_function_privilege('authenticated','public.rate_limit_hit(text,int,int)','execute')")=="f","Authenticated quota RPC exposure"
+        assert sql("select has_function_privilege('anon','public.rate_limit_hit(text,int,int)','execute')")=="f","Anonymous quota RPC exposure"
         ok("actual API cross-origin/input/UTF8 size rejection, shared database rate limit and recovery, private quota RPC")
     finally:
         sql(f"delete from rate_limits where key='saved:{uid}'; delete from saved_content where user_id='{uid}'")
