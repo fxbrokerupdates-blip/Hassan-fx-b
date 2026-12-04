@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCurrentPromotion, isPublicOfferEvidence } from "../../src/lib/data/broker-promotion-rules";
+import { isCurrentPromotion, isPublicOfferEvidence, uniqueCurrentPromotions } from "../../src/lib/data/broker-promotion-rules";
 const now = Date.parse("2026-11-25T12:00:00Z");
 const valid = {status:"active",is_verified:true,starts_at:"2026-11-24T00:00:00Z",ends_at:"2026-11-26T00:00:00Z",source_url:"https://www.fca.org.uk/fixture-offer",terms_url:"https://www.fca.org.uk/fixture-terms",legal_entity:"Fixture entity",eligible_regions:"Fixture jurisdiction",public_listing_permitted:true,checked_at:"2026-11-24T12:00:00Z"};
 describe("public broker promotions",()=>{
@@ -31,4 +31,14 @@ describe("shared public-offer URL contract",()=>{
   it("rejects credentials, explicit ports, malformed domains, placeholders and private addresses",()=>{
     for(const url of [null,"","https://user@broker.com/","https://broker.com:443/","https://broker.com./","https://-broker.com/","https://broker-.com/","https://example.com/","https://a.example.net/","https://localhost/","https://foo.internal/","https://127.0.0.1/","https://0x7f000001/","https://[::1]/","https://broker.com\\evil","https://broker.com/a b","https://broker.com/\n","http://broker.com/"])expect(isPublicOfferEvidence(url)).toBe(false);
   });
+});
+
+it("suppresses duplicate current offers without merging entities, jurisdictions or brokers",()=>{
+ const a={...valid,id:"a",title:"Welcome offer",broker_id:"broker-one"};
+ const duplicate={...a,id:"b",title:" welcome  OFFER ",checked_at:"2026-11-25T00:00:00Z"};
+ const scoped={...a,id:"c",eligible_regions:"Another jurisdiction"};
+ const entity={...a,id:"d",legal_entity:"Another entity"};
+ const broker={...a,id:"e",broker_id:"broker-two"};
+ const expired={...a,id:"f",ends_at:"2026-11-25T00:00:00Z"};
+ expect(uniqueCurrentPromotions([a,duplicate,scoped,entity,broker,expired],now).map(x=>x.id)).toEqual(["b","c","d","e"]);
 });

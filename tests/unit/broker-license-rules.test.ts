@@ -16,7 +16,7 @@ describe("recorded license evidence", () => {
     }
   });
   it("rejects unsafe and placeholder evidence", () => {
-    for (const url of [null,"http://www.fca.org.uk/","javascript:alert(1)","https://user:pass@www.fca.org.uk/","https://example.com/licence","https://fixture.test.invalid/","https://localhost/"]) expect(hasRecordedLicenseCheck({...valid,verification_url:url},now)).toBe(false);
+    for (const url of [null,"http://www.fca.org.uk/","javascript:alert(1)","https://user:pass@www.fca.org.uk/","https://example.com/licence","https://fixture.test.invalid/","https://localhost/","https://foo.internal/register","https://example.org./","https://register.example.net/","https://www.fca.org.uk:444/","https://www.fca.org.uk\\fake"]) expect(hasRecordedLicenseCheck({...valid,verification_url:url},now)).toBe(false);
   });
   it("preserves explicit historical revoked and expired states", () => {
     for (const status of ["revoked","expired","unverified"]) expect(hasRecordedLicenseCheck({...valid,status},now)).toBe(false);

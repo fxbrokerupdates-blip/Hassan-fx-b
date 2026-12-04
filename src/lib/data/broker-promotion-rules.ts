@@ -49,3 +49,17 @@ export function isCurrentPromotion(p: PromotionEvidence, now = Date.now()): bool
   if(!hasPromotionEvidence(p,now))return false;
   return Date.parse(p.starts_at!)<=now && now<Date.parse(p.ends_at!);
 }
+
+/** Suppress duplicate current records for the same broker, entity, offer,
+ * eligibility and campaign dates. Distinct jurisdictions are never merged. */
+export function uniqueCurrentPromotions<T extends PromotionEvidence & {id:string;title:string;broker_id?:string}>(rows:T[],now=Date.now()):T[]{
+ const distinct=new Map<string,T>();
+ const norm=(v:string|null|undefined)=>(v??"").trim().replace(/\s+/g," ").toLowerCase();
+ for(const row of rows){
+  if(!isCurrentPromotion(row,now))continue;
+  const key=JSON.stringify([row.broker_id??"",norm(row.legal_entity),norm(row.title),norm(row.eligible_regions),Date.parse(row.starts_at!),Date.parse(row.ends_at!)]);
+  const existing=distinct.get(key);
+  if(!existing||Date.parse(row.checked_at!)>Date.parse(existing.checked_at!)||(row.checked_at===existing.checked_at&&row.id<existing.id))distinct.set(key,row);
+ }
+ return [...distinct.values()];
+}

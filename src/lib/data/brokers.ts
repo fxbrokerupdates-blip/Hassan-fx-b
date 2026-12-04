@@ -3,7 +3,7 @@ import { cache } from "react";
 import { createSupabasePublic } from "@/lib/supabase/server";
 import { isDevelopmentMode } from "@/lib/env";
 import { SAMPLE_BROKERS } from "@/lib/sample-data";
-import { isCurrentPromotion } from "./broker-promotion-rules";
+import { uniqueCurrentPromotions } from "./broker-promotion-rules";
 import { hasRecordedLicenseCheck } from "./broker-license-rules";
 import type { Broker } from "@/types/db";
 
@@ -49,7 +49,7 @@ export const getBroker = cache(async (slug: string): Promise<BrokerDetail | null
     unavailable:{regulations:!!regs.error,promotions:!!promos.error,reviews:!!reviews.error,sources:!!sources.error},
     sources: (sources.data ?? []) as BrokerDetail["sources"],
     regulations: (regs.data ?? []) as BrokerDetail["regulations"],
-    promotions: broker.is_sample?[]:((promos.data ?? []) as BrokerDetail["promotions"]).filter(p => isCurrentPromotion(p)),
+    promotions: broker.is_sample?[]:uniqueCurrentPromotions((promos.data ?? []) as BrokerDetail["promotions"]),
     reviews: (reviews.data ?? []) as BrokerDetail["reviews"],
   };
 });

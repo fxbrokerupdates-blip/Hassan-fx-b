@@ -130,8 +130,22 @@ with sync_playwright() as p:
     expect(level).to_contain_text("not live or executable")
     expect(levels.get_by_text("Reference observations never trigger automatic price alerts.",exact=False)).to_be_visible()
     check("historical price tracker persisted (not live alerts)",sql(f"select count(*) from personal_alert_rules where user_id='{uid}' and symbol='EURUSD' and direction='above' and threshold=1.2 and enabled")=="1")
+    levels.get_by_role("button",name="Pause",exact=True).click()
+    expect(levels.get_by_text("EURUSD above 1.2 · Paused",exact=False)).to_be_visible()
+    assert sql(f"select count(*) from personal_alert_rules where user_id='{uid}' and not enabled")=="1"
+    levels.get_by_text("Edit level",exact=True).click()
+    levels.get_by_label("Edit condition").select_option("below")
+    levels.get_by_label("Edit price level").fill("1.1")
+    levels.get_by_role("button",name="Save changes").click()
+    expect(levels.get_by_text("EURUSD below 1.1 · Paused",exact=False)).to_be_visible()
+    assert sql(f"select count(*) from personal_alert_rules where user_id='{uid}' and threshold=1.1 and direction='below' and not enabled")=="1"
+    levels.get_by_role("button",name="Resume",exact=True).click()
+    expect(levels.get_by_text("EURUSD below 1.1 · Not met",exact=False)).to_be_visible()
+    assert sql(f"select count(*) from personal_alert_rules where user_id='{uid}' and threshold=1.1 and enabled")=="1"
     levels.get_by_role("button",name="Remove").click()
-    expect(levels.get_by_text("EURUSD above 1.2",exact=False)).to_have_count(0)
+    expect(levels.get_by_text("EURUSD below 1.1",exact=False)).to_have_count(0)
+    assert sql(f"select count(*) from personal_alert_rules where user_id='{uid}'")=="0"
+    check("price level edit, pause, resume and removal persisted",True)
     response=page.goto(BASE+"/dashboard/saved")
     check("populated saved page renders",response.status==200 and page.url.endswith("/dashboard/saved") and not errors_on(page),f"HTTP {response.status}, URL {page.url}")
     assert response.status==200 and not errors_on(page),"Populated saved-content route failed"
