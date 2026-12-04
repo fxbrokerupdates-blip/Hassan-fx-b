@@ -1667,3 +1667,13 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 .fx-news-rail .fx-v2-panel-head{flex-wrap:wrap}
 .fx-news-rail .fx-v2-panel-head h2{flex:1 1 100px;word-break:normal}
 }
+
+/* Exact 1536px evidence: prevent short financial column labels from breaking mid-word. */
+@media(min-width:1440px){
+.fx-v2-calendar-main .fx-calendar-table .table-clean th{overflow-wrap:normal;word-break:normal;letter-spacing:normal;font-size:11px}
+.fx-v2-calendar-main .fx-calendar-table .table-clean th:nth-child(2){width:8%}.fx-v2-calendar-main .fx-calendar-table .table-clean th:nth-child(3){width:10%}.fx-v2-calendar-main .fx-calendar-table .table-clean th:nth-child(5){width:12%}.fx-v2-calendar-main .fx-calendar-table .table-clean th:nth-child(7),.fx-v2-calendar-main .fx-calendar-table .table-clean th:nth-child(8){width:9%}
+.fx-v2-calendar-main .fx-calendar-table .fx-event-impact{white-space:nowrap;overflow-wrap:normal;word-break:normal;padding:3px 5px;font-size:10px}
+.fx-v2-calendar-main .fx-calendar-table .table-clean :is(th,td):nth-child(6),.fx-v2-calendar-main .fx-calendar-table .table-clean :is(th,td):nth-child(7),.fx-v2-calendar-main .fx-calendar-table .table-clean :is(th,td):nth-child(8){text-align:center}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-filters:has(.fx-news-advanced:not([open])) .fx-news-advanced{grid-column:span 2}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-filters:has(.fx-news-advanced:not([open]))>div:last-child{grid-column:span 1}
+}
