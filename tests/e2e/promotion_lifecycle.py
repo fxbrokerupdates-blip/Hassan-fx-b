@@ -44,7 +44,7 @@ try:
         admin.goto(edit)
         admin.locator("#f-status").select_option("active")
         admin.get_by_role("button",name="Save",exact=True).click()
-        expect(admin.get_by_role("alert")).to_contain_text("Active or verified offers require")
+        expect(admin.locator("form p[role=alert]").filter(has_text="Active or verified offers require")).to_be_visible()
         assert sql(f"select status from broker_promotions where id='{pid}'")=="draft"
         admin.goto(edit)
         for k,v in {"source_url":"https://www.fca.org.uk/fixture-offer","terms_url":"https://www.fca.org.uk/fixture-terms","starts_at":stamp(timedelta(days=-1)),"ends_at":stamp(timedelta(days=1)),"checked_at":stamp(timedelta(hours=-1)),"legal_entity":"Synthetic entity","eligible_regions":"Synthetic jurisdiction only"}.items():admin.locator("#f-"+k).fill(v)
@@ -54,7 +54,11 @@ try:
         save(admin)
         assert sql(f"select status from broker_promotions where id='{pid}'")=="active"
         public(guest,True);public(mobile,True)
-        for page in (guest,mobile):expect(page.get_by_text("Eligibility: Synthetic jurisdiction only",exact=True)).to_be_visible()
+        for page in (guest,mobile):
+            expect(page.get_by_text("Eligibility: Synthetic jurisdiction only",exact=True)).to_be_visible()
+            expect(page.get_by_text("Offering entity: Synthetic entity",exact=True)).to_be_visible()
+            expect(page.get_by_role("link",name="Official terms",exact=True)).to_have_attribute("href","https://www.fca.org.uk/fixture-terms")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         admin.goto(edit);admin.locator("#f-ends_at").fill(stamp(timedelta(hours=-1)));save(admin)
         public(guest,False)
         admin.goto(edit);admin.locator("#f-ends_at").fill(stamp(timedelta(days=1)));admin.locator("#f-status").select_option("draft");save(admin)

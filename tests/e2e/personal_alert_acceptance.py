@@ -41,10 +41,16 @@ try:
         event=page.locator("input[name=event_keys][value*='Isolated personal release fixture']")
         expect(event).to_have_count(1);event.check()
         for lead in ("15","30","60"):
+            if lead!="15":
+                page.goto(BASE+"/dashboard/calendar")
+                page.get_by_text("Manage reminder preferences",exact=True).click()
+                expect(page.locator("input[name=event_keys][value*='Isolated personal release fixture']")).to_be_checked()
             page.locator("select[name=lead_minutes]").select_option(lead)
             page.get_by_role("button",name="Save reminder preferences",exact=True).click()
             expect(page.get_by_text("Reminder preferences saved.",exact=True)).to_be_visible(timeout=15000)
-            assert sql(f"select lead_minutes from economic_alert_preferences where user_id='{uid}'")==lead
+            stored=sql(f"select lead_minutes from economic_alert_preferences where user_id='{uid}'")
+            assert stored==lead, f"expected timing {lead}, stored {stored}"
+            print(f"PASS persisted {lead}-minute preference",flush=True)
         assert sql(f"select enabled and currencies=array['USD'] and impacts=array['Medium'] and cardinality(event_keys)=1 from economic_alert_preferences where user_id='{uid}'")=="t"
         first=tick()
         assert first["personal_economic_recipients"]==1,first
