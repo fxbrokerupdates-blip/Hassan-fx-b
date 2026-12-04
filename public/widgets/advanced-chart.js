@@ -17,7 +17,9 @@
  script.textContent=JSON.stringify({allow_symbol_change:true,calendar:false,details:false,hide_side_toolbar:false,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval,locale:"en",save_image:false,style:"1",symbol,theme:"dark",timezone:"Etc/UTC",withdateranges:true,compareSymbols:[],studies:[],autosize:true});
  script.onerror=()=>{status.textContent="TradingView could not be loaded. Use the provider link or retry.";};
  const timeout=setTimeout(()=>{status.textContent="Chart connection is taking longer than expected. Data availability depends on TradingView.";},20000);
- const observer=new MutationObserver(()=>{if(holder.querySelector("iframe")){clearTimeout(timeout);observer.disconnect();status.textContent="Provider frame opened. Chart data availability is determined by TradingView.";status.style.position="absolute";status.style.width="1px";status.style.height="1px";status.style.overflow="hidden";}});
+ const sendFrame=()=>{const frame=holder.querySelector("iframe");if(frame&&window.parent!==window){try{const u=new URL(frame.src);if(u.origin==="https://www.tradingview-widget.com"&&u.pathname==="/embed-widget/advanced-chart/")window.parent.postMessage({type:"fxbu:tradingview-frame",url:u.href},location.origin);}catch{/* invalid provider URL: keep unavailable state */}}};
+ window.addEventListener("message",e=>{if(e.source===window.parent&&e.origin===location.origin&&e.data?.type==="fxbu:request-tradingview-frame")sendFrame();});
+ const observer=new MutationObserver(()=>{if(holder.querySelector("iframe")){sendFrame();clearTimeout(timeout);observer.disconnect();status.textContent="Provider frame opened. Chart data availability is determined by TradingView.";status.style.position="absolute";status.style.width="1px";status.style.height="1px";status.style.overflow="hidden";}});
  observer.observe(holder,{childList:true,subtree:true});
  holder.appendChild(script);
 })();

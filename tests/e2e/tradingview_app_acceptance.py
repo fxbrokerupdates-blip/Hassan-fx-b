@@ -1,5 +1,5 @@
 """Actual provider chart from built app and sandbox/CSP. No mocked vendor response."""
-import os
+import os,re
 from urllib.parse import urlparse
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
@@ -22,25 +22,28 @@ with sync_playwright() as p:
         for symbol,period in (("FX:EURUSD","D"),("OANDA:XAUUSD","60"),("COINBASE:BTCUSD","240"),("TVC:USOIL","D"),("TVC:SPX","W")):
             chart.get_by_label("Chart instrument").select_option(symbol)
             chart.get_by_label("Chart timeframe").select_option(period)
-            wrapper=chart.locator("iframe")
-            expect(wrapper).to_be_visible()
-            expect(wrapper).to_have_attribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox")
-            wrapper.scroll_into_view_if_needed()
-            nested=wrapper.content_frame.locator(".tradingview-widget-container iframe")
-            expect(nested).to_be_visible(timeout=30000)
-            source=urlparse(nested.get_attribute("src") or "")
+            provider=chart.locator('iframe[src^="https://www.tradingview-widget.com/embed-widget/advanced-chart/"]')
+            expect(provider).to_be_visible(timeout=30000)
+            expect(provider).to_have_attribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox")
+            source=urlparse(provider.get_attribute("src") or "")
             print("PROVIDER_FRAME",source.scheme,source.hostname,source.path,flush=True)
-            canvas=nested.content_frame.locator("canvas:visible").first
+            provider.scroll_into_view_if_needed()
+            canvas=provider.content_frame.locator("canvas:visible").first
             try:expect(canvas).to_be_visible(timeout=60000)
             except AssertionError:
-                # Report only structural browser state; never extract quotes or provider data.
                 print("FRAME_DIAGNOSTICS",[(urlparse(f.url).hostname,urlparse(f.url).path) for f in page.frames],flush=True)
-                print("FRAME_DIMENSIONS",wrapper.bounding_box(),nested.bounding_box(),flush=True)
+                print("FRAME_DIMENSIONS",provider.bounding_box(),flush=True)
                 chart.screenshot(path=str(out/("failed-"+str(width)+".png")))
                 raise
             assert canvas.bounding_box()["width"]>20 and canvas.bounding_box()["height"]>20
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-            expect(wrapper.content_frame.locator(".tradingview-widget-copyright")).to_contain_text("TradingView")
+            expect(chart.get_by_label("Chart instrument")).to_have_value(symbol)
+            expect(chart.get_by_label("Chart timeframe")).to_have_value(period)
+            expect(chart.get_by_role("link",name="Open chart on TradingView")).to_be_visible()
+            from urllib.parse import unquote
+            config_text=unquote(provider.get_attribute("src") or "")
+            assert symbol in config_text, "Provider configuration lacks selected symbol"
+            assert re.search(r'"interval"\s*:\s*"'+re.escape(period)+r'"',config_text), "Provider configuration lacks selected timeframe"
             chart.screenshot(path=str(out/("app-"+symbol.replace(":","-")+"-"+period+"-"+str(width)+".png")))
             print("PASS app chart selection, actual external canvas and responsive layout",symbol,period,width,flush=True)
         chart.get_by_role("button",name="Hide interactive chart").click()
