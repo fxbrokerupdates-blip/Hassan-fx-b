@@ -7,7 +7,7 @@ export type Audience =
 
 /** Creates an in-app notification and fans it out immediately (idempotent via dedupe key). */
 export async function createNotification(n: {
-  title: string; body: string | null; link: string | null; category: string; audience: Audience; dedupeKey?: string; scheduledAt?: string | null;
+  title: string; body: string | null; link: string | null; category: string; audience: Audience; dedupeKey?: string; scheduledAt?: string | null; email?: boolean;
 }): Promise<{ id?: string; recipients?: number; error?: string }> {
   const supabase = await createSupabaseServer();
   if (n.dedupeKey) {
@@ -21,7 +21,7 @@ export async function createNotification(n: {
   }
   const { data, error } = await supabase.from("notifications").insert({
     title: n.title, body: n.body, link: n.link, category: n.category, audience: n.audience, dedupe_key: n.dedupeKey ?? null,
-    status: n.scheduledAt ? "scheduled" : "draft", scheduled_at: n.scheduledAt ?? null,
+    channels: n.email ? ["in_app","email"] : ["in_app"], status: n.scheduledAt ? "scheduled" : "draft", scheduled_at: n.scheduledAt ?? null,
   }).select("id").single();
   if (error || !data) return { error: error?.message ?? "Could not create notification" };
   if (n.scheduledAt) return { id: data.id, recipients: 0 };

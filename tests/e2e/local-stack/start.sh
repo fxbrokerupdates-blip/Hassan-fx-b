@@ -99,7 +99,9 @@ $P -d app -f "$ROOT/tests/db/personal_alert_active_member.sql"
 $P -d app -f "$ROOT/supabase/active-private-workspace-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/active_private_workspace.sql"
 $P -d app -f "$ROOT/supabase/web-push-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/notification-email-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/web_push_boundary.sql"
+$P -d app -f "$ROOT/tests/db/notification_email_boundary.sql"
 $P -d app -f "$ROOT/tests/db/privileged_rpc_role_matrix.sql"
 $P -d app -f "$ROOT/tests/db/broker_profile_boundary.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/ib_direct_boundary.sql" >/dev/null

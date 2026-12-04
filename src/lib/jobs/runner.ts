@@ -6,6 +6,7 @@ import {sourceBatchLimit} from "@/lib/jobs/budget";
 import {dispatchEconomicReminders} from "@/lib/jobs/economic-reminders";
 import {dispatchBrokerNewsAlerts} from "@/lib/jobs/broker-news-alerts";
 import {dispatchWebPush} from "@/lib/jobs/web-push";
+import {dispatchNotificationEmail} from "@/lib/jobs/notification-email";
 
 type Handler = (trigger: "schedule" | "manual") => Promise<Record<string, unknown>>;
 
@@ -41,7 +42,8 @@ const handlers: Record<string, Handler> = {
     for(const n of data??[]){const {data:c,error:failure}=await db.rpc("deliver_notification",{p_notification:n.id});if(failure)throw new Error("Scheduled notification delivery failed");delivered+=Number(c??0);}
     const brokerStats=await dispatchBrokerNewsAlerts(db);
     const pushStats=await dispatchWebPush(db);
-    return { notifications: data?.length ?? 0, delivered, ...reminderStats, ...brokerStats,...pushStats };
+    const emailStats=await dispatchNotificationEmail(db);
+    return { notifications: data?.length ?? 0, delivered, ...reminderStats, ...brokerStats,...pushStats,...emailStats };
   },
   async analytics_rollup() {
     const db = createSupabaseAdmin()!;

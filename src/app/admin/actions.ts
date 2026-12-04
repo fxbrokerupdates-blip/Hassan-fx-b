@@ -314,7 +314,7 @@ export async function createNotificationAction(_: AdminState, fd: FormData): Pro
   const date=when?new Date(`${when}Z`):null;
   if(date&&(!Number.isFinite(date.getTime())||date.getTime()<=Date.now()))return {error:"Choose a valid future UTC date."};
   const scheduledAt=date?.toISOString()??null;
-  const r = await createNotification({ title, body, link, category, audience, scheduledAt, dedupeKey: `manual:${title}:${new Date().toISOString().slice(0, 13)}` });
+  const r = await createNotification({ title, body, link, category, audience, scheduledAt, email: fd.get("email") === "on", dedupeKey: `manual:${title}:${new Date().toISOString().slice(0, 13)}` });
   if (r.error) return { error: r.error };
   await audit("send_notification", "notifications", r.id ?? null, { audience: type, scheduled: Boolean(scheduledAt) });
   revalidatePath("/admin/notifications");
