@@ -39,8 +39,15 @@ with sync_playwright() as p:
  aid=sql("select id from news_articles where slug='pages-v2-isolated-story'")
  sql(f"insert into personal_trade_journal(user_id,symbol,side,opened_at,closed_at,entry_price,exit_price,lots,net_pnl,currency) values ('{uid}','EURUSD','buy',now()-interval '2 days',now()-interval '1 day',1.1,1.11,0.1,100,'USD'),('{uid}','GBPUSD','sell',now()-interval '1 day',now(),1.25,1.251,0.1,-10,'USD')")
  sql(f"insert into personal_watchlist(user_id,symbol) values ('{uid}','EURUSD')")
- nav(m,"/dashboard")
- expect(m.locator("#v2-work-chart svg")).to_be_visible(timeout=25000)
+ m.reload(wait_until="domcontentloaded")
+ expect(m.locator(".v2-work-hero")).to_be_visible(timeout=25000)
+ try:
+  expect(m.locator("#v2-work-chart svg")).to_be_visible(timeout=25000)
+ except AssertionError:
+  print("Chart state:",m.locator("#v2-work-chart").all_text_contents())
+  print("Metrics state:",m.locator("#v2-private-metrics").all_text_contents())
+  m.screenshot(path=str(OUT/"chart-failure.png"))
+  raise
  expect(m.locator("#v2-work-chart")).to_contain_text("90.00 USD")
  expect(m.locator("#v2-work-watch")).to_contain_text("EURUSD")
  nav(o,"/dashboard")
