@@ -84,12 +84,14 @@ $P -d app -f "$ROOT/supabase/ib-public-review-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/isolated-security-hardening.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/ib-direct-boundary-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/broker-profile-facts-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/broker-promotion-open-identity-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/broker_profile_boundary.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/ib_direct_boundary.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/privileged_rpc_boundary.sql" >/dev/null
 # Real-profile route fixture for production-mode browser acceptance, never live data.
 if [ "${FX_ISOLATED_STACK:-0}" = "1" ]; then
   $P -d app -c "insert into brokers(slug,name,is_sample) values ('desktop-profile-fixture','Desktop Profile Fixture',false);" >/dev/null
+  $P -d app -f "$ROOT/tests/db/broker_promotion_open_identity.sql"
   $P -d app -f "$ROOT/tests/db/seo-fixtures.sql" >/dev/null
   $P -d app -f "$ROOT/tests/db/financial-fixtures.sql" >/dev/null
   if [ "${FX_SEED_HISTORICAL_RATES:-1}" = "1" ]; then
