@@ -12,9 +12,6 @@ jobs:
     timeout-minutes: 15
     env:
       FX_ISOLATED_STACK: '1'
-      FX_TEST_SESSION_DIR: ${{ runner.temp }}/fx-sessions
-      FX_DESKTOP_MEMBER_STATE: ${{ runner.temp }}/fx-sessions/member.json
-      FX_DESKTOP_ADMIN_STATE: ${{ runner.temp }}/fx-sessions/admin.json
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -22,6 +19,11 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Set runner-local paths
+        run: |
+          echo "FX_TEST_SESSION_DIR=$RUNNER_TEMP/fx-sessions" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_MEMBER_STATE=$RUNNER_TEMP/fx-sessions/member.json" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_ADMIN_STATE=$RUNNER_TEMP/fx-sessions/admin.json" >> "$GITHUB_ENV"
       - name: Python syntax preflight
         run: python3 -m py_compile tests/e2e/notification_email_acceptance.py
       - name: Install dependencies and browser
@@ -36,6 +38,8 @@ jobs:
         run: |
           npm run lint
           npm run typecheck
+          npm test
+          npm audit --omit=dev --audit-level=high
           bash tests/e2e/local-stack/start.sh
           source .stack/app.env
           export FX_NOTIFICATION_EMAIL_FIXTURE=1 FX_NOTIFICATION_EMAIL_CAPTURE="$RUNNER_TEMP/fx-notification-email"
