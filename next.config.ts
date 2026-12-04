@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/(admin|dashboard)/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store" }] },
-      { source: "/widgets/advanced-chart.html", headers: [{key:"Content-Security-Policy",value:"default-src 'none'; script-src 'self' https://s3.tradingview.com; style-src 'unsafe-inline'; frame-src https://*.tradingview.com; base-uri 'none'; form-action 'none'"}] },
+      { source: "/widgets/advanced-chart.html", headers: [{key:"Content-Security-Policy",value:"default-src 'none'; script-src 'self' https://s3.tradingview.com; style-src 'unsafe-inline'; frame-src https://*.tradingview.com https://*.tradingview-widget.com; base-uri 'none'; form-action 'none'"}] },
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
     ];
   },

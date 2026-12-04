@@ -17,6 +17,9 @@ with sync_playwright() as p:
     try:
         page.goto(BASE+"/dashboard/settings")
         button=page.get_by_role("button",name="Enable on this browser")
+        info=page.evaluate("""async()=>{const r=await fetch('/api/push',{cache:'no-store'});const d=await r.json();return {status:r.status,available:d.available,reason:d.reason??null,publicKeyPresent:typeof d.publicKey==='string',secure:isSecureContext,notifications:'Notification' in window,push:'PushManager' in window,worker:'serviceWorker' in navigator}}""")
+        print("PUSH_PREFLIGHT",json.dumps(info),flush=True)
+        assert info["available"],"Push service preflight failed: "+str(info.get("reason"))
         expect(button).to_be_enabled(timeout=15000)
         button.click()
         expect(page.get_by_text("Browser notifications enabled.",exact=True)).to_be_visible(timeout=45000)

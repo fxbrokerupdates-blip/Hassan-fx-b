@@ -1,5 +1,6 @@
 """Actual provider chart from built app and sandbox/CSP. No mocked vendor response."""
 import os
+from urllib.parse import urlparse
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 assert os.environ.get("FX_ISOLATED_STACK")=="1" and os.environ.get("NEXT_PUBLIC_SUPABASE_URL")=="http://localhost:54321"
@@ -9,6 +10,9 @@ with sync_playwright() as p:
     browser=p.chromium.launch()
     for width in (1440,390):
         page=browser.new_page(viewport={"width":width,"height":900},is_mobile=width<500,has_touch=width<500)
+        def console(msg):
+            if msg.type=="error" and ("Content Security Policy" in msg.text or "sandbox" in msg.text.lower()):print("BROWSER_SECURITY",msg.text[:500],flush=True)
+        page.on("console",console)
         page.goto(BASE+"/market-quotes")
         consent=page.get_by_role("button",name="Essential only",exact=True)
         if consent.is_visible():consent.click()
@@ -24,6 +28,8 @@ with sync_playwright() as p:
             wrapper.scroll_into_view_if_needed()
             nested=wrapper.content_frame.locator(".tradingview-widget-container iframe")
             expect(nested).to_be_visible(timeout=30000)
+            source=urlparse(nested.get_attribute("src") or "")
+            print("PROVIDER_FRAME",source.scheme,source.hostname,source.path,flush=True)
             canvas=nested.content_frame.locator("canvas:visible").first
             expect(canvas).to_be_visible(timeout=60000)
             assert canvas.bounding_box()["width"]>20 and canvas.bounding_box()["height"]>20

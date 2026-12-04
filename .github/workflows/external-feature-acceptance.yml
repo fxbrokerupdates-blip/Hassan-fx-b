@@ -44,6 +44,7 @@ jobs:
             umask 077
             node -e 'const w=require("web-push"),k=w.generateVAPIDKeys();console.log("export FX_VAPID_PUBLIC_KEY="+k.publicKey+"\\nexport FX_VAPID_PRIVATE_KEY="+k.privateKey+"\\nexport FX_VAPID_SUBJECT=https://forexbrokerupdates.com")' > "$RUNNER_TEMP/push.env"
             source "$RUNNER_TEMP/push.env"
+            node -e 'const {createECDH}=require("node:crypto"),e=createECDH("prime256v1");e.setPrivateKey(Buffer.from(process.env.FX_VAPID_PRIVATE_KEY,"base64url"));if(e.getPublicKey().toString("base64url")!==process.env.FX_VAPID_PUBLIC_KEY)throw Error("Invalid ephemeral VAPID pair");console.log("PASS ephemeral key pair validated without logging keys");'
           fi
           nohup node_modules/.bin/next start -p 3100 > "$RUNNER_TEMP/fx-next.log" 2>&1 &
           for i in $(seq 1 60); do

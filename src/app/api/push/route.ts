@@ -10,11 +10,12 @@ const Body=z.discriminatedUnion("action",[z.object({action:z.literal("register")
 export async function GET(){
  const viewer=await getViewer();if(!viewer)return error("Please sign in",401);
  const db=createSupabaseAdmin(),config=pushConfig();
- if(!db||viewer.profile?.status!=="active"||!viewer.profile.email_verified_at)return json({available:false,count:0});
+ if(!db)return json({available:false,count:0,reason:"service_unavailable"});
+ if(viewer.profile?.status!=="active"||!viewer.profile.email_verified_at)return json({available:false,count:0,reason:"account_ineligible"});
  const {count,error:failure}=await db.from("web_push_subscriptions").select("id",{count:"exact",head:true}).eq("user_id",viewer.id);
- if(failure)return json({available:false,count:0});
+ if(failure)return json({available:false,count:0,reason:"storage_unavailable"});
  const allowed=await memberFeatureEnabled("notifications");
- return json({available:!!config&&allowed,publicKey:config&&allowed?config.publicKey:null,count:count??0});
+ return json({available:!!config&&allowed,publicKey:config&&allowed?config.publicKey:null,count:count??0,reason:!allowed?"feature_disabled":!config?"vapid_unconfigured":null});
 }
 export async function POST(req:Request){
  if(!req.headers.get("origin")||!sameOrigin(req))return error("Forbidden",403);
