@@ -198,6 +198,11 @@ jobs:
           path: ${{ runner.temp }}/fx-mobile/*.png
           retention-days: 1
           if-no-files-found: warn
+      - name: Promotion lifecycle and simultaneous duplicate acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/promotion_lifecycle.py
       - name: Desktop component and CMS acceptance
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
         run: |

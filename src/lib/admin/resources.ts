@@ -153,7 +153,7 @@ export const RESOURCES: Record<string, Resource> = {
     search: ["regulator", "legal_entity", "license_number"], order: { column: "created_at" }, rowLabel: "regulator",
   },
   promotions: {
-    key: "promotions", table: "broker_promotions", title: "Broker Promotions", singular: "Promotion", permission: "brokers.manage",
+    key: "promotions", table: "broker_promotions", title: "Broker Promotions", singular: "Promotion", permission: "brokers.manage", canDelete: false, description: "Create a private draft, verify eligibility and terms, then publish. Set Draft to disable or Archived to retire without deleting evidence.",
     select: "id,title,status,is_verified,starts_at,ends_at,broker:brokers(name)",
     fields: [
       { name: "broker_id", label: "Broker", type: "relation", relation: { table: "brokers", label: "name" }, required: true },

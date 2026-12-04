@@ -29,3 +29,10 @@ it("never treats a pre-migration legacy verified record without an entity as che
  const legacy={status:"verified",regulator:"FCA",license_number:"123456",jurisdiction:"GB",verification_url:"https://register.fca.org.uk/",verified_at:"2026-11-25T00:00:00Z"};
  expect(hasRecordedLicenseCheck(legacy,Date.parse("2026-12-02T00:00:00Z"))).toBe(false);
 });
+
+it("expires the recorded-check indicator after 90 days without erasing historical evidence",()=>{
+ const checked=Date.parse(valid.verified_at);
+ expect(hasRecordedLicenseCheck(valid,checked+90*86400000)).toBe(true);
+ expect(hasRecordedLicenseCheck(valid,checked+90*86400000+1)).toBe(false);
+ expect(recordedLicenseStatus(valid,checked+91*86400000)).toBe("Historical check — recheck required");
+});
