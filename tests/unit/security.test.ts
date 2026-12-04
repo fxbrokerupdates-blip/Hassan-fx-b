@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { previewIsolationAllowed, emailAuthOrigin } from "@/lib/security/preview-isolation";
 import { safeCell, toCsv } from "@/lib/admin/csv";
-import { isPrivateAddress, assertPublicUrl } from "@/lib/news/ssrf";
+import { isPrivateAddress, assertPublicUrl, resolvePublicUrl } from "@/lib/news/ssrf";
 import { sanitizeUntrusted, buildUserPrompt, buildSystemPrompt } from "@/lib/ai/prompt-builder";
 import { sanitizeMetadata, parseUserAgent, trafficSource, referrerHost } from "@/lib/analytics/server";
 import { sanitizePath, featureFromPath, EVENT_SET } from "@/lib/analytics/events";
@@ -28,6 +28,11 @@ describe("SSRF protection", () => {
     }
     expect(isPrivateAddress("8.8.8.8")).toBe(false);
     expect(isPrivateAddress("2606:4700::1111")).toBe(false);
+  });
+  it("rejects mapped hex, special use, documentation and mixed public/private DNS",async()=>{
+    for(const ip of ["::ffff:7f00:1","::ffff:0808:0808","fe90::1","2001:db8::1","2002:7f00:1::","192.0.2.1","198.51.100.1","203.0.113.1","not-an-ip"])expect(isPrivateAddress(ip),ip).toBe(true);
+    await expect(resolvePublicUrl("https://feed.example.org",async()=>[{address:"8.8.8.8",family:4},{address:"127.0.0.1",family:4}])).rejects.toThrow();
+    const target=await resolvePublicUrl("https://feed.example.org",async()=>[{address:"8.8.8.8",family:4}]);expect(target.address).toEqual({address:"8.8.8.8",family:4});expect(target.url.hostname).toBe("feed.example.org");
   });
   it("rejects non-https, credentials, ports and internal hosts", async () => {
     await expect(assertPublicUrl("http://example.com/feed")).rejects.toThrow();

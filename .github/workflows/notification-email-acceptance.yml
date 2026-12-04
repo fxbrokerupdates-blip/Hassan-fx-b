@@ -12,6 +12,9 @@ jobs:
     timeout-minutes: 15
     env:
       FX_ISOLATED_STACK: '1'
+      FX_TEST_SESSION_DIR: ${{ runner.temp }}/fx-sessions
+      FX_DESKTOP_MEMBER_STATE: ${{ runner.temp }}/fx-sessions/member.json
+      FX_DESKTOP_ADMIN_STATE: ${{ runner.temp }}/fx-sessions/admin.json
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -49,4 +52,6 @@ jobs:
       - name: Actual notification SMTP receipt and retries
         run: |
           source .stack/app.env
-          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/promotion_regional_acceptance.py
+          export FX_NOTIFICATION_EMAIL_FIXTURE=1 FX_NOTIFICATION_EMAIL_CAPTURE="$RUNNER_TEMP/fx-notification-email"
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/notification_email_acceptance.py
