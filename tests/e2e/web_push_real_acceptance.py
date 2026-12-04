@@ -10,6 +10,7 @@ uid=sql("select id from profiles where email='desktop-member@test.local'")
 assert uid
 title="Isolated browser push receipt fixture"
 nid=None
+invalid_nid=None
 with sync_playwright() as p:
     profile=tempfile.TemporaryDirectory(prefix="fx-push-profile-")
     ctx=p.chromium.launch_persistent_context(profile.name,channel="chrome",headless=False,ignore_default_args=["--disable-background-networking"],permissions=["notifications"])
@@ -39,13 +40,40 @@ with sync_playwright() as p:
         assert job["ok"] and job["details"]["web_push_sent"]==1,"Provider did not accept actual delivery"
         page.wait_for_function("""async()=>{const r=await navigator.serviceWorker.ready;const ns=await r.getNotifications();return ns.some(n=>n.title==='FX Broker Updates'&&n.data?.url==='/dashboard/notifications')}""",timeout=60000)
         print("PASS actual provider delivery received by browser service worker",flush=True)
+        # Dunst invokes the native default action; no synthetic DOM or worker event.
+        end=time.monotonic()+15
+        while time.monotonic()<end:
+            count=subprocess.check_output(["dunstctl","count","displayed"],text=True).strip()
+            if count.isdigit() and int(count)>0:break
+            page.wait_for_timeout(250)
+        else:raise AssertionError("Actual desktop notification not visible in daemon")
+        with ctx.expect_page(timeout=15000) as opened:subprocess.run(["dunstctl","action","0"],check=True,timeout=5)
+        target=opened.value
+        expect(target).to_have_url(BASE+"/dashboard/notifications")
+        target.close()
+        print("PASS native notification default action opened authenticated notification center",flush=True)
         page.get_by_role("button",name="Disable this browser").click()
         expect(page.get_by_text("Notifications disabled on this browser.",exact=True)).to_be_visible(timeout=15000)
         assert sql(f"select count(*) from web_push_subscriptions where user_id='{uid}'")=="0"
         assert page.evaluate("async()=>!(await (await navigator.serviceWorker.ready).pushManager.getSubscription())")
         print("PASS actual browser unsubscribe and database removal",flush=True)
-        # OS-level click cannot be certified from this headless run; do not synthesize it.
+        # Obtain a new real subscription, revoke it directly in the browser to simulate
+        # an expired registration whose server record remains. Never invent a live endpoint.
+        button.click()
+        expect(page.get_by_text("Browser notifications enabled.",exact=True)).to_be_visible(timeout=45000)
+        assert sql(f"select count(*) from web_push_subscriptions where user_id='{uid}'")=="1"
+        assert page.evaluate("async()=>{const s=await (await navigator.serviceWorker.ready).pushManager.getSubscription();return !!s&&await s.unsubscribe()}")
+        assert page.evaluate("async()=>!(await (await navigator.serviceWorker.ready).pushManager.getSubscription())")
+        sql(f"update user_notifications set read_at=now() where user_id='{uid}' and notification_id='{nid}'")
+        invalid_nid=sql(f"insert into notifications(title,category,audience,status) values('Isolated revoked subscription fixture','trading',jsonb_build_object('type','user','user_id','{uid}'),'draft') returning id")
+        assert sql(f"select deliver_notification('{invalid_nid}')")=="1"
+        sql("update scheduled_jobs set enabled=true,next_run_at=now()-interval '1 second',locked_until=null where key='notifications_dispatch'")
+        with urlopen(req,timeout=60) as response:invalid_job=next(x for x in json.load(response)["ran"] if x["key"]=="notifications_dispatch")
+        assert invalid_job["ok"] and invalid_job["details"]["web_push_invalid"]==1, "Provider did not return actual expired-subscription rejection"
+        assert sql(f"select count(*) from web_push_subscriptions where user_id='{uid}'")=="0"
+        print("PASS actual provider invalid/expired subscription cleanup after browser revocation",flush=True)
     finally:
+        if invalid_nid:sql(f"delete from notifications where id='{invalid_nid}' and title='Isolated revoked subscription fixture'")
         if nid:sql(f"delete from notifications where id='{nid}' and title='{title}'")
         sql(f"select unregister_web_push('{uid}',null,true)")
         ctx.close()

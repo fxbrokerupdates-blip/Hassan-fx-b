@@ -30,7 +30,7 @@ jobs:
           "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0 pillow==12.2.0
           "$RUNNER_TEMP/fx-venv/bin/python" -m playwright install --with-deps chromium
           sudo apt-get update -qq
-          sudo apt-get install -y postgresql postgresql-client
+          sudo apt-get install -y postgresql postgresql-client dunst dbus-x11
       - name: Typecheck and isolated production build
         run: |
           npm run typecheck
@@ -68,7 +68,7 @@ jobs:
         run: |
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
-          xvfb-run -a "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/web_push_real_acceptance.py
+          dbus-run-session -- xvfb-run -a bash -c 'dunst >/dev/null 2>&1 & daemon=$!; trap "kill $daemon 2>/dev/null || true" EXIT; "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/web_push_real_acceptance.py'
       - name: Remove ephemeral VAPID configuration
         if: always()
         run: rm -f "$RUNNER_TEMP/push.env"
