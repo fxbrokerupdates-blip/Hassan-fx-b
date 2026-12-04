@@ -36,7 +36,7 @@ try:
         page.goto(BASE+"/dashboard/notifications")
         reminder=page.get_by_role("button",name="USD scheduled: Isolated scheduled release fixture",exact=True)
         expect(reminder).to_be_visible()
-        expect(page.get_by_text("High-impact schedule reminder:",exact=False)).to_contain_text("no actual result or price signal")
+        expect(page.get_by_role("listitem").filter(has=reminder).get_by_text("High-impact schedule reminder:",exact=False)).to_contain_text("no actual result or price signal")
         reminder.click()
         expect(page).to_have_url(BASE+"/dashboard/calendar")
         assert sql(f"select count(*) from user_notifications where notification_id='{nid}' and user_id='{uid}' and read_at is not null")=="1"

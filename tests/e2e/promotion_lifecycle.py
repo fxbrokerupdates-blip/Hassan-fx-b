@@ -92,7 +92,7 @@ from (values ('Region MY only','active',true,'Entity A','Malaysia',interval '1 d
                     page.get_by_role("textbox",name="Search offers").fill("Region")
                     page.get_by_label("Eligible country").select_option(country)
                     page.get_by_label("Offering legal entity").fill(entity)
-                    page.get_by_role("button",name="Search",exact=True).click()
+                    page.locator("form.fx-research-filter").get_by_role("button",name="Search",exact=True).click()
                     page.wait_for_url("**/broker-promotions?*")
                     for name in region_titles:
                         expect(page.get_by_role("heading",name=name,exact=True)).to_have_count(int(name in expected))
