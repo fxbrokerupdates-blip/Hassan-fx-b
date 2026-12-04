@@ -1058,6 +1058,28 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Account opening deposits",
+          "value": "Cent USD 5; STP and ECN USD 100 in broker article",
+          "source": "https://www.dooprime.com/media-center/trading-guides-education/ecn-vs-stp-account",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "conflicting",
+          "restrictions": "Official article and help center conflict for Cent account. Do not present an established minimum."
+        },
+        {
+          "category": "overview",
+          "field": "Cent account minimum (conflicting source)",
+          "value": "Help center lists zero minimum",
+          "source": "https://help.dooprime.com/hc/en-gb/articles/15572606456335-About-Cent-account",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "conflicting",
+          "restrictions": "Conflicts with official guide stating USD 5; exact regional entity unresolved."
         }
       ]
     }
@@ -1087,6 +1109,52 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Switzerland",
           "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 100 or equivalent",
+          "source": "https://www.dukascopy.com/land/open-live/",
+          "entity": "Dukascopy Bank SA",
+          "jurisdiction": "Switzerland",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim.",
+          "account": "Forex/CFD"
+        },
+        {
+          "category": "platform",
+          "field": "Platforms and advertised leverage",
+          "value": "JForex up to 1:200; MT4/MT5 up to 1:100",
+          "source": "https://www.dukascopy.com/land/open-live/",
+          "entity": "Dukascopy Bank SA",
+          "jurisdiction": "Switzerland",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "account",
+          "field": "Commission model",
+          "value": "ECN volume commission depends on deposit, equity or traded volume",
+          "source": "https://www.dukascopy.com/swiss/english/about/fee-schedule/",
+          "entity": "Dukascopy Bank SA",
+          "jurisdiction": "Switzerland",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim.",
+          "account": "Forex/CFD"
+        },
+        {
+          "category": "restriction",
+          "field": "Website solicitation restrictions",
+          "value": "Broker excludes solicitation of residents of Belgium, Israel, Russia, Turkey, Canada and UK",
+          "source": "https://www.dukascopy.com/land/open-live/",
+          "entity": "Dukascopy Bank SA",
+          "jurisdiction": "Switzerland",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
         }
       ]
     }
@@ -1145,6 +1213,39 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Standard pricing",
+          "value": "Spread from 1.0 pips; no trade commission",
+          "source": "https://www.eightcap.com/en/traders/account-options/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "Raw pricing",
+          "value": "Spread from 0.0 pips; $3.50 per lot per side",
+          "source": "https://www.eightcap.com/en/traders/account-options/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "Account minimum",
+          "value": "$100 advertised",
+          "source": "https://www.eightcap.com/en/traders/account-options/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Group page; contracting entity and base currency must be confirmed."
         }
       ]
     }
@@ -1174,6 +1275,28 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Account choices and minimum deposits",
+          "value": "UAE page: Classic no minimum; Standard $100; Premier $3,000",
+          "source": "https://www.equiti.com/uae-en/accounts/",
+          "entity": "Not established",
+          "jurisdiction": "United Arab Emirates",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "Published account pricing",
+          "value": "Classic $0 commission; Standard average 1.4 pips; Premier from 0.0 pips",
+          "source": "https://www.equiti.com/uae-en/accounts/",
+          "entity": "Not established",
+          "jurisdiction": "United Arab Emirates",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Indexed regional official disclosure; direct page inaccessible; applicable entity and current terms unresolved."
         }
       ]
     }
@@ -1315,6 +1438,39 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "payment",
+          "field": "Initial deposit varies by region",
+          "value": "Official FAQ gives $10–$10,000 range, depending on location and regulation",
+          "source": "https://www.etoro.com/customer-service/deposit-faq/?culture=en-gb",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "CFD trading charges",
+          "value": "CFD spreads and overnight charges can apply to short and leveraged stock positions",
+          "source": "https://www.etoro.com/trading/fees/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "restriction",
+          "field": "UK PayPal deposit limitation",
+          "value": "FAQ states PayPal unavailable for eToro (UK) Ltd customers",
+          "source": "https://www.etoro.com/customer-service/deposit-faq/?culture=en-gb",
+          "entity": "eToro (UK) Ltd",
+          "jurisdiction": "United Kingdom",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
         }
       ]
     }
@@ -1344,6 +1500,39 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Standard pricing",
+          "value": "Standard and Standard Cent advertised commission-free",
+          "source": "https://www.exness.com/standard-accounts/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "Initial deposit",
+          "value": "Certain payment systems advertise $10 minimum; depends on method",
+          "source": "https://www.exness.com/blog/product/exness-minimum-deposit-trading-cost-effective-setup/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "Professional account choices",
+          "value": "Pro account advertised as instant execution, no separate commission, lower spreads",
+          "source": "https://www.exness.com/pro-accounts/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Group disclosure; specific entity and restrictions unresolved; not an EU retail offering."
         }
       ]
     }
@@ -1373,6 +1562,28 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Published spread and leverage",
+          "value": "Malay forex account page advertises spreads from 0.7 pips and leverage up to 1:3000",
+          "source": "https://fbs.com/ms/open-forex-account",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Regional-language promotional disclosure does not establish legal availability in Malaysia or applicable entity."
+        },
+        {
+          "category": "overview",
+          "field": "Historical initial deposit",
+          "value": "2025 broker announcement states $5 minimum",
+          "source": "https://fbs.com/ms/news/fbs-shines-in-2025-best-trading-conditions-awarded",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
         }
       ]
     }
@@ -1402,6 +1613,17 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "payment",
+          "field": "Minimum funding",
+          "value": "Official deposit page states EUR 200 or equivalent",
+          "source": "https://finansero.com/deposits/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Indexed disclosure; direct page inaccessible and entity not established."
         }
       ]
     }
@@ -1548,6 +1770,50 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Mauritius",
           "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Published funding minimum",
+          "value": "FAQ lists 100 units of EUR/USD/GBP",
+          "source": "https://www.fortrade.com/faqs/deposit-and-withdrawal/is-there-a-minimum-deposit--5pHys7I9Ef9bGiGLCtWV19/?from=cny",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "CFD commission disclosure",
+          "value": "Global website advertises zero commission; other charges apply",
+          "source": "https://www.fortrade.com/",
+          "entity": "Fortrade (Mauritius) Ltd",
+          "jurisdiction": "Mauritius",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional website audience",
+          "value": "Website not directed at residents of US or Belgium or prohibited jurisdictions",
+          "source": "https://www.fortrade.com/",
+          "entity": "Fortrade (Mauritius) Ltd",
+          "jurisdiction": "Mauritius",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "platform",
+          "field": "Trading application",
+          "value": "Fortrade app with live-account registration and verification",
+          "source": "https://www.fortrade.com/faqs/account-management/how-do-i-open-a-trading-account--2Vt7K3SJaD78Qe5PUVc66P/?from=position",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
         }
       ]
     }
@@ -1577,6 +1843,39 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached or regional publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Account pricing",
+          "value": "Standard spread-based cost; Raw separate commission",
+          "source": "https://www.fpmarkets.com/account-types/forex-account-types/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Website operator identified as Saint Lucia FP Markets Ltd; exact contracting account entity is not established."
+        },
+        {
+          "category": "overview",
+          "field": "Published funding minimum",
+          "value": "Regional FAQ lists $100 USD or equivalent for Standard and Raw",
+          "source": "https://www.fpmarkets.com/en-in/education/faq/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "platform",
+          "field": "Listed trading platforms",
+          "value": "MT4, MT5, cTrader and TradingView",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-04",
+          "status": "historical",
+          "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
         }
       ]
     }
