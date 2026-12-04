@@ -20,7 +20,7 @@ export function WebPushSettings(){
     const reg=await deadline(navigator.serviceWorker.ready,15000,"Service worker activation timed out.");
     let sub=await reg.pushManager.getSubscription();
     const created=!sub;
-    if(!sub){try{sub=await deadline(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decode(config.publicKey)}),25000,"Push service subscription timed out.");}catch(e){if(e instanceof DOMException)throw Error("Browser push subscription failed ("+e.name+"). Check browser push service connectivity and permission.");throw e;}}
+    if(!sub){try{sub=await deadline(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decode(config.publicKey)}),75000,"Push service subscription timed out.");}catch(e){if(e instanceof DOMException)throw Error("Browser push subscription failed ("+e.name+"). Check browser push service connectivity and permission.");throw e;}}
     const value=sub.toJSON();
     try{await post({action:"register",endpoint:value.endpoint,p256dh:value.keys?.p256dh,auth:value.keys?.auth});}catch(e){if(created)await sub.unsubscribe().catch(()=>false);throw e;}
     setMessage("Browser notifications enabled.");

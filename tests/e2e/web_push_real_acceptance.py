@@ -13,7 +13,7 @@ nid=None
 invalid_nid=None
 with sync_playwright() as p:
     profile=tempfile.TemporaryDirectory(prefix="fx-push-profile-")
-    ctx=p.chromium.launch_persistent_context(profile.name,channel="chrome",headless=False,ignore_default_args=["--disable-background-networking"],permissions=["notifications"])
+    ctx=p.chromium.launch_persistent_context(profile.name,channel="chrome",headless=False,args=["--enable-features=NativeNotifications"],ignore_default_args=["--disable-background-networking"],permissions=["notifications"])
     with open(os.environ["FX_DESKTOP_MEMBER_STATE"]) as state:ctx.add_cookies(json.load(state)["cookies"])
     page=ctx.new_page()
     try:
@@ -24,7 +24,7 @@ with sync_playwright() as p:
         assert info["available"],"Push service preflight failed: "+str(info.get("reason"))
         expect(button).to_be_enabled(timeout=15000)
         button.click()
-        try:expect(page.get_by_text("Browser notifications enabled.",exact=True)).to_be_visible(timeout=45000)
+        try:expect(page.get_by_text("Browser notifications enabled.",exact=True)).to_be_visible(timeout=100000)
         except AssertionError:
             print("PUSH_RESULT",page.locator("div").filter(has=page.get_by_role("heading",name="Browser notification devices",exact=True)).filter(has=button).last.get_by_role("status").all_inner_texts(),flush=True)
             print("WORKER_STATE",page.evaluate("""async()=>({permission:Notification.permission,workers:(await navigator.serviceWorker.getRegistrations()).map(r=>({active:r.active?.state??null,installing:r.installing?.state??null,waiting:r.waiting?.state??null})),controlled:!!navigator.serviceWorker.controller})"""),flush=True)
@@ -60,7 +60,7 @@ with sync_playwright() as p:
         # Obtain a new real subscription, revoke it directly in the browser to simulate
         # an expired registration whose server record remains. Never invent a live endpoint.
         button.click()
-        expect(page.get_by_text("Browser notifications enabled.",exact=True)).to_be_visible(timeout=45000)
+        expect(page.get_by_text("Browser notifications enabled.",exact=True)).to_be_visible(timeout=100000)
         assert sql(f"select count(*) from web_push_subscriptions where user_id='{uid}'")=="1"
         assert page.evaluate("async()=>{const s=await (await navigator.serviceWorker.ready).pushManager.getSubscription();return !!s&&await s.unsubscribe()}")
         assert page.evaluate("async()=>!(await (await navigator.serviceWorker.ready).pushManager.getSubscription())")
