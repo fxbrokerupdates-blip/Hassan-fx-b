@@ -1677,3 +1677,21 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 .fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-filters:has(.fx-news-advanced:not([open])) .fx-news-advanced{grid-column:span 2}
 .fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-filters:has(.fx-news-advanced:not([open]))>div:last-child{grid-column:span 1}
 }
+
+/* Narrow desktop news layout: allow intrinsic grid and headline content to shrink.
+   Keep the exact 1536px reference layout unchanged; do not hide content or overflow. */
+@media(min-width:1024px) and (max-width:1279px){
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-workspace{grid-template-columns:minmax(0,1fr);gap:12px}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-workspace>*{min-width:0;max-width:100%}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-rail{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-feed{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-filters>*,
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-filters .input,
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-filters label,
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-card,
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-rail>*{min-width:0;max-width:100%}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-card :is(h2,h3,p),.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-v2-panel-head h2{overflow-wrap:anywhere}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-filters>div:last-child{grid-column:span 2;flex-wrap:wrap}
+.fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-advanced[open]{grid-column:1/-1}
+}
