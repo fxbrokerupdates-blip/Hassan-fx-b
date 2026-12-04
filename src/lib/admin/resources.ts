@@ -161,7 +161,7 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "terms_url", label: "Terms URL", type: "url" }, { name: "source_url", label: "Source URL", type: "url" },
       { name: "starts_at", label: "Starts (UTC)", type: "datetime" }, { name: "ends_at", label: "Ends (UTC)", type: "datetime" },
       { name: "legal_entity", label: "Exact offering legal entity", type: "text", max:250 },
-      { name: "eligible_regions", label: "Eligible jurisdictions and client restrictions", type: "textarea", max:500 },
+      { name: "eligible_regions", label: "Eligible jurisdictions and client restrictions", type: "textarea", max:500, help:"For country filtering, enter only explicitly eligible country names or ISO codes separated by commas or semicolons. Mixed prose or uncertain scope will not match country filters; preserve other client restrictions in the description and official terms." },
       { name: "checked_at", label: "Source checked (UTC)", type: "datetime" },
       { name: "public_listing_permitted", label: "Terms permit public listing", type: "boolean", help:"Do not enable for invitation-only or prohibited public promotions." },
       { name: "is_verified", label: "Verified with broker", type: "boolean" }, { name: "status", label: "Status", type: "select", default: "draft", options: opts("draft", "active", "expired", "archived") },
