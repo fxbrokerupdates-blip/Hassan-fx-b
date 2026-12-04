@@ -6,7 +6,7 @@ Updated 2026-12-04. Completion requires implementation, actual acceptance eviden
 |---|---|---:|---:|---|
 | 1 | Premium Desktop UI | 7 | 7 | Complete |
 | 2 | Broker Directory & Safety | 7 | 5 | In progress |
-| 3 | Live Financial Data | 8 | 5 | In progress |
+| 3 | Live Financial Data | 8 | 6 | In progress |
 | 4 | News & AI Automation | 8 | 5 | In progress |
 | 5 | Trader Workspace | 7 | 6 | In progress |
 | 6 | IB Portal | 5 | 4 | In progress |
@@ -17,7 +17,7 @@ Updated 2026-12-04. Completion requires implementation, actual acceptance eviden
 | 11 | Security & Performance | 6 | 3 | In progress |
 | 12 | Premium Mobile UI | 5 | 5 | Complete |
 | 13 | Final Production Launch | 5 | 0 | Not started in this program |
-| **Total** | | **82** | **59** | **71.95% — 23 remaining** |
+| **Total** | | **82** | **60** | **73.17% — 22 remaining** |
 
 Verified counts reflect independently accepted checkpoints, not the amount of existing functionality. Prior functionality and prior test reports are retained.
 
@@ -804,3 +804,8 @@ Exact 995defe094870b6fa86ace2242fa9e1c328b90c0 [run 47312124787](https://github.
 
 ### 2026-12-04 — 2.6 COMPLETE (regional broker promotions)
 Original functional scope accepted independently. Mandatory run [47318060214](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47318060214) all four jobs PASS, including real admin lifecycle, source/terms/expiry, public desktop/mobile, permissions, and six concurrent duplicate attempts (one insertion). Current run 47340615515 repeated lifecycle and concurrency successfully; its new regional browser step failed a duplicate Search locator, not the database query. Isolated development anonymous-role SQL acceptance passed eligible, ineligible, unknown, multi-country, exact entity, expired, draft, prohibited and ambiguous scope cases. Focused corrected [47343060079](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47343060079) job 145075591126 SUCCESS, lint/typecheck/build and actual desktop/mobile country/entity filtering; candidate cbc68cc77642e9fe2b38814ce7b1f8d042c923cf. All promotion implementation, SQL and admin source blobs are identical to integrated 881c346e96598a34e8c4f8c0520075b3c9c0a419; exact integrated preview dpl_8JiKLWUtFpJ5E2MCHhF3Amur3vzs READY at https://fx-broker-updates-nextjs-test-ojj136fd3.vercel.app (isolated development configuration, nonproduction target). Original scope requires safe functioning and unavailable states, not a minimum public offer inventory. Genuine Tickmill draft remains private; real campaign activation is operational content, not a claimed verification. Regional test syntax correction is in staging pending integration; do not cancel active mandatory run. 2.6 is accepted from the genuine focused evidence and identical deployed implementation. Official 59/82 (71.95%), 23 remaining. 11.1 and 3.5 remain open pending their distinct gates.
+
+
+### 2026-12-04 — 3.5 COMPLETE (genuine embedded TradingView chart)
+
+The nested sandbox originally prevented provider cookie/localStorage access. The official loader stays in an opaque sandbox, and its validated exact cross-origin provider URL is rendered in a separately keyed sandboxed iframe; no provider scripts run in the app origin, no app-origin sandbox bypass or broad CSP relaxation. Actual integrated Chromium [run 47343953920](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47343953920), job 145078655056 SUCCESS, [artifact 15847136456](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47343953920/artifacts/15847136456) downloaded and inspected: ten genuine painted charts at 1440 and 390 px, EUR/USD daily, gold hourly, BTC four-hour, crude oil daily, and S&P 500 CFD weekly. Actual selected symbol/timeframe, attribution, opt-in/hide, viewport width and sandbox checks passed. Earlier visible-canvas-only result was insufficient; visual gate now requires plotted colors and inspected screenshots. Restricted SPX/NDX index selections replaced by explicitly labeled OANDA index CFDs; tested S&P 500 CFD, no separate NAS100 claim. Standalone actual painted chart [run 47343953899](https://github.com/fxbrokerupdates-blip/Hassan-fx-b/actions/runs/47343953899) SUCCESS. Chart runtime and acceptance revision 34fd8abfee8cda3adbf3e3fc2370cad78854774e, exact stage preview dpl_3B1nSrekPhLqkZJy3Yw5R4awk7cv READY; integrated revision 636ad6ad972c73f4a8047d7f577f52ac948718a6 changes only member test diagnostics beyond that revision, exact preview dpl_HdvhyEKWknGJjxEtyED7e6SkHKvf READY at https://fx-broker-updates-nextjs-test-fi67pj5zv.vercel.app, nonproduction target. Display-only; no extracted financial data or automated signals. Cookie notice overlays a lower chart area in screenshots, dismissible using existing consent control; no UI redesign. 3.5 accepted independently; official 60/82 (73.17%), 22 remaining. 11.1 awaiting complete mandatory run 47344255219; previous API test failed without assertion label, now labeled without changing security checks. No production migration or merge.
