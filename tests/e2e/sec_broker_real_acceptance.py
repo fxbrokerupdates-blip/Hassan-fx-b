@@ -8,9 +8,21 @@ sql("insert into brokers(slug,name,status,is_sample) values('interactive-brokers
 bid=sql("select id from brokers where slug='interactive-brokers' and lower(trim(name))='interactive brokers' and status='active' and not is_sample")
 assert bid
 sql("update news_sources set enabled=false;update scheduled_jobs set enabled=false")
-sid=sql(f"""insert into news_sources(name,website_url,feed_url,source_type,news_type,broker_id,refresh_minutes,enabled,trusted,auto_publish,collection_permitted,next_run_at)
-values('SEC EDGAR Interactive Brokers Group','https://www.sec.gov/edgar/browse/?CIK=1381197','https://data.sec.gov/submissions/CIK0001381197.json','institution','broker','{bid}',60,true,true,false,true,now()-interval '1 second')
-on conflict(feed_url) do update set broker_id=excluded.broker_id,enabled=true,trusted=true,auto_publish=false,collection_permitted=true,next_run_at=excluded.next_run_at returning id""")
+# The isolated migrations may already seed this source. feed_url has no unique
+# constraint, so ON CONFLICT(feed_url) cannot be used. Reuse exactly one
+# existing row or insert it when absent; refuse ambiguous duplicate fixtures.
+feed_url="https://data.sec.gov/submissions/CIK0001381197.json"
+assert int(sql(f"select count(*) from news_sources where feed_url='{feed_url}'"))<=1, "Ambiguous SEC source fixture"
+sid=sql(f"""with existing as (
+ update news_sources set broker_id='{bid}',enabled=true,trusted=true,auto_publish=false,collection_permitted=true,next_run_at=now()-interval '1 second'
+ where feed_url='{feed_url}' returning id
+), inserted as (
+ insert into news_sources(name,website_url,feed_url,source_type,news_type,broker_id,refresh_minutes,enabled,trusted,auto_publish,collection_permitted,next_run_at)
+ select 'SEC EDGAR Interactive Brokers Group','https://www.sec.gov/edgar/browse/?CIK=1381197','{feed_url}','institution','broker','{bid}',60,true,true,false,true,now()-interval '1 second'
+ where not exists(select 1 from existing) returning id
+)
+select id from existing union all select id from inserted""")
+assert len(sid.splitlines())==1 and sid, "Expected exactly one SEC source fixture"
 def tick():
  sql(f"update news_sources set next_run_at=now()-interval '1 second',locked_until=null where id='{sid}';update scheduled_jobs set enabled=true,next_run_at=now()-interval '1 second',locked_until=null where key='news_refresh'")
  req=Request("http://localhost:3100/api/cron/run",headers={"Authorization":"Bearer "+os.environ["CRON_SECRET"]})
