@@ -68,7 +68,7 @@ jobs:
         run: |
           source .stack/app.env
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
-          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/web_push_real_acceptance.py
+          xvfb-run -a "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/web_push_real_acceptance.py
       - name: Remove ephemeral VAPID configuration
         if: always()
         run: rm -f "$RUNNER_TEMP/push.env"

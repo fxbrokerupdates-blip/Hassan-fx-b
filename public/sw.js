@@ -7,7 +7,8 @@ const CACHE_VERSION = "fxbu-v3";
 const STATIC = ["/offline.html", "/images/logo.png", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE_VERSION).then((c) => c.addAll(STATIC)).then(() => self.skipWaiting()));
+  // Offline asset failure must not prevent activation of push and network navigation.
+  e.waitUntil(caches.open(CACHE_VERSION).then((c) => Promise.allSettled(STATIC.map(path=>c.add(path)))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("fxbu-") && k !== CACHE_VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

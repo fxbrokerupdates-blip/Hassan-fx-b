@@ -1,5 +1,5 @@
 """Actual isolated browser subscription and provider delivery; no synthetic push event."""
-import os,subprocess,json,time
+import os,subprocess,json,time,tempfile
 from urllib.request import Request,urlopen
 from playwright.sync_api import sync_playwright,expect
 assert os.environ.get("FX_ISOLATED_STACK")=="1" and os.environ.get("NEXT_PUBLIC_SUPABASE_URL")=="http://localhost:54321"
@@ -11,8 +11,9 @@ assert uid
 title="Isolated browser push receipt fixture"
 nid=None
 with sync_playwright() as p:
-    browser=p.chromium.launch(channel="chrome",ignore_default_args=["--disable-background-networking"])
-    ctx=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"],permissions=["notifications"])
+    profile=tempfile.TemporaryDirectory(prefix="fx-push-profile-")
+    ctx=p.chromium.launch_persistent_context(profile.name,channel="chrome",headless=False,ignore_default_args=["--disable-background-networking"],permissions=["notifications"])
+    with open(os.environ["FX_DESKTOP_MEMBER_STATE"]) as state:ctx.add_cookies(json.load(state)["cookies"])
     page=ctx.new_page()
     try:
         page.goto(BASE+"/dashboard/settings")
@@ -22,7 +23,11 @@ with sync_playwright() as p:
         assert info["available"],"Push service preflight failed: "+str(info.get("reason"))
         expect(button).to_be_enabled(timeout=15000)
         button.click()
-        expect(page.get_by_text("Browser notifications enabled.",exact=True)).to_be_visible(timeout=45000)
+        try:expect(page.get_by_text("Browser notifications enabled.",exact=True)).to_be_visible(timeout=45000)
+        except AssertionError:
+            print("PUSH_RESULT",page.locator("div").filter(has=page.get_by_role("heading",name="Browser notification devices",exact=True)).filter(has=button).last.get_by_role("status").all_inner_texts(),flush=True)
+            print("WORKER_STATE",page.evaluate("""async()=>({permission:Notification.permission,workers:(await navigator.serviceWorker.getRegistrations()).map(r=>({active:r.active?.state??null,installing:r.installing?.state??null,waiting:r.waiting?.state??null})),controlled:!!navigator.serviceWorker.controller})"""),flush=True)
+            raise
         assert sql(f"select count(*) from web_push_subscriptions where user_id='{uid}'")=="1"
         print("PASS actual browser PushManager subscription and private persistence",flush=True)
         sql(f"update notification_preferences set trading=true where user_id='{uid}';update scheduled_jobs set enabled=false where key<>'notifications_dispatch';update scheduled_jobs set enabled=true,next_run_at=now()-interval '1 second',locked_until=null where key='notifications_dispatch'")
@@ -43,4 +48,5 @@ with sync_playwright() as p:
     finally:
         if nid:sql(f"delete from notifications where id='{nid}' and title='{title}'")
         sql(f"select unregister_web_push('{uid}',null,true)")
-        browser.close()
+        ctx.close()
+        profile.cleanup()

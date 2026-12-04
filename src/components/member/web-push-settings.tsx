@@ -4,7 +4,8 @@ import {useRouter} from "next/navigation";
 type Config={available:boolean;publicKey?:string|null;count:number};
 const supported=()=>typeof window!=="undefined"&&window.isSecureContext&&"Notification" in window&&"serviceWorker" in navigator&&"PushManager" in window;
 async function getConfig():Promise<Config>{const res=await fetch("/api/push",{cache:"no-store"});if(!res.ok)throw Error("Unavailable");return res.json();}
-async function post(body:object){const res=await fetch("/api/push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!res.ok)throw Error("Could not save browser push settings.");}
+async function post(body:object){const res=await fetch("/api/push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!res.ok)throw Error("Browser push settings could not be saved (HTTP "+res.status+").");}
+function deadline<T>(work:Promise<T>,ms:number,label:string):Promise<T>{return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error(label)),ms);work.then(v=>{clearTimeout(timer);resolve(v);},e=>{clearTimeout(timer);reject(e);});});}
 function decode(key:string){const padded=(key+"=".repeat((4-key.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/");return Uint8Array.from(atob(padded),c=>c.charCodeAt(0));}
 export function WebPushSettings(){
  const router=useRouter();const [config,setConfig]=useState<Config|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[browserSupported,setBrowserSupported]=useState(false);
@@ -15,11 +16,11 @@ export function WebPushSettings(){
    if(mode==="register"){
     if(!config?.available||!config.publicKey||!supported())throw Error("Browser push is unavailable.");
     if(await Notification.requestPermission()!=="granted")throw Error("Browser permission was not granted.");
-    await navigator.serviceWorker.register("/sw.js",{scope:"/"});
-    const reg=await navigator.serviceWorker.ready;
+    await deadline(navigator.serviceWorker.register("/sw.js",{scope:"/"}),10000,"Service worker registration timed out.");
+    const reg=await deadline(navigator.serviceWorker.ready,15000,"Service worker activation timed out.");
     let sub=await reg.pushManager.getSubscription();
     const created=!sub;
-    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decode(config.publicKey)});
+    if(!sub){try{sub=await deadline(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decode(config.publicKey)}),25000,"Push service subscription timed out.");}catch(e){if(e instanceof DOMException)throw Error("Browser push subscription failed ("+e.name+"). Check browser push service connectivity and permission.");throw e;}}
     const value=sub.toJSON();
     try{await post({action:"register",endpoint:value.endpoint,p256dh:value.keys?.p256dh,auth:value.keys?.auth});}catch(e){if(created)await sub.unsubscribe().catch(()=>false);throw e;}
     setMessage("Browser notifications enabled.");
