@@ -1,0 +1,252 @@
+[
+  {
+    "path": "public/images/premium-v2/raster/home-globe.webp",
+    "width": 422,
+    "height": 224,
+    "bytes": 22080,
+    "git_blob_sha": "6fbefa8a1ebfa7d5aedb8b97c6a1fee1ec6d93ab",
+    "source": "image(20261203-180518).png",
+    "usage": "Homepage hero",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/broker-globe.webp",
+    "width": 570,
+    "height": 201,
+    "bytes": 25626,
+    "git_blob_sha": "e1c04e2e51040789e4ab5587691c92d293631d0e",
+    "source": "image(20261203-180534).png",
+    "usage": "Broker directory hero",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/markets-globe.webp",
+    "width": 606,
+    "height": 191,
+    "bytes": 23202,
+    "git_blob_sha": "2c01f24bd01cbd912eee70876707087a3d76eec9",
+    "source": "image(20261203-180541).png",
+    "usage": "Markets hero",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/news-screen.webp",
+    "width": 567,
+    "height": 183,
+    "bytes": 27650,
+    "git_blob_sha": "86d65031d67374273c771cd72603f6a6a114c419",
+    "source": "image(20261203-180543).png",
+    "usage": "News hero",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/calendar.webp",
+    "width": 538,
+    "height": 205,
+    "bytes": 31580,
+    "git_blob_sha": "adcf5efb834e7d9316f8a9ae9dee36f4e974ca1f",
+    "source": "image(20261203-180557).png",
+    "usage": "Calendar hero",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/trading-tools.webp",
+    "width": 645,
+    "height": 210,
+    "bytes": 26978,
+    "git_blob_sha": "3c48c8ac35d80c77165d6e4d1515faff614d504f",
+    "source": "image(20261203-180600).png",
+    "usage": "Trading Tools hero",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/ib-network.webp",
+    "width": 682,
+    "height": 213,
+    "bytes": 39920,
+    "git_blob_sha": "ab4fbeb13158062975fee9152a39d5ab97d7eb5b",
+    "source": "image(20261203-180612).png",
+    "usage": "IB hero and partnership",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/workspace.webp",
+    "width": 716,
+    "height": 171,
+    "bytes": 27264,
+    "git_blob_sha": "27c35fe57d15555f565327f27cf43376e3221a72",
+    "source": "image(20261203-180615).png",
+    "usage": "Workspace hero",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/crown.webp",
+    "width": 181,
+    "height": 138,
+    "bytes": 5586,
+    "git_blob_sha": "afc7c2d6eb5df6298e084b939c3d727442c65927",
+    "source": "image(20261203-180518).png",
+    "usage": "Homepage Dott Plus",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/bull.webp",
+    "width": 364,
+    "height": 153,
+    "bytes": 16956,
+    "git_blob_sha": "cac95294f3c6adf8a181994edd0d014996004f8a",
+    "source": "image(20261203-180600).png",
+    "usage": "Trading Tools banner",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/growth-bars.webp",
+    "width": 167,
+    "height": 170,
+    "bytes": 4718,
+    "git_blob_sha": "beec985f325733ca72063e3148825a533f55a0d8",
+    "source": "image(20261203-180612).png",
+    "usage": "IB program highlights",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/icon-lot-size.webp",
+    "width": 100,
+    "height": 76,
+    "bytes": 2642,
+    "git_blob_sha": "4060b06e9de03d2bf6bff0ce495076cbba85ac5c",
+    "source": "image(20261203-180600).png",
+    "usage": "Lot size calculator",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/icon-pip.webp",
+    "width": 100,
+    "height": 76,
+    "bytes": 1740,
+    "git_blob_sha": "442bf3464f812cf5ffa02a86946fea312ed1c26d",
+    "source": "image(20261203-180600).png",
+    "usage": "Pip calculator",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/icon-profit.webp",
+    "width": 100,
+    "height": 76,
+    "bytes": 3094,
+    "git_blob_sha": "8c9a3e78abfe2913b33eb5206eb111b704d21c67",
+    "source": "image(20261203-180600).png",
+    "usage": "Profit calculator and workspace",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/icon-margin.webp",
+    "width": 100,
+    "height": 76,
+    "bytes": 2074,
+    "git_blob_sha": "78363a7e85a431e257885e565efa4b327af87c95",
+    "source": "image(20261203-180600).png",
+    "usage": "Margin calculator",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/icon-risk.webp",
+    "width": 100,
+    "height": 76,
+    "bytes": 2342,
+    "git_blob_sha": "b53fd2d0fa95ca54e7907211065fb807c3c35fec",
+    "source": "image(20261203-180600).png",
+    "usage": "Risk calculator and safety links",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/icon-risk-reward.webp",
+    "width": 100,
+    "height": 74,
+    "bytes": 2722,
+    "git_blob_sha": "f8bdb50cba88acadcfc9d5764402c9a21bef1e5f",
+    "source": "image(20261203-180600).png",
+    "usage": "Risk/reward calculator",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/icon-sessions.webp",
+    "width": 100,
+    "height": 74,
+    "bytes": 3136,
+    "git_blob_sha": "70064d46e7b4c2ae792608a2b5bf2a067f3a3bff",
+    "source": "image(20261203-180600).png",
+    "usage": "Market sessions",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/icon-currency-converter.webp",
+    "width": 100,
+    "height": 74,
+    "bytes": 2906,
+    "git_blob_sha": "10cf739ffd0eaf887eb11b414356f7fea1c46827",
+    "source": "image(20261203-180600).png",
+    "usage": "Asset available for future supported converter, not a fake feature",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/icon-ai-assistant.webp",
+    "width": 100,
+    "height": 74,
+    "bytes": 2660,
+    "git_blob_sha": "fd18899c1c18ac04f23cbbe9dcea76ef0770b21b",
+    "source": "image(20261203-180600).png",
+    "usage": "Existing AI creator studio when enabled",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/icon-position-size.webp",
+    "width": 100,
+    "height": 74,
+    "bytes": 1922,
+    "git_blob_sha": "c94e558cf0be4a992dbd9d788799de1a68438735",
+    "source": "image(20261203-180600).png",
+    "usage": "Position size planner",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/session-sydney.webp",
+    "width": 90,
+    "height": 45,
+    "bytes": 1304,
+    "git_blob_sha": "c0bc4bca92a5feac4af995eeff2fd8050bf64a37",
+    "source": "image(20261203-180600).png",
+    "usage": "Sydney session",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/session-tokyo.webp",
+    "width": 90,
+    "height": 45,
+    "bytes": 1192,
+    "git_blob_sha": "32b206a6b33d72020309560393ddb748ce1bc71a",
+    "source": "image(20261203-180600).png",
+    "usage": "Tokyo session",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/session-london.webp",
+    "width": 90,
+    "height": 45,
+    "bytes": 904,
+    "git_blob_sha": "cc999ed59ac7d1e9778d1f5ed1a8c5b3b4f24430",
+    "source": "image(20261203-180600).png",
+    "usage": "London session",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  },
+  {
+    "path": "public/images/premium-v2/raster/session-new-york.webp",
+    "width": 90,
+    "height": 45,
+    "bytes": 1096,
+    "git_blob_sha": "47b87c403749bcc7301769e1e9ec59393212c6e4",
+    "source": "image(20261203-180600).png",
+    "usage": "New York session",
+    "provenance": "Owner-supplied authoritative design image. Isolated decorative crop only, feathered edge and WebP encoding. No entire screenshot or functional controls. No external download, paid asset, or independent licensing claim."
+  }
+]
