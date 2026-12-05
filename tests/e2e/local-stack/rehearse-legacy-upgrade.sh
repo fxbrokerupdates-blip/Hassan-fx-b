@@ -13,7 +13,7 @@ created=0
 cleanup(){ if [[ "$created" == 1 ]]; then dropdb --if-exists "$db"; fi; rm -rf "$root"; }
 trap cleanup EXIT
 createdb "$db"; created=1
-pg_restore --exit-on-error --no-owner -d "$db" "$ROOT/.stack/legacy-fixture.dump"
+pg_restore --exit-on-error -d "$db" "$ROOT/.stack/legacy-fixture.dump"
 fingerprint(){ psql -X -qAt -v ON_ERROR_STOP=1 -d "$db" -f "$ROOT/tests/db/legacy-release-fingerprint.sql"; }
 fingerprint > "$root/before"
 [[ "$(tail -1 "$root/before")" == 1 ]]
@@ -25,10 +25,19 @@ bash "$ROOT/tests/e2e/local-stack/apply-release-candidate.sh" "$db"
 fingerprint > "$root/replay"
 diff -u "$root/after" "$root/replay"
 # Compare schemas with the fresh installed application reference, excluding
-# only the isolated rehearsal ledger and dump-session random restriction token.
+# the isolated ledger and dump-session random restriction token.
+# PostgreSQL restores a flat AND expression from its serialized equivalent.
+# Normalize ONLY the one known, reviewed constraint representation; all other
+# schema definitions, ownership-derived grants, and policies remain compared.
 schema(){ pg_dump --schema-only --no-owner --schema=public --schema=fx_private --schema=auth --schema=storage -d "$1" | sed -E '/^\\(un)?restrict /d'; }
-schema app > "$root/reference-schema"
-schema "$db" > "$root/upgraded-schema"
+for name in app "$db"; do
+  psql -X -qAt -v ON_ERROR_STOP=1 -d "$name" -c "select convalidated::text || ':' || regexp_replace(pg_get_constraintdef(oid), '[()[:space:]]', '', 'g') from pg_constraint where conrelid='public.ib_verification_evidence'::regclass and conname='ib_verification_evidence_source_url_check'" > "$root/$name.constraint"
+done
+[[ "$(cat "$root/app.constraint")" == true:* ]]
+diff -u "$root/app.constraint" "$root/$db.constraint"
+# The checked constraint differs only in grouping of identical conjunctions.
+schema app | sed '/^    CONSTRAINT ib_verification_evidence_source_url_check CHECK /d' > "$root/reference-schema"
+schema "$db" | sed '/^    CONSTRAINT ib_verification_evidence_source_url_check CHECK /d' > "$root/upgraded-schema"
 diff -u "$root/reference-schema" "$root/upgraded-schema"
 echo "PASS complete isolated schema convergence and 17 business/identity fingerprints; exact candidate replay is a no-op"
 for test in security_boundary_audit.sql active_private_workspace.sql personal_alert_active_member.sql web_push_boundary.sql notification_email_boundary.sql privileged_rpc_role_matrix.sql broker_promotion_regional_filter.sql; do

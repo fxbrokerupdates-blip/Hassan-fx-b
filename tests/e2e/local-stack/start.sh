@@ -85,7 +85,7 @@ if [ "${FX_REHEARSE_LEGACY:-0}" = 1 ]; then
   test "${FX_ISOLATED_STACK:-0}" = 1
   umask 077
   $P -d app -f "$ROOT/tests/db/legacy-release-fixtures.sql" >/dev/null
-  pg_dump -h localhost -p 55433 -U postgres --format=custom --no-owner -d app > "$S/legacy-fixture.dump"
+  pg_dump -h localhost -p 55433 -U postgres --format=custom -d app > "$S/legacy-fixture.dump"
   # Keep legacy synthetic identities confined to the private snapshot. The
   # ordinary acceptance DB and public synthetic backup must remain account-free.
   $P -d app -c "delete from auth.users where id in ('10000000-0000-4000-8000-000000000201','10000000-0000-4000-8000-000000000202'); delete from public.ib_programs where id='10000000-0000-4000-8000-000000000206'; delete from public.news_articles where id='10000000-0000-4000-8000-000000000205'; delete from public.brokers where id='10000000-0000-4000-8000-000000000203';" >/dev/null
