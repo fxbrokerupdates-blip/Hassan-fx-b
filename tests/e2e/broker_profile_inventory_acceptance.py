@@ -29,6 +29,18 @@ for _ in range(2):
   evidence=json.loads(sql("select coalesce(jsonb_agg(jsonb_build_array(r.legal_entity,r.status,r.verification_url,r.verified_at)),'[]'::jsonb)::text from public.broker_regulations r join public.brokers b on b.id=r.broker_id where b.slug="+lit(slug)+" and not b.is_sample and r.regulator='CySEC' and r.license_number="+lit(licence)))
   assert evidence==[[entity,"unverified","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/"+entry+"/",None]],("regulator import parity/idempotence",slug,evidence)
 print("PASS four exact regulator imports, preserved unverified status, replay idempotence")
+
+# Replay actual reviewed update against exact existing rows, not newly asserted generic licenses.
+for slug,reg,entity,lic,jur,url in [
+ ("ig","DFSA","IG Limited","F001780","Dubai (DIFC), UAE","https://www.dfsa.ae/public-register/firms/ig-limited"),
+ ("squaredfinancial","CySEC","Squared Financial (CY) Ltd","329/17","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/")]:
+ sql("insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url) select id,"+",".join(map(lit,[reg,entity,lic,jur,"unverified",url]))+" from brokers where slug="+lit(slug)+" and not exists(select 1 from broker_regulations where broker_id=brokers.id and regulator="+lit(reg)+" and license_number="+lit(lic)+")")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-current-review-2026-12-05.sql")],check=True)
+ assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug='ig' and r.license_number='F001780' and r.status='verified' and r.verified_at='2026-12-05T03:25:12.934529Z'")=="1"
+ assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug='squaredfinancial' and r.license_number='329/17' and r.status='unverified' and r.verified_at is null")=="1"
+print("PASS reviewed IG exact-entity status update and Squared Financial restriction preservation on replay")
+
 out=Path(os.environ["FX_DESKTOP_ARTIFACTS"])/"broker-profiles"
 out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
@@ -56,6 +68,14 @@ with sync_playwright() as p:
   assert sorted(rendered)==sorted(expected),("profile evidence rendering mismatch",r["slug"])
   assert json.loads(sql("select profile_facts::text from brokers where slug="+lit(r["slug"])))==r["research"]["facts"]
   assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),r["slug"]
+ page.goto("http://localhost:3100/brokers/ig")
+ expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
+ expect(page.locator("#broker-regulation").get_by_role("link",name="Official authorised-firm listing")).to_have_attribute("href","https://www.dfsa.ae/public-register/firms?keywords=IG+Limited")
+ page.goto("http://localhost:3100/broker-regulation?q=F001780")
+ expect(page.get_by_role("row").filter(has_text="F001780")).to_contain_text("Authorised Firms listing matched")
+ page.goto("http://localhost:3100/brokers/squaredfinancial")
+ expect(page.locator("#broker-regulation").get_by_text("Under examination for voluntary renunciation",exact=False)).to_be_visible()
+ expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()
  for w in (390,430,1024,1280,1366,1440,1920):
   page.set_viewport_size({"width":w,"height":900})
   for slug in ("ic-markets","key-to-trading","squaredfinancial"):

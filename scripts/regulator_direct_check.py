@@ -156,9 +156,13 @@ def dfsa_check(row):
     identity = dfsa_identity(t, entity, licence)
     listed = dfsa_listed(u, entity, licence)
     scope = dfsa_scope(t) if identity else ""
+    # Bounded diagnostic: only the exact matching public firm row, never a whole register.
+    pattern = r"\bName\s*:\s*"+re.escape(entity)+r"\s+Reference number\s*:\s*"+re.escape(licence)+r"\s+Firm [Tt]ype\s*:\s*([^:]{1,100})"
+    row_match = re.search(pattern,u,re.I)
+    list_context = row_match.group(0)[:len(entity)+180] if row_match else ""
     return {"slug": slug, "regulator": "DFSA", "entity": entity, "licence": licence,
             "observations": observations, "identityMatched": identity, "activeListMatched": listed,
-            "scope": scope, "approvedDomains": "Not displayed on reviewed firm register",
+            "scope": scope, "listContext": list_context, "approvedDomains": "Not displayed on reviewed firm register",
             "result": "current_observation_review_required" if d["fresh"] and a["fresh"] and identity and listed and scope else "unresolved"}
 
 def fma_check():
