@@ -139,8 +139,117 @@ const cysecReviews=[
   }
 ];
 
+const groupReviews=[
+  {
+    "slug": "anzo-capital",
+    "regulator": "CMA",
+    "entity": "ANZO CAPITAL LIMITED",
+    "licence": "219",
+    "jurisdiction": "Kenya",
+    "url": "https://licensees.cma.or.ke/licenses/5/?q=219",
+    "status": "verified",
+    "checked": "2026-12-05T04:19:51.303412+00:00",
+    "summary": "Exact current licensed-category and licence search matched. Non-dealing online foreign exchange broker category; no dealing authority inferred. Regulator-listed website: https://www.anzocapital.com/en",
+    "source": "https://licensees.cma.or.ke/licenses/5/",
+    "label": "Official licensed category listing"
+  },
+  {
+    "slug": "fxpesa",
+    "regulator": "CMA",
+    "entity": "EGM Securities Limited",
+    "licence": "107",
+    "jurisdiction": "Kenya",
+    "url": "https://licensees.cma.or.ke/licenses/5/?q=107",
+    "status": "verified",
+    "checked": "2026-12-05T04:19:52.866954+00:00",
+    "summary": "Exact current licensed-category and licence search matched. Non-dealing online foreign exchange broker category; no dealing authority inferred. Regulator-listed website: https://www.fxpesa.com/",
+    "source": "https://licensees.cma.or.ke/licenses/5/",
+    "label": "Official licensed category listing"
+  },
+  {
+    "slug": "windsor-brokers",
+    "regulator": "CMA",
+    "entity": "Windsor Markets Kenya Limited",
+    "licence": "156",
+    "jurisdiction": "Kenya",
+    "url": "https://licensees.cma.or.ke/licenses/5/?q=156",
+    "status": "verified",
+    "checked": "2026-12-05T04:19:54.440815+00:00",
+    "summary": "Exact current licensed-category and licence search matched. Non-dealing online foreign exchange broker category; no dealing authority inferred. Regulator-listed website: https://en.windsorbrokers.com/contact/",
+    "source": "https://licensees.cma.or.ke/licenses/5/",
+    "label": "Official licensed category listing"
+  },
+  {
+    "slug": "multibank-group",
+    "regulator": "DFSA",
+    "entity": "MEX Australia PTY Ltd",
+    "licence": "F004403",
+    "jurisdiction": "Dubai (DIFC), UAE",
+    "url": "https://www.dfsa.ae/alerts/clarification-regulatory-status-mex-australia-pty-ltd",
+    "status": "unverified",
+    "checked": null,
+    "summary": "The DFSA's 8 November 2022 notice records voluntary withdrawal of the MEX Australia PTY Ltd licence. On 5 December 2026 the exact official firm search still listed F004403 as withdrawn. Not an active authorization; does not determine the status of other group entities.",
+    "source": "https://www.dfsa.ae/public-register/firms?keywords=MEX+Australia",
+    "label": "Official withdrawn firm listing"
+  },
+  {
+    "slug": "interactive-brokers",
+    "regulator": "MAS",
+    "entity": "Interactive Brokers Singapore Pte. Ltd.",
+    "licence": null,
+    "jurisdiction": "Singapore",
+    "url": "https://eservices.mas.gov.sg/fid/institution/detail/230005-INTERACTIVE-BROKERS-SINGAPORE-PTE-LTD",
+    "status": "unverified",
+    "checked": null,
+    "summary": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in securities, collective investment schemes, exchange-traded and OTC derivatives, leveraged spot FX; product financing and custody. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+    "source": "https://eservices.mas.gov.sg/fid/institution/detail/230005-INTERACTIVE-BROKERS-SINGAPORE-PTE-LTD",
+    "label": "Official MAS directory"
+  },
+  {
+    "slug": "oanda",
+    "regulator": "MAS",
+    "entity": "OANDA Asia Pacific Pte. Ltd.",
+    "licence": null,
+    "jurisdiction": "Singapore",
+    "url": "https://eservices.mas.gov.sg/fid/institution/detail/1792-OANDA-Asia-Pacific-Pte-Ltd",
+    "status": "unverified",
+    "checked": null,
+    "summary": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in OTC derivatives; exempt financial adviser for OTC derivatives advice and research. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+    "source": "https://eservices.mas.gov.sg/fid/institution/detail/1792-OANDA-Asia-Pacific-Pte-Ltd",
+    "label": "Official MAS directory"
+  },
+  {
+    "slug": "phillip-nova",
+    "regulator": "MAS",
+    "entity": "Phillip Nova Pte. Ltd.",
+    "licence": null,
+    "jurisdiction": "Singapore",
+    "url": "https://eservices.mas.gov.sg/fid/institution/detail/387-PHILLIP-NOVA-PTE-LTD",
+    "status": "unverified",
+    "checked": null,
+    "summary": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in securities, collective investment schemes, exchange-traded and OTC derivatives, leveraged spot FX; product financing, custody and specified exempt advisory activities. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+    "source": "https://eservices.mas.gov.sg/fid/institution/detail/387-PHILLIP-NOVA-PTE-LTD",
+    "label": "Official MAS directory"
+  },
+  {
+    "slug": "saxo",
+    "regulator": "MAS",
+    "entity": "Saxo Capital Markets Pte. Ltd.",
+    "licence": null,
+    "jurisdiction": "Singapore",
+    "url": "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD",
+    "status": "unverified",
+    "checked": null,
+    "summary": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in securities, collective investment schemes, exchange-traded and OTC derivatives, leveraged spot FX; product financing, custody and specified exempt research activities. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+    "source": "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD",
+    "label": "Official MAS directory"
+  }
+];
+
 export function directRegisterNote(slug:string,r:LicenseEvidence,now=Date.now()){
   const date="2026-12-05";
+  const group=groupReviews.find(x=>x.slug===slug && x.regulator===r.regulator && x.entity===r.legal_entity && x.licence===r.license_number && x.jurisdiction===r.jurisdiction && x.url===r.verification_url && x.status===r.status && (x.checked===null?r.verified_at===null:Date.parse(x.checked)===Date.parse(r.verified_at??"")));
+  if(group && (group.status==="unverified"||hasRecordedLicenseCheck(r,now)))return {date,summary:group.summary,source:group.source,label:group.label};
   const cy=cysecReviews.find(x=>x.slug===slug && x.entity===r.legal_entity && x.licence===r.license_number && x.url===r.verification_url && Date.parse(x.checked)===Date.parse(r.verified_at??""));
   if(cy && r.regulator==="CySEC" && r.jurisdiction==="Cyprus" && hasRecordedLicenseCheck(r,now))return {date,summary:cy.summary,source:"https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",label:"Official approved-domain list"};
   const checkedAt=Date.parse("2026-12-05T03:25:12.934529Z");

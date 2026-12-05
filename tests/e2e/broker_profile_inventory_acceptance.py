@@ -81,6 +81,12 @@ for _ in range(2):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-cysec-reviewed-2026-12-05.sql")],check=True)
  assert sql("select count(*) from broker_regulations where regulator='CySEC' and status='verified'")=="17"
 print("PASS 17 reviewed CySEC exact status updates, replay and renunciation guard")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-small-groups-reviewed-2026-12-05.sql")],check=True)
+ assert sql("select count(*) from broker_regulations where regulator='CMA' and status='verified'")=="4"
+ assert sql("select count(*) from broker_regulations where regulator='MAS' and status='unverified' and license_number is null and verified_at is null")=="4"
+ assert sql("select count(*) from broker_regulations where regulator='DFSA' and license_number='F004403' and status='unverified' and verified_at is null")=="1"
+print("PASS small regulator group exact replay; missing licence and withdrawal cannot receive active badge")
 sql("""do $test$ begin begin
  insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url)
  select broker_id,upper(regulator)||' ',legal_entity,lower(license_number)||' ',jurisdiction,'unverified',verification_url from broker_regulations where regulator='DFSA' and license_number='F001780';
@@ -144,6 +150,16 @@ with sync_playwright() as p:
   expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
   page.goto("http://localhost:3100/broker-regulation?q="+lic)
   expect(page.get_by_role("row").filter(has_text=lic).filter(has_text="Licensed-list entry matched")).to_be_visible()
+ for slug in ["anzo-capital","fxpesa","windsor-brokers"]:
+  page.goto("http://localhost:3100/brokers/"+slug)
+  expect(page.locator("#broker-regulation").get_by_text("Exact current licensed-category",exact=False)).to_be_visible()
+  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
+ for slug in ["interactive-brokers","oanda","phillip-nova","saxo"]:
+  page.goto("http://localhost:3100/brokers/"+slug)
+  expect(page.locator("#broker-regulation").get_by_text("numbered-licence verification badge withheld",exact=False)).to_be_visible()
+  expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()
+ page.goto("http://localhost:3100/brokers/multibank-group")
+ expect(page.locator("#broker-regulation").get_by_text("voluntary withdrawal",exact=False)).to_be_visible()
  page.goto("http://localhost:3100/brokers/squaredfinancial")
  expect(page.locator("#broker-regulation").get_by_text("Under examination for voluntary renunciation",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()

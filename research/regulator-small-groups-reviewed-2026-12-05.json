@@ -1,0 +1,294 @@
+{
+  "run": 47478033818,
+  "reviewed": [
+    {
+      "slug": "anzo-capital",
+      "regulator": "CMA",
+      "entity": "ANZO CAPITAL LIMITED",
+      "licence": "219",
+      "jurisdiction": "Kenya",
+      "url": "https://licensees.cma.or.ke/licenses/5/?q=219",
+      "checked": "2026-12-05T04:19:51.303412+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Exact current licensed-category and licence search matched. Non-dealing online foreign exchange broker category; no dealing authority inferred. Regulator-listed website: https://www.anzocapital.com/en",
+      "source": "https://licensees.cma.or.ke/licenses/5/",
+      "label": "Official licensed category listing",
+      "evidence": [
+        {
+          "url": "https://licensees.cma.or.ke/licenses/5/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:49.721304+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:49 GMT",
+          "age": null,
+          "sha256": "09060b07492f4bf1d07a895802797bd68934c336707e2aef571f8976141ff07f",
+          "fresh": true,
+          "pageTitle": "Capital Markets authority"
+        },
+        {
+          "url": "https://licensees.cma.or.ke/licenses/5/?q=219",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:51.303412+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:51 GMT",
+          "age": null,
+          "sha256": "9ae790a295d1805113e253fa9d5028925a249dde7027f1bb8b090d17985106b3",
+          "fresh": true,
+          "pageTitle": "Capital Markets authority"
+        }
+      ]
+    },
+    {
+      "slug": "fxpesa",
+      "regulator": "CMA",
+      "entity": "EGM Securities Limited",
+      "licence": "107",
+      "jurisdiction": "Kenya",
+      "url": "https://licensees.cma.or.ke/licenses/5/?q=107",
+      "checked": "2026-12-05T04:19:52.866954+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Exact current licensed-category and licence search matched. Non-dealing online foreign exchange broker category; no dealing authority inferred. Regulator-listed website: https://www.fxpesa.com/",
+      "source": "https://licensees.cma.or.ke/licenses/5/",
+      "label": "Official licensed category listing",
+      "evidence": [
+        {
+          "url": "https://licensees.cma.or.ke/licenses/5/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:49.721304+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:49 GMT",
+          "age": null,
+          "sha256": "09060b07492f4bf1d07a895802797bd68934c336707e2aef571f8976141ff07f",
+          "fresh": true,
+          "pageTitle": "Capital Markets authority"
+        },
+        {
+          "url": "https://licensees.cma.or.ke/licenses/5/?q=107",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:52.866954+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:52 GMT",
+          "age": null,
+          "sha256": "a10ef52c99c6c0a3f483abeeb1f8fe7072f628aafa1e4b415cbebc2b3308bb12",
+          "fresh": true,
+          "pageTitle": "Capital Markets authority"
+        }
+      ]
+    },
+    {
+      "slug": "windsor-brokers",
+      "regulator": "CMA",
+      "entity": "Windsor Markets Kenya Limited",
+      "licence": "156",
+      "jurisdiction": "Kenya",
+      "url": "https://licensees.cma.or.ke/licenses/5/?q=156",
+      "checked": "2026-12-05T04:19:54.440815+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Exact current licensed-category and licence search matched. Non-dealing online foreign exchange broker category; no dealing authority inferred. Regulator-listed website: https://en.windsorbrokers.com/contact/",
+      "source": "https://licensees.cma.or.ke/licenses/5/",
+      "label": "Official licensed category listing",
+      "evidence": [
+        {
+          "url": "https://licensees.cma.or.ke/licenses/5/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:49.721304+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:49 GMT",
+          "age": null,
+          "sha256": "09060b07492f4bf1d07a895802797bd68934c336707e2aef571f8976141ff07f",
+          "fresh": true,
+          "pageTitle": "Capital Markets authority"
+        },
+        {
+          "url": "https://licensees.cma.or.ke/licenses/5/?q=156",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:54.440815+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:54 GMT",
+          "age": null,
+          "sha256": "d67e10f61ddf65e7974293aa2f2dec591e173d61ba26b142b21c6ef536b7b035",
+          "fresh": true,
+          "pageTitle": "Capital Markets authority"
+        }
+      ]
+    },
+    {
+      "slug": "multibank-group",
+      "regulator": "DFSA",
+      "entity": "MEX Australia PTY Ltd",
+      "licence": "F004403",
+      "jurisdiction": "Dubai (DIFC), UAE",
+      "url": "https://www.dfsa.ae/alerts/clarification-regulatory-status-mex-australia-pty-ltd",
+      "checked": null,
+      "status": "unverified",
+      "disposition": "former or withdrawn authorization confirmed",
+      "summary": "The DFSA's 8 November 2022 notice records voluntary withdrawal of the MEX Australia PTY Ltd licence. On 5 December 2026 the exact official firm search still listed F004403 as withdrawn. Not an active authorization; does not determine the status of other group entities.",
+      "source": "https://www.dfsa.ae/public-register/firms?keywords=MEX+Australia",
+      "label": "Official withdrawn firm listing",
+      "evidence": [
+        {
+          "url": "https://www.dfsa.ae/alerts/clarification-regulatory-status-mex-australia-pty-ltd",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:57.482089+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:57 GMT",
+          "age": null,
+          "sha256": "94b1f51f81b1fbed21ebf44b43ffed80d64921e61a36a631563d8951e40ca60a",
+          "fresh": true,
+          "pageTitle": "Clarification of regulatory status of MEX Australia PTY LTD | DFSA"
+        },
+        {
+          "url": "https://www.dfsa.ae/public-register/firms?keywords=MEX+Australia",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:58.771722+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:58 GMT",
+          "age": null,
+          "sha256": "abdae4239cdee171db699dd2bd25793b3ec4f605c84fe8bd0696e897cda727dd",
+          "fresh": true,
+          "pageTitle": "Firms | DFSA | THE INDEPENDENT REGULATOR OF FINANCIAL SERVICES"
+        }
+      ]
+    },
+    {
+      "slug": "interactive-brokers",
+      "regulator": "MAS",
+      "entity": "Interactive Brokers Singapore Pte. Ltd.",
+      "licence": null,
+      "jurisdiction": "Singapore",
+      "url": "https://eservices.mas.gov.sg/fid/institution/detail/230005-INTERACTIVE-BROKERS-SINGAPORE-PTE-LTD",
+      "checked": null,
+      "status": "unverified",
+      "disposition": "current authorization confirmed",
+      "summary": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in securities, collective investment schemes, exchange-traded and OTC derivatives, leveraged spot FX; product financing and custody. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+      "source": "https://eservices.mas.gov.sg/fid/institution/detail/230005-INTERACTIVE-BROKERS-SINGAPORE-PTE-LTD",
+      "label": "Official MAS directory",
+      "evidence": [
+        {
+          "url": "https://eservices.mas.gov.sg/fid/institution/detail/230005-INTERACTIVE-BROKERS-SINGAPORE-PTE-LTD",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:01.305683+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:01 GMT",
+          "age": null,
+          "sha256": "8e433f6704e88b8362ec7c5776f6891bbdbf3ca8b1bc425c1ef34a3f2d8079b0",
+          "fresh": true,
+          "pageTitle": "Financial Institutions Directory"
+        }
+      ],
+      "observedAt": "2026-12-05T04:20:01.305683+00:00",
+      "publicBadgeWithheld": true
+    },
+    {
+      "slug": "oanda",
+      "regulator": "MAS",
+      "entity": "OANDA Asia Pacific Pte. Ltd.",
+      "licence": null,
+      "jurisdiction": "Singapore",
+      "url": "https://eservices.mas.gov.sg/fid/institution/detail/1792-OANDA-Asia-Pacific-Pte-Ltd",
+      "checked": null,
+      "status": "unverified",
+      "disposition": "current authorization confirmed",
+      "summary": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in OTC derivatives; exempt financial adviser for OTC derivatives advice and research. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+      "source": "https://eservices.mas.gov.sg/fid/institution/detail/1792-OANDA-Asia-Pacific-Pte-Ltd",
+      "label": "Official MAS directory",
+      "evidence": [
+        {
+          "url": "https://eservices.mas.gov.sg/fid/institution/detail/1792-OANDA-Asia-Pacific-Pte-Ltd",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:03.090043+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:03 GMT",
+          "age": null,
+          "sha256": "8afa95ee7e4e355cf13b6e1d3906f3598cc131d4ce47ecb745b18937cac0de9c",
+          "fresh": true,
+          "pageTitle": "Financial Institutions Directory"
+        }
+      ],
+      "observedAt": "2026-12-05T04:20:03.090043+00:00",
+      "publicBadgeWithheld": true
+    },
+    {
+      "slug": "phillip-nova",
+      "regulator": "MAS",
+      "entity": "Phillip Nova Pte. Ltd.",
+      "licence": null,
+      "jurisdiction": "Singapore",
+      "url": "https://eservices.mas.gov.sg/fid/institution/detail/387-PHILLIP-NOVA-PTE-LTD",
+      "checked": null,
+      "status": "unverified",
+      "disposition": "current authorization confirmed",
+      "summary": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in securities, collective investment schemes, exchange-traded and OTC derivatives, leveraged spot FX; product financing, custody and specified exempt advisory activities. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+      "source": "https://eservices.mas.gov.sg/fid/institution/detail/387-PHILLIP-NOVA-PTE-LTD",
+      "label": "Official MAS directory",
+      "evidence": [
+        {
+          "url": "https://eservices.mas.gov.sg/fid/institution/detail/387-PHILLIP-NOVA-PTE-LTD",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:04.748514+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:04 GMT",
+          "age": null,
+          "sha256": "0fdc7add41547af65187d176e8b979ced389b4303799fac4e26a38a11dc0a8ab",
+          "fresh": true,
+          "pageTitle": "Financial Institutions Directory"
+        }
+      ],
+      "observedAt": "2026-12-05T04:20:04.748514+00:00",
+      "publicBadgeWithheld": true
+    },
+    {
+      "slug": "saxo",
+      "regulator": "MAS",
+      "entity": "Saxo Capital Markets Pte. Ltd.",
+      "licence": null,
+      "jurisdiction": "Singapore",
+      "url": "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD",
+      "checked": null,
+      "status": "unverified",
+      "disposition": "current authorization confirmed",
+      "summary": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in securities, collective investment schemes, exchange-traded and OTC derivatives, leveraged spot FX; product financing, custody and specified exempt research activities. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+      "source": "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD",
+      "label": "Official MAS directory",
+      "evidence": [
+        {
+          "url": "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:06.439148+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:06 GMT",
+          "age": null,
+          "sha256": "8016f98b0817db0800666d82a8a7014e96bf0784d15157b39de8b33ae6b4da7f",
+          "fresh": true,
+          "pageTitle": "Financial Institutions Directory"
+        }
+      ],
+      "observedAt": "2026-12-05T04:20:06.439148+00:00",
+      "publicBadgeWithheld": true
+    }
+  ],
+  "remaining": [
+    {
+      "group": "FSA-Seychelles",
+      "observation": {
+        "url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:20:10.259730+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:20:07 GMT",
+        "age": null,
+        "sha256": "4dcf64a8ca1702f690182171c185a0048bd042ee5049adc6f0fe74a5b67deb12",
+        "fresh": true,
+        "pageTitle": "Capital Markets"
+      },
+      "entries": [
+        "FBS Trading",
+        "Moneta Markets Ltd",
+        "PU Prime Limited",
+        "Trademax Global Markets"
+      ],
+      "reason": "Exact named entities listed; licence numbers and exact category boundaries not established in captured excerpts. No active licence badge."
+    },
+    {
+      "group": "MFSA",
+      "observation": {
+        "url": "https://www.mfsa.mt/publication/regulatory-action-against-trive-financial-services-europe-limited-the-company/",
+        "retrievedAt": "2026-12-05T04:19:59.233625+00:00",
+        "fresh": false,
+        "error": "HTTPError",
+        "httpStatus": 403
+      },
+      "reason": "Direct notice returned HTTP 403; indexed notice requires current confirmation."
+    }
+  ]
+}
