@@ -143,7 +143,12 @@ with sync_playwright() as p:
   page.goto("http://localhost:3100/brokers/"+slug)
   expect(page.locator("#broker-regulation").get_by_text("Licensed-list entry matched",exact=False)).to_be_visible()
   page.goto("http://localhost:3100/broker-regulation?q="+lic)
-  expect(page.get_by_role("row").filter(has_text=lic).filter(has_text=entity)).to_contain_text("Licensed-list entry matched")
+  # Current database records and cached research are intentionally separate tables.
+  recorded_table=page.get_by_role("table").filter(has=page.get_by_role("columnheader",name="Recorded status",exact=True))
+  expect(recorded_table).to_have_count(1)
+  recorded_row=recorded_table.get_by_role("row").filter(has=page.get_by_role("cell",name=lic,exact=True)).filter(has_text=entity)
+  expect(recorded_row).to_have_count(1)
+  expect(recorded_row).to_contain_text("Licensed-list entry matched")
  page.goto("http://localhost:3100/brokers/ig")
  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_role("link",name="Official authorised-firm listing")).to_have_attribute("href","https://www.dfsa.ae/public-register/firms?keywords=IG+Limited")
