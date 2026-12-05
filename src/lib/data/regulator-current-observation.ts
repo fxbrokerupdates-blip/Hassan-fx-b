@@ -1,7 +1,148 @@
 import {hasRecordedLicenseCheck,type LicenseEvidence} from "./broker-license-rules";
 
+const cysecReviews=[
+  {
+    "slug": "admirals",
+    "entity": "Admirals Europe Ltd",
+    "licence": "201/13",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37716",
+    "checked": "2026-12-05T03:41:04.254799+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.admiralmarkets.com.cy; www.admirals.com. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "colmex-pro",
+    "entity": "Colmex Pro Ltd",
+    "licence": "123/10",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37695/",
+    "checked": "2026-12-05T03:41:03.068515+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.colmex.com; www.colmexpro.com. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "errante",
+    "entity": "Notely Trading Ltd",
+    "licence": "383/20",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86468/",
+    "checked": "2026-12-05T03:41:08.858684+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.errante.eu. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "etoro",
+    "entity": "Etoro (Europe) Ltd",
+    "licence": "109/10",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37683/",
+    "checked": "2026-12-05T03:41:16.431459+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10 Investment advice: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.etoro.com. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "finpros",
+    "entity": "Finquotes Financial (Cyprus) Ltd",
+    "licence": "418/22",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/94428/",
+    "checked": "2026-12-05T03:41:13.000441+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,9 Client order execution: 1,2,9. Approved domains: www.finpros.eu. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "fortrade",
+    "entity": "Fortrade Cyprus Ltd",
+    "licence": "385/20",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86639/",
+    "checked": "2026-12-05T03:41:17.426218+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,9 Client order execution: 1,9 Own-account dealing: 1,9. Approved domains: www.fortrade.com. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "fxglobe",
+    "entity": "FXGLOBE Ltd",
+    "licence": "205/13",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37672/",
+    "checked": "2026-12-05T03:41:19.685816+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.fxglobe.eu. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "fxopen",
+    "entity": "FXOpen EU Ltd",
+    "licence": "194/13",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37576/",
+    "checked": "2026-12-05T03:41:20.611147+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.fxopen.com. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "gbe-brokers",
+    "entity": "GBE Brokers Ltd",
+    "licence": "240/14",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40644/",
+    "checked": "2026-12-05T03:41:22.079717+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.gbebrokers.com. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "go-markets",
+    "entity": "GO Markets Ltd",
+    "licence": "322/17",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/42449/",
+    "checked": "2026-12-05T03:41:25.036209+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.gomarkets.eu; www.gomarkets.com/en-eu. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "iforex",
+    "entity": "ICFD Ltd",
+    "licence": "143/11",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37660/",
+    "checked": "2026-12-05T03:41:30.744676+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,4,5,8,9,10 Client order execution: 1,4,5,8,9,10 Own-account dealing: 1,4,5,8,9,10. Approved domains: www.iforex.eu; https://www.iforex.eu/nl/; https://www.iforex.eu/fr/; https://www.iforex.eu/de/; https://www.iforex.eu/gr/; https://www.iforex.eu/hu/; https://www.iforex.eu/pl/; https://www.iforex.eu/it/; https://www.iforex.eu/es/. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "ingot-brokers",
+    "entity": "Ingot Brokers Europe Ltd",
+    "licence": "462/25",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/101696/",
+    "checked": "2026-12-05T03:41:28.006760+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9 Own-account dealing: 9. Approved domains: ingotbrokers.eu. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "key-to-trading",
+    "entity": "Kleis EU Ltd",
+    "licence": "436/23",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/95736/",
+    "checked": "2026-12-05T03:41:31.800704+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.keytotrading.com. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "lirunex",
+    "entity": "Lirunex Ltd",
+    "licence": "338/17",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/44669/",
+    "checked": "2026-12-05T03:41:40.641166+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,3,9. Approved domains: www.lirunex.eu; www.lxprime.eu. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "naga",
+    "entity": "Naga Markets Europe Ltd",
+    "licence": "204/13",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37704/",
+    "checked": "2026-12-05T03:41:40.354956+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.nagamarkets.com; Naga.com/eu; Naga.com/de; Naga.com/it; Naga.com/es; Naga.com/pl; Naga.com/cz; Naga.com/nl; Naga.com/ro; Naga.com/nt. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "oexn",
+    "entity": "OEXN Limited",
+    "licence": "423/22",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/93856/",
+    "checked": "2026-12-05T03:41:48.547664+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: https://www.oexn.com. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  },
+  {
+    "slug": "xtrend",
+    "entity": "Rynat Trading Ltd",
+    "licence": "303/16",
+    "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80163/",
+    "checked": "2026-12-05T03:41:58.152501+00:00",
+    "summary": "Licensed-list entry matched; no flag on reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.rynattrading.com; www.thextrend.com; www.thextrend.eu; www.xtrend.eu; www.ryninvest.com; www.ryninvest.eu. Scope is limited to the listed activities; confirm eligibility and restrictions directly."
+  }
+];
+
 export function directRegisterNote(slug:string,r:LicenseEvidence,now=Date.now()){
   const date="2026-12-05";
+  const cy=cysecReviews.find(x=>x.slug===slug && x.entity===r.legal_entity && x.licence===r.license_number && x.url===r.verification_url && Date.parse(x.checked)===Date.parse(r.verified_at??""));
+  if(cy && r.regulator==="CySEC" && r.jurisdiction==="Cyprus" && hasRecordedLicenseCheck(r,now))return {date,summary:cy.summary,source:"https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",label:"Official approved-domain list"};
   const checkedAt=Date.parse("2026-12-05T03:25:12.934529Z");
   if(slug==="ig" && r.regulator==="DFSA" && r.legal_entity==="IG Limited" && r.license_number==="F001780" && r.jurisdiction==="Dubai (DIFC), UAE" && r.verification_url==="https://www.dfsa.ae/public-register/firms/ig-limited" && Date.parse(r.verified_at??"")===checkedAt && hasRecordedLicenseCheck(r,now)){
     return {date, summary:"Authorised Firms listing matched. Retail clients and client assets endorsements; arranging deals, dealing as principal and custody within listed instrument categories. Principal dealing restricted to matched principal. Approved domains not displayed on the reviewed register.", source:"https://www.dfsa.ae/public-register/firms?keywords=IG+Limited", label:"Official authorised-firm listing"};

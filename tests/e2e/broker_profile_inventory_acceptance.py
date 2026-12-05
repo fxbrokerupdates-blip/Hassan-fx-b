@@ -32,6 +32,23 @@ print("PASS four exact regulator imports, preserved unverified status, replay id
 
 # Replay actual reviewed update against exact existing rows, not newly asserted generic licenses.
 for slug,reg,entity,lic,jur,url in [
+ ("admirals","CySEC","Admirals Europe Ltd","201/13","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37716"),
+ ("colmex-pro","CySEC","Colmex Pro Ltd","123/10","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37695/"),
+ ("errante","CySEC","Notely Trading Ltd","383/20","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86468/"),
+ ("etoro","CySEC","Etoro (Europe) Ltd","109/10","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37683/"),
+ ("finpros","CySEC","Finquotes Financial (Cyprus) Ltd","418/22","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/94428/"),
+ ("fortrade","CySEC","Fortrade Cyprus Ltd","385/20","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86639/"),
+ ("fxglobe","CySEC","FXGLOBE Ltd","205/13","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37672/"),
+ ("fxopen","CySEC","FXOpen EU Ltd","194/13","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37576/"),
+ ("gbe-brokers","CySEC","GBE Brokers Ltd","240/14","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40644/"),
+ ("go-markets","CySEC","GO Markets Ltd","322/17","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/42449/"),
+ ("iforex","CySEC","ICFD Ltd","143/11","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37660/"),
+ ("ingot-brokers","CySEC","Ingot Brokers Europe Ltd","462/25","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/101696/"),
+ ("key-to-trading","CySEC","Kleis EU Ltd","436/23","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/95736/"),
+ ("lirunex","CySEC","Lirunex Ltd","338/17","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/44669/"),
+ ("naga","CySEC","Naga Markets Europe Ltd","204/13","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37704/"),
+ ("oexn","CySEC","OEXN Limited","423/22","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/93856/"),
+ ("xtrend","CySEC","Rynat Trading Ltd","303/16","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80163/"),
  ("avatrade","CMA","Ava Trade Kenya Limited","262","Kenya","https://licensees.cma.or.ke/licenses/5/?q=262"),
  ("ig","DFSA","IG Limited","F001780","Dubai (DIFC), UAE","https://www.dfsa.ae/public-register/firms/ig-limited"),
  ("squaredfinancial","CySEC","Squared Financial (CY) Ltd","329/17","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/"),
@@ -49,6 +66,10 @@ for _ in range(2):
 for _ in range(2):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-cma-review-2026-12-05.sql")],check=True)
  assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug='avatrade' and r.license_number='262' and r.regulator='CMA' and r.status='verified' and r.verified_at='2026-12-05T03:38:37.751981Z'")=="1"
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-cysec-reviewed-2026-12-05.sql")],check=True)
+ assert sql("select count(*) from broker_regulations where regulator='CySEC' and status='verified'")=="17"
+print("PASS 17 reviewed CySEC exact status updates, replay and renunciation guard")
 sql("""do $test$ begin begin
  insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url)
  select broker_id,upper(regulator)||' ',legal_entity,lower(license_number)||' ',jurisdiction,'unverified',verification_url from broker_regulations where regulator='DFSA' and license_number='F001780';
@@ -97,6 +118,12 @@ with sync_playwright() as p:
  page.goto("http://localhost:3100/brokers/avatrade")
  expect(page.locator("#broker-regulation").get_by_role("link",name="Official licensed category listing")).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
+ for slug,lic in [["admirals","201/13"],["colmex-pro","123/10"],["errante","383/20"],["etoro","109/10"],["finpros","418/22"],["fortrade","385/20"],["fxglobe","205/13"],["fxopen","194/13"],["gbe-brokers","240/14"],["go-markets","322/17"],["iforex","143/11"],["ingot-brokers","462/25"],["key-to-trading","436/23"],["lirunex","338/17"],["naga","204/13"],["oexn","423/22"],["xtrend","303/16"]]:
+  page.goto("http://localhost:3100/brokers/"+slug)
+  expect(page.locator("#broker-regulation").get_by_text("Licensed-list entry matched",exact=False)).to_be_visible()
+  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
+  page.goto("http://localhost:3100/broker-regulation?q="+lic)
+  expect(page.get_by_role("row").filter(has_text=lic).filter(has_text="Licensed-list entry matched")).to_be_visible()
  page.goto("http://localhost:3100/brokers/squaredfinancial")
  expect(page.locator("#broker-regulation").get_by_text("Under examination for voluntary renunciation",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()
