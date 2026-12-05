@@ -98,7 +98,7 @@ export function AnalyticsTracker({ config }: { config: TrackingConfig }) {
     <div role="region" aria-label="Privacy choices"
       className="fx-privacy-choices fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-3xl rounded-xl border border-gold-500/60 bg-navy-900/98 p-4 shadow-2xl sm:flex sm:items-center sm:gap-4">
       <p className="text-sm leading-5 text-white/85">
-        We use first-party analytics on FX Broker Updates only (no ad trackers, no recordings) to improve the site.
+        We use first-party analytics to improve FX Broker Updates (no ad trackers or recordings). Optional Google Analytics requires a separate choice in our privacy policy.
         Choose whether we may remember this browser. <Link href="/privacy" className="text-gold-400 underline">Privacy Policy</Link>
       </p>
       <div className="fx-privacy-actions mt-3 flex shrink-0 gap-2 sm:mt-0">
