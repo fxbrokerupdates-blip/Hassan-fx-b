@@ -246,6 +246,17 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Funding page links Cyprus portal; exact account operator and availability unresolved. Do not generalize to Dubai entity."
+        },
+        {
+          "category": "restriction",
+          "field": "Register scope",
+          "value": "Retail endorsement; arranging investment deals; principal dealing only on matched-principal basis, with listed investment categories.",
+          "source": "https://www.dfsa.ae/public-register/firms/amana-financial-services-dubai-limited",
+          "entity": "Amana Financial Services (Dubai) Limited",
+          "jurisdiction": "Dubai (DIFC), UAE",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Regulator-origin snapshot accessed on review date, potentially cached. Does not establish fresh current authorization, wider group permissions or client-residence eligibility."
         }
       ]
     }
@@ -464,6 +475,17 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Indexed official UK help article; direct page could not be reopened. Recommended amount, not mandatory."
+        },
+        {
+          "category": "restriction",
+          "field": "Register scope",
+          "value": "Non-DIFC company; retail endorsement; arranging investment deals in futures is the listed service. Do not infer direct dealing permissions.",
+          "source": "https://www.dfsa.ae/public-register/firms/axicorp-financial-services-pty-ltd",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Dubai (DIFC), UAE",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Regulator-origin snapshot accessed on review date, potentially cached. Does not establish fresh current authorization, wider group permissions or client-residence eligibility."
         }
       ]
     }
@@ -621,6 +643,17 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Regulator page displays ACTIVE in accessible snapshot; no inference about other BlackBull entities, client eligibility or subsequent changes."
+        },
+        {
+          "category": "restriction",
+          "field": "Recorded licence status",
+          "value": "FMA page dated 31 August 2022 lists derivatives-issuer licence granted 12 August 2020 and status ACTIVE in retrieved snapshot; not a fresh status guarantee.",
+          "source": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
+          "entity": "Black Bull Group Limited",
+          "jurisdiction": "New Zealand",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Regulator-origin snapshot accessed on review date, potentially cached. Does not establish fresh current authorization, wider group permissions or client-residence eligibility."
         }
       ]
     }
@@ -988,6 +1021,17 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Official publisher snapshot; recheck current terms, residence eligibility and actual contracting entity. Not independent regulatory confirmation."
+        },
+        {
+          "category": "restriction",
+          "field": "Register scope",
+          "value": "Retail and client-asset endorsements; arranging deals, dealing as principal/agent and arranging custody in listed categories. Principal dealing restricted to matched principal.",
+          "source": "https://www.dfsa.ae/public-register/firms/cmc-markets-middle-east-limited",
+          "entity": "CMC Markets Middle East Limited",
+          "jurisdiction": "Dubai (DIFC), UAE",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Regulator-origin snapshot accessed on review date, potentially cached. Does not establish fresh current authorization, wider group permissions or client-residence eligibility."
         }
       ]
     }
@@ -3413,6 +3457,17 @@
           "checkedOn": "2026-12-05",
           "status": "historical",
           "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "restriction",
+          "field": "Register scope",
+          "value": "Retail and client-asset endorsements; arranging investment deals and principal dealing in listed instruments; custody for selected instruments; principal dealing restricted to matched principal.",
+          "source": "https://www.dfsa.ae/public-register/firms/ig-limited",
+          "entity": "IG Limited",
+          "jurisdiction": "Dubai (DIFC), UAE",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Regulator-origin snapshot accessed on review date, potentially cached. Does not establish fresh current authorization, wider group permissions or client-residence eligibility."
         }
       ]
     }
