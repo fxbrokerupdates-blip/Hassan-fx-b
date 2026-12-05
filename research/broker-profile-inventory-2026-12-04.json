@@ -2472,6 +2472,39 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Standard account deposit",
+          "value": "No fixed minimum; USD 1,000 recommended; payment-method minimums may apply",
+          "source": "https://www.fxpro.com/help-section/faq/about-the-company",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "overview",
+          "field": "Raw+ and cTrader FX/metals pricing",
+          "value": "From zero spread; USD 3.50 per lot per side, charged at opening",
+          "source": "https://www.fxpro.com/help-section/faq/about-the-company",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "overview",
+          "field": "Standard pricing",
+          "value": "Spread markup, no trade commission; applicable swaps may apply",
+          "source": "https://www.fxpro.com/help-section/faq/about-the-company",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
         }
       ]
     }
@@ -2501,6 +2534,28 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Initial deposit table",
+          "value": "Edge USD 50; Micro USD 30; Advantage 500 USD/EUR/GBP; Rewards 200 and Rewards Plus 100 USD/EUR/GBP",
+          "source": "https://www.fxtm.com/en/help/trading-accounts/account-types-and-conditions/how-much-do-i-need-to-get-started/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "payment",
+          "field": "Subsequent deposits",
+          "value": "After activation, later deposits may vary; method fees and regional maximums may apply",
+          "source": "https://www.fxtm.com/en/help/trading-accounts/account-types-and-conditions/how-much-do-i-need-to-get-started/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
         }
       ]
     }
@@ -2581,6 +2636,64 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "1,000 EUR/USD/CHF",
+          "source": "https://gbebrokers.com/en/account",
+          "entity": "GBE Brokers Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation.",
+          "account": "GBE Classic"
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "10,000 EUR/USD/CHF",
+          "source": "https://gbebrokers.com/en/account",
+          "entity": "GBE Brokers Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation.",
+          "account": "GBE Plus"
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "100,000 EUR/USD/CHF",
+          "source": "https://gbebrokers.com/en/account",
+          "entity": "GBE Brokers Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation.",
+          "account": "GBE VIP"
+        },
+        {
+          "category": "overview",
+          "field": "Published EUR/USD pricing",
+          "value": "Commission-bearing symbol from 0; commission-free symbol from 0.8; retail leverage up to 1:30",
+          "source": "https://gbebrokers.com/en/account",
+          "entity": "GBE Brokers Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "payment",
+          "field": "Non-SEPA withdrawal fee",
+          "value": "0.15% with minimum EUR 15/USD 20/CHF 20",
+          "source": "https://gbebrokers.com/en/account/deposit-and-withdrawal-methods",
+          "entity": "GBE Brokers Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
         }
       ]
     }
@@ -2711,6 +2824,41 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "account",
+          "field": "Advertised FX pricing",
+          "value": "From 0.8 pips; zero commission; leverage up to 1:30",
+          "source": "https://www.gomarkets.com/en-eu/accounts-and-pricing/account-types",
+          "entity": "GO Markets Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation.",
+          "account": "Standard"
+        },
+        {
+          "category": "account",
+          "field": "Advertised FX pricing",
+          "value": "From 0 pips; EUR 2 per standard FX lot per side; leverage up to 1:30",
+          "source": "https://www.gomarkets.com/en-eu/accounts-and-pricing/account-types",
+          "entity": "GO Markets Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation.",
+          "account": "GO Plus+"
+        },
+        {
+          "category": "restriction",
+          "field": "Residency scope",
+          "value": "The Cyprus operator states that services are not offered to clients residing outside the EU; do not assign separate Mauritius-linked Micro terms to it",
+          "source": "https://www.gomarkets.com/en-eu/accounts-and-pricing/account-types",
+          "entity": "GO Markets Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
         }
       ]
     }
@@ -2740,6 +2888,39 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "platform",
+          "field": "Global account platforms",
+          "value": "MT4, MT5, Hantec Mobile and WebTrader",
+          "source": "https://hmarkets.com/trade-with-us/hantec-global/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "payment",
+          "field": "Published funding options",
+          "value": "Wire transfer, Skrill and Neteller shown; regional availability varies",
+          "source": "https://hmarkets.com/trade-with-us/hantec-global/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "overview",
+          "field": "Account change policy",
+          "value": "Existing Global account cannot be converted; additional account may be opened via client portal",
+          "source": "https://hmarkets.com/trade-with-us/hantec-global/",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
         }
       ]
     }
@@ -2769,6 +2950,39 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Account deposit comparison",
+          "value": "Cent USD 0; Zero and Premium USD/EUR 0; Pro USD/EUR 100",
+          "source": "https://www.hfm.com/int/en/trading-accounts",
+          "entity": "Not established",
+          "jurisdiction": "International site",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "overview",
+          "field": "Published starting spreads",
+          "value": "Cent and Premium 1.4 pips; Zero from 0 on FX; Pro 0.6 pips",
+          "source": "https://www.hfm.com/int/en/trading-accounts",
+          "entity": "Not established",
+          "jurisdiction": "International site",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "restriction",
+          "field": "International site audience",
+          "value": "Publisher excludes UK, EU, USA and prohibited jurisdictions; regional terms apply",
+          "source": "https://www.hfm.com/int/en/trading-accounts",
+          "entity": "Not established",
+          "jurisdiction": "International site",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
         }
       ]
     }
@@ -2798,6 +3012,17 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Account choices",
+          "value": "Fixed, Classic and Raw spread structures advertised",
+          "source": "https://hycm.com/en/products",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
         }
       ]
     }
@@ -3093,6 +3318,50 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "instrument",
+          "field": "CFD categories",
+          "value": "Currencies, commodities, indices, shares, ETFs and crypto",
+          "source": "https://www.iforex.eu/trading-conditions/",
+          "entity": "ICFD Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "payment",
+          "field": "Funding options",
+          "value": "Cards, bank transfers and selected electronic methods, depending on residence",
+          "source": "https://www.iforex.eu/trading/withdrawal-deposit-methods/",
+          "entity": "ICFD Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "payment",
+          "field": "Minimum deposit",
+          "value": "Varies by region and account; applicable amount shown after registration",
+          "source": "https://www.iforex.eu/trading/withdrawal-deposit-methods/",
+          "entity": "ICFD Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "restriction",
+          "field": "Funding ownership",
+          "value": "Only payment instruments in the client's own name accepted",
+          "source": "https://www.iforex.eu/trading/withdrawal-deposit-methods/",
+          "entity": "ICFD Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
         }
       ]
     }
@@ -3122,6 +3391,28 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Forex margin",
+          "value": "UK help centre illustrates 3.33% margin and 1:30 leverage for forex; actual instrument margin must be checked",
+          "source": "https://www.ig.com/uk/help-and-support/articles/681805-what-is-leverage-and-margin",
+          "entity": "Not established",
+          "jurisdiction": "United Kingdom",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "overview",
+          "field": "CFD funding",
+          "value": "Overnight funding adjustments on FX other than bitcoin applied daily",
+          "source": "https://www.ig.com/en/help-and-support/articles/691321-what-are-ig-s-forex-cfd-product-details",
+          "entity": "Not established",
+          "jurisdiction": "United Kingdom",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
         }
       ]
     }
@@ -3151,6 +3442,28 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Register identity",
+          "value": "CySEC entry lists licence 462/25 dated 10 November 2025 and approved domain ingotbrokers.eu",
+          "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/101696/",
+          "entity": "Ingot Brokers Europe Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "restriction",
+          "field": "Register permission scope",
+          "value": "Register snapshot lists order reception/transmission, execution and dealing on own account for instrument category 9; does not establish live onboarding or pricing",
+          "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/101696/",
+          "entity": "Ingot Brokers Europe Ltd",
+          "jurisdiction": "Cyprus",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
         }
       ]
     }
