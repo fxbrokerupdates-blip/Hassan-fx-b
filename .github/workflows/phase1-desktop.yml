@@ -1,7 +1,7 @@
 name: Phase 1 isolated desktop acceptance
 on:
   push:
-    branches: [phase-1-desktop-completion]
+    branches: [phase-1-desktop-completion, premium-ui-final-review]
     paths:
       - 'src/**'
       - 'tests/**'

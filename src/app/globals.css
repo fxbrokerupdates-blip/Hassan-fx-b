@@ -1695,3 +1695,53 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 .fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-filters>div:last-child{grid-column:span 2;flex-wrap:wrap}
 .fx-public-main:has(>.fx-page-heading[data-premium-page="news"]) .fx-news-advanced[open]{grid-column:1/-1}
 }
+
+/* Premium V3 shared refinement — isolated visual-review candidate.
+   Preserve the approved V2 hero/content layouts, theme controls and data states.
+   Secondary public routes now share the same horizontal navigation. */
+@media(min-width:1024px){
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])){
+    display:block;
+  }
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page]))>.fx-public-terminal-sidebar{display:none}
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-pro-header .fx-pro-header-main{
+    min-height:64px;height:auto;max-width:1920px;gap:10px;padding:8px clamp(16px,2vw,34px);flex-wrap:wrap
+  }
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-pro-header .fx-pro-header-main>a{display:inline-flex;flex:none}
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-pro-header .fx-pro-header-main>a img{width:clamp(130px,14vw,210px)}
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-pro-header .fx-pro-original-nav{display:none}
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-pro-header .fx-pro-nav{
+    display:flex;flex:1 1 560px;min-width:0;flex-wrap:wrap;border:0;gap:2px;background:none;padding:0;justify-content:center
+  }
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-pro-header-search{flex:0 1 190px;min-width:120px;margin:0}
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-pro-header-main>div:last-child{margin-left:auto;flex-shrink:0}
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-pro-nav .fx-pro-nav-active{background:var(--fx-v2-gradient);color:#071426;border-color:#e9a516}
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-public-main>.container-site{max-width:1600px;padding-inline:clamp(20px,3vw,48px)}
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-page-heading .container-site{max-width:1600px;padding-inline:clamp(20px,3vw,48px)}
+  .fx-public-terminal-shell:not(:has(.fx-public-main>.fx-reference-home,.fx-public-main>.fx-page-heading[data-premium-page])) .fx-page-heading{border-bottom-color:#b99552;box-shadow:0 5px 24px #0002}
+  .fx-pro-header .fx-pro-more summary:focus-visible,.fx-pro-header .fx-pro-nav-toggle:focus-visible{outline:2px solid #ffce52;outline-offset:2px;border-radius:6px}
+  .fx-pro-more a[aria-current=page]{color:#ffdf88;background:#23415e;border-radius:5px}
+  .fx-pro-more[data-active=true]>summary{color:#ffce52}
+  .fx-pro-dropdown{max-width:min(320px,90vw)}
+  .fx-pro-dropdown a{border-radius:6px;line-height:1.4}
+  .fx-terminal-shell .fx-terminal-main{padding:clamp(16px,1.6vw,28px) clamp(16px,1.7vw,30px) 30px!important}
+  .fx-terminal-shell .fx-terminal-topbar{border-bottom-color:#40546a;box-shadow:0 4px 18px #0003}
+  .fx-terminal-shell .fx-terminal-sidebar nav a{border-radius:9px}
+  .fx-terminal-shell .fx-terminal-sidebar nav a:not([aria-current=page]):hover{background:#1b3650}
+  .fx-terminal-shell .fx-terminal-main :is(.fx-member-panel,.fx-member-widget,.fx-admin-card){border-radius:14px;box-shadow:0 5px 20px #0002}
+  .fx-terminal-shell .fx-terminal-main :is(.fx-member-panel,.fx-member-widget,.fx-admin-card)>:first-child{letter-spacing:-.015em}
+  .fx-admin-shell .fx-admin-resource-table{border-radius:14px}
+  .fx-admin-shell .fx-admin-resource-table .table-clean th{letter-spacing:.025em}
+  .fx-auth-shell .fx-auth-form-side{background:radial-gradient(ellipse at 50% 8%,#24466066,transparent 56%),#061522}
+  .fx-auth-shell .fx-auth-form-side .card-plain{border-radius:16px;box-shadow:0 14px 44px #0004}
+  .fx-public-main .fx-broker-profile :is(.card-plain,.fx-rail-panel),.fx-public-main .fx-article-aside .card-plain{border-radius:14px;box-shadow:0 5px 22px #0002}
+}
+@media(max-width:1023px){
+  .fx-mobile-nav a,.fx-member-quick-nav a{min-height:48px}
+  .fx-mobile-nav a[aria-current=page],.fx-member-quick-nav a[aria-current=page]{box-shadow:inset 0 2px #f5c542}
+  .fx-public-main .fx-page-heading .fx-heading-copy p{line-height:1.5}
+  .fx-public-main .card-plain,.fx-terminal-main .card-plain{border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fx-pro-dropdown a,.fx-terminal-sidebar nav a{transition:none}
+}

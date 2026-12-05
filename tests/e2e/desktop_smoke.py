@@ -127,7 +127,8 @@ with sync_playwright() as p:
                         check(not page.locator(".fx-public-terminal-sidebar").is_visible(), label + " full-width reference layout")
                         check(page.get_by_role("navigation",name="Main desktop navigation").is_visible(), label + " desktop navigation")
                     elif route not in ("/maintenance", "/setup-required", "/account-suspended"):
-                        check(page.locator(".fx-public-terminal-sidebar").is_visible(), label + " sidebar")
+                        check(not page.locator(".fx-public-terminal-sidebar").is_visible(), label + " unified full-width public layout")
+                        check(page.get_by_role("navigation",name="Main desktop navigation").is_visible(), label + " unified desktop navigation")
                     dimensions = page.evaluate("""() => ({
                         viewport: document.documentElement.clientWidth,
                         content: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
@@ -171,9 +172,11 @@ with sync_playwright() as p:
                         page.goto(BASE + "/", wait_until="domcontentloaded")
                         page.evaluate("document.fonts.ready")
                     if route in ("/contact", "/legal"):
-                        current = page.locator(".fx-side-more a[aria-current='page']")
+                        page.locator(".fx-pro-more summary").click()
+                        current = page.locator(".fx-pro-more a[aria-current='page']")
                         check(current.count() == 1 and current.is_visible(),
-                              label + " visible active More pages link")
+                              label + " visible active More resources link")
+                        page.locator(".fx-pro-more summary").click()
                 except Exception as exc:
                     check(False, label + " " + str(exc))
             for route in AUTH_ROUTES:

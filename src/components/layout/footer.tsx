@@ -53,7 +53,7 @@ export function Footer({ config }: { config: SiteConfig }) {
 
         {config.footer.map((col) => {
           const Icon = COLUMN_ICONS[col.column_key] ?? Gift;
-          const items = col.items.filter((i) => i.visible !== false && (!i.flag || config.flags[i.flag]));
+          const items = col.items.filter((i) => i.visible !== false && (!i.flag || config.flags[i.flag]) && !/dott[\s+_-]*plus|dott\+/i.test(i.label));
           return (
             <div key={col.id}>
               <h2 className="mb-4 flex items-center gap-2 font-condensed text-lg font-semibold text-gold-400">
