@@ -1,0 +1,33 @@
+"""Retrieve public brand artwork from the actual official home page, never approve automatically."""
+import base64, hashlib, json
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright
+
+targets=[("justmarkets","https://justmarkets.eu/"),("fxglobe","https://www.fxglobe.eu/"),("iforex","https://www.iforex.eu/"),("mitrade","https://www.mitrade.eu/en")]
+with sync_playwright() as p:
+ browser=p.chromium.launch()
+ for slug,url in targets:
+  context=browser.new_context(viewport={"width":1440,"height":900},device_scale_factor=1)
+  try:
+   page=context.new_page()
+   response=page.goto(url,wait_until="domcontentloaded",timeout=20000)
+   if not response or response.status>=400 or urlparse(page.url).hostname not in (urlparse(url).hostname,urlparse(url).hostname.removeprefix("www."),"www."+urlparse(url).hostname.removeprefix("www.")):
+    print("UNAVAILABLE",slug,response.status if response else None);continue
+   page.wait_for_timeout(1000)
+   # Only visible, explicitly logo-labelled elements in the site's navigation/home link.
+   candidates=page.locator('header img, header svg, nav img, nav svg, a[href="/"] img, a[href="/"] svg, a[href="/en"] img, a[href="/en"] svg, [class*="logo"] img, [class*="logo"] svg, img[alt*="logo" i], img[src*="logo" i]')
+   for i in range(min(candidates.count(),80)):
+    node=candidates.nth(i)
+    if not node.is_visible():continue
+    meta=node.evaluate("""el=>({tag:el.tagName,src:el.currentSrc||el.getAttribute('src'),alt:el.getAttribute('alt'),cls:el.getAttribute('class'),label:el.getAttribute('aria-label'),outer:el.outerHTML.slice(0,350),parent:el.parentElement.outerHTML.slice(0,300),rect:{w:el.getBoundingClientRect().width,h:el.getBoundingClientRect().height}})""")
+    w,h=meta["rect"]["w"],meta["rect"]["h"]
+    if w<45 or h<12 or w>450 or h>180:continue
+    if not ("logo" in json.dumps(meta).lower() or slug in json.dumps(meta).lower()):continue
+    data=node.screenshot(timeout=4000,animations="disabled")
+    if len(data)>40000:continue
+    print("LOGO_EVIDENCE",json.dumps({"slug":slug,"page":page.url,"element":meta,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"png":base64.b64encode(data).decode()}),flush=True)
+    break
+   else: print("NO_EXACT_LOGO",slug)
+  except Exception as e: print("UNAVAILABLE",slug,type(e).__name__,str(e)[:200])
+  finally:context.close()
+ browser.close()
