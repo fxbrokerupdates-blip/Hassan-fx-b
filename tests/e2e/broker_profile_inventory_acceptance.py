@@ -56,6 +56,12 @@ for _ in range(2):
    expected=json.loads("{\"website_url\":\"https://m4markets.eu\",\"logo_url\":\"/images/brokers/m4markets.png\",\"platforms\":[\"cTrader\"],\"account_types\":[\"Standard\",\"Premium\",\"VIP\"],\"instruments\":[\"Forex CFDs\",\"Commodity CFDs\",\"Index CFDs\"],\"payment_methods\":[\"Bank wire\",\"Visa\",\"Mastercard\",\"Skrill\",\"iDEAL\",\"Przelewy24\",\"Giropay\",\"Klarna\",\"Rapid Transfer\",\"Paysafecard\"],\"min_deposit\":\"EUR 100 (Standard; higher tiers differ)\",\"headquarters\":\"Limassol, Cyprus\",\"short_description\":\"M4Markets EU is operated by Harindale Ltd. Three primary CFD account tiers are published; Standard and Premium spread disclosures conflict and remain under review.\"}")
    assert all(actual[k]==v for k,v in expected.items())
 print("PASS four public evidence follow-up imports and replay, preserving unresolved and conflicting terms")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/liteforex-public-evidence-2026-12-05.sql")],check=True)
+ lf=next(r for r in rows if r["slug"]=="liteforex")
+ actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug=\'liteforex\'"))
+ assert actual["last_verified_at"] is None and actual["profile_facts"]==lf["research"]["facts"]
+print("PASS LiteForex scoped evidence and conflicting spread withholding")
 # Replay the separately reviewed LX Prime account-data import. It must not set whole-profile verification.
 lx=next(r for r in rows if r["slug"]=="lirunex")
 for _ in range(2):
