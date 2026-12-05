@@ -87,6 +87,11 @@ for _ in range(2):
  assert sql("select count(*) from broker_regulations where regulator='MAS' and status='unverified' and license_number is null and verified_at is null")=="4"
  assert sql("select count(*) from broker_regulations where regulator='DFSA' and license_number='F004403' and status='unverified' and verified_at is null")=="1"
 print("PASS small regulator group exact replay; missing licence and withdrawal cannot receive active badge")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-original-cysec-reviewed-2026-12-05.sql")],check=True)
+ assert sql("select count(*) from broker_regulations where regulator='CySEC' and status='verified'")=="56"
+ assert sql("select count(*) from broker_regulations where regulator='CySEC' and license_number in ('329/17','124/10') and status='unverified' and verified_at is null")=="2"
+print("PASS original CySEC batch 39 exact verified licences, two renunciation flags, replay and duplicate guard")
 sql("""do $test$ begin begin
  insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url)
  select broker_id,upper(regulator)||' ',legal_entity,lower(license_number)||' ',jurisdiction,'unverified',verification_url from broker_regulations where regulator='DFSA' and license_number='F001780';
@@ -150,6 +155,15 @@ with sync_playwright() as p:
   expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
   page.goto("http://localhost:3100/broker-regulation?q="+lic)
   expect(page.get_by_role("row").filter(has_text=lic).filter(has_text="Licensed-list entry matched")).to_be_visible()
+ for slug,lic,entity in [["atfx","285/15","ATFX Global Markets (Cy) Ltd"],["capex","292/16","Key Way Investments Ltd"],["capital-com","319/17","Capital Com SV Investments Ltd"],["cfi","179/12","Credit Financier Invest (CFI) Ltd"],["easymarkets","079/07","Easy Forex Trading Ltd"],["eightcap","246/14","Eightcap EU Ltd"],["exness","178/12","Exness (Cy) Ltd"],["finansero","190/13","Global Trade CIF Ltd"],["fp-markets","371/18","First Prudential Markets Ltd"],["fusion-markets","444/24","Fusion Markets EU Ltd"],["fxcc","121/10","FX Central Clearing Ltd"],["fxcm","392/20","Stratos Europe Ltd"],["fxgrow","214/13","Growell Capital Ltd"],["fxpro","078/07","FXPRO Financial Services Ltd"],["hfm","183/12","HF Markets (Europe) Ltd"],["ic-markets","362/18","IC Markets (EU) Ltd"],["instaforex","266/15","Instant Trading EU Ltd"],["ironfx","125/10","Notesco Financial Services Ltd"],["jfd","150/11","JFD Group Ltd"],["justmarkets","401/21","JustMarkets Ltd"],["liteforex","093/08","Liteforex (Europe) Ltd"],["lmax-global","310/16","LMAX Broker Europe Ltd"],["m4markets","301/16","Harindale Ltd"],["markets-com","092/08","Safecap Investments Ltd"],["mitrade","438/23","MiTrade EU Limited"],["multibank-group","430/23","MEX Europe Ltd"],["octa","372/18","Octa Markets Cyprus Ltd"],["oneroyal","312/16","Royal Financial Trading (Cy) Ltd"],["oqtima","406/21","Oqtima EU Ltd"],["pepperstone","388/20","Pepperstone EU Limited"],["purple-trading","271/15","L.F. Investment Ltd"],["scope-markets","339/17","SM Capital Markets Ltd"],["skilling","357/18","Skilling Ltd"],["swissquote","422/22","Swissquote Capital Markets Limited"],["tickmill","278/15","Tickmill Europe Ltd"],["trading-212","398/21","Trading 212 Markets Ltd"],["trading-com","256/14","Trading.Com Markets EU Limited"],["xm","120/10","Trading Point of Financial Instruments Ltd"],["xtb","169/12","XTB Ltd"]]:
+  page.goto("http://localhost:3100/brokers/"+slug)
+  expect(page.locator("#broker-regulation").get_by_text("Licensed-list entry matched",exact=False)).to_be_visible()
+  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
+  page.goto("http://localhost:3100/broker-regulation?q="+lic)
+  expect(page.get_by_role("row").filter(has_text=lic).filter(has_text="Licensed-list entry matched")).to_be_visible()
+ page.goto("http://localhost:3100/brokers/orbex")
+ expect(page.locator("#broker-regulation").get_by_text("under examination for voluntary renunciation",exact=False)).to_be_visible()
+ expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()
  for slug in ["anzo-capital","fxpesa","windsor-brokers"]:
   page.goto("http://localhost:3100/brokers/"+slug)
   expect(page.locator("#broker-regulation").get_by_text("Exact current licensed-category",exact=False)).to_be_visible()
