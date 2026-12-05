@@ -50,7 +50,8 @@ for _ in range(2):
  for slug in ["fxglobe","mitrade","iforex","m4markets"]:
   rr=next(r for r in rows if r["slug"]==slug)
   actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug="+lit(slug)))
-  assert actual["last_verified_at"] is None and actual["profile_facts"]==rr["research"]["facts"]
+  previous_count={"fxglobe":30,"iforex":13}.get(slug,len(rr["research"]["facts"]))
+  assert actual["last_verified_at"] is None and actual["profile_facts"]==rr["research"]["facts"][:previous_count]
   assert actual["logo_url"]==rr["logo_url"]
   if slug=="m4markets":
    expected=json.loads("{\"website_url\":\"https://m4markets.eu\",\"logo_url\":\"/images/brokers/m4markets.png\",\"platforms\":[\"cTrader\"],\"account_types\":[\"Standard\",\"Premium\",\"VIP\"],\"instruments\":[\"Forex CFDs\",\"Commodity CFDs\",\"Index CFDs\"],\"payment_methods\":[\"Bank wire\",\"Visa\",\"Mastercard\",\"Skrill\",\"iDEAL\",\"Przelewy24\",\"Giropay\",\"Klarna\",\"Rapid Transfer\",\"Paysafecard\"],\"min_deposit\":\"EUR 100 (Standard; higher tiers differ)\",\"headquarters\":\"Limassol, Cyprus\",\"short_description\":\"M4Markets EU is operated by Harindale Ltd. Three primary CFD account tiers are published; Standard and Premium spread disclosures conflict and remain under review.\"}")
@@ -62,6 +63,13 @@ for _ in range(2):
  actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug=\'liteforex\'"))
  assert actual["last_verified_at"] is None and actual["profile_facts"]==lf["research"]["facts"]
 print("PASS LiteForex scoped evidence and conflicting spread withholding")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/broker-field-classification-batch-01-2026-12-05.sql")],check=True)
+ for slug in ["activtrades","acy","admirals","amana","anzo-capital","atfx","avatrade","axi","axiory","blackbull","iforex","fxglobe"]:
+  rr=next(r for r in rows if r["slug"]==slug)
+  actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug="+lit(slug)))
+  assert actual["last_verified_at"] is None and actual["profile_facts"]==rr["research"]["facts"]
+print("PASS ten-broker public evidence batch and two explicit field-state markers persisted exactly; no whole-profile promotion")
 # Replay the separately reviewed LX Prime account-data import. It must not set whole-profile verification.
 lx=next(r for r in rows if r["slug"]=="lirunex")
 for _ in range(2):
@@ -176,6 +184,15 @@ with sync_playwright() as p:
   response=page.goto("http://localhost:3100/brokers/"+r["slug"],wait_until="domcontentloaded")
   assert response and response.status==200,r["slug"]
   expect(page.locator("#broker-profile-facts")).to_be_visible()
+  coverage=page.locator("#broker-field-coverage")
+  expect(coverage).to_be_visible()
+  coverage.locator("summary").click()
+  expect(coverage.locator("[data-field-state]").first).to_be_visible()
+  for state in ["Verified","Under review","Not publicly disclosed","Not applicable"]:
+   assert int(coverage.locator('[data-state-count="'+state+'"]').inner_text())==coverage.locator('[data-field-state="'+state+'"]').count(),(r["slug"],state)
+  for item in coverage.locator('[data-field-state="Verified"],[data-field-state="Not publicly disclosed"],[data-field-state="Not applicable"]').all():
+   expect(item.get_by_role("link",name="Evidence",exact=False).first).to_be_visible()
+  coverage.locator("summary").click()
   expect(page.get_by_role("link",name="Official-source reference").first).to_be_visible()
   # Compare every rendered fact, including withheld values and safe source-link attributes.
   # A section heading or one reference alone cannot prove complete rendering.

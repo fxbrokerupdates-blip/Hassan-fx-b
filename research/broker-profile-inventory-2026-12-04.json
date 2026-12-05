@@ -9,7 +9,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 5,
     "latest": "2026-11-25 05:46:03.966565+00",
     "research": {
       "url": "https://www.activtrades.com/en/forex",
@@ -57,6 +57,28 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Official publisher snapshot; recheck current terms, residence eligibility and actual contracting entity. Not independent regulatory confirmation."
+        },
+        {
+          "category": "overview",
+          "field": "Published individual account currencies",
+          "value": "EUR, USD, GBP, SEK and CHF; CHF restricted to ActivTrades Corp",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://www.activtrades.com/en/tradingaccounts/individual",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Group page identifies different operators; exact contracting scope and current availability remain unestablished."
+        },
+        {
+          "category": "support",
+          "field": "Published support hours",
+          "value": "24/7 support advertised in 14 languages",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://www.activtrades.com/en/tradingaccounts/individual",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Group disclosure only; no entity-specific support entitlement inferred."
         }
       ]
     }
@@ -71,7 +93,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 3,
     "latest": "2026-11-25 05:47:42.29031+00",
     "research": {
       "url": "https://acy.com/en/products/forex/",
@@ -97,6 +119,17 @@
           "checkedOn": "2026-12-04",
           "jurisdiction": "St Vincent and the Grenadines",
           "restrictions": "Company incorporation is not forex authorization; exact client agreement must be checked."
+        },
+        {
+          "category": "overview",
+          "field": "Published account comparison",
+          "value": "Basic, Standard and ProZero; Standard opening amount advertised from USD 100",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://acy.com/en/platforms/account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Indexed account page redirects to Australian domain, with offshore leverage also appearing on another Standard page; exact entity and conditions not confirmed."
         }
       ]
     }
@@ -111,7 +144,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 3,
     "latest": "2026-11-25 04:37:50.287652+00",
     "research": {
       "url": "https://admiralmarkets.com/",
@@ -184,6 +217,39 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Seychelles account terms not applicable to EU retail clients."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Admirals SC Ltd; company 8426894-1; broker-disclosed Seychelles licence SD073",
+          "entity": "Admirals SC Ltd",
+          "jurisdiction": "Seychelles",
+          "source": "https://admiralmarkets.com/start-trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Opened localized page identifies Seychelles operator; same URL can serve different jurisdiction versions. No current authorization inferred."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "Not intended for locations where distribution is unlawful",
+          "entity": "Admirals SC Ltd",
+          "jurisdiction": "Seychelles",
+          "source": "https://admiralmarkets.com/start-trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Exact footer scope; no exhaustive residence list inferred."
+        },
+        {
+          "category": "overview",
+          "field": "Commission schedule reference",
+          "value": "Zero.MT4 and Zero.MT5 FX and metal commission varies by monthly volume",
+          "entity": "Admirals SC Ltd",
+          "jurisdiction": "Seychelles",
+          "source": "https://admiralmarkets.com/start-trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Published footnote; no numeric rate or current account roster inferred."
         }
       ]
     }
@@ -198,7 +264,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 4,
     "latest": "2026-11-25 05:44:47.413251+00",
     "research": {
       "url": "https://amana.app/legal-documents",
@@ -257,6 +323,28 @@
           "checkedOn": "2026-12-05",
           "status": "historical",
           "restrictions": "Regulator-origin snapshot accessed on review date, potentially cached. Does not establish fresh current authorization, wider group permissions or client-residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Legal document availability",
+          "value": "Public client agreement, order execution, product specifications and AFSDL terms linked",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://amana.app/legal-documents",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Group document index spans multiple operators; scope must be identified inside each agreement before attributing conditions."
+        },
+        {
+          "category": "overview",
+          "field": "Default app entity disclosure",
+          "value": "Help centre names AFS Global Ltd as default app-account operator",
+          "entity": "AFS Global Ltd",
+          "jurisdiction": "Not established",
+          "source": "https://help.amana.app/hc/en-us/articles/38627576346269-Under-which-regulatory-authorities-is-amana-licensed",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Indexed help article could not be directly reopened; do not attribute Dubai regulator permissions to the app operator."
         }
       ]
     }
@@ -271,7 +359,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
     "research": {
       "url": "https://www.anzocapital.com/en",
@@ -297,6 +385,41 @@
           "checkedOn": "2026-12-04",
           "jurisdiction": "St Vincent and the Grenadines",
           "restrictions": "Website disclosure only; platform availability depends on the actual client contract."
+        },
+        {
+          "category": "overview",
+          "field": "Indexed account roster",
+          "value": "STP and ECN",
+          "entity": "Anzo Capital (SVG) LLC",
+          "jurisdiction": "St Vincent and the Grenadines",
+          "source": "https://www.anzocapital.com/en",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official indexed homepage footer and account labels; direct comparison did not return readable content."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 10",
+          "entity": "Anzo Capital (SVG) LLC",
+          "jurisdiction": "St Vincent and the Grenadines",
+          "account": "STP",
+          "source": "https://www.anzocapital.com/en/stp-account",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Indexed public account page; no current live confirmation or Kenya entity application."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 10",
+          "entity": "Anzo Capital (SVG) LLC",
+          "jurisdiction": "St Vincent and the Grenadines",
+          "account": "ECN",
+          "source": "https://www.anzocapital.com/en/ecn-account",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Indexed public account page; no current live confirmation or Kenya entity application."
         }
       ]
     }
@@ -337,6 +460,17 @@
           "checkedOn": "2026-12-04",
           "jurisdiction": "United Kingdom",
           "restrictions": "Indexed legal disclosure; separate entity and country-specific conditions apply."
+        },
+        {
+          "category": "overview",
+          "field": "Indexed account roster",
+          "value": "Standard, Edge, Premium and Professional",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://www.atfx.com/en/trading-accounts/deposits-and-withdrawals",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official indexed account choices; direct trading page inaccessible. Exact entity and applicability not established."
         }
       ]
     }
@@ -351,7 +485,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 4,
     "latest": "2026-11-25 05:45:32.944537+00",
     "research": {
       "url": "https://www.avatrade.com/",
@@ -399,6 +533,28 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Official publisher snapshot; recheck current terms, residence eligibility and actual contracting entity. Not independent regulatory confirmation."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Ava Trade EU Ltd",
+          "entity": "Ava Trade EU Ltd",
+          "jurisdiction": "Ireland",
+          "source": "https://www.avatrade.com/about-avatrade/compare-regulation?aclid=181496108",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "European column of official global comparison, which also separates other contracting entities. Cached comparison; no current authorization inferred."
+        },
+        {
+          "category": "overview",
+          "field": "Published account funding methods",
+          "value": "Card, electronic payment and wire transfer; respective method minima 100 and 500 in applicable currency",
+          "entity": "Ava Trade EU Ltd",
+          "jurisdiction": "Ireland",
+          "source": "https://www.avatrade.com/about-avatrade/compare-regulation?aclid=181496108",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Cached global comparison. Method minima conflict with previously recorded wire funding figure and regional e-wallet restrictions; no universal amount inferred."
         }
       ]
     }
@@ -413,7 +569,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 7,
     "latest": "2026-11-25 04:36:14.493724+00",
     "research": {
       "url": "https://www.axi.com/int",
@@ -486,6 +642,216 @@
           "checkedOn": "2026-12-05",
           "status": "historical",
           "restrictions": "Regulator-origin snapshot accessed on review date, potentially cached. Does not establish fresh current authorization, wider group permissions or client-residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "AxiCorp Financial Services Pty Ltd; ACN 127 606 348; broker-disclosed AFSL 318232",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official Australian page identifies operator; not a current independent authorization check."
+        },
+        {
+          "category": "overview",
+          "field": "Published comparison roster",
+          "value": "Standard; Pro; Elite",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened comparison is a cached version. Newer indexed getting-started page says Premium instead of Pro; no final roster confirmed."
+        },
+        {
+          "category": "overview",
+          "field": "Published comparison roster",
+          "value": "Standard; Premium; Elite",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://www.axi.com/au/getting-started",
+          "checkedOn": "2026-12-05",
+          "status": "conflicting",
+          "restrictions": "Newer search extract differs from cached account comparison. Do not assume Pro and Premium are identical."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 200",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Standard",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "Average EUR/USD 0.7 pips",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Standard",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "None",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Standard",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Maximum advertised leverage",
+          "value": "30:1",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Standard",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 500",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Pro",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "Average EUR/USD 0.0 pips",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Pro",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "USD 4.50 round trip",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Pro",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Maximum advertised leverage",
+          "value": "30:1",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Pro",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 25000",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Elite",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "Average EUR/USD 0.0 pips",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Elite",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "USD 3.50 round trip",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Elite",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "account",
+          "field": "Maximum advertised leverage",
+          "value": "400:1 wholesale",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Elite",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Opened cached comparison; later indexed account naming and recommended funding vary. No current exact account terms inferred."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "Australian and New Zealand residents only on reviewed site",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Exact site audience footer; no entitlement outside the stated audience."
+        },
+        {
+          "category": "payment",
+          "field": "Deposit methods",
+          "value": "Visa, Mastercard and bank transfer",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://www.axi.com/au/getting-started",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Published funding walkthrough; country-dependent availability, not a complete method list."
+        },
+        {
+          "category": "support",
+          "field": "Support channels",
+          "value": "Client support contact, callback, WhatsApp and Help Centre",
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://www.axi.com/au/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official support menu; no outbound contact made."
         }
       ]
     }
@@ -500,7 +866,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 1,
+    "sources": 3,
     "latest": "2026-11-25 04:39:04.927728+00",
     "research": {
       "url": "https://www.axiory.com/markets/forex/",
@@ -570,6 +936,39 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Official publisher snapshot; recheck current terms, residence eligibility and actual contracting entity. Not independent regulatory confirmation."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Axiory Global Limited; company 000005723; broker-disclosed FSC Belize licence 4496214",
+          "entity": "Axiory Global Limited",
+          "jurisdiction": "Belize",
+          "source": "https://www.axiory.com/trading-accounts/compare/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Opened page footer identifies Belize operator and separate Mauritius entity. Account table is not mapped to either specific contract."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Tradit Limited; company 179444; broker-disclosed FSC Mauritius licence GB21026376",
+          "entity": "Tradit Limited",
+          "jurisdiction": "Mauritius",
+          "source": "https://www.axiory.com/trading-accounts/compare/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Opened page footer identifies Mauritius operator separately. Account-specific eligibility not established."
+        },
+        {
+          "category": "platform",
+          "field": "Account platform announcement",
+          "value": "Nano, Standard, Max and Zero now advertised on MT4, MT5 and cTrader",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://www.axiory.com/who-we-are/company-news/standard-and-max-now-on-mt5/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Recent indexed announcement differs from cached comparison. Operator scope and exact account availability unresolved."
         }
       ]
     }
@@ -584,7 +983,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 6,
     "latest": "2026-11-25 05:45:32.944537+00",
     "research": {
       "url": "https://blackbull.com/en/trading/instruments/forex/",
@@ -654,6 +1053,28 @@
           "checkedOn": "2026-12-05",
           "status": "historical",
           "restrictions": "Regulator-origin snapshot accessed on review date, potentially cached. Does not establish fresh current authorization, wider group permissions or client-residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Published derivatives opening minimum",
+          "value": "No opening deposit required on Standard, Prime or Prime+; share investment account has separate USD 1000-equivalent minimum",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://blackbull.com/en/support/what-are-your-minimum-deposits/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official indexed help article; current client contracting entity and specific account eligibility not established."
+        },
+        {
+          "category": "overview",
+          "field": "Published Prime commission",
+          "value": "USD 3 per side per USD 100000 traded, charged on opening",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://blackbull.com/en/support/trading-conditions-overview/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Official indexed help article; scope differs across group entities. No current account-specific approval."
         }
       ]
     }
@@ -2530,6 +2951,18 @@
           "checkedOn": "2026-12-05",
           "status": "unverified",
           "restrictions": "Equity commissions and cash-only funding are described; no CFD pip spread is applicable or inferred."
+        },
+        {
+          "category": "account",
+          "field": "FX pip spread",
+          "value": "Not applicable",
+          "entity": "FXGlobe Limited",
+          "jurisdiction": "Cyprus",
+          "account": "Equities",
+          "source": "https://www.fxglobe.eu/stocks/",
+          "checkedOn": "2026-12-05",
+          "status": "unverified",
+          "restrictions": "This is the cash equities account, not a forex CFD account. FX pip spread does not apply; equity bid/ask prices and commissions still apply."
         }
       ]
     },
@@ -4081,6 +4514,17 @@
           "checkedOn": "2026-12-05",
           "status": "source_disclosure",
           "restrictions": "Eligibility and product/account roster not fully established; do not assume a separate account product."
+        },
+        {
+          "category": "overview",
+          "field": "Minimum deposit",
+          "value": "Not publicly disclosed",
+          "entity": "ICFD Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://www.iforex.eu/trading/withdrawal-deposit-methods/",
+          "checkedOn": "2026-12-05",
+          "status": "unverified",
+          "restrictions": "The public payments FAQ states that the applicable minimum depends on region/account and can be viewed after registration; this is a non-disclosure of the applicable exact amount on that source, not a claim that no public document exists."
         }
       ]
     },
