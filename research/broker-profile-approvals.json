@@ -1,1 +1,39 @@
-[]
+[
+  {
+    "slug": "key-to-trading",
+    "decision": "approved",
+    "reviewer": "Project evidence review (assistant, 5 December 2026)",
+    "reviewedOn": "2026-12-05",
+    "snapshotSha256": "6d54ea56698233393dd7765902c68f60ac99ed93d585eb6241e9b1b9fa700e6f",
+    "scopes": [
+      {
+        "entity": "Kleis EU Ltd",
+        "jurisdiction": "Cyprus",
+        "entityRosterConfirmed": true,
+        "accountRosterConfirmed": true,
+        "conditionsReviewed": true,
+        "restrictionsReviewed": true,
+        "entitySource": "https://keytotrading.com/contact/",
+        "accountSource": "https://keytotrading.com/accounts-overview/",
+        "accounts": [
+          "Standard",
+          "ECN RAW"
+        ]
+      }
+    ],
+    "logo": {
+      "path": "/images/brokers/key-to-trading.jpg",
+      "source": "https://keytotrading.com/wp-content/themes/ktm/images/logo-widget.jpg",
+      "sha256": "4cfc454c58991cc31815e7c868d3c07b8827cbcc5a56867dd59c9d9b50a9aea8",
+      "approved": true
+    },
+    "acceptance": {
+      "runId": 47477185916,
+      "commitSha": "915a8a4844005b8a3e3c4ccd29c7cbed68ecf332",
+      "snapshotSha256": "6d54ea56698233393dd7765902c68f60ac99ed93d585eb6241e9b1b9fa700e6f",
+      "databasePersistence": true,
+      "publicDisplay": true,
+      "adminControls": true
+    }
+  }
+]
