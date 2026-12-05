@@ -603,6 +603,13 @@ with sync_playwright() as p:
             expect(rows.first).to_contain_text("Phase2 Fixture 01")
             expect(rows.first).to_contain_text("1 entity license record(s) checked")
             expect(rows.nth(1)).to_contain_text("License verification pending")
+            expect(rows.first.locator(".fx-v3-broker-identity")).to_be_visible()
+            expect(rows.first.locator(".fx-v3-broker-value").first).to_have_css("color","rgb(17, 38, 60)")
+            expect(rows.first).to_have_css("background-color","rgb(255, 255, 255)")
+            expect(rows.first.get_by_role("link",name="View profile")).to_be_visible()
+            expect(rows.first.locator(".fx-v3-broker-status")).to_have_attribute("data-record-status","checked")
+            expect(rows.nth(1).locator(".fx-v3-broker-status")).to_have_attribute("data-record-status","pending")
+            assert abs(rows.nth(0).bounding_box()["y"]-rows.nth(2).bounding_box()["y"])<2, "Three compact cards per desktop row"
             rows.first.get_by_role("checkbox",name="Compare Phase2 Fixture 01").check()
             viewer.get_by_role("button",name="Compare selected").click()
             comparison=viewer.get_by_role("region",name="Broker comparison")
