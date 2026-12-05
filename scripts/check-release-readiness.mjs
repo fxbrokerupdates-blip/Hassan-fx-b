@@ -33,6 +33,11 @@ export function assessRelease(m){
  check(catalog.partnerDestinationsVerified===true,"PARTNER_DESTINATIONS_UNVERIFIED");
  check(m?.rollback?.isolatedRehearsalPassed===true,"ROLLBACK_REHEARSAL_UNVERIFIED");
  check(m?.approval?.authorized===true&&m.approval.sha===a.sha,"OWNER_RELEASE_APPROVAL_MISSING");
+ // Bind the approved rollback baseline to a fresh, independent live-domain observation.
+ // The historical READY deployment record alone does not prove it still owns the domain.
+ const live=m?.liveDomainObservation??{};
+ check(live.domain===host.domain&&live.id===p.id&&live.sha===p.sha&&live.state==="READY"&&live.target==="production","LIVE_PRODUCTION_BASELINE_MISMATCH");
+ check(m?.approval?.productionId===p.id&&m?.approval?.productionSha===p.sha,"OWNER_APPROVAL_ROLLBACK_BASELINE_MISMATCH");
  return {ready:blockers.length===0,blockers,mode:"review-only"};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

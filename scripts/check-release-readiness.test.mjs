@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {assessRelease,requiredPublic,requiredServer} from "./check-release-readiness.mjs";
-const fixture=()=>({candidate:{sha:"a".repeat(40),id:"dpl_candidate",state:"READY",target:null},production:{sha:"b".repeat(40),id:"dpl_previous",state:"READY",target:"production"},acceptance:{sha:"a".repeat(40),jobs:{desktop:"success",mobile:"success",functional:"success",email:"success"}},hosting:{domain:"forexbrokerupdates.com",verified:true,https:true},database:{productionUrl:"https://"+"a".repeat(20)+".supabase.co",previewUrl:"https://"+"b".repeat(20)+".supabase.co",previewRefApproved:true,productionReadOnlyConnectivity:true,previewConnectivity:true,productionMigrationCompatible:true,isolatedUpgradePassed:true,independentRestorePassed:true,operationalOffsiteReady:true},configuration:{productionNames:[...requiredPublic,...requiredServer],authRedirectsReviewed:true,runtimeSecretsVerified:true},external:Object.fromEntries(["financialData","ai","news","scheduler","email","push","oauth","analytics","searchConsole","ibContact"].map(k=>[k,true])),catalog:{brokerProfilesAccepted:true,regulatoryAuthorizationAccepted:true,partnerDestinationsVerified:true},rollback:{isolatedRehearsalPassed:true},approval:{authorized:true,sha:"a".repeat(40)}});
+const fixture=()=>({candidate:{sha:"a".repeat(40),id:"dpl_candidate",state:"READY",target:null},production:{sha:"b".repeat(40),id:"dpl_previous",state:"READY",target:"production"},acceptance:{sha:"a".repeat(40),jobs:{desktop:"success",mobile:"success",functional:"success",email:"success"}},hosting:{domain:"forexbrokerupdates.com",verified:true,https:true},database:{productionUrl:"https://"+"a".repeat(20)+".supabase.co",previewUrl:"https://"+"b".repeat(20)+".supabase.co",previewRefApproved:true,productionReadOnlyConnectivity:true,previewConnectivity:true,productionMigrationCompatible:true,isolatedUpgradePassed:true,independentRestorePassed:true,operationalOffsiteReady:true},configuration:{productionNames:[...requiredPublic,...requiredServer],authRedirectsReviewed:true,runtimeSecretsVerified:true},external:Object.fromEntries(["financialData","ai","news","scheduler","email","push","oauth","analytics","searchConsole","ibContact"].map(k=>[k,true])),catalog:{brokerProfilesAccepted:true,regulatoryAuthorizationAccepted:true,partnerDestinationsVerified:true},rollback:{isolatedRehearsalPassed:true},liveDomainObservation:{domain:"forexbrokerupdates.com",id:"dpl_previous",sha:"b".repeat(40),state:"READY",target:"production"},approval:{authorized:true,sha:"a".repeat(40),productionId:"dpl_previous",productionSha:"b".repeat(40)}});
 test("valid synthetic release evidence only returns review verdict",()=>assert.deepEqual(assessRelease(fixture()),{ready:true,blockers:[],mode:"review-only"}));
 test("missing evidence fails closed",()=>{const r=assessRelease({});assert.equal(r.ready,false);assert.ok(r.blockers.length>15)});
 test("exact revision and four mandatory jobs",()=>{let m=fixture();m.acceptance.sha=m.production.sha;m.acceptance.jobs.email="in_progress";assert.ok(assessRelease(m).blockers.includes("MANDATORY_ACCEPTANCE_INCOMPLETE"));});
@@ -20,4 +20,20 @@ test("incomplete broker catalog or deferred destinations prevent production read
   assert.ok(assessRelease(m).blockers.includes(code),key+" must be boolean true");
  }
  const m=fixture();delete m.catalog;assert.equal(assessRelease(m).ready,false);
+});
+
+test("a changed live production alias cannot reuse an older rollback approval",()=>{
+ const m=fixture();
+ m.liveDomainObservation.id="dpl_newLive";m.liveDomainObservation.sha="c".repeat(40);
+ assert.ok(assessRelease(m).blockers.includes("LIVE_PRODUCTION_BASELINE_MISMATCH"));
+ m.production.id=m.liveDomainObservation.id;m.production.sha=m.liveDomainObservation.sha;
+ assert.ok(assessRelease(m).blockers.includes("OWNER_APPROVAL_ROLLBACK_BASELINE_MISMATCH"));
+ m.approval.productionId=m.production.id;m.approval.productionSha=m.production.sha;
+ assert.equal(assessRelease(m).ready,true);
+});
+test("missing live domain lookup or a preview target fails closed",()=>{
+ const m=fixture();delete m.liveDomainObservation;
+ assert.ok(assessRelease(m).blockers.includes("LIVE_PRODUCTION_BASELINE_MISMATCH"));
+ const n=fixture();n.liveDomainObservation.target=null;
+ assert.ok(assessRelease(n).blockers.includes("LIVE_PRODUCTION_BASELINE_MISMATCH"));
 });
