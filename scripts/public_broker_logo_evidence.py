@@ -3,7 +3,7 @@ import base64, hashlib, json
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
-targets=[("fxpesa","https://www.fxpesa.com/ke-en/")]
+targets=[("fxglobe","https://www.fxglobe.eu/"),("mitrade","https://www.mitrade.eu/en"),("iforex","https://www.iforex.eu/")]
 with sync_playwright() as p:
  browser=p.chromium.launch()
  for slug,url in targets:
@@ -30,4 +30,31 @@ with sync_playwright() as p:
    else: print("NO_EXACT_LOGO",slug)
   except Exception as e: print("UNAVAILABLE",slug,type(e).__name__,str(e)[:200])
   finally:context.close()
+ # Read current public disclosure pages independently; no login or external messages.
+ pages=[
+ ("fxglobe","https://www.fxglobe.eu/trading/account-types/"),
+ ("fxglobe","https://www.fxglobe.eu/trading/conditions/"),
+ ("fxglobe","https://www.fxglobe.eu/stocks/"),
+ ("fxglobe","https://www.fxglobe.eu/trading/deposits/"),
+ ("fxglobe","https://www.fxglobe.eu/trading/withdrawals/"),
+ ("mitrade","https://www.mitrade.eu/en/support/help-centre/open-account/rading-account-types"),
+ ("mitrade","https://www.mitrade.eu/en/support/help-centre/platform/mitrade-trading-leverage"),
+ ("mitrade","https://www.mitrade.eu/en/about-us/charges"),
+ ("iforex","https://www.iforex.eu/trading/pricing/"),
+ ("iforex","https://www.iforex.eu/trading/withdrawal-deposit-methods/"),
+ ("mfsa","https://www.mfsa.mt/publication/regulatory-action-against-trive-financial-services-europe-limited-the-company/"),
+ ]
+ for slug,url in pages:
+  ctx=browser.new_context()
+  try:
+   page=ctx.new_page();resp=page.goto(url,wait_until="domcontentloaded",timeout=12000)
+   if not resp or resp.status>=400:print("DISCLOSURE_UNAVAILABLE",slug,url,resp.status if resp else None,flush=True);continue
+   if urlparse(page.url).hostname!=urlparse(url).hostname:print("DISCLOSURE_REDIRECT",slug,url,page.url,flush=True);continue
+   page.wait_for_timeout(500)
+   body=page.locator("main").first if page.locator("main").count() else page.locator("body")
+   excerpt=body.inner_text(timeout=5000)
+   # Bounded public text; no credentials, cookies, headers or account data.
+   print("DISCLOSURE",json.dumps({"slug":slug,"url":page.url,"status":resp.status,"text":excerpt[:18000]}),flush=True)
+  except Exception as e:print("DISCLOSURE_UNAVAILABLE",slug,url,type(e).__name__,str(e)[:150],flush=True)
+  finally:ctx.close()
  browser.close()
