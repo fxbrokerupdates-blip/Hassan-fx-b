@@ -212,8 +212,13 @@ with sync_playwright() as p:
  page.goto("http://localhost:3100/brokers/m4markets")
  logo=page.get_by_role("img",name="M4Markets logo",exact=True).first
  expect(logo).to_be_visible();logo.evaluate("(img) => img.decode()")
- expect(page.get_by_text("From 1.2 pips in October 2025 costs disclosure",exact=True)).to_be_visible()
- expect(page.get_by_text("From 0.8 pips in October 2025 costs disclosure",exact=True)).to_be_visible()
+ for fact in ("Standard · Spread","Premium · Spread"):
+  matches=page.locator("#broker-profile-facts article").filter(has=page.get_by_text(fact,exact=True))
+  expect(matches.first).to_be_visible()
+  for item in matches.all():
+   expect(item.get_by_text("Value not established",exact=True)).to_be_visible()
+  expect(page.get_by_text("From 1.2 pips in October 2025 costs disclosure",exact=True)).to_have_count(0)
+  expect(page.get_by_text("From 0.8 pips in October 2025 costs disclosure",exact=True)).to_have_count(0)
  print("PASS M4Markets official logo and conflicting legal spread evidence displayed")
  page.goto("http://localhost:3100/brokers/justmarkets")
  expect(page.get_by_role("img",name="JustMarkets logo",exact=True).first).to_be_visible()

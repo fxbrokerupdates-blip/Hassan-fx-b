@@ -23,7 +23,12 @@ with sync_playwright() as p:
     w,h=meta["rect"]["w"],meta["rect"]["h"]
     if w<45 or h<12 or w>450 or h>180:continue
     if not ("logo" in json.dumps(meta).lower() or slug in json.dumps(meta).lower()):continue
-    data=node.screenshot(timeout=4000,animations="disabled")
+    if slug=="liteforex" and meta["tag"]=="IMG" and meta["src"]=="https://www.liteforex.eu/assets/46130c07/images/header-logo.png":
+     asset=context.request.get(meta["src"],timeout=15000)
+     if not asset.ok or not asset.headers.get("content-type","").startswith("image/png"):continue
+     data=asset.body()
+     if not data.startswith(b"\x89PNG\r\n\x1a\n"):continue
+    else:data=node.screenshot(timeout=4000,animations="disabled")
     if len(data)>40000:continue
     print("LOGO_EVIDENCE",json.dumps({"slug":slug,"page":page.url,"element":meta,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"png":base64.b64encode(data).decode()}),flush=True)
     break
@@ -31,7 +36,7 @@ with sync_playwright() as p:
   except Exception as e: print("UNAVAILABLE",slug,type(e).__name__,str(e)[:200])
   finally:context.close()
  # Read current public disclosure pages independently; no login or external messages.
- pages=[("liteforex","https://www.liteforex.eu/trading/account-types/"),("liteforex","https://www.liteforex.eu/trading/account-types/ecn/"),("liteforex","https://www.liteforex.eu/trading/payment-method/"),("liteforex","https://www.liteforex.eu/contacts/")]
+ pages=[("liteforex","https://www.liteforex.eu/trading/account-types/"),("liteforex","https://www.liteforex.eu/trading/account-types/ecn/"),("liteforex","https://www.liteforex.eu/trading/payment-method/"),("liteforex","https://www.liteforex.eu/contacts/"),("liteforex","https://www.liteforex.eu/trading/leverage-margin/"),("liteforex","https://www.liteforex.eu/trading/account-types/classic/")]
  for slug,url in pages:
   ctx=browser.new_context()
   try:
@@ -41,7 +46,7 @@ with sync_playwright() as p:
    page.wait_for_timeout(500)
    body=page.locator("main").first if page.locator("main").count() else page.locator("body")
    excerpt=body.inner_text(timeout=5000)
-   print("PUBLIC_IMAGES",json.dumps({"slug":slug,"url":page.url,"images":page.locator("img").evaluate_all("els=>els.map(e=>({src:e.currentSrc,alt:e.alt})).slice(0,90)")}),flush=True)
+   print("PUBLIC_LINKS",json.dumps({"slug":slug,"url":page.url,"links":page.locator("a").evaluate_all("""els=>els.map(e=>({href:e.href,text:e.innerText.trim()})).filter(e=>/^https:\/\/(www\.)?liteforex\.eu\//.test(e.href)&&/bank|electronic|payment|leverage|margin|regulatory|documents/i.test(e.text)).slice(0,60)""")}),flush=True)
    # Bounded public text; no credentials, cookies, headers or account data.
    print("DISCLOSURE",json.dumps({"slug":slug,"url":page.url,"status":resp.status,"text":excerpt[:18000]}),flush=True)
   except Exception as e:print("DISCLOSURE_UNAVAILABLE",slug,url,type(e).__name__,str(e)[:150],flush=True)
