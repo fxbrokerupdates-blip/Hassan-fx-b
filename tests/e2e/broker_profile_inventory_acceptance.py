@@ -25,6 +25,16 @@ for _ in range(2):
   else: assert actual[key]==value,(key,actual[key],value)
  assert actual["profile_facts"]==reviewed["research"]["facts"]
 print("PASS complete first-profile database persistence and idempotence")
+# Replay the separately reviewed LX Prime account-data import. It must not set whole-profile verification.
+lx=next(r for r in rows if r["slug"]=="lirunex")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/lirunex-lxprime-account-import-2026-12-05.sql")],check=True)
+ actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug='lirunex'"))
+ assert actual["website_url"]==lx["website_url"] and actual["account_types"]==["LX Standard","LX Prime","LX Pro"]
+ assert actual["instruments"]==["Forex CFDs","Index CFDs","Commodity CFDs","Share CFDs"] and actual["payment_methods"]==["Bank transfer","Mastercard","Visa"]
+ assert actual["min_deposit"]=="EUR/USD 300 (LX Standard)" and actual["profile_facts"]==lx["research"]["facts"]
+ assert actual["last_verified_at"] is None
+print("PASS scoped LX Prime account import and replay without whole-profile verification")
 # Exercise the exact versioned regulator import, not a recreated fixture statement.
 # Isolated stack only, and the repeat must not duplicate or promote a record.
 regfile=Path(__file__).parents[2]/"research/broker-regulator-batch-four-2026-12-05.sql"
