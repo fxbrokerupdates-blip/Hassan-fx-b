@@ -118,6 +118,11 @@ for _ in range(2):
   vals=json.loads(sql("select coalesce(jsonb_agg(jsonb_build_array(r.legal_entity,r.license_number,r.jurisdiction,r.verification_url,r.status,r.verified_at)),'[]'::jsonb)::text from broker_regulations r join brokers b on b.id=r.broker_id where b.slug="+lit(slug)+" and r.regulator="+lit(reg)))
   assert vals==[[entity,lic,jur,url,"unverified",None]],(slug,vals)
 print("PASS 15 missing original regulatory rows restored with no verification promotion and exact replay")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-finma-vfsc-2026-12-05.sql")],check=True)
+ assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug='d-prime' and r.regulator in ('FCA','VFSC') and r.status='unverified' and r.license_number is null and r.verified_at is null")=="2"
+ assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug='dukascopy' and r.regulator='FINMA' and r.verification_url="+lit("https://www.finma.ch/fr/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?hash=BFE26CE88A3155CBEF75798253490020&sc_lang=fr")+" and r.status='unverified' and r.license_number is null and r.verified_at is null")=="1"
+print("PASS exact FINMA/VFSC evidence persistence, UK warning preservation and no fabricated licence identifier")
 sql("""do $test$ begin begin
  insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url)
  select broker_id,upper(regulator)||' ',legal_entity,lower(license_number)||' ',jurisdiction,'unverified',verification_url from broker_regulations where regulator='DFSA' and license_number='F001780';
@@ -160,6 +165,12 @@ with sync_playwright() as p:
  for slug,phrase in [("d-prime","UK warning, not a home-country licence"),("trive","appointment of Grant Thornton")]:
   page.goto("http://localhost:3100/brokers/"+slug)
   expect(page.locator("#broker-regulation").get_by_text(phrase,exact=False)).to_be_visible()
+ page.goto("http://localhost:3100/brokers/d-prime")
+ expect(page.locator("#broker-regulation").get_by_text("company number 700238",exact=False)).to_be_visible()
+ expect(page.locator("#broker-regulation").get_by_text("UK warning, not a home-country licence",exact=False)).to_be_visible()
+ page.goto("http://localhost:3100/brokers/dukascopy")
+ expect(page.locator("#broker-regulation").get_by_text("30 November 2026",exact=False)).to_be_visible()
+ expect(page.locator("#broker-regulation").get_by_text("numbered-licence verification badge withheld",exact=False)).to_be_visible()
  print("PASS all 15 original identity rows public display, exact warnings, no false active badge")
  page.goto("http://localhost:3100/brokers/key-to-trading")
  expect(page.get_by_role("img",name="Key to Trading logo",exact=True).first).to_be_visible()

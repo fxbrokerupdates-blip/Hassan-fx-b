@@ -511,7 +511,7 @@
       "run": 47478863298,
       "observedAt": "2026-12-05T04:29:06.428060+00:00",
       "source": "https://register.fca.org.uk/s/search?q=D%20Prime%20Vanuatu%20Limited&type=Companies",
-      "reason": "FCA warning glossary confirms 13 November 2026 warning; current home authorization not established.",
+      "reason": "UK warning remains unverified for authorization; separate VFSC current index and cached register identify active home-country classes A/B/C. Separate company number is not a verified licence identifier.",
       "development": {
         "slug": "d-prime",
         "regulator": "FCA",
@@ -525,7 +525,16 @@
         "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
         "checkedOn": "2026-12-05",
         "status": "exact development readback; authorization remains unresolved"
-      }
+      },
+      "supplementalEvidence": [
+        {
+          "source": "https://www.vfsc.vu/financial-dealers-licensee-list/",
+          "reviewDate": "2026-12-05",
+          "finding": "Financial Dealers Licensee List exact entity, 17 April 2023, company number 700238, classes A/B/C, active; current indexed extract matches opened cached copy.",
+          "identifierType": "Company number, not independent licence number",
+          "limitations": "UK warning unchanged; current UK authorization not established."
+        }
+      ]
     },
     {
       "originalRow": 19,
@@ -544,21 +553,31 @@
       "run": 47478863298,
       "observedAt": "2026-12-05T04:29:09.581654+00:00",
       "source": "https://www.finma.ch/en/finma-public/authorised-institutions-individuals-and-products/",
-      "reason": "FINMA official landing page did not establish exact current entry; indexed list dated 23 November 2026, opened PDF version was stale and screenshot unavailable. No current badge.",
+      "reason": "Exact 30 November 2026 FINMA French bank list entry retrieved; no separate licence identifier and screenshot unavailable. Dated bank authorization observation; not a current numbered licence badge.",
       "development": {
         "slug": "dukascopy",
         "regulator": "FINMA",
         "license_number": null,
         "legal_entity": "Dukascopy Bank SA",
         "status": "unverified",
-        "verification_url": "https://www.finma.ch/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?la=de",
+        "verification_url": "https://www.finma.ch/fr/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?hash=BFE26CE88A3155CBEF75798253490020&sc_lang=fr",
         "verified_at": null
       },
       "persistence": {
         "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
         "checkedOn": "2026-12-05",
         "status": "exact development readback; authorization remains unresolved"
-      }
+      },
+      "supplementalEvidence": [
+        {
+          "source": "https://www.finma.ch/fr/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?hash=BFE26CE88A3155CBEF75798253490020&sc_lang=fr",
+          "reviewDate": "2026-12-05",
+          "documentDate": "2026-11-30",
+          "page": 6,
+          "finding": "Bank category 5; exact entity; no cessation mark in extracted row.",
+          "limitations": "PDF text retrieved; screenshot unavailable. No numbered licence."
+        }
+      ]
     },
     {
       "originalRow": 20,
