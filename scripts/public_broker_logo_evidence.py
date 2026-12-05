@@ -3,7 +3,7 @@ import base64, hashlib, json
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
-targets=[("m4markets","https://m4markets.eu/")]
+targets=[("liteforex","https://www.liteforex.eu/")]
 with sync_playwright() as p:
  browser=p.chromium.launch()
  for slug,url in targets:
@@ -31,7 +31,7 @@ with sync_playwright() as p:
   except Exception as e: print("UNAVAILABLE",slug,type(e).__name__,str(e)[:200])
   finally:context.close()
  # Read current public disclosure pages independently; no login or external messages.
- pages=[("m4markets","https://m4markets.eu/accounts/account-types/"),("m4markets","https://m4markets.eu/accounts/professional-trader/"),("m4markets","https://m4markets.eu/accounts/deposit-withdrawals/"),("m4markets","https://m4markets.eu/about/contact-us/")]
+ pages=[("liteforex","https://www.liteforex.eu/trading/account-types/"),("liteforex","https://www.liteforex.eu/trading/account-types/ecn/"),("liteforex","https://www.liteforex.eu/trading/payment-method/"),("liteforex","https://www.liteforex.eu/contacts/")]
  for slug,url in pages:
   ctx=browser.new_context()
   try:
