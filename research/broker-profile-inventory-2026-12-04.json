@@ -1148,6 +1148,39 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "The site states services are supplied by the relevant entity; exact entity-specific terms unresolved."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Company 218548; broker-disclosed Global Business Licence GB24203929",
+          "entity": "Blueberry Markets (Mauritius) Ltd",
+          "jurisdiction": "Mauritius",
+          "source": "https://blueberrymarkets.com/trading/account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Global page lists both operators and separately redirects to Australian website. Trading conditions cannot automatically be applied to either; company identifier is not a numbered licence."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Company 700697; broker-disclosed VFSC dealer classes A, B and C",
+          "entity": "Blueberry Markets (V) Ltd",
+          "jurisdiction": "Vanuatu",
+          "source": "https://blueberrymarkets.com/trading/account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Global page lists both operators and separately redirects to Australian website. Trading conditions cannot automatically be applied to either; company identifier is not a numbered licence."
+        },
+        {
+          "category": "restriction",
+          "field": "Published group residence exclusion",
+          "value": "Global page excludes Malaysia and Indonesia, among other jurisdictions",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://blueberrymarkets.com/trading/account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Public page contains a Malaysia retail-client prohibition. No override or attempt to access a restricted signup; exact local contracting entity remains unresolved."
         }
       ]
     }
@@ -1162,7 +1195,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 3,
+    "sources": 2,
     "latest": "2026-11-25 05:44:47.413251+00",
     "research": {
       "url": "https://www.capex.com/eu",
@@ -1188,6 +1221,39 @@
           "checkedOn": "2026-12-04",
           "jurisdiction": "Cyprus",
           "restrictions": "Stock investing page, not a CFD-account specification. Current availability requires checking."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "KW Investments Ltd; broker-disclosed Seychelles FSA SD020",
+          "entity": "KW Investments Ltd",
+          "jurisdiction": "Seychelles",
+          "source": "https://capex.com/en/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "International page operator differs from previously recorded Cyprus stock-investing entity; no independent current licence check."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "International page excludes EU, Japan, Canada, Spain and USA residents",
+          "entity": "KW Investments Ltd",
+          "jurisdiction": "Seychelles",
+          "source": "https://capex.com/en/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Published examples of excluded jurisdictions; eligibility not guaranteed."
+        },
+        {
+          "category": "overview",
+          "field": "Published opening amount",
+          "value": "USD 100 general opening minimum; higher account-package thresholds listed",
+          "entity": "KW Investments Ltd",
+          "jurisdiction": "Seychelles",
+          "source": "https://capex.com/en/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Cached page has duplicate package descriptions and different thresholds. Do not treat as account-specific verified minimum."
         }
       ]
     }
@@ -1202,7 +1268,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 3,
     "latest": "2026-11-25 04:36:14.493724+00",
     "research": {
       "url": "https://capital.com/",
@@ -1228,6 +1294,28 @@
           "checkedOn": "2026-12-04",
           "jurisdiction": "Cyprus",
           "restrictions": "EU privacy policy identifies this entity; individual client agreement and regulator register must be checked separately. No current licence status independently established."
+        },
+        {
+          "category": "payment",
+          "field": "Payment-method scope conflict",
+          "value": "EU-labelled page presents AED and UAE-only direct transfer details",
+          "entity": "Capital Com SV Investments Limited",
+          "jurisdiction": "Cyprus",
+          "source": "https://capital.com/en-eu/about-us/payments-and-withdrawals",
+          "checkedOn": "2026-12-05",
+          "status": "conflicting",
+          "restrictions": "Page footer includes the Cyprus operator but funding body is UAE-targeted; no EU deposit/withdrawal amounts inferred."
+        },
+        {
+          "category": "overview",
+          "field": "Minimum funding methodology",
+          "value": "Minimum funding depends on payment method, account currency and applicable entity",
+          "entity": "Capital Com SV Investments Limited",
+          "jurisdiction": "Cyprus",
+          "source": "https://capital.com/en-eu/ways-to-trade/cfd-trading/what-is-cfd-trading",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Public explainer confirms scope dependency, not exact Cyprus account terms."
         }
       ]
     }
@@ -1242,7 +1330,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 1,
+    "sources": 5,
     "latest": "2026-11-25 04:45:07.420833+00",
     "research": {
       "url": "https://cfi.trade/en/trade/forex",
@@ -1303,6 +1391,62 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Broker disclosure only; independently check CMA register before claiming current authorization."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Credit Financier Invest (CFI) Ltd; broker-disclosed CIF licence 179/12",
+          "entity": "Credit Financier Invest (CFI) Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://cfi.trade/en/cy/faqs",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Cyprus page identifies operator; group FAQ terms may not apply locally."
+        },
+        {
+          "category": "overview",
+          "field": "Account types",
+          "value": "Zero Commission; Dynamic Trader",
+          "entity": "Credit Financier Invest (CFI) Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://cfi.trade/en/cy/faqs",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Cyprus website account navigation lists these two CFD account categories; separate investing menu and exact live onboarding roster not verified."
+        },
+        {
+          "category": "instrument",
+          "field": "Instrument categories",
+          "value": "FX, share, energy, metal, index, ETF, crypto and bond CFDs; separate stock/ETF investing menu",
+          "entity": "Credit Financier Invest (CFI) Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://cfi.trade/en/cy/faqs",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Website navigation, not an assertion that every instrument is offered to every client."
+        },
+        {
+          "category": "support",
+          "field": "Support channels",
+          "value": "+357 24 400270; official Contact Us channel",
+          "entity": "Credit Financier Invest (CFI) Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://cfi.trade/en/cy/faqs",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Published Cyprus contact footer; no outbound contact made."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "Zero Commission account advertised without separate trade commission",
+          "entity": "Credit Financier Invest (CFI) Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Zero Commission",
+          "source": "https://cfi.trade/en/cy/accounts/zero-commission",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Indexed account page; spreads and commission may vary. Exact instrument exceptions require review."
         }
       ]
     }
@@ -1317,7 +1461,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 1,
     "latest": "2026-11-25 05:47:09.118514+00",
     "research": {
       "url": "https://www.schwab.com/learn/story/what-is-forex-trading",
@@ -1355,6 +1499,63 @@
           "checkedOn": "2026-12-04",
           "jurisdiction": "United States",
           "restrictions": "Broker disclosure; instrument availability may change."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Charles Schwab Futures and Forex LLC",
+          "entity": "Charles Schwab Futures and Forex LLC",
+          "jurisdiction": "United States",
+          "source": "https://www.schwab.com/forex",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Publisher names the forex service provider separately from affiliated brokerage and media entities. Current NFA status remains independently unresolved."
+        },
+        {
+          "category": "platform",
+          "field": "Trading platforms",
+          "value": "thinkorswim desktop, web and mobile",
+          "entity": "Charles Schwab Futures and Forex LLC",
+          "jurisdiction": "United States",
+          "account": "Forex",
+          "source": "https://www.schwab.com/forex",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Platform family for forex; eligible brokerage account required."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "Variable bid/ask spread; cost included in price",
+          "entity": "Charles Schwab Futures and Forex LLC",
+          "jurisdiction": "United States",
+          "account": "Forex",
+          "source": "https://www.schwab.com/forex",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "No fixed minimum or average pip figure claimed."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional and client-class eligibility",
+          "value": "Eligible Schwab brokerage account required for forex application",
+          "entity": "Charles Schwab Futures and Forex LLC",
+          "jurisdiction": "United States",
+          "source": "https://www.schwab.com/forex",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Not a complete residence-eligibility statement."
+        },
+        {
+          "category": "support",
+          "field": "Support channels",
+          "value": "Forex desk 24/5 at 800-435-9050; general forex enquiries 877-656-8748; chat",
+          "entity": "Charles Schwab Futures and Forex LLC",
+          "jurisdiction": "United States",
+          "source": "https://www.schwab.com/forex",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official contact information; no outbound contact."
         }
       ]
     }
@@ -1369,7 +1570,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 4,
     "latest": "2026-11-25 05:45:32.944537+00",
     "research": {
       "url": "https://www.cmcmarkets.com/",
@@ -1453,6 +1654,122 @@
           "checkedOn": "2026-12-05",
           "status": "historical",
           "restrictions": "Regulator-origin snapshot accessed on review date, potentially cached. Does not establish fresh current authorization, wider group permissions or client-residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "CMC Markets UK plc; company 02448409; broker-disclosed FCA 173730",
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "source": "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "UK site separately identifies CMC Markets Investments Limited; not a fresh independent authorization result."
+        },
+        {
+          "category": "overview",
+          "field": "Account types",
+          "value": "Spread betting; CFD; FX Active; CMC Pro; Institutional",
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "source": "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Retail, professional and business categories in UK comparison; investment products in separate menu not included."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "No opening minimum; sufficient margin required to trade",
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "account": "Spread betting",
+          "source": "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "FAQ gives general opening rule and expressly names the three retail products; funding method minima may differ."
+        },
+        {
+          "category": "account",
+          "field": "Maximum retail leverage",
+          "value": "Up to 30:1",
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "account": "Spread betting",
+          "source": "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Exact UK retail account comparison; lower instrument-specific limits apply."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "No opening minimum; sufficient margin required to trade",
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "account": "CFD",
+          "source": "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "FAQ gives general opening rule and expressly names the three retail products; funding method minima may differ."
+        },
+        {
+          "category": "account",
+          "field": "Maximum retail leverage",
+          "value": "Up to 30:1",
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "account": "CFD",
+          "source": "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Exact UK retail account comparison; lower instrument-specific limits apply."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "No opening minimum; sufficient margin required to trade",
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "account": "FX Active",
+          "source": "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "FAQ gives general opening rule and expressly names the three retail products; funding method minima may differ."
+        },
+        {
+          "category": "account",
+          "field": "Maximum retail leverage",
+          "value": "Up to 30:1",
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "account": "FX Active",
+          "source": "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Exact UK retail account comparison; lower instrument-specific limits apply."
+        },
+        {
+          "category": "instrument",
+          "field": "Instrument categories",
+          "value": "FX, indices, commodities, shares, ETFs and treasuries",
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "source": "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "UK derivative-product menu; product eligibility varies."
+        },
+        {
+          "category": "support",
+          "field": "Support channels",
+          "value": "+44 20 7170 8200; clientmanagement@cmcmarkets.co.uk",
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "source": "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "UK footer states weekday 24-hour telephone availability; no outbound contact made."
         }
       ]
     }
@@ -1467,7 +1784,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 1,
+    "sources": 4,
     "latest": "2026-11-25 04:45:07.420833+00",
     "research": {
       "url": "https://www.colmexpro.com/",
@@ -1527,6 +1844,85 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Official publisher disclosure retrieved or indexed on review date. Confirm applicable agreement, availability and residence eligibility; no independent current licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Colmex Pro Ltd; HE260064; broker-disclosed CySEC 123/10",
+          "entity": "Colmex Pro Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://www.colmexpro.com/pricing/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Publisher identity; Cyprus licence separately recorded in regulatory section."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "No new CFD clients from 30 January 2026; listed exclusions include Canada, Iran, Japan, Myanmar, North Korea and USA",
+          "entity": "Colmex Pro Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://www.colmexpro.com/pricing/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Existing CFD pricing is historical-client material; do not present it as a currently open new-client offering."
+        },
+        {
+          "category": "instrument",
+          "field": "Published available products",
+          "value": "Stock, ETF and options products; legacy CFD pricing for existing clients only",
+          "entity": "Colmex Pro Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://www.colmexpro.com/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Published new-client product menu; not a complete legal account roster."
+        },
+        {
+          "category": "account",
+          "field": "FX pip spread",
+          "value": "Not applicable",
+          "entity": "Colmex Pro Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Equity Account",
+          "source": "https://www.colmexpro.com/tradingview/",
+          "checkedOn": "2026-12-05",
+          "status": "unverified",
+          "restrictions": "TradingView integration is explicitly Equity Account only. FX pip spreads do not apply to that equity-only offering; equity prices and commissions still apply."
+        },
+        {
+          "category": "platform",
+          "field": "Trading platforms",
+          "value": "TradingView integration for Equity Account",
+          "entity": "Colmex Pro Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Equity Account",
+          "source": "https://www.colmexpro.com/tradingview/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Not offered for CFD accounts."
+        },
+        {
+          "category": "payment",
+          "field": "Deposit methods",
+          "value": "Bank transfer and credit card",
+          "entity": "Colmex Pro Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://www.colmexpro.com/faq/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Published funding FAQ; exact local method fees and minimums may differ."
+        },
+        {
+          "category": "support",
+          "field": "Support channels",
+          "value": "+357 25 030036",
+          "entity": "Colmex Pro Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://www.colmexpro.com/pricing/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Published Cyprus office telephone; no outbound contact made."
         }
       ]
     }
@@ -1541,7 +1937,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 3,
+    "sources": 5,
     "latest": "2026-11-25 05:47:42.29031+00",
     "research": {
       "url": "https://www.dooprime.com/",
@@ -1578,6 +1974,28 @@
           "checkedOn": "2026-12-04",
           "status": "conflicting",
           "restrictions": "Conflicts with official guide stating USD 5; exact regional entity unresolved."
+        },
+        {
+          "category": "overview",
+          "field": "Published commission schedule",
+          "value": "STP and Cent no separate commission; ECN USD 3 per lot per side",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://www.dooprime.com/media-center/trading-guides-education/d-prime-trading-costs-explained-spreads-fees-commissions",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Group pricing guide does not establish exact Vanuatu or other contracting entity; UK warning remains separate."
+        },
+        {
+          "category": "platform",
+          "field": "Published copy-trading platforms",
+          "value": "MT4 and MT5; STP, ECN and Cent accounts referenced",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://help.dooprime.com/hc/en-gb/articles/15588061731727-Flexible-CopyTrading-FAQs",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Copy-trading feature guide, not proof of complete funded account roster or regional eligibility."
         }
       ]
     }
@@ -1592,7 +2010,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 2,
+    "sources": 5,
     "latest": "2026-11-25 05:47:09.118514+00",
     "research": {
       "url": "https://www.dukascopy.com/swiss/english/forex/trading/",
@@ -1653,6 +2071,52 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Dukascopy Bank SA",
+          "entity": "Dukascopy Bank SA",
+          "jurisdiction": "Switzerland",
+          "source": "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/link/?mob=1",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Swiss bank's own general forex feature page; independent dated FINMA observation remains separate."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 100",
+          "entity": "Dukascopy Bank SA",
+          "jurisdiction": "Switzerland",
+          "account": "Forex/CFD",
+          "source": "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/link/?mob=1",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Bank general features identify USD 100 ECN opening availability, subject to account/profile conditions."
+        },
+        {
+          "category": "account",
+          "field": "Commission model",
+          "value": "Variable according to account size and monthly volume",
+          "entity": "Dukascopy Bank SA",
+          "jurisdiction": "Switzerland",
+          "account": "Forex/CFD",
+          "source": "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/link/?mob=1",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Bank general features describe conditional commission schedules; no universal rate inferred."
+        },
+        {
+          "category": "payment",
+          "field": "Published funding methods",
+          "value": "Payment cards, Skrill, Neteller; designated crypto-fundable account options",
+          "entity": "Dukascopy Bank SA",
+          "jurisdiction": "Switzerland",
+          "source": "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/funding-facilities/?p=DFT",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Cached bank funding schedule; only own-name wallet funding, crypto eligibility requires designated account."
         }
       ]
     }
@@ -1667,7 +2131,7 @@
     "payments": 0,
     "logo": false,
     "dated": false,
-    "sources": 1,
+    "sources": 4,
     "latest": "2026-11-25 04:42:19.857276+00",
     "research": {
       "url": "https://www.easy-markets.com/int/en-my/",
@@ -1704,6 +2168,28 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Official publisher disclosure retrieved or indexed on review date. Confirm applicable agreement, availability and residence eligibility; no independent current licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "Website operator disclosure",
+          "value": "EF Worldwide Ltd, registration 2031075; broker-disclosed BVI SIBA/L/20/1135",
+          "entity": "EF Worldwide Ltd",
+          "jurisdiction": "British Virgin Islands",
+          "source": "https://www.easy-markets.com/int/en-my/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Indexed international page names BVI operator and a distinct Cyprus appointed representative; no current exact licensing or residency claim."
+        },
+        {
+          "category": "overview",
+          "field": "EU entity disclosure",
+          "value": "Easy Forex Trading Ltd; registration HE203997",
+          "entity": "Easy Forex Trading Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://www.easy-markets.com/eu/legal-document/html/privacy-policy/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Indexed EU privacy policy identifies entity; international account table cannot be applied to Cyprus."
         }
       ]
     }

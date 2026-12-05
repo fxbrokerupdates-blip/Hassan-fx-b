@@ -32,11 +32,13 @@ describe("public broker field classifications (not approval)",()=>{
    const counts={...totals};for(const k of Object.keys(counts))counts[k]=0;
    for(const row of rows.slice(n*10,n*10+10)){
     const matrix=classifyProfileFields(row.research.facts,now);expect(matrix,row.slug).not.toBeNull();
-    expect(new Set(matrix!.map(f=>f.field)).size,row.slug).toBe(Object.keys(FIELD_ALIASES).length);
+    expect(Object.keys(FIELD_ALIASES).every(field=>matrix!.some(f=>f.field===field)),row.slug).toBe(true);
     for(const f of matrix!){counts[f.state]++;totals[f.state]++;if(f.state!=="Under review")expect(f.evidence.length).toBeGreaterThan(0);}
    }
    console.log("FIELD_BATCH",JSON.stringify({batch:n+1,profiles:10,counts}));
   }
+  expect(totals["Not publicly disclosed"]).toBeGreaterThan(0);
+  expect(totals["Not applicable"]).toBeGreaterThan(0);
   console.log("FIELD_TOTAL",JSON.stringify(totals));
  });
 });

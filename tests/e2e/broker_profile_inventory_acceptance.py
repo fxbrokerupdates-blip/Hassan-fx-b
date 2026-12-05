@@ -70,6 +70,13 @@ for _ in range(2):
   actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug="+lit(slug)))
   assert actual["last_verified_at"] is None and actual["profile_facts"]==rr["research"]["facts"]
 print("PASS ten-broker public evidence batch and two explicit field-state markers persisted exactly; no whole-profile promotion")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/broker-field-classification-batch-02-2026-12-05.sql")],check=True)
+ for slug in ["blueberry","capex","capital-com","cfi","charles-schwab","cmc-markets","colmex-pro","d-prime","dukascopy","easymarkets"]:
+  rr=next(r for r in rows if r["slug"]==slug)
+  actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug="+lit(slug)))
+  assert actual["last_verified_at"] is None and actual["profile_facts"]==rr["research"]["facts"]
+print("PASS second ten-broker evidence batch and exact replay, preserving Colmex new-client restriction")
 # Replay the separately reviewed LX Prime account-data import. It must not set whole-profile verification.
 lx=next(r for r in rows if r["slug"]=="lirunex")
 for _ in range(2):
@@ -188,6 +195,8 @@ with sync_playwright() as p:
   expect(coverage).to_be_visible()
   coverage.locator("summary").click()
   expect(coverage.locator("[data-field-state]").first).to_be_visible()
+  if r["slug"]=="iforex": expect(coverage.locator('[data-field-state="Not publicly disclosed"]').filter(has_text="Minimum deposit")).to_have_count(1)
+  if r["slug"] in ["fxglobe","colmex-pro"]: expect(coverage.locator('[data-field-state="Not applicable"]').filter(has_text="FX pip spread")).to_have_count(1)
   for state in ["Verified","Under review","Not publicly disclosed","Not applicable"]:
    assert int(coverage.locator('[data-state-count="'+state+'"]').inner_text())==coverage.locator('[data-field-state="'+state+'"]').count(),(r["slug"],state)
   for item in coverage.locator('[data-field-state="Verified"],[data-field-state="Not publicly disclosed"],[data-field-state="Not applicable"]').all():

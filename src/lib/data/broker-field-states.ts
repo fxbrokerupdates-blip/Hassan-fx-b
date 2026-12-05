@@ -103,7 +103,7 @@ export const FIELD_ALIASES={
 export type FieldName=keyof typeof FIELD_ALIASES;
 export const ACCOUNT_FIELDS:FieldName[]=["Minimum deposit","Spreads","Commission","Leverage","Trading platforms"];
 export type FieldState="Verified"|"Not publicly disclosed"|"Under review"|"Not applicable";
-export type FieldResult={field:FieldName;entity:string;jurisdiction:string;account:string|null;state:FieldState;reason:string;evidence:ProfileFact[]};
+export type FieldResult={field:FieldName|"FX pip spread";entity:string;jurisdiction:string;account:string|null;state:FieldState;reason:string;evidence:ProfileFact[]};
 const invalidScope=new Set(["Not established","Multiple jurisdictions","International Markets page","International site","Malaysia-targeted international page","United Kingdom (restriction)"]);
 const scoped=(f:ProfileFact)=>!!f.entity&&!f.entity.includes(" / ")&&!invalidScope.has(f.entity)&&!!f.jurisdiction&&!invalidScope.has(f.jurisdiction);
 const recent=(f:ProfileFact,now:Date)=>now.getTime()-Date.parse(f.checkedOn)>=0&&now.getTime()-Date.parse(f.checkedOn)<=90*86400000;
@@ -146,6 +146,8 @@ export function classifyProfileFields(data:unknown,now=new Date()):FieldResult[]
   for(const f of roster)for(const a of f.value.split(";").map(s=>s.trim()).filter(Boolean))accounts.add(a);
   if(!accounts.size)for(const field of ACCOUNT_FIELDS)add(field,null,fs.filter(f=>!f.account&&match(f,field)&&explicitFieldState(f,now)!==null));
   else for(const account of accounts)for(const field of ACCOUNT_FIELDS)add(field,account,fs.filter(f=>f.account===account&&match(f,field)));
+  // Extra narrowly scoped FX pip spread exceptions never satisfy the generic spread approval field.
+  for(const account of accounts){const evidence=fs.filter(f=>f.account===account&&f.field==="FX pip spread");if(evidence.length)out.push({field:"FX pip spread",entity,jurisdiction,account,evidence,...classifyFieldEvidence(evidence,now)});}
  }
  return out;
 }
