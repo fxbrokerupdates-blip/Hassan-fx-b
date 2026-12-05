@@ -279,6 +279,22 @@ with sync_playwright() as p:
         passed("public account keyboard focus, notification, member saved-content and global search navigation")
         # Desktop forms, data states, native confirmation and table controls.
         g.goto(BASE+"/trading-calculators")
+        shortcuts=g.locator(".fx-v2-tools-grid a")
+        expect(shortcuts).to_have_count(8)
+        for shortcut in shortcuts.all():
+            href=shortcut.get_attribute("href")
+            assert href and href.startswith("#"), "Calculator shortcut must target a real section"
+            expect(g.locator(href)).to_have_count(1)
+        passed("calculator shortcuts resolve to actual result or session sections")
+        m.goto(BASE+"/dashboard/settings")
+        sections=m.get_by_role("navigation",name="Settings sections")
+        expect(sections).to_be_visible()
+        for item in sections.get_by_role("link").all():
+            target=item.get_attribute("href")
+            assert target and target.startswith("#")
+            expect(m.locator(target)).to_have_count(1)
+        expect(m.locator(".fx-v3-member-nav .fx-v3-nav-caption")).to_have_count(5)
+        passed("member navigation groups and settings section destinations")
         calc=g.locator(".fx-calculator-board")
         lots=calc.locator(".fx-calculator-result").filter(has=g.get_by_text("Risk-based lots",exact=True))
         expect(lots).to_have_count(1)

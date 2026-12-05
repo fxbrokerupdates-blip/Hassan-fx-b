@@ -29,8 +29,9 @@ export default async function SettingsPage() {
   const langs: string[] = prefs?.content_languages ?? ["en"];
   const n = np ?? {};
   return (
-    <div className="max-w-3xl space-y-6 fx-member-settings">
-      <h2 className="font-display text-2xl font-bold">Account <span className="gold-text">Settings</span></h2>
+    <div className="max-w-5xl space-y-6 fx-member-settings">
+      <header className="fx-v3-settings-heading"><h2 className="font-display text-2xl font-bold">Account <span className="gold-text">Settings</span></h2><p className="text-sm text-muted">Manage your preferences, privacy and account security.</p></header>
+      <nav className="fx-v3-section-nav" aria-label="Settings sections">{[["preferences","Markets & language"],["notifications","Notifications"],["privacy","Privacy"],["security","Security"],["your-data","Your data"]].map(([id,label])=><a key={id} href={"#"+id}>{label}</a>)}</nav>
 
       <section id="preferences" className="card-plain p-6">
         <h3 className="mb-3 font-display text-lg font-bold">Market preferences</h3>
@@ -72,7 +73,7 @@ export default async function SettingsPage() {
         </ActionForm>
       </section>
 
-      <section className="card-plain space-y-4 p-6">
+      <section id="security" className="card-plain space-y-4 p-6">
         <h3 className="font-display text-lg font-bold">Security</h3>
         <ActionForm action={changePasswordAction} submit="Change password" className="grid gap-3 sm:grid-cols-3">
           <input name="current_password" type="password" autoComplete="current-password" required placeholder="Current password" className="input" aria-label="Current password" />
@@ -83,7 +84,7 @@ export default async function SettingsPage() {
         <div><p className="label">Active sessions</p><SessionsPanel /></div>
       </section>
 
-      <section className="card-plain p-6">
+      <section id="your-data" className="card-plain p-6">
         <h3 className="mb-3 font-display text-lg font-bold">Your data</h3>
         <AccountRequests />
       </section>

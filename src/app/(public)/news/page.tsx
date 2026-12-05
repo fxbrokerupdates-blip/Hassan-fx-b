@@ -34,6 +34,7 @@ export default async function AllNewsPage({ searchParams }: { searchParams: Prom
   const sp = await searchParams;
   const tab = oneOf(sp, "tab", TABS.map((t) => t.key)) ?? "all";
   const month = str(sp, "month", 7);
+  const market = str(sp, "market", 30);
   const config = await getSiteConfig();
   const base: NewsQuery = {};
   if (tab === "broker" || tab === "trading") base.type = tab;
@@ -54,7 +55,7 @@ export default async function AllNewsPage({ searchParams }: { searchParams: Prom
             className={cn("rounded-full px-4 py-1.5 font-condensed text-[15px] font-semibold ring-1",
               tab === t.key ? "bg-gold-500 text-navy-950 ring-gold-500" : "text-white/85 ring-white/15 hover:text-gold-400")}>{t.label}</Link>
         ))}
-        {["forex","gold","crypto","indices","market_analysis"].map(m=><Link key={m} className="btn-outline px-3 py-2 capitalize" href={"/news?market="+m}>{m.replace("_"," ")}</Link>)}<details className="relative ml-auto">
+        {["forex","gold","crypto","indices","market_analysis"].map(m=><Link key={m} className="btn-outline px-3 py-2 capitalize fx-v3-market-filter" aria-current={market===m?"page":undefined} href={"/news?market="+m}>{m.replace("_"," ")}</Link>)}<details className="relative ml-auto">
           <summary className="cursor-pointer list-none rounded-full px-4 py-1.5 text-sm ring-1 ring-white/15">Archives ▾</summary>
           <div className="absolute right-0 z-20 mt-2 w-52 rounded-xl border border-white/10 bg-navy-900 p-2 shadow-xl">
             {lastMonths(12).map((m) => (

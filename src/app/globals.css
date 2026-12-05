@@ -1745,3 +1745,54 @@ a.fx-partner-card:hover{border-color:#f5c542;background-color:#253b4b}
 @media(prefers-reduced-motion:reduce){
   .fx-pro-dropdown a,.fx-terminal-sidebar nav a{transition:none}
 }
+
+/* Premium V3.1 — compact section navigation and readable task-oriented detail pages. */
+.fx-v3-section-nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1px solid #344d63;border-radius:12px;background:#0b2034}
+.fx-v3-section-nav a{display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;border:1px solid #435b70;border-radius:8px;color:#eaf2fb;font-weight:600;font-size:13px}
+.fx-v3-section-nav a:hover,.fx-v3-section-nav a:focus-visible{border-color:#ffce52;color:#ffe18a;background:#203950}
+.fx-v3-nav-caption{margin:12px 10px 5px;color:#aebfd1;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.fx-v3-member-nav-item:first-child .fx-v3-nav-caption{margin-top:4px}
+.fx-terminal-sidebar .fx-v3-member-nav>div{margin-block:0}
+.fx-terminal-sidebar .fx-v3-member-nav-item>a{min-height:36px}
+.fx-member-settings section[id],.fx-member-trader section[id],.fx-calculator-result[id],#tool-sessions{scroll-margin-top:110px}
+.fx-v3-settings-heading{padding:17px 20px;border:1px solid #395670;border-radius:14px;background:linear-gradient(110deg,#16334e,#0d2033)}
+.fx-v3-settings-heading p{margin-top:6px}
+.fx-member-settings section.card-plain>h3{padding-bottom:10px;border-bottom:1px solid #344d63}
+.fx-member-settings fieldset{min-width:0}
+.fx-member-settings fieldset label{min-height:36px}
+.fx-member-trader .card-plain>h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid #344d63}
+.fx-v3-evidence-stat{padding:11px;border:1px solid #3c5369;border-radius:9px;background:#0c2135}
+.fx-v3-evidence-stat>p:first-child{font-size:22px;color:#f4f8ff}
+.fx-v3-evidence-stat[data-evidence-state="Verified"]{border-left:3px solid #51c990}
+.fx-v3-evidence-stat[data-evidence-state="Under review"]{border-left:3px solid #d9ac56}
+.fx-v3-evidence-label{display:inline-flex;align-items:center;padding:3px 7px;border-radius:6px;background:#233b50;color:#dce8f7}
+.fx-v3-evidence-label[data-evidence-state="Verified"]{background:#123e31;color:#b5f5d7}
+.fx-v3-evidence-label[data-evidence-state="Under review"]{background:#4a361b;color:#ffdda1}
+.fx-v3-evidence-detail>summary{padding:9px 12px;border:1px solid #435b70;border-radius:8px}
+.fx-v3-evidence-detail[open]>summary{margin-bottom:8px}
+.fx-calculator-result:target{outline:2px solid #e1ab39;outline-offset:3px}
+.fx-calculator-result{min-width:0;overflow-wrap:anywhere}
+.fx-v3-calc-help{margin-block:5px 12px}
+.fx-v3-market-filter[aria-current=page]{border-color:#c79a36;background:#ffdf87;color:#102030}
+.fx-public-main .fx-page-heading .fx-heading-copy h1{letter-spacing:-.025em}
+@media(min-width:1024px){
+ .fx-v3-home-board .fx-v2-panel,.fx-public-main .fx-v2-panel:not(.fx-v2-dark){border-radius:14px}
+ .fx-v3-home-board .fx-v2-panel-head{padding-bottom:8px;border-bottom:1px solid #dce5f1}
+ .fx-v3-home-board .fx-v2-broker-line,.fx-v3-home-board .fx-v2-event{border-radius:6px}
+ .fx-v3-home-board .fx-v2-broker-line:hover,.fx-v3-home-board .fx-v2-event:hover{background:#edf3fa}
+ .fx-public-main .fx-v2-tool{border-radius:14px;transition:box-shadow .15s,border-color .15s}
+ .fx-public-main .fx-v2-tool:hover{border-color:#d5ae55;box-shadow:0 5px 18px #00183025}
+ .fx-public-main .fx-v2-calendar-main .fx-calendar-table,.fx-public-main .fx-news-filters{border-radius:14px}
+ .fx-public-main .fx-article-page .fx-article-aside .card-plain,.fx-public-main .fx-profile-jump{border-radius:14px}
+ .fx-public-main .fx-profile-jump a{padding-block:9px}
+ .fx-public-main .fx-v2-quick-calc .fx-calculator-result{border-radius:10px}
+ .fx-terminal-main .fx-member-settings .card-plain{border-radius:14px}
+}
+@media(max-width:1023px){
+ .fx-v3-section-nav{padding:8px;gap:6px}
+ .fx-v3-section-nav a{min-height:44px;padding:8px 11px}
+ .fx-member-settings section.card-plain{padding:16px}
+ .fx-v3-evidence-stat{padding:9px}
+ .fx-v3-evidence-stat>p:first-child{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.fx-public-main .fx-v2-tool{transition:none}}

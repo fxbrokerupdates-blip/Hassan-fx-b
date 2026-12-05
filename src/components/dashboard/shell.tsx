@@ -27,22 +27,35 @@ function isActive(pathname: string, search: URLSearchParams, href: string) {
   return [...want.entries()].every(([k, v]) => (search.get(k) ?? "all") === v);
 }
 
-function Nav({ items, onNavigate }: { items: ShellItem[]; onNavigate?: () => void }) {
+function Nav({ items, onNavigate, grouped=false }: { items: ShellItem[]; onNavigate?: () => void; grouped?:boolean }) {
   const pathname = usePathname();
   const sp = useSearchParams();
+  const section=(it:ShellItem)=>{
+    const path=it.href.split("?")[0];
+    if(path==="/dashboard")return "Overview";
+    if(["/dashboard/market-watch","/dashboard/calendar","/dashboard/tools","/dashboard/trader"].includes(path))return "Trading & markets";
+    if(["/dashboard/broker-directory","/dashboard/brokers","/dashboard/ib"].includes(path))return "Brokers & partnerships";
+    if(["/dashboard/news","/dashboard/prompts","/dashboard/scripts","/dashboard/studio","/dashboard/history","/dashboard/saved","/dashboard/community"].includes(path))return "News & resources";
+    return "Account";
+  };
+  const groups=["Overview","Trading & markets","Brokers & partnerships","News & resources","Account"];
+  const ordered=grouped?groups.flatMap(group=>items.filter(it=>section(it)===group)):items;
   return (
-    <nav aria-label="Dashboard" className="flex flex-col gap-0.5">
-      {items.map((it) => {
+    <nav aria-label="Dashboard" className={cn("flex flex-col gap-0.5",grouped&&"fx-v3-member-nav")}>
+      {ordered.map((it,index) => {
         const Icon = ICONS[it.icon] ?? FileText;
         const active = isActive(pathname, sp, it.href);
         return (
-          <Link key={it.href} href={it.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
+          <div className="fx-v3-member-nav-item" key={it.href}>
+          {grouped&&(index===0||section(ordered[index-1])!==section(it))&&<p className="fx-v3-nav-caption">{section(it)}</p>}
+          <Link href={it.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
             className={cn("flex items-center gap-3 rounded-lg px-3 py-2 text-[15px] transition",
               active ? "bg-gold-500 font-semibold text-navy-950" : "text-white/85 hover:bg-white/5 hover:text-white")}>
             <Icon className="size-[18px] shrink-0" />
             <span className="flex-1">{it.label}</span>
             {it.badge ? <span className={cn("rounded-full px-1.5 text-[11px] font-bold", active ? "bg-navy-950 text-gold-400" : "bg-hot text-white")}>{it.badge > 99 ? "99+" : it.badge}</span> : null}
           </Link>
+          </div>
         );
       })}
     </nav>
@@ -71,7 +84,7 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
       <aside className="fx-terminal-sidebar sticky top-0 hidden h-screen flex-col overflow-y-auto border-r border-white/10 bg-navy-900 p-4 scrollbar-thin lg:flex">
         <Logo className="mb-2" />
         <p className="mb-4 px-1 text-[11px] font-semibold uppercase tracking-widest text-gold-400">{variant === "admin" ? "Admin Panel" : "Member Area"}</p>
-        <Suspense><Nav items={desktopItems??items} /></Suspense>
+        <Suspense><Nav items={desktopItems??items} grouped /></Suspense>
         <div className="fx-member-access"><Shield size={19}/><strong>Member Workspace</strong><p>Market research, content and trading tools.</p><Link href="/dashboard/settings">Manage preferences <ArrowUpRight size={13}/></Link></div>
         <div className="mt-auto border-t border-white/10 pt-3">
           {user.isStaff && variant === "member" && (
