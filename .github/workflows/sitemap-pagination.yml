@@ -4,6 +4,7 @@ on:
     branches: [phase-3-4-acceptance-candidate, phase-1-desktop-completion]
     paths:
       - 'src/app/sitemap.ts'
+      - 'src/app/news-sitemap.xml/route.ts'
       - 'src/lib/sitemap-pagination.ts'
       - 'tests/unit/sitemap-pagination.test.ts'
       - 'tests/db/seo-pagination-fixtures.sql'

@@ -23,6 +23,18 @@ with sync_playwright() as p:
         assert len(actual)==1101 and set(actual)==expected,(len(actual),len(expected-set(actual)))
         assert not (expected & recent)
         print("PASS actual capped PostgREST sitemap: all 1101 older published URLs exactly once; none in news sitemap",flush=True)
+        all_recent={BASE+"/news/seo-recent-page-"+str(i).zfill(4) for i in range(1,1102)}
+        recent_list=[e.text for e in news.findall("s:url/s:loc",NS)]
+        assert len(recent_list)==1000 and len(set(recent_list))==1000
+        assert all_recent <= paths
+        selected=[u for u in recent_list if u in all_recent]
+        assert len(selected)>=980 and selected==[BASE+"/news/seo-recent-page-"+str(i).zfill(4) for i in range(1,len(selected)+1)],(len(selected),selected[:3],selected[-3:])
+        assert not any("/news/seo-recent-external-" in u for u in paths|recent)
+        dates=[e.text for e in news.findall("s:url/n:news/n:publication_date",NS)]
+        from datetime import datetime
+        parsed=[datetime.fromisoformat(d.replace("Z","+00:00")) for d in dates]
+        assert parsed==sorted(parsed,reverse=True)
+        print("PASS News sitemap: canonical-first newest 1000 unique entries despite 200-row cap and 250 newer external canonicals",flush=True)
     for slug in ["seo-index-fixture","seo-older-fixture"]:assert BASE+"/news/"+slug in paths
     assert BASE+"/news/seo-index-fixture" in recent
     assert BASE+"/news/seo-older-fixture" not in recent
