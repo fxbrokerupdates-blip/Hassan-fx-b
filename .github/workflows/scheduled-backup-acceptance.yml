@@ -2,7 +2,7 @@ name: Scheduled encrypted backup and independent recovery
 on:
   push:
     branches: [phase-3-4-acceptance-candidate, phase-1-desktop-completion]
-    paths: ['scripts/backup/run-scheduled-backup.sh','tests/e2e/local-stack/backup-scheduled-offsite.sh','tests/e2e/local-stack/backup-remote-recovery.sh','tests/e2e/local-stack/rehearse-legacy-upgrade.sh','.github/workflows/scheduled-backup-acceptance.yml']
+    paths: ['tests/e2e/local-stack/start.sh','tests/db/legacy-release-*.sql','tests/e2e/local-stack/apply-release-candidate.sh','scripts/backup/run-scheduled-backup.sh','tests/e2e/local-stack/backup-scheduled-offsite.sh','tests/e2e/local-stack/backup-remote-recovery.sh','tests/e2e/local-stack/rehearse-legacy-upgrade.sh','.github/workflows/scheduled-backup-acceptance.yml']
 permissions:
   contents: read
 jobs:
