@@ -36,7 +36,7 @@ with sync_playwright() as p:
     expect(ga.get_by_role("status")).to_have_text("Google Analytics permitted.")
     page.wait_for_timeout(1000);assert len(requests)==1,requests
     assert requests[0]["payload"]["path"]=="/privacy"
-    # Actual client navigation, then query-string-only change (no new event).
+    # Query-string-only change must not cause a new event.
     page.evaluate("history.replaceState({}, '', '/privacy?email=secret%40test.invalid&token=secret')")
     page.wait_for_timeout(800);assert len(requests)==1
     page.goto(BASE+"/news/launch-isolated-article?token=secret")
@@ -46,9 +46,34 @@ with sync_playwright() as p:
     page.wait_for_timeout(800);assert len(requests)==2,"auth route tracked"
     page.goto(BASE+"/privacy")
     page.wait_for_timeout(800);assert len(requests)==3
+    # Click genuine Next.js links, retaining the same document and random session.
+    page.evaluate("window.__ga4NavigationMarker = 'same-document'")
+    session = (requests[-1]["payload"]["clientId"], requests[-1]["payload"]["sessionId"])
+    nav=page.get_by_role("navigation",name="Company and support")
+    nav.get_by_role("link",name="Terms",exact=True).click()
+    page.wait_for_url(BASE+"/terms")
+    page.wait_for_timeout(1000)
+    assert page.evaluate("window.__ga4NavigationMarker")=="same-document","full reload instead of client navigation"
+    assert len(requests)==4 and requests[-1]["payload"]["path"]=="/terms",requests
+    assert (requests[-1]["payload"]["clientId"],requests[-1]["payload"]["sessionId"])==session
+    nav.get_by_role("link",name="Terms",exact=True).click()
+    page.wait_for_timeout(800);assert len(requests)==4,"duplicate same-route page view"
+    nav.get_by_role("link",name="Privacy",exact=True).click()
+    page.wait_for_url(BASE+"/privacy")
+    page.wait_for_timeout(1000);assert len(requests)==5 and requests[-1]["payload"]["path"]=="/privacy"
+    # Unavailable footer destinations must be noninteractive at both breakpoints.
+    for width in (390,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        for href in page.locator("footer a[href]").evaluate_all("(links)=>links.map(a=>a.href)"):
+            from urllib.parse import urlparse
+            parsed=urlparse(href);host=(parsed.hostname or "").removeprefix("www.")
+            if host=="localhost":continue
+            assert parsed.scheme=="https" and not parsed.username and not parsed.password,href
+            assert host!="example.com" and not host.endswith(".example.com"),href
+            assert not (host in ("facebook.com","linkedin.com","instagram.com","youtube.com","t.me") and parsed.path in ("","/")),href
     ga=page.get_by_role("region",name="Google Analytics preferences")
     ga.get_by_role("button",name="Reject or withdraw Google Analytics").click()
-    page.goto(BASE+"/brokers");page.wait_for_timeout(1000);assert len(requests)==3,"post-withdrawal tracking"
+    page.goto(BASE+"/brokers");page.wait_for_timeout(1000);assert len(requests)==5,"post-withdrawal tracking"
     for item in requests:
         assert set(item["payload"])=={"path","clientId","sessionId","consent"} and item["payload"]["consent"] is True
         assert "secret" not in json.dumps(item["payload"]) and "referer" not in item["headers"] and "cookie" not in item["headers"]
@@ -58,6 +83,29 @@ with sync_playwright() as p:
     assert response.status==503
     print("PASS isolated browser GA consent, rejection, separate acceptance, query suppression, protected routes, withdrawal, payload and disabled real endpoint; no Google delivery")
     ctx.close()
+    # Explicitly grant consent in actual authenticated contexts, then prove
+    # protected pages cannot send a GA event even with consent enabled.
+    for state,paths in ((os.environ["FX_DESKTOP_MEMBER_STATE"],("/dashboard","/dashboard/saved","/dashboard/brokers","/dashboard/ib")),(os.environ["FX_DESKTOP_ADMIN_STATE"],("/admin",))):
+        protected=browser.new_context(storage_state=state)
+        protected.route("**/*",capture)
+        tab=protected.new_page()
+        tab.goto(BASE+"/privacy")
+        controls=tab.get_by_role("region",name="Google Analytics preferences")
+        first_party=controls.get_by_role("button",name="Allow first-party browser analytics")
+        if first_party.is_visible():first_party.click()
+        allow=controls.get_by_role("button",name="Allow Google Analytics")
+        if allow.is_visible():allow.click()
+        expect(controls.get_by_role("status")).to_have_text("Google Analytics permitted.")
+        tab.wait_for_timeout(1000)
+        count=len(requests)
+        assert requests[-1]["payload"]["path"]=="/privacy"
+        for path in paths:
+            response=tab.goto(BASE+path)
+            assert response and response.status==200 and tab.url==BASE+path,(path,tab.url)
+            tab.wait_for_timeout(800)
+            assert len(requests)==count and not external,"protected authenticated route tracked: "+path
+        protected.close()
+    print("PASS actual client navigation, same-route deduplication, footer destination safety and authenticated route exclusions")
     member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"])
     page=member.new_page()
     uid=sql("select id from profiles where email='desktop-member@test.local'")
