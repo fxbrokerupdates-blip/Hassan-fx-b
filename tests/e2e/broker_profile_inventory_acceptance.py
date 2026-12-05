@@ -42,8 +42,20 @@ for _ in range(2):
   actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug="+lit(item["slug"])))
   assert actual["last_verified_at"] is None
   assert all(actual[k]==v for k,v in item["profile"].items()),item["slug"]
-  assert actual["profile_facts"]==rr["research"]["facts"]
+  previous_lengths={"fxglobe":23,"iforex":9,"m4markets":1,"mitrade":10}
+  assert actual["profile_facts"]==rr["research"]["facts"][:previous_lengths[item["slug"]]]
 print("PASS three scoped current broker imports, exact logo paths and replay; no full-profile verification promotion")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/broker-account-evidence-followup-2026-12-05.sql")],check=True)
+ for slug in ["fxglobe","mitrade","iforex","m4markets"]:
+  rr=next(r for r in rows if r["slug"]==slug)
+  actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug="+lit(slug)))
+  assert actual["last_verified_at"] is None and actual["profile_facts"]==rr["research"]["facts"]
+  assert actual["logo_url"]==rr["logo_url"]
+  if slug=="m4markets":
+   expected=json.loads("{\"website_url\":\"https://m4markets.eu\",\"logo_url\":\"/images/brokers/m4markets.png\",\"platforms\":[\"cTrader\"],\"account_types\":[\"Standard\",\"Premium\",\"VIP\"],\"instruments\":[\"Forex CFDs\",\"Commodity CFDs\",\"Index CFDs\"],\"payment_methods\":[\"Bank wire\",\"Visa\",\"Mastercard\",\"Skrill\",\"iDEAL\",\"Przelewy24\",\"Giropay\",\"Klarna\",\"Rapid Transfer\",\"Paysafecard\"],\"min_deposit\":\"EUR 100 (Standard; higher tiers differ)\",\"headquarters\":\"Limassol, Cyprus\",\"short_description\":\"M4Markets EU is operated by Harindale Ltd. Three primary CFD account tiers are published; Standard and Premium spread disclosures conflict and remain under review.\"}")
+   assert all(actual[k]==v for k,v in expected.items())
+print("PASS four public evidence follow-up imports and replay, preserving unresolved and conflicting terms")
 # Replay the separately reviewed LX Prime account-data import. It must not set whole-profile verification.
 lx=next(r for r in rows if r["slug"]=="lirunex")
 for _ in range(2):
@@ -197,6 +209,12 @@ with sync_playwright() as p:
   logo=page.get_by_role("img",name=rr["name"]+" logo",exact=True).first
   expect(logo).to_be_visible();logo.evaluate("(img) => img.decode()")
  print("PASS three real official logo assets decode on public profile routes")
+ page.goto("http://localhost:3100/brokers/m4markets")
+ logo=page.get_by_role("img",name="M4Markets logo",exact=True).first
+ expect(logo).to_be_visible();logo.evaluate("(img) => img.decode()")
+ expect(page.get_by_text("From 1.2 pips in October 2025 costs disclosure",exact=True)).to_be_visible()
+ expect(page.get_by_text("From 0.8 pips in October 2025 costs disclosure",exact=True)).to_be_visible()
+ print("PASS M4Markets official logo and conflicting legal spread evidence displayed")
  page.goto("http://localhost:3100/brokers/justmarkets")
  expect(page.get_by_role("img",name="JustMarkets logo",exact=True).first).to_be_visible()
  page.get_by_role("img",name="JustMarkets logo",exact=True).first.evaluate("(img) => img.decode()")
