@@ -84,7 +84,7 @@ $P -d app -f "$ROOT/supabase/isolated-schema-reconciliation.sql" >/dev/null
 if [ "${FX_REHEARSE_LEGACY:-0}" = 1 ]; then
   test "${FX_ISOLATED_STACK:-0}" = 1
   umask 077
-  $P -d app -c "insert into public.brokers(slug,name,is_sample) values ('legacy-recovery-fixture','Legacy Recovery Fixture',true)"
+  $P -d app -f "$ROOT/tests/db/legacy-release-fixtures.sql" >/dev/null
   pg_dump -h localhost -p 55433 -U postgres --format=custom --no-owner -d app > "$S/legacy-fixture.dump"
 fi
 # BEGIN REVIEWABLE UPGRADE CHAIN

@@ -14,25 +14,24 @@ cleanup(){ if [[ "$created" == 1 ]]; then dropdb --if-exists "$db"; fi; rm -rf "
 trap cleanup EXIT
 createdb "$db"; created=1
 pg_restore --exit-on-error --no-owner -d "$db" "$ROOT/.stack/legacy-fixture.dump"
-# Compare all original broker rows and article IDs/content before and after the actual upgrade.
-fingerprint(){ psql -X -qAt -v ON_ERROR_STOP=1 -d "$db" <<'SQL'
-select md5(coalesce(string_agg((to_jsonb(b)-'profile_facts')::text,E'\n' order by id),'')) from public.brokers b;
-select md5(coalesce(string_agg(to_jsonb(a)::text,E'\n' order by id),'')) from public.news_articles a;
-select count(*) from public.brokers where slug='legacy-recovery-fixture' and is_sample;
-SQL
-}
+fingerprint(){ psql -X -qAt -v ON_ERROR_STOP=1 -d "$db" -f "$ROOT/tests/db/legacy-release-fingerprint.sql"; }
 fingerprint > "$root/before"
 [[ "$(tail -1 "$root/before")" == 1 ]]
-# Extract only explicit version-controlled candidate paths, not SQL tests or shell commands.
-mapfile -t chain < <(sed -n '/^# BEGIN REVIEWABLE UPGRADE CHAIN$/,/^# END REVIEWABLE UPGRADE CHAIN$/p' "$ROOT/tests/e2e/local-stack/start.sh" | sed -n 's|^\$P -d app -f "\$ROOT/\(supabase/[a-zA-Z0-9._-]*\.sql\)".*$|\1|p')
-[[ "${#chain[@]}" -ge 12 ]]
-for path in "${chain[@]}"; do
-  echo "Applying $path to disposable restored database"
-  psql -X -q -v ON_ERROR_STOP=1 -d "$db" -f "$ROOT/$path" >/dev/null
-done
+psql -X -qAt -v ON_ERROR_STOP=1 -d "$db" -c "select count(*) from auth.users where email like 'release-legacy-%@test.local'" | grep -qx 2
+bash "$ROOT/tests/e2e/local-stack/apply-release-candidate.sh" "$db"
 fingerprint > "$root/after"
 diff -u "$root/before" "$root/after"
+bash "$ROOT/tests/e2e/local-stack/apply-release-candidate.sh" "$db"
+fingerprint > "$root/replay"
+diff -u "$root/after" "$root/replay"
+# Compare schemas with the fresh installed application reference, excluding
+# only the isolated rehearsal ledger and dump-session random restriction token.
+schema(){ pg_dump --schema-only --no-owner --schema=public --schema=fx_private --schema=auth --schema=storage -d "$1" | sed -E '/^\\(un)?restrict /d'; }
+schema app > "$root/reference-schema"
+schema "$db" > "$root/upgraded-schema"
+diff -u "$root/reference-schema" "$root/upgraded-schema"
+echo "PASS complete isolated schema convergence and 17 business/identity fingerprints; exact candidate replay is a no-op"
 for test in security_boundary_audit.sql active_private_workspace.sql personal_alert_active_member.sql web_push_boundary.sql notification_email_boundary.sql privileged_rpc_role_matrix.sql broker_promotion_regional_filter.sql; do
   psql -X -q -v ON_ERROR_STOP=1 -d "$db" -f "$ROOT/tests/db/$test"
 done
-echo "PASS restored legacy fixture candidate-chain migration, original broker/article data preservation, private permissions and rollback role acceptance"
+echo "PASS restored synthetic legacy fixture candidate chain, identity and business data preservation, role boundaries and isolated rollback rehearsal"
