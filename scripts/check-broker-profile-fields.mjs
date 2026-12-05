@@ -73,8 +73,8 @@ export function audit(rows,asOf,approvals=[],verifyLogo=localLogo){
 }
 
 export function snapshotHash(row){
- const {slug,name,website_url,logo,dated,research,logo_url,verified_at}=row;
- return createHash("sha256").update(JSON.stringify({slug,name,website_url,logo,dated,research,logo_url,verified_at})).digest("hex");
+ const {slug,name,website_url,logo,dated,research,logo_url,verified_at,profile}=row;
+ return createHash("sha256").update(JSON.stringify({slug,name,website_url,logo,dated,research,logo_url,verified_at,profile})).digest("hex");
 }
 const sha=/^[a-f0-9]{64}$/;
 const fresh=(date,asOf)=>{

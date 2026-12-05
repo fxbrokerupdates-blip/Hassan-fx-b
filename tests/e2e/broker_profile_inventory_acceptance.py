@@ -14,6 +14,17 @@ for r in rows:
  research=r["research"] or {}
  # These rows are isolated test copies of publicly listed identities, not production writes.
  sql("insert into brokers(slug,name,website_url,profile_facts,is_sample) values ("+lit(r["slug"])+","+lit(r["name"])+","+(lit(research["url"]) if research.get("url") else "null")+","+lit(json.dumps(research.get("facts",[])))+"::jsonb,false) on conflict(slug) do update set profile_facts=excluded.profile_facts")
+# Persist the first whole, independently reviewed profile, including logo and directory fields.
+reviewed=next(r for r in rows if r["slug"]=="key-to-trading")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/key-to-trading-reviewed-2026-12-05.sql")],check=True)
+ actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug='key-to-trading'"))
+ for key,value in reviewed["profile"].items():
+  if key=="last_verified_at":
+   assert datetime.fromisoformat(actual[key])==datetime.fromisoformat(value),(key,actual[key],value)
+  else: assert actual[key]==value,(key,actual[key],value)
+ assert actual["profile_facts"]==reviewed["research"]["facts"]
+print("PASS complete first-profile database persistence and idempotence")
 # Exercise the exact versioned regulator import, not a recreated fixture statement.
 # Isolated stack only, and the repeat must not duplicate or promote a record.
 regfile=Path(__file__).parents[2]/"research/broker-regulator-batch-four-2026-12-05.sql"
@@ -104,6 +115,15 @@ with sync_playwright() as p:
   assert sorted(rendered)==sorted(expected),("profile evidence rendering mismatch",r["slug"])
   assert json.loads(sql("select profile_facts::text from brokers where slug="+lit(r["slug"])))==r["research"]["facts"]
   assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),r["slug"]
+ page.goto("http://localhost:3100/brokers/key-to-trading")
+ expect(page.get_by_role("img",name="Key to Trading logo",exact=True).first).to_be_visible()
+ page.get_by_role("img",name="Key to Trading logo",exact=True).first.evaluate("(img) => img.decode()")
+ expect(page.locator("#broker-details").get_by_text("EUR 100 (both published accounts)",exact=True)).to_be_visible()
+ expect(page.locator("#broker-details").get_by_text("Standard, ECN RAW",exact=True)).to_be_visible()
+ expect(page.locator("#broker-details").get_by_text("Bank wire, Mastercard, Visa",exact=True)).to_be_visible()
+ expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
+ expect(page.get_by_text("Profile recorded check:",exact=False)).not_to_contain_text("not yet verified")
+ print("PASS full first-profile public logo, account and funding fields, dated profile and reviewed licence")
  page.goto("http://localhost:3100/brokers/ig")
  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_role("link",name="Official authorised-firm listing")).to_have_attribute("href","https://www.dfsa.ae/public-register/firms?keywords=IG+Limited")
@@ -159,6 +179,13 @@ with sync_playwright() as p:
  expect(admin.get_by_role("alert").filter(has_text="Verified records require")).to_be_visible(timeout=15000)
  assert sql("select status from broker_regulations where id="+lit(regid))=="unverified"
  print("PASS regulation administrator edit, member denial and incomplete verification rejected")
+ reviewed_id=sql("select id from brokers where slug='key-to-trading'")
+ admin.goto("http://localhost:3100/admin/r/brokers/"+reviewed_id)
+ expect(admin.locator("#f-logo_url")).to_have_value(reviewed["logo_url"])
+ assert json.loads(admin.locator("#f-profile_facts").input_value())==reviewed["research"]["facts"]
+ member.goto("http://localhost:3100/admin/r/brokers/"+reviewed_id)
+ expect(member.locator("#f-profile_facts")).to_have_count(0)
+ print("PASS reviewed first-profile admin readback and ordinary member denial")
  edit="http://localhost:3100/admin/r/brokers/"+broker_id
  member.goto(edit)
  expect(member.locator("#f-profile_facts")).to_have_count(0)
