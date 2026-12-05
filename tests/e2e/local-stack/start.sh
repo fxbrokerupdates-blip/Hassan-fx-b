@@ -147,6 +147,7 @@ $P -d app -f "$ROOT/tests/db/active_private_workspace.sql"
 $P -d app -f "$ROOT/supabase/web-push-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/notification-email-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/launch-content-boundary-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/ib-forwarding-candidate.sql" >/dev/null
 # END REVIEWABLE UPGRADE CHAIN
 $P -d app -f "$ROOT/tests/db/web_push_boundary.sql"
 $P -d app -f "$ROOT/tests/db/notification_email_boundary.sql"

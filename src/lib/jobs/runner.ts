@@ -7,6 +7,7 @@ import {dispatchEconomicReminders} from "@/lib/jobs/economic-reminders";
 import {dispatchBrokerNewsAlerts} from "@/lib/jobs/broker-news-alerts";
 import {dispatchWebPush} from "@/lib/jobs/web-push";
 import {dispatchNotificationEmail} from "@/lib/jobs/notification-email";
+import {dispatchIbForward} from "@/lib/jobs/ib-forwarding";
 
 type Handler = (trigger: "schedule" | "manual") => Promise<Record<string, unknown>>;
 
@@ -43,7 +44,8 @@ const handlers: Record<string, Handler> = {
     const brokerStats=await dispatchBrokerNewsAlerts(db);
     const pushStats=await dispatchWebPush(db);
     const emailStats=await dispatchNotificationEmail(db);
-    return { notifications: data?.length ?? 0, delivered, ...reminderStats, ...brokerStats,...pushStats,...emailStats };
+    const ibStats=await dispatchIbForward(db);
+    return { notifications: data?.length ?? 0, delivered, ...reminderStats, ...brokerStats,...pushStats,...emailStats,...ibStats };
   },
   async analytics_rollup() {
     const db = createSupabaseAdmin()!;
