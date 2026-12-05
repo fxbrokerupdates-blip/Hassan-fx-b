@@ -73,23 +73,56 @@ if [ "${FX_TEST_EMAIL_VERIFICATION:-0}" = "1" ]; then
 fi
 export GOTRUE_MFA_TOTP_ENROLL_ENABLED=true GOTRUE_MFA_TOTP_VERIFY_ENABLED=true GOTRUE_RATE_LIMIT_EMAIL_SENT=1000 GOTRUE_LOG_LEVEL=warn
 ./auth migrate >/dev/null && (./auth serve > auth.log 2>&1 &)
-for f in "$ROOT"/supabase/migrations/*.sql "$ROOT"/supabase/seed.sql; do $P -d app -f "$f" >/dev/null; done
+# The rehearsal baseline precedes all December candidate migrations. Normal
+# browser acceptance retains the original numbered migration order.
+for f in "$ROOT"/supabase/migrations/*.sql "$ROOT"/supabase/seed.sql; do
+  if [[ "${FX_REHEARSE_LEGACY:-0}" == 1 && "$(basename "$f")" == 202612*.sql ]]; then continue; fi
+  $P -d app -f "$f" >/dev/null
+done
 # Reproduce existing workspace schema in isolated stack only.
 $P -d app -f "$ROOT/supabase/personal-trader-schema.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/ib-portal-schema.sql" >/dev/null
-$P -d app -f "$ROOT/supabase/ib-verification-candidate.sql" >/dev/null
+if [[ "${FX_REHEARSE_LEGACY:-0}" != 1 ]]; then
+  $P -d app -f "$ROOT/supabase/ib-verification-candidate.sql" >/dev/null
+fi
 $P -d app -f "$ROOT/supabase/financial-observation-schema.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/isolated-schema-reconciliation.sql" >/dev/null
+if [[ "${FX_REHEARSE_LEGACY:-0}" != 1 ]]; then
+  $P -d app -f "$ROOT/supabase/isolated-preview-reconciliation.sql" >/dev/null
+fi
 # Optional legacy rehearsal uses only generated fixture data, before the current candidate chain.
 if [ "${FX_REHEARSE_LEGACY:-0}" = 1 ]; then
   test "${FX_ISOLATED_STACK:-0}" = 1
   umask 077
   $P -d app -f "$ROOT/tests/db/legacy-release-fixtures.sql" >/dev/null
+  $P -d app -f "$ROOT/tests/db/legacy-release-baseline.sql" >/dev/null
   pg_dump -h localhost -p 55433 -U postgres --format=custom -d app > "$S/legacy-fixture.dump"
   # Keep legacy synthetic identities confined to the private snapshot. The
   # ordinary acceptance DB and public synthetic backup must remain account-free.
-  $P -d app -c "delete from auth.users where id in ('10000000-0000-4000-8000-000000000201','10000000-0000-4000-8000-000000000202'); delete from public.ib_programs where id='10000000-0000-4000-8000-000000000206'; delete from public.news_articles where id='10000000-0000-4000-8000-000000000205'; delete from public.brokers where id='10000000-0000-4000-8000-000000000203';" >/dev/null
+  $P -d app -c "delete from public.ai_usage_logs where feature='legacy_release_fixture'; delete from auth.users where id in ('10000000-0000-4000-8000-000000000201','10000000-0000-4000-8000-000000000202'); delete from public.ib_programs where id='10000000-0000-4000-8000-000000000206'; delete from public.news_articles where id='10000000-0000-4000-8000-000000000205'; delete from public.brokers where id='10000000-0000-4000-8000-000000000203';" >/dev/null
   test "$($P -d app -tAc 'select count(*) from auth.users')" = 0
+fi
+# The following explicitly ordered prelude is only needed for the older
+# representative production-shaped baseline; the normal stack installed these
+# files before seeding. The same list is parsed by the isolated replay driver.
+if [[ "${FX_REHEARSE_LEGACY:-0}" == 1 ]]; then
+# BEGIN REVIEWABLE UPGRADE PRELUDE
+$P -d app -f "$ROOT/supabase/migrations/20261201000100_broker_member_eligibility.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261201000200_regulatory_source_permission.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261201000300_broker_regulated_entity.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261202000100_member_feature_access.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261202000200_role_changes.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261202000300_news_source_url_dedupe.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261202000400_notification_eligibility.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261202000500_ai_attempt_budget.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261202000600_broker_offer_scope.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261202000700_broker_offer_evidence_parity.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261202000800_sec_broker_source_candidate.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261202000900_ai_news_derivative_permission.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/migrations/20261205033805_broker_regulation_licence_identity.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/ib-verification-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/isolated-preview-reconciliation.sql" >/dev/null
+# END REVIEWABLE UPGRADE PRELUDE
 fi
 # BEGIN REVIEWABLE UPGRADE CHAIN
 $P -d app -f "$ROOT/supabase/ib-public-review-candidate.sql" >/dev/null

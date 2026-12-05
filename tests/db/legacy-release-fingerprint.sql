@@ -5,7 +5,7 @@ select 'user_roles|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by u
 select 'user_preferences|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by user_id),'')) from public.user_preferences t;
 select 'user_consents|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.user_consents t;
 select 'brokers|'||md5(coalesce(string_agg((to_jsonb(t)-'profile_facts')::text,E'\n' order by id),'')) from public.brokers t;
-select 'regulations|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.broker_regulations t;
+select 'regulations|'||md5(coalesce(string_agg((to_jsonb(t)-'legal_entity')::text,E'\n' order by id),'')) from public.broker_regulations t;
 select 'news|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.news_articles t;
 select 'saved|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.saved_content t;
 select 'watchlist|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by user_id,symbol),'')) from public.personal_watchlist t;
@@ -16,4 +16,6 @@ select 'ib_profiles|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by 
 select 'ib_programs|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.ib_programs t;
 select 'ib_requests|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.ib_partnership_requests t;
 select 'settings|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by key),'')) from public.website_settings t;
+select 'ai_usage_history|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.ai_usage_logs t;
+select 'existing_news_sources|'||md5(coalesce(string_agg((to_jsonb(t)-'ai_derivatives_permitted')::text,E'\n' order by id),'')) from public.news_sources t where feed_url is distinct from 'https://www.fca.org.uk/news/warnings/rss.xml' and feed_url is distinct from 'https://data.sec.gov/submissions/CIK0001381197.json';
 select count(*) from public.brokers where slug='legacy-recovery-fixture' and is_sample;
