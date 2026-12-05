@@ -34,7 +34,7 @@ class Adapter(BaseHTTPRequestHandler):
  def do_POST(self):
   if self.path!="/emails" or self.headers.get("Authorization")!="Bearer isolated-notification-fixture":return self.respond(403)
   k=self.headers.get("Idempotency-Key","")
-  if not re.fullmatch(r"notification/[a-f0-9-]{36}",k):return self.respond(400)
+  if not re.fullmatch(r"(?:notification|ib-forward)/[a-f0-9-]{36}",k):return self.respond(400)
   try:
    length=int(self.headers.get("Content-Length","0"))
    if not 0<length<8192:return self.respond(400)

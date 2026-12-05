@@ -2,7 +2,7 @@ name: Focused notification email and SSRF acceptance
 on:
   push:
     branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
-    paths: ['tests/e2e/notification_email_acceptance.py','tests/e2e/local-stack/notification-email-fixture.py','.github/workflows/notification-email-acceptance.yml']
+    paths: ['src/lib/jobs/email-transport.ts','src/lib/jobs/ib-forwarding.ts','supabase/ib-forwarding-candidate.sql','src/app/admin/ib/page.tsx','src/app/dashboard/ib/page.tsx','tests/e2e/notification_email_acceptance.py','tests/e2e/local-stack/notification-email-fixture.py','.github/workflows/notification-email-acceptance.yml']
 permissions:
   contents: read
 jobs:
@@ -42,7 +42,7 @@ jobs:
           npm audit --omit=dev --audit-level=high
           bash tests/e2e/local-stack/start.sh
           source .stack/app.env
-          export FX_NOTIFICATION_EMAIL_FIXTURE=1 FX_NOTIFICATION_EMAIL_CAPTURE="$RUNNER_TEMP/fx-notification-email"
+          export FX_IB_FORWARD_FIXTURE=1 FX_NOTIFICATION_EMAIL_FIXTURE=1 FX_NOTIFICATION_EMAIL_CAPTURE="$RUNNER_TEMP/fx-notification-email"
           mkdir -m 700 "$FX_NOTIFICATION_EMAIL_CAPTURE"
           nohup python3 tests/e2e/local-stack/notification-email-fixture.py > "$RUNNER_TEMP/email-fixture.log" 2>&1 &
           mv pages "$RUNNER_TEMP/fx-static-pages"
@@ -56,6 +56,6 @@ jobs:
       - name: Actual notification SMTP receipt and retries
         run: |
           source .stack/app.env
-          export FX_NOTIFICATION_EMAIL_FIXTURE=1 FX_NOTIFICATION_EMAIL_CAPTURE="$RUNNER_TEMP/fx-notification-email"
+          export FX_IB_FORWARD_FIXTURE=1 FX_NOTIFICATION_EMAIL_FIXTURE=1 FX_NOTIFICATION_EMAIL_CAPTURE="$RUNNER_TEMP/fx-notification-email"
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/notification_email_acceptance.py

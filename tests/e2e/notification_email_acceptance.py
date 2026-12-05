@@ -35,3 +35,38 @@ try:
  assert (root/"receipt-count").read_text()=="1"
  print("PASS actual isolated SMTP receipt after transient failure, targeting, retry, notification link and duplicate prevention",flush=True)
 finally:sql(f"delete from notifications where id='{nid}'")
+
+# Same authorized local recipient and existing provider adapter. The operator
+# explicitly configures the loopback fixture only; never use a real contact.
+bid=sql("insert into brokers(slug,name,status,is_sample) values('ib-forward-email-fixture','IB Forward Email Fixture','active',false) returning id")
+pid=sql(f"insert into ib_programs(broker_id,program_kind,title,description,official_url,commission_basis,active) values('{bid}','ib','IB Forward Email Fixture','Synthetic','https://broker.org/partners','volume',true) returning id")
+cid=sql(f"insert into ib_forward_contacts(program_id,recipient,source_url,checked_at,enabled) values('{pid}','desktop-member@test.local','https://broker.org/partners',now(),true) returning id")
+# Fixture recipient uses reserved .local; no network transmission.
+rid=sql(f"insert into ib_partnership_requests(user_id,program_id,message) values('{uid}','{pid}','Synthetic consented enquiry <private>') returning id")
+def as_user(who,q):
+ return sql(f"set role authenticated;select set_config('request.jwt.claim.sub','{who}',false);{q}").splitlines()[-1]
+try:
+ assert as_user(aid,f"select consent_ib_forward('{rid}','{cid}','desktop-member@test.local','https://broker.org/partners','desktop-member@test.local','Synthetic consented enquiry <private>')")=="f"
+ assert as_user(uid,f"select consent_ib_forward('{rid}','{cid}','wrong@test.local','https://broker.org/partners','desktop-member@test.local','Synthetic consented enquiry <private>')")=="f"
+ assert as_user(uid,f"select consent_ib_forward('{rid}','{cid}','desktop-member@test.local','https://broker.org/partners','desktop-member@test.local','Synthetic consented enquiry <private>')")=="t"
+ assert as_user(uid,f"select consent_ib_forward('{rid}','{cid}','desktop-member@test.local','https://broker.org/partners','desktop-member@test.local','Synthetic consented enquiry <private>')")=="f"
+ fid=sql(f"select id from ib_forward_deliveries where request_id='{rid}'")
+ assert as_user(aid,f"select review_ib_forward('{fid}',true)")=="f"
+ tick()
+ assert sql(f"select status||':'||attempts from ib_forward_deliveries where id='{fid}'")=="pending:0"
+ sql(f"update ib_partnership_requests set status='reviewed' where id='{rid}'")
+ assert as_user(aid,f"select review_ib_forward('{fid}',true)")=="t"
+ tick()
+ assert sql(f"select status||':'||attempts from ib_forward_deliveries where id='{fid}'")=="retry:1"
+ sql(f"update ib_forward_deliveries set next_attempt_at=now() where id='{fid}'")
+ tick()
+ assert sql(f"select status||':'||attempts from ib_forward_deliveries where id='{fid}'")=="sent:2"
+ m=BytesParser(policy=policy.default).parsebytes((root/"received.eml").read_bytes())
+ assert m["To"]=="desktop-member@test.local" and "consented partnership enquiry" in m["Subject"]
+ assert "desktop-member@test.local" in m.get_content() and "Synthetic consented enquiry &lt;private&gt;" in m.get_content()
+ tick()
+ assert (root/"receipt-count").read_text()=="2"
+ assert as_user(uid,f"select cancel_ib_forward('{rid}')")=="f"
+ print("PASS consented IB forwarding, exact recipient and payload, staff approval, actual isolated SMTP receipt after retry, duplicate prevention and late cancellation refusal",flush=True)
+finally:
+ sql(f"delete from ib_forward_deliveries where request_id='{rid}';delete from ib_partnership_requests where id='{rid}';delete from ib_forward_contacts where id='{cid}';delete from ib_programs where id='{pid}';delete from brokers where id='{bid}'")
