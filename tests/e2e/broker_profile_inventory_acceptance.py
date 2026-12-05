@@ -1,5 +1,5 @@
 """Exercise every active public inventory identity in disposable CI, never production."""
-import json,os,subprocess
+import json,os,re,subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
@@ -144,11 +144,13 @@ with sync_playwright() as p:
   expect(page.locator("#broker-regulation").get_by_text("Licensed-list entry matched",exact=False)).to_be_visible()
   page.goto("http://localhost:3100/broker-regulation?q="+lic)
   # Current database records and cached research are intentionally separate tables.
-  recorded_table=page.get_by_role("table").filter(has=page.get_by_role("columnheader",name="Recorded status",exact=True))
+  recorded_table=page.locator("table#recorded-regulatory-status")
   expect(recorded_table).to_have_count(1)
-  recorded_row=recorded_table.get_by_role("row").filter(has=page.get_by_role("cell",name=lic,exact=True)).filter(has_text=entity)
+  recorded_row=recorded_table.locator("tbody tr").filter(has_text=entity).filter(has=page.locator("td").filter(has_text=re.compile(r"^"+re.escape(lic)+r"$")))
   expect(recorded_row).to_have_count(1)
   expect(recorded_row).to_contain_text("Licensed-list entry matched")
+  expect(recorded_row.locator("td").nth(2)).to_have_text(lic)
+  expect(recorded_row.locator("td").nth(4)).to_contain_text("Recorded checked")
  page.goto("http://localhost:3100/brokers/ig")
  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_role("link",name="Official authorised-firm listing")).to_have_attribute("href","https://www.dfsa.ae/public-register/firms?keywords=IG+Limited")
