@@ -3,15 +3,15 @@
   "reviewDate": "2026-12-05",
   "originalRecords": 95,
   "dispositionCounts": {
-    "current authorization unavailable": 16,
-    "current authorization confirmed": 76,
+    "current authorization unavailable": 15,
+    "current authorization confirmed": 77,
     "former or withdrawn authorization confirmed": 1,
     "restricted authorization confirmed": 2
   },
   "verifiedNumberedRecords": 72,
   "developmentRows": 80,
   "fullyAcceptedProfiles": 1,
-  "checkpoint": "2.4 remains open: unresolved current authorizations and final integrated acceptance",
+  "checkpoint": "2.4 remains open: unresolved current authorizations and final integrated acceptance; FSP identifiers recorded separately from independently confirmed licence numbers",
   "rows": [
     {
       "originalRow": 2,
@@ -241,20 +241,44 @@
         "url": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
         "verifiedAt": "2026-11-25 05:45:32.944537+00"
       },
-      "disposition": "current authorization unavailable",
-      "run": 47473085866,
-      "observedAt": "2026-12-05T03:25:13.200264+00:00",
+      "disposition": "current authorization confirmed",
+      "observedAt": "2026-12-05T06:48:04.191642Z",
       "source": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
-      "reason": "Both exact FMA detail and directory search returned HTTP 403; no current derivatives-issuer confirmation.",
+      "reason": "Exact official FMA detail lists Black Bull Group Limited, trading name Blackbull Markets, derivatives issuer category, FSP403326, licence granted 12 August 2020 and active status. Search index crawled 5 December 2026 also reports ACTIVE; opened detail is a cached copy and cache-busted access was unavailable. FSP is a financial service provider identifier, not an independently established separate licence number. Scope is the listed NZ entity and category only; recorded evidence check, not a guarantee of real-time status.",
       "development": {
         "slug": "blackbull",
         "regulator": "FMA",
         "license_number": "FSP403326",
         "legal_entity": "Black Bull Group Limited",
-        "status": "unverified",
+        "status": "verified",
         "verification_url": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
-        "verified_at": null
-      }
+        "verified_at": "2026-12-05 06:48:04.191642+00"
+      },
+      "previousObservation": {
+        "run": 47473085866,
+        "observedAt": "2026-12-05T03:25:13.200264+00:00",
+        "reason": "Both exact FMA detail and directory search returned HTTP 403; no current derivatives-issuer confirmation."
+      },
+      "supplementalEvidence": [
+        {
+          "source": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
+          "reviewDate": "2026-12-05",
+          "evidenceType": "official regulator exact entity page and current search index",
+          "sourcePageDate": "2022-08-31",
+          "identifierType": "FSP registration number",
+          "identifier": "FSP403326",
+          "licenceGranted": "2020-08-12",
+          "licenceCategory": "Derivatives issuers",
+          "reportedStatus": "ACTIVE",
+          "limitations": "Search index reports crawled today; opened page cached three months; cache-busted page unavailable."
+        },
+        {
+          "source": "https://www.fma.govt.nz/business/licensed-providers/?BasicSearch=Black+Bull+Group+Limited",
+          "reviewDate": "2026-12-05",
+          "evidenceType": "official regulator directory search index",
+          "finding": "Identical entity and FSP number licensed as derivatives issuer; direct open failed."
+        }
+      ]
     },
     {
       "originalRow": 11,
@@ -2552,5 +2576,6 @@
         "verified_at": "2026-12-05 03:41:58.152501+00"
       }
     }
-  ]
+  ],
+  "verifiedFspIdentifiers": 1
 }
