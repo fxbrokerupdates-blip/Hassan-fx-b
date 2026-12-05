@@ -9,7 +9,7 @@
     "restricted authorization confirmed": 2
   },
   "verifiedNumberedRecords": 72,
-  "developmentRows": 80,
+  "developmentRows": 95,
   "fullyAcceptedProfiles": 1,
   "checkpoint": "2.4 remains open: unresolved current authorizations and final integrated acceptance; FSP identifiers recorded separately from independently confirmed licence numbers",
   "rows": [
@@ -31,7 +31,20 @@
       "observedAt": "2026-12-05T04:29:01.232817+00:00",
       "source": "https://register.fca.org.uk/s/search?q=434413&type=Companies",
       "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
-      "development": null
+      "development": {
+        "slug": "activtrades",
+        "regulator": "FCA",
+        "license_number": "434413",
+        "legal_entity": "ActivTrades Plc",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/robo-investor-clone-fca-authorised-firm-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 3,
@@ -410,7 +423,20 @@
       "observedAt": "2026-12-05T04:29:05.485915+00:00",
       "source": "https://basic.nfa.futures.org/",
       "reason": "NFA BASIC connection failed; original dated monthly CFTC report does not establish present authorization.",
-      "development": null
+      "development": {
+        "slug": "charles-schwab",
+        "regulator": "CFTC",
+        "license_number": null,
+        "legal_entity": "Charles Schwab Futures and Forex LLC",
+        "status": "unverified",
+        "verification_url": "https://www.cftc.gov/sites/default/files/2026-11/01%20-%20FCM%20Webpage%20Update%20-%20September%202026.pdf",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 16,
@@ -486,7 +512,20 @@
       "observedAt": "2026-12-05T04:29:06.428060+00:00",
       "source": "https://register.fca.org.uk/s/search?q=D%20Prime%20Vanuatu%20Limited&type=Companies",
       "reason": "FCA warning glossary confirms 13 November 2026 warning; current home authorization not established.",
-      "development": null
+      "development": {
+        "slug": "d-prime",
+        "regulator": "FCA",
+        "license_number": null,
+        "legal_entity": "D Prime Vanuatu Limited",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news-warnings-glossary/d",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 19,
@@ -506,7 +545,20 @@
       "observedAt": "2026-12-05T04:29:09.581654+00:00",
       "source": "https://www.finma.ch/en/finma-public/authorised-institutions-individuals-and-products/",
       "reason": "FINMA official landing page did not establish exact current entry; indexed list dated 23 November 2026, opened PDF version was stale and screenshot unavailable. No current badge.",
-      "development": null
+      "development": {
+        "slug": "dukascopy",
+        "regulator": "FINMA",
+        "license_number": null,
+        "legal_entity": "Dukascopy Bank SA",
+        "status": "unverified",
+        "verification_url": "https://www.finma.ch/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?la=de",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 20,
@@ -582,7 +634,20 @@
       "observedAt": "2026-12-05T04:29:10.783808+00:00",
       "source": "https://register.fca.org.uk/s/search?q=528328&type=Companies",
       "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
-      "development": null
+      "development": {
+        "slug": "equiti",
+        "regulator": "FCA",
+        "license_number": "528328",
+        "legal_entity": "Equiti Capital UK Limited",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/fx-digital-fx-digitalcom-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 23,
@@ -686,7 +751,20 @@
       "observedAt": "2026-12-05T04:20:10.259730+00:00",
       "source": "https://fsaseychelles.sc/regulated-entities/capital-markets",
       "reason": "Exact named entities listed; licence numbers and exact category boundaries not established in captured excerpts. No active licence badge.",
-      "development": null
+      "development": {
+        "slug": "fbs",
+        "regulator": "FSA",
+        "license_number": null,
+        "legal_entity": "FBS Trading (Seychelles) Ltd",
+        "status": "unverified",
+        "verification_url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 27,
@@ -1154,7 +1232,20 @@
       "observedAt": "2026-12-05T04:29:13.521065+00:00",
       "source": "https://register.fca.org.uk/s/search?q=502635&type=Companies",
       "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
-      "development": null
+      "development": {
+        "slug": "hantec-markets",
+        "regulator": "FCA",
+        "license_number": "502635",
+        "legal_entity": "Hantec Markets Limited",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/live-forex-times-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 44,
@@ -1202,7 +1293,20 @@
       "observedAt": "2026-12-05T04:29:15.963383+00:00",
       "source": "https://register.fca.org.uk/s/search?q=186171&type=Companies",
       "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
-      "development": null
+      "development": {
+        "slug": "hycm",
+        "regulator": "FCA",
+        "license_number": "186171",
+        "legal_entity": "HYCM Capital Markets (UK) Limited",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/hycmcapitalmarkets-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 46,
@@ -1698,7 +1802,20 @@
       "observedAt": "2026-12-05T04:20:10.259730+00:00",
       "source": "https://fsaseychelles.sc/regulated-entities/capital-markets",
       "reason": "Exact named entities listed; licence numbers and exact category boundaries not established in captured excerpts. No active licence badge.",
-      "development": null
+      "development": {
+        "slug": "moneta-markets",
+        "regulator": "FSA",
+        "license_number": null,
+        "legal_entity": "Moneta Markets Ltd",
+        "status": "unverified",
+        "verification_url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 64,
@@ -2054,7 +2171,20 @@
       "observedAt": "2026-12-05T04:20:10.259730+00:00",
       "source": "https://fsaseychelles.sc/regulated-entities/capital-markets",
       "reason": "Exact named entities listed; licence numbers and exact category boundaries not established in captured excerpts. No active licence badge.",
-      "development": null
+      "development": {
+        "slug": "pu-prime",
+        "regulator": "FSA",
+        "license_number": null,
+        "legal_entity": "PU Prime Limited",
+        "status": "unverified",
+        "verification_url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 77,
@@ -2186,7 +2316,20 @@
       "observedAt": "2026-12-05T04:29:18.532155+00:00",
       "source": "https://register.fca.org.uk/s/search?q=190941&type=Companies",
       "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
-      "development": null
+      "development": {
+        "slug": "spreadex",
+        "regulator": "FCA",
+        "license_number": "190941",
+        "legal_entity": "Spreadex Limited",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/spreadex-ukcom-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 82,
@@ -2262,7 +2405,20 @@
       "observedAt": "2026-12-05T04:29:20.774571+00:00",
       "source": "https://basic.nfa.futures.org/",
       "reason": "NFA BASIC connection failed; original dated monthly CFTC report does not establish present authorization.",
-      "development": null
+      "development": {
+        "slug": "tastyfx",
+        "regulator": "CFTC",
+        "license_number": null,
+        "legal_entity": "tastyfx LLC",
+        "status": "unverified",
+        "verification_url": "https://www.cftc.gov/sites/default/files/2026-11/01%20-%20FCM%20Webpage%20Update%20-%20September%202026.pdf",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 85,
@@ -2338,7 +2494,20 @@
       "observedAt": "2026-12-05T04:20:10.259730+00:00",
       "source": "https://fsaseychelles.sc/regulated-entities/capital-markets",
       "reason": "Exact named entities listed; licence numbers and exact category boundaries not established in captured excerpts. No active licence badge.",
-      "development": null
+      "development": {
+        "slug": "tmgm",
+        "regulator": "FSA",
+        "license_number": null,
+        "legal_entity": "Trademax Global Markets (SE) Limited",
+        "status": "unverified",
+        "verification_url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 88,
@@ -2358,7 +2527,20 @@
       "observedAt": "2026-12-05T04:29:21.564199+00:00",
       "source": "https://register.fca.org.uk/s/search?q=525164&type=Companies",
       "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
-      "development": null
+      "development": {
+        "slug": "trade-nation",
+        "regulator": "FCA",
+        "license_number": "525164",
+        "legal_entity": "Trade Nation Financial UK Ltd",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/tradenauscom-tradenationfxscom-pctradenationfxcc-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 89,
@@ -2434,7 +2616,20 @@
       "observedAt": "2026-12-05T04:19:59.233625+00:00",
       "source": "https://www.mfsa.mt/publication/regulatory-action-against-trive-financial-services-europe-limited-the-company/",
       "reason": "HTTP 403 on direct notice. Official indexed notice dated 24 September 2026, updated 7 October, reports onboarding and transaction directives and competent-person appointment. Current restriction/authorization requires confirmation; no verified badge.",
-      "development": null
+      "development": {
+        "slug": "trive",
+        "regulator": "MFSA",
+        "license_number": null,
+        "legal_entity": "Trive Financial Services Europe Limited",
+        "status": "unverified",
+        "verification_url": "https://www.mfsa.mt/publication/regulatory-action-against-trive-financial-services-europe-limited-the-company/",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
     },
     {
       "originalRow": 92,
