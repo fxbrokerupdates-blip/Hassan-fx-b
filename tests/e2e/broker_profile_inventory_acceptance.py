@@ -45,7 +45,12 @@ for _ in range(2):
 for _ in range(2):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-dfsa-review-batch-2026-12-05.sql")],check=True)
  assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug in ('amana','axi','cmc-markets') and r.regulator='DFSA' and r.status='verified' and r.verified_at is not null")=="3"
-print("PASS four reviewed DFSA authorisations, exact row replay and Squared Financial restriction preservation")
+sql("""do $test$ begin begin
+ insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url)
+ select broker_id,upper(regulator)||' ',legal_entity,lower(license_number)||' ',jurisdiction,'unverified',verification_url from broker_regulations where regulator='DFSA' and license_number='F001780';
+ raise exception 'Duplicate accepted';
+exception when unique_violation then null; end; end $test$;""")
+print("PASS four reviewed DFSA authorisations, normalized duplicate rejection, exact row replay and Squared Financial restriction preservation")
 
 out=Path(os.environ["FX_DESKTOP_ARTIFACTS"])/"broker-profiles"
 out.mkdir(parents=True,exist_ok=True)
@@ -102,6 +107,24 @@ with sync_playwright() as p:
  broker_id=sql("select id from brokers where slug='"+slug+"'")
  admin=browser.new_context(storage_state=os.environ["FX_DESKTOP_ADMIN_STATE"],viewport={"width":1440,"height":900}).new_page()
  member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"]).new_page()
+ # Exercise the regulation editor against a disposable record, not the reviewed entity records.
+ regid=sql("insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url) values ("+lit(broker_id)+",'Fixture regulator','Fixture entity','FIXTURE-REG-001','Fixture jurisdiction','unverified','https://www.dfsa.ae/public-register/firms/ig-limited') returning id")
+ regedit="http://localhost:3100/admin/r/regulations/"+regid
+ member.goto(regedit)
+ expect(member.locator("#f-legal_entity")).to_have_count(0)
+ admin.goto(regedit)
+ expect(admin.locator("#f-legal_entity")).to_have_value("Fixture entity")
+ admin.locator("#f-legal_entity").fill("Updated fixture entity")
+ admin.get_by_role("button",name="Save",exact=True).click()
+ expect(admin.get_by_role("status").filter(has_text="Saved.")).to_be_visible(timeout=15000)
+ assert sql("select legal_entity from broker_regulations where id="+lit(regid))=="Updated fixture entity"
+ admin.reload()
+ admin.locator("#f-status").select_option("verified")
+ admin.locator("#f-legal_entity").fill("")
+ admin.get_by_role("button",name="Save",exact=True).click()
+ expect(admin.get_by_role("alert").filter(has_text="Verified records require")).to_be_visible(timeout=15000)
+ assert sql("select status from broker_regulations where id="+lit(regid))=="unverified"
+ print("PASS regulation administrator edit, member denial and incomplete verification rejected")
  edit="http://localhost:3100/admin/r/brokers/"+broker_id
  member.goto(edit)
  expect(member.locator("#f-profile_facts")).to_have_count(0)
