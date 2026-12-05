@@ -3,7 +3,7 @@ import base64, hashlib, json
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
-targets=[("liteforex","https://www.liteforex.eu/")]
+targets=[["fxpesa","https://www.fxpesa.com/ke-en/"],["trading-com","https://www.trading.com/us/"],["tastyfx","https://www.tastyfx.com/"],["gbe-brokers","https://www.gbebrokers.com/"],["oanda","https://www.oanda.com/us-en/"],["ingot-brokers","https://www.ingotbrokers.eu/"],["fxcm","https://www.fxcm.com/uk/"],["saxo","https://www.home.saxo/"]]
 with sync_playwright() as p:
  browser=p.chromium.launch()
  for slug,url in targets:
@@ -36,7 +36,7 @@ with sync_playwright() as p:
   except Exception as e: print("UNAVAILABLE",slug,type(e).__name__,str(e)[:200])
   finally:context.close()
  # Read current public disclosure pages independently; no login or external messages.
- pages=[("liteforex","https://www.liteforex.eu/trading/account-types/"),("liteforex","https://www.liteforex.eu/trading/account-types/ecn/"),("liteforex","https://www.liteforex.eu/trading/payment-method/"),("liteforex","https://www.liteforex.eu/contacts/"),("liteforex","https://www.liteforex.eu/trading/leverage-margin/"),("liteforex","https://www.liteforex.eu/trading/account-types/classic/")]
+ pages=[]
  for slug,url in pages:
   ctx=browser.new_context()
   try:
