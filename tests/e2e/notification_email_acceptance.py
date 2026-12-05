@@ -10,6 +10,12 @@ def sql(q):return subprocess.check_output(["psql","-X","-qAt","-h","localhost","
 uid=sql("select id from profiles where email='desktop-member@test.local'")
 aid=sql("select id from profiles where email='desktop-admin@test.local'")
 assert uid and aid
+for signature in ("consent_ib_forward(uuid,uuid,text,text,text,text)","cancel_ib_forward(uuid)","review_ib_forward(uuid,boolean)"):
+ assert sql(f"select prosecdef from pg_proc where oid='public.{signature}'::regprocedure")=="f"
+ assert sql(f"select prosecdef from pg_proc where oid='fx_private.{signature}'::regprocedure")=="t"
+ for schema in ("public","fx_private"):
+  assert sql(f"select has_function_privilege('anon','{schema}.{signature}','EXECUTE')")=="f"
+  assert sql(f"select has_function_privilege('authenticated','{schema}.{signature}','EXECUTE')")=="t"
 root=Path(os.environ["FX_NOTIFICATION_EMAIL_CAPTURE"])
 sql(f"update notification_preferences set email_enabled=(user_id='{uid}'),trading=true where user_id in ('{uid}','{aid}');update scheduled_jobs set enabled=false where key<>'notifications_dispatch'")
 nid=sql("insert into notifications(title,category,channels,audience,status) values('Isolated SMTP notification fixture','trading',array['in_app','email'],jsonb_build_object('type','all'),'draft') returning id")
@@ -82,6 +88,18 @@ try:
   page.get_by_text("Forwarding review saved.",exact=False).wait_for(timeout=15000)
   context.close();browser.close()
  assert sql(f"select status from ib_forward_deliveries where id='{fid}'")=="approved"
+ # Probe actual dispatch guard in a rolled-back transaction with permissions removed.
+ # The real send below must still succeed with the original authorized reviewer.
+ for mutation in (f"delete from user_roles where user_id='{aid}'",f"update profiles set status='suspended' where id='{aid}'",f"update profiles set status='suspended' where id='{uid}'"):
+  result=sql(f"begin;{mutation};set local role service_role;select ib_forward_allowed('{fid}','desktop-member@test.local');rollback;")
+  assert result=="f",result
+ assert sql(f"set role service_role;select ib_forward_allowed('{fid}','desktop-member@test.local')")=="t"
+ try:
+  as_user(uid,f"select review_ib_forward('{fid}',true)")
+  raise AssertionError("Ordinary member unexpectedly executed staff review")
+ except subprocess.CalledProcessError:
+  pass
+ print("PASS private IB RPC boundary and live reviewer permission revocation, reviewer and applicant suspension",flush=True)
  tick()
  assert sql(f"select status||':'||attempts from ib_forward_deliveries where id='{fid}'")=="retry:1"
  sql(f"update ib_forward_deliveries set next_attempt_at=now() where id='{fid}'")

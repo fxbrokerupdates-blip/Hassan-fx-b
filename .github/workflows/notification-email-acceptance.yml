@@ -2,7 +2,7 @@ name: Focused notification email and SSRF acceptance
 on:
   push:
     branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
-    paths: ['src/lib/jobs/email-transport.ts','src/lib/jobs/ib-forwarding.ts','supabase/ib-forwarding-candidate.sql','src/app/admin/ib/page.tsx','src/app/dashboard/ib/page.tsx','tests/e2e/notification_email_acceptance.py','tests/e2e/local-stack/notification-email-fixture.py','.github/workflows/notification-email-acceptance.yml']
+    paths: ['src/lib/jobs/email-transport.ts','src/lib/jobs/ib-forwarding.ts','supabase/ib-forwarding-candidate.sql','supabase/ib-forwarding-security-candidate.sql','src/app/admin/ib/page.tsx','src/app/dashboard/ib/page.tsx','tests/e2e/notification_email_acceptance.py','tests/e2e/local-stack/notification-email-fixture.py','.github/workflows/notification-email-acceptance.yml']
 permissions:
   contents: read
 jobs:
