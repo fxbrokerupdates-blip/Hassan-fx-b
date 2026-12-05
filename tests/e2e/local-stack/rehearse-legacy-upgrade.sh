@@ -65,6 +65,7 @@ diff -u "$root/app.constraint" "$root/$db.constraint"
 schema app | sed '/^    CONSTRAINT ib_verification_evidence_source_url_check CHECK /d' > "$root/reference-schema"
 schema "$db" | sed '/^    CONSTRAINT ib_verification_evidence_source_url_check CHECK /d' > "$root/upgraded-schema"
 diff -u "$root/reference-schema" "$root/upgraded-schema"
+psql -X -q -v ON_ERROR_STOP=1 -d "$db" -f "$ROOT/tests/db/legacy-release-catalog.sql"
 echo "PASS complete isolated schema convergence and 19 business/identity fingerprints; exact candidate replay is a no-op"
 for test in security_boundary_audit.sql active_private_workspace.sql personal_alert_active_member.sql web_push_boundary.sql notification_email_boundary.sql privileged_rpc_role_matrix.sql broker_promotion_regional_filter.sql; do
   psql -X -q -v ON_ERROR_STOP=1 -d "$db" -f "$ROOT/tests/db/$test"

@@ -95,6 +95,7 @@ if [ "${FX_REHEARSE_LEGACY:-0}" = 1 ]; then
   test "${FX_ISOLATED_STACK:-0}" = 1
   umask 077
   $P -d app -f "$ROOT/tests/db/legacy-release-fixtures.sql" >/dev/null
+  $P -d app -f "$ROOT/tests/db/legacy-release-production-shape.sql" >/dev/null
   $P -d app -f "$ROOT/tests/db/legacy-release-baseline.sql" >/dev/null
   pg_dump -h localhost -p 55433 -U postgres --format=custom -d app > "$S/legacy-fixture.dump"
   # Keep legacy synthetic identities confined to the private snapshot. The

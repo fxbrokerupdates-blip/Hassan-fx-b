@@ -15,4 +15,10 @@ revoke all on function fx_private.banner_preview_rows(),fx_private.video_preview
 grant execute on function fx_private.banner_preview_rows(),fx_private.video_preview_rows() to anon,authenticated;
 create or replace view public.banner_prompts_preview with(security_invoker=true) as select * from fx_private.banner_preview_rows();
 create or replace view public.video_scripts_preview with(security_invoker=true) as select * from fx_private.video_preview_rows();
+-- The hosted legacy views previously depended on these older private
+-- SECURITY DEFINER projections, which do not enforce member-feature gates.
+-- Remove only the two reviewed obsolete entry points after view replacement.
+-- No CASCADE: an unexpected dependent object must stop the migration.
+drop function if exists fx_private.banner_preview();
+drop function if exists fx_private.script_preview();
 commit;
