@@ -4434,13 +4434,13 @@
         {
           "category": "payment",
           "field": "Withdrawal methods",
-          "value": "Global bank transfer; SEPA; Mastercard; Visa",
+          "value": "Withdrawals normally use the original funding method; bank transfer and credit/debit card withdrawals are described in the FAQ.",
           "entity": "Lirunex Limited",
           "jurisdiction": "Cyprus",
-          "source": "https://lirunex.eu/deposits-withdrawals/",
+          "source": "https://lxprime.eu/faq/",
           "checkedOn": "2026-12-05",
-          "status": "historical",
-          "restrictions": "Historical official funding schedule on the former domain; current LX Prime withdrawal schedule not retrieved."
+          "status": "source_disclosure",
+          "restrictions": "Broker states requests processed within one business day; bank arrival 3–7 working days and card arrival up to 8 working days. Alternative account requires AML/ownership validation. Sufficient free margin including fees required. Detailed current fees and complete method-specific schedule not retrieved; former-domain SEPA schedule remains historical (https://lirunex.eu/deposits-withdrawals/)."
         },
         {
           "category": "account",
@@ -4476,7 +4476,7 @@
           "source": "https://lxprime.eu/",
           "checkedOn": "2026-12-05",
           "status": "source_disclosure",
-          "restrictions": "The account table footnote describes a total per-lot opening charge; round-trip interpretation is not confirmed. Do not calculate round-trip cost."
+          "restrictions": "Both homepage and current account table (https://lxprime.eu/account-types/) disclose zero commission for Standard; other costs may apply."
         },
         {
           "category": "account",
@@ -4500,7 +4500,7 @@
           "source": "https://lirunex.eu/home/",
           "checkedOn": "2026-12-05",
           "status": "historical",
-          "restrictions": "Former-domain homepage disclosed MT4 but also linked to the non-EU group platform. Current account-specific availability not established."
+          "restrictions": "Former-domain MT4 disclosure is historical. Current strategy-provider page (https://lxprime.eu/become-a-strategy-provider/) describes MT4 servers for portfolio strategies, but does not establish availability for this ordinary account."
         },
         {
           "category": "account",
@@ -4536,7 +4536,7 @@
           "source": "https://lxprime.eu/",
           "checkedOn": "2026-12-05",
           "status": "conflicting",
-          "restrictions": "The account table footnote describes a total per-lot opening charge; round-trip interpretation is not confirmed. Do not calculate round-trip cost."
+          "restrictions": "Current account table (https://lxprime.eu/account-types/) describes EUR/USD 8 total per lot charged when opening; homepage account card says EUR 8 per side per lot. Conflicting charge basis remains unresolved; do not compute round-trip commission."
         },
         {
           "category": "account",
@@ -4560,7 +4560,7 @@
           "source": "https://lirunex.eu/home/",
           "checkedOn": "2026-12-05",
           "status": "historical",
-          "restrictions": "Former-domain homepage disclosed MT4 but also linked to the non-EU group platform. Current account-specific availability not established."
+          "restrictions": "Former-domain MT4 disclosure is historical. Current strategy-provider page (https://lxprime.eu/become-a-strategy-provider/) describes MT4 servers for portfolio strategies, but does not establish availability for this ordinary account."
         },
         {
           "category": "account",
@@ -4596,7 +4596,7 @@
           "source": "https://lxprime.eu/",
           "checkedOn": "2026-12-05",
           "status": "conflicting",
-          "restrictions": "The account table footnote describes a total per-lot opening charge; round-trip interpretation is not confirmed. Do not calculate round-trip cost."
+          "restrictions": "Current account table (https://lxprime.eu/account-types/) describes EUR/USD 4 total per lot charged when opening; homepage account card says EUR 4 per side per lot. Homepage hero also describes USD 4 per round-turn lot. Conflicting charge basis remains unresolved; do not compute round-trip commission."
         },
         {
           "category": "account",
@@ -4620,7 +4620,7 @@
           "source": "https://lirunex.eu/home/",
           "checkedOn": "2026-12-05",
           "status": "historical",
-          "restrictions": "Former-domain homepage disclosed MT4 but also linked to the non-EU group platform. Current account-specific availability not established."
+          "restrictions": "Former-domain MT4 disclosure is historical. Current strategy-provider page (https://lxprime.eu/become-a-strategy-provider/) describes MT4 servers for portfolio strategies, but does not establish availability for this ordinary account."
         }
       ]
     }
