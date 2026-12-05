@@ -3,7 +3,7 @@ import base64, hashlib, json
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
-targets=[("justmarkets","https://justmarkets.eu/"),("fxglobe","https://www.fxglobe.eu/"),("iforex","https://www.iforex.eu/"),("mitrade","https://www.mitrade.eu/en")]
+targets=[("fxpesa","https://www.fxpesa.com/ke-en/")]
 with sync_playwright() as p:
  browser=p.chromium.launch()
  for slug,url in targets:
