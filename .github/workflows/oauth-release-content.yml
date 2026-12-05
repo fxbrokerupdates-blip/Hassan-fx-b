@@ -1,9 +1,20 @@
-name: OAuth and release content safeguards
+name: Launch content and GA4 isolated acceptance
 on:
   push:
     branches: [phase-3-4-acceptance-candidate]
     paths:
       - 'src/lib/security/google-oauth.ts'
+      - 'src/lib/analytics/ga4-*.ts'
+      - 'src/components/analytics/**'
+      - 'src/app/api/analytics/ga4/**'
+      - 'src/app/api/saved/**'
+      - 'src/app/api/ai/sources/**'
+      - 'src/app/dashboard/**'
+      - 'src/components/dashboard/desktop-overview.tsx'
+      - 'src/lib/data/saved-content.ts'
+      - 'src/lib/ai/service.ts'
+      - 'tests/unit/ga4.test.ts'
+      - 'tests/e2e/launch_ga4_acceptance.py'
       - 'src/app/(auth)/google-action.ts'
       - 'src/app/(auth)/login/page.tsx'
       - 'src/app/auth/callback/route.ts'
@@ -33,10 +44,14 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npx vitest run tests/unit/google-oauth.test.ts tests/unit/sample-content-mode.test.ts
+      - run: npx vitest run tests/unit/google-oauth.test.ts tests/unit/sample-content-mode.test.ts tests/unit/ga4.test.ts
       - name: Actual isolated production-mode browser acceptance
         env:
           FX_ISOLATED_STACK: '1'
+          FX_GA4_BROWSER_FIXTURE: '1'
+          FX_DESKTOP_SESSION_DIR: /tmp/fx-launch-sessions
+          FX_DESKTOP_MEMBER_STATE: /tmp/fx-launch-sessions/member.json
+          FX_DESKTOP_ADMIN_STATE: /tmp/fx-launch-sessions/admin.json
         run: |
           python3 -m venv "$RUNNER_TEMP/fx-venv"
           "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0
@@ -53,3 +68,5 @@ jobs:
             sleep 1
           done
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/seo_acceptance.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/launch_ga4_acceptance.py
