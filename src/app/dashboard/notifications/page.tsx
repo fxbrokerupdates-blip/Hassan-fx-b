@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Bell, CheckCheck } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import {notFound} from "next/navigation";
+import {memberFeatureEnabled} from "@/lib/features";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { ActionButton } from "@/components/member/action-button";
 import { markAllNotificationsAction, markNotificationAction } from "@/app/dashboard/actions";
@@ -17,9 +19,10 @@ const CATEGORY: Record<string, string> = { breaking_broker: "Breaking broker new
 
 export default async function NotificationsPage({ searchParams }: { searchParams: Promise<RawParams> }) {
   const viewer = await requireUser();
+  if(!await memberFeatureEnabled("notifications"))notFound();
   const page = pageNum(await searchParams);
   const supabase = await createSupabaseServer();
-  const { data, count } = await supabase.from("user_notifications").select("id,read_at,created_at,notifications(title,body,link,category)", { count: "exact" })
+  const { data, count,error } = await supabase.from("user_notifications").select("id,read_at,created_at,notifications(title,body,link,category)", { count: "exact" })
     .eq("user_id", viewer.id).order("created_at", { ascending: false }).range((page - 1) * 30, page * 30 - 1);
   const rows = (data ?? []) as unknown as { id: string; read_at: string | null; created_at: string; notifications: { title: string; body: string | null; link: string | null; category: string } | null }[];
   return (
@@ -31,6 +34,7 @@ export default async function NotificationsPage({ searchParams }: { searchParams
           <ActionButton action={markAllNotificationsAction} className="btn-gold h-9 px-3 text-sm"><CheckCheck className="size-4" />Mark all as read</ActionButton>
         </div>
       </div>
+      {error&&<p role="alert" className="text-amber-300">Notifications could not be loaded. Please retry.</p>}
       {rows.length === 0 ? <Empty>No notifications yet.</Empty> : (
         <ul className="card-plain divide-y divide-white/5">
           {rows.map((r) => r.notifications && (
@@ -41,7 +45,7 @@ export default async function NotificationsPage({ searchParams }: { searchParams
                 <NotificationLink id={r.id} href={r.notifications.link} title={r.notifications.title} />
                 {r.notifications.body && <p className="mt-1 text-sm text-white/75">{r.notifications.body}</p>}
               </div>
-              {!r.read_at && <ActionButton action={() => markNotificationAction(r.id)} className="text-xs text-gold-400 hover:underline">Mark read</ActionButton>}
+              {!r.read_at && <ActionButton action={markNotificationAction.bind(null,r.id,false)} className="text-xs text-gold-400 hover:underline">Mark read</ActionButton>}
             </li>
           ))}
         </ul>

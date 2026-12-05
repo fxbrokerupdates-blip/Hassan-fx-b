@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MailCheck } from "lucide-react";
 
-export const metadata = { title: "Check your email", robots: { index: false } };
+export const metadata = { title: "Check your email", robots: { index: false, follow: false } };
 
 export default async function SignUpSuccess({ searchParams }: { searchParams: Promise<{ email?: string }> }) {
   const { email } = await searchParams;

@@ -31,6 +31,7 @@ export interface Broker {
   platforms: string[];
   account_types: string[];
   min_deposit: string | null;
+  profile_facts?: unknown;
   instruments: string[];
   payment_methods: string[];
   social_links: Record<string, string>;

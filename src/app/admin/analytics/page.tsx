@@ -39,6 +39,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       supabase.rpc("analytics_feature_popularity", { p_from: from, p_to: to }),
       supabase.from("profiles").select("id", { count: "exact", head: true }).gte("created_at", from).lt("created_at", to),
     ]);
+    const hasDataError=[ts,summary,src,dev,br,ctry,land,exit,pages,heat,feat,regs].some(result=>result.error);
     const S = (summary.data ?? []) as Record<string, number>[];
     const sum = (k: string) => S.reduce((a, x) => a + Number(x[k] ?? 0), 0);
     const sessions = sum("sessions"), bounces = sum("bounces"), engagedSessions = sum("engaged_sessions");
@@ -52,6 +53,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
     );
     body = (
       <div className="space-y-6">
+        {hasDataError&&<p role="alert" className="rounded-lg bg-amber-500/10 p-3 text-amber-200">Some analytics data is unavailable. Affected totals may be incomplete.</p>}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">
           <KPI label="Unique visitors*" value={formatNumber(sum("unique_visitors"))} sub={`${formatNumber(sum("guest_visitors"))} guests · ${formatNumber(sum("registered_visitors"))} members`} />
           <KPI label="New vs returning*" value={`${formatNumber(sum("new_visitors"))} / ${formatNumber(sum("returning_visitors"))}`} />

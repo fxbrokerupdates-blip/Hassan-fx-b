@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function JobsPage() {
   await requirePermission("jobs.manage");
   const supabase = await createSupabaseServer();
-  const [{ data: jobs }, { data: logs }, { data: sources }] = await Promise.all([
+  const [{ data: jobs,error:jobError }, { data: logs,error:logError }, { data: sources,error:sourceError }] = await Promise.all([
     supabase.from("scheduled_jobs").select("*").order("key"),
     supabase.from("job_execution_logs").select("*").order("started_at", { ascending: false }).limit(40),
     supabase.from("news_sources").select("id,name,enabled,next_run_at,last_success_at,consecutive_failures,last_error,refresh_minutes").order("next_run_at").limit(50),
@@ -21,6 +21,7 @@ export default async function JobsPage() {
     <div className="space-y-6">
       <AdminHeader title="Background Jobs &" gold="News Refresh" description="Jobs run from a server-side scheduler calling /api/cron/run with the CRON_SECRET — never from a browser tab. Each job holds a database lock so runs never overlap."
         actions={<RunJobButton jobKey="news_refresh" label="Refresh all due sources" />} />
+      {(jobError||logError||sourceError)&&<p role="alert" className="text-amber-300">Some job monitoring data is unavailable.</p>}
       <Card title="Scheduled jobs">
         <div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Job</th><th>Schedule</th><th>Last run</th><th>Status</th><th>Next run</th><th>Lock</th><th /></tr></thead>
           <tbody>{(jobs ?? []).map((j) => (

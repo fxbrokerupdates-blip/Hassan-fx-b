@@ -12,4 +12,7 @@ export const env = {
 export const isSupabaseConfigured = Boolean(env.supabaseUrl && env.supabaseAnonKey);
 export const isProduction = env.appEnv === "production";
 /** Development mode: clearly labelled sample content may be shown. Never in production. */
-export const isDevelopmentMode = !isProduction;
+export function allowSampleContent(appEnv:string,vercelEnv?:string,nodeEnv?:string):boolean {
+  return appEnv==="development" && nodeEnv!=="production" && (!vercelEnv || vercelEnv==="development");
+}
+export const isDevelopmentMode = allowSampleContent(env.appEnv,process.env.VERCEL_ENV,process.env.NODE_ENV);

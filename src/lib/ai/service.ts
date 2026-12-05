@@ -33,20 +33,20 @@ export async function resolveSource(kind: SourceMaterial["kind"], id: string | u
   }
   if (!admin || !id) throw new GenerationError("Select a source item.", 400, "invalid_source");
   if (kind === "article") {
-    let q = admin.from("news_articles").select("title,summary,content,key_highlights,source_name,original_url,published_at,status").eq("id", id);
-    if (!staff) q = q.eq("status", "published");
+    let q = admin.from("news_articles").select("title,summary,content,key_highlights,source_name,original_url,published_at,status").eq("id", id).eq("is_sample",false);
+    if (!staff) q = q.eq("status", "published").lte("published_at",new Date().toISOString());
     const { data } = await q.maybeSingle();
     if (!data) throw new GenerationError("News article not found.", 404, "not_found");
     return { kind, title: data.title, body: [data.summary, (data.key_highlights ?? []).join("\n"), data.content].filter(Boolean).join("\n\n"),
       source_name: data.source_name, source_url: data.original_url, published_at: data.published_at };
   }
   if (kind === "banner_prompt") {
-    const { data } = await admin.from("banner_prompts").select("title,prompt_text,status").eq("id", id).maybeSingle();
-    if (!data || (!staff && data.status !== "published")) throw new GenerationError("Prompt not found.", 404, "not_found");
+    const { data } = await admin.from("banner_prompts").select("title,prompt_text,status,published_at").eq("id", id).eq("is_sample",false).maybeSingle();
+    if (!data || (!staff && (data.status !== "published" || !data.published_at || Date.parse(data.published_at)>Date.now()))) throw new GenerationError("Prompt not found.", 404, "not_found");
     return { kind, title: data.title, body: data.prompt_text };
   }
-  const { data } = await admin.from("video_scripts").select("title,topic,hook,body,closing,status").eq("id", id).maybeSingle();
-  if (!data || (!staff && data.status !== "published")) throw new GenerationError("Script not found.", 404, "not_found");
+  const { data } = await admin.from("video_scripts").select("title,topic,hook,body,closing,status,published_at").eq("id", id).eq("is_sample",false).maybeSingle();
+  if (!data || (!staff && (data.status !== "published" || !data.published_at || Date.parse(data.published_at)>Date.now()))) throw new GenerationError("Script not found.", 404, "not_found");
   return { kind: "video_script", title: data.title, body: [data.topic, data.hook, data.body, data.closing].filter(Boolean).join("\n\n") };
 }
 
@@ -70,7 +70,8 @@ export async function generateContent(params: {
     throw new GenerationError("The AI provider has not been configured yet. An administrator must add an API key.", 503, "not_configured");
   }
 
-  const { data: quota } = await admin.rpc("ai_quota_status", { p_user: params.userId });
+  const {data:quota,error:quotaError}=await admin.rpc("ai_quota_status",{p_user:params.userId});
+  if(quotaError||!quota)throw new GenerationError("AI usage limits could not be verified.",503,"quota_unavailable");
   const q = quota as { allowed: boolean; user_used: number; user_limit: number; global_day: number; global_day_limit: number; global_month: number; global_month_limit: number } | null;
   if (q) {
     const globalBlocked = q.global_day >= q.global_day_limit || q.global_month >= q.global_month_limit;
@@ -94,7 +95,7 @@ export async function generateContent(params: {
     if (!isProviderConfigured(provider)) continue;
     const started = Date.now();
     try {
-      const res = await callProvider(provider, { system, user, model, temperature: Number(settings.temperature), maxTokens: settings.max_output_tokens, timeoutMs: settings.timeout_ms });
+      const res = await callProvider(provider, { system, user, model, temperature: Number(settings.temperature), maxTokens: settings.max_output_tokens, timeoutMs: settings.timeout_ms },{userId:params.userId,enforceUserLimit:!params.isAdminStudio});
       const cost = ((res.inputTokens ?? 0) * Number(settings.cost_input_per_million) + (res.outputTokens ?? 0) * Number(settings.cost_output_per_million)) / 1_000_000;
       const label = CONTENT_TYPES.find((c) => c.value === params.options.content_type)?.label ?? params.options.content_type;
       const { data: gen, error } = await admin.from("ai_generations").insert({

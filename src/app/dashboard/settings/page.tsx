@@ -1,3 +1,4 @@
+import {WebPushSettings} from "@/components/member/web-push-settings";
 import { requireUser } from "@/lib/auth";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { ActionForm } from "@/components/member/form-action";
@@ -56,9 +57,10 @@ export default async function SettingsPage() {
             <Toggle name="followed_broker" label="Followed broker updates" checked={n.followed_broker ?? true} />
             <Toggle name="announcement" label="Platform announcements" checked={n.announcement ?? true} />
             <Toggle name="email_enabled" label="Email notifications" checked={n.email_enabled ?? false} hint="Delivered when an email provider is configured" />
-            <Toggle name="push_enabled" label="Browser push notifications" checked={n.push_enabled ?? false} hint="Requires browser permission" />
+            <Toggle name="push_enabled" label="Browser push notifications" checked={n.push_enabled ?? false} hint="Pause or allow delivery to registered browsers" />
           </div>
         </ActionForm>
+        <WebPushSettings/>
       </section>
 
       <section id="privacy" className="card-plain p-6">

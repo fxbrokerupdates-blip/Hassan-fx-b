@@ -5,14 +5,16 @@ import { Pagination } from "@/components/news/pagination";
 import { ASPECT_RATIOS, DURATIONS, LANGUAGES, PROMPT_CATEGORIES } from "@/lib/defaults";
 import { dateParam, flatParams, oneOf, pageNum, str, type RawParams } from "@/lib/params";
 import { getViewer } from "@/lib/auth";
+import {memberFeatureEnabled,type MemberFeature} from "@/lib/features";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import { durationLabel } from "@/lib/utils";
 
-async function memberClient() {
+async function memberClient(key:MemberFeature) {
   if (!isSupabaseConfigured) return { viewer: null, db: null };
   const viewer = await getViewer();
-  return { viewer, db: viewer ? await createSupabaseServer() : null };
+  const allowed=viewer?.profile?.status==="active"&&await memberFeatureEnabled(key);
+  return { viewer:allowed?viewer:null, db: allowed ? await createSupabaseServer() : null };
 }
 
 function Select({ name, value, label, options }: { name: string; value?: string; label: string; options: { value: string; label: string }[] }) {
@@ -25,7 +27,7 @@ function Select({ name, value, label, options }: { name: string; value?: string;
 }
 
 export async function PromptLibrary({ sp, basePath }: { sp: RawParams; basePath: string }) {
-  const { viewer, db } = await memberClient();
+  const { viewer, db } = await memberClient("banner_prompts");
   const q = {
     q: str(sp, "q", 80), category: oneOf(sp, "category", PROMPT_CATEGORIES.map((c) => c.value)),
     language: oneOf(sp, "language", LANGUAGES.map((l) => l.value)), aspect: oneOf(sp, "aspect", ASPECT_RATIOS),
@@ -57,7 +59,7 @@ export async function PromptLibrary({ sp, basePath }: { sp: RawParams; basePath:
 }
 
 export async function ScriptLibrary({ sp, basePath }: { sp: RawParams; basePath: string }) {
-  const { viewer, db } = await memberClient();
+  const { viewer, db } = await memberClient("video_scripts");
   const dur = Number(str(sp, "duration", 4));
   const q = {
     q: str(sp, "q", 80), language: oneOf(sp, "language", LANGUAGES.map((l) => l.value)),

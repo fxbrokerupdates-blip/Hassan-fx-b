@@ -1,0 +1,70 @@
+name: Premium V2 isolated evidence inspection
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths: ['.github/workflows/premium-v2-evidence-inspection.yml']
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Exact completed isolated desktop acceptance run
+        required: true
+        default: '47265409941'
+      source_sha:
+        description: Exact application SHA of the isolated captures
+        required: true
+        default: 'e1fa299a2415c5abddaf0384833f1e68535cfbd2'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.ref_name == 'phase-3-4-acceptance-candidate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [home, brokers, markets, news, calendar, tools, ib, workspace]
+    env:
+      SOURCE_RUN: ${{ inputs.source_run || '47265409941' }}
+      SOURCE_SHA: ${{ inputs.source_sha || 'e1fa299a2415c5abddaf0384833f1e68535cfbd2' }}
+      PAGE: ${{ matrix.page }}
+    steps:
+      - name: Verify exact isolated capture run and download compact artifact only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ && "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" --jq '.head_sha')
+          test "$actual" = "$SOURCE_SHA"
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name premium-v2-visual-review --dir "$RUNNER_TEMP/visual-evidence"
+      - name: Read genuine screenshot pixels and original dimensions
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/evidence-venv"
+          "$RUNNER_TEMP/evidence-venv/bin/pip" -q install Pillow==11.3.0
+          "$RUNNER_TEMP/evidence-venv/bin/python" - <<'PY'
+          import os, json, base64, io, hashlib
+          from pathlib import Path
+          from PIL import Image
+          root=Path(os.environ["RUNNER_TEMP"])/"visual-evidence"
+          page=os.environ["PAGE"]
+          size=(1672,941) if page in ("home","brokers","markets") else (1536,1024)
+          path=root/(f"review-1440-{page.removeprefix('review-')}.jpg" if page.startswith("review-") else f"review-1440-{page}.jpg" if page.startswith("supplemental-") else f"reference-{page}-{size[0]}x{size[1]}.png")
+          original=path.read_bytes()
+          with Image.open(path) as im:
+              im.load()
+              if not page.startswith(('review-','supplemental-')): assert im.size==size, (im.size,size)
+              size=im.size
+              review=im.convert("RGB")
+              review.thumbnail((1500,1500))
+              buf=io.BytesIO()
+              review.save(buf,format="JPEG",quality=81,optimize=True)
+              payload=buf.getvalue()
+          print("FX_EVIDENCE_META "+json.dumps({"page":page,"source_run":os.environ["SOURCE_RUN"],"source_sha":os.environ["SOURCE_SHA"],"original_size":size,"original_sha256":hashlib.sha256(original).hexdigest(),"review_bytes":len(payload)}),flush=True)
+          encoded=base64.b64encode(payload).decode("ascii")
+          for i in range(0,len(encoded),2048):
+              print("FX_EVIDENCE_JPEG "+encoded[i:i+2048],flush=True)
+          print("FX_EVIDENCE_END",flush=True)
+          PY

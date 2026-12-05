@@ -12,6 +12,7 @@ import { AdminHeader, Card } from "@/components/admin/ui";
 import { formatDate } from "@/lib/utils";
 import { str, type RawParams } from "@/lib/params";
 import { ResourceExtras } from "@/components/admin/resource-extras";
+import {BrokerProfileFacts} from "@/components/brokers/profile-facts";
 
 type Props = { params: Promise<{ resource: string; id: string }>; searchParams: Promise<RawParams> };
 
@@ -49,7 +50,7 @@ export default async function ResourceEdit({ params, searchParams }: Props) {
   });
   const action = saveResourceAction.bind(null, key, isNew ? null : id);
   const title = isNew ? `New ${r.singular}` : String(row?.[r.rowLabel] ?? r.singular);
-  const publicHref = !isNew && row ? (r.table === "news_articles" && row.status === "published" ? `/news/${row.slug}` : r.table === "brokers" ? `/brokers/${row.slug}` : null) : null;
+  const publicHref = !isNew && row ? (r.table === "news_articles" && row.status === "published" ? `/news/${row.slug}` : r.table === "brokers" && row.status === "active" ? `/brokers/${row.slug}` : null) : null;
   return (
     <div className="max-w-5xl">
       <Link href={`/admin/r/${key}`} className="mb-3 inline-flex items-center gap-1 text-sm text-white/70 hover:text-gold-400"><ArrowLeft className="size-4" />{r.title}</Link>
@@ -57,6 +58,7 @@ export default async function ResourceEdit({ params, searchParams }: Props) {
         actions={publicHref ? <Link href={publicHref} target="_blank" className="btn-outline h-10 px-4">View live <ExternalLink className="size-4" /></Link> : undefined} />
       {sp.saved && <p role="status" className="mb-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-sm text-emerald-200">Created successfully.</p>}
       {row?.is_sample ? <p className="mb-4 rounded-lg border border-fuchsia-500/40 bg-fuchsia-500/10 p-3 text-sm text-fuchsia-100">This is development sample data. Delete it before launch.</p> : null}
+      {r.table==="brokers"&&row&&<details className="card-plain p-4 mb-4"><summary className="cursor-pointer font-semibold">Preview saved source-backed profile (staff only)</summary><div className="mt-4"><p className="text-sm font-semibold">{String(row.name??"")}</p><p className="text-sm text-muted">{String(row.short_description??"No description recorded")}</p><BrokerProfileFacts data={row.profile_facts}/></div></details>}
       <div className="grid gap-6 xl:grid-cols-[1fr_300px]">
         <ResourceForm action={action} fields={fields} notifyOption={["news_articles", "banner_prompts", "video_scripts"].includes(r.table)} />
         <div className="space-y-4">

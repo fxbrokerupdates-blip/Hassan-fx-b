@@ -15,6 +15,8 @@ import { TrackedLink } from "@/components/analytics/tracked-link";
 import { ArticleEngagement, TrackOnMount } from "@/components/analytics/track-on-mount";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { JsonLd, breadcrumbJsonLd, newsArticleJsonLd } from "@/lib/seo";
+import {env} from "@/lib/env";
+import {publicSeoUrl} from "@/lib/seo-rules";
 import { formatDate, timeAgo } from "@/lib/utils";
 import { labelOf, MARKETS } from "@/lib/defaults";
 import { createSupabasePublic } from "@/lib/supabase/server";
@@ -28,14 +30,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return { title: "Article not found", robots: { index: false } };
   const title = a.seo_title || a.title;
   const description = a.seo_description || a.summary || undefined;
+  const image=publicSeoUrl(a.featured_image_url,env.siteUrl);
   return {
     title,
     description,
-    alternates: { canonical: a.canonical_url || `/news/${a.slug}` },
+    alternates: { canonical: publicSeoUrl(a.canonical_url,env.siteUrl) || `/news/${a.slug}` },
     robots: a.noindex || a.is_sample ? { index: false, follow: true } : undefined,
     openGraph: { type: "article", title, description, url: `/news/${a.slug}`, publishedTime: a.published_at ?? undefined,
-      modifiedTime: a.updated_at, images: a.featured_image_url ? [{ url: a.featured_image_url }] : undefined },
-    twitter: { card: "summary_large_image", title, description },
+      modifiedTime: a.updated_at, images: image ? [{ url: image }] : undefined },
+    twitter: { card: "summary_large_image", title, description, images:image?[image]:undefined },
   };
 }
 

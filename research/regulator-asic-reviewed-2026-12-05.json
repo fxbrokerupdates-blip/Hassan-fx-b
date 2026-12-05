@@ -1,0 +1,286 @@
+{
+  "run": 47480105144,
+  "package": {
+    "package": {
+      "url": "https://data.gov.au/data/api/3/action/package_show?id=ab7eddce-84df-4098-bc8f-500d0d9776d1",
+      "retrievedAt": "2026-12-05T04:43:02.365009+00:00",
+      "responseDate": "Sat, 05 Dec 2026 04:43:02 GMT",
+      "fresh": true,
+      "sha256": "5efa5418af30c720e8be6c2accf517cdcf90e6437200593b2abd23ec6cc8efa1"
+    },
+    "publisher": "Australian Securities and Investments Commission (ASIC)",
+    "resources": [
+      {
+        "id": "d98a113d-6b50-40e6-b65f-2612efc877f4",
+        "name": "AFS Licensee Dataset - Current",
+        "format": "CSV",
+        "description": "AFS Licensee Dataset extract as at 03/12/2026 07:50",
+        "url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+        "last_modified": "2026-12-02T20:50:48.270611"
+      }
+    ]
+  },
+  "extract": {
+    "dataset": {
+      "url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+      "retrievedAt": "2026-12-05T04:43:02.592608+00:00",
+      "responseDate": "Sat, 05 Dec 2026 04:43:02 GMT",
+      "fresh": true,
+      "sha256": "5a8bec7f33691635363698abddbeb01fa553746a6fa96dd267794e4461fdf021"
+    },
+    "extractDescription": "AFS Licensee Dataset extract as at 03/12/2026 07:50",
+    "lastModified": "2026-12-02T20:50:48.270611",
+    "columns": [
+      "REGISTER_NAME",
+      "AFS_LIC_NUM",
+      "AFS_LIC_NAME",
+      "AFS_LIC_ABN_ACN",
+      "AFS_LIC_START_DT",
+      "AFS_LIC_PRE_FSR",
+      "AFS_LIC_ADD_LOCAL",
+      "AFS_LIC_ADD_STATE",
+      "AFS_LIC_ADD_PCODE",
+      "AFS_LIC_ADD_COUNTRY",
+      "AFS_LIC_CONDITION"
+    ],
+    "matches": {
+      "acy": [
+        {
+          "REGISTER_NAME": "AFS Licence",
+          "AFS_LIC_NUM": "403863",
+          "AFS_LIC_NAME": "ACY SECURITIES PTY LTD",
+          "AFS_LIC_ABN_ACN": "80150565781",
+          "AFS_LIC_START_DT": "11/07/2011",
+          "AFS_LIC_CONDITION": "\"1. Provide financial product advice\"\"",
+          "conditionFragments": [
+            "\"1. Provide financial product advice\"\"",
+            "1.1 Provide personal and general financial product advice\"\"",
+            "1.1.1 Managed investment schemes limited to MDA services\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "1.2 Provide general financial product advice\"\"",
+            "1.2.1 Derivatives\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "1.2.2 Foreign exchange contracts\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "1.2.3 Managed investment schemes excluding IDPS\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "1.2.4 Securities\"\"",
+            "Retail and wholesale clients\"\"~\"\"2. Deal in a financial product\"\"",
+            "2.1 Issue",
+            " apply for",
+            " acquire",
+            " vary or dispose of a financial product\"\"",
+            "2.1.1 Derivatives\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "2.1.2 Foreign exchange contracts\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "2.1.3 Managed investment schemes limited to MDA services\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "2.2 Apply for",
+            " acquire",
+            " vary or dispose of a financial product on behalf of another person\"\"",
+            "2.2.1 Basic deposit products\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "2.2.2 Derivatives\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "2.2.3 Foreign exchange contracts\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "2.2.4 Managed investment schemes excluding IDPS\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "2.2.5 Managed investment schemes limited to MDA services\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "2.2.6 Securities\"\"",
+            "Retail and wholesale clients\"\"~\"\"3. Make a market for a financial product",
+            " null",
+            " null\"\"",
+            "3.1.1 Derivatives\"\"",
+            "Retail and wholesale clients\"\"~\"\"\"\"",
+            "\"\"",
+            "3.1.2 Foreign exchange contracts\"\"",
+            "Retail and wholesale clients\"\"\""
+          ],
+          "surplusCount": 54
+        }
+      ],
+      "blueberry": [
+        {
+          "REGISTER_NAME": "AFS Licence",
+          "AFS_LIC_NUM": "535887",
+          "AFS_LIC_NAME": "BLUEBERRY AUSTRALIA PTY LTD",
+          "AFS_LIC_ABN_ACN": "67646513797",
+          "AFS_LIC_START_DT": "27/05/2024",
+          "AFS_LIC_CONDITION": "\"This licence authorises the licensee to carry on a financial services business to:\"\"~\"\"(a) provide general financial product advice for the following classes of financial products:\"\"~\"\"(i) deposit and payment products limited to:\"\"~\"\"(A) basic deposit products;\"\"~\"\"(B) deposit products other than basic deposit products;\"\"~\"\"(ii) derivatives; and\"\"~\"\"(iii) foreign exchange contracts;\"\"~\"\"(b) deal in a financial product by:\"\"~\"\"(i) issuing",
+          "conditionFragments": [
+            "\"This licence authorises the licensee to carry on a financial services business to:\"\"~\"\"(a) provide general financial product advice for the following classes of financial products:\"\"~\"\"(i) deposit and payment products limited to:\"\"~\"\"(A) basic deposit products;\"\"~\"\"(B) deposit products other than basic deposit products;\"\"~\"\"(ii) derivatives; and\"\"~\"\"(iii) foreign exchange contracts;\"\"~\"\"(b) deal in a financial product by:\"\"~\"\"(i) issuing",
+            " applying for",
+            " acquiring",
+            " varying or disposing of a financial product in respect of the following classes of financial products:\"\"~\"\"(A) derivatives; and\"\"~\"\"(B) foreign exchange contracts; and\"\"~\"\"(ii) applying for",
+            " acquiring",
+            " varying or disposing of a financial product on behalf of another person in respect of the following classes of products:\"\"~\"\"(A) deposit and payment products limited to:\"\"~\"\"(1) basic deposit products;\"\"~\"\"(2) deposit products other than basic deposit products;\"\"~\"\"(B) derivatives; and\"\"~\"\"(C) foreign exchange contracts; and\"\"~\"\"(c) make a market for the following financial products:\"\"~\"\"(i) foreign exchange contracts; and\"\"~\"\"(ii) derivatives;\"\"~\"\"to retail and wholesale clients.\"\"\""
+          ],
+          "surplusCount": 5
+        }
+      ],
+      "vantage": [
+        {
+          "REGISTER_NAME": "AFS Licence",
+          "AFS_LIC_NUM": "428901",
+          "AFS_LIC_NAME": "VANTAGE GLOBAL PRIME PTY LTD",
+          "AFS_LIC_ABN_ACN": "32157768566",
+          "AFS_LIC_START_DT": "21/12/2012",
+          "AFS_LIC_CONDITION": "\"This licence authorises the licensee to carry on a financial services business to:\"\"~\"\"(a) provide general financial product advice for the following classes of financial products:\"\"~\"\"(i) derivatives; and\"\"~\"\"(ii) foreign exchange contracts;\"\"~\"\"(b) deal in a financial product by:\"\"~\"\"(i) issuing",
+          "conditionFragments": [
+            "\"This licence authorises the licensee to carry on a financial services business to:\"\"~\"\"(a) provide general financial product advice for the following classes of financial products:\"\"~\"\"(i) derivatives; and\"\"~\"\"(ii) foreign exchange contracts;\"\"~\"\"(b) deal in a financial product by:\"\"~\"\"(i) issuing",
+            " applying for",
+            " acquiring",
+            " varying or disposing of a financial product in respect of the following classes of financial products:\"\"~\"\"(A) derivatives; and\"\"~\"\"(B) foreign exchange contracts; and\"\"~\"\"(c) make a market for the following financial products:\"\"~\"\"(i) foreign exchange contracts; and\"\"~\"\"(ii) derivatives;\"\"~\"\"to retail and wholesale clients.\"\"\""
+          ],
+          "surplusCount": 3
+        }
+      ]
+    }
+  },
+  "reviewed": [
+    {
+      "slug": "acy",
+      "regulator": "ASIC",
+      "entity": "ACY Securities Pty Ltd",
+      "licence": "403863",
+      "jurisdiction": "Australia",
+      "url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+      "checked": "2026-12-05T04:43:02.592608+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Listed in ASIC's official current AFS licensee dataset extract dated 3 December 2026 (retrieved 5 December 2026). General financial product advice, issuing/dealing and market making in derivatives and FX contracts for retail and wholesale clients; other permissions include specified securities and managed investment schemes. MDA-specific permissions separately limited. Weekly snapshot, not a live status guarantee; regulator-approved domains not established in this extract.",
+      "source": "https://data.gov.au/data/api/3/action/package_show?id=ab7eddce-84df-4098-bc8f-500d0d9776d1",
+      "label": "Official ASIC current dataset metadata",
+      "mappingSources": [
+        "https://acy.com.au/en/campaign/global-ambassadors"
+      ],
+      "abn": "80150565781",
+      "conditions": [
+        "\"1. Provide financial product advice\"\"",
+        "1.1 Provide personal and general financial product advice\"\"",
+        "1.1.1 Managed investment schemes limited to MDA services\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "1.2 Provide general financial product advice\"\"",
+        "1.2.1 Derivatives\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "1.2.2 Foreign exchange contracts\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "1.2.3 Managed investment schemes excluding IDPS\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "1.2.4 Securities\"\"",
+        "Retail and wholesale clients\"\"~\"\"2. Deal in a financial product\"\"",
+        "2.1 Issue",
+        " apply for",
+        " acquire",
+        " vary or dispose of a financial product\"\"",
+        "2.1.1 Derivatives\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "2.1.2 Foreign exchange contracts\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "2.1.3 Managed investment schemes limited to MDA services\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "2.2 Apply for",
+        " acquire",
+        " vary or dispose of a financial product on behalf of another person\"\"",
+        "2.2.1 Basic deposit products\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "2.2.2 Derivatives\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "2.2.3 Foreign exchange contracts\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "2.2.4 Managed investment schemes excluding IDPS\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "2.2.5 Managed investment schemes limited to MDA services\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "2.2.6 Securities\"\"",
+        "Retail and wholesale clients\"\"~\"\"3. Make a market for a financial product",
+        " null",
+        " null\"\"",
+        "3.1.1 Derivatives\"\"",
+        "Retail and wholesale clients\"\"~\"\"\"\"",
+        "\"\"",
+        "3.1.2 Foreign exchange contracts\"\"",
+        "Retail and wholesale clients\"\"\""
+      ],
+      "scope": "General financial product advice, issuing/dealing and market making in derivatives and FX contracts for retail and wholesale clients; other permissions include specified securities and managed investment schemes. MDA-specific permissions separately limited.",
+      "extractDate": "2026-12-03"
+    },
+    {
+      "slug": "blueberry",
+      "regulator": "ASIC",
+      "entity": "Blueberry Australia Pty Ltd",
+      "licence": "535887",
+      "jurisdiction": "Australia",
+      "url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+      "checked": "2026-12-05T04:43:02.592608+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Listed in ASIC's official current AFS licensee dataset extract dated 3 December 2026 (retrieved 5 December 2026). General advice, issuing/dealing and market making in derivatives and FX contracts for retail and wholesale clients; specified deposit/payment product advice and dealing on behalf of another person. Weekly snapshot, not a live status guarantee; regulator-approved domains not established in this extract.",
+      "source": "https://data.gov.au/data/api/3/action/package_show?id=ab7eddce-84df-4098-bc8f-500d0d9776d1",
+      "label": "Official ASIC current dataset metadata",
+      "mappingSources": [
+        "https://au.blueberrymarkets.com/legal-documents/"
+      ],
+      "abn": "67646513797",
+      "conditions": [
+        "\"This licence authorises the licensee to carry on a financial services business to:\"\"~\"\"(a) provide general financial product advice for the following classes of financial products:\"\"~\"\"(i) deposit and payment products limited to:\"\"~\"\"(A) basic deposit products;\"\"~\"\"(B) deposit products other than basic deposit products;\"\"~\"\"(ii) derivatives; and\"\"~\"\"(iii) foreign exchange contracts;\"\"~\"\"(b) deal in a financial product by:\"\"~\"\"(i) issuing",
+        " applying for",
+        " acquiring",
+        " varying or disposing of a financial product in respect of the following classes of financial products:\"\"~\"\"(A) derivatives; and\"\"~\"\"(B) foreign exchange contracts; and\"\"~\"\"(ii) applying for",
+        " acquiring",
+        " varying or disposing of a financial product on behalf of another person in respect of the following classes of products:\"\"~\"\"(A) deposit and payment products limited to:\"\"~\"\"(1) basic deposit products;\"\"~\"\"(2) deposit products other than basic deposit products;\"\"~\"\"(B) derivatives; and\"\"~\"\"(C) foreign exchange contracts; and\"\"~\"\"(c) make a market for the following financial products:\"\"~\"\"(i) foreign exchange contracts; and\"\"~\"\"(ii) derivatives;\"\"~\"\"to retail and wholesale clients.\"\"\""
+      ],
+      "scope": "General advice, issuing/dealing and market making in derivatives and FX contracts for retail and wholesale clients; specified deposit/payment product advice and dealing on behalf of another person.",
+      "extractDate": "2026-12-03"
+    },
+    {
+      "slug": "vantage",
+      "regulator": "ASIC",
+      "entity": "Vantage Global Prime Pty Ltd",
+      "licence": "428901",
+      "jurisdiction": "Australia",
+      "url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+      "checked": "2026-12-05T04:43:02.592608+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Listed in ASIC's official current AFS licensee dataset extract dated 3 December 2026 (retrieved 5 December 2026). General financial product advice, issuing/dealing and market making in derivatives and FX contracts for retail and wholesale clients. The Australian broker disclosure states its services are not intended for residents outside Australia. Weekly snapshot, not a live status guarantee; regulator-approved domains not established in this extract.",
+      "source": "https://data.gov.au/data/api/3/action/package_show?id=ab7eddce-84df-4098-bc8f-500d0d9776d1",
+      "label": "Official ASIC current dataset metadata",
+      "mappingSources": [
+        "https://www.vantagemarkets.com/en-au/about/contact-us/"
+      ],
+      "abn": "32157768566",
+      "conditions": [
+        "\"This licence authorises the licensee to carry on a financial services business to:\"\"~\"\"(a) provide general financial product advice for the following classes of financial products:\"\"~\"\"(i) derivatives; and\"\"~\"\"(ii) foreign exchange contracts;\"\"~\"\"(b) deal in a financial product by:\"\"~\"\"(i) issuing",
+        " applying for",
+        " acquiring",
+        " varying or disposing of a financial product in respect of the following classes of financial products:\"\"~\"\"(A) derivatives; and\"\"~\"\"(B) foreign exchange contracts; and\"\"~\"\"(c) make a market for the following financial products:\"\"~\"\"(i) foreign exchange contracts; and\"\"~\"\"(ii) derivatives;\"\"~\"\"to retail and wholesale clients.\"\"\""
+      ],
+      "scope": "General financial product advice, issuing/dealing and market making in derivatives and FX contracts for retail and wholesale clients. The Australian broker disclosure states its services are not intended for residents outside Australia.",
+      "extractDate": "2026-12-03"
+    }
+  ]
+}

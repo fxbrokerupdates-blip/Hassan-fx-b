@@ -4,6 +4,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { RESOURCES, PK } from "@/lib/admin/resources";
 import { buildRecord } from "@/lib/admin/validate";
+import {hasRecordedLicenseCheck} from "@/lib/data/broker-license-rules";
+import {hasPromotionEvidence,isPublicOfferEvidence} from "@/lib/data/broker-promotion-rules";
+import {profileFacts} from "@/lib/data/broker-profile-facts";
+import {safeCardImage} from "@/lib/home-card-policy";
 import { assertPermission } from "@/lib/auth";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { audit, diffKeys } from "@/lib/admin/audit";
@@ -41,12 +45,21 @@ export async function saveResourceAction(key: string, id: string | null, _: Save
   const { values, extras, errors } = buildRecord(resource, fd, isNew);
   if (Object.keys(errors).length) return { error: "Please fix the highlighted fields.", errors };
 
+  if(resource.table==="brokers"){
+    if(values.website_url&&!isPublicOfferEvidence(String(values.website_url)))return {error:"Broker website must be a non-placeholder HTTPS URL without credentials."};
+    if(values.logo_url&&!safeCardImage(values.logo_url))return {error:"Use an approved local image or configured public media storage URL."};
+    if(profileFacts(values.profile_facts)===null)return {error:"Invalid profile evidence: use scoped facts, safe official-source URLs, valid dates and no private notes."};
+    if(values.last_verified_at&&Date.parse(String(values.last_verified_at))>Date.now())return {error:"Profile verification date cannot be in the future."};
+    if(values.founded_year!=null&&(!Number.isInteger(Number(values.founded_year))||Number(values.founded_year)>new Date().getUTCFullYear()))return {error:"Enter a valid founding year."};
+  }
+  if(resource.table==="broker_regulations" && values.status==="verified" && !hasRecordedLicenseCheck({status:"verified",regulator:String(values.regulator??""),legal_entity:String(values.legal_entity??""),license_number:String(values.license_number??""),jurisdiction:String(values.jurisdiction??""),verification_url:String(values.verification_url??""),verified_at:String(values.verified_at??"")})) return {error:"Verified records require the exact legal entity, regulator, licence number, jurisdiction, non-placeholder HTTPS source and a valid past check date."};
+  if(resource.table==="broker_promotions" && (values.status==="active"||(values.status==="draft"&&values.is_verified)) && !hasPromotionEvidence({is_verified:values.is_verified===true,source_url:String(values.source_url??""),terms_url:String(values.terms_url??""),starts_at:String(values.starts_at??""),ends_at:String(values.ends_at??""),legal_entity:String(values.legal_entity??""),eligible_regions:String(values.eligible_regions??""),checked_at:String(values.checked_at??""),public_listing_permitted:values.public_listing_permitted===true})) return {error:"Active or verified offers require exact entity, eligibility, public listing permission, dated verification, HTTPS evidence and ordered dates."};
   const supabase = await createSupabaseServer();
   const pk = PK[resource.table] ?? "id";
   if (resource.table === "news_articles") {
     if (!values.reading_minutes) values.reading_minutes = readingMinutes(`${values.summary ?? ""} ${values.content ?? ""}`);
     if (isNew) values.author_id = viewer.id;
-    if (values.status === "scheduled" && !values.scheduled_at) return { error: "Choose a schedule time.", errors: { scheduled_at: "Required when scheduling" } };
+    if (values.status === "scheduled" && (!values.scheduled_at || !Number.isFinite(Date.parse(String(values.scheduled_at))) || Date.parse(String(values.scheduled_at)) <= Date.now())) return { error: "Choose a future schedule time (UTC).", errors: { scheduled_at: "A future UTC time is required when scheduling" } };
   }
   if ((resource.table === "banner_prompts" || resource.table === "video_scripts") && isNew) values.created_by = viewer.id;
   if (resource.table === "navigation_items" && values.parent_id === id) return { error: "An item cannot be its own parent." };
@@ -60,8 +73,8 @@ export async function saveResourceAction(key: string, id: string | null, _: Save
   } else {
     const { data: prev } = await supabase.from(resource.table).select("*").eq(pk, id).maybeSingle();
     before = prev;
-    const { error } = await supabase.from(resource.table).update(values).eq(pk, id);
-    if (error) return { error: friendly(error) };
+    const { data: changed, error } = await supabase.from(resource.table).update(values).eq(pk, id).select(pk).maybeSingle();
+    if (error || !changed) return { error: error ? friendly(error) : "Record was not updated." };
   }
 
   if (resource.table === "news_articles" && savedId) {
@@ -107,10 +120,11 @@ export async function deleteResourcesAction(key: string, ids: string[]): Promise
   const pk = PK[resource.table] ?? "id";
   const { error, count } = await supabase.from(resource.table).delete({ count: "exact" }).in(pk, ids);
   if (error) return { error: friendly(error) };
-  await audit("delete", resource.table, ids.length === 1 ? ids[0] : null, { count: count ?? ids.length, ids: ids.slice(0, 20) });
+  if(!count)return {error:"No records were deleted."};
+  await audit("delete", resource.table, ids.length === 1 ? ids[0] : null, { count, ids: ids.slice(0, 20) });
   revalidatePath(`/admin/r/${key}`);
   revalidatePath("/", "layout");
-  return { ok: true, message: `Deleted ${count ?? ids.length} record(s).` };
+  return { ok: true, message: `Deleted ${count} record(s).` };
 }
 
 export async function bulkStatusAction(key: string, ids: string[], value: string): Promise<SaveState> {
@@ -123,8 +137,9 @@ export async function bulkStatusAction(key: string, ids: string[], value: string
   const pk = PK[resource.table] ?? "id";
   const { error, count } = await supabase.from(resource.table).update({ [resource.bulkStatus.field]: value }, { count: "exact" }).in(pk, ids);
   if (error) return { error: friendly(error) };
-  await audit(`bulk_${resource.bulkStatus.field}`, resource.table, null, { value, count: count ?? ids.length, ids: ids.slice(0, 20) });
+  if(!count)return {error:"No records were updated."};
+  await audit(`bulk_${resource.bulkStatus.field}`, resource.table, null, { value, count, ids: ids.slice(0, 20) });
   revalidatePath(`/admin/r/${key}`);
   revalidatePath("/", "layout");
-  return { ok: true, message: `Updated ${count ?? ids.length} record(s).` };
+  return { ok: true, message: `Updated ${count} record(s).` };
 }

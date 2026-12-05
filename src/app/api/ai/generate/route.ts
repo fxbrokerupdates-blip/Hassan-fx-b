@@ -4,8 +4,7 @@ import { error, json, parseBody, sameOrigin } from "@/lib/security/http";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { generateContent, GenerationError, resolveSource } from "@/lib/ai/service";
 import { recordServerEvent } from "@/lib/analytics/ingest";
-import { createSupabaseServer } from "@/lib/supabase/server";
-import { getSiteConfig } from "@/lib/data/site";
+import {memberFeatureEnabled} from "@/lib/features";
 
 export const maxDuration = 60;
 
@@ -42,11 +41,9 @@ export async function POST(req: Request) {
   const isAdminStudio = Boolean(data.admin_studio);
   if (isAdminStudio && !(viewer.isStaff && can(viewer, "ai.use_admin"))) return error("Not authorized", 403);
   if (!isAdminStudio) {
-    const config = await getSiteConfig();
-    if (!config.flags.ai_studio) return error("The AI Creator Studio is disabled.", 403);
-    const supabase = await createSupabaseServer();
-    const { data: access } = await supabase.from("user_feature_access").select("enabled").eq("user_id", viewer.id).eq("feature_key", "ai_studio").maybeSingle();
-    if (access?.enabled === false) return error("AI Creator Studio access has been disabled for your account.", 403);
+    if(!await memberFeatureEnabled("ai_studio"))return error("AI Creator Studio access has been disabled for your account.",403);
+    const sourceFeature=data.source_type==="banner_prompt"?"banner_prompts":data.source_type==="video_script"?"video_scripts":null;
+    if(sourceFeature&&!await memberFeatureEnabled(sourceFeature))return error("Source content is unavailable for this account.",403);
   }
   if (!(await rateLimit(`ai:${viewer.id}`, 60, isAdminStudio ? 30 : 6))) return error("Please slow down — too many requests per minute.", 429);
 

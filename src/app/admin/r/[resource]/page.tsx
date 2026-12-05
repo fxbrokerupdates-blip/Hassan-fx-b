@@ -9,6 +9,7 @@ import { BulkBar } from "@/components/admin/bulk-table";
 import { Pagination } from "@/components/news/pagination";
 import { flatParams, pageNum, str, type RawParams } from "@/lib/params";
 import { formatDate } from "@/lib/utils";
+import {profileGaps} from "@/lib/data/broker-profile-facts";
 
 type Props = { params: Promise<{ resource: string }>; searchParams: Promise<RawParams> };
 
@@ -43,6 +44,7 @@ export default async function ResourceList({ params, searchParams }: Props) {
   const createHref = `/admin/r/${key}/new${r.filters?.length && str(sp, r.filters[0].name) ? `?${r.filters[0].name}=${str(sp, r.filters[0].name)}` : ""}`;
 
   const cell = (row: Record<string, unknown>, c: (typeof r.list)[number]) => {
+    if(key==="brokers"&&c.name==="profile_gaps"){const g=profileGaps(row);return <span className="text-xs text-muted">{g.missing.length} missing · {g.stale} historical · {g.conflicting} conflicting</span>;}
     const v = row[c.name];
     if (c.kind === "badge") return <StatusBadge value={v as string} />;
     if (c.kind === "date") return <span className="whitespace-nowrap text-muted">{v ? formatDate(v as string, "UTC", true) : "—"}</span>;
@@ -59,7 +61,7 @@ export default async function ResourceList({ params, searchParams }: Props) {
     <div>
       <AdminHeader title={r.title} description={r.description}
         actions={r.canCreate !== false ? <Link href={createHref} className="btn-gold h-10 px-4"><Plus className="size-4" />New {r.singular}</Link> : undefined} />
-      <form className="card-plain mb-4 flex flex-wrap items-center gap-2 p-3">
+      <form className="card-plain mb-4 flex flex-wrap items-center gap-2 p-3 fx-v2-admin-resource-filter">
         {r.search && <input name="q" defaultValue={q} placeholder={`Search ${r.title.toLowerCase()}…`} className="input max-w-xs" aria-label="Search" />}
         {r.filters?.map((f) => (
           <select key={f.name} name={f.name} defaultValue={str(sp, f.name) ?? ""} className="input w-44" aria-label={f.label}>
@@ -72,9 +74,9 @@ export default async function ResourceList({ params, searchParams }: Props) {
       </form>
       {error && <p role="alert" className="mb-4 rounded-lg bg-red-500/10 p-3 text-sm text-red-300">{error.message}</p>}
       <div className="mb-3"><BulkBar resource={key} ids={rows.map((x) => String(x[pk]))} statuses={r.bulkStatus ? [...r.bulkStatus.values] : undefined} canDelete={r.canDelete !== false} /></div>
-      <div className="card-plain overflow-x-auto">
+      <div className="fx-admin-resource-table card-plain overflow-x-auto" tabIndex={0} role="region" aria-label={`${r.title} records`}>
         <table className="table-clean">
-          <thead><tr><th className="w-8"><span className="sr-only">Select</span></th>{r.list.map((c) => <th key={c.name}>{c.label}</th>)}<th className="sr-only">Edit</th></tr></thead>
+          <thead><tr><th className="w-8"><span className="sr-only">Select</span></th>{r.list.map((c) => <th key={c.name}>{c.label}</th>)}<th scope="col" className="fx-admin-action-column"><span className="sr-only">Edit</span></th></tr></thead>
           <tbody>
             {rows.length === 0 && <tr><td colSpan={r.list.length + 2} className="p-8 text-center text-muted">No records yet.</td></tr>}
             {rows.map((row) => {
