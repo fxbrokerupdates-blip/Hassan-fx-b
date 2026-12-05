@@ -117,7 +117,7 @@ def dfsa_listed(text, entity, licence):
     # a withdrawn firm elsewhere on the page.
     return bool(re.search(r"\bName\s*:\s*"+re.escape(entity)+
                          r"\s+Reference number\s*:\s*"+re.escape(licence)+
-                         r"\s+Firm [Tt]ype\s*:\s*Authorised Firms(?=\s+(?:Name\s*:|$)|$)", text, re.I))
+                         r"\s+Firm [Tt]ype\s*:\s*Authorised Firms(?=\s+(?:Name\s*:|Loading\.\.\. See also\b|$)|$)", text, re.I))
 
 def dfsa_scope(text):
     m = re.search(r"\bEndorsements\b(.{1,3500}?)\b(?:Name\s+Reference number\s+Type of Individual|Type of Individual|Regulatory Actions\s+Date)", text, re.I)
@@ -204,6 +204,8 @@ def self_test():
     assert plain("<p>A</p><script>fake active</script><p>B</p>") == "A B"
     good = "Name: IG Limited Reference number: F001780 Firm Type: Authorised Firms"
     assert dfsa_listed(good, "IG Limited","F001780")
+    assert dfsa_listed(good+" Loading... See also Frequently Asked Questions", "IG Limited","F001780")
+    assert not dfsa_listed(good+" (Withdrawn) Loading... See also", "IG Limited","F001780")
     assert not dfsa_listed(good.replace("Authorised Firms","Withdrawn Firms"),"IG Limited","F001780")
     assert not dfsa_listed(good.replace("F001780","F001781"),"IG Limited","F001780")
     assert not dfsa_listed(good.replace("IG Limited","Other IG Limited"),"IG Limited","F001780")

@@ -33,13 +33,19 @@ print("PASS four exact regulator imports, preserved unverified status, replay id
 # Replay actual reviewed update against exact existing rows, not newly asserted generic licenses.
 for slug,reg,entity,lic,jur,url in [
  ("ig","DFSA","IG Limited","F001780","Dubai (DIFC), UAE","https://www.dfsa.ae/public-register/firms/ig-limited"),
- ("squaredfinancial","CySEC","Squared Financial (CY) Ltd","329/17","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/")]:
+ ("squaredfinancial","CySEC","Squared Financial (CY) Ltd","329/17","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/"),
+ ("amana","DFSA","Amana Financial Services (Dubai) Limited","F003269","Dubai (DIFC), UAE","https://www.dfsa.ae/public-register/firms/amana-financial-services-dubai-limited"),
+ ("axi","DFSA","AxiCorp Financial Services Pty Ltd","F003742","Dubai (DIFC), UAE","https://www.dfsa.ae/public-register/firms/axicorp-financial-services-pty-ltd"),
+ ("cmc-markets","DFSA","CMC Markets Middle East Limited","F002740","Dubai (DIFC), UAE","https://www.dfsa.ae/public-register/firms/cmc-markets-middle-east-limited")]:
  sql("insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url) select id,"+",".join(map(lit,[reg,entity,lic,jur,"unverified",url]))+" from brokers where slug="+lit(slug)+" and not exists(select 1 from broker_regulations where broker_id=brokers.id and regulator="+lit(reg)+" and license_number="+lit(lic)+")")
 for _ in range(2):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-current-review-2026-12-05.sql")],check=True)
  assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug='ig' and r.license_number='F001780' and r.status='verified' and r.verified_at='2026-12-05T03:25:12.934529Z'")=="1"
  assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug='squaredfinancial' and r.license_number='329/17' and r.status='unverified' and r.verified_at is null")=="1"
-print("PASS reviewed IG exact-entity status update and Squared Financial restriction preservation on replay")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-dfsa-review-batch-2026-12-05.sql")],check=True)
+ assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug in ('amana','axi','cmc-markets') and r.regulator='DFSA' and r.status='verified' and r.verified_at is not null")=="3"
+print("PASS four reviewed DFSA authorisations, exact row replay and Squared Financial restriction preservation")
 
 out=Path(os.environ["FX_DESKTOP_ARTIFACTS"])/"broker-profiles"
 out.mkdir(parents=True,exist_ok=True)
@@ -73,6 +79,12 @@ with sync_playwright() as p:
  expect(page.locator("#broker-regulation").get_by_role("link",name="Official authorised-firm listing")).to_have_attribute("href","https://www.dfsa.ae/public-register/firms?keywords=IG+Limited")
  page.goto("http://localhost:3100/broker-regulation?q=F001780")
  expect(page.get_by_role("row").filter(has_text="F001780")).to_contain_text("Authorised Firms listing matched")
+ for slug,lic in (("amana","F003269"),("axi","F003742"),("cmc-markets","F002740")):
+  page.goto("http://localhost:3100/brokers/"+slug)
+  expect(page.locator("#broker-regulation").get_by_role("link",name="Official authorised-firm listing")).to_be_visible()
+  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
+  page.goto("http://localhost:3100/broker-regulation?q="+lic)
+  expect(page.get_by_role("row").filter(has_text=lic)).to_contain_text("Authorised Firms listing matched")
  page.goto("http://localhost:3100/brokers/squaredfinancial")
  expect(page.locator("#broker-regulation").get_by_text("Under examination for voluntary renunciation",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()

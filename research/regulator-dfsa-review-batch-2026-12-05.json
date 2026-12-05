@@ -1,0 +1,129 @@
+{
+  "run": 47473777487,
+  "review": "Exact row includes Authorised Firms followed by observed Loading... See also footer. Fresh detail and alternate official name query matched; original conservative parser did not recognize footer.",
+  "reviewed": [
+    {
+      "slug": "amana",
+      "regulator": "DFSA",
+      "entity": "Amana Financial Services (Dubai) Limited",
+      "licence": "F003269",
+      "observations": [
+        {
+          "url": "https://www.dfsa.ae/public-register/firms/amana-financial-services-dubai-limited",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:32:18.646464+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:32:18 GMT",
+          "age": null,
+          "sha256": "f485dcb5fba7a9eb23863ab285862be669593e65d44129c3f47e22145d56edbe",
+          "fresh": true
+        },
+        {
+          "url": "https://www.dfsa.ae/public-register/firms?keywords=F003269",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:32:19.658433+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:32:19 GMT",
+          "age": null,
+          "sha256": "4322961cd237aa656b38fa3d70da58ba6c2fbc8c009fdf315977eeef9e5e0a49",
+          "fresh": true
+        },
+        {
+          "url": "https://www.dfsa.ae/public-register/firms?keywords=Amana+Financial+Services+%28Dubai%29+Limited",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:32:20.626108+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:32:20 GMT",
+          "age": null,
+          "sha256": "b5b639c745fd5677fb74e8e5ec1593bef6c162e57cdd861dad8221d63a079aa3",
+          "fresh": true
+        }
+      ],
+      "identityMatched": true,
+      "activeListMatched": false,
+      "scope": "Carrying on authorised Financial Services with or for Retail Clients Holding or Controlling Client Assets Financial Service Investments Arranging Deals in Investments Debentures, Futures, Options, Shares, Units Dealing in Investments as Principal Futures, Options, Shares Restrictions Dealing in Investments as Principal is limited to deals undertaken on a Matched Principal basis only.",
+      "listContext": "Name: Amana Financial Services (Dubai) Limited Reference number: F003269 Firm Type: Authorised Firms Loading... See also Frequently Asked Questions Explore Supervised Firm Contact Form",
+      "approvedDomains": "Not displayed on reviewed firm register",
+      "result": "unresolved"
+    },
+    {
+      "slug": "axi",
+      "regulator": "DFSA",
+      "entity": "AxiCorp Financial Services Pty Ltd",
+      "licence": "F003742",
+      "observations": [
+        {
+          "url": "https://www.dfsa.ae/public-register/firms/axicorp-financial-services-pty-ltd",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:32:19.568607+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:32:19 GMT",
+          "age": null,
+          "sha256": "0afc56e7a81300fcd83d7f5eb92bcfb9cf9ebef8520c1fa30495d9bf0ff14d1d",
+          "fresh": true
+        },
+        {
+          "url": "https://www.dfsa.ae/public-register/firms?keywords=F003742",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:32:21.497236+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:32:21 GMT",
+          "age": null,
+          "sha256": "cf9265090ca39083b999e8dc3d7055e64304534f8fd3bbbeeade5b454efaa8a7",
+          "fresh": true
+        },
+        {
+          "url": "https://www.dfsa.ae/public-register/firms?keywords=AxiCorp+Financial+Services+Pty+Ltd",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:32:22.518214+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:32:22 GMT",
+          "age": null,
+          "sha256": "c6708c17b0e1f7bf39a498e3bfe2d6588e787c5ad36c90424ef533c102f36979",
+          "fresh": true
+        }
+      ],
+      "identityMatched": true,
+      "activeListMatched": false,
+      "scope": "Carrying on authorised Financial Services with or for Retail Clients Financial Service Investments Arranging Deals in Investments Futures",
+      "listContext": "Name: AxiCorp Financial Services Pty Ltd Reference number: F003742 Firm Type: Authorised Firms Loading... See also Frequently Asked Questions Explore Supervised Firm Contact Form",
+      "approvedDomains": "Not displayed on reviewed firm register",
+      "result": "unresolved"
+    },
+    {
+      "slug": "cmc-markets",
+      "regulator": "DFSA",
+      "entity": "CMC Markets Middle East Limited",
+      "licence": "F002740",
+      "observations": [
+        {
+          "url": "https://www.dfsa.ae/public-register/firms/cmc-markets-middle-east-limited",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:32:23.877290+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:32:23 GMT",
+          "age": null,
+          "sha256": "73ba513db7471c2f5017c74456048075e1c686f8c2fee808142fd674796aff1e",
+          "fresh": true
+        },
+        {
+          "url": "https://www.dfsa.ae/public-register/firms?keywords=F002740",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:32:24.824874+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:32:24 GMT",
+          "age": null,
+          "sha256": "e183a1f9d139851dc04e627bee3af27c2c10ec7e98737752ec0e19321a5e13d1",
+          "fresh": true
+        },
+        {
+          "url": "https://www.dfsa.ae/public-register/firms?keywords=CMC+Markets+Middle+East+Limited",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:32:26.730161+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:32:26 GMT",
+          "age": null,
+          "sha256": "d8a9411db9d051b16f8bb63f353ad383db3c646063f04e8b3e9ea6f551559635",
+          "fresh": true
+        }
+      ],
+      "identityMatched": true,
+      "activeListMatched": false,
+      "scope": "Carrying on authorised Financial Services with or for Retail Clients Holding or Controlling Client Assets Financial Service Investments Arranging Deals in Investments Futures, Options, Shares Dealing in Investments as Principal Futures, Options, Shares Dealing in Investments as Agent Futures, Options, Shares Arranging Custody Futures, Options, Shares Restrictions Dealing in Investments as Principal is limited to deals undertaken on a Matched Principal basis only.",
+      "listContext": "Name: CMC Markets Middle East Limited Reference number: F002740 Firm Type: Authorised Firms Loading... See also Frequently Asked Questions Explore Supervised Firm Contact Form",
+      "approvedDomains": "Not displayed on reviewed firm register",
+      "result": "unresolved"
+    }
+  ]
+}
