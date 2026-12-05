@@ -722,7 +722,13 @@ with sync_playwright() as p:
             assert local_rest(follow,member_token,"POST",other)[0]==403
             assert local_rest(follow,member_token,"POST",{**own,"broker_id":sample_id})[0]==403
             assert local_rest(follow,other_token,"POST",other)[0]==201
-            assert local_rest(follow+filt,member_token)==(200,[])
+            # Independently check the exact owner and role before the REST assertion.
+            # Keep the cross-account read assertion strict; do not expose tokens or rows.
+            assert member_id!=other_id,"Disposable member and administrator identities unexpectedly match"
+            assert sql("select count(*) from favourite_brokers where broker_id='"+target+"' and user_id='"+member_id+"'")=="0","Unexpected member-owned follow fixture before cross-account check"
+            assert sql("select count(*) from favourite_brokers where broker_id='"+target+"' and user_id='"+other_id+"'")=="1","Administrator follow fixture missing"
+            status,detail=local_rest(follow+filt,member_token,diagnostic=True)
+            assert status==200 and detail==[], "Cross-account follow read: HTTP "+str(status)+", "+("rows="+str(len(detail)) if isinstance(detail,list) else "code="+str(detail)[:12])
             assert local_rest(follow+filt+"&user_id=eq."+other_id,member_token,"PATCH",{"notify":True})==(200,[])
             assert local_rest(follow+filt+"&user_id=eq."+other_id,member_token,"DELETE")==(200,[])
             assert local_rest(follow,member_token,"POST",own)[0]==201

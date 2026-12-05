@@ -280,7 +280,10 @@ def run_access(browser):
     guest=browser.new_context()
     p=member.new_page();uid=sql("select id from profiles where email='desktop-member@test.local'")
     assert uid
-    article=sql("select id from news_articles where status='published' order by id limit 1")
+    # Use the explicit non-sample, already-published isolated fixture. A random UUID
+    # order can select a sample article that the production-mode policy must reject.
+    article=sql("select id from news_articles where slug='launch-isolated-article' and status='published' and not is_sample and published_at<=now()")
+    assert article, "Published non-sample acceptance fixture missing"
     assert article
     keys=("banner_prompts","video_scripts","ai_studio","saved_content","notifications")
     try:
@@ -386,7 +389,10 @@ def run_admin_operations(browser):
 def run_api_security(browser):
     member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"])
     uid=sql("select id from profiles where email='desktop-member@test.local'")
-    article=sql("select id from news_articles where status='published' order by id limit 1")
+    # Use the explicit non-sample, already-published isolated fixture. A random UUID
+    # order can select a sample article that the production-mode policy must reject.
+    article=sql("select id from news_articles where slug='launch-isolated-article' and status='published' and not is_sample and published_at<=now()")
+    assert article, "Published non-sample acceptance fixture missing"
     def require_status(response,expected,label):
         assert response.status==expected, f"{label}: expected {expected}, got {response.status}"
     try:
