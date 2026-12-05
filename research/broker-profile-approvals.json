@@ -35,5 +35,42 @@
       "publicDisplay": true,
       "adminControls": true
     }
+  },
+  {
+    "slug": "justmarkets",
+    "decision": "approved",
+    "reviewer": "Project evidence review (assistant, 5 December 2026)",
+    "reviewedOn": "2026-12-05",
+    "snapshotSha256": "6e66f81285ce05ce1d2120883862dd975a3fc8c3578ab330bb883190b9c3d811",
+    "scopes": [
+      {
+        "entity": "JustMarkets Ltd",
+        "jurisdiction": "Cyprus",
+        "entityRosterConfirmed": true,
+        "accountRosterConfirmed": true,
+        "conditionsReviewed": true,
+        "restrictionsReviewed": true,
+        "entitySource": "https://justmarkets.eu/support/contact-information",
+        "accountSource": "https://justmarkets.eu/trading/account-types",
+        "accounts": [
+          "Pro",
+          "Raw Spread"
+        ]
+      }
+    ],
+    "logo": {
+      "path": "/images/brokers/justmarkets.png",
+      "source": "https://justmarkets.eu/",
+      "sha256": "533c8ceafa04b7c707e3881ddb04d011ebefba4b9db93e521113ddad2454b159",
+      "approved": true
+    },
+    "acceptance": {
+      "runId": 47513560892,
+      "commitSha": "8b7758df43bf2eda81b262617f244b4f6ae3e747",
+      "snapshotSha256": "6e66f81285ce05ce1d2120883862dd975a3fc8c3578ab330bb883190b9c3d811",
+      "databasePersistence": true,
+      "publicDisplay": true,
+      "adminControls": true
+    }
   }
 ]
