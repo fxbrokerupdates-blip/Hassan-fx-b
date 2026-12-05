@@ -1,3 +1,4 @@
+import {savedContentDisplay} from "@/lib/data/saved-content";
 import Link from "next/link";
 import { FolderPlus, Trash2 } from "lucide-react";
 import { requireUser } from "@/lib/auth";
@@ -33,16 +34,8 @@ export default async function SavedPage({ searchParams }: { searchParams: Promis
   let rows = (data ?? []) as unknown as { id: string; content_type: string; content_id: string; title: string | null; created_at: string; collection_items: { collection_id: string }[] }[];
   if (col) rows = rows.filter((r) => r.collection_items.some((c) => c.collection_id === col));
 
-  // Resolve links for articles and brokers
-  const articleIds = rows.filter((r) => r.content_type === "article").map((r) => r.content_id);
-  const brokerIds = rows.filter((r) => r.content_type === "broker").map((r) => r.content_id);
-  const [arts, brs] = await Promise.all([
-    articleIds.length ? supabase.from("news_articles").select("id,slug").in("id", articleIds) : Promise.resolve({ data: [] }),
-    brokerIds.length ? supabase.from("brokers").select("id,slug").in("id", brokerIds) : Promise.resolve({ data: [] }),
-  ]);
-  const slugOf = new Map<string, string>([...(arts.data ?? []).map((a) => [a.id, `/news/${a.slug}`] as [string, string]), ...(brs.data ?? []).map((b) => [b.id, `/brokers/${b.slug}`] as [string, string])]);
-  const hrefFor = (r: (typeof rows)[number]) => slugOf.get(r.content_id) ?? (r.content_type === "banner_prompt" ? `/dashboard/prompts#prompt-${r.content_id}`
-    : r.content_type === "video_script" ? `/dashboard/scripts#script-${r.content_id}` : r.content_type === "ai_generation" ? `/dashboard/history?id=${r.content_id}` : "#");
+  const [prompts,scripts,ai]=await Promise.all([memberFeatureEnabled("banner_prompts"),memberFeatureEnabled("video_scripts"),memberFeatureEnabled("ai_studio")]);
+  const display=await savedContentDisplay(supabase,rows,viewer.id,{prompts,scripts,ai});
   const link = (patch: Record<string, string | undefined>) => {
     const p = new URLSearchParams(Object.entries({ type, sort, q, collection: col, ...patch }).filter(([, v]) => v && v !== "all") as [string, string][]);
     return `/dashboard/saved${p.toString() ? `?${p}` : ""}`;
@@ -69,7 +62,7 @@ export default async function SavedPage({ searchParams }: { searchParams: Promis
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id}>
-                    <td>{hrefFor(r)==="#"?<span>{r.title??"Untitled"} <small className="text-muted">(Unavailable)</small></span>:<Link href={hrefFor(r)} className="font-medium hover:text-gold-400">{r.title ?? "Untitled"}</Link>}</td>
+                    <td>{display(r)?<Link href={display(r)!.href} className="font-medium hover:text-gold-400">{display(r)!.title}</Link>:<span className="text-muted">Saved item unavailable</span>}</td>
                     <td className="capitalize text-muted">{r.content_type.replace("_", " ")}</td>
                     <td className="whitespace-nowrap text-muted">{formatDate(r.created_at)}</td>
                     <td><CollectionSelect savedId={r.id} value={r.collection_items[0]?.collection_id ?? ""} collections={collections ?? []} /></td>

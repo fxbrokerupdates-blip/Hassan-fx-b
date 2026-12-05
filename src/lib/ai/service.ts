@@ -33,20 +33,20 @@ export async function resolveSource(kind: SourceMaterial["kind"], id: string | u
   }
   if (!admin || !id) throw new GenerationError("Select a source item.", 400, "invalid_source");
   if (kind === "article") {
-    let q = admin.from("news_articles").select("title,summary,content,key_highlights,source_name,original_url,published_at,status").eq("id", id);
-    if (!staff) q = q.eq("status", "published");
+    let q = admin.from("news_articles").select("title,summary,content,key_highlights,source_name,original_url,published_at,status").eq("id", id).eq("is_sample",false);
+    if (!staff) q = q.eq("status", "published").lte("published_at",new Date().toISOString());
     const { data } = await q.maybeSingle();
     if (!data) throw new GenerationError("News article not found.", 404, "not_found");
     return { kind, title: data.title, body: [data.summary, (data.key_highlights ?? []).join("\n"), data.content].filter(Boolean).join("\n\n"),
       source_name: data.source_name, source_url: data.original_url, published_at: data.published_at };
   }
   if (kind === "banner_prompt") {
-    const { data } = await admin.from("banner_prompts").select("title,prompt_text,status").eq("id", id).maybeSingle();
-    if (!data || (!staff && data.status !== "published")) throw new GenerationError("Prompt not found.", 404, "not_found");
+    const { data } = await admin.from("banner_prompts").select("title,prompt_text,status,published_at").eq("id", id).eq("is_sample",false).maybeSingle();
+    if (!data || (!staff && (data.status !== "published" || !data.published_at || Date.parse(data.published_at)>Date.now()))) throw new GenerationError("Prompt not found.", 404, "not_found");
     return { kind, title: data.title, body: data.prompt_text };
   }
-  const { data } = await admin.from("video_scripts").select("title,topic,hook,body,closing,status").eq("id", id).maybeSingle();
-  if (!data || (!staff && data.status !== "published")) throw new GenerationError("Script not found.", 404, "not_found");
+  const { data } = await admin.from("video_scripts").select("title,topic,hook,body,closing,status,published_at").eq("id", id).eq("is_sample",false).maybeSingle();
+  if (!data || (!staff && (data.status !== "published" || !data.published_at || Date.parse(data.published_at)>Date.now()))) throw new GenerationError("Script not found.", 404, "not_found");
   return { kind: "video_script", title: data.title, body: [data.topic, data.hook, data.body, data.closing].filter(Boolean).join("\n\n") };
 }
 

@@ -19,7 +19,7 @@ export default async function FavouriteBrokers() {
   const available=(r:typeof rows[number])=>!!r.brokers&&!r.brokers.is_sample&&r.brokers.status==="active";
   const ids = rows.filter(available).map((r) => r.broker_id);
   const { data: news } = ids.length
-    ? await supabase.from("news_articles").select(ARTICLE_LIST_FIELDS).eq("status", "published").in("broker_id", ids).order("published_at", { ascending: false }).limit(9)
+    ? await supabase.from("news_articles").select(ARTICLE_LIST_FIELDS).eq("status", "published").eq("is_sample",false).lte("published_at",new Date().toISOString()).in("broker_id", ids).order("published_at", { ascending: false }).limit(9)
     : { data: [] };
   const { data: suggestions,error:suggestionError } = await supabase.from("brokers").select("id,name,slug").eq("status", "active").eq("is_sample",false).order("is_featured", { ascending: false }).limit(12);
   return (

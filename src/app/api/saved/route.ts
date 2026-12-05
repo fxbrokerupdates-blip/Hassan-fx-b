@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   if(feature&&!await memberFeatureEnabled(feature))return error("Item unavailable",403);
   const table={article:"news_articles",banner_prompt:"banner_prompts",video_script:"video_scripts",ai_generation:"ai_generations",broker:"brokers"}[content_type];
   let eligible=supabase.from(table).select(content_type==="broker"?"id,name":"id,title").eq("id",content_id);
-  if(content_type==="broker")eligible=eligible.eq("status","active").eq("is_sample",false);else if(content_type==="ai_generation")eligible=eligible.eq("user_id",g.userId!);else eligible=eligible.eq("status","published");
+  if(content_type==="broker")eligible=eligible.eq("status","active").eq("is_sample",false);else if(content_type==="ai_generation")eligible=eligible.eq("user_id",g.userId!);else eligible=eligible.eq("status","published").eq("is_sample",false).lte("published_at",new Date().toISOString());
   const {data:source,error:sourceError}=await eligible.maybeSingle();if(sourceError)return error("Could not verify item",503);if(!source)return error("Item unavailable",404);const record=source as unknown as {title?:string;name?:string};
   const { error: dbErr } = await supabase.from("saved_content")
     .upsert({ user_id: g.userId, content_type: g.data!.content_type, content_id: g.data!.content_id, title: (record.title??record.name??"").slice(0,300)||null },

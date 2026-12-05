@@ -1,3 +1,4 @@
+import {savedContentDisplay} from "@/lib/data/saved-content";
 import Link from "next/link";
 import {DesktopOverview} from "@/components/dashboard/desktop-overview";
 import { Bell, Flame, Settings2, Sparkles, BarChart3, CalendarDays, Calculator, Building2, BookOpen, Bookmark } from "lucide-react";
@@ -25,21 +26,20 @@ export default async function DashboardHome() {
   ]);
   const markets: string[] = prefs?.market_categories ?? [];
   const brokerIds = (follows ?? []).map((f) => f.broker_id);
-  const base = () => supabase.from("news_articles").select(ARTICLE_LIST_FIELDS).eq("status", "published").order("published_at", { ascending: false });
+  const base = () => supabase.from("news_articles").select(ARTICLE_LIST_FIELDS).eq("status", "published").eq("is_sample",false).lte("published_at",new Date().toISOString()).order("published_at", { ascending: false });
   const [broker, trading, hot, followed, prompts, scripts, saved, gens, notes] = await Promise.all([
     base().eq("news_type", "broker").limit(4),
     (markets.length ? base().eq("news_type", "trading").in("market", markets) : base().eq("news_type", "trading")).limit(4),
     base().eq("priority", "hot").limit(5),
     brokerIds.length ? base().in("broker_id", brokerIds).limit(5) : Promise.resolve({ data: [] }),
-    allowPrompts?supabase.from("banner_prompts").select("id,title,category,aspect_ratio,language").eq("status", "published").eq("publish_date", today).limit(4):Promise.resolve({data:[]}),
-    allowScripts?supabase.from("video_scripts").select("id,title,duration_seconds,language").eq("status", "published").eq("publish_date", today).limit(4):Promise.resolve({data:[]}),
+    allowPrompts?supabase.from("banner_prompts").select("id,title,category,aspect_ratio,language").eq("status", "published").eq("is_sample",false).lte("published_at",new Date().toISOString()).eq("publish_date", today).limit(4):Promise.resolve({data:[]}),
+    allowScripts?supabase.from("video_scripts").select("id,title,duration_seconds,language").eq("status", "published").eq("is_sample",false).lte("published_at",new Date().toISOString()).eq("publish_date", today).limit(4):Promise.resolve({data:[]}),
     allowSaved?supabase.from("saved_content").select("id,content_type,content_id,title,created_at").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(5):Promise.resolve({data:[]}),
     allowAI?supabase.from("ai_generations").select("id,content_type,title,created_at").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(5):Promise.resolve({data:[]}),
     allowNotifications?supabase.from("user_notifications").select("id,created_at,notifications(title,link)").eq("user_id", viewer.id).is("read_at", null).order("created_at", { ascending: false }).limit(5):Promise.resolve({data:[]}),
   ]);
   const first = (viewer.profile?.full_name || "there").split(" ")[0];
-  const savedHref = (s: { content_type: string; content_id: string }) =>
-    s.content_type === "article" ? `/dashboard/saved` : s.content_type === "ai_generation" ? `/dashboard/history?id=${s.content_id}` : "/dashboard/saved";
+  const savedDisplay=await savedContentDisplay(supabase,saved.data??[],viewer.id,{prompts:allowPrompts,scripts:allowScripts,ai:allowAI});
 
   return (
     <><DesktopOverview allowSaved={allowSaved} allowNotifications={allowNotifications} now={Date.now()} name={first} userId={viewer.id} articles={[...(broker.data??[]),...(trading.data??[]),...(hot.data??[])] as unknown as Article[]} markets={markets} personalArticles={(trading.data??[]) as unknown as Article[]} followedArticles={(followed.data??[]) as unknown as Article[]}/><div className="space-y-6 fx-member-legacy">
@@ -109,7 +109,7 @@ export default async function DashboardHome() {
         {allowSaved&&<Panel title="Recently" gold="Saved" href="/dashboard/saved">
           {(saved.data ?? []).length ? (
             <ul className="divide-y divide-white/5">{saved.data!.map((s) => (
-              <li key={s.id} className="flex items-center justify-between gap-3 py-2 text-sm"><Link href={savedHref(s)} className="truncate hover:text-gold-400">{s.title ?? s.content_type}</Link>
+              <li key={s.id} className="flex items-center justify-between gap-3 py-2 text-sm">{savedDisplay(s)?<Link href={savedDisplay(s)!.href} className="truncate hover:text-gold-400">{savedDisplay(s)!.title}</Link>:<Link href="/dashboard/saved" className="truncate text-muted">Saved item unavailable</Link>}
                 <span className="shrink-0 text-xs text-muted">{s.content_type.replace("_", " ")} · {formatDate(s.created_at)}</span></li>
             ))}</ul>
           ) : <Empty>Nothing saved yet.</Empty>}
