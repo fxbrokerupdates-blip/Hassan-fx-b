@@ -49,7 +49,7 @@ jobs:
         env:
           FX_ISOLATED_STACK: '1'
           FX_GA4_BROWSER_FIXTURE: '1'
-          FX_DESKTOP_SESSION_DIR: /tmp/fx-launch-sessions
+          FX_TEST_SESSION_DIR: /tmp/fx-launch-sessions
           FX_DESKTOP_MEMBER_STATE: /tmp/fx-launch-sessions/member.json
           FX_DESKTOP_ADMIN_STATE: /tmp/fx-launch-sessions/admin.json
         run: |
