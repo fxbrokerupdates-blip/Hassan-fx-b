@@ -35,6 +35,12 @@ def main():
   for slug,name in NAMES.items():
    if any(norm(row.get(col) or "")==norm(name) for col in candidates):
     keep={k:v for k,v in row.items() if k and any(s in k.upper() for s in ["NAME","LIC_NUM","LIC_NO","LICENCE","STATUS","ABN","ACN","START","END","AUTHOR","CONDITION","WEBSITE"])}
+    # Reject lost surplus fields: the condition column is legally material.
+    surplus=row.get(None) or []
+    if surplus:
+     # Preserve all original condition fragments, without guessing punctuation.
+     keep["conditionFragments"]=[row.get("AFS_LIC_CONDITION") or "",*surplus]
+    keep["surplusCount"]=len(surplus)
     matches[slug].append(keep)
  print(json.dumps({"dataset":observation,"extractDescription":resource.get("description"),"lastModified":resource.get("last_modified"),"columns":fields,"matches":matches},ensure_ascii=False),flush=True)
 if __name__=="__main__":main()

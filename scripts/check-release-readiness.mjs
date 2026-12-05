@@ -10,7 +10,7 @@ export const requiredJobs=["desktop","mobile","functional","email"];
 /** Review-only. No network, credential reads, deployment or database mutation.
  * Input is explicitly redacted evidence acquired from authenticated control planes.
  * A passing result is not an authorization to deploy. */
-export function assessRelease(m){
+export function assessRelease(m,now=Date.now()){
  const blockers=[];
  const check=(condition,code)=>{if(!condition)blockers.push(code)};
  const a=m?.candidate??{},p=m?.production??{},ci=m?.acceptance??{},db=m?.database??{},host=m?.hosting??{},configuration=m?.configuration??{},external=m?.external??{};
@@ -37,6 +37,9 @@ export function assessRelease(m){
  // The historical READY deployment record alone does not prove it still owns the domain.
  const live=m?.liveDomainObservation??{};
  check(live.domain===host.domain&&live.id===p.id&&live.sha===p.sha&&live.state==="READY"&&live.target==="production","LIVE_PRODUCTION_BASELINE_MISMATCH");
+ // A baseline observation is usable only for a short, explicit review window.
+ const observed=typeof live.observedAt==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(live.observedAt)?Date.parse(live.observedAt):NaN;
+ check(Number.isFinite(now)&&Number.isFinite(observed)&&observed<=now&&now-observed<=15*60*1000,"LIVE_PRODUCTION_OBSERVATION_STALE_OR_INVALID");
  check(m?.approval?.productionId===p.id&&m?.approval?.productionSha===p.sha,"OWNER_APPROVAL_ROLLBACK_BASELINE_MISMATCH");
  return {ready:blockers.length===0,blockers,mode:"review-only"};
 }
