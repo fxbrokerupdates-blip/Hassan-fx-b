@@ -4,6 +4,7 @@ from pathlib import Path
 from email import policy
 from email.parser import BytesParser
 from urllib.request import Request,urlopen
+from playwright.sync_api import sync_playwright
 assert os.environ.get("FX_ISOLATED_STACK")=="1" and os.environ.get("NEXT_PUBLIC_SUPABASE_URL")=="http://localhost:54321"
 def sql(q):return subprocess.check_output(["psql","-X","-qAt","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-c",q],text=True).strip()
 uid=sql("select id from profiles where email='desktop-member@test.local'")
@@ -48,14 +49,33 @@ def as_user(who,q):
 try:
  assert as_user(aid,f"select consent_ib_forward('{rid}','{cid}','desktop-member@test.local','https://broker.org/partners','desktop-member@test.local','Synthetic consented enquiry <private>')")=="f"
  assert as_user(uid,f"select consent_ib_forward('{rid}','{cid}','wrong@test.local','https://broker.org/partners','desktop-member@test.local','Synthetic consented enquiry <private>')")=="f"
- assert as_user(uid,f"select consent_ib_forward('{rid}','{cid}','desktop-member@test.local','https://broker.org/partners','desktop-member@test.local','Synthetic consented enquiry <private>')")=="t"
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch()
+  context=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"])
+  page=context.new_page();page.goto("http://localhost:3100/dashboard/ib")
+  page.get_by_role("checkbox",name="I explicitly consent to forwarding these exact fields to this recipient after staff review.").check()
+  page.get_by_role("button",name="Consent to forwarding").click()
+  page.get_by_text("Forwarding consent recorded.",exact=False).wait_for(timeout=15000)
+  context.close();browser.close()
  assert as_user(uid,f"select consent_ib_forward('{rid}','{cid}','desktop-member@test.local','https://broker.org/partners','desktop-member@test.local','Synthetic consented enquiry <private>')")=="f"
  fid=sql(f"select id from ib_forward_deliveries where request_id='{rid}'")
  assert as_user(aid,f"select review_ib_forward('{fid}',true)")=="f"
  tick()
  assert sql(f"select status||':'||attempts from ib_forward_deliveries where id='{fid}'")=="pending:0"
- sql(f"update ib_partnership_requests set status='reviewed' where id='{rid}'")
- assert as_user(aid,f"select review_ib_forward('{fid}',true)")=="t"
+ assert as_user(uid,"select has_column_privilege('authenticated','public.ib_forward_deliveries','applicant_email','SELECT')")=="f"
+ assert as_user(uid,"select has_function_privilege('authenticated','public.claim_ib_forward(text,integer)','EXECUTE')")=="f"
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch()
+  context=browser.new_context(storage_state=os.environ["FX_DESKTOP_ADMIN_STATE"])
+  page=context.new_page();page.goto("http://localhost:3100/admin/ib")
+  article=page.locator("article").filter(has_text="IB Forward Email Fixture")
+  article.get_by_label("Moderation decision").select_option("reviewed")
+  article.get_by_role("button",name="Save",exact=True).click()
+  page.get_by_text("Moderation saved.",exact=True).wait_for(timeout=15000)
+  article.get_by_role("button",name="Approve exact forwarding").click()
+  page.get_by_text("Forwarding review saved.",exact=False).wait_for(timeout=15000)
+  context.close();browser.close()
+ assert sql(f"select status from ib_forward_deliveries where id='{fid}'")=="approved"
  tick()
  assert sql(f"select status||':'||attempts from ib_forward_deliveries where id='{fid}'")=="retry:1"
  sql(f"update ib_forward_deliveries set next_attempt_at=now() where id='{fid}'")
@@ -67,6 +87,22 @@ try:
  tick()
  assert (root/"receipt-count").read_text()=="2"
  assert as_user(uid,f"select cancel_ib_forward('{rid}')")=="f"
+ # Separate program/request proves cancellation before claim and no extra receipt.
+ pid2=sql(f"insert into ib_programs(broker_id,program_kind,title,description,official_url,commission_basis,active) values('{bid}','affiliate','IB Cancel Fixture','Synthetic','https://broker.org/partners','volume',true) returning id")
+ cid2=sql(f"insert into ib_forward_contacts(program_id,recipient,source_url,checked_at,enabled) values('{pid2}','desktop-member@test.local','https://broker.org/partners',now(),true) returning id")
+ rid2=sql(f"insert into ib_partnership_requests(user_id,program_id,message) values('{uid}','{pid2}','Synthetic cancelled enquiry') returning id")
+ try:
+  assert as_user(uid,f"select consent_ib_forward('{rid2}','{cid2}','desktop-member@test.local','https://broker.org/partners','desktop-member@test.local','Synthetic cancelled enquiry')")=="t"
+  fid2=sql(f"select id from ib_forward_deliveries where request_id='{rid2}'")
+  sql(f"update ib_partnership_requests set status='reviewed' where id='{rid2}'")
+  assert as_user(aid,f"select review_ib_forward('{fid2}',true)")=="t"
+  assert as_user(aid,f"select cancel_ib_forward('{rid2}')")=="f"
+  assert as_user(uid,f"select cancel_ib_forward('{rid2}')")=="t"
+  tick()
+  assert sql(f"select status||':'||attempts from ib_forward_deliveries where id='{fid2}'")=="cancelled:0"
+  assert (root/"receipt-count").read_text()=="2"
+ finally:
+  sql(f"delete from ib_partnership_requests where id='{rid2}';delete from ib_forward_contacts where id='{cid2}';delete from ib_programs where id='{pid2}'")
  print("PASS consented IB forwarding, exact recipient and payload, staff approval, actual isolated SMTP receipt after retry, duplicate prevention and late cancellation refusal",flush=True)
 finally:
  sql(f"delete from ib_forward_deliveries where request_id='{rid}';delete from ib_partnership_requests where id='{rid}';delete from ib_forward_contacts where id='{cid}';delete from ib_programs where id='{pid}';delete from brokers where id='{bid}'")

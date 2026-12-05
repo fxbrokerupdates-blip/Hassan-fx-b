@@ -12,7 +12,7 @@ create table public.ib_forward_contacts(
 );
 create table public.ib_forward_deliveries(
  id uuid primary key default gen_random_uuid(),
- request_id uuid not null unique references public.ib_partnership_requests(id) on delete restrict,
+ request_id uuid not null unique references public.ib_partnership_requests(id) on delete cascade,
  contact_id uuid not null references public.ib_forward_contacts(id) on delete restrict,
  recipient text not null,
  source_url text not null,
@@ -87,6 +87,7 @@ create function public.ib_forward_allowed(p_delivery uuid,p_recipient text) retu
  join public.ib_programs ip on ip.id=r.program_id and ip.active
  join public.brokers b on b.id=ip.broker_id and b.status='active' and not b.is_sample
  join public.profiles p on p.id=r.user_id and p.status='active' and p.email_verified_at is not null and p.email=d.applicant_email
+ join public.profiles reviewer on reviewer.id=d.reviewed_by and reviewer.status='active' and reviewer.email_verified_at is not null
  where d.id=p_delivery and d.recipient=p_recipient and d.reviewed_by is not null and d.reviewed_at is not null and d.reviewed_at>now()-interval '12 hours'
  and d.status in ('approved','claimed','retry') and d.consented_at>now()-interval '90 days')
 $fn$;
