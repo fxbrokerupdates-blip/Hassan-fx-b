@@ -96,6 +96,10 @@ for _ in range(2):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-cysec-exceptions-reviewed-2026-12-05.sql")],check=True)
  assert sql("select count(*) from broker_regulations where regulator='CySEC' and status='verified'")=="61"
 print("PASS all 63 original CySEC dispositions; 61 verified and two renunciation flags")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-asic-reviewed-2026-12-05.sql")],check=True)
+ assert sql("select count(*) from broker_regulations where regulator='ASIC' and status='verified'")=="3"
+print("PASS official ASIC current extract exact identity and replay")
 sql("""do $test$ begin begin
  insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url)
  select broker_id,upper(regulator)||' ',legal_entity,lower(license_number)||' ',jurisdiction,'unverified',verification_url from broker_regulations where regulator='DFSA' and license_number='F001780';
@@ -151,6 +155,15 @@ with sync_playwright() as p:
   expect(recorded_row).to_contain_text("Licensed-list entry matched")
   expect(recorded_row.locator("td").nth(2)).to_have_text(lic)
   expect(recorded_row.locator("td").nth(4)).to_contain_text("Recorded checked")
+ for slug,lic,entity in [["acy","403863","ACY Securities Pty Ltd"],["blueberry","535887","Blueberry Australia Pty Ltd"],["vantage","428901","Vantage Global Prime Pty Ltd"]]:
+  page.goto("http://localhost:3100/brokers/"+slug)
+  expect(page.locator("#broker-regulation").get_by_text("Listed in ASIC's official current",exact=False)).to_be_visible()
+  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
+  page.goto("http://localhost:3100/broker-regulation?q="+lic)
+  row=page.locator("#recorded-regulatory-status tbody tr").filter(has_text=entity)
+  expect(row).to_have_count(1)
+  expect(row.locator("td").nth(2)).to_have_text(lic)
+  expect(row.locator("td").nth(4)).to_contain_text("Recorded checked")
  page.goto("http://localhost:3100/brokers/ig")
  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_role("link",name="Official authorised-firm listing")).to_have_attribute("href","https://www.dfsa.ae/public-register/firms?keywords=IG+Limited")
