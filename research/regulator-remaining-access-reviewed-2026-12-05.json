@@ -83,7 +83,28 @@
       },
       "entityTextFound": false,
       "context": "",
-      "disposition": "current authorization unavailable"
+      "disposition": "current authorization unavailable",
+      "supplementalEvidence": [
+        {
+          "source": "https://www.cftc.gov/sites/default/files/2026-11/01%20-%20FCM%20Webpage%20Update%20-%20September%202026.pdf",
+          "reviewDate": "2026-12-05",
+          "reportAsOf": "2026-09-30",
+          "reportFiledBy": "2026-11-02",
+          "row": 12,
+          "entity": "CHARLES SCHWAB FUTURES AND FOREX LLC",
+          "registration": "FCM",
+          "dsro": "NFA",
+          "evidenceType": "dated regulator financial report, extracted text",
+          "limitations": "PDF screenshot unavailable; report does not establish a current numbered registration. Preserve unresolved current status."
+        },
+        {
+          "source": "https://www.cftc.gov/LearnAndProtect/forexfrauds",
+          "reviewDate": "2026-12-05",
+          "evidenceType": "regulator consumer guidance",
+          "entity": "Charles Schwab Futures and Forex LLC",
+          "finding": "Listed among CFTC-registered dealers; linked NFA profile inaccessible. No exact registration number independently verified."
+        }
+      ]
     },
     {
       "slug": "d-prime",
@@ -132,7 +153,20 @@
       },
       "entityTextFound": false,
       "context": "",
-      "disposition": "current authorization unavailable"
+      "disposition": "current authorization unavailable",
+      "supplementalEvidence": [
+        {
+          "source": "https://www.finma.ch/en/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?la=de",
+          "reviewDate": "2026-12-05",
+          "page": 6,
+          "entity": "Dukascopy Bank SA",
+          "city": "Genève 15 Aéroport",
+          "licensing": "Bank",
+          "category": 5,
+          "evidenceType": "dated official bank directory",
+          "limitations": "Visual PDF page dated 2026-07-14; indexed extracted text dated 2026-11-02, differing versions. Historical corroboration only; do not claim current status or licence number."
+        }
+      ]
     },
     {
       "slug": "equiti",
@@ -268,7 +302,21 @@
       },
       "entityTextFound": false,
       "context": "",
-      "disposition": "current authorization unavailable"
+      "disposition": "current authorization unavailable",
+      "supplementalEvidence": [
+        {
+          "source": "https://www.cftc.gov/sites/default/files/2026-11/01%20-%20FCM%20Webpage%20Update%20-%20September%202026.pdf",
+          "reviewDate": "2026-12-05",
+          "reportAsOf": "2026-09-30",
+          "reportFiledBy": "2026-11-02",
+          "row": 67,
+          "entity": "TASTYFX LLC",
+          "registration": "RFED",
+          "dsro": "NFA",
+          "evidenceType": "dated regulator financial report, extracted text",
+          "limitations": "PDF screenshot unavailable; no exact current numbered registration verified. Preserve unresolved status."
+        }
+      ]
     },
     {
       "slug": "trade-nation",
