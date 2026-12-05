@@ -1,0 +1,20 @@
+name: Existing CySEC and CMA register review
+on:
+  push:
+    branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
+    paths: ['scripts/regulator_existing_cysec_cma.py','.github/workflows/regulator-existing-cysec-cma.yml']
+permissions:
+  contents: read
+jobs:
+  official-registers:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      FX_REGULATOR_LIVE_CHECK: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile scripts/regulator_existing_cysec_cma.py
+      - run: python3 -u scripts/regulator_existing_cysec_cma.py
