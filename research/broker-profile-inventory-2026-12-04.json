@@ -2366,7 +2366,7 @@
           "restrictions": "Account table shows both platforms."
         },
         {
-          "category": "account",
+          "category": "overview",
           "field": "Published general spread schedule",
           "value": "EUR/USD as low as 0.7; GBP/USD as low as 0.9",
           "entity": "FXGlobe Limited",
@@ -2377,7 +2377,7 @@
           "restrictions": "Instrument table is not mapped to each named CFD account; no account-specific minimum inferred."
         },
         {
-          "category": "account",
+          "category": "overview",
           "field": "Published general margin schedule",
           "value": "EUR/USD 3%; AUD/USD 5%",
           "entity": "FXGlobe Limited",
@@ -3911,7 +3911,7 @@
           "restrictions": "No universal or account-specific numeric minimum verified."
         },
         {
-          "category": "account",
+          "category": "overview",
           "field": "Published spread model",
           "value": "Variable, based on market conditions and instrument",
           "entity": "ICFD Ltd",
@@ -3922,7 +3922,7 @@
           "restrictions": "No exact account roster or per-account spread inferred."
         },
         {
-          "category": "account",
+          "category": "overview",
           "field": "Published commission model",
           "value": "Zero separate CFD commission in published pricing table",
           "entity": "ICFD Ltd",
@@ -3933,7 +3933,7 @@
           "restrictions": "Overnight finance and inactivity fee USD 15 per quarter after one year may apply."
         },
         {
-          "category": "account",
+          "category": "overview",
           "field": "Published leverage ceiling",
           "value": "Up to 1:30",
           "entity": "ICFD Ltd",
@@ -5321,7 +5321,7 @@
           "restrictions": "Published support channels; no outbound contact."
         },
         {
-          "category": "account",
+          "category": "overview",
           "field": "Published spread model",
           "value": "Variable bid-ask spread; exact product quotes on platform",
           "entity": "Mitrade EU Limited",
@@ -5332,7 +5332,7 @@
           "restrictions": "General terms, not separate Standard and Professional quotes."
         },
         {
-          "category": "account",
+          "category": "overview",
           "field": "Published commission model",
           "value": "No separate trading commission in general published terms; overnight financing and other charges may apply",
           "entity": "Mitrade EU Limited",
@@ -5343,7 +5343,7 @@
           "restrictions": "Account-specific exceptions not established; dormancy fee USD 10 monthly after more than six months per current charges page."
         },
         {
-          "category": "account",
+          "category": "overview",
           "field": "Published leverage policy",
           "value": "Product-specific maximum shown after platform login",
           "entity": "Mitrade EU Limited",
