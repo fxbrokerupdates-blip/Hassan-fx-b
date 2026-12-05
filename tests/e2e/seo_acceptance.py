@@ -17,6 +17,12 @@ with sync_playwright() as p:
     news=xml("/news-sitemap.xml")
     paths={e.text for e in sitemap.findall("s:url/s:loc",NS)}
     recent={e.text for e in news.findall("s:url/s:loc",NS)}
+    if os.environ.get("FX_SEO_PAGINATION_FIXTURE")=="1":
+        expected={BASE+"/news/seo-pagination-"+str(i).zfill(4) for i in range(1,1102)}
+        actual=[e.text for e in sitemap.findall("s:url/s:loc",NS) if e.text and "/news/seo-pagination-" in e.text]
+        assert len(actual)==1101 and set(actual)==expected,(len(actual),len(expected-set(actual)))
+        assert not (expected & recent)
+        print("PASS actual capped PostgREST sitemap: all 1101 older published URLs exactly once; none in news sitemap",flush=True)
     for slug in ["seo-index-fixture","seo-older-fixture"]:assert BASE+"/news/"+slug in paths
     assert BASE+"/news/seo-index-fixture" in recent
     assert BASE+"/news/seo-older-fixture" not in recent
