@@ -34,6 +34,16 @@ for _ in range(2):
   else: assert actual[key]==value,(key,actual[key],value)
  assert actual["profile_facts"]==jm["research"]["facts"]
 print("PASS JustMarkets exact complete profile persistence and idempotence")
+scoped=json.loads("[{\"slug\":\"fxglobe\",\"profile\":{\"website_url\":\"https://www.fxglobe.eu\",\"logo_url\":\"/images/brokers/fxglobe.png\",\"platforms\":[\"MetaTrader 4\",\"WebTrader\"],\"account_types\":[\"Pathfinder\",\"Navigator\",\"Infinity\",\"Equities\"],\"instruments\":[\"Forex CFDs\",\"Index CFDs\",\"Metal CFDs\",\"Commodity CFDs\",\"Share CFDs\",\"Cash equities\"],\"payment_methods\":[\"SEPA\",\"SWIFT\",\"Mastercard\",\"Visa\",\"Neteller\",\"Skrill\"],\"min_deposit\":\"EUR 500 (Pathfinder; other accounts differ)\",\"headquarters\":\"Limassol, Cyprus\",\"short_description\":\"FXGlobe Limited offers three CFD accounts and a separately disclosed cash equities account. Account conditions and residence restrictions apply.\"}},{\"slug\":\"mitrade\",\"profile\":{\"website_url\":\"https://www.mitrade.eu\",\"logo_url\":\"/images/brokers/mitrade.png\",\"platforms\":[\"Mitrade WebTrader\",\"Mitrade mobile app\"],\"account_types\":[\"Standard\",\"Professional\"],\"instruments\":[\"Forex CFDs\",\"Commodity CFDs\",\"Index CFDs\",\"Share CFDs\",\"ETF CFDs\"],\"payment_methods\":[\"Visa\",\"Mastercard\",\"Skrill\",\"Neteller\",\"Bank transfer\"],\"min_deposit\":null,\"headquarters\":\"Limassol, Cyprus\",\"short_description\":\"Mitrade EU Limited provides its proprietary platform for eligible EEA individual clients. Exact account and instrument conditions apply.\"}},{\"slug\":\"iforex\",\"profile\":{\"website_url\":\"https://www.iforex.eu\",\"logo_url\":\"/images/brokers/iforex.png\",\"platforms\":[\"iFOREX Europe trading platform\",\"iFOREX Europe mobile app\"],\"account_types\":[],\"instruments\":[\"Forex CFDs\",\"Commodity CFDs\",\"Share CFDs\",\"Index CFDs\",\"ETF CFDs\",\"Crypto CFDs\"],\"payment_methods\":[\"Credit/debit cards\",\"Bank transfer\",\"Selected electronic payment methods\"],\"min_deposit\":\"Varies by country and account; shown after registration\",\"headquarters\":\"Limassol, Cyprus\",\"short_description\":\"iFOREX Europe is the trading name of ICFD Ltd. Published CFD costs and funding options depend on the instrument, account and residence.\"}}]")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/broker-public-disclosures-batch-2026-12-05.sql")],check=True)
+ for item in scoped:
+  rr=next(r for r in rows if r["slug"]==item["slug"])
+  actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug="+lit(item["slug"])))
+  assert actual["last_verified_at"] is None
+  assert all(actual[k]==v for k,v in item["profile"].items()),item["slug"]
+  assert actual["profile_facts"]==rr["research"]["facts"]
+print("PASS three scoped current broker imports, exact logo paths and replay; no full-profile verification promotion")
 # Replay the separately reviewed LX Prime account-data import. It must not set whole-profile verification.
 lx=next(r for r in rows if r["slug"]=="lirunex")
 for _ in range(2):
@@ -181,6 +191,12 @@ with sync_playwright() as p:
  expect(page.locator("#broker-regulation").get_by_text("30 November 2026",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("numbered-licence verification badge withheld",exact=False)).to_be_visible()
  print("PASS all 15 original identity rows public display, exact warnings, no false active badge")
+ for item in scoped:
+  rr=next(r for r in rows if r["slug"]==item["slug"])
+  page.goto("http://localhost:3100/brokers/"+item["slug"])
+  logo=page.get_by_role("img",name=rr["name"]+" logo",exact=True).first
+  expect(logo).to_be_visible();logo.evaluate("(img) => img.decode()")
+ print("PASS three real official logo assets decode on public profile routes")
  page.goto("http://localhost:3100/brokers/justmarkets")
  expect(page.get_by_role("img",name="JustMarkets logo",exact=True).first).to_be_visible()
  page.get_by_role("img",name="JustMarkets logo",exact=True).first.evaluate("(img) => img.decode()")
