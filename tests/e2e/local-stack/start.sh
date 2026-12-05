@@ -108,6 +108,7 @@ $P -d app -f "$ROOT/supabase/active-private-workspace-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/tests/db/active_private_workspace.sql"
 $P -d app -f "$ROOT/supabase/web-push-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/notification-email-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/launch-content-boundary-candidate.sql" >/dev/null
 # END REVIEWABLE UPGRADE CHAIN
 $P -d app -f "$ROOT/tests/db/web_push_boundary.sql"
 $P -d app -f "$ROOT/tests/db/notification_email_boundary.sql"
@@ -121,6 +122,7 @@ if [ "${FX_ISOLATED_STACK:-0}" = "1" ]; then
   $P -d app -f "$ROOT/tests/db/broker_promotion_open_identity.sql"
   $P -d app -f "$ROOT/tests/db/seo-fixtures.sql" >/dev/null
   $P -d app -f "$ROOT/tests/db/launch-content-fixtures.sql" >/dev/null
+  $P -d app -f "$ROOT/tests/db/launch-content-boundary.sql"
   $P -d app -f "$ROOT/tests/db/financial-fixtures.sql" >/dev/null
   if [ "${FX_SEED_HISTORICAL_RATES:-1}" = "1" ]; then
     $P -d app -f "$ROOT/tests/db/historical-fx-fixtures.sql" >/dev/null

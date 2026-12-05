@@ -74,3 +74,12 @@ export function cotSnapshots(rows:Cot[],asOf=new Date()){
  }
  return [...grouped.entries()].filter(([period,byCurrency])=>!invalid.has(period)&&COT_CURRENCIES.every(c=>byCurrency.has(c))).map(([period,byCurrency])=>({period,rows:COT_CURRENCIES.map(c=>byCurrency.get(c)!)})).sort((a,b)=>b.period.localeCompare(a.period));
 }
+
+/** Only the documented provider/indicator/area combinations are presented as official macro observations. */
+export function validMacroObservation(row:{provider:string;area:string;indicator:string;period:string;value:unknown},asOf=new Date()):boolean{
+ if(!["US","XM","GB","JP","CA","AU","NZ","CH"].includes(row.area)||observationStatus(row.period,365,asOf)==="unavailable")return false;
+ const value=numeric(row.value);if(value===null||value< -100||value>1000)return false;
+ if(row.provider==="BIS")return row.indicator==="policy_rate";
+ if(row.provider==="ECB")return row.area==="XM"&&row.indicator==="deposit_rate";
+ return row.provider==="World Bank"&&["inflation","gdp_growth","unemployment"].includes(row.indicator);
+}
