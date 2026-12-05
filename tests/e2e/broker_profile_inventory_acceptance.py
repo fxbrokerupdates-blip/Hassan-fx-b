@@ -110,6 +110,14 @@ for _ in range(2):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-asic-reviewed-2026-12-05.sql")],check=True)
  assert sql("select count(*) from broker_regulations where regulator='ASIC' and status='verified'")=="3"
 print("PASS official ASIC current extract exact identity and replay")
+# Persist all 15 formerly absent original identities without false verification.
+unresolved_rows=json.loads("[[\"activtrades\",\"FCA\",\"ActivTrades Plc\",\"434413\",\"United Kingdom\",\"https://www.fca.org.uk/news/warnings/robo-investor-clone-fca-authorised-firm-clone-fca-authorised-firm\"],[\"charles-schwab\",\"CFTC\",\"Charles Schwab Futures and Forex LLC\",null,\"United States\",\"https://www.cftc.gov/sites/default/files/2026-11/01%20-%20FCM%20Webpage%20Update%20-%20September%202026.pdf\"],[\"d-prime\",\"FCA\",\"D Prime Vanuatu Limited\",null,\"United Kingdom\",\"https://www.fca.org.uk/news-warnings-glossary/d\"],[\"dukascopy\",\"FINMA\",\"Dukascopy Bank SA\",null,\"Switzerland\",\"https://www.finma.ch/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?la=de\"],[\"equiti\",\"FCA\",\"Equiti Capital UK Limited\",\"528328\",\"United Kingdom\",\"https://www.fca.org.uk/news/warnings/fx-digital-fx-digitalcom-clone-fca-authorised-firm\"],[\"fbs\",\"FSA\",\"FBS Trading (Seychelles) Ltd\",null,\"Seychelles\",\"https://fsaseychelles.sc/regulated-entities/capital-markets\"],[\"hantec-markets\",\"FCA\",\"Hantec Markets Limited\",\"502635\",\"United Kingdom\",\"https://www.fca.org.uk/news/warnings/live-forex-times-clone-fca-authorised-firm\"],[\"hycm\",\"FCA\",\"HYCM Capital Markets (UK) Limited\",\"186171\",\"United Kingdom\",\"https://www.fca.org.uk/news/warnings/hycmcapitalmarkets-clone-fca-authorised-firm\"],[\"moneta-markets\",\"FSA\",\"Moneta Markets Ltd\",null,\"Seychelles\",\"https://fsaseychelles.sc/regulated-entities/capital-markets\"],[\"pu-prime\",\"FSA\",\"PU Prime Limited\",null,\"Seychelles\",\"https://fsaseychelles.sc/regulated-entities/capital-markets\"],[\"spreadex\",\"FCA\",\"Spreadex Limited\",\"190941\",\"United Kingdom\",\"https://www.fca.org.uk/news/warnings/spreadex-ukcom-clone-fca-authorised-firm\"],[\"tastyfx\",\"CFTC\",\"tastyfx LLC\",null,\"United States\",\"https://www.cftc.gov/sites/default/files/2026-11/01%20-%20FCM%20Webpage%20Update%20-%20September%202026.pdf\"],[\"tmgm\",\"FSA\",\"Trademax Global Markets (SE) Limited\",null,\"Seychelles\",\"https://fsaseychelles.sc/regulated-entities/capital-markets\"],[\"trade-nation\",\"FCA\",\"Trade Nation Financial UK Ltd\",\"525164\",\"United Kingdom\",\"https://www.fca.org.uk/news/warnings/tradenauscom-tradenationfxscom-pctradenationfxcc-clone-fca-authorised-firm\"],[\"trive\",\"MFSA\",\"Trive Financial Services Europe Limited\",null,\"Malta\",\"https://www.mfsa.mt/publication/regulatory-action-against-trive-financial-services-europe-limited-the-company/\"]]")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-unresolved-original-import-2026-12-05.sql")],check=True)
+ for slug,reg,entity,lic,jur,url in unresolved_rows:
+  vals=json.loads(sql("select coalesce(jsonb_agg(jsonb_build_array(r.legal_entity,r.license_number,r.jurisdiction,r.verification_url,r.status,r.verified_at)),'[]'::jsonb)::text from broker_regulations r join brokers b on b.id=r.broker_id where b.slug="+lit(slug)+" and r.regulator="+lit(reg)))
+  assert vals==[[entity,lic,jur,url,"unverified",None]],(slug,vals)
+print("PASS 15 missing original regulatory rows restored with no verification promotion and exact replay")
 sql("""do $test$ begin begin
  insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url)
  select broker_id,upper(regulator)||' ',legal_entity,lower(license_number)||' ',jurisdiction,'unverified',verification_url from broker_regulations where regulator='DFSA' and license_number='F001780';
@@ -144,6 +152,15 @@ with sync_playwright() as p:
   assert sorted(rendered)==sorted(expected),("profile evidence rendering mismatch",r["slug"])
   assert json.loads(sql("select profile_facts::text from brokers where slug="+lit(r["slug"])))==r["research"]["facts"]
   assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),r["slug"]
+ for slug,reg,entity,lic,jur,url in unresolved_rows:
+  page.goto("http://localhost:3100/brokers/"+slug)
+  section=page.locator("#broker-regulation")
+  expect(section.get_by_text("Not independently checked",exact=False).first).to_be_visible()
+  expect(section.get_by_text(entity,exact=False).first).to_be_visible()
+ for slug,phrase in [("d-prime","UK warning, not a home-country licence"),("trive","appointment of Grant Thornton")]:
+  page.goto("http://localhost:3100/brokers/"+slug)
+  expect(page.locator("#broker-regulation").get_by_text(phrase,exact=False)).to_be_visible()
+ print("PASS all 15 original identity rows public display, exact warnings, no false active badge")
  page.goto("http://localhost:3100/brokers/key-to-trading")
  expect(page.get_by_role("img",name="Key to Trading logo",exact=True).first).to_be_visible()
  page.get_by_role("img",name="Key to Trading logo",exact=True).first.evaluate("(img) => img.decode()")
