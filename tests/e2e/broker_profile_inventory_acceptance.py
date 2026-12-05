@@ -25,6 +25,15 @@ for _ in range(2):
   else: assert actual[key]==value,(key,actual[key],value)
  assert actual["profile_facts"]==reviewed["research"]["facts"]
 print("PASS complete first-profile database persistence and idempotence")
+jm=next(r for r in rows if r["slug"]=="justmarkets")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/justmarkets-reviewed-2026-12-05.sql")],check=True)
+ actual=json.loads(sql("select to_jsonb(b)::text from brokers b where slug='justmarkets'"))
+ for key,value in jm["profile"].items():
+  if key=="last_verified_at": assert datetime.fromisoformat(actual[key])==datetime.fromisoformat(value)
+  else: assert actual[key]==value,(key,actual[key],value)
+ assert actual["profile_facts"]==jm["research"]["facts"]
+print("PASS JustMarkets exact complete profile persistence and idempotence")
 # Replay the separately reviewed LX Prime account-data import. It must not set whole-profile verification.
 lx=next(r for r in rows if r["slug"]=="lirunex")
 for _ in range(2):
@@ -172,6 +181,13 @@ with sync_playwright() as p:
  expect(page.locator("#broker-regulation").get_by_text("30 November 2026",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("numbered-licence verification badge withheld",exact=False)).to_be_visible()
  print("PASS all 15 original identity rows public display, exact warnings, no false active badge")
+ page.goto("http://localhost:3100/brokers/justmarkets")
+ expect(page.get_by_role("img",name="JustMarkets logo",exact=True).first).to_be_visible()
+ page.get_by_role("img",name="JustMarkets logo",exact=True).first.evaluate("(img) => img.decode()")
+ expect(page.locator("#broker-details").get_by_text("EUR 100 (both published accounts)",exact=True)).to_be_visible()
+ expect(page.locator("#broker-details").get_by_text("Pro, Raw Spread",exact=True)).to_be_visible()
+ expect(page.get_by_text("Profile recorded check:",exact=False)).not_to_contain_text("not yet verified")
+ print("PASS JustMarkets complete public profile and genuine logo decode")
  page.goto("http://localhost:3100/brokers/key-to-trading")
  expect(page.get_by_role("img",name="Key to Trading logo",exact=True).first).to_be_visible()
  page.get_by_role("img",name="Key to Trading logo",exact=True).first.evaluate("(img) => img.decode()")
@@ -283,6 +299,13 @@ with sync_playwright() as p:
  member.goto("http://localhost:3100/admin/r/brokers/"+reviewed_id)
  expect(member.locator("#f-profile_facts")).to_have_count(0)
  print("PASS reviewed first-profile admin readback and ordinary member denial")
+ jmid=sql("select id from brokers where slug='justmarkets'")
+ admin.goto("http://localhost:3100/admin/r/brokers/"+jmid)
+ expect(admin.locator("#f-logo_url")).to_have_value(jm["logo_url"])
+ assert json.loads(admin.locator("#f-profile_facts").input_value())==jm["research"]["facts"]
+ member.goto("http://localhost:3100/admin/r/brokers/"+jmid)
+ expect(member.locator("#f-profile_facts")).to_have_count(0)
+ print("PASS JustMarkets exact admin readback and ordinary member denial")
  edit="http://localhost:3100/admin/r/brokers/"+broker_id
  member.goto(edit)
  expect(member.locator("#f-profile_facts")).to_have_count(0)

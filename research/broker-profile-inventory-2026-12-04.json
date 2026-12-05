@@ -3955,30 +3955,248 @@
   {
     "slug": "justmarkets",
     "name": "JustMarkets",
-    "website_url": "https://justmarkets.eu",
-    "platforms": 0,
-    "accounts": 0,
-    "instruments": 0,
-    "payments": 0,
-    "logo": false,
-    "dated": false,
+    "website_url": "https://justmarkets.eu/",
+    "platforms": 1,
+    "accounts": 2,
+    "instruments": 5,
+    "payments": 6,
+    "logo": true,
+    "dated": true,
     "sources": 3,
     "latest": "2026-11-25 05:44:47.413251+00",
     "research": {
-      "url": "https://justmarkets.eu",
+      "url": "https://justmarkets.eu/",
       "facts": [
         {
-          "field": "EU platform menu",
-          "value": "MT5 desktop, mobile and WebTerminal; JustMarkets Trading App",
-          "entity": "Not established",
-          "source": "https://justmarkets.eu",
-          "status": "historical",
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "JustMarkets Ltd; Cyprus company HE 361312; broker-disclosed CySEC 401/21; Limassol, Cyprus",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://justmarkets.eu/support/contact-information",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "EU website expressly owned and operated by this company; no global-group authorization claim."
+        },
+        {
+          "category": "overview",
+          "field": "Account types",
+          "value": "Pro; Raw Spread",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Two live trading accounts listed. Swap-free is an optional account setting for eligible Muslim clients, not a separate base account; order handling fees and terms apply."
+        },
+        {
+          "category": "instrument",
+          "field": "Instrument categories",
+          "value": "Forex, indices, commodities, stocks and crypto CFDs",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "All are CFDs on the specified underlying categories; not ownership of underlying shares or crypto assets."
+        },
+        {
+          "category": "payment",
+          "field": "Deposit methods",
+          "value": "Mastercard, Visa, bank transfer, Skrill, Neteller, PayPal",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://justmarkets.eu/trading/deposit-withdrawal/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Payment table labels were checked through official embedded payment-logo filenames. Payment-method minimum EUR 10 for cards/wallets and EUR 100 for bank transfer; initial trading account deposit EUR 100. Same-name funding only; provider or exceptional charges may apply."
+        },
+        {
+          "category": "payment",
+          "field": "Withdrawal methods",
+          "value": "Mastercard, Visa, bank transfer, Skrill, Neteller, PayPal",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://justmarkets.eu/trading/deposit-withdrawal/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Published card processing 4–10 bank days, bank transfer 1–6 bank days, wallets rapid. Requests processed same day or next working day near closing/outside hours; provider timing and fees are not guaranteed."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "No service to USA, France, Belgium or non-EU residents",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Site operator restricts service to eligible clients; professional classification separately assessed. No claim that every other EU resident qualifies."
+        },
+        {
+          "category": "support",
+          "field": "Support channels",
+          "value": "Live chat, official email channel, +357 25 351 514; business hours 09:00–18:00 GMT+3",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://justmarkets.eu/support/contact-information",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official contact page; no outbound email or call made."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "EUR 100 or equivalent initial deposit",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Pro",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Cyprus entity only; published account terms, subject to eligibility and instrument-specific conditions. Not live executable quotes."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "From 0.1 pips",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Pro",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Variable spreads; advertised floor only, not guaranteed."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "No separate trading commission in the account table",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Pro",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Costs and charges disclosure applies; separate financing, handling and other charges may apply."
+        },
+        {
+          "category": "account",
+          "field": "Maximum retail leverage",
+          "value": "Up to 1:30 retail; up to 1:100 professional",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Pro",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Asset-specific lower limits and appropriateness/classification apply; no universal leverage guarantee."
+        },
+        {
           "category": "platform",
-          "checkedOn": "2026-12-03",
-          "jurisdiction": "Not established",
-          "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+          "field": "Account platform availability",
+          "value": "MetaTrader 5",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Pro",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Cyprus entity only; published account terms, subject to eligibility and instrument-specific conditions. Not live executable quotes."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "EUR 100 or equivalent initial deposit",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Raw Spread",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Cyprus entity only; published account terms, subject to eligibility and instrument-specific conditions. Not live executable quotes."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "From 0.0 pips",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Raw Spread",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Variable spreads; advertised floor only, not guaranteed."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "3 units of account base currency per lot per side",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Raw Spread",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Costs and charges disclosure applies; separate financing, handling and other charges may apply."
+        },
+        {
+          "category": "account",
+          "field": "Maximum retail leverage",
+          "value": "Up to 1:30 retail; up to 1:100 professional",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Raw Spread",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Asset-specific lower limits and appropriateness/classification apply; no universal leverage guarantee."
+        },
+        {
+          "category": "platform",
+          "field": "Account platform availability",
+          "value": "MetaTrader 5",
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "account": "Raw Spread",
+          "source": "https://justmarkets.eu/trading/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Cyprus entity only; published account terms, subject to eligibility and instrument-specific conditions. Not live executable quotes."
         }
       ]
+    },
+    "logo_url": "/images/brokers/justmarkets.png",
+    "verified_at": "2026-12-05",
+    "profile": {
+      "website_url": "https://justmarkets.eu/",
+      "logo_url": "/images/brokers/justmarkets.png",
+      "last_verified_at": "2026-12-05T11:13:51.656799+00:00",
+      "platforms": [
+        "MetaTrader 5"
+      ],
+      "account_types": [
+        "Pro",
+        "Raw Spread"
+      ],
+      "instruments": [
+        "Forex CFDs",
+        "Index CFDs",
+        "Commodity CFDs",
+        "Stock CFDs",
+        "Crypto CFDs"
+      ],
+      "payment_methods": [
+        "Mastercard",
+        "Visa",
+        "Bank transfer",
+        "Skrill",
+        "Neteller",
+        "PayPal"
+      ],
+      "min_deposit": "EUR 100 (both published accounts)",
+      "headquarters": "Limassol, Cyprus",
+      "short_description": "JustMarkets Ltd is the Cyprus entity offering Pro and Raw Spread accounts for CFD trading through MetaTrader 5. Regional and client eligibility restrictions apply."
     }
   },
   {
