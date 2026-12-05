@@ -16,6 +16,7 @@ on:
       - 'tests/unit/ga4.test.ts'
       - 'tests/e2e/launch_ga4_acceptance.py'
       - 'tests/e2e/member_workflows.py'
+      - 'tests/e2e/desktop_components.py'
       - 'src/app/(auth)/google-action.ts'
       - 'src/app/(auth)/login/page.tsx'
       - 'src/app/auth/callback/route.ts'
@@ -78,3 +79,14 @@ jobs:
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/seo_acceptance.py
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/launch_ga4_acceptance.py
+      - name: Reproduce affected authenticated member and desktop component regressions
+        env:
+          FX_ISOLATED_STACK: '1'
+          FX_TEST_SESSION_DIR: /tmp/fx-launch-sessions
+          FX_DESKTOP_MEMBER_STATE: /tmp/fx-launch-sessions/member.json
+          FX_DESKTOP_ADMIN_STATE: /tmp/fx-launch-sessions/admin.json
+        run: |
+          source .stack/app.env
+          export FX_DESKTOP_ARTIFACTS="$RUNNER_TEMP/fx-regression-desktop"
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/member_workflows.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_components.py
