@@ -2252,6 +2252,100 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Group page; contracting entity and base currency must be confirmed."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Eightcap Pty Ltd; ABN 73 139 495 944; broker-disclosed AFSL 391441",
+          "entity": "Eightcap Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://www.eightcap.com/en-au/traders/account-options/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Account types",
+          "value": "Standard; Raw",
+          "entity": "Eightcap Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://www.eightcap.com/en-au/traders/account-options/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "From 1.0 pips",
+          "entity": "Eightcap Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Standard",
+          "source": "https://www.eightcap.com/en-au/traders/account-options/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "From 0.0 pips",
+          "entity": "Eightcap Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Raw",
+          "source": "https://www.eightcap.com/en-au/traders/account-options/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "FX spread-based; share commissions are separate",
+          "entity": "Eightcap Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Standard",
+          "source": "https://www.eightcap.com/en-au/traders/account-options/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "USD/AUD/NZD/SGD/CAD 3.50, GBP 2.25 or EUR 2.75 per standard lot each side, by account currency",
+          "entity": "Eightcap Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Raw",
+          "source": "https://www.eightcap.com/en-au/traders/account-options/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "$100 advertised; table does not identify dollar currency",
+          "entity": "Eightcap Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Standard",
+          "source": "https://www.eightcap.com/en-au/traders/account-options/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "$100 advertised; table does not identify dollar currency",
+          "entity": "Eightcap Pty Ltd",
+          "jurisdiction": "Australia",
+          "account": "Raw",
+          "source": "https://www.eightcap.com/en-au/traders/account-options/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
         }
       ]
     }
@@ -2303,6 +2397,74 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Indexed regional official disclosure; direct page inaccessible; applicable entity and current terms unresolved."
+        },
+        {
+          "category": "payment",
+          "field": "Deposit methods",
+          "value": "Bank cards, bank transfers, Apple Pay, Google Pay, electronic wallets, crypto wallets and local options",
+          "entity": "Equiti Brokerage (Seychelles) Limited",
+          "jurisdiction": "Seychelles",
+          "source": "https://www.equiti.com/sc-en/accounts/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "instrument",
+          "field": "Instrument categories",
+          "value": "FX, index, crypto, commodity, share and ETF CFDs",
+          "entity": "Equiti Brokerage (Seychelles) Limited",
+          "jurisdiction": "Seychelles",
+          "source": "https://www.equiti.com/sc-en/accounts/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "support",
+          "field": "Support channels",
+          "value": "Published WhatsApp +248 4671934 and website support channel",
+          "entity": "Equiti Brokerage (Seychelles) Limited",
+          "jurisdiction": "Seychelles",
+          "source": "https://www.equiti.com/sc-en/accounts/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Equiti Brokerage (Seychelles) Limited; broker-disclosed FSA SD064",
+          "entity": "Equiti Brokerage (Seychelles) Limited",
+          "jurisdiction": "Seychelles",
+          "source": "https://www.equiti.com/sc-en/platforms/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Account platform availability",
+          "value": "MT4",
+          "entity": "Equiti Brokerage (Seychelles) Limited",
+          "jurisdiction": "Seychelles",
+          "account": "Standard",
+          "source": "https://www.equiti.com/sc-en/platforms/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Account platform availability",
+          "value": "MT4",
+          "entity": "Equiti Brokerage (Seychelles) Limited",
+          "jurisdiction": "Seychelles",
+          "account": "Premier",
+          "source": "https://www.equiti.com/sc-en/platforms/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
         }
       ]
     }
@@ -2882,6 +3044,123 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Official source snapshot. Exact eligibility and current conditions depend on the applicable agreement; no independent licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "First Prudential Markets Limited; registration 8426368-1; broker-disclosed FSA SD130",
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Account types",
+          "value": "Standard; Raw",
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 100 or equivalent",
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "account": "Standard",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 100 or equivalent",
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "account": "Raw",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "From 1.0 pips",
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "account": "Standard",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "From 0.0 pips",
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "account": "Raw",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "Spread-inclusive pricing; no separate FX commission",
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "account": "Standard",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "USD 3 per lot per side",
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "account": "Raw",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Account platform availability",
+          "value": "MT4, MT5, cTrader and TradingView",
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "account": "Raw",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "Site excludes EU audience and named jurisdictions including US, UK and sanctioned jurisdictions",
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "source": "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
         }
       ]
     }
@@ -2944,6 +3223,50 @@
           "checkedOn": "2026-12-04",
           "status": "historical",
           "restrictions": "Official publisher disclosure retrieved or indexed on review date. Confirm applicable agreement, availability and residence eligibility; no independent current licence claim."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "FMGP Trading Group Pty Ltd; ABN 74 146 086 017; broker-disclosed AFSL 385620",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://fusionmarkets.com/Trading/Zero-Trading-Account",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "Group site excludes named jurisdictions including US, Japan, New Zealand, Spain and Ontario; Australian entity specified for Australian clients",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://fusionmarkets.com/Trading/Zero-Trading-Account",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Fusion Markets International Ltd; broker-disclosed FSA SD096",
+          "entity": "Fusion Markets International Ltd",
+          "jurisdiction": "Seychelles",
+          "source": "https://fusionmarkets.com/Trading/Zero-Trading-Account",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Gleneagle Securities Pty Limited trading as Fusion Markets EN; company 40256; broker-disclosed VFSC supervision",
+          "entity": "Gleneagle Securities Pty Limited",
+          "jurisdiction": "Vanuatu",
+          "source": "https://fusionmarkets.com/Trading/Zero-Trading-Account",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
         }
       ]
     }
@@ -3776,6 +4099,29 @@
           "checkedOn": "2026-12-05",
           "status": "historical",
           "restrictions": "Official publisher or regulator snapshot reviewed on this date; underlying source may be cached. Current terms, entity eligibility and authorization require direct confirmation."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "Spread betting offered to UK-resident clients; retail crypto CFDs unavailable",
+          "entity": "FxPro UK Limited",
+          "jurisdiction": "United Kingdom",
+          "source": "https://www.fxpro.com/help-section/faq/accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "Spread-inclusive pricing, no separate trade commission; applicable financing may apply",
+          "entity": "FxPro UK Limited",
+          "jurisdiction": "United Kingdom",
+          "account": "Spread Betting",
+          "source": "https://www.fxpro.com/help-section/faq/accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
         }
       ]
     }
@@ -4066,6 +4412,28 @@
           "checkedOn": "2026-12-04",
           "jurisdiction": "Australia",
           "restrictions": "Entity-specific disclosed terms; actual agreement, eligibility, financing and execution costs apply. Variable spreads are not guaranteed."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "FMGP Trading Group Pty Ltd; ABN 74 146 086 017; broker-disclosed AFSL 385620",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://globalprime.com.au/trading-accounts/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "Site excludes named jurisdictions including USA, Japan, New Zealand, Ontario and jurisdictions with legal prohibition",
+          "entity": "FMGP Trading Group Pty Ltd",
+          "jurisdiction": "Australia",
+          "source": "https://globalprime.com.au/trading-accounts/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
         }
       ]
     }
@@ -4839,6 +5207,52 @@
           "checkedOn": "2026-12-05",
           "status": "historical",
           "restrictions": "Official notification snapshot, not proof of current home-state authorisation or retail CFD eligibility in Belgium."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Raw Trading Ltd; registration 8419879-1; broker-disclosed FSA SD018",
+          "entity": "Raw Trading Ltd",
+          "jurisdiction": "Seychelles",
+          "source": "https://www.ic.com/en/trading-accounts/overview",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "FX commission",
+          "value": "USD 3.50 per lot per side",
+          "entity": "Raw Trading Ltd",
+          "jurisdiction": "Seychelles",
+          "account": "Raw Spread (MetaTrader)",
+          "source": "https://www.ic.com/en/trading-accounts/overview",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Account platform availability",
+          "value": "MetaTrader 4 and 5",
+          "entity": "Raw Trading Ltd",
+          "jurisdiction": "Seychelles",
+          "account": "Raw Spread (MetaTrader)",
+          "source": "https://www.ic.com/en/trading-accounts/overview",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "Excludes US, Canada, New Zealand, Iran, North Korea and unlawful jurisdictions; legal-age requirement",
+          "entity": "Raw Trading Ltd",
+          "jurisdiction": "Seychelles",
+          "source": "https://www.ic.com/en/trading-accounts/overview",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
         }
       ]
     }
@@ -5206,6 +5620,28 @@
           "checkedOn": "2026-12-04",
           "jurisdiction": "Not established",
           "restrictions": "Group FAQ; exact entity, pricing tier and trading permissions must be checked."
+        },
+        {
+          "category": "overview",
+          "field": "Spot currency pricing schedule",
+          "value": "Monthly turnover tiers: 0.20, 0.15, 0.10 or 0.08 basis points of trade value; per-order minimums USD 2, 1.50, 1.25 or 1 respectively",
+          "entity": "Interactive Brokers LLC",
+          "jurisdiction": "United States",
+          "source": "https://www.interactivebrokers.com/en/pricing/commissions-spot-currencies.php",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "US publisher schedule for direct clients; introducing-broker and jurisdiction-specific arrangements may differ. Spot FX pricing is not a CFD account schedule."
+        },
+        {
+          "category": "overview",
+          "field": "Auto currency conversion fee",
+          "value": "Typically 0.03% rate adjustment without separate commission; distinct from direct spot FX pricing",
+          "entity": "Interactive Brokers LLC",
+          "jurisdiction": "United States",
+          "source": "https://www.interactivebrokers.com/en/pricing/commissions-spot-currencies.php",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "US publisher schedule for direct clients; introducing-broker and jurisdiction-specific arrangements may differ. Spot FX pricing is not a CFD account schedule."
         }
       ]
     }
@@ -5275,6 +5711,39 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "JFD Group Ltd; HE 282265; broker-disclosed CySEC 150/11",
+          "entity": "JFD Group Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://www.jfdbrokers.com/en/online-trading/account",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Publisher notice retrieved in indexed page. Do not treat old CFD account terms as current; verify any subsequent business restart and current regulatory status independently."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "EEA and legally authorised jurisdictions only; excludes US, Russia, Belarus, Poland, Latvia, Czech Republic, Moldova, Montenegro, Serbia and UK; legal age required",
+          "entity": "JFD Group Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://www.jfdbrokers.com/en/online-trading/account",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Publisher notice retrieved in indexed page. Do not treat old CFD account terms as current; verify any subsequent business restart and current regulatory status independently."
+        },
+        {
+          "category": "restriction",
+          "field": "CFD business discontinuation notice",
+          "value": "Publisher states no new positions from 21 April 2026 and client agreements and open positions to end by 28 April 2026",
+          "entity": "JFD Group Ltd",
+          "jurisdiction": "Cyprus",
+          "source": "https://www.jfdbrokers.com/en/online-trading/account",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Publisher notice retrieved in indexed page. Do not treat old CFD account terms as current; verify any subsequent business restart and current regulatory status independently."
         }
       ]
     }
@@ -7048,6 +7517,39 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "United Kingdom (restriction)",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Moneta Markets Trading Limited; company 211285 GBC; broker-disclosed FSC GB24203391",
+          "entity": "Moneta Markets Trading Limited",
+          "jurisdiction": "Mauritius",
+          "source": "https://www.monetamarkets.com/clients/compare-accounts/",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Published account comparison",
+          "value": "Three columns list opening amounts $50, $50 and $20,000, spreads from 1.2, 0.0 and 0.0 pips, and commission $0, $3 and $1 per lot per side respectively",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://www.monetamarkets.com/clients/compare-accounts/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Group page lists multiple entities. Account column terms cannot be assigned to a specific entity; currency and eligibility must be checked."
+        },
+        {
+          "category": "platform",
+          "field": "Published platforms",
+          "value": "PRO Trader, MT4, MT5 and AppTrader",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://www.monetamarkets.com/clients/compare-accounts/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Group page lists multiple entities. Account column terms cannot be assigned to a specific entity; currency and eligibility must be checked."
         }
       ]
     }
@@ -7620,6 +8122,86 @@
           "checkedOn": "2026-12-05",
           "status": "historical",
           "restrictions": "Cached publisher homepage. Actual current residence and account eligibility need confirmation."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "Pepperstone Limited; company 08965105; broker-disclosed FCA 684312",
+          "entity": "Pepperstone Limited",
+          "jurisdiction": "United Kingdom",
+          "source": "https://pepperstone.com/en-gb/trading/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "overview",
+          "field": "Account types",
+          "value": "Standard; Razor; Spread betting",
+          "entity": "Pepperstone Limited",
+          "jurisdiction": "United Kingdom",
+          "source": "https://pepperstone.com/en-gb/trading/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "No separate FX commission; share CFD exception",
+          "entity": "Pepperstone Limited",
+          "jurisdiction": "United Kingdom",
+          "account": "Standard",
+          "source": "https://pepperstone.com/en-gb/trading/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "Raw spread pricing, with separate applicable commission",
+          "entity": "Pepperstone Limited",
+          "jurisdiction": "United Kingdom",
+          "account": "Razor",
+          "source": "https://pepperstone.com/en-gb/trading/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "Spread-betting pricing described as commission-free",
+          "entity": "Pepperstone Limited",
+          "jurisdiction": "United Kingdom",
+          "account": "Spread betting",
+          "source": "https://pepperstone.com/en-gb/trading/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "support",
+          "field": "Support channels",
+          "value": "Email, telephone, WhatsApp, live chat; 24 hours weekdays and 18 hours weekends",
+          "entity": "Pepperstone Limited",
+          "jurisdiction": "United Kingdom",
+          "source": "https://pepperstone.com/en-gb/trading/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "restriction",
+          "field": "Regional restrictions",
+          "value": "Site excludes Belgium, US and jurisdictions where distribution is unlawful",
+          "entity": "Pepperstone Limited",
+          "jurisdiction": "United Kingdom",
+          "source": "https://pepperstone.com/en-gb/trading/trading-accounts",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
         }
       ]
     }
@@ -7961,6 +8543,161 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Switzerland",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Account types",
+          "value": "Standard; Premium; Prime; Professional",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 1,000",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Standard",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "From 1.7 pips",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Standard",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "No separate FX commission",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Standard",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Maximum leverage",
+          "value": "Published standard leverage 1:100; subject to terms",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Standard",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 10,000",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Premium",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "From 1.4 pips",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Premium",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "No separate FX commission",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Premium",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Maximum leverage",
+          "value": "Published standard leverage 1:100; subject to terms",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Premium",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Minimum deposit",
+          "value": "USD 50,000",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Prime",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Spread",
+          "value": "From 1.1 pips",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Prime",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Commission",
+          "value": "No separate FX commission",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Prime",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
+        },
+        {
+          "category": "account",
+          "field": "Maximum leverage",
+          "value": "Published standard leverage 1:100; subject to terms",
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "account": "Prime",
+          "source": "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "Official publisher page retrieved via indexed snapshot; terms may change; not independent regulator confirmation. Confirm applicable contract and residence eligibility."
         }
       ]
     }
@@ -8273,6 +9010,17 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Cached publisher disclosure. Recheck current availability, contracting entity and local eligibility; no current pricing or licensing claim."
+        },
+        {
+          "category": "overview",
+          "field": "Published account opening terms",
+          "value": "Asia FAQ lists Standard STP and Raw ECN opening amounts of $50 each",
+          "entity": "Not established",
+          "jurisdiction": "Not established",
+          "source": "https://www.vtmarkets.com/en-asia/faq/how-to-open-a-live-trading-account-with-vt-markets/",
+          "checkedOn": "2026-12-05",
+          "status": "historical",
+          "restrictions": "Indexed FAQ only; direct page inaccessible and exact entity and currency must be established before assigning account terms."
         }
       ]
     }
@@ -8360,6 +9108,39 @@
           "checkedOn": "2026-12-03",
           "jurisdiction": "Not established",
           "restrictions": "Publisher disclosure; confirm contracting entity, local availability and current terms."
+        },
+        {
+          "category": "overview",
+          "field": "Exact legal entity",
+          "value": "XTB Limited; company 07227848; broker-disclosed FCA 522157",
+          "entity": "XTB Limited",
+          "jurisdiction": "United Kingdom",
+          "source": "https://www.xtb.com/en/account-and-fees",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "UK CFD product schedule; named account roster and exact spread unit are not established by this page. Do not apply to other entities or stock investing."
+        },
+        {
+          "category": "overview",
+          "field": "CFD product terms",
+          "value": "No minimum deposit; CFD commission 0%; conversion fee 0.5%; maximum leverage 1:30; minimum order 0.01 lot",
+          "entity": "XTB Limited",
+          "jurisdiction": "United Kingdom",
+          "source": "https://www.xtb.com/en/account-and-fees",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "UK CFD product schedule; named account roster and exact spread unit are not established by this page. Do not apply to other entities or stock investing."
+        },
+        {
+          "category": "overview",
+          "field": "CFD minimum spread",
+          "value": "Published minimum spread 0.3; unit not displayed in the extracted schedule",
+          "entity": "XTB Limited",
+          "jurisdiction": "United Kingdom",
+          "source": "https://www.xtb.com/en/account-and-fees",
+          "checkedOn": "2026-12-05",
+          "status": "source_disclosure",
+          "restrictions": "UK CFD product schedule; named account roster and exact spread unit are not established by this page. Do not apply to other entities or stock investing."
         }
       ]
     }
