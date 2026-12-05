@@ -14,6 +14,21 @@ for r in rows:
  research=r["research"] or {}
  # These rows are isolated test copies of publicly listed identities, not production writes.
  sql("insert into brokers(slug,name,website_url,profile_facts,is_sample) values ("+lit(r["slug"])+","+lit(r["name"])+","+(lit(research["url"]) if research.get("url") else "null")+","+lit(json.dumps(research.get("facts",[])))+"::jsonb,false) on conflict(slug) do update set profile_facts=excluded.profile_facts")
+# Exercise the exact versioned regulator import, not a recreated fixture statement.
+# Isolated stack only, and the repeat must not duplicate or promote a record.
+regfile=Path(__file__).parents[2]/"research/broker-regulator-batch-four-2026-12-05.sql"
+reg_expected=[
+ ("gbe-brokers","240/14","GBE Brokers Ltd","40644"),
+ ("go-markets","322/17","GO Markets Ltd","42449"),
+ ("iforex","143/11","ICFD Ltd","37660"),
+ ("ingot-brokers","462/25","Ingot Brokers Europe Ltd","101696"),
+]
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(regfile)],check=True)
+ for slug,licence,entity,entry in reg_expected:
+  evidence=json.loads(sql("select coalesce(jsonb_agg(jsonb_build_array(r.legal_entity,r.status,r.verification_url,r.verified_at)),'[]'::jsonb)::text from public.broker_regulations r join public.brokers b on b.id=r.broker_id where b.slug="+lit(slug)+" and not b.is_sample and r.regulator='CySEC' and r.license_number="+lit(licence)))
+  assert evidence==[[entity,"unverified","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/"+entry+"/",None]],("regulator import parity/idempotence",slug,evidence)
+print("PASS four exact regulator imports, preserved unverified status, replay idempotence")
 out=Path(os.environ["FX_DESKTOP_ARTIFACTS"])/"broker-profiles"
 out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
