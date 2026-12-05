@@ -1,0 +1,323 @@
+{
+  "run": 47478863298,
+  "observations": [
+    {
+      "slug": "activtrades",
+      "regulator": "FCA",
+      "entity": "ActivTrades Plc",
+      "licence": "434413",
+      "observation": {
+        "url": "https://register.fca.org.uk/s/search?q=434413&type=Companies",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:01.232817+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:01 GMT",
+        "age": null,
+        "sha256": "605fa46d15f41b390a93b9cdfc1e702b111aa36eccc30a1f9597b1f37bbd0277",
+        "fresh": true,
+        "pageTitle": "NewRegister"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable",
+      "notice": {
+        "url": "https://www.fca.org.uk/news/warnings/robo-investor-clone-fca-authorised-firm-clone-fca-authorised-firm",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:02.570362+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:02 GMT",
+        "age": "0",
+        "sha256": "88477e4eb4d9721db16bdcf0f044319584a7bb9698b5d5356e46130d3b0444bd",
+        "fresh": true,
+        "pageTitle": "Robo-investor ( Clone of FCA authorised firm ) (clone of FCA authorised firm) | FCA"
+      },
+      "noticeContext": "o work for. It has no connection with the clone firm. The correct details are: Firm Name: Activtrades Plc Firm Reference Number: 434413 Address: ActivTrades Plc The Loom, Office 2.6 14 Gowers Walk London Tower Hamlets, E1 8PY, UNITED KINGDOM Telephone: +4402076500500 Email: [email protected] Website: www.activtrades.co.uk What this means for y"
+    },
+    {
+      "slug": "acy",
+      "regulator": "ASIC",
+      "entity": "ACY Securities Pty Ltd",
+      "licence": null,
+      "observation": {
+        "url": "https://www.asic.gov.au/online-services/search-asic-registers/professional-registers-search",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:03.946195+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:03 GMT",
+        "age": null,
+        "sha256": "baf1ba32dfddaf14cba36c4c70130f26b38c7e56bb0915155e664c57de9129c5",
+        "fresh": true,
+        "pageTitle": "Professional registers search | ASIC"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable"
+    },
+    {
+      "slug": "blueberry",
+      "regulator": "ASIC",
+      "entity": "Blueberry Australia Pty Ltd",
+      "licence": null,
+      "observation": {
+        "url": "https://www.asic.gov.au/online-services/search-asic-registers/professional-registers-search",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:04.918411+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:03 GMT",
+        "age": "1",
+        "sha256": "baf1ba32dfddaf14cba36c4c70130f26b38c7e56bb0915155e664c57de9129c5",
+        "fresh": false,
+        "pageTitle": "Professional registers search | ASIC"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable"
+    },
+    {
+      "slug": "charles-schwab",
+      "regulator": "CFTC",
+      "entity": "Charles Schwab Futures and Forex LLC",
+      "licence": null,
+      "observation": {
+        "url": "https://basic.nfa.futures.org/",
+        "retrievedAt": "2026-12-05T04:29:05.485915+00:00",
+        "fresh": false,
+        "error": "URLError",
+        "httpStatus": null
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable"
+    },
+    {
+      "slug": "d-prime",
+      "regulator": "FCA",
+      "entity": "D Prime Vanuatu Limited",
+      "licence": null,
+      "observation": {
+        "url": "https://register.fca.org.uk/s/search?q=D%20Prime%20Vanuatu%20Limited&type=Companies",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:06.428060+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:06 GMT",
+        "age": null,
+        "sha256": "605fa46d15f41b390a93b9cdfc1e702b111aa36eccc30a1f9597b1f37bbd0277",
+        "fresh": true,
+        "pageTitle": "NewRegister"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable",
+      "notice": {
+        "url": "https://www.fca.org.uk/news-warnings-glossary/d",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:07.641270+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:07 GMT",
+        "age": "0",
+        "sha256": "7d166092d189aafff7665440105f270bb0c03ee6cafa50051c1aa59218c3d321",
+        "fresh": true,
+        "pageTitle": "| FCA"
+      },
+      "noticeContext": "5 50 100 Search Name Date Changed day-trader.net (new) 26/11/2026 Thu, 26/11/2026 - 09:32 D Prime Vanuatu Limited (new) 13/11/2026 Fri, 13/11/2026 - 16:17 Diamondflairs.com (updated) 13/11/2026 Fri, 13/11/2026 - 15:27 DIGITAL COIN TRADE (new) 13/11/2026 Fri, 13/11/2026 - 08:44 divinegold.co.uk (new) 06/11/2026 Fri, 06/11/2026 - 16:09 davisandcole.com "
+    },
+    {
+      "slug": "dukascopy",
+      "regulator": "FINMA",
+      "entity": "Dukascopy Bank SA",
+      "licence": null,
+      "observation": {
+        "url": "https://www.finma.ch/en/finma-public/authorised-institutions-individuals-and-products/",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:09.581654+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:08 GMT",
+        "age": null,
+        "sha256": "152e2d785f5102a0b8e321da5de01ea03fdfb69213288a4aae324ab6afa1d4c9",
+        "fresh": true,
+        "pageTitle": "Approved Institutes | FINMA"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable"
+    },
+    {
+      "slug": "equiti",
+      "regulator": "FCA",
+      "entity": "Equiti Capital UK Limited",
+      "licence": "528328",
+      "observation": {
+        "url": "https://register.fca.org.uk/s/search?q=528328&type=Companies",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:10.783808+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:10 GMT",
+        "age": null,
+        "sha256": "605fa46d15f41b390a93b9cdfc1e702b111aa36eccc30a1f9597b1f37bbd0277",
+        "fresh": true,
+        "pageTitle": "NewRegister"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable",
+      "notice": {
+        "url": "https://www.fca.org.uk/news/warnings/fx-digital-fx-digitalcom-clone-fca-authorised-firm",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:12.496240+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:12 GMT",
+        "age": "0",
+        "sha256": "2bd56a6aebccdfd8750f4c7b056decc5c8a0991f3cfe5f69b8f0325d5c6336fe",
+        "fresh": true,
+        "pageTitle": "FX-DIGITAL/fx-digital.com (Clone of FCA authorised firm) | FCA"
+      },
+      "noticeContext": "o work for. It has no connection with the clone firm. The correct details are: Firm Name: Equiti Capital UK Limited Firm Reference Number: 528328 Address: 11 Ironmonger Lane London, EC2V 8EY, UNITED KINGDOM Telephone: +4402070970402 Email: [email protected] Website: www.equiticapital.co.uk What this means for you If you deal with this firm, you won't ha"
+    },
+    {
+      "slug": "hantec-markets",
+      "regulator": "FCA",
+      "entity": "Hantec Markets Limited",
+      "licence": "502635",
+      "observation": {
+        "url": "https://register.fca.org.uk/s/search?q=502635&type=Companies",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:13.521065+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:13 GMT",
+        "age": null,
+        "sha256": "605fa46d15f41b390a93b9cdfc1e702b111aa36eccc30a1f9597b1f37bbd0277",
+        "fresh": true,
+        "pageTitle": "NewRegister"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable",
+      "notice": {
+        "url": "https://www.fca.org.uk/news/warnings/live-forex-times-clone-fca-authorised-firm",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:14.985149+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:14 GMT",
+        "age": null,
+        "sha256": "5a2643946ce788ba72c9e1aa72e77363dfe1ec474ce73d2df4cd623998e89689",
+        "fresh": true,
+        "pageTitle": "Live Forex Times (Clone of FCA authorised firm) | FCA"
+      },
+      "noticeContext": "o work for. It has no connection with the clone firm. The correct details are: Firm Name: Hantec Markets Limited Firm Reference Number: 502635 Address: Hantec Markets Ltd Second Floor 11–21 Paul Street London, EC2A 4JU, UNITED KINGDOM Telephone: +442070360850 Email: [email protected] Website: www.hmarkets.com What this means for you If you deal with "
+    },
+    {
+      "slug": "hycm",
+      "regulator": "FCA",
+      "entity": "HYCM Capital Markets (UK) Limited",
+      "licence": "186171",
+      "observation": {
+        "url": "https://register.fca.org.uk/s/search?q=186171&type=Companies",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:15.963383+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:15 GMT",
+        "age": null,
+        "sha256": "605fa46d15f41b390a93b9cdfc1e702b111aa36eccc30a1f9597b1f37bbd0277",
+        "fresh": true,
+        "pageTitle": "NewRegister"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable",
+      "notice": {
+        "url": "https://www.fca.org.uk/news/warnings/hycmcapitalmarkets-clone-fca-authorised-firm",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:17.574187+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:17 GMT",
+        "age": "0",
+        "sha256": "f114d9fec1aec1cab1cf99480b6eb81f702296205b150539e765f2e5f0ea4023",
+        "fresh": true,
+        "pageTitle": "HycmCapitalMarkets (clone of FCA authorised firm) | FCA"
+      },
+      "noticeContext": "o work for. It has no connection with the clone firm. The correct details are: Firm Name: HYCM CAPITAL MARKETS (UK) LIMITED Firm Reference Number: 186171 Address: 51 Moorgate London, EC2R 6LL, UNITED KINGDOM Telephone: +442039067347 Email: [email protected] Website: www.hycm.co.uk What this means for you If you deal with this firm, you won't have access to the "
+    },
+    {
+      "slug": "spreadex",
+      "regulator": "FCA",
+      "entity": "Spreadex Limited",
+      "licence": "190941",
+      "observation": {
+        "url": "https://register.fca.org.uk/s/search?q=190941&type=Companies",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:18.532155+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:18 GMT",
+        "age": null,
+        "sha256": "605fa46d15f41b390a93b9cdfc1e702b111aa36eccc30a1f9597b1f37bbd0277",
+        "fresh": true,
+        "pageTitle": "NewRegister"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable",
+      "notice": {
+        "url": "https://www.fca.org.uk/news/warnings/spreadex-ukcom-clone-fca-authorised-firm",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:20.163569+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:20 GMT",
+        "age": null,
+        "sha256": "130292a1dbc29aeff713fe3ab8c5daf17345b6dad3b59802d2310c1d480e18fa",
+        "fresh": true,
+        "pageTitle": "spreadex-uk.com (clone of FCA authorised firm) | FCA"
+      },
+      "noticeContext": "o work for. It has no connection with the clone firm. The correct details are: Firm Name: Spreadex Limited Firm Reference Number: 190941 Address: Spreadex Ltd 26-30 Upper Marlborough Road St. Albans Hertfordshire, AL1 3UU, UNITED KINGDOM Telephone: +441727895000 Email: [email protected] Website: www.spreadex.com What this means for you If you d"
+    },
+    {
+      "slug": "tastyfx",
+      "regulator": "CFTC",
+      "entity": "tastyfx LLC",
+      "licence": null,
+      "observation": {
+        "url": "https://basic.nfa.futures.org/",
+        "retrievedAt": "2026-12-05T04:29:20.774571+00:00",
+        "fresh": false,
+        "error": "URLError",
+        "httpStatus": null
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable"
+    },
+    {
+      "slug": "trade-nation",
+      "regulator": "FCA",
+      "entity": "Trade Nation Financial UK Ltd",
+      "licence": "525164",
+      "observation": {
+        "url": "https://register.fca.org.uk/s/search?q=525164&type=Companies",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:21.564199+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:21 GMT",
+        "age": null,
+        "sha256": "605fa46d15f41b390a93b9cdfc1e702b111aa36eccc30a1f9597b1f37bbd0277",
+        "fresh": true,
+        "pageTitle": "NewRegister"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable",
+      "notice": {
+        "url": "https://www.fca.org.uk/news/warnings/tradenauscom-tradenationfxscom-pctradenationfxcc-clone-fca-authorised-firm",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:23.092616+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:23 GMT",
+        "age": null,
+        "sha256": "01c0f68f39d15d1e9bbaf072eddb93e8ad3ef38ae913b31026d3cab49dfec4ae",
+        "fresh": true,
+        "pageTitle": "tradenaus.com / tradenationfxs.com / pc.tradenationfx.cc (Clone of FCA Authorised Firm) | FCA"
+      },
+      "noticeContext": "o work for. It has no connection with the clone firm. The correct details are: Firm Name: TRADE NATION FINANCIAL UK LTD Firm Reference Number: 525164 Address: 14 Bonhill Street 6th Floor London, EC2A 4BX, UNITED KINGDOM Telephone: +4402031805952 Email: [email protected] Website: https://tradenation.com/ What this means for you If you deal with this firm, yo"
+    },
+    {
+      "slug": "vantage",
+      "regulator": "ASIC",
+      "entity": "Vantage Global Prime Pty Ltd",
+      "licence": null,
+      "observation": {
+        "url": "https://www.asic.gov.au/online-services/search-asic-registers/professional-registers-search",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:29:23.740450+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:29:03 GMT",
+        "age": "20",
+        "sha256": "baf1ba32dfddaf14cba36c4c70130f26b38c7e56bb0915155e664c57de9129c5",
+        "fresh": false,
+        "pageTitle": "Professional registers search | ASIC"
+      },
+      "entityTextFound": false,
+      "context": "",
+      "disposition": "current authorization unavailable"
+    }
+  ]
+}

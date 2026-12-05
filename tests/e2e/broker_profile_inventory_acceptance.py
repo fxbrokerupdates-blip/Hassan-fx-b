@@ -92,6 +92,10 @@ for _ in range(2):
  assert sql("select count(*) from broker_regulations where regulator='CySEC' and status='verified'")=="56"
  assert sql("select count(*) from broker_regulations where regulator='CySEC' and license_number in ('329/17','124/10') and status='unverified' and verified_at is null")=="2"
 print("PASS original CySEC batch 39 exact verified licences, two renunciation flags, replay and duplicate guard")
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-cysec-exceptions-reviewed-2026-12-05.sql")],check=True)
+ assert sql("select count(*) from broker_regulations where regulator='CySEC' and status='verified'")=="61"
+print("PASS all 63 original CySEC dispositions; 61 verified and two renunciation flags")
 sql("""do $test$ begin begin
  insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url)
  select broker_id,upper(regulator)||' ',legal_entity,lower(license_number)||' ',jurisdiction,'unverified',verification_url from broker_regulations where regulator='DFSA' and license_number='F001780';
@@ -135,6 +139,11 @@ with sync_playwright() as p:
  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
  expect(page.get_by_text("Profile recorded check:",exact=False)).not_to_contain_text("not yet verified")
  print("PASS full first-profile public logo, account and funding fields, dated profile and reviewed licence")
+ for slug,lic,entity in [["forex-com","400/21","StoneX Europe Ltd"],["fxgt","382/20","GT Investment Services Ltd"],["libertex","164/12","Indication Investments Ltd"],["plus500","250/14","Plus500CY Ltd"],["thinkmarkets","215/13","TF Global Markets (Europe) Ltd"]]:
+  page.goto("http://localhost:3100/brokers/"+slug)
+  expect(page.locator("#broker-regulation").get_by_text("Licensed-list entry matched",exact=False)).to_be_visible()
+  page.goto("http://localhost:3100/broker-regulation?q="+lic)
+  expect(page.get_by_role("row").filter(has_text=lic).filter(has_text=entity)).to_contain_text("Licensed-list entry matched")
  page.goto("http://localhost:3100/brokers/ig")
  expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_role("link",name="Official authorised-firm listing")).to_have_attribute("href","https://www.dfsa.ae/public-register/firms?keywords=IG+Limited")

@@ -1,0 +1,364 @@
+{
+  "run": 47478796483,
+  "common": {
+    "current": {
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/?categories=licenced",
+      "httpStatus": 200,
+      "retrievedAt": "2026-12-05T04:28:12.203707+00:00",
+      "responseDate": "Sat, 05 Dec 2026 04:28:11 GMT",
+      "age": null,
+      "sha256": "f979546ddf82f092a19495fbf78e7fbe6215bbfe7dce54d99b77cb5e9d385196",
+      "fresh": true,
+      "pageTitle": "Cyprus Securities and Exchange Commission | Investment Firms (Cypriot)"
+    },
+    "former": {
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/former-investment-firms-cypriot/",
+      "httpStatus": 200,
+      "retrievedAt": "2026-12-05T04:28:14.701426+00:00",
+      "responseDate": "Sat, 05 Dec 2026 04:28:13 GMT",
+      "age": null,
+      "sha256": "a9c3dbbb01d95bedc0e121d34abeacc2002858d6177a785917455ebd9c8d6c7b",
+      "fresh": true,
+      "pageTitle": "Cyprus Securities and Exchange Commission | Former Investment Firms (Cypriot)"
+    },
+    "domains": {
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "httpStatus": 200,
+      "retrievedAt": "2026-12-05T04:28:16.777469+00:00",
+      "responseDate": "Sat, 05 Dec 2026 04:28:16 GMT",
+      "age": null,
+      "sha256": "4d360c17a3d1fb893a050938282bd5fc48ab759dc3f1f2b1ea8ff8e60eb74652",
+      "fresh": true,
+      "pageTitle": "Cyprus Securities and Exchange Commission | List of Approved Domains"
+    }
+  },
+  "reviewed": [
+    {
+      "slug": "forex-com",
+      "regulator": "CySEC",
+      "entity": "StoneX Europe Ltd",
+      "licence": "400/21",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/90368/",
+      "checked": "2026-12-05T04:28:24.997331+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag or former-licence match on reviewed register. Services (official instrument codes): Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10. Approved domains: https://www.forex.com/de-de/; https://www.forex.com/pl-pl/; www.forex.com/ie. Permissions are entity-specific; eligibility and additional restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.forex.com/ie"
+      ],
+      "observation": {
+        "slug": "forex-com",
+        "entity": "StoneX Europe Ltd",
+        "licence": "400/21",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/90368/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:28:24.997331+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:28:23 GMT",
+          "age": null,
+          "sha256": "2c0d512c77658aa0e226635afba60313b5d0ce5ebf9274d5d40cc4a7909bcb17",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | StoneX Europe Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListFlag": "",
+        "currentListRow": "StoneX Europe Ltd Licence Number : 400/21 Licence Date:",
+        "formerLicenceMatch": false,
+        "activityScope": "Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": [
+          "https://www.forex.com/de-de/",
+          "https://www.forex.com/pl-pl/",
+          "www.forex.com/ie"
+        ],
+        "listedDomains": [
+          "https://www.forex.com/de-de/",
+          "https://www.forex.com/pl-pl/",
+          "www.forex.com/ie"
+        ],
+        "domainExact": true
+      }
+    },
+    {
+      "slug": "fxgt",
+      "regulator": "CySEC",
+      "entity": "GT Investment Services Ltd",
+      "licence": "382/20",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86307/",
+      "checked": "2026-12-05T04:28:28.417846+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag or former-licence match on reviewed register. Services (official instrument codes): Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10. Approved domains: www.fxgt.eu. Permissions are entity-specific; eligibility and additional restrictions may apply. Broker's official security-of-funds disclosure limits GT Investment Services Ltd to eligible counterparties; not a retail authorization.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://fxgt.com/security-of-funds/"
+      ],
+      "observation": {
+        "slug": "fxgt",
+        "entity": "GT Investment Services Ltd",
+        "licence": "382/20",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86307/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:28:28.417846+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:28:27 GMT",
+          "age": null,
+          "sha256": "780af6b174d34299fa6e0326d72563d72ef36d8208c594a1e6d909aa4f84f4be",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | GT Investment Services Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListFlag": "",
+        "currentListRow": "GT Investment Services Ltd Licence Number : 382/20 Licence Date:",
+        "formerLicenceMatch": false,
+        "activityScope": "Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": [
+          "www.fxgt.eu"
+        ],
+        "listedDomains": [
+          "www.fxgt.eu"
+        ],
+        "domainExact": true
+      }
+    },
+    {
+      "slug": "libertex",
+      "regulator": "CySEC",
+      "entity": "Indication Investments Ltd",
+      "licence": "164/12",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37658/",
+      "checked": "2026-12-05T04:28:38.467639+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag or former-licence match on reviewed register. Services (official instrument codes): Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10. Approved domains: https://libertex.com; www.libertex.de. Permissions are entity-specific; eligibility and additional restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://libertex.com"
+      ],
+      "observation": {
+        "slug": "libertex",
+        "entity": "Indication Investments Ltd",
+        "licence": "164/12",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37658/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:28:38.467639+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:28:38 GMT",
+          "age": null,
+          "sha256": "7afc1d14ea3704cb7722ff862e2a97213cda8b33b2c3716042f681b5b52af206",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Indication Investments Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListFlag": "",
+        "currentListRow": "Indication Investments Ltd Licence Number : 164/12 Licence Date:",
+        "formerLicenceMatch": false,
+        "activityScope": "Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": [
+          "https://libertex.com",
+          "www.libertex.de"
+        ],
+        "listedDomains": [
+          "https://libertex.com",
+          "www.libertex.de"
+        ],
+        "domainExact": true
+      }
+    },
+    {
+      "slug": "plus500",
+      "regulator": "CySEC",
+      "entity": "Plus500CY Ltd",
+      "licence": "250/14",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40631/",
+      "checked": "2026-12-05T04:28:45.493372+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag or former-licence match on reviewed register. Services (official instrument codes): Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10. Approved domains: www.plus500.ae; www.plus500.at; www.plus500.be; www.plus500.bg; www.plus500.ch; www.plus500.co; www.plus500.com; www.plus500.com.cy; www.plus500.com.hr; www.plus500.com.mt; www.plus500.com.mx; www.plus500.com.my; www.plus500.com.uy; www.plus500.cz; www.plus500.de; www.plus500.dk; www.plus500.ee; www.plus500.es; www.plus500.eu; www.plus500.fi; www.plus500.fr; www.plus500.gr; www.plus500.hr; www.plus500.hu; www.plus500.ie; www.plus500.is; www.plus500.it; www.plus500.li; www.plus500.lt; www.plus500.lu; www.plus500.lv; www.plus500.nl; www.plus500.no; www.plus500.pl; www.plus500.pt; www.plus500.ro; www.plus500.rs; www.plus500.ru; www.plus500.se; www.plus500.si; www.plus500.sk. Permissions are entity-specific; eligibility and additional restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.plus500.com"
+      ],
+      "observation": {
+        "slug": "plus500",
+        "entity": "Plus500CY Ltd",
+        "licence": "250/14",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40631/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:28:45.493372+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:28:45 GMT",
+          "age": null,
+          "sha256": "0a8e124c6b4cb7e9406f184fe88bf40333d9b80b9f16e03b0b27c5478f8b59de",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Plus500CY Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListFlag": "",
+        "currentListRow": "Plus500CY Ltd Licence Number : 250/14 Licence Date:",
+        "formerLicenceMatch": false,
+        "activityScope": "Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": [
+          "www.plus500.ae",
+          "www.plus500.at",
+          "www.plus500.be",
+          "www.plus500.bg",
+          "www.plus500.ch",
+          "www.plus500.co",
+          "www.plus500.com",
+          "www.plus500.com.cy",
+          "www.plus500.com.hr",
+          "www.plus500.com.mt",
+          "www.plus500.com.mx",
+          "www.plus500.com.my",
+          "www.plus500.com.uy",
+          "www.plus500.cz",
+          "www.plus500.de",
+          "www.plus500.dk",
+          "www.plus500.ee",
+          "www.plus500.es",
+          "www.plus500.eu",
+          "www.plus500.fi",
+          "www.plus500.fr",
+          "www.plus500.gr",
+          "www.plus500.hr",
+          "www.plus500.hu",
+          "www.plus500.ie",
+          "www.plus500.is",
+          "www.plus500.it",
+          "www.plus500.li",
+          "www.plus500.lt",
+          "www.plus500.lu",
+          "www.plus500.lv",
+          "www.plus500.nl",
+          "www.plus500.no",
+          "www.plus500.pl",
+          "www.plus500.pt",
+          "www.plus500.ro",
+          "www.plus500.rs",
+          "www.plus500.ru",
+          "www.plus500.se",
+          "www.plus500.si",
+          "www.plus500.sk"
+        ],
+        "listedDomains": [
+          "www.plus500.ae",
+          "www.plus500.at",
+          "www.plus500.be",
+          "www.plus500.bg",
+          "www.plus500.ch",
+          "www.plus500.co",
+          "www.plus500.com",
+          "www.plus500.com.cy",
+          "www.plus500.com.hr",
+          "www.plus500.com.mt",
+          "www.plus500.com.mx",
+          "www.plus500.com.my",
+          "www.plus500.com.uy",
+          "www.plus500.cz",
+          "www.plus500.de",
+          "www.plus500.dk",
+          "www.plus500.ee",
+          "www.plus500.es",
+          "www.plus500.eu",
+          "www.plus500.fi",
+          "www.plus500.fr",
+          "www.plus500.gr",
+          "www.plus500.hr",
+          "www.plus500.hu",
+          "www.plus500.ie",
+          "www.plus500.is",
+          "www.plus500.it",
+          "www.plus500.li",
+          "www.plus500.lt",
+          "www.plus500.lu",
+          "www.plus500.lv",
+          "www.plus500.nl",
+          "www.plus500.no",
+          "www.plus500.pl",
+          "www.plus500.pt",
+          "www.plus500.ro",
+          "www.plus500.rs",
+          "www.plus500.ru",
+          "www.plus500.se",
+          "www.plus500.si",
+          "www.plus500.sk"
+        ],
+        "domainExact": true
+      }
+    },
+    {
+      "slug": "thinkmarkets",
+      "regulator": "CySEC",
+      "entity": "TF Global Markets (Europe) Ltd",
+      "licence": "215/13",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37717/",
+      "checked": "2026-12-05T04:28:55.166572+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag or former-licence match on reviewed register. Services (official instrument codes): Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,9 Execution of orders on behalf of clients: 1,2,3,4,9 Portfolio management. : 1,2,3,4,9. Approved domains: https://www.thinkmarkets.com/cz/; https://www.thinkmarkets.com/de/; https://www.thinkmarkets.com/es/; https://www.thinkmarkets.com/gr/; https://www.thinkmarkets.com/it/; https://www.thinkmarkets.com/pl/; www.thinkmarkets.com; www.thinkmarkets.com/eu; www.thinkmarkets.com/europe. Permissions are entity-specific; eligibility and additional restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.thinkmarkets.com/eu"
+      ],
+      "observation": {
+        "slug": "thinkmarkets",
+        "entity": "TF Global Markets (Europe) Ltd",
+        "licence": "215/13",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37717/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:28:55.166572+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:28:55 GMT",
+          "age": null,
+          "sha256": "b0f35c668ee878561d48a27bbbe2dc7529ce74cde6202bd15836088cdaf512aa",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | TF Global Markets (Europe) Ltd (ex A-Conversio Capital Ltd)."
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListFlag": "",
+        "currentListRow": "TF Global Markets (Europe) Ltd (ex A-Conversio Capital Ltd). Licence Number : 215/13 Licence Date:",
+        "formerLicenceMatch": false,
+        "activityScope": "Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,9 Execution of orders on behalf of clients: 1,2,3,4,9 Portfolio management. : 1,2,3,4,9",
+        "detailDomains": [
+          "https://www.thinkmarkets.com/cz/",
+          "https://www.thinkmarkets.com/de/",
+          "https://www.thinkmarkets.com/es/",
+          "https://www.thinkmarkets.com/gr/",
+          "https://www.thinkmarkets.com/it/",
+          "https://www.thinkmarkets.com/pl/",
+          "www.thinkmarkets.com",
+          "www.thinkmarkets.com/eu",
+          "www.thinkmarkets.com/europe"
+        ],
+        "listedDomains": [
+          "https://www.thinkmarkets.com/cz/",
+          "https://www.thinkmarkets.com/de/",
+          "https://www.thinkmarkets.com/es/",
+          "https://www.thinkmarkets.com/gr/",
+          "https://www.thinkmarkets.com/it/",
+          "https://www.thinkmarkets.com/pl/",
+          "www.thinkmarkets.com",
+          "www.thinkmarkets.com/eu",
+          "www.thinkmarkets.com/europe"
+        ],
+        "domainExact": true
+      }
+    }
+  ]
+}
