@@ -100,7 +100,10 @@ def fetch(url):
                     "retrievedAt": when.isoformat(), "responseDate": res.headers.get("Date"),
                     "age": res.headers.get("Age"), "sha256": hashlib.sha256(body).hexdigest(),
                     "fresh": freshness(res.headers, when)}
-            text = plain(body.decode(res.headers.get_content_charset() or "utf-8", errors="replace"))
+            decoded = body.decode(res.headers.get_content_charset() or "utf-8", errors="replace")
+            title = re.search(r"<title(?:\s[^>]*)?>(.*?)</title\s*>",decoded,re.I|re.S)
+            info["pageTitle"] = plain(title.group(1))[:350] if title else ""
+            text = plain(decoded)
             return info, text
     except Exception as e:
         # Never print arbitrary response bodies, request credentials or personal details.

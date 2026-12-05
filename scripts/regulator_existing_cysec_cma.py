@@ -19,12 +19,15 @@ def context(t,e,n):
     m=re.search(re.escape(e)+r"(?:\s*\(ex[^)]*\))?\s+Licence Number\s*:\s*"+re.escape(n)+r"\b\s*(.{0,250}?)(?=\bLicence Date\b)",t,re.I)
     return m.group(0)[:350] if m else None
 def domain_list(t,e):
-    m=re.search(re.escape(e)+r"\s+((?:www\.[a-z0-9.-]+(?:\s*;\s*|\s*))+)",t,re.I)
+    token=r"(?:https?://)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:/[a-z0-9_./-]*)?"
+    m=re.search(re.escape(e)+r"(?:\s*\(ex[^)]*\))?\s+("+token+r"(?:\s*[,;]\s*"+token+r")*)",t,re.I)
     return m.group(1).strip() if m else None
 def observe(row,current,former,domains):
     slug,e,n,url=row
     d,t=fetch(url)
-    ident=bool(re.search(re.escape(e)+r"(?:\s*\(ex[^)]*\))?\s+Address\s*:",t,re.I))
+    # The official page title carries the exact company heading; the numeric
+    # identity remains separately checked in the detail licence label.
+    ident=bool(re.search(r"(?:^|\|\s*)"+re.escape(e)+r"(?:\s*\(ex[^)]*\))?\s*$",d.get("pageTitle",""),re.I))
     flag=license_label(t,n)
     listing=context(current[1],e,n)
     former_match=bool(re.search(r"\bLicence Number\s*:\s*"+re.escape(n)+r"\b",former[1],re.I))
@@ -55,7 +58,7 @@ if __name__=="__main__":
     print(json.dumps(dict(current=current[0],former=former[0],domains=domains[0],datedDownloadWarning="Excel download label is May 2026, not a current status assertion. Review HTML separately.")),flush=True)
     with ThreadPoolExecutor(max_workers=2) as pool:
         rows=list(pool.map(lambda row:observe(row,current,former,domains),CY))
-    rows.append(cma())
+    # CMA already reviewed in the prior direct run; no repeated provider investigation.
     for row in rows:print(json.dumps(row,ensure_ascii=False),flush=True)
     print(json.dumps(dict(checked=len(rows),reviewCandidates=sum(r["result"]!="unresolved" for r in rows),verifiedAuthorizationsPublished=0)))
     if any(r["result"]=="unresolved" for r in rows):raise SystemExit(1)

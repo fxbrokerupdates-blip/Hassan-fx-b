@@ -32,6 +32,7 @@ print("PASS four exact regulator imports, preserved unverified status, replay id
 
 # Replay actual reviewed update against exact existing rows, not newly asserted generic licenses.
 for slug,reg,entity,lic,jur,url in [
+ ("avatrade","CMA","Ava Trade Kenya Limited","262","Kenya","https://licensees.cma.or.ke/licenses/5/?q=262"),
  ("ig","DFSA","IG Limited","F001780","Dubai (DIFC), UAE","https://www.dfsa.ae/public-register/firms/ig-limited"),
  ("squaredfinancial","CySEC","Squared Financial (CY) Ltd","329/17","Cyprus","https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/"),
  ("amana","DFSA","Amana Financial Services (Dubai) Limited","F003269","Dubai (DIFC), UAE","https://www.dfsa.ae/public-register/firms/amana-financial-services-dubai-limited"),
@@ -45,6 +46,9 @@ for _ in range(2):
 for _ in range(2):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-dfsa-review-batch-2026-12-05.sql")],check=True)
  assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug in ('amana','axi','cmc-markets') and r.regulator='DFSA' and r.status='verified' and r.verified_at is not null")=="3"
+for _ in range(2):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(Path(__file__).parents[2]/"research/regulator-cma-review-2026-12-05.sql")],check=True)
+ assert sql("select count(*) from broker_regulations r join brokers b on b.id=r.broker_id where b.slug='avatrade' and r.license_number='262' and r.regulator='CMA' and r.status='verified' and r.verified_at='2026-12-05T03:38:37.751981Z'")=="1"
 sql("""do $test$ begin begin
  insert into broker_regulations(broker_id,regulator,legal_entity,license_number,jurisdiction,status,verification_url)
  select broker_id,upper(regulator)||' ',legal_entity,lower(license_number)||' ',jurisdiction,'unverified',verification_url from broker_regulations where regulator='DFSA' and license_number='F001780';
@@ -90,6 +94,9 @@ with sync_playwright() as p:
   expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
   page.goto("http://localhost:3100/broker-regulation?q="+lic)
   expect(page.get_by_role("row").filter(has_text=lic)).to_contain_text("Authorised Firms listing matched")
+ page.goto("http://localhost:3100/brokers/avatrade")
+ expect(page.locator("#broker-regulation").get_by_role("link",name="Official licensed category listing")).to_be_visible()
+ expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
  page.goto("http://localhost:3100/brokers/squaredfinancial")
  expect(page.locator("#broker-regulation").get_by_text("Under examination for voluntary renunciation",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()
