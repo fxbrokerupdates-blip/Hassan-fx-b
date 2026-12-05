@@ -1,0 +1,20 @@
+name: Remaining original regulator access review
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths: ['scripts/regulator_remaining_access.py','.github/workflows/regulator-remaining-access.yml']
+permissions:
+  contents: read
+jobs:
+  remaining:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      FX_REGULATOR_LIVE_CHECK: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile scripts/regulator_remaining_access.py
+      - run: python3 -u scripts/regulator_remaining_access.py
