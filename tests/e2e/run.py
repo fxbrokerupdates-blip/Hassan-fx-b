@@ -46,7 +46,7 @@ with sync_playwright() as p:
     check("member sees full prompts (copy buttons)", page.locator("button:has-text('Copy Prompt')").count() >= 3)
     btn.click(); page.wait_for_timeout(300); btn.click()  # second click within 10s must not double count
     page.goto(f"{BASE}/news"); page.wait_for_timeout(800)
-    page.locator("a[href^='/news/sample']").first.click(); page.wait_for_timeout(2500)
+    page.locator("a[href='/news/launch-isolated-article']").first.click(); page.wait_for_timeout(2500)
     page.mouse.wheel(0, 3000); page.wait_for_timeout(4000)
     page.goto(f"{BASE}/dashboard/saved"); page.wait_for_timeout(500)
     # save an article from listing

@@ -46,4 +46,26 @@ with sync_playwright() as p:
     assert "Disallow: /admin" in robots and "Disallow: /dashboard" in robots
     assert "Sitemap: "+BASE+"/sitemap.xml" in robots
     print("PASS actual article/broker canonical, social image metadata, JSON-LD, auth noindex and robots rules")
+    # Samples still exist in the database; this is suppression, not an empty fixture.
+    for route in ("/news","/broker-updates","/trading-updates","/search?q=sample","/free-tools/banner-prompts","/free-tools/video-scripts"):
+        response=page.goto(BASE+route,wait_until="domcontentloaded")
+        assert response and response.status==200,route
+        expect(page.locator('a[href^="/news/sample-"]')).to_have_count(0)
+        expect(page.get_by_text("Sample: Gold market update banner",exact=True)).to_have_count(0)
+        expect(page.get_by_text("Sample: 40-second gold market update",exact=True)).to_have_count(0)
+    for route in ("/news/seo-sample-fixture","/news/sample-northbridge-markets-publishes-quarterly-trading-volume-report","/brokers/atlas-fx"):
+        response=ctx.request.get(BASE+route,max_redirects=0)
+        assert response.status==404,(route,response.status)
+    page.goto(BASE+"/news/launch-isolated-article")
+    expect(page.get_by_role("heading",name="Isolated acceptance article")).to_be_visible()
+    expect(page.locator('a[href^="/news/sample-"]')).to_have_count(0)
+    page.goto(BASE+"/free-tools/banner-prompts")
+    expect(page.get_by_text("Isolated acceptance prompt 1",exact=True)).to_be_visible()
+    page.goto(BASE+"/free-tools/video-scripts")
+    expect(page.get_by_text("Isolated acceptance script 1",exact=True)).to_be_visible()
+    page.goto(BASE+"/login")
+    expect(page.get_by_role("button",name="Continue with Google")).to_have_count(0)
+    response=ctx.request.get(BASE+"/auth/callback?flow=google&code=invalid&nonce=invalid",max_redirects=0)
+    assert response.status in (302,303,307,308) and "/login?error=google_unavailable" in response.headers.get("location","")
+    print("PASS production-mode sample listing/detail/related suppression, actual isolated content, disabled Google callback")
     ctx.close();browser.close()

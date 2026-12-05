@@ -120,6 +120,7 @@ if [ "${FX_ISOLATED_STACK:-0}" = "1" ]; then
   $P -d app -c "insert into brokers(slug,name,is_sample) values ('desktop-profile-fixture','Desktop Profile Fixture',false);" >/dev/null
   $P -d app -f "$ROOT/tests/db/broker_promotion_open_identity.sql"
   $P -d app -f "$ROOT/tests/db/seo-fixtures.sql" >/dev/null
+  $P -d app -f "$ROOT/tests/db/launch-content-fixtures.sql" >/dev/null
   $P -d app -f "$ROOT/tests/db/financial-fixtures.sql" >/dev/null
   if [ "${FX_SEED_HISTORICAL_RATES:-1}" = "1" ]; then
     $P -d app -f "$ROOT/tests/db/historical-fx-fixtures.sql" >/dev/null

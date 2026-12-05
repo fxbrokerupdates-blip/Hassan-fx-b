@@ -16,7 +16,7 @@ ROUTES = (
     "/search?q=gold", "/about", "/contact", "/legal", "/advertise",
     "/newsletter", "/privacy", "/terms", "/disclaimer",
     "/free-tools/banner-prompts", "/free-tools/video-scripts",
-    "/brokers/desktop-profile-fixture", "/news/sample-northbridge-markets-publishes-quarterly-trading-volume-report",
+    "/brokers/desktop-profile-fixture", "/news/launch-isolated-article",
     "/category/broker-news", "/maintenance", "/setup-required", "/account-suspended",
 )
 WIDTHS = (1024, 1280, 1366, 1440, 1536, 1648, 1920)
