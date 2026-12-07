@@ -1,0 +1,655 @@
+{
+  "reviewedOn": "2026-12-07",
+  "scope": "Historical observations transcribed from official ECB calendar tables, excluding earlier December 4 checks. Cached pages cover July and August only.",
+  "unit": "currency units per EUR",
+  "observations": [
+    {
+      "currency": "USD",
+      "period": "2026-08-03",
+      "expected": "1.1535",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-04",
+      "expected": "1.1515",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-05",
+      "expected": "1.1554",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-06",
+      "expected": "1.1542",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-07",
+      "expected": "1.1535",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-10",
+      "expected": "1.1555",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-03",
+      "expected": "0.85633",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-04",
+      "expected": "0.85639",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-05",
+      "expected": "0.8572",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-06",
+      "expected": "0.85705",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-07",
+      "expected": "0.85765",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-10",
+      "expected": "0.85565",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-03",
+      "expected": "180.73",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-04",
+      "expected": "181.26",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-05",
+      "expected": "182.08",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-06",
+      "expected": "182.17",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-07",
+      "expected": "182.64",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-10",
+      "expected": "183.31",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-03",
+      "expected": "0.932",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-04",
+      "expected": "0.9319",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-05",
+      "expected": "0.9345",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-06",
+      "expected": "0.9346",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-07",
+      "expected": "0.9347",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-10",
+      "expected": "0.934",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-03",
+      "expected": "1.6463",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-aud.en.html"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-04",
+      "expected": "1.6377",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-aud.en.html"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-05",
+      "expected": "1.6385",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-aud.en.html"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-06",
+      "expected": "1.639",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-aud.en.html"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-07",
+      "expected": "1.6384",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-aud.en.html"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-10",
+      "expected": "1.6359",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-aud.en.html"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-03",
+      "expected": "1.9636",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-nzd.en.html"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-04",
+      "expected": "1.9568",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-nzd.en.html"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-05",
+      "expected": "1.968",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-nzd.en.html"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-06",
+      "expected": "1.9619",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-nzd.en.html"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-07",
+      "expected": "1.9646",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-nzd.en.html"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-10",
+      "expected": "1.9613",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-nzd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-08",
+      "expected": "1.1404",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-09",
+      "expected": "1.1435",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-10",
+      "expected": "1.143",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-13",
+      "expected": "1.1424",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-14",
+      "expected": "1.1405",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-15",
+      "expected": "1.1406",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-16",
+      "expected": "1.1467",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-17",
+      "expected": "1.1435",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-20",
+      "expected": "1.1426",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-21",
+      "expected": "1.1418",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-22",
+      "expected": "1.1408",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-23",
+      "expected": "1.1392",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-24",
+      "expected": "1.1377",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-27",
+      "expected": "1.1389",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-28",
+      "expected": "1.1367",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-29",
+      "expected": "1.138",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-30",
+      "expected": "1.1476",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-31",
+      "expected": "1.1485",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-08",
+      "expected": "0.85435",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-09",
+      "expected": "0.85363",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-10",
+      "expected": "0.85155",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-13",
+      "expected": "0.8533",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-14",
+      "expected": "0.85215",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-15",
+      "expected": "0.85093",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-16",
+      "expected": "0.84873",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-17",
+      "expected": "0.85098",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-20",
+      "expected": "0.84888",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-21",
+      "expected": "0.85205",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-22",
+      "expected": "0.8534",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-23",
+      "expected": "0.85318",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-24",
+      "expected": "0.85388",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-27",
+      "expected": "0.85524",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-28",
+      "expected": "0.8555",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-29",
+      "expected": "0.85635",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-30",
+      "expected": "0.85715",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-gbp.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-08",
+      "expected": "185.3",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-09",
+      "expected": "185.72",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-10",
+      "expected": "185.02",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-13",
+      "expected": "185.23",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-14",
+      "expected": "185.01",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-15",
+      "expected": "185.22",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-16",
+      "expected": "185.99",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-17",
+      "expected": "185.65",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-20",
+      "expected": "185.54",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-21",
+      "expected": "185.82",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-22",
+      "expected": "186.03",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-23",
+      "expected": "186.23",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-24",
+      "expected": "186.38",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-27",
+      "expected": "186.37",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-28",
+      "expected": "186.32",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-29",
+      "expected": "186.27",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-30",
+      "expected": "186.99",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-31",
+      "expected": "184.03",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-08",
+      "expected": "0.9222",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-09",
+      "expected": "0.9227",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-10",
+      "expected": "0.9223",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-13",
+      "expected": "0.9253",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-14",
+      "expected": "0.9257",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-15",
+      "expected": "0.9256",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-16",
+      "expected": "0.925",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-17",
+      "expected": "0.9228",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-20",
+      "expected": "0.9236",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-21",
+      "expected": "0.9259",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-22",
+      "expected": "0.9268",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-23",
+      "expected": "0.9295",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-24",
+      "expected": "0.9302",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-27",
+      "expected": "0.9284",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-28",
+      "expected": "0.9319",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-29",
+      "expected": "0.9332",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-30",
+      "expected": "0.9324",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-31",
+      "expected": "0.9304",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html"
+    }
+  ],
+  "result": {
+    "checked": 107,
+    "matched": 107,
+    "missing": 0,
+    "discrepancies": []
+  }
+}
