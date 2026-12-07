@@ -316,6 +316,15 @@ logo_before=sql("select jsonb_object_agg(slug,logo_url)::text from brokers where
 for _ in range(2): subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(root/"research/broker-saxo-logo-2026-12-07.sql")],check=True)
 assert sql("select count(*) from brokers where slug='saxo' and logo_url='/images/brokers/saxo.png' and last_verified_at is null")=="1"
 assert sql("select jsonb_object_agg(slug,logo_url)::text from brokers where slug<>'saxo' and not is_sample")==logo_before
+xtb_logo=root/"public/images/brokers/xtb.png"
+assert hashlib.sha256(xtb_logo.read_bytes()).hexdigest()=="74f17e6efcab2b09216277edf0b1633d1bd8bf537a5be1590f89c3276770b005"
+assert xtb_logo.read_bytes()[:8]==b"\x89PNG\r\n\x1a\n"
+assert int.from_bytes(xtb_logo.read_bytes()[16:20],"big")==400
+assert int.from_bytes(xtb_logo.read_bytes()[20:24],"big")==160
+other_logos=sql("select jsonb_object_agg(slug,logo_url)::text from brokers where slug<>'xtb' and not is_sample")
+for _ in range(2): subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(root/"research/broker-xtb-logo-2026-12-07.sql")],check=True)
+assert sql("select count(*) from brokers where slug='xtb' and logo_url='/images/brokers/xtb.png' and last_verified_at is null")=="1"
+assert sql("select jsonb_object_agg(slug,logo_url)::text from brokers where slug<>'xtb' and not is_sample")==other_logos
 out=Path(os.environ["FX_DESKTOP_ARTIFACTS"])/"broker-profiles"
 out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
@@ -574,5 +583,15 @@ with sync_playwright() as p:
   assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1")
   page.screenshot(path=str(out/f"saxo-official-logo-{width}.png"),full_page=True,animations="disabled")
  print("PASS Saxo exact press-kit asset mapping, byte integrity, desktop and mobile decode")
+ for width in (390,1440):
+  page.set_viewport_size({"width":width,"height":900})
+  page.goto("http://localhost:3100/brokers/xtb")
+  logo=page.get_by_role("img",name="XTB logo",exact=True).first
+  expect(logo).to_be_visible()
+  logo.evaluate("el=>el.decode()")
+  assert logo.evaluate("el=>el.naturalWidth>0 && el.naturalHeight>0")
+  assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1")
+  page.screenshot(path=str(out/f"xtb-official-logo-{width}.png"),full_page=True,animations="disabled")
+ print("PASS XTB exact press-office asset mapping, integrity and responsive decode")
  browser.close()
 print("PASS actual 100-record structured evidence persistence and public profile routes, 21 responsive checks, admin edit and member denial")
