@@ -16,7 +16,7 @@ flock -n 9
 sql(){ psql -X -qAt -v ON_ERROR_STOP=1 -d "$db" -c "$1"; }
 sql "create schema if not exists fx_release_internal; revoke all on schema fx_release_internal from public,anon,authenticated; create table if not exists fx_release_internal.applied (path text primary key, sha256 text not null, state text not null check(state in ('pending','applied')), applied_at timestamptz); revoke all on all tables in schema fx_release_internal from public,anon,authenticated;"
 mapfile -t chain < <(sed -n '/^# BEGIN REVIEWABLE UPGRADE PRELUDE$/,/^# END REVIEWABLE UPGRADE PRELUDE$/p; /^# BEGIN REVIEWABLE UPGRADE CHAIN$/,/^# END REVIEWABLE UPGRADE CHAIN$/p' "$ROOT/tests/e2e/local-stack/start.sh" | sed -n 's|^\$P -d app -f "\$ROOT/\(supabase/\(migrations/\)\?[a-zA-Z0-9._-]*\.sql\)".*$|\1|p')
-[[ "${#chain[@]}" -eq 33 ]]
+[[ "${#chain[@]}" -eq 34 ]]
 [[ "$(printf '%s\n' "${chain[@]}" | sort -u | wc -l)" -eq "${#chain[@]}" ]]
 for path in "${chain[@]}"; do
  [[ "$path" =~ ^supabase/(migrations/)?[A-Za-z0-9._-]+\.sql$ ]] || exit 1
