@@ -174,3 +174,20 @@ body.reference-public .nd-polished .nd-calendar-table a{display:flex;align-items
 body.reference-public .nd-polished .nd-discover a{display:flex;align-items:center;justify-content:center;background:#081c2d;color:#e8f0f8;border:1px solid #3c566c;border-radius:9px;padding:9px 7px;font-size:12px;font-weight:650;text-decoration:none}
 @media(max-width:1100px){.nd-polished .nd-layout{grid-template-columns:1fr}.nd-polished .nd-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.nd-polished .nd-layout,.nd-polished .nd-sidebar{grid-template-columns:1fr}.nd-polished .nd-row{grid-template-columns:66px minmax(0,1fr);gap:8px;min-height:0}.nd-polished .nd-row-actions{grid-column:2}.nd-polished .nd-thumb{height:50px}.nd-polished .nd-title{font-size:13px!important}.nd-polished .nd-hero-art{opacity:.25;width:100%;right:0}.nd-polished .nd-discover nav{grid-template-columns:1fr}.nd-polished .nd-calendar-table td{padding:8px 4px}}
+
+/* Final density correction: compact provider watchlist with chart disabled. */
+.nd-polished .nd-layout{grid-template-columns:minmax(0,2.25fr) minmax(380px,1fr);gap:17px}
+.nd-polished .nd-sidebar{gap:14px}
+.nd-polished .nd-sidebar .nd-panel{padding:11px 15px 10px}
+.nd-polished #nd-market .tradingview-widget-container__widget{min-height:244px!important;height:244px!important}
+.nd-polished #nd-market iframe{min-height:244px!important}
+.nd-polished #nd-market .fx-tv-status{font-size:10px;margin:0 0 4px}
+.nd-polished #nd-market .tradingview-widget-copyright{margin-top:2px;font-size:10px}
+.nd-polished .nd-calendar-table td{padding:7px 5px}
+.nd-polished .nd-calendar-table th{padding:7px 5px}
+.nd-polished .nd-calendar-table small{font-size:10px;margin-top:2px}
+.nd-polished .nd-source-note{margin:6px 0 0;font-size:10px}
+.nd-polished .nd-discover{margin-top:9px;padding:10px;gap:8px}
+.nd-polished .nd-hero-art{width:46%;right:14%;object-fit:cover;object-position:center}
+@media(max-width:1100px){.nd-polished .nd-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.nd-polished .nd-hero-art{right:0;width:100%;object-fit:contain}.nd-polished .nd-sidebar{grid-template-columns:1fr}.nd-polished .nd-calendar-table td{padding:7px 3px}}
