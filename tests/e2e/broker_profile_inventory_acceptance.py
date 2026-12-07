@@ -305,6 +305,17 @@ for row in rows:
  row["research"]["facts"]=after[row["slug"]]["facts"]
 print("PASS latest research SQL replay, exact evidence readback and no approval promotion")
 
+# Genuine publisher digital-use logo; verify bytes, exact mapping and idempotence.
+import hashlib
+saxo_logo=root/"public/images/brokers/saxo.png"
+assert hashlib.sha256(saxo_logo.read_bytes()).hexdigest()=="15b045d5fbbae918252250063c1721a72fba0d8c6a3bf54557df1db2db1faf8e"
+assert saxo_logo.read_bytes()[:8]==b"\x89PNG\r\n\x1a\n"
+assert int.from_bytes(saxo_logo.read_bytes()[16:20],"big")==360
+assert int.from_bytes(saxo_logo.read_bytes()[20:24],"big")==161
+logo_before=sql("select jsonb_object_agg(slug,logo_url)::text from brokers where slug<>'saxo' and not is_sample")
+for _ in range(2): subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(root/"research/broker-saxo-logo-2026-12-07.sql")],check=True)
+assert sql("select count(*) from brokers where slug='saxo' and logo_url='/images/brokers/saxo.png' and last_verified_at is null")=="1"
+assert sql("select jsonb_object_agg(slug,logo_url)::text from brokers where slug<>'saxo' and not is_sample")==logo_before
 out=Path(os.environ["FX_DESKTOP_ARTIFACTS"])/"broker-profiles"
 out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
@@ -553,5 +564,15 @@ with sync_playwright() as p:
  expect(admin.get_by_role("status").filter(has_text="Saved.")).to_be_visible(timeout=15000)
  assert page.goto("http://localhost:3100/brokers/"+slug).status==404
  assert sql("select status from brokers where id='"+broker_id+"'")=="archived"
+ for width in (390,1440):
+  page.set_viewport_size({"width":width,"height":900})
+  page.goto("http://localhost:3100/brokers/saxo")
+  logo=page.get_by_role("img",name="Saxo logo",exact=True).first
+  expect(logo).to_be_visible()
+  logo.evaluate("el=>el.decode()")
+  assert logo.evaluate("el=>el.naturalWidth>0 && el.naturalHeight>0")
+  assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1")
+  page.screenshot(path=str(out/f"saxo-official-logo-{width}.png"),full_page=True,animations="disabled")
+ print("PASS Saxo exact press-kit asset mapping, byte integrity, desktop and mobile decode")
  browser.close()
 print("PASS actual 100-record structured evidence persistence and public profile routes, 21 responsive checks, admin edit and member denial")
