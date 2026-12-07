@@ -233,6 +233,10 @@ fifth_deposits=root/"research/broker-scoped-deposit-batch-05-2026-12-07.sql"
 fifth_deposit_incoming=json.loads(fifth_deposits.read_text().split("DECLARE incoming jsonb := '",1)[1].split("'::jsonb;",1)[0].replace("''","'"))
 assert len(fifth_deposit_incoming)==6
 subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(fifth_deposits)],check=True)
+priority_evidence=root/"research/broker-priority-profile-evidence-2026-12-07.sql"
+priority_incoming=json.loads(priority_evidence.read_text().split("DECLARE incoming jsonb := '",1)[1].split("'::jsonb;",1)[0].replace("''","'"))
+assert len(priority_incoming)==5
+subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(priority_evidence)],check=True)
 after=snapshot()
 for file in (wave,batch,scoped_deposits,regulatory,scoped_deposits_two):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(file)],check=True)
@@ -241,7 +245,10 @@ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","
 subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(new_deposits)],check=True)
 subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(fourth_deposits)],check=True)
 subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(fifth_deposits)],check=True)
+subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(priority_evidence)],check=True)
 assert snapshot()==after,"Research replay changed evidence or approvals"
+for item in priority_incoming:
+ assert item["fact"] in after[item["slug"]]["facts"],item["slug"]
 for item in fifth_deposit_incoming:
  assert after[item["slug"]]["deposit"]==item["deposit"],item["slug"]
  assert all(f in after[item["slug"]]["facts"] for f in item["facts"]),item["slug"]
