@@ -5,6 +5,9 @@ create schema if not exists fx_news_private;
 do $$
 declare sid uuid; denied uuid; ecb_id uuid; dt text; item text; payload text; stats jsonb; rejected boolean;
 begin
+ if not fx_news_private.pause_access_denied(403,2,array[403,403]) or not fx_news_private.pause_access_denied(401,5,array[401,401]) then raise exception 'Repeated access denial did not pause source';end if;
+ if fx_news_private.pause_access_denied(403,1,array[403,403]) or fx_news_private.pause_access_denied(403,2,array[403,500]) or fx_news_private.pause_access_denied(429,9,array[429,429]) or fx_news_private.pause_access_denied(500,9,array[500,500]) or fx_news_private.pause_access_denied(403,9,array[403]) or fx_news_private.pause_access_denied(null,9,array[403,403]) then raise exception 'Transient or incomplete failure history incorrectly paused source';end if;
+ if has_function_privilege('anon','fx_news_private.pause_access_denied(integer,integer,integer[])','EXECUTE') or has_function_privilege('authenticated','fx_news_private.pause_access_denied(integer,integer,integer[])','EXECUTE') then raise exception 'Private access policy execution exposed';end if;
  insert into public.news_sources(name,feed_url,source_type,news_type,enabled,collection_permitted,trusted,auto_publish)
  values('Isolated official RSS fixture','https://www.federalreserve.gov/feeds/press_monetary.xml','central_bank','trading',true,true,true,true) returning id into sid;
  insert into public.news_sources(name,feed_url,source_type,news_type,enabled,collection_permitted)
