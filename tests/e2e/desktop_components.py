@@ -277,6 +277,32 @@ with sync_playwright() as p:
         member_header.get_by_role("button",name="Search",exact=True).click()
         expect(m).to_have_url(BASE+"/search?q=gold")
         passed("public account keyboard focus, notification, member saved-content and global search navigation")
+        # Premium V4 public navigation remains available at narrow widths.
+        probe=guest.new_page()
+        try:
+            probe.set_viewport_size({"width":390,"height":844})
+            probe.goto(BASE+"/market-quotes")
+            assets=probe.get_by_role("navigation",name="Asset classes")
+            expect(assets).to_be_visible()
+            expect(assets.get_by_role("link")).to_have_count(6)
+            expect(assets.get_by_role("link",name="Forex",exact=True)).to_have_attribute("aria-current","page")
+            for item in probe.get_by_role("navigation",name="Market page sections").get_by_role("link").all():
+                dest=item.get_attribute("href")
+                if dest and dest.startswith("#"):
+                    expect(probe.locator(dest)).to_have_count(1)
+            probe.goto(BASE+"/economic-calendar")
+            expect(probe.locator(".fx-v4-calendar-field")).to_have_count(4)
+            expect(probe.get_by_role("navigation",name="Calendar date controls").get_by_role("link",name="Next week")).to_be_visible()
+            probe.goto(BASE+"/trading-calculators")
+            expect(probe.locator(".fx-v4-tools .fx-v2-tools-grid")).to_be_visible()
+            probe.goto(BASE+"/ib-directory")
+            expect(probe.get_by_role("navigation",name="IB network")).to_be_visible()
+            probe.goto(BASE+"/news")
+            expect(probe.get_by_role("navigation",name="News categories")).to_be_visible()
+            expect(probe.get_by_role("navigation",name="News markets")).to_be_visible()
+        finally:
+            probe.close()
+        passed("Premium V4 mobile market tabs, calendar controls, tools, IB navigation and news categories")
         # Desktop forms, data states, native confirmation and table controls.
         g.goto(BASE+"/trading-calculators")
         shortcuts=g.locator(".fx-v2-tools-grid a")

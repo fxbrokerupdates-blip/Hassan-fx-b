@@ -56,7 +56,7 @@ export async function NewsCenter({ basePath, sp, base, filters, showFeatured = t
   }
 
   return (
-    <div className="container-site py-8 fx-newsroom">
+    <div className="container-site py-8 fx-newsroom fx-v4-newsroom">
       <TrackOnMount event="news_list_view" metadata={{ list: basePath }} />
       <Suspense fallback={<div className="skeleton h-32" />}>
         <NewsFilters {...filters} />
@@ -68,7 +68,7 @@ export async function NewsCenter({ basePath, sp, base, filters, showFeatured = t
         <span><strong className="fx-news-count">{result.total.toLocaleString()}</strong> {result.total === 1 ? "article" : "articles"} · latest first</span>
       </div>
       {allItems.length === 0 && !feature && !result.error ? (
-        <div className="mt-6 rounded-xl border border-dashed border-white/15 p-12 text-center text-white/70">
+        <div className="fx-v4-news-empty">
           No articles match these filters yet.
         </div>
       ) : (
