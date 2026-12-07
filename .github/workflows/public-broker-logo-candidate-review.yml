@@ -1,0 +1,20 @@
+name: Public broker logo candidate review
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/review_public_broker_logos.py', 'research/live-broker-logo-review-inventory-2026-12-07.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m py_compile scripts/review_public_broker_logos.py && python -u scripts/review_public_broker_logos.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: broker-logo-candidates-review-only
+          path: logo-review-output/
+          retention-days: 7
