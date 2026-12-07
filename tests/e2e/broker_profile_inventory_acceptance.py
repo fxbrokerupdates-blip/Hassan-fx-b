@@ -182,6 +182,38 @@ sql("""do $test$ begin begin
 exception when unique_violation then null; end; end $test$;""")
 print("PASS four reviewed DFSA authorisations, normalized duplicate rejection, exact row replay and Squared Financial restriction preservation")
 
+# Replay the two newest versioned research batches against the isolated database.
+# Require exact evidence readback, preserve whole-profile approvals, and check replay.
+root=Path(__file__).parents[2]
+batch=root/"research/broker-data-finalization-batch-01-2026-12-07.sql"
+incoming=json.loads(batch.read_text().split("DECLARE incoming jsonb := '",1)[1].split("'::jsonb;",1)[0].replace("''","'"))
+wave=root/"research/broker-remaining-groups-wave-05-2026-12-05.sql"
+wave_incoming=json.loads(wave.read_text().split("jsonb_each('",1)[1].split("'::jsonb) LOOP",1)[0].replace("''","'"))
+assert len(incoming)==11 and len({x["slug"] for x in incoming})==10
+assert len(wave_incoming)==5
+def snapshot():
+ return json.loads(sql("select jsonb_object_agg(slug,jsonb_build_object('facts',profile_facts,'approved',last_verified_at))::text from brokers where not is_sample"))
+before=snapshot()
+for file in (wave,batch):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(file)],check=True)
+after=snapshot()
+for file in (wave,batch):
+ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(file)],check=True)
+assert snapshot()==after,"Research replay changed evidence or approvals"
+assert before.keys()==after.keys()
+for slug in before:
+ assert before[slug]["approved"]==after[slug]["approved"],slug
+ assert all(f in after[slug]["facts"] for f in before[slug]["facts"]),slug
+for item in incoming:
+ assert item["fact"] in after[item["slug"]]["facts"],item["slug"]
+for slug,facts in wave_incoming.items():
+ assert all(f in after[slug]["facts"] for f in facts),slug
+# Compare the browser against the exact persisted evidence only after checking
+# the original inventory and the new import independently.
+for row in rows:
+ row["research"]["facts"]=after[row["slug"]]["facts"]
+print("PASS latest research SQL replay, exact evidence readback and no approval promotion")
+
 out=Path(os.environ["FX_DESKTOP_ARTIFACTS"])/"broker-profiles"
 out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
