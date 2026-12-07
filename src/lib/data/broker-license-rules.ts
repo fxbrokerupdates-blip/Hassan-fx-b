@@ -38,6 +38,6 @@ export function recordedLicenseStatus(r: LicenseEvidence, now = Date.now()): str
 export function recordedDisposition(r:LicenseEvidence){
  const labels:Record<string,string>={active:"Recorded active observation",restricted:"Restricted activity recorded",suspended:"Suspension recorded",withdrawn:"Withdrawal recorded",revoked:"Revocation recorded",expired:"Expiry recorded",renunciation_review:"Voluntary renunciation under examination",unverified:"Authorization unverified"};
  const label=r.observed_disposition?labels[r.observed_disposition]:null;
- if(!label||!r.disposition_observed_on||!r.disposition_summary||!isPublicOfferEvidence(r.disposition_source))return null;
+ if(!label||!r.disposition_observed_on||!r.disposition_summary||!isPublicOfferEvidence(r.disposition_source??null))return null;
  return {label,summary:r.disposition_summary,observed:r.disposition_observed_on,effective:r.disposition_effective_on??null,quality:r.disposition_evidence_kind?.startsWith("indexed")?"Indexed official source; current status requires direct recheck":"Official source observation; recheck current status",source:r.disposition_source!};
 }
