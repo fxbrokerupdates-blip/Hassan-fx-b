@@ -1,0 +1,3795 @@
+{
+  "reviewedOn": "2026-12-07",
+  "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.AUD+CAD+CHF+GBP+JPY+NZD+USD.EUR.SP00.A?startPeriod=2026-07-08&endPeriod=2026-12-04&format=csvdata",
+  "sourceRun": 47772926131,
+  "sourceJob": 146473349483,
+  "unit": "currency units per EUR",
+  "sourceRows": [
+    {
+      "currency": "AUD",
+      "period": "2026-07-08",
+      "value": "1.6471"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-09",
+      "value": "1.6478"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-10",
+      "value": "1.6447"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-13",
+      "value": "1.6454"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-14",
+      "value": "1.6428"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-15",
+      "value": "1.6335"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-16",
+      "value": "1.6362"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-17",
+      "value": "1.6394"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-20",
+      "value": "1.6307"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-21",
+      "value": "1.6276"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-22",
+      "value": "1.6312"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-23",
+      "value": "1.6291"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-24",
+      "value": "1.6281"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-27",
+      "value": "1.6271"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-28",
+      "value": "1.6312"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-29",
+      "value": "1.6397"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-30",
+      "value": "1.6439"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-07-31",
+      "value": "1.6365"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-03",
+      "value": "1.6463"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-04",
+      "value": "1.6377"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-05",
+      "value": "1.6385"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-06",
+      "value": "1.639"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-07",
+      "value": "1.6384"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-10",
+      "value": "1.6359"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-11",
+      "value": "1.6336"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-12",
+      "value": "1.6327"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-13",
+      "value": "1.6356"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-14",
+      "value": "1.6333"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-17",
+      "value": "1.6271"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-18",
+      "value": "1.6278"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-19",
+      "value": "1.6401"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-20",
+      "value": "1.6438"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-21",
+      "value": "1.6321"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-24",
+      "value": "1.6287"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-25",
+      "value": "1.6303"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-26",
+      "value": "1.6241"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-27",
+      "value": "1.6196"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-28",
+      "value": "1.6183"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-08-31",
+      "value": "1.6191"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-01",
+      "value": "1.623"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-02",
+      "value": "1.6199"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-03",
+      "value": "1.6147"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-04",
+      "value": "1.6134"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-07",
+      "value": "1.6109"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-08",
+      "value": "1.6098"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-09",
+      "value": "1.6128"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-10",
+      "value": "1.6167"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-11",
+      "value": "1.6161"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-14",
+      "value": "1.6202"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-15",
+      "value": "1.6194"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-16",
+      "value": "1.6176"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-17",
+      "value": "1.6139"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-18",
+      "value": "1.6095"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-21",
+      "value": "1.6098"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-22",
+      "value": "1.6122"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-23",
+      "value": "1.6146"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-24",
+      "value": "1.6177"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-25",
+      "value": "1.622"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-28",
+      "value": "1.6199"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-29",
+      "value": "1.6211"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-09-30",
+      "value": "1.6297"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-01",
+      "value": "1.6255"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-02",
+      "value": "1.6176"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-05",
+      "value": "1.6097"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-06",
+      "value": "1.614"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-07",
+      "value": "1.6079"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-08",
+      "value": "1.611"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-09",
+      "value": "1.6052"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-12",
+      "value": "1.6032"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-13",
+      "value": "1.6033"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-14",
+      "value": "1.5971"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-15",
+      "value": "1.6218"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-16",
+      "value": "1.6171"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-19",
+      "value": "1.6068"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-20",
+      "value": "1.6056"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-21",
+      "value": "1.5971"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-22",
+      "value": "1.598"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-23",
+      "value": "1.5939"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-26",
+      "value": "1.5927"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-27",
+      "value": "1.5856"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-28",
+      "value": "1.583"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-29",
+      "value": "1.5842"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-10-30",
+      "value": "1.5904"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-02",
+      "value": "1.6004"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-03",
+      "value": "1.6007"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-04",
+      "value": "1.6061"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-05",
+      "value": "1.6033"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-06",
+      "value": "1.625"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-09",
+      "value": "1.6236"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-10",
+      "value": "1.6244"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-11",
+      "value": "1.6222"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-12",
+      "value": "1.6246"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-13",
+      "value": "1.6288"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-16",
+      "value": "1.6301"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-17",
+      "value": "1.6316"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-18",
+      "value": "1.6294"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-19",
+      "value": "1.6378"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-20",
+      "value": "1.6487"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-23",
+      "value": "1.6532"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-24",
+      "value": "1.6507"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-25",
+      "value": "1.6644"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-26",
+      "value": "1.654"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-27",
+      "value": "1.6431"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-11-30",
+      "value": "1.6479"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-12-01",
+      "value": "1.6403"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-12-02",
+      "value": "1.6386"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-12-03",
+      "value": "1.6363"
+    },
+    {
+      "currency": "AUD",
+      "period": "2026-12-04",
+      "value": "1.6444"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-08",
+      "value": "1.6176"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-09",
+      "value": "1.6202"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-10",
+      "value": "1.6177"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-13",
+      "value": "1.6148"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-14",
+      "value": "1.6095"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-15",
+      "value": "1.6053"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-16",
+      "value": "1.6082"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-17",
+      "value": "1.6035"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-20",
+      "value": "1.6032"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-21",
+      "value": "1.6069"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-22",
+      "value": "1.6071"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-23",
+      "value": "1.6034"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-24",
+      "value": "1.6026"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-27",
+      "value": "1.6064"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-28",
+      "value": "1.6036"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-29",
+      "value": "1.6051"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-30",
+      "value": "1.6119"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-07-31",
+      "value": "1.6126"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-03",
+      "value": "1.6181"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-04",
+      "value": "1.6191"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-05",
+      "value": "1.623"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-06",
+      "value": "1.6156"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-07",
+      "value": "1.616"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-10",
+      "value": "1.6108"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-11",
+      "value": "1.6084"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-12",
+      "value": "1.6077"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-13",
+      "value": "1.6089"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-14",
+      "value": "1.6049"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-17",
+      "value": "1.6067"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-18",
+      "value": "1.606"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-19",
+      "value": "1.6098"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-20",
+      "value": "1.6085"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-21",
+      "value": "1.6074"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-24",
+      "value": "1.6154"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-25",
+      "value": "1.6163"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-26",
+      "value": "1.6176"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-27",
+      "value": "1.6151"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-28",
+      "value": "1.613"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-08-31",
+      "value": "1.6102"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-01",
+      "value": "1.6096"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-02",
+      "value": "1.6122"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-03",
+      "value": "1.6019"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-04",
+      "value": "1.6038"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-07",
+      "value": "1.6062"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-08",
+      "value": "1.6033"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-09",
+      "value": "1.6043"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-10",
+      "value": "1.6049"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-11",
+      "value": "1.6064"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-14",
+      "value": "1.6041"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-15",
+      "value": "1.6062"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-16",
+      "value": "1.6082"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-17",
+      "value": "1.6068"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-18",
+      "value": "1.6056"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-21",
+      "value": "1.6091"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-22",
+      "value": "1.6099"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-23",
+      "value": "1.6077"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-24",
+      "value": "1.6047"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-25",
+      "value": "1.6127"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-28",
+      "value": "1.6118"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-29",
+      "value": "1.6101"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-09-30",
+      "value": "1.6105"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-01",
+      "value": "1.6095"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-02",
+      "value": "1.5984"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-05",
+      "value": "1.5969"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-06",
+      "value": "1.6058"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-07",
+      "value": "1.5931"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-08",
+      "value": "1.5953"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-09",
+      "value": "1.5942"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-12",
+      "value": "1.5946"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-13",
+      "value": "1.5933"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-14",
+      "value": "1.5918"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-15",
+      "value": "1.5923"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-16",
+      "value": "1.5935"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-19",
+      "value": "1.5798"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-20",
+      "value": "1.5758"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-21",
+      "value": "1.5779"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-22",
+      "value": "1.5725"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-23",
+      "value": "1.5665"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-26",
+      "value": "1.5695"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-27",
+      "value": "1.5636"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-28",
+      "value": "1.5638"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-29",
+      "value": "1.5577"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-10-30",
+      "value": "1.5606"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-02",
+      "value": "1.5673"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-03",
+      "value": "1.5623"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-04",
+      "value": "1.5701"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-05",
+      "value": "1.5675"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-06",
+      "value": "1.5705"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-09",
+      "value": "1.5785"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-10",
+      "value": "1.5852"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-11",
+      "value": "1.5839"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-12",
+      "value": "1.5789"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-13",
+      "value": "1.5758"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-16",
+      "value": "1.5734"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-17",
+      "value": "1.5704"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-18",
+      "value": "1.569"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-19",
+      "value": "1.5719"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-20",
+      "value": "1.5723"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-23",
+      "value": "1.5711"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-24",
+      "value": "1.5707"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-25",
+      "value": "1.5591"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-26",
+      "value": "1.5617"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-27",
+      "value": "1.5608"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-11-30",
+      "value": "1.5554"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-12-01",
+      "value": "1.555"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-12-02",
+      "value": "1.5477"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-12-03",
+      "value": "1.5439"
+    },
+    {
+      "currency": "CAD",
+      "period": "2026-12-04",
+      "value": "1.5412"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-08",
+      "value": "0.9222"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-09",
+      "value": "0.9227"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-10",
+      "value": "0.9223"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-13",
+      "value": "0.9253"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-14",
+      "value": "0.9257"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-15",
+      "value": "0.9256"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-16",
+      "value": "0.925"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-17",
+      "value": "0.9228"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-20",
+      "value": "0.9236"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-21",
+      "value": "0.9259"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-22",
+      "value": "0.9268"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-23",
+      "value": "0.9295"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-24",
+      "value": "0.9302"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-27",
+      "value": "0.9284"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-28",
+      "value": "0.9319"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-29",
+      "value": "0.9332"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-30",
+      "value": "0.9324"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-07-31",
+      "value": "0.9304"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-03",
+      "value": "0.932"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-04",
+      "value": "0.9319"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-05",
+      "value": "0.9345"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-06",
+      "value": "0.9346"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-07",
+      "value": "0.9347"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-10",
+      "value": "0.934"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-11",
+      "value": "0.9351"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-12",
+      "value": "0.9366"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-13",
+      "value": "0.9373"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-14",
+      "value": "0.939"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-17",
+      "value": "0.9389"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-18",
+      "value": "0.9406"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-19",
+      "value": "0.9402"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-20",
+      "value": "0.9333"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-21",
+      "value": "0.9353"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-24",
+      "value": "0.9362"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-25",
+      "value": "0.9361"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-26",
+      "value": "0.938"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-27",
+      "value": "0.9376"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-28",
+      "value": "0.9364"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-08-31",
+      "value": "0.9376"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-01",
+      "value": "0.9394"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-02",
+      "value": "0.9424"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-03",
+      "value": "0.939"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-04",
+      "value": "0.9405"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-07",
+      "value": "0.9405"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-08",
+      "value": "0.9425"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-09",
+      "value": "0.9404"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-10",
+      "value": "0.9432"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-11",
+      "value": "0.9451"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-14",
+      "value": "0.9431"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-15",
+      "value": "0.9441"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-16",
+      "value": "0.9449"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-17",
+      "value": "0.9466"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-18",
+      "value": "0.9462"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-21",
+      "value": "0.9438"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-22",
+      "value": "0.9393"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-23",
+      "value": "0.939"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-24",
+      "value": "0.9409"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-25",
+      "value": "0.9445"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-28",
+      "value": "0.9464"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-29",
+      "value": "0.9461"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-09-30",
+      "value": "0.9478"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-01",
+      "value": "0.9437"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-02",
+      "value": "0.9279"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-05",
+      "value": "0.9311"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-06",
+      "value": "0.9359"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-07",
+      "value": "0.9309"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-08",
+      "value": "0.9326"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-09",
+      "value": "0.9313"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-12",
+      "value": "0.9312"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-13",
+      "value": "0.9312"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-14",
+      "value": "0.933"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-15",
+      "value": "0.9305"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-16",
+      "value": "0.9272"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-19",
+      "value": "0.9261"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-20",
+      "value": "0.9237"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-21",
+      "value": "0.9256"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-22",
+      "value": "0.9211"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-23",
+      "value": "0.9227"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-26",
+      "value": "0.9243"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-27",
+      "value": "0.9239"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-28",
+      "value": "0.9247"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-29",
+      "value": "0.9222"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-10-30",
+      "value": "0.9194"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-02",
+      "value": "0.9193"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-03",
+      "value": "0.9166"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-04",
+      "value": "0.9188"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-05",
+      "value": "0.918"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-06",
+      "value": "0.9143"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-09",
+      "value": "0.9164"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-10",
+      "value": "0.9203"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-11",
+      "value": "0.9234"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-12",
+      "value": "0.9232"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-13",
+      "value": "0.9266"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-16",
+      "value": "0.9244"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-17",
+      "value": "0.9233"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-18",
+      "value": "0.9243"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-19",
+      "value": "0.9262"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-20",
+      "value": "0.9223"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-23",
+      "value": "0.9186"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-24",
+      "value": "0.9183"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-25",
+      "value": "0.9085"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-26",
+      "value": "0.9153"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-27",
+      "value": "0.9157"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-11-30",
+      "value": "0.9153"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-12-01",
+      "value": "0.9193"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-12-02",
+      "value": "0.9223"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-12-03",
+      "value": "0.9187"
+    },
+    {
+      "currency": "CHF",
+      "period": "2026-12-04",
+      "value": "0.9223"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-08",
+      "value": "0.85435"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-09",
+      "value": "0.85363"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-10",
+      "value": "0.85155"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-13",
+      "value": "0.8533"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-14",
+      "value": "0.85215"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-15",
+      "value": "0.85093"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-16",
+      "value": "0.84873"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-17",
+      "value": "0.85098"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-20",
+      "value": "0.84888"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-21",
+      "value": "0.85205"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-22",
+      "value": "0.8534"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-23",
+      "value": "0.85318"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-24",
+      "value": "0.85388"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-27",
+      "value": "0.85524"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-28",
+      "value": "0.8555"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-29",
+      "value": "0.85635"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-30",
+      "value": "0.85715"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-07-31",
+      "value": "0.85573"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-03",
+      "value": "0.85633"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-04",
+      "value": "0.85639"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-05",
+      "value": "0.8572"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-06",
+      "value": "0.85705"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-07",
+      "value": "0.85765"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-10",
+      "value": "0.85565"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-11",
+      "value": "0.85483"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-12",
+      "value": "0.85358"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-13",
+      "value": "0.8549"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-14",
+      "value": "0.8545"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-17",
+      "value": "0.855"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-18",
+      "value": "0.85585"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-19",
+      "value": "0.85608"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-20",
+      "value": "0.85725"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-21",
+      "value": "0.8567"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-24",
+      "value": "0.8555"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-25",
+      "value": "0.8555"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-26",
+      "value": "0.85613"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-27",
+      "value": "0.8574"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-28",
+      "value": "0.8572"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-08-31",
+      "value": "0.85648"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-01",
+      "value": "0.85655"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-02",
+      "value": "0.8587"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-03",
+      "value": "0.86055"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-04",
+      "value": "0.85898"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-07",
+      "value": "0.85894"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-08",
+      "value": "0.8574"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-09",
+      "value": "0.85898"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-10",
+      "value": "0.85915"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-11",
+      "value": "0.85815"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-14",
+      "value": "0.85598"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-15",
+      "value": "0.8558"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-16",
+      "value": "0.8574"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-17",
+      "value": "0.8583"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-18",
+      "value": "0.8588"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-21",
+      "value": "0.8578"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-22",
+      "value": "0.8578"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-23",
+      "value": "0.8595"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-24",
+      "value": "0.85986"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-25",
+      "value": "0.86045"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-28",
+      "value": "0.85785"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-29",
+      "value": "0.85718"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-09-30",
+      "value": "0.85463"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-01",
+      "value": "0.85373"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-02",
+      "value": "0.85033"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-05",
+      "value": "0.8472"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-06",
+      "value": "0.8488"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-07",
+      "value": "0.84645"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-08",
+      "value": "0.84698"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-09",
+      "value": "0.84763"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-12",
+      "value": "0.84478"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-13",
+      "value": "0.8446"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-14",
+      "value": "0.84385"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-15",
+      "value": "0.8461"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-16",
+      "value": "0.84385"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-19",
+      "value": "0.84205"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-20",
+      "value": "0.84028"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-21",
+      "value": "0.83825"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-22",
+      "value": "0.8377"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-23",
+      "value": "0.83728"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-26",
+      "value": "0.8382"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-27",
+      "value": "0.83658"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-28",
+      "value": "0.83785"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-29",
+      "value": "0.83578"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-10-30",
+      "value": "0.8338"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-02",
+      "value": "0.8358"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-03",
+      "value": "0.83358"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-04",
+      "value": "0.8346"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-05",
+      "value": "0.83393"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-06",
+      "value": "0.83415"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-09",
+      "value": "0.8343"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-10",
+      "value": "0.83545"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-11",
+      "value": "0.83618"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-12",
+      "value": "0.83595"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-13",
+      "value": "0.83559"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-16",
+      "value": "0.8345"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-17",
+      "value": "0.83305"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-18",
+      "value": "0.8329"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-19",
+      "value": "0.83581"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-20",
+      "value": "0.83735"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-23",
+      "value": "0.83673"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-24",
+      "value": "0.837"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-25",
+      "value": "0.8373"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-26",
+      "value": "0.83755"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-27",
+      "value": "0.83504"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-11-30",
+      "value": "0.8349"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-12-01",
+      "value": "0.83543"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-12-02",
+      "value": "0.83385"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-12-03",
+      "value": "0.834"
+    },
+    {
+      "currency": "GBP",
+      "period": "2026-12-04",
+      "value": "0.83413"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-08",
+      "value": "185.3"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-09",
+      "value": "185.72"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-10",
+      "value": "185.02"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-13",
+      "value": "185.23"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-14",
+      "value": "185.01"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-15",
+      "value": "185.22"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-16",
+      "value": "185.99"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-17",
+      "value": "185.65"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-20",
+      "value": "185.54"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-21",
+      "value": "185.82"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-22",
+      "value": "186.03"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-23",
+      "value": "186.23"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-24",
+      "value": "186.38"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-27",
+      "value": "186.37"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-28",
+      "value": "186.32"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-29",
+      "value": "186.27"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-30",
+      "value": "186.99"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-07-31",
+      "value": "184.03"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-03",
+      "value": "180.73"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-04",
+      "value": "181.26"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-05",
+      "value": "182.08"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-06",
+      "value": "182.17"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-07",
+      "value": "182.64"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-10",
+      "value": "183.31"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-11",
+      "value": "183.72"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-12",
+      "value": "183.67"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-13",
+      "value": "183.77"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-14",
+      "value": "183.93"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-17",
+      "value": "184.59"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-18",
+      "value": "184.87"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-19",
+      "value": "184.62"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-20",
+      "value": "185.45"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-21",
+      "value": "185.66"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-24",
+      "value": "185.6"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-25",
+      "value": "185.7"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-26",
+      "value": "185.62"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-27",
+      "value": "185.61"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-28",
+      "value": "185.92"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-08-31",
+      "value": "185.22"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-01",
+      "value": "185.63"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-02",
+      "value": "184.78"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-03",
+      "value": "181.21"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-04",
+      "value": "181.59"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-07",
+      "value": "179.85"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-08",
+      "value": "179.2"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-09",
+      "value": "178.59"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-10",
+      "value": "179.09"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-11",
+      "value": "178.56"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-14",
+      "value": "178.52"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-15",
+      "value": "178.86"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-16",
+      "value": "178.88"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-17",
+      "value": "178.75"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-18",
+      "value": "180.94"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-21",
+      "value": "180.7"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-22",
+      "value": "180.17"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-23",
+      "value": "180.2"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-24",
+      "value": "180.57"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-25",
+      "value": "179.7"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-28",
+      "value": "178.5"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-29",
+      "value": "178.41"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-09-30",
+      "value": "178.27"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-01",
+      "value": "178.49"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-02",
+      "value": "176.99"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-05",
+      "value": "177.28"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-06",
+      "value": "178.15"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-07",
+      "value": "176.85"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-08",
+      "value": "177.05"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-09",
+      "value": "177.34"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-12",
+      "value": "177.33"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-13",
+      "value": "176.91"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-14",
+      "value": "177.39"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-15",
+      "value": "177.06"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-16",
+      "value": "177.82"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-19",
+      "value": "177.63"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-20",
+      "value": "177.34"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-21",
+      "value": "177.36"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-22",
+      "value": "175.97"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-23",
+      "value": "175.51"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-26",
+      "value": "176.15"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-27",
+      "value": "175.97"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-28",
+      "value": "175.86"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-29",
+      "value": "175.92"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-10-30",
+      "value": "175.68"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-02",
+      "value": "177.1"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-03",
+      "value": "176.95"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-04",
+      "value": "178.3"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-05",
+      "value": "177.85"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-06",
+      "value": "176.77"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-09",
+      "value": "176.79"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-10",
+      "value": "177.38"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-11",
+      "value": "177.18"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-12",
+      "value": "176.96"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-13",
+      "value": "176.83"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-16",
+      "value": "175.78"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-17",
+      "value": "175.05"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-18",
+      "value": "174.85"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-19",
+      "value": "175.84"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-20",
+      "value": "174.35"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-23",
+      "value": "174.01"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-24",
+      "value": "174.39"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-25",
+      "value": "174.22"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-26",
+      "value": "174.79"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-27",
+      "value": "174.81"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-11-30",
+      "value": "173.91"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-12-01",
+      "value": "174.37"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-12-02",
+      "value": "175.17"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-12-03",
+      "value": "173.61"
+    },
+    {
+      "currency": "JPY",
+      "period": "2026-12-04",
+      "value": "173.95"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-08",
+      "value": "2.0019"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-09",
+      "value": "1.9916"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-10",
+      "value": "1.9808"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-13",
+      "value": "1.977"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-14",
+      "value": "1.9662"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-15",
+      "value": "1.9608"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-16",
+      "value": "1.9583"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-17",
+      "value": "1.9609"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-20",
+      "value": "1.952"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-21",
+      "value": "1.9533"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-22",
+      "value": "1.9608"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-23",
+      "value": "1.9689"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-24",
+      "value": "1.9656"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-27",
+      "value": "1.9663"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-28",
+      "value": "1.9693"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-29",
+      "value": "1.9709"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-30",
+      "value": "1.9646"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-07-31",
+      "value": "1.9589"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-03",
+      "value": "1.9636"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-04",
+      "value": "1.9568"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-05",
+      "value": "1.968"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-06",
+      "value": "1.9619"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-07",
+      "value": "1.9646"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-10",
+      "value": "1.9613"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-11",
+      "value": "1.9626"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-12",
+      "value": "1.9675"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-13",
+      "value": "1.9735"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-14",
+      "value": "1.9642"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-17",
+      "value": "1.9593"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-18",
+      "value": "1.9672"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-19",
+      "value": "1.9738"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-20",
+      "value": "1.9657"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-21",
+      "value": "1.9541"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-24",
+      "value": "1.9567"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-25",
+      "value": "1.9547"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-26",
+      "value": "1.9582"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-27",
+      "value": "1.9566"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-28",
+      "value": "1.9585"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-08-31",
+      "value": "1.9599"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-01",
+      "value": "1.9674"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-02",
+      "value": "1.9868"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-03",
+      "value": "1.978"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-04",
+      "value": "1.9755"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-07",
+      "value": "1.978"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-08",
+      "value": "1.9877"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-09",
+      "value": "1.9903"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-10",
+      "value": "1.994"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-11",
+      "value": "1.9914"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-14",
+      "value": "2.0012"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-15",
+      "value": "2.0042"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-16",
+      "value": "2.0021"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-17",
+      "value": "1.9993"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-18",
+      "value": "2.0068"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-21",
+      "value": "2.0035"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-22",
+      "value": "2.0003"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-23",
+      "value": "2.0049"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-24",
+      "value": "2.0049"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-25",
+      "value": "2.0108"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-28",
+      "value": "2.0071"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-29",
+      "value": "2.0076"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-09-30",
+      "value": "2.0115"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-01",
+      "value": "2.0121"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-02",
+      "value": "2.0002"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-05",
+      "value": "2.0038"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-06",
+      "value": "2.0061"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-07",
+      "value": "1.9977"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-08",
+      "value": "2.0014"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-09",
+      "value": "1.9961"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-12",
+      "value": "1.9968"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-13",
+      "value": "1.9931"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-14",
+      "value": "1.9941"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-15",
+      "value": "2.0012"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-16",
+      "value": "1.9868"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-19",
+      "value": "1.9792"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-20",
+      "value": "1.9748"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-21",
+      "value": "1.9735"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-22",
+      "value": "1.9724"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-23",
+      "value": "1.9682"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-26",
+      "value": "1.9695"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-27",
+      "value": "1.9552"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-28",
+      "value": "1.9833"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-29",
+      "value": "1.9817"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-10-30",
+      "value": "1.9823"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-02",
+      "value": "1.9934"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-03",
+      "value": "1.9876"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-04",
+      "value": "1.9988"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-05",
+      "value": "1.9966"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-06",
+      "value": "2.0141"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-09",
+      "value": "1.9941"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-10",
+      "value": "1.9925"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-11",
+      "value": "1.9928"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-12",
+      "value": "1.9942"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-13",
+      "value": "1.9978"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-16",
+      "value": "1.9971"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-17",
+      "value": "1.9985"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-18",
+      "value": "1.9951"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-19",
+      "value": "1.989"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-20",
+      "value": "1.9968"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-23",
+      "value": "2.0079"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-24",
+      "value": "2.0038"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-25",
+      "value": "2.0046"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-26",
+      "value": "2.0033"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-27",
+      "value": "1.999"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-11-30",
+      "value": "2.007"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-12-01",
+      "value": "2.0037"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-12-02",
+      "value": "2.0022"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-12-03",
+      "value": "2.0041"
+    },
+    {
+      "currency": "NZD",
+      "period": "2026-12-04",
+      "value": "2.0117"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-08",
+      "value": "1.1404"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-09",
+      "value": "1.1435"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-10",
+      "value": "1.143"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-13",
+      "value": "1.1424"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-14",
+      "value": "1.1405"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-15",
+      "value": "1.1406"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-16",
+      "value": "1.1467"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-17",
+      "value": "1.1435"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-20",
+      "value": "1.1426"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-21",
+      "value": "1.1418"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-22",
+      "value": "1.1408"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-23",
+      "value": "1.1392"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-24",
+      "value": "1.1377"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-27",
+      "value": "1.1389"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-28",
+      "value": "1.1367"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-29",
+      "value": "1.138"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-30",
+      "value": "1.1476"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-07-31",
+      "value": "1.1485"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-03",
+      "value": "1.1535"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-04",
+      "value": "1.1515"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-05",
+      "value": "1.1554"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-06",
+      "value": "1.1542"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-07",
+      "value": "1.1535"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-10",
+      "value": "1.1555"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-11",
+      "value": "1.154"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-12",
+      "value": "1.1545"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-13",
+      "value": "1.1534"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-14",
+      "value": "1.1567"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-17",
+      "value": "1.1593"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-18",
+      "value": "1.1576"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-19",
+      "value": "1.1605"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-20",
+      "value": "1.1681"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-21",
+      "value": "1.1699"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-24",
+      "value": "1.1664"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-25",
+      "value": "1.1662"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-26",
+      "value": "1.1669"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-27",
+      "value": "1.1645"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-28",
+      "value": "1.1643"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-08-31",
+      "value": "1.1596"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-01",
+      "value": "1.159"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-02",
+      "value": "1.1578"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-03",
+      "value": "1.1615"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-04",
+      "value": "1.1622"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-07",
+      "value": "1.1622"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-08",
+      "value": "1.1614"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-09",
+      "value": "1.1652"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-10",
+      "value": "1.1616"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-11",
+      "value": "1.1592"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-14",
+      "value": "1.1551"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-15",
+      "value": "1.1539"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-16",
+      "value": "1.1537"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-17",
+      "value": "1.1481"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-18",
+      "value": "1.146"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-21",
+      "value": "1.149"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-22",
+      "value": "1.1463"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-23",
+      "value": "1.1411"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-24",
+      "value": "1.1367"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-25",
+      "value": "1.1403"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-28",
+      "value": "1.1378"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-29",
+      "value": "1.1355"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-09-30",
+      "value": "1.1355"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-01",
+      "value": "1.1298"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-02",
+      "value": "1.1225"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-05",
+      "value": "1.1204"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-06",
+      "value": "1.1269"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-07",
+      "value": "1.1177"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-08",
+      "value": "1.1186"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-09",
+      "value": "1.1206"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-12",
+      "value": "1.1181"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-13",
+      "value": "1.1188"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-14",
+      "value": "1.1195"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-15",
+      "value": "1.1208"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-16",
+      "value": "1.1253"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-19",
+      "value": "1.1225"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-20",
+      "value": "1.1215"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-21",
+      "value": "1.1234"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-22",
+      "value": "1.1205"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-23",
+      "value": "1.1193"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-26",
+      "value": "1.1188"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-27",
+      "value": "1.115"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-28",
+      "value": "1.1133"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-29",
+      "value": "1.113"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-10-30",
+      "value": "1.1172"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-02",
+      "value": "1.1216"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-03",
+      "value": "1.1179"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-04",
+      "value": "1.1267"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-05",
+      "value": "1.1224"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-06",
+      "value": "1.1165"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-09",
+      "value": "1.1193"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-10",
+      "value": "1.1214"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-11",
+      "value": "1.1127"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-12",
+      "value": "1.1081"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-13",
+      "value": "1.1052"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-16",
+      "value": "1.1014"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-17",
+      "value": "1.0989"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-18",
+      "value": "1.0968"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-19",
+      "value": "1.0992"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-20",
+      "value": "1.099"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-23",
+      "value": "1.0939"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-24",
+      "value": "1.0963"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-25",
+      "value": "1.0935"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-26",
+      "value": "1.0975"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-27",
+      "value": "1.0957"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-11-30",
+      "value": "1.0894"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-12-01",
+      "value": "1.0907"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-12-02",
+      "value": "1.0856"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-12-03",
+      "value": "1.0827"
+    },
+    {
+      "currency": "USD",
+      "period": "2026-12-04",
+      "value": "1.0801"
+    }
+  ],
+  "productionReadOnlyComparison": {
+    "checked": 756,
+    "matched": 756,
+    "missing": 0,
+    "discrepancies": []
+  }
+}
