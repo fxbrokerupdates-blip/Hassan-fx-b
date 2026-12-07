@@ -152,6 +152,7 @@ $P -d app -f "$ROOT/supabase/ib-forwarding-security-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/editorial-attestation-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/economic-calendar-collection-candidate.sql" >/dev/null
 $P -d app -f "$ROOT/supabase/regulatory-withdrawal-status-candidate.sql" >/dev/null
+$P -d app -f "$ROOT/supabase/economic-calendar-bea-candidate.sql" >/dev/null
 # END REVIEWABLE UPGRADE CHAIN
 $P -d app -f "$ROOT/tests/db/web_push_boundary.sql"
 $P -d app -f "$ROOT/tests/db/notification_email_boundary.sql"

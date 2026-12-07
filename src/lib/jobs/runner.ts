@@ -7,13 +7,14 @@ import {dispatchEconomicReminders} from "@/lib/jobs/economic-reminders";
 import {dispatchBrokerNewsAlerts} from "@/lib/jobs/broker-news-alerts";
 import {dispatchWebPush} from "@/lib/jobs/web-push";
 import {dispatchNotificationEmail} from "@/lib/jobs/notification-email";
-import {refreshBlsCalendar} from "@/lib/jobs/economic-calendar-refresh";
+import {refreshBlsCalendar,refreshOfficialCalendar} from "@/lib/jobs/economic-calendar-refresh";
 import {dispatchIbForward} from "@/lib/jobs/ib-forwarding";
 
 type Handler = (trigger: "schedule" | "manual") => Promise<Record<string, unknown>>;
 
 const handlers: Record<string, Handler> = {
   async economic_calendar_refresh(){return refreshBlsCalendar(createSupabaseAdmin()!);},
+  async economic_calendar_bea_refresh(){return refreshOfficialCalendar(createSupabaseAdmin()!,"BEA");},
   async news_refresh(trigger) {
     const db = createSupabaseAdmin()!;
     const settings = await loadPipelineSettings(db);

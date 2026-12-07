@@ -1,5 +1,7 @@
 import type {EconomicEvent} from "./economic-events";
 export const BLS_FEED="https://www.bls.gov/schedule/news_release/bls.ics";
+export const BEA_FEED="https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics";
+export type CalendarProvider="BLS"|"BEA";
 export type CollectedEvent=EconomicEvent&{uid:string;sequence:number;cancelled:boolean;reference:string};
 const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function time(raw:string,zone:string):{date:string;utc:string|null}{
@@ -28,7 +30,19 @@ function title(s:string){
  }
  return null;
 }
-export function parseBlsCalendar(raw:string):CollectedEvent[]{
+function beaTitle(s:string):{name:string;impact:"High"|"Medium";reference:string}|null{
+ const monthly=/^(U\.S\. International Trade in Goods and Services|Personal Income and Outlays), ([A-Za-z]+) (\d{4})$/i.exec(s);
+ if(monthly){const month=months.find(x=>x.toLowerCase()===monthly[2].toLowerCase());if(!month)return null;const trade=monthly[1].startsWith("U.S.");return {name:(trade?"International trade":"Personal income and outlays")+" — "+month,impact:trade?"Medium":"High",reference:monthly[3]+"-"+String(months.indexOf(month)+1).padStart(2,"0")};}
+ const q=/\b([1-4])(?:st|nd|rd|th) Quarter(?: and Year)? (\d{4})\b/i.exec(s);
+ if(!q)return null;
+ const reference=q[2]+"-Q"+q[1];
+ if(/^U\.S\. International Transactions and Investment Position,/i.test(s))return {name:"International transactions and investment position — Q"+q[1],impact:"Medium",reference};
+ if(!/^(GDP \(|Gross Domestic Product,)/i.test(s))return null;
+ const estimate=/\((Advance|Second|Third) Estimate\)/i.exec(s);
+ if(!estimate)return null;
+ return {name:"GDP — Q"+q[1]+" "+estimate[1].toLowerCase()+" estimate",impact:"High",reference};
+}
+function parseOfficialCalendar(raw:string,provider:CalendarProvider):CollectedEvent[]{
  if(raw.length>2_000_000||!/^BEGIN:VCALENDAR\s/im.test(raw)||!/^END:VCALENDAR\s*$/im.test(raw))throw Error("Invalid calendar envelope");
  const lines=raw.replace(/\r?\n[ \t]/g,"").split(/\r?\n/),out:CollectedEvent[]=[],seen=new Set<string>(),keys=new Set<string>();
  let block:Map<string,{params:string;value:string}>|null=null;
@@ -36,14 +50,15 @@ export function parseBlsCalendar(raw:string):CollectedEvent[]{
   if(line==="BEGIN:VEVENT"){if(block)throw Error("Nested event");block=new Map();continue;}
   if(line==="END:VEVENT"){
    if(!block)throw Error("Invalid event");
-   const summary=block.get("SUMMARY")?.value.replace(/\\([,;\\])/g,"$1").trim()??"",info=title(summary);
+   const summary=block.get("SUMMARY")?.value.replace(/\\([,;\\])/g,"$1").trim()??"",info=provider==="BLS"?title(summary):beaTitle(summary);
    if(info){
     const uid=block.get("UID")?.value,dt=block.get("DTSTART"),seq=block.get("SEQUENCE")?.value??"0",status=block.get("STATUS")?.value??"CONFIRMED";
     if(!uid||uid.length>300||!dt||! /^\d{1,9}$/.test(seq)||!["CONFIRMED","TENTATIVE","CANCELLED"].includes(status)||block.has("RRULE")||block.has("RECURRENCE-ID"))throw Error("Unsupported event identity");
+    if(provider==="BEA"&&!dt.value.endsWith("Z"))throw Error("BEA release time must be explicit UTC");
     const when=time(dt.value,/\bTZID=([^;]+)/.exec(dt.params)?.[1]??"");
     const key=info.name+"|"+info.reference;
     if(seen.has(uid)||keys.has(key))throw Error("Duplicate calendar identity");
-    seen.add(uid);keys.add(key);out.push({...info,...when,uid,sequence:Number(seq),cancelled:status==="CANCELLED",currency:"USD",provider:"BLS",url:BLS_FEED});
+    seen.add(uid);keys.add(key);out.push({...info,...when,uid:provider==="BEA"?"bea:"+uid:uid,sequence:Number(seq),cancelled:status==="CANCELLED",currency:"USD",provider,url:provider==="BEA"?BEA_FEED:BLS_FEED});
    }
    block=null;continue;
   }
@@ -52,6 +67,8 @@ export function parseBlsCalendar(raw:string):CollectedEvent[]{
  if(block||!out.length||out.length>500)throw Error("No supported official events");
  return out;
 }
+export function parseBlsCalendar(raw:string){return parseOfficialCalendar(raw,"BLS");}
+export function parseBeaCalendar(raw:string){return parseOfficialCalendar(raw,"BEA");}
 export function mergeCollectedEvents(curated:EconomicEvent[],collected:CollectedEvent[]):EconomicEvent[]{
  const remaining=curated.filter(e=>!collected.some(c=>e.provider===c.provider&&e.name===c.name&&Math.abs(Date.parse(e.date)-Date.parse(c.date))<100*86400000));
  return [...remaining,...collected];

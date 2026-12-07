@@ -2,7 +2,7 @@ name: Dedicated editorial and calendar acceptance
 on:
   push:
     branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
-    paths: ['src/lib/news/editorial-review.ts','src/lib/news/ingest.ts','supabase/editorial-attestation-candidate.sql','src/app/admin/r/**','tests/unit/editorial-review.test.ts','tests/unit/economic-events.test.ts','tests/e2e/editorial_calendar_acceptance.py','src/lib/data/economic-events.ts','src/lib/data/bls-calendar.ts','src/lib/jobs/economic-calendar-refresh.ts','supabase/economic-calendar-collection-candidate.sql','tests/db/economic_calendar_collection.sql','tests/unit/bls-calendar.test.ts','src/app/(public)/economic-calendar/**','.github/workflows/editorial-calendar-acceptance.yml']
+    paths: ['src/lib/news/editorial-review.ts','src/lib/news/ingest.ts','supabase/editorial-attestation-candidate.sql','src/app/admin/r/**','tests/unit/editorial-review.test.ts','tests/unit/economic-events.test.ts','tests/e2e/editorial_calendar_acceptance.py','src/lib/data/economic-events.ts','src/lib/data/bls-calendar.ts','src/lib/jobs/economic-calendar-refresh.ts','supabase/economic-calendar-collection-candidate.sql','tests/db/economic_calendar_collection.sql','tests/unit/bls-calendar.test.ts','tests/unit/bea-calendar.test.ts','tests/db/bea_calendar_collection.sql','tests/fixtures/bea-schedule-excerpt-2026-12.ics','supabase/economic-calendar-bea-candidate.sql','src/lib/data/economic-calendar-store.ts','src/app/(public)/economic-calendar/**','.github/workflows/editorial-calendar-acceptance.yml']
 permissions:
   contents: read
 jobs:
@@ -39,7 +39,7 @@ jobs:
         run: |
           npm run lint
           npm run typecheck
-          npx vitest run tests/unit/editorial-review.test.ts tests/unit/economic-events.test.ts tests/unit/bls-calendar.test.ts
+          npx vitest run tests/unit/editorial-review.test.ts tests/unit/economic-events.test.ts tests/unit/bls-calendar.test.ts tests/unit/bea-calendar.test.ts
           bash tests/e2e/local-stack/start.sh
           source .stack/app.env
           mv pages "$RUNNER_TEMP/fx-static-pages"
@@ -54,5 +54,6 @@ jobs:
         run: |
           source .stack/app.env
           psql -X -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f tests/db/economic_calendar_collection.sql
+          psql -X -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f tests/db/bea_calendar_collection.sql
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
           "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/editorial_calendar_acceptance.py
