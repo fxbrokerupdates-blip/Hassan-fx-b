@@ -26,6 +26,16 @@ for item in select * from xmltable('/*[local-name()="rss"]/*[local-name()="chann
 end loop;
 return jsonb_build_object('fetched',seen,'inserted',ins,'duplicates',dup);
 end;$function$;
+-- A source is paused only on the third consecutive matching access denial.
+-- Re-enable only after an administrator has established permitted collection access.
+CREATE OR REPLACE FUNCTION fx_news_private.pause_access_denied(p_http integer,p_consecutive integer,p_previous integer[])
+ RETURNS boolean
+ LANGUAGE sql IMMUTABLE
+ SET search_path TO 'pg_catalog'
+AS $function$
+ SELECT coalesce(p_http IN (401,403) AND p_consecutive>=2 AND cardinality(p_previous)=2
+   AND p_previous[1]=p_http AND p_previous[2]=p_http,false);
+$function$;
 CREATE OR REPLACE FUNCTION fx_news_private.refresh()
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -47,7 +57,10 @@ for r in select q.*,n.status_code,n.timed_out,n.error_msg,n.content from fx_news
  finished:=finished+1;inserted:=inserted+(stats->>'inserted')::int;
  else
  update public.news_source_runs set status='failed',finished_at=now(),error=failure where id=r.run_id;
- update public.news_sources set last_failure_at=now(),error_count=error_count+1,consecutive_failures=consecutive_failures+1,last_error=failure,locked_until=null,next_run_at=now()+make_interval(mins=>least(240,15*(consecutive_failures+1))) where id=r.source_id;
+ update public.news_sources ns set last_failure_at=now(),error_count=error_count+1,consecutive_failures=consecutive_failures+1,last_error=failure,locked_until=null,
+ enabled=case when fx_news_private.pause_access_denied(r.status_code,ns.consecutive_failures,
+  array(select e.http_status::integer from public.news_source_errors e where e.source_id=r.source_id order by e.occurred_at desc,e.id desc limit 2)) then false else ns.enabled end,
+ next_run_at=now()+make_interval(mins=>least(240,15*(consecutive_failures+1))) where ns.id=r.source_id;
  insert into public.news_source_errors(source_id,run_id,http_status,message) values(r.source_id,r.run_id,r.status_code,failure);
  failed:=failed+1;
  end if;
@@ -64,3 +77,4 @@ return jsonb_build_object('queued',queued,'finished',finished,'failed',failed,'i
 end;$function$;
 revoke all on function fx_news_private.ingest_rss(uuid,text) from public,anon,authenticated;
 revoke all on function fx_news_private.refresh() from public,anon,authenticated;
+revoke all on function fx_news_private.pause_access_denied(integer,integer,integer[]) from public,anon,authenticated;
