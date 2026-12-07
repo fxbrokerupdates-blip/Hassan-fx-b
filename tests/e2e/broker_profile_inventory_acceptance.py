@@ -191,13 +191,18 @@ wave=root/"research/broker-remaining-groups-wave-05-2026-12-05.sql"
 wave_incoming=json.loads(wave.read_text().split("jsonb_each('",1)[1].split("'::jsonb) LOOP",1)[0].replace("''","'"))
 assert len(incoming)==11 and len({x["slug"] for x in incoming})==10
 assert len(wave_incoming)==5
+scoped_deposits=root/"research/broker-scoped-deposits-2026-12-07.sql"
+deposit_incoming=json.loads(scoped_deposits.read_text().split("DECLARE incoming jsonb := '",1)[1].split("'::jsonb;",1)[0].replace("''","'"))
+assert len(deposit_incoming)==9 and len({x["slug"] for x in deposit_incoming})==4
 def snapshot():
- return json.loads(sql("select jsonb_object_agg(slug,jsonb_build_object('facts',profile_facts,'approved',last_verified_at))::text from brokers where not is_sample"))
+ return json.loads(sql("select jsonb_object_agg(slug,jsonb_build_object('facts',profile_facts,'approved',last_verified_at,'deposit',min_deposit))::text from brokers where not is_sample"))
 before=snapshot()
-for file in (wave,batch):
+for row in rows:
+ assert before[row["slug"]]["facts"]==row["research"]["facts"],("Original inventory mismatch",row["slug"])
+for file in (wave,batch,scoped_deposits):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(file)],check=True)
 after=snapshot()
-for file in (wave,batch):
+for file in (wave,batch,scoped_deposits):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(file)],check=True)
 assert snapshot()==after,"Research replay changed evidence or approvals"
 assert before.keys()==after.keys()
@@ -208,6 +213,11 @@ for item in incoming:
  assert item["fact"] in after[item["slug"]]["facts"],item["slug"]
 for slug,facts in wave_incoming.items():
  assert all(f in after[slug]["facts"] for f in facts),slug
+for item in deposit_incoming:
+ assert item["fact"] in after[item["slug"]]["facts"],item["slug"]
+ assert after[item["slug"]]["deposit"]==item["deposit"],item["slug"]
+for slug in before:
+ if slug not in {x["slug"] for x in deposit_incoming}: assert before[slug]["deposit"]==after[slug]["deposit"],slug
 # Compare the browser against the exact persisted evidence only after checking
 # the original inventory and the new import independently.
 for row in rows:
@@ -223,6 +233,8 @@ with sync_playwright() as p:
   response=page.goto("http://localhost:3100/brokers/"+r["slug"],wait_until="domcontentloaded")
   assert response and response.status==200,r["slug"]
   expect(page.locator("#broker-profile-facts")).to_be_visible()
+  if r["slug"] in {x["slug"] for x in deposit_incoming}:
+   expect(page.locator("#broker-details").get_by_text(after[r["slug"]]["deposit"],exact=True)).to_be_visible()
   coverage=page.locator("#broker-field-coverage")
   expect(coverage).to_be_visible()
   coverage.locator("summary").click()
