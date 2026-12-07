@@ -6,6 +6,7 @@ import { isProviderConfigured } from "@/lib/ai/providers";
 import { emailConfigured } from "@/lib/email";
 import { serverEnv } from "@/lib/server-env";
 import { formatDate, timeAgo, cn } from "@/lib/utils";
+import { newsSourceHealth } from "@/lib/data/news-source-health";
 
 export const metadata = { title: "System Health" };
 export const dynamic = "force-dynamic";
@@ -20,20 +21,22 @@ export default async function HealthPage() {
   const ping = await supabase.from("feature_flags").select("key", { head: true, count: "exact" });
   const dbLatency = Date.now() - started;
   const admin = createSupabaseAdmin();
-  const [{ data: jobs }, { data: sources }, { data: errors }, { data: ai }, storage] = await Promise.all([
+  const [{ data: jobs }, sourceResult, { data: errors }, { data: ai }, storage, pendingNews] = await Promise.all([
     supabase.from("scheduled_jobs").select("key,name,enabled,last_status,last_run_at,next_run_at,interval_minutes"),
-    supabase.from("news_sources").select("enabled,consecutive_failures,last_success_at"),
+    supabase.from("news_sources").select("id,name,enabled,collection_permitted,consecutive_failures,last_success_at,last_fetched_at,next_run_at,refresh_minutes,last_error,articles_collected").order("name"),
     supabase.from("system_error_logs").select("*").order("created_at", { ascending: false }).limit(20),
     supabase.from("ai_usage_logs").select("status,created_at,provider").order("created_at", { ascending: false }).limit(20),
     admin ? admin.storage.listBuckets() : Promise.resolve({ data: null, error: { message: "no service role" } }),
+    supabase.from("news_articles").select("id",{head:true,count:"exact"}).eq("status","pending_review").eq("is_sample",false),
   ]);
+  const sources=sourceResult.data;
   const settings = await supabase.from("ai_provider_settings").select("active_provider,enabled").eq("id", 1).maybeSingle();
   const lastAi = (ai ?? [])[0];
   const aiStatus: Status = !settings.data?.enabled || !isProviderConfigured(settings.data.active_provider) ? "Not Configured"
     : !lastAi ? "Connected" : lastAi.status === "success" ? "Healthy" : (ai ?? []).slice(0, 5).every((x) => x.status !== "success") ? "Failed" : "Degraded";
   const enabled = (sources ?? []).filter((s) => s.enabled);
   const failing = enabled.filter((s) => s.consecutive_failures > 0).length;
-  const collector: Status = enabled.length === 0 ? "Not Configured" : failing === 0 ? "Healthy" : failing === enabled.length ? "Failed" : "Degraded";
+  const collector: Status = sourceResult.error ? "Failed" : enabled.length === 0 ? "Not Configured" : failing === enabled.length ? "Failed" : (sources??[]).some(s=>["Unavailable","Stale","Delayed","Under review"].includes(newsSourceHealth(s))) ? "Degraded" : "Healthy";
   const overdue = (jobs ?? []).filter((j) => j.enabled && new Date(j.next_run_at).getTime() < Date.now() - 2 * j.interval_minutes * 60_000);
   const failedJobs = (jobs ?? []).filter((j) => j.last_status === "failed");
   const jobStatus: Status = (jobs ?? []).every((j) => !j.last_run_at) ? "Not Configured" : failedJobs.length ? "Degraded" : overdue.length ? "Degraded" : "Healthy";
@@ -60,6 +63,14 @@ export default async function HealthPage() {
           </div>
         ))}
       </div>
+      <Card title="Financial news sources">
+        <p className="mb-3 text-xs text-muted">Pending editorial review: {pendingNews.error ? "Unavailable" : pendingNews.count ?? "Unavailable"}. Collection status does not certify publication or provider access.</p>
+        {sourceResult.error ? <p role="alert" className="text-sm text-red-300">Source health unavailable. Check database permissions or connectivity.</p> :
+        <div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Source</th><th>Status</th><th>Last success (UTC)</th><th>Last attempt (UTC)</th><th>Next scheduled (UTC)</th><th>Collected</th><th>Failures</th><th>Latest error</th></tr></thead><tbody>
+        {(sources??[]).map(s=>{const state=newsSourceHealth(s);return <tr key={s.id}><td>{s.name}</td><td>{state}{!s.enabled&&state==="Unavailable"?" · paused":""}</td><td className="whitespace-nowrap">{s.last_success_at?formatDate(s.last_success_at,"UTC",true):"—"}</td><td className="whitespace-nowrap">{s.last_fetched_at?formatDate(s.last_fetched_at,"UTC",true):"—"}</td><td className="whitespace-nowrap">{s.enabled&&s.collection_permitted&&s.next_run_at?formatDate(s.next_run_at,"UTC",true):"—"}</td><td>{s.articles_collected}</td><td>{s.consecutive_failures}</td><td className="max-w-64 break-words text-xs">{s.last_error?.slice(0,300)??"—"}</td></tr>})}
+        {(sources??[]).length===0&&<tr><td colSpan={8} className="p-6 text-center text-muted">No sources configured.</td></tr>}
+        </tbody></table></div>}
+      </Card>
       <Card title="Recent application errors">
         <table className="table-clean"><thead><tr><th>When</th><th>Level</th><th>Source</th><th>Message</th></tr></thead>
           <tbody>{(errors ?? []).map((e) => <tr key={e.id}><td className="whitespace-nowrap text-muted">{formatDate(e.created_at, "UTC", true)}</td><td>{e.level}</td><td className="font-mono text-xs">{e.source}</td><td className="text-xs">{e.message}</td></tr>)}

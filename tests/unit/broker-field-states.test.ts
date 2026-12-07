@@ -19,6 +19,11 @@ describe("public broker field classifications (not approval)",()=>{
   for(const patch of [{status:"conflicting"},{status:"historical"},{status:"unverified"},{value:"Not recorded"},{value:"Not publicly disclosed"},{checkedOn:"2026-01-01"}])expect(classifyFieldEvidence([fact(patch)],now).state).toBe("Under review");
   expect(classifyFieldEvidence([fact(),fact({value:"USD 200",source:"https://www.icmarkets.eu/en/other"})],now).state).toBe("Under review");
  });
+ it("recognizes the scoped deposit evidence import without dropping conflicts",()=>{
+  const evidence=[fact({field:"Published deposit requirement (scoped 2026-12-07)"})];
+  expect(classifyProfileFields(evidence,now)!.find(x=>x.field==="Minimum deposit"&&x.account==="Standard")?.state).toBe("Verified");
+  expect(classifyProfileFields([...evidence,fact({status:"conflicting"})],now)!.find(x=>x.field==="Minimum deposit"&&x.account==="Standard")?.state).toBe("Under review");
+ });
  it("does not transfer between entities or accounts",()=>{
   const fields=classifyProfileFields([fact(),fact({entity:"Another Ltd",account:"Pro",value:"USD 500"})],now)!;
   expect(fields.filter(x=>x.state==="Verified").map(x=>[x.entity,x.account])).toEqual([["Fixture Ltd","Standard"],["Another Ltd","Pro"]]);

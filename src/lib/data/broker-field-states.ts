@@ -30,7 +30,9 @@ export const FIELD_ALIASES={
     "Opening minimum",
     "Initial deposit",
     "ECN minimum deposit",
-    "Minimum net deposit"
+    "Minimum net deposit",
+    "Published deposit requirement",
+    "Published deposit requirement (scoped 2026-12-07)"
   ],
   "Spreads": [
     "Indicative starting spread",
