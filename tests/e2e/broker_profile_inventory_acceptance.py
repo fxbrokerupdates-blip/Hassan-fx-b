@@ -276,6 +276,7 @@ with sync_playwright() as p:
   if r["slug"] in {x["slug"] for x in deposit_incoming+reconciled_incoming+[x for x in new_deposit_incoming if "deposit" in x]}:
    expect(page.locator("#broker-details").get_by_text(after[r["slug"]]["deposit"],exact=True)).to_be_visible()
   coverage=page.locator("#broker-field-coverage")
+  assert coverage.count()==1,("Profile evidence failed strict validation",r["slug"])
   expect(coverage).to_be_visible()
   coverage.locator("summary").click()
   expect(coverage.locator("[data-field-state]").first).to_be_visible()
