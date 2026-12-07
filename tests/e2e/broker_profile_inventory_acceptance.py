@@ -259,7 +259,7 @@ observations=root/"research/broker-regulator-batch-disposition-observations-2026
 for _ in range(2): subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(observations)],check=True)
 assert sql("select count(*) from broker_regulations where observed_disposition in ('restricted','renunciation_review') and status='unverified' and verified_at is null")=="3"
 assert sql("select count(*) from broker_regulations where observed_disposition is not null and status='verified'")=="0"
-sql("DO $ BEGIN BEGIN UPDATE broker_regulations SET disposition_summary=NULL WHERE observed_disposition='restricted'; RAISE EXCEPTION 'Missing disposition evidence accepted'; EXCEPTION WHEN check_violation THEN NULL; END; END $")
+sql("DO $disposition_test$ BEGIN BEGIN UPDATE broker_regulations SET disposition_summary=NULL WHERE observed_disposition='restricted'; RAISE EXCEPTION 'Missing disposition evidence accepted'; EXCEPTION WHEN check_violation THEN NULL; END; END $disposition_test$")
 assert sql("select count(*) from broker_regulations where observed_disposition='restricted' and disposition_summary is not null")=="1"
 for item in regulatory_incoming:
  assert item["fact"] in after[item["slug"]]["facts"],item["slug"]
