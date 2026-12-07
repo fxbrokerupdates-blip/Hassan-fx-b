@@ -68,6 +68,41 @@ with sync_playwright() as p:
  denied("set role service_role; select * from fx_editorial_private.attestations")
  denied("set role anon; select public.review_collected_article('%s','{}',true,true)"%aid)
  assert sql("select summary from news_articles where id='%s'"%aid)=="Original fixture summary"
+ # Exercise the real scheduled publication function with the actual isolated roles.
+ # All fixture articles and source permission changes are confined to this disposable stack.
+ member_id=sql("select id from auth.users where email='desktop-member@test.local'")
+ reviewer_id=sql("select id from auth.users where email='desktop-admin@test.local'")
+ assert len(member_id)==36 and len(reviewer_id)==36
+ def as_user(user_id,q):
+  return "begin; set local role authenticated; select set_config('request.jwt.claim.sub','"+user_id+"',true); select set_config('request.jwt.claim.role','authenticated',true); "+q+"; commit;"
+ schedule_id=sql("""insert into news_articles(news_type,slug,title,summary,content_origin,source_id,source_name,original_url,original_published_at,status,is_sample) values('trading','editorial-schedule-fixture','Editorial schedule fixture','Reviewed scheduled text','source_excerpt','%s','Editorial acceptance source','https://www.federalreserve.gov/fixture/editorial-schedule',now()-interval '1 day','pending_review',false) returning id"""%sid).splitlines()[0]
+ scheduled_sql="select public.review_collected_article('%s',jsonb_build_object('status','scheduled','scheduled_at',now()+interval '12 seconds'),true,true)"%schedule_id
+ denied(as_user(member_id,scheduled_sql))
+ assert sql("select status from news_articles where id='%s'"%schedule_id)=="pending_review"
+ denied(as_user(reviewer_id,"update public.news_articles set status='published' where id='%s'"%schedule_id))
+ denied(as_user(reviewer_id,scheduled_sql.replace(",true,true)",",true,false)")))
+ assert sql("select status from news_articles where id='%s'"%schedule_id)=="pending_review"
+ sql(as_user(reviewer_id,scheduled_sql))
+ assert sql("select count(*) from fx_editorial_private.attestations where article_id='%s' and reviewer_id='%s' and decision='scheduled' and accuracy_confirmed and rights_confirmed"%(schedule_id,reviewer_id))=="1"
+ assert sql("select status from news_articles where id='%s'"%schedule_id)=="scheduled"
+ # No early publication, no direct unreviewed material edit, and no member approval.
+ denied("set role service_role; update public.news_articles set status='published' where id='%s'"%schedule_id)
+ denied("set role service_role; update public.news_articles set title='Unapproved revised title' where id='%s'"%schedule_id)
+ sql("set role service_role; select public.publish_due_content()")
+ assert sql("select status from news_articles where id='%s'"%schedule_id)=="scheduled"
+ sql("select pg_sleep(greatest(0,extract(epoch from ((select scheduled_at from news_articles where id='%s')-clock_timestamp())))+0.2)"%schedule_id)
+ sql("update news_sources set collection_permitted=false where id='%s'"%sid)
+ denied("set role service_role; update public.news_articles set status='published' where id='%s'"%schedule_id)
+ assert sql("select status from news_articles where id='%s'"%schedule_id)=="scheduled"
+ sql("update news_sources set collection_permitted=true where id='%s'"%sid)
+ sql("set role service_role; select public.publish_due_content()")
+ assert sql("select count(*) from news_articles where id='%s' and status='published' and published_at is not null"%schedule_id)=="1"
+ assert sql("select count(*) from fx_editorial_private.attestations a join news_articles n on n.id=a.article_id where a.article_id='%s' and a.decision='scheduled' and a.version=fx_editorial_private.version(n)"%schedule_id)=="1"
+ sql("set role service_role; select public.publish_due_content()")
+ assert sql("select count(*) from fx_editorial_private.attestations where article_id='%s'"%schedule_id)=="1"
+ guest.goto(base+"/news/editorial-schedule-fixture")
+ expect(guest.get_by_role("heading",name="Editorial schedule fixture",exact=True)).to_be_visible()
+ print("PASS real scheduled publication, early and unauthorized rejection, exact version, revoked source permission and replay")
  # Actual member navigation; all nine currencies, values and timezone conversion.
  cal=base+"/economic-calendar"
  guest.goto(cal+"?range=all")
