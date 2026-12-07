@@ -6,7 +6,7 @@ import { isProviderConfigured } from "@/lib/ai/providers";
 import { emailConfigured } from "@/lib/email";
 import { serverEnv } from "@/lib/server-env";
 import { formatDate, timeAgo, cn } from "@/lib/utils";
-import { newsSourceHealth } from "@/lib/data/news-source-health";
+import { newsSourceHealth, newsCollectorHealth, safeSourceError, validHealthDate } from "@/lib/data/news-source-health";
 
 export const metadata = { title: "System Health" };
 export const dynamic = "force-dynamic";
@@ -36,15 +36,15 @@ export default async function HealthPage() {
     : !lastAi ? "Connected" : lastAi.status === "success" ? "Healthy" : (ai ?? []).slice(0, 5).every((x) => x.status !== "success") ? "Failed" : "Degraded";
   const enabled = (sources ?? []).filter((s) => s.enabled);
   const failing = enabled.filter((s) => s.consecutive_failures > 0).length;
-  const collector: Status = sourceResult.error ? "Failed" : enabled.length === 0 ? "Not Configured" : failing === enabled.length ? "Failed" : (sources??[]).some(s=>["Unavailable","Stale","Delayed","Under review"].includes(newsSourceHealth(s))) ? "Degraded" : "Healthy";
+  const collector: Status = newsCollectorHealth(sources??[],!!sourceResult.error);
   const overdue = (jobs ?? []).filter((j) => j.enabled && new Date(j.next_run_at).getTime() < Date.now() - 2 * j.interval_minutes * 60_000);
   const failedJobs = (jobs ?? []).filter((j) => j.last_status === "failed");
   const jobStatus: Status = (jobs ?? []).every((j) => !j.last_run_at) ? "Not Configured" : failedJobs.length ? "Degraded" : overdue.length ? "Degraded" : "Healthy";
   const checks: { name: string; status: Status; detail: string }[] = [
     { name: "Application", status: "Healthy", detail: `Server rendered at ${new Date().toISOString()}` },
-    { name: "Database connectivity", status: ping.error ? "Failed" : dbLatency > 1500 ? "Degraded" : "Healthy", detail: ping.error ? ping.error.message : `Query round-trip ${dbLatency} ms` },
+    { name: "Database connectivity", status: ping.error ? "Failed" : dbLatency > 1500 ? "Degraded" : "Healthy", detail: ping.error ? "Database query failed" : `Query round-trip ${dbLatency} ms` },
     { name: "Service role (server)", status: admin ? "Connected" : "Not Configured", detail: admin ? "Key present (never exposed to browsers)" : "SUPABASE_SERVICE_ROLE_KEY missing — tracking, jobs and exports disabled" },
-    { name: "Storage", status: storage.error ? (admin ? "Failed" : "Not Configured") : "Healthy", detail: storage.error ? storage.error.message : `${storage.data?.length ?? 0} buckets` },
+    { name: "Storage", status: storage.error ? (admin ? "Failed" : "Not Configured") : "Healthy", detail: storage.error ? "Storage check unavailable" : `${storage.data?.length ?? 0} buckets` },
     { name: "News collector", status: collector, detail: `${enabled.length} enabled sources, ${failing} failing` },
     { name: "Background jobs", status: jobStatus, detail: `${failedJobs.length} failed, ${overdue.length} overdue — scheduler must call /api/cron/run` },
     { name: "Scheduler secret", status: serverEnv.cronSecret.length >= 16 ? "Connected" : "Not Configured", detail: "CRON_SECRET (≥16 chars) required for scheduled jobs" },
@@ -57,7 +57,7 @@ export default async function HealthPage() {
       <AdminHeader title="System" gold="Health" description="Statuses are derived from real checks and recent results. “Connected” means credentials exist but no successful call has proven it yet." />
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {checks.map((c) => (
-          <div key={c.name} className="card-plain p-4">
+          <div key={c.name} data-health-check={c.name} className="card-plain p-4">
             <div className="flex items-center justify-between"><p className="font-semibold">{c.name}</p><span className={cn("text-sm font-bold", TONE[c.status])}>{c.status}</span></div>
             <p className="mt-1 text-xs text-muted">{c.detail}</p>
           </div>
@@ -67,13 +67,13 @@ export default async function HealthPage() {
         <p className="mb-3 text-xs text-muted">Pending editorial review: {pendingNews.error ? "Unavailable" : pendingNews.count ?? "Unavailable"}. Collection status does not certify publication or provider access.</p>
         {sourceResult.error ? <p role="alert" className="text-sm text-red-300">Source health unavailable. Check database permissions or connectivity.</p> :
         <div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Source</th><th>Status</th><th>Last success (UTC)</th><th>Last attempt (UTC)</th><th>Next scheduled (UTC)</th><th>Collected</th><th>Failures</th><th>Latest error</th></tr></thead><tbody>
-        {(sources??[]).map(s=>{const state=newsSourceHealth(s);return <tr key={s.id}><td>{s.name}</td><td>{state}{!s.enabled&&state==="Unavailable"?" · paused":""}</td><td className="whitespace-nowrap">{s.last_success_at?formatDate(s.last_success_at,"UTC",true):"—"}</td><td className="whitespace-nowrap">{s.last_fetched_at?formatDate(s.last_fetched_at,"UTC",true):"—"}</td><td className="whitespace-nowrap">{s.enabled&&s.collection_permitted&&s.next_run_at?formatDate(s.next_run_at,"UTC",true):"—"}</td><td>{s.articles_collected}</td><td>{s.consecutive_failures}</td><td className="max-w-64 break-words text-xs">{s.last_error?.slice(0,300)??"—"}</td></tr>})}
+        {(sources??[]).map(s=>{const state=newsSourceHealth(s);return <tr key={s.id} data-source-state={state}><td>{s.name}</td><td>{state}{!s.enabled&&state==="Unavailable"?" · paused":""}</td><td className="whitespace-nowrap">{validHealthDate(s.last_success_at)?formatDate(s.last_success_at!,"UTC",true):"—"}</td><td className="whitespace-nowrap">{validHealthDate(s.last_fetched_at)?formatDate(s.last_fetched_at!,"UTC",true):"—"}</td><td className="whitespace-nowrap">{s.enabled&&s.collection_permitted&&validHealthDate(s.next_run_at)?formatDate(s.next_run_at!,"UTC",true):"—"}</td><td>{s.articles_collected}</td><td>{s.consecutive_failures}</td><td className="max-w-64 break-words text-xs">{safeSourceError(s.last_error)}</td></tr>})}
         {(sources??[]).length===0&&<tr><td colSpan={8} className="p-6 text-center text-muted">No sources configured.</td></tr>}
         </tbody></table></div>}
       </Card>
       <Card title="Recent application errors">
         <table className="table-clean"><thead><tr><th>When</th><th>Level</th><th>Source</th><th>Message</th></tr></thead>
-          <tbody>{(errors ?? []).map((e) => <tr key={e.id}><td className="whitespace-nowrap text-muted">{formatDate(e.created_at, "UTC", true)}</td><td>{e.level}</td><td className="font-mono text-xs">{e.source}</td><td className="text-xs">{e.message}</td></tr>)}
+          <tbody>{(errors ?? []).map((e) => <tr key={e.id}><td className="whitespace-nowrap text-muted">{formatDate(e.created_at, "UTC", true)}</td><td>{e.level}</td><td className="font-mono text-xs">{"Application"}</td><td className="text-xs">{"Details withheld; inspect secured server logs."}</td></tr>)}
             {(errors ?? []).length === 0 && <tr><td colSpan={4} className="p-6 text-center text-muted">No errors logged.</td></tr>}</tbody></table>
       </Card>
     </div>
