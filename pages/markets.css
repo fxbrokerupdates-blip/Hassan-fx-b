@@ -86,3 +86,27 @@ body.reference-public .mv-reference select{min-width:0;max-width:100%;width:auto
 @media(max-width:1250px){.mv-chart-top{gap:5px}.mv-chart-controls{margin-left:0}.mv-lower{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-nav{gap:5px;padding:7px}.mv-nav>a,.mv-nav>button{font-size:11px!important}.mv-panel{padding:10px}.mv-core{grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr)}}
 @media(max-width:850px){.mv-hero-copy{max-width:80%}.mv-hero-art{opacity:.65;right:0;width:75%}.mv-bull{opacity:.5}.mv-core{grid-template-columns:1fr}.mv-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.mv-chart-controls{margin-left:auto}.mv-lower{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.mv-hero{padding:16px 12px;min-height:143px}.mv-hero-copy{max-width:100%;padding-left:12px;border-left-width:4px}.mv-hero p{font-size:12px}.mv-hero-copy small{font-size:10px;letter-spacing:2px}.mv-hero-art,.mv-bull{opacity:.24}.mv-desktop-break{display:none}.mv-content{padding:0 8px 16px;gap:8px}.mv-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.mv-nav>a,.mv-nav>button{min-height:53px!important}.mv-nav svg{width:21px;height:21px}.mv-lower{grid-template-columns:1fr}.mv-panel{border-radius:12px;padding:9px}.mv-chart-top{align-items:flex-start}.mv-chart-controls{margin:0;gap:5px}.mv-timeframes button{min-width:27px;font-size:11px}.mv-chart-tools button{min-width:27px}.mv-panel-head h2{font-size:16px!important}}
+
+/* Large chart reference — desktop chart-led composition, stacked sidebar. */
+.mv-wide-chart .mv-core{grid-template-columns:minmax(0,2.8fr) minmax(300px,1fr);gap:12px;align-items:start}
+.mv-wide-chart .mv-main-column,.mv-wide-chart .mv-side-column{display:grid;gap:10px;min-width:0;align-content:start}
+.mv-wide-chart .mv-main-column .mv-lower{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mv-wide-chart .mv-chart-panel{border:1px solid #e5ac2b;padding:10px 12px 8px;box-shadow:0 3px 10px #153d5d0d}
+.mv-wide-chart .mv-chart-host{min-height:430px}
+.mv-wide-chart .mv-chart-top{gap:7px}
+.mv-wide-chart .mv-hero{min-height:142px}
+.mv-wide-chart .mv-content{padding-inline:1.2%;gap:10px}
+.mv-wide-chart .mv-nav{margin-top:-10px;padding:6px 10px;grid-template-columns:1.45fr repeat(8,minmax(0,1fr));gap:7px}
+.mv-wide-chart .mv-nav>button,.mv-wide-chart .mv-nav>a{min-height:53px}
+.mv-wide-chart .mv-nav>button:first-child{flex-direction:row;gap:8px}
+.mv-wide-chart .mv-ticker{padding:3px 7px;border-radius:14px}
+.mv-wide-chart .mv-side-column .mv-panel{padding:10px 12px}
+.mv-wide-chart .mv-watch-picks{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.mv-wide-chart .mv-watch-picks button{flex:1 0 auto;min-height:30px;border-radius:9px;background:linear-gradient(#fff,#f0f4f8);font-size:11px}
+.mv-wide-chart .mv-watch-picks button[aria-pressed=true]{background:linear-gradient(#ffe9ad,#f4bb36);border-color:#e0b14e;color:#0d243a;box-shadow:0 2px 5px #d5a32825}
+.mv-wide-chart .mv-timeframes,.mv-wide-chart .mv-chart-tools{box-shadow:0 2px 5px #183b5c12}
+.mv-wide-chart .mv-chart-panel:fullscreen .tradingview-widget-container__widget,.mv-wide-chart .mv-chart-panel.mv-expanded .tradingview-widget-container__widget{height:calc(100vh - 145px)!important;min-height:0!important}
+.mv-wide-chart .mv-chart-panel:fullscreen .mv-chart-host iframe,.mv-wide-chart .mv-chart-panel.mv-expanded .mv-chart-host iframe{height:100%!important}
+@media(max-width:1250px){.mv-wide-chart .mv-core{grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr)}.mv-wide-chart .mv-nav{grid-template-columns:1.3fr repeat(8,minmax(0,1fr))}.mv-wide-chart .mv-nav>button:first-child{flex-direction:column}}
+@media(max-width:1000px){.mv-wide-chart .mv-core{grid-template-columns:1fr}.mv-wide-chart .mv-chart-host{min-height:410px}.mv-wide-chart .mv-side-column{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-wide-chart .mv-main-column .mv-lower{grid-template-columns:repeat(3,minmax(0,1fr))}.mv-wide-chart .mv-nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:650px){.mv-wide-chart .mv-core,.mv-wide-chart .mv-side-column,.mv-wide-chart .mv-main-column .mv-lower{grid-template-columns:1fr}.mv-wide-chart .mv-chart-host{min-height:350px}.mv-wide-chart .mv-nav{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}.mv-wide-chart .mv-content{padding-inline:8px}.mv-wide-chart .mv-chart-panel{padding:8px}.mv-wide-chart .mv-chart-controls{gap:4px}}
