@@ -1,0 +1,51 @@
+/* Scoped live broker directory: navy, metallic gold, readable white cards. */
+body.reference-public .v2-page:has(.premium-brokers){width:100%;max-width:1920px;padding:0 0 26px;}
+body.reference-public .premium-brokers{color:#10253e;background:#f1f5fa;min-width:0}
+.premium-brokers *{box-sizing:border-box}
+.premium-brokers .pb-ribbon{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:linear-gradient(110deg,#061a2f,#123451);padding:12px clamp(12px,2vw,32px);color:#fff;border-bottom:1px solid #35536c}
+.premium-brokers .pb-ribbon nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+body.reference-public .premium-brokers .pb-tab{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid #648098;border-radius:10px;font-size:12px;font-weight:700;color:#fff;background:#0b2339;text-decoration:none;white-space:normal}
+body.reference-public .premium-brokers .pb-tab.pb-active{color:#10243b;background:linear-gradient(135deg,#fff0bb,#d8a33b);border-color:#e3b759}
+.premium-brokers .pb-stats{display:flex;flex-wrap:wrap;gap:10px;background:#091f34;border:1px solid #395b77;border-radius:12px;padding:8px 12px;color:#fff}
+.premium-brokers .pb-stats>div{min-width:100px;padding:0 10px;border-right:1px solid #4a6276}
+.premium-brokers .pb-stats>div:last-child{border:0}
+.premium-brokers .pb-stats strong,.premium-brokers .pb-stats small{display:block;color:#fff}
+.premium-brokers .pb-stats strong{color:#f6cc76;font-size:20px;line-height:1.15}
+.premium-brokers .pb-stats small{font-size:10px;color:#dbe7f3}
+.premium-brokers .pb-filters{display:grid;grid-template-columns:minmax(165px,1.6fr) repeat(6,minmax(95px,1fr)) auto;gap:8px;align-items:end;margin:14px clamp(12px,2vw,32px) 0;padding:12px;background:#fff;border:1px solid #d6e1ed;border-radius:13px;box-shadow:0 4px 14px #102c4512}
+.premium-brokers .pb-filters label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;color:#385069;min-width:0}
+body.reference-public .premium-brokers .pb-filters :is(input,select){width:100%;min-width:0;max-width:100%;min-height:39px;margin:0;padding:8px;background:#f8fafc;color:#112c47;border:1px solid #bccdde;border-radius:8px;font-size:12px}
+.premium-brokers .pb-filters input::placeholder{color:#52677d}
+.premium-brokers .pb-note{color:#40566d;font-size:12px;line-height:1.5;margin:10px clamp(12px,2vw,32px)}
+.premium-brokers .pb-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:14px clamp(12px,2vw,32px) 10px}
+body.reference-public .premium-brokers .pb-heading h2{font-size:20px;font-weight:800;margin:0;color:#10253e}
+.premium-brokers .pb-heading small{font-size:12px;color:#425b73}
+.premium-brokers .pb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 clamp(12px,2vw,32px)}
+.premium-brokers .pb-card{position:relative;min-width:0;display:flex;flex-direction:column;padding:14px;border:1px solid #cfdeeb;border-radius:14px;background:linear-gradient(145deg,#fff 76%,#f7efdf);box-shadow:0 4px 14px #112f4912;overflow:hidden}
+.premium-brokers .pb-card:hover{border-color:#cda55c;box-shadow:0 6px 18px #112f4924}
+.premium-brokers .pb-cardtop{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-width:0}
+.premium-brokers .pb-logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;background:linear-gradient(140deg,#071a2e,#153f62);border:1px solid #b6c6d8;border-radius:10px;position:relative;overflow:hidden;color:#f3cd7b;font-size:20px;font-weight:800}
+.premium-brokers .pb-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.premium-brokers .pb-identity{min-width:0;display:flex;flex-wrap:wrap;gap:5px}
+body.reference-public .premium-brokers .pb-identity h3{width:100%;margin:0;font-size:16px;line-height:1.3;font-weight:800;color:#10253e}
+body.reference-public .premium-brokers .pb-identity h3 a{color:#10253e;text-decoration:none;overflow-wrap:anywhere}
+.premium-brokers .pb-state{font-size:10px;line-height:1.3;padding:4px 7px;background:#fff0cd;border-radius:20px;font-weight:700;color:#775000}
+.premium-brokers .pb-state.pb-recorded{background:#e5edf7;color:#21496e}
+.premium-brokers .pb-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;flex:1;border-top:1px solid #dce5ee;padding:11px 0}
+.premium-brokers .pb-facts>div{min-width:0}
+.premium-brokers .pb-facts small{display:flex;align-items:center;gap:4px;font-size:11px;color:#435d77;line-height:1.35}
+.premium-brokers .pb-facts i{font-style:normal;color:#315b82}
+.premium-brokers .pb-facts strong{display:block;color:#142d48;font-size:12px;line-height:1.5;overflow-wrap:anywhere;margin-top:3px;font-weight:650}
+.premium-brokers .pb-actions{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid #dce5ee;padding-top:10px;margin-top:auto}
+body.reference-public .premium-brokers .btn.gold{background:linear-gradient(135deg,#ffedb0,#d1a047);color:#12273c;border:1px solid #d4ad61;font-size:12px;font-weight:750}
+.premium-brokers .pb-actions>a,.premium-brokers .pb-compare-check{min-width:0;flex:1 1 100px;min-height:36px;display:flex;justify-content:center;align-items:center;gap:6px;text-align:center;padding:7px;border-radius:8px;white-space:normal}
+.premium-brokers .pb-compare-check{border:1px solid #bacbdd;background:white;color:#142d48;font-size:12px;font-weight:700;cursor:pointer}
+.premium-brokers .pb-compare-check input{width:15px;height:15px;margin:0;accent-color:#b3812b}
+.premium-brokers #pb-compare:disabled{opacity:.55;cursor:not-allowed}
+.premium-brokers .pb-more{display:flex;flex-wrap:wrap;gap:8px;margin:16px clamp(12px,2vw,32px)}
+.premium-brokers .pb-grid>.empty,.premium-brokers .pb-grid>.loading{grid-column:1/-1;color:#40566d}
+.premium-brokers :is(a,button,input,select):focus-visible{outline:2px solid #27669f;outline-offset:2px}
+@media(max-width:1380px){.premium-brokers .pb-filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1120px){.premium-brokers .pb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:840px){.premium-brokers .pb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-brokers .pb-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){.premium-brokers .pb-grid{grid-template-columns:minmax(0,1fr)}.premium-brokers .pb-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-brokers .pb-filters>label:first-child{grid-column:1/-1}.premium-brokers .pb-stats{width:100%}.premium-brokers .pb-stats>div{flex:1 1 90px;padding:0 5px}.premium-brokers .pb-tab{font-size:11px!important;padding:8px!important}}
