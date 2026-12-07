@@ -39,7 +39,7 @@ jobs:
         run: |
           npm run lint
           npm run typecheck
-          npx vitest run tests/unit/broker-field-states.test.ts tests/unit/broker-profile-facts.test.ts
+          npx vitest run tests/unit/broker-field-states.test.ts tests/unit/broker-profile-facts.test.ts tests/unit/broker-license-rules.test.ts
           bash tests/e2e/local-stack/start.sh
           source .stack/app.env
           mv pages "$RUNNER_TEMP/fx-static-pages"

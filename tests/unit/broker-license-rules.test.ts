@@ -36,3 +36,5 @@ it("expires the recorded-check indicator after 90 days without erasing historica
  expect(hasRecordedLicenseCheck(valid,checked+90*86400000+1)).toBe(false);
  expect(recordedLicenseStatus(valid,checked+91*86400000)).toBe("Historical check — recheck required");
 });
+
+it("treats withdrawal as a distinct non-active disposition",()=>{expect(hasRecordedLicenseCheck({...valid,status:"withdrawn"},now)).toBe(false);expect(recordedLicenseStatus({...valid,status:"withdrawn"},now)).toBe("Recorded withdrawn — not active");});

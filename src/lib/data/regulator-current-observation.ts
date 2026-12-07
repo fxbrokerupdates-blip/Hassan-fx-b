@@ -248,6 +248,7 @@ const groupReviews=[{"slug":"d-prime","regulator":"VFSC","entity":"D Prime Vanua
 
 export function directRegisterNote(slug:string,r:LicenseEvidence,now=Date.now()){
   const date="2026-12-05";
+  if(slug==="multibank-group"&&r.regulator==="DFSA"&&r.legal_entity==="MEX Australia PTY Ltd"&&r.license_number==="F004403"&&r.jurisdiction==="Dubai (DIFC), UAE"&&r.status==="withdrawn"&&r.verification_url==="https://www.dfsa.ae/alerts/clarification-regulatory-status-mex-australia-pty-ltd")return {date:"2026-12-07",summary:"DFSA voluntary withdrawal effective 19 August 2022; confirmed in the DFSA notice of 8 November 2022 and withdrawn firm listing. Not an active authorization. This disposition concerns this DIFC branch only.",source:"https://www.dfsa.ae/alerts/clarification-regulatory-status-mex-australia-pty-ltd",label:"Official withdrawal notice"};
   const group=groupReviews.find(x=>x.slug===slug && x.regulator===r.regulator && x.entity===r.legal_entity && x.licence===r.license_number && x.jurisdiction===r.jurisdiction && x.url===r.verification_url && x.status===r.status && (x.checked===null?r.verified_at===null:Date.parse(x.checked)===Date.parse(r.verified_at??"")));
   if(group && (group.status==="unverified"||hasRecordedLicenseCheck(r,now)))return {date,summary:group.summary,source:group.source,label:group.label};
   const cy=cysecReviews.find(x=>x.slug===slug && x.entity===r.legal_entity && x.licence===r.license_number && x.url===r.verification_url && Date.parse(x.checked)===Date.parse(r.verified_at??""));

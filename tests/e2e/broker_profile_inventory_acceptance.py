@@ -240,6 +240,13 @@ for item in restriction_incoming:
 for item in reconciled_incoming:
  assert after[item["slug"]]["deposit"]==item["deposit"],item["slug"]
 assert sql("select jsonb_agg(to_jsonb(r) order by r.id)::text from broker_regulations r")==reg_before,"Regulatory status or licence unexpectedly changed"
+# New explicit withdrawal disposition is applied only after the unchanged legacy replay assertions.
+withdrawal=root/"research/broker-regulator-batch-dfsa-withdrawal-2026-12-07.sql"
+other_before=sql("select jsonb_agg(to_jsonb(r) order by r.id)::text from broker_regulations r where not (r.regulator='DFSA' and r.license_number='F004403')")
+for _ in range(2): subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(withdrawal)],check=True)
+assert sql("select count(*) from broker_regulations where regulator='DFSA' and license_number='F004403' and status='withdrawn' and verified_at is null")=="1"
+assert sql("select jsonb_agg(to_jsonb(r) order by r.id)::text from broker_regulations r where not (r.regulator='DFSA' and r.license_number='F004403')")==other_before
+print("PASS exact withdrawal disposition, no active verification promotion, unrelated entities preserved and idempotent replay")
 for item in regulatory_incoming:
  assert item["fact"] in after[item["slug"]]["facts"],item["slug"]
 assert before.keys()==after.keys()
@@ -413,6 +420,7 @@ with sync_playwright() as p:
   expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()
  page.goto("http://localhost:3100/brokers/multibank-group")
  expect(page.locator("#broker-regulation").get_by_text("voluntary withdrawal",exact=False)).to_be_visible()
+ expect(page.locator("#broker-regulation").get_by_text("Recorded withdrawn — not active",exact=True)).to_be_visible()
  page.goto("http://localhost:3100/brokers/squaredfinancial")
  expect(page.locator("#broker-regulation").get_by_text("Under examination for voluntary renunciation",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()

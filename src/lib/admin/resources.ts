@@ -146,7 +146,7 @@ export const RESOURCES: Record<string, Resource> = {
     fields: [
       { name: "broker_id", label: "Broker", type: "relation", relation: { table: "brokers", label: "name" }, required: true },
       { name: "regulator", label: "Regulator", type: "text", required: true }, { name: "legal_entity", label: "Exact legal entity", type: "text", max: 250, help: "Required before marking verified; use the name on the official register." }, { name: "license_number", label: "License number", type: "text" },
-      { name: "jurisdiction", label: "Jurisdiction", type: "text" }, { name: "status", label: "Status", type: "select", options: opts("verified", "unverified", "revoked", "expired"), required: true },
+      { name: "jurisdiction", label: "Jurisdiction", type: "text" }, { name: "status", label: "Status", type: "select", options: opts("verified", "unverified", "revoked", "expired", "withdrawn"), required: true },
       { name: "verification_url", label: "Verification source URL", type: "url", required: true }, { name: "verified_at", label: "Verified at (UTC)", type: "datetime" },
     ],
     list: [{ name: "broker", label: "Broker", kind: "relation" }, { name: "regulator", label: "Regulator" }, { name: "legal_entity", label: "Legal entity" }, { name: "license_number", label: "License" }, { name: "status", label: "Status", kind: "badge" }, { name: "verified_at", label: "Verified", kind: "date" }],

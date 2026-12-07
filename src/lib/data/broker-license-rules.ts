@@ -23,6 +23,7 @@ export function recordedLicenseStatus(r: LicenseEvidence, now = Date.now()): str
   if (r.status === "verified" && r.verified_at && Number.isFinite(Date.parse(r.verified_at)) && now - Date.parse(r.verified_at) > 90 * 86400000) return "Historical check — recheck required";
   if (r.status === "verified") return "Evidence incomplete";
   if (r.status === "expired") return "Recorded expired";
+  if (r.status === "withdrawn") return "Recorded withdrawn — not active";
   if (r.status === "revoked") return "Recorded revoked";
   return "Not independently checked";
 }
