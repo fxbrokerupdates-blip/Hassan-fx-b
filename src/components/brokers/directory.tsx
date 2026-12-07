@@ -7,9 +7,11 @@ import { directoryInventory, listVerifiedLicenseRecords } from "@/lib/data/broke
 import { pageNum, str, type RawParams } from "@/lib/params";
 import { BrokerComparison } from "@/components/brokers/comparison";
 import { SampleBadge } from "@/components/news/badges";
+import { PremiumBrokerDirectory } from "@/components/brokers/premium-directory";
 
 export async function BrokerDirectory({searchParams,basePath="/brokers"}:{searchParams:Promise<RawParams>;basePath?:string}) {
   const sp = await searchParams;
+  if(basePath==="/brokers") return <PremiumBrokerDirectory sp={sp}/>;
   const q = str(sp, "q", 60);
   const platform = str(sp, "platform", 60);
   const sort = str(sp, "sort", 20);

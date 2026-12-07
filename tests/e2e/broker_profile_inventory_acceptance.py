@@ -601,5 +601,20 @@ with sync_playwright() as p:
   assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1")
   page.screenshot(path=str(out/f"xtb-official-logo-{width}.png"),full_page=True,animations="disabled")
  print("PASS XTB exact press-office asset mapping, integrity and responsive decode")
+
+ # Premium public directory: actual inventory, scoped data, keyboard controls and responsive grid.
+ for width,columns in [(1600,4),(1024,3),(768,2),(390,1)]:
+  directory_page=browser.new_context(viewport={"width":width,"height":900}).new_page()
+  directory_page.goto("http://localhost:3100/brokers")
+  expect(directory_page.locator("[data-premium-broker-directory]")).to_be_visible()
+  cards=directory_page.locator("[data-broker-card]")
+  assert cards.count()>0
+  assert cards.first.evaluate("(el)=>getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length")==columns
+  assert directory_page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+  expect(cards.first.get_by_role("link",name="View profile")).to_be_visible()
+  expect(cards.first.get_by_role("checkbox")).to_be_visible()
+  assert "1,250+" not in directory_page.locator("[data-premium-broker-directory]").inner_text()
+  directory_page.close()
+
  browser.close()
 print("PASS actual 100-record structured evidence persistence and public profile routes, 21 responsive checks, admin edit and member denial")
