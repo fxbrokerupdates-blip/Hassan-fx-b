@@ -1,0 +1,614 @@
+{
+  "checkedOn": "2026-12-07",
+  "note": "Pending candidates must not be presented as approved official logos. Historical licensed icons are separate from verified current logo count. All brands are used for identification, not endorsement. No automatic external fetch in the public client apart from explicitly mapped assets.",
+  "records": [
+    {
+      "slug": "activtrades",
+      "name": "ActivTrades",
+      "website": "https://www.activtrades.com/en/forex",
+      "state": "rights_review_required",
+      "rightsSource": "https://www.activtrades.com/en/legal/legal-notice"
+    },
+    {
+      "slug": "acy",
+      "name": "ACY Securities",
+      "website": "https://acy.com/en/products/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "admirals",
+      "name": "Admirals",
+      "website": "https://admiralmarkets.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "amana",
+      "name": "amana",
+      "website": "https://amana.app/legal-documents",
+      "state": "pending_review"
+    },
+    {
+      "slug": "anzo-capital",
+      "name": "Anzo Capital",
+      "website": "https://www.anzocapital.com/en",
+      "state": "pending_review"
+    },
+    {
+      "slug": "atfx",
+      "name": "ATFX",
+      "website": "https://www.atfx.com/en/",
+      "state": "licensed_historical_icon",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/ATFX_Global.png",
+      "source": "https://commons.wikimedia.org/wiki/File:ATFX_Global.png",
+      "credit": "ATFX, CC BY 4.0 via Wikimedia Commons; image unmodified; historical brand icon, not regulatory evidence.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "slug": "avatrade",
+      "name": "AvaTrade",
+      "website": "https://www.avatrade.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "axi",
+      "name": "Axi",
+      "website": "https://www.axi.com/int",
+      "state": "pending_review",
+      "candidate": "https://mma.prnewswire.com/media/2918418/5999034/AXI_logo.jpg",
+      "source": "https://www.prnewswire.com/news-releases/axi-secures-fsc-mauritius-licence-bringing-regulated-trading-to-the-worlds-fastest-growing-markets-302803179.html",
+      "note": "Publisher press image predates August 2026 brand refresh; compare to current official branding before use."
+    },
+    {
+      "slug": "axiory",
+      "name": "Axiory",
+      "website": "https://www.axiory.com/markets/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "blackbull",
+      "name": "BlackBull Markets",
+      "website": "https://blackbull.com/en/trading/instruments/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "blueberry",
+      "name": "Blueberry",
+      "website": "https://blueberrymarkets.com/trading/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "capex",
+      "name": "CAPEX.com",
+      "website": "https://www.capex.com/eu",
+      "state": "pending_review"
+    },
+    {
+      "slug": "capital-com",
+      "name": "Capital.com",
+      "website": "https://capital.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "cfi",
+      "name": "CFI",
+      "website": null,
+      "state": "pending_review"
+    },
+    {
+      "slug": "charles-schwab",
+      "name": "Charles Schwab Futures and Forex",
+      "website": "https://www.schwab.com/learn/story/what-is-forex-trading",
+      "state": "pending_review"
+    },
+    {
+      "slug": "cmc-markets",
+      "name": "CMC Markets",
+      "website": "https://www.cmcmarkets.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "colmex-pro",
+      "name": "Colmex Pro",
+      "website": null,
+      "state": "pending_review"
+    },
+    {
+      "slug": "d-prime",
+      "name": "D Prime",
+      "website": "https://www.dooprime.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "dukascopy",
+      "name": "Dukascopy Bank",
+      "website": "https://www.dukascopy.com/swiss/english/forex/trading/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "easymarkets",
+      "name": "easyMarkets",
+      "website": null,
+      "state": "pending_review"
+    },
+    {
+      "slug": "eightcap",
+      "name": "Eightcap",
+      "website": "https://www.eightcap.com/en/traders/markets/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "equiti",
+      "name": "Equiti",
+      "website": "https://www.equiti.com/sc-en/products/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "errante",
+      "name": "Errante",
+      "website": "https://www.errante.eu",
+      "state": "pending_review"
+    },
+    {
+      "slug": "etoro",
+      "name": "eToro",
+      "website": "https://www.etoro.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "exness",
+      "name": "Exness",
+      "website": "https://www.exness.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fbs",
+      "name": "FBS",
+      "website": "https://fbs.com/trading/specs/forex",
+      "state": "pending_review"
+    },
+    {
+      "slug": "finansero",
+      "name": "Finansero",
+      "website": "https://www.finansero.com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "finpros",
+      "name": "FinPros",
+      "website": "https://www.finpros.eu",
+      "state": "pending_review"
+    },
+    {
+      "slug": "forex-com",
+      "name": "FOREX.com",
+      "website": "https://www.forex.com/en/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fortrade",
+      "name": "Fortrade",
+      "website": "https://www.fortrade.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fp-markets",
+      "name": "FP Markets",
+      "website": "https://www.fpmarkets.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fusion-markets",
+      "name": "Fusion Markets",
+      "website": "https://fusionmarkets.com/Trading/Forex",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fxcc",
+      "name": "FXCC",
+      "website": "https://www.fxcc.eu",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fxcm",
+      "name": "FXCM",
+      "website": "https://www.fxcm.com/markets/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fxglobe",
+      "name": "FXGlobe",
+      "website": "https://www.fxglobe.eu",
+      "state": "existing_evidence_asset"
+    },
+    {
+      "slug": "fxgrow",
+      "name": "FXGrow",
+      "website": "https://www.fxgrow.com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fxgt",
+      "name": "FXGT",
+      "website": null,
+      "state": "pending_review"
+    },
+    {
+      "slug": "fxopen",
+      "name": "FXOpen",
+      "website": "https://fxopen.com/en/forex-trading/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fxpesa",
+      "name": "FXPesa",
+      "website": "https://www.fxpesa.com/ke-en/about-us/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fxpro",
+      "name": "FxPro",
+      "website": "https://www.fxpro.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fxtm",
+      "name": "FXTM",
+      "website": "https://www.fxtm.com/trading-instruments/forex",
+      "state": "pending_review"
+    },
+    {
+      "slug": "fxtrading-com",
+      "name": "FXTRADING.com",
+      "website": "https://help.fxtrading.com/en/articles/11470819-introduction-to-fxtrading-com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "gbe-brokers",
+      "name": "GBE Brokers",
+      "website": "https://www.gbebrokers.com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "global-prime",
+      "name": "Global Prime",
+      "website": "https://globalprime.com/trading/forex",
+      "state": "pending_review"
+    },
+    {
+      "slug": "go-markets",
+      "name": "GO Markets",
+      "website": "https://www.gomarkets.com/en/markets/forex-cfds",
+      "state": "pending_review"
+    },
+    {
+      "slug": "hantec-markets",
+      "name": "Hantec Markets",
+      "website": "https://hmarkets.com/trading-markets/currencies/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "hfm",
+      "name": "HFM",
+      "website": "https://www.hfm.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "hycm",
+      "name": "HYCM",
+      "website": "https://hycm.com/en/products",
+      "state": "pending_review"
+    },
+    {
+      "slug": "ic-markets",
+      "name": "IC Markets",
+      "website": "https://www.ic.com/en/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "iforex",
+      "name": "iFOREX Europe",
+      "website": "https://www.iforex.eu",
+      "state": "existing_evidence_asset"
+    },
+    {
+      "slug": "ig",
+      "name": "IG",
+      "website": "https://www.ig.com/en",
+      "state": "pending_review"
+    },
+    {
+      "slug": "ingot-brokers",
+      "name": "INGOT Brokers",
+      "website": "https://ingotbrokers.eu",
+      "state": "pending_review"
+    },
+    {
+      "slug": "instaforex",
+      "name": "InstaForex",
+      "website": "https://www.instaforex.eu",
+      "state": "pending_review"
+    },
+    {
+      "slug": "interactive-brokers",
+      "name": "Interactive Brokers",
+      "website": "https://www.interactivebrokers.com/en/trading/products-spot-currencies.php?menu=B",
+      "state": "pending_review"
+    },
+    {
+      "slug": "ironfx",
+      "name": "IronFX",
+      "website": "https://www.ironfxglobal.com/en/markets/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "jfd",
+      "name": "JFD Brokers",
+      "website": "https://www.jfdbrokers.com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "justmarkets",
+      "name": "JustMarkets",
+      "website": "https://justmarkets.eu/",
+      "state": "existing_evidence_asset"
+    },
+    {
+      "slug": "key-to-trading",
+      "name": "Key to Trading",
+      "website": "https://www.keytotrading.com",
+      "state": "existing_evidence_asset"
+    },
+    {
+      "slug": "libertex",
+      "name": "Libertex",
+      "website": "https://libertex.com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "lirunex",
+      "name": "Lirunex",
+      "website": "https://lxprime.eu/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "liteforex",
+      "name": "LiteForex Europe",
+      "website": "https://www.liteforex.eu",
+      "state": "pending_review"
+    },
+    {
+      "slug": "lmax-global",
+      "name": "LMAX Global",
+      "website": "https://www.lmax.com/global/trading/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "m4markets",
+      "name": "M4Markets",
+      "website": "https://m4markets.eu",
+      "state": "existing_evidence_asset"
+    },
+    {
+      "slug": "markets-com",
+      "name": "Markets.com",
+      "website": null,
+      "state": "pending_review"
+    },
+    {
+      "slug": "mitrade",
+      "name": "Mitrade",
+      "website": "https://www.mitrade.eu",
+      "state": "existing_evidence_asset"
+    },
+    {
+      "slug": "moneta-markets",
+      "name": "Moneta Markets",
+      "website": "https://www.monetamarkets.com/trading/products/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "multibank-group",
+      "name": "MultiBank Group",
+      "website": "https://multibankfx.com/en/products/forex",
+      "state": "pending_review"
+    },
+    {
+      "slug": "naga",
+      "name": "NAGA",
+      "website": "https://www.nagamarkets.com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "oanda",
+      "name": "OANDA",
+      "website": "https://www.oanda.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "octa",
+      "name": "Octa",
+      "website": null,
+      "state": "pending_review"
+    },
+    {
+      "slug": "oexn",
+      "name": "OEXN",
+      "website": "https://www.oexn.com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "oneroyal",
+      "name": "OneRoyal",
+      "website": "https://www.oneroyal.eu",
+      "state": "pending_review"
+    },
+    {
+      "slug": "oqtima",
+      "name": "Oqtima",
+      "website": "https://www.oqtima.eu",
+      "state": "pending_review"
+    },
+    {
+      "slug": "orbex",
+      "name": "Orbex",
+      "website": "https://www.orbex.com.cy",
+      "state": "pending_review"
+    },
+    {
+      "slug": "pepperstone",
+      "name": "Pepperstone",
+      "website": "https://pepperstone.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "phillip-nova",
+      "name": "Phillip Nova",
+      "website": "https://www.phillipnova.com.sg/products/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "plus500",
+      "name": "Plus500",
+      "website": "https://www.plus500.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "pu-prime",
+      "name": "PU Prime",
+      "website": "https://www.puprime.com/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "purple-trading",
+      "name": "Purple Trading",
+      "website": "https://www.purple-trading.com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "roboforex",
+      "name": "RoboForex",
+      "website": "https://roboforex.com/forex-trading/assets/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "saxo",
+      "name": "Saxo",
+      "website": "https://www.home.saxo/",
+      "state": "existing_evidence_asset"
+    },
+    {
+      "slug": "scope-markets",
+      "name": "Scope Markets",
+      "website": "https://www.scopemarkets.eu",
+      "state": "pending_review"
+    },
+    {
+      "slug": "skilling",
+      "name": "Skilling",
+      "website": "https://www.skilling.com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "spreadex",
+      "name": "Spreadex",
+      "website": "https://www.spreadex.com/financials/markets/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "squaredfinancial",
+      "name": "SquaredFinancial",
+      "website": "https://www.squaredfinancial.com",
+      "state": "pending_review"
+    },
+    {
+      "slug": "swissquote",
+      "name": "Swissquote",
+      "website": "https://www.swissquote.com/en-ch/private/trade/products/forex",
+      "state": "pending_review"
+    },
+    {
+      "slug": "tastyfx",
+      "name": "tastyfx",
+      "website": "https://www.tastyfx.com/markets/forex-trading/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "thinkmarkets",
+      "name": "ThinkMarkets",
+      "website": "https://www.thinkmarkets.com/en/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "tickmill",
+      "name": "Tickmill",
+      "website": "https://www.tickmill.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "tmgm",
+      "name": "TMGM",
+      "website": "https://www.tmgm.com/en/trading/forex",
+      "state": "pending_review"
+    },
+    {
+      "slug": "trade-nation",
+      "name": "Trade Nation",
+      "website": "https://tradenation.com/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "trading-212",
+      "name": "Trading 212",
+      "website": null,
+      "state": "pending_review"
+    },
+    {
+      "slug": "trading-com",
+      "name": "Trading.com",
+      "website": null,
+      "state": "pending_review"
+    },
+    {
+      "slug": "trive",
+      "name": "Trive",
+      "website": "https://www.trive.com/trading-forex-cfds",
+      "state": "pending_review"
+    },
+    {
+      "slug": "vantage",
+      "name": "Vantage Markets",
+      "website": "https://www.vantagemarkets.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "vt-markets",
+      "name": "VT Markets",
+      "website": "https://www.vtmarkets.com/en-asia/forex/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "windsor-brokers",
+      "name": "Windsor Brokers",
+      "website": "https://en.windsorbrokers.com/contact/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "xm",
+      "name": "XM",
+      "website": "https://www.xm.com/",
+      "state": "pending_review"
+    },
+    {
+      "slug": "xtb",
+      "name": "XTB",
+      "website": null,
+      "state": "existing_evidence_asset"
+    },
+    {
+      "slug": "xtrend",
+      "name": "XTrend",
+      "website": "https://www.xtrend.eu",
+      "state": "pending_review"
+    }
+  ]
+}
