@@ -66,7 +66,9 @@ export default async function HealthPage() {
     supabase.from("broker_promotions").select("id",{head:true,count:"exact"}).eq("status","active").lt("ends_at",new Date().toISOString()),
     supabase.from("fx_reference_rates").select("period,fetched_at",{count:"exact"}).order("period",{ascending:false}).limit(1),
     supabase.from("cot_currency_positions").select("period,fetched_at",{count:"exact"}).order("period",{ascending:false}).limit(1),
-    ...["BIS","ECB","World Bank"].map(provider=>supabase.from("macro_observations").select("period,fetched_at",{count:"exact"}).eq("provider",provider).order("period",{ascending:false}).limit(1)),
+    supabase.from("macro_observations").select("period,fetched_at",{count:"exact"}).eq("provider","BIS").order("period",{ascending:false}).limit(1),
+    supabase.from("macro_observations").select("period,fetched_at",{count:"exact"}).eq("provider","ECB").order("period",{ascending:false}).limit(1),
+    supabase.from("macro_observations").select("period,fetched_at",{count:"exact"}).eq("provider","World Bank").order("period",{ascending:false}).limit(1),
     supabase.from("macro_source_health").select("provider,last_success,last_attempt,last_error"),
   ]);
   const count=(r:{error:unknown;count:number|null})=>r.error?"Unavailable":r.count??"Unavailable";
@@ -106,7 +108,7 @@ export default async function HealthPage() {
       </Card>
       <Card title="Financial observations">
         <div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Dataset</th><th>Records</th><th>Latest period</th><th>Collection timestamp for latest period (UTC)</th><th>Age check</th></tr></thead><tbody>
-        {observationRows.map(({name,result,days})=>{const row=Array.isArray(result.data)?result.data[0]:null;return <tr key={name}><td>{name}</td><td>{count(result)}</td><td>{row?.period??"Unavailable"}</td><td>{validHealthDate(row?.fetched_at??null)?formatDate(row.fetched_at,"UTC",true):"Unavailable"}</td><td>{observationStatus(result,days)}</td></tr>})}
+        {observationRows.map(({name,result,days})=>{const row=Array.isArray(result.data)?result.data[0]:null;return <tr key={name}><td>{name}</td><td>{count(result)}</td><td>{row?.period??"Unavailable"}</td><td>{row&&validHealthDate(row.fetched_at??null)?formatDate(row.fetched_at,"UTC",true):"Unavailable"}</td><td>{observationStatus(result,days)}</td></tr>})}
         </tbody></table></div>
         <p className="text-xs text-muted">Latest-period age checks use dataset-specific thresholds (FX 5 days, positioning and BIS 14, ECB macro 45, World Bank annual 730). They are not live quote or full-series accuracy certificates.</p>
       </Card>
