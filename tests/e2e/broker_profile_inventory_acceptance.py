@@ -614,6 +614,17 @@ with sync_playwright() as p:
   expect(cards.first.get_by_role("link",name="View profile")).to_be_visible()
   expect(cards.first.get_by_role("checkbox")).to_be_visible()
   assert "1,250+" not in directory_page.locator("[data-premium-broker-directory]").inner_text()
+  directory_page.screenshot(path=str(out/f"premium-broker-directory-{width}.png"),full_page=False,animations="disabled")
+  if width==1600:
+   choices=directory_page.locator('[data-broker-card] input[type="checkbox"]:not(:disabled)')
+   assert choices.count()>=4
+   for i in range(4): choices.nth(i).click()
+   expect(directory_page.locator("[data-compare-submit]")).to_have_text("Compare selected (3)")
+   assert not choices.nth(3).is_checked()
+   directory_page.locator("[data-compare-submit]").click()
+   expect(directory_page.get_by_role("region",name="Broker comparison")).to_be_visible()
+   directory_page.goto("http://localhost:3100/brokers?q=__no_matching_broker_fixture__")
+   expect(directory_page.get_by_text("No matching brokers.",exact=False)).to_be_visible()
   directory_page.close()
 
  browser.close()

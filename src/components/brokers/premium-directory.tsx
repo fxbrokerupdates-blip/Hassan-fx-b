@@ -6,7 +6,7 @@ import { pageNum, str, type RawParams } from "@/lib/params";
 import { BrokerComparison } from "@/components/brokers/comparison";
 import { BrokerLogo } from "@/components/brokers/broker-logo";
 import { SampleBadge } from "@/components/news/badges";
-import { BrokerSelectionForm } from "./selection-form";
+import { BrokerSelectionForm, BrokerCompareSubmit } from "./selection-form";
 import styles from "./premium-directory.module.css";
 
 export async function PremiumBrokerDirectory({sp}:{sp:RawParams}){
@@ -41,11 +41,11 @@ export async function PremiumBrokerDirectory({sp}:{sp:RawParams}){
  <p className={styles.notice}>Listings are not endorsements or proof of authorization. Products, costs and eligibility vary by entity and country. <Link href="/broker-regulation">Check official regulator sources.</Link></p>
  {inventory.truncated&&<p role="status" className={styles.notice}>Directory inventory is capped; results may be incomplete.</p>}
  <BrokerComparison compared={selected.flatMap(slug=>real.filter(b=>b.slug===slug))} licenses={licenses} clearHref={href(1,false)}/>
- <BrokerSelectionForm selectedCount={selected.length} className={styles.selection}>
+ <BrokerSelectionForm key={selected.join(",")+"|"+page+"|"+JSON.stringify(filters)} selectedCount={selected.length} className={styles.selection}>
  {selected.filter(slug=>!visible.some(b=>b.slug===slug)).map(slug=><input type="hidden" name="compare" value={slug} key={slug}/>)}
  {Object.entries(filters).map(([k,v])=><input type="hidden" name={k} value={v??""} key={k}/>)}
  <input type="hidden" name="page" value={page}/>
- <div className={styles.resultbar}><div><h2>Broker Directory</h2><p>{inventory.unavailable?"Inventory unavailable":filtered.length+" results"} · Select up to 3 for comparison</p></div><div><Link href="/brokers">Reset filters</Link><button type="submit" className={styles.gold} data-compare-submit>Compare selected ({selected.length})</button></div></div>
+ <div className={styles.resultbar}><div><h2>Broker Directory</h2><p>{inventory.unavailable?"Inventory unavailable":filtered.length+" results"} · Select up to 3 for comparison</p></div><div><Link href="/brokers">Reset filters</Link><BrokerCompareSubmit className={styles.gold}/></div></div>
  {visible.length===0?<p className={styles.empty}>{inventory.unavailable?"Broker directory could not be loaded.":"No matching brokers."} <Link href="/brokers">Reset filters</Link></p>:
  <div className={styles.grid}>{visible.map(b=>{const checks=b.is_sample?[]:records(b.id);const facts=[{label:"Regulation",value:checks.length?options(checks.map(r=>r.regulator)).join(", "):"Check profile",Icon:ShieldCheck},{label:"Minimum deposit",value:val(b.min_deposit),Icon:Wallet},{label:"Platforms",value:val(b.platforms),Icon:Monitor},{label:"Instruments",value:val(b.instruments),Icon:ChartNoAxesCombined}];return <article key={b.id} className={styles.card} data-broker-card={b.slug}>
  <div className={styles.cardtop}><div className={styles.logo}><BrokerLogo name={b.name} url={b.logo_url}/></div><div className={styles.identity}><Link href={"/brokers/"+b.slug} className={styles.name}>{b.name}</Link><span className={checks.length?styles.checked:styles.pending}>{b.is_sample?"Sample profile":checks.length?"Entity records checked":"Under review"}</span><SampleBadge show={b.is_sample}/>{b.is_sponsored&&<span className={styles.pending}>Sponsored</span>}</div></div>
