@@ -194,17 +194,26 @@ assert len(wave_incoming)==5
 scoped_deposits=root/"research/broker-scoped-deposits-2026-12-07.sql"
 deposit_incoming=json.loads(scoped_deposits.read_text().split("DECLARE incoming jsonb := '",1)[1].split("'::jsonb;",1)[0].replace("''","'"))
 assert len(deposit_incoming)==9 and len({x["slug"] for x in deposit_incoming})==4
+regulatory=root/"research/regulator-exact-listing-restrictions-2026-12-07.sql"
+regulatory_incoming=json.loads(regulatory.read_text().split("DECLARE incoming jsonb := '",1)[1].split("'::jsonb;",1)[0].replace("''","'"))
+assert len(regulatory_incoming)==8
+# Run the existing official RSS worker database acceptance, including the new access-denial policy.
+subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(root/"tests/db/official_news_worker.sql")],check=True)
 def snapshot():
  return json.loads(sql("select jsonb_object_agg(slug,jsonb_build_object('facts',profile_facts,'approved',last_verified_at,'deposit',min_deposit))::text from brokers where not is_sample"))
 before=snapshot()
+reg_before=sql("select jsonb_agg(to_jsonb(r) order by r.id)::text from broker_regulations r")
 for row in rows:
  assert before[row["slug"]]["facts"]==row["research"]["facts"],("Original inventory mismatch",row["slug"])
-for file in (wave,batch,scoped_deposits):
+for file in (wave,batch,scoped_deposits,regulatory):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(file)],check=True)
 after=snapshot()
-for file in (wave,batch,scoped_deposits):
+for file in (wave,batch,scoped_deposits,regulatory):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(file)],check=True)
 assert snapshot()==after,"Research replay changed evidence or approvals"
+assert sql("select jsonb_agg(to_jsonb(r) order by r.id)::text from broker_regulations r")==reg_before,"Regulatory status or licence unexpectedly changed"
+for item in regulatory_incoming:
+ assert item["fact"] in after[item["slug"]]["facts"],item["slug"]
 assert before.keys()==after.keys()
 for slug in before:
  assert before[slug]["approved"]==after[slug]["approved"],slug
