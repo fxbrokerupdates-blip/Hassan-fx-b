@@ -1,0 +1,21 @@
+name: Saxo official digital logo preparation
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths: ['scripts/saxo_logo_prepare.py','.github/workflows/saxo-logo-prepare.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y librsvg2-bin
+          python3 -m venv /tmp/saxo-logo
+          /tmp/saxo-logo/bin/pip install Pillow==11.3.0
+          /tmp/saxo-logo/bin/python -u scripts/saxo_logo_prepare.py
