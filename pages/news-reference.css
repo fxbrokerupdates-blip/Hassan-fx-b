@@ -252,3 +252,38 @@ body.reference-public .nd-editorial-v1 .nd-topic-link{display:block;color:#f5cc6
 .nd-editorial-v1 #nd-market iframe{min-height:326px!important}
 @media(max-width:1250px){.nd-editorial-v1 .nd-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.nd-editorial-v1 .nd-topic-grid{grid-template-columns:1fr}.nd-editorial-v1 .nd-topic-card{padding:10px}.nd-editorial-v1 .nd-main-column{gap:9px}}
+
+/* Editorial refinement: data-led content, no empty topic or popularity panels. */
+.nd-editorial-v2{background:radial-gradient(ellipse at 30% 0,#102a42,#071a2b 48%,#041423)}
+.nd-editorial-v2 .nd-content{background:transparent}
+.nd-editorial-v2 .nd-panel{background:linear-gradient(125deg,#10283c,#071b2b 55%,#051727);border-color:#b68d42;box-shadow:0 4px 15px #0003}
+.nd-editorial-v2 .nd-hero-art{width:42%;right:2%;object-fit:cover;object-position:center 48%;opacity:.86}
+body.reference-public .nd-editorial-v2 .nd-title{font-size:15px;font-weight:650;line-height:1.35}
+.nd-editorial-v2 .nd-meta{font-size:12px;color:#c2d6e7}
+.nd-editorial-v2 .nd-row{min-height:66px;grid-template-columns:115px minmax(0,1fr) auto;gap:13px}
+.nd-editorial-v2 .nd-thumb{height:54px;border-color:#426079;border-radius:8px}
+.nd-editorial-v2 .nd-thumb img{object-fit:cover;object-position:center}
+.nd-editorial-v2 .nd-panel-head{border-color:#345369}
+.nd-editorial-v2 .nd-data-brief{padding:12px 0 8px}
+.nd-editorial-v2 .nd-brief-head{display:flex;align-items:start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nd-editorial-v2 .nd-brief-head h3{font-size:15px;color:#f7cd68;margin:0 0 4px;font-weight:750}
+.nd-editorial-v2 .nd-brief-head p{font-size:11px;color:#bfd0de;margin:0}
+.nd-editorial-v2 .nd-brief-source{font-size:10px;color:#d6e3ef;border:1px solid #456079;padding:4px 8px;border-radius:20px;white-space:nowrap}
+.nd-editorial-v2 .nd-brief-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.nd-editorial-v2 .nd-brief-metric{display:grid;gap:5px;min-width:0;background:linear-gradient(130deg,#19374c,#0c2437);border:1px solid #365169;border-radius:10px;padding:11px 9px}
+.nd-editorial-v2 .nd-brief-metric strong{font-size:18px;color:#f4f8fc;line-height:1.15;overflow-wrap:anywhere}
+.nd-editorial-v2 .nd-brief-metric>span{font-size:15px;font-weight:750}
+.nd-editorial-v2 .nd-brief-metric small{font-size:10px;color:#b4c8db;line-height:1.35}
+.nd-editorial-v2 .nd-pos{color:#69e7a1}.nd-editorial-v2 .nd-neg{color:#ff8b8e}
+.nd-editorial-v2 .nd-brief-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.nd-editorial-v2 .nd-brief-foot small{font-size:10px;color:#b7c9d9}
+.nd-editorial-v2 .nd-brief-foot .nd-topic-link{margin:0;padding:0;border:0;white-space:normal}
+.nd-editorial-v2 .nd-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nd-editorial-v2 .nd-topic-top img{width:52px;height:40px}
+.nd-editorial-v2 .nd-research-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 0}
+body.reference-public .nd-editorial-v2 .nd-research-link{display:flex;align-items:center;gap:7px;color:#dbe8f5;text-decoration:none;background:#0c2639;border:1px solid #345068;border-radius:8px;padding:9px;font-size:12px;font-weight:600}
+.nd-editorial-v2 .nd-research-link svg{width:17px;height:17px;color:#e6b64e}.nd-editorial-v2 .nd-research-link span:last-child{margin-left:auto;color:#e6bd61}
+.nd-editorial-v2 .nd-topic-story{font-weight:600;font-size:13px}
+.nd-editorial-v2 .nd-topic-card{background:linear-gradient(140deg,#102f47,#0a2133)}
+@media(max-width:1250px){.nd-editorial-v2 .nd-brief-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.nd-editorial-v2 .nd-hero-art{opacity:.22;width:60%;object-fit:contain}.nd-editorial-v2 .nd-row{grid-template-columns:66px minmax(0,1fr);gap:7px}.nd-editorial-v2 .nd-thumb{height:45px}.nd-editorial-v2 .nd-title{font-size:13px!important}.nd-editorial-v2 .nd-meta{font-size:10px}.nd-editorial-v2 .nd-brief-metrics,.nd-editorial-v2 .nd-research-links{grid-template-columns:repeat(2,minmax(0,1fr))}.nd-editorial-v2 .nd-topic-grid{grid-template-columns:1fr}.nd-editorial-v2 .nd-brief-head,.nd-editorial-v2 .nd-brief-foot{flex-wrap:wrap}}
