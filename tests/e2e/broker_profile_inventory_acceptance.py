@@ -255,6 +255,10 @@ for _ in range(2): subprocess.run(["psql","-X","-q","-h","localhost","-p","55433
 assert sql("select count(*) from broker_regulations where regulator='DFSA' and license_number='F004403' and status='withdrawn' and verified_at is null")=="1"
 assert sql("select jsonb_agg(to_jsonb(r) order by r.id)::text from broker_regulations r where not (r.regulator='DFSA' and r.license_number='F004403')")==other_before
 print("PASS exact withdrawal disposition, no active verification promotion, unrelated entities preserved and idempotent replay")
+observations=root/"research/broker-regulator-batch-disposition-observations-2026-12-07.sql"
+for _ in range(2): subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(observations)],check=True)
+assert sql("select count(*) from broker_regulations where observed_disposition in ('restricted','renunciation_review') and status='unverified' and verified_at is null")=="3"
+assert sql("select count(*) from broker_regulations where observed_disposition is not null and status='verified'")=="0"
 for item in regulatory_incoming:
  assert item["fact"] in after[item["slug"]]["facts"],item["slug"]
 assert before.keys()==after.keys()
@@ -416,6 +420,7 @@ with sync_playwright() as p:
   page.goto("http://localhost:3100/broker-regulation?q="+lic)
   expect(page.get_by_role("row").filter(has_text=lic).filter(has_text="Licensed-list entry matched")).to_be_visible()
  page.goto("http://localhost:3100/brokers/orbex")
+ expect(page.locator("[data-regulatory-disposition]").get_by_text("Voluntary renunciation under examination",exact=True)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("under examination for voluntary renunciation",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()
  for slug in ["anzo-capital","fxpesa","windsor-brokers"]:
@@ -430,6 +435,7 @@ with sync_playwright() as p:
  expect(page.locator("#broker-regulation").get_by_text("voluntary withdrawal",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("Recorded withdrawn — not active",exact=True)).to_be_visible()
  page.goto("http://localhost:3100/brokers/squaredfinancial")
+ expect(page.locator("[data-regulatory-disposition]").get_by_text("Voluntary renunciation under examination",exact=True)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("Under examination for voluntary renunciation",exact=False)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()
  for w in (390,430,1024,1280,1366,1440,1920):

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasRecordedLicenseCheck, recordedLicenseStatus } from "../../src/lib/data/broker-license-rules";
+import { hasRecordedLicenseCheck, recordedLicenseStatus, recordedDisposition } from "../../src/lib/data/broker-license-rules";
 
 const now = Date.parse("2026-11-25T12:00:00Z");
 // Synthetic test case; not a claim that any actual broker has a licence.
@@ -38,3 +38,6 @@ it("expires the recorded-check indicator after 90 days without erasing historica
 });
 
 it("treats withdrawal as a distinct non-active disposition",()=>{expect(hasRecordedLicenseCheck({...valid,status:"withdrawn"},now)).toBe(false);expect(recordedLicenseStatus({...valid,status:"withdrawn"},now)).toBe("Recorded withdrawn — not active");});
+
+it("withholds a checked badge on all adverse observations even if a stale verified flag persists",()=>{for(const observed_disposition of ["restricted","suspended","withdrawn","revoked","expired","renunciation_review"])expect(hasRecordedLicenseCheck({...valid,observed_disposition},now)).toBe(false);});
+it("keeps indexed source quality distinct from final authorization",()=>{const r={...valid,status:"unverified",observed_disposition:"renunciation_review",disposition_observed_on:"2026-11-25",disposition_evidence_kind:"indexed_register",disposition_source:valid.verification_url,disposition_summary:"Review pending"};expect(recordedDisposition(r)?.quality).toContain("direct recheck");expect(hasRecordedLicenseCheck(r,now)).toBe(false);expect(recordedDisposition({...r,disposition_source:"javascript:alert(1)"})).toBeNull();});
