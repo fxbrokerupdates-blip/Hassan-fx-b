@@ -13,6 +13,7 @@ import { createSupabaseServer } from "@/lib/supabase/server";
 import { audit, diffKeys } from "@/lib/admin/audit";
 import { readingMinutes, slugify } from "@/lib/utils";
 import { createNotification } from "@/lib/admin/notify";
+import { collectedReviewError } from "@/lib/news/editorial-review";
 
 export interface SaveState { ok?: boolean; error?: string; errors?: Record<string, string>; message?: string }
 
@@ -73,6 +74,12 @@ export async function saveResourceAction(key: string, id: string | null, _: Save
   } else {
     const { data: prev } = await supabase.from(resource.table).select("*").eq(pk, id).maybeSingle();
     before = prev;
+    if (!before) return {error:"Record unavailable."};
+    if (resource.table === "news_articles" && before.source_id) {
+      const {data: source, error: sourceError} = await supabase.from("news_sources").select("collection_permitted").eq("id", String(before.source_id)).maybeSingle();
+      const issue = collectedReviewError(before, {...before,...values}, fd.get("_source_review_confirmed")==="on", !sourceError && source?.collection_permitted===true);
+      if (issue) return {error:issue};
+    }
     const { data: changed, error } = await supabase.from(resource.table).update(values).eq(pk, id).select(pk).maybeSingle();
     if (error || !changed) return { error: error ? friendly(error) : "Record was not updated." };
   }
@@ -84,7 +91,7 @@ export async function saveResourceAction(key: string, id: string | null, _: Save
   if (fd.get("_notify") === "on" && becamePublished && savedId) {
     await createNotificationForContent(resource.table, savedId, values);
   }
-  await audit(isNew ? "create" : becamePublished ? "publish" : "update", resource.table, savedId, diffKeys(before, values));
+  await audit(isNew ? "create" : becamePublished ? "publish" : "update", resource.table, savedId, {...diffKeys(before, values), ...(resource.table==="news_articles" && before?.source_id && (values.status==="published"||values.status==="scheduled") ? {source_review_confirmed:true} : {})});
   revalidatePath(`/admin/r/${key}`);
   revalidatePath("/", "layout");
   if (isNew) redirect(`/admin/r/${key}/${savedId}?saved=1`);
@@ -135,6 +142,11 @@ export async function bulkStatusAction(key: string, ids: string[], value: string
   if (!ids.length || ids.length > 200) return { error: "Select 1–200 records." };
   const supabase = await createSupabaseServer();
   const pk = PK[resource.table] ?? "id";
+  if (resource.table === "news_articles" && ["published","scheduled","rejected"].includes(value)) {
+    const {data: rows,error: lookupError} = await supabase.from("news_articles").select("id,source_id,status").in(pk,ids);
+    if (lookupError || !rows || rows.length !== new Set(ids).size) return {error:"Some selected articles are unavailable."};
+    if (rows.some(row=>row.source_id)) return {error:"Collected articles require individual source review or rejection reasons. Open each article instead."};
+  }
   const { error, count } = await supabase.from(resource.table).update({ [resource.bulkStatus.field]: value }, { count: "exact" }).in(pk, ids);
   if (error) return { error: friendly(error) };
   if(!count)return {error:"No records were updated."};
