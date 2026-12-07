@@ -241,6 +241,10 @@ sixth_deposits=root/"research/broker-scoped-deposit-batch-06-2026-12-07.sql"
 sixth_deposit_incoming=json.loads(sixth_deposits.read_text().split("DECLARE incoming jsonb := '",1)[1].split("'::jsonb;",1)[0].replace("''","'"))
 assert len(sixth_deposit_incoming)==3
 subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(sixth_deposits)],check=True)
+seventh_deposits=root/"research/broker-scoped-deposit-batch-07-2026-12-07.sql"
+seventh_deposit_incoming=json.loads(seventh_deposits.read_text().split("DECLARE incoming jsonb := '",1)[1].split("'::jsonb;",1)[0].replace("''","'"))
+assert len(seventh_deposit_incoming)==6
+subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(seventh_deposits)],check=True)
 after=snapshot()
 for file in (wave,batch,scoped_deposits,regulatory,scoped_deposits_two):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(file)],check=True)
@@ -251,7 +255,11 @@ subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","
 subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(fifth_deposits)],check=True)
 subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(priority_evidence)],check=True)
 subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(sixth_deposits)],check=True)
+subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(seventh_deposits)],check=True)
 assert snapshot()==after,"Research replay changed evidence or approvals"
+for item in seventh_deposit_incoming:
+ assert after[item["slug"]]["deposit"]==item["deposit"],item["slug"]
+ assert all(f in after[item["slug"]]["facts"] for f in item["facts"]),item["slug"]
 for item in sixth_deposit_incoming:
  assert after[item["slug"]]["deposit"]==item["deposit"],item["slug"]
  assert all(f in after[item["slug"]]["facts"] for f in item["facts"]),item["slug"]
@@ -298,7 +306,7 @@ for item in deposit_incoming:
  assert item["fact"] in after[item["slug"]]["facts"],item["slug"]
  assert after[item["slug"]]["deposit"]==item["deposit"],item["slug"]
 for slug in before:
- if slug not in {x["slug"] for x in deposit_incoming+reconciled_incoming+fourth_deposit_incoming+fifth_deposit_incoming+sixth_deposit_incoming+[x for x in new_deposit_incoming if "deposit" in x]}: assert before[slug]["deposit"]==after[slug]["deposit"],slug
+ if slug not in {x["slug"] for x in deposit_incoming+reconciled_incoming+fourth_deposit_incoming+fifth_deposit_incoming+sixth_deposit_incoming+seventh_deposit_incoming+[x for x in new_deposit_incoming if "deposit" in x]}: assert before[slug]["deposit"]==after[slug]["deposit"],slug
 # Compare the browser against the exact persisted evidence only after checking
 # the original inventory and the new import independently.
 for row in rows:
@@ -337,7 +345,7 @@ with sync_playwright() as p:
   if r["slug"]=="fxpesa":
    expect(page.get_by_role("img",name="FXPesa logo unavailable").first).to_be_visible()
    expect(page.locator("[data-broker-logo-fallback]").first).to_contain_text("FXP")
-  if r["slug"] in {x["slug"] for x in deposit_incoming+reconciled_incoming+fourth_deposit_incoming+fifth_deposit_incoming+sixth_deposit_incoming+[x for x in new_deposit_incoming if "deposit" in x]}:
+  if r["slug"] in {x["slug"] for x in deposit_incoming+reconciled_incoming+fourth_deposit_incoming+fifth_deposit_incoming+sixth_deposit_incoming+seventh_deposit_incoming+[x for x in new_deposit_incoming if "deposit" in x]}:
    expect(page.locator("#broker-details").get_by_text(after[r["slug"]]["deposit"],exact=True)).to_be_visible()
   coverage=page.locator("#broker-field-coverage")
   assert coverage.count()==1,("Profile evidence failed strict validation",r["slug"])
