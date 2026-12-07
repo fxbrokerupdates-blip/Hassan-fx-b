@@ -6,6 +6,7 @@ import { isProviderConfigured } from "@/lib/ai/providers";
 import { emailConfigured } from "@/lib/email";
 import { serverEnv } from "@/lib/server-env";
 import { formatDate, timeAgo, cn } from "@/lib/utils";
+import {events,ECONOMIC_SCHEDULE_CHECKED,CALENDAR_CURRENCIES} from "@/lib/data/economic-events";
 import { newsSourceHealth, newsCollectorHealth, safeSourceError, validHealthDate } from "@/lib/data/news-source-health";
 
 export const metadata = { title: "System Health" };
@@ -52,6 +53,30 @@ export default async function HealthPage() {
     { name: "Email provider", status: emailConfigured() ? "Connected" : "Not Configured", detail: "Resend (EMAIL_PROVIDER=resend). Not verified until a send succeeds." },
     { name: "Web push (OneSignal)", status: serverEnv.oneSignalKey ? "Connected" : "Not Configured", detail: "Architecture prepared; delivery requires configuration" },
   ];
+  // RLS-bound reads only. Count errors are unavailable, never zero or healthy.
+  const [brokerTotal,brokerDeposits,brokerLogos,brokerChecks,regTotal,regChecked,regMissing,offers,expiredOffers,fx,cot,bis,ecb,world,macroHealth]=await Promise.all([
+    supabase.from("brokers").select("id",{head:true,count:"exact"}).eq("is_sample",false),
+    supabase.from("brokers").select("id",{head:true,count:"exact"}).eq("is_sample",false).not("min_deposit","is",null),
+    supabase.from("brokers").select("id",{head:true,count:"exact"}).eq("is_sample",false).not("logo_url","is",null),
+    supabase.from("brokers").select("id",{head:true,count:"exact"}).eq("is_sample",false).not("last_verified_at","is",null),
+    supabase.from("broker_regulations").select("id",{head:true,count:"exact"}),
+    supabase.from("broker_regulations").select("id",{head:true,count:"exact"}).eq("status","verified").gte("verified_at",new Date(Date.now()-90*86400000).toISOString()).lte("verified_at",new Date().toISOString()),
+    supabase.from("broker_regulations").select("id",{head:true,count:"exact"}).is("license_number",null),
+    supabase.from("broker_promotions").select("id",{head:true,count:"exact"}),
+    supabase.from("broker_promotions").select("id",{head:true,count:"exact"}).eq("status","active").lt("ends_at",new Date().toISOString()),
+    supabase.from("fx_reference_rates").select("period,fetched_at",{count:"exact"}).order("period",{ascending:false}).limit(1),
+    supabase.from("cot_currency_positions").select("period,fetched_at",{count:"exact"}).order("period",{ascending:false}).limit(1),
+    ...["BIS","ECB","World Bank"].map(provider=>supabase.from("macro_observations").select("period,fetched_at",{count:"exact"}).eq("provider",provider).order("period",{ascending:false}).limit(1)),
+    supabase.from("macro_source_health").select("provider,last_success,last_attempt,last_error"),
+  ]);
+  const count=(r:{error:unknown;count:number|null})=>r.error?"Unavailable":r.count??"Unavailable";
+  const observationRows=[{name:"ECB exchange reference rates / currency strength",result:fx,days:5},{name:"CFTC currency positioning",result:cot,days:14},{name:"BIS observations",result:bis,days:14},{name:"ECB macro observations",result:ecb,days:45},{name:"World Bank annual indicators",result:world,days:730}];
+  const observationStatus=(r:{error:unknown;data:unknown},days:number)=>{
+    if(r.error||!Array.isArray(r.data)||!r.data.length)return "Unavailable";
+    const age=Date.now()-Date.parse(String(r.data[0]?.period??""));
+    if(!Number.isFinite(age)||age<0)return "Under review";
+    return age>days*86400000?"Latest observation old":"Recent observation";
+  };
   return (
     <div className="space-y-6">
       <AdminHeader title="System" gold="Health" description="Statuses are derived from real checks and recent results. “Connected” means credentials exist but no successful call has proven it yet." />
@@ -70,6 +95,23 @@ export default async function HealthPage() {
         {(sources??[]).map(s=>{const state=newsSourceHealth(s);return <tr key={s.id} data-source-state={state}><td>{s.name}</td><td>{state}{!s.enabled&&state==="Unavailable"?" · paused":""}</td><td className="whitespace-nowrap">{validHealthDate(s.last_success_at)?formatDate(s.last_success_at!,"UTC",true):"—"}</td><td className="whitespace-nowrap">{validHealthDate(s.last_fetched_at)?formatDate(s.last_fetched_at!,"UTC",true):"—"}</td><td className="whitespace-nowrap">{s.enabled&&s.collection_permitted&&validHealthDate(s.next_run_at)?formatDate(s.next_run_at!,"UTC",true):"—"}</td><td>{s.articles_collected}</td><td>{s.consecutive_failures}</td><td className="max-w-64 break-words text-xs">{safeSourceError(s.last_error)}</td></tr>})}
         {(sources??[]).length===0&&<tr><td colSpan={8} className="p-6 text-center text-muted">No sources configured.</td></tr>}
         </tbody></table></div>}
+      </Card>
+      <Card title="Broker and market data coverage">
+        <div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Coverage</th><th>Recorded result</th></tr></thead><tbody>
+        <tr><td>Broker profiles</td><td>{count(brokerTotal)} records · {count(brokerChecks)} dated checks · {count(brokerLogos)} logos · {count(brokerDeposits)} deposits</td></tr>
+        <tr><td>Regulatory records</td><td>{count(regTotal)} records · {count(regChecked)} recorded checks within 90 days · {count(regMissing)} without licence number</td></tr>
+        <tr><td>Promotions</td><td>{count(offers)} recorded · {count(expiredOffers)} active records past expiry</td></tr>
+        <tr><td>Economic calendar</td><td>{CALENDAR_CURRENCIES.length} currencies · {events.length} scheduled entries · {events.filter(e=>e.actual||e.previous||e.revisedPrevious).length} entries with release values · reminder source checked {ECONOMIC_SCHEDULE_CHECKED}</td></tr>
+        </tbody></table></div><p className="text-xs text-muted">Recorded checks are not complete-profile approvals or current regulatory guarantees. An active record past expiry must not be shown as a current offer.</p>
+      </Card>
+      <Card title="Financial observations">
+        <div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Dataset</th><th>Records</th><th>Latest period</th><th>Collection timestamp for latest period (UTC)</th><th>Age check</th></tr></thead><tbody>
+        {observationRows.map(({name,result,days})=>{const row=Array.isArray(result.data)?result.data[0]:null;return <tr key={name}><td>{name}</td><td>{count(result)}</td><td>{row?.period??"Unavailable"}</td><td>{validHealthDate(row?.fetched_at??null)?formatDate(row.fetched_at,"UTC",true):"Unavailable"}</td><td>{observationStatus(result,days)}</td></tr>})}
+        </tbody></table></div>
+        <p className="text-xs text-muted">Latest-period age checks use dataset-specific thresholds (FX 5 days, positioning and BIS 14, ECB macro 45, World Bank annual 730). They are not live quote or full-series accuracy certificates.</p>
+      </Card>
+      <Card title="Macro collection monitoring">
+        {macroHealth.error?<p role="alert">Macro source monitoring unavailable.</p>:<div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Provider</th><th>Last success</th><th>Last attempt</th><th>Latest failure</th></tr></thead><tbody>{(macroHealth.data??[]).map(s=><tr key={s.provider}><td>{s.provider}</td><td>{validHealthDate(s.last_success)?formatDate(s.last_success,"UTC",true):"Unavailable"}</td><td>{validHealthDate(s.last_attempt)?formatDate(s.last_attempt,"UTC",true):"Unavailable"}</td><td>{safeSourceError(s.last_error)}</td></tr>)}{!macroHealth.data?.length&&<tr><td colSpan={4}>No source history recorded.</td></tr>}</tbody></table></div>}
       </Card>
       <Card title="Recent application errors">
         <table className="table-clean"><thead><tr><th>When</th><th>Level</th><th>Source</th><th>Message</th></tr></thead>

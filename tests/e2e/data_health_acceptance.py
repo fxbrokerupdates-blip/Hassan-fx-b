@@ -25,6 +25,11 @@ with sync_playwright() as p:
   expect(row).to_have_count(1)
   expect(row).to_have_attribute("data-source-state","Unavailable" if label=="Paused" else label)
  expect(admin.get_by_text("Pending editorial review: "+pending,exact=False)).to_be_visible()
+ expect(admin.get_by_text("Broker and market data coverage",exact=True)).to_be_visible()
+ expect(admin.get_by_role("row").filter(has_text="Broker profiles")).to_contain_text(sql("select count(*) from brokers where not is_sample")+" records")
+ expect(admin.get_by_role("row").filter(has_text="ECB exchange reference rates / currency strength")).to_contain_text(sql("select count(*) from fx_reference_rates"))
+ expect(admin.get_by_role("row").filter(has_text="CFTC currency positioning")).to_contain_text(sql("select count(*) from cot_currency_positions"))
+ expect(admin.get_by_role("row").filter(has_text="World Bank annual indicators")).to_contain_text(sql("select count(*) from macro_observations where provider='World Bank'"))
  expect(admin.locator('[data-health-check="News collector"]')).not_to_contain_text("Healthy")
  assert "fixture-private" not in admin.content()
  for width in [390,1440]:

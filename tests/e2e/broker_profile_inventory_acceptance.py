@@ -217,11 +217,18 @@ reconciled=root/"research/broker-existing-evidence-deposit-reconciliation-2026-1
 reconciled_incoming=json.loads(reconciled.read_text().split("DECLARE incoming jsonb := '",1)[1].split("'::jsonb;",1)[0].replace("''","'"))
 assert len(reconciled_incoming)==8
 subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(reconciled)],check=True)
+restrictions=root/"research/broker-regulator-batch-entity-restrictions-2026-12-07.sql"
+restriction_incoming=json.loads(restrictions.read_text().split("DECLARE incoming jsonb := '",1)[1].split("'::jsonb;",1)[0].replace("''","'"))
+assert len(restriction_incoming)==3
+subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(restrictions)],check=True)
 after=snapshot()
 for file in (wave,batch,scoped_deposits,regulatory,scoped_deposits_two):
  subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(file)],check=True)
 subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(reconciled)],check=True)
+subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(restrictions)],check=True)
 assert snapshot()==after,"Research replay changed evidence or approvals"
+for item in restriction_incoming:
+ assert item["fact"] in after[item["slug"]]["facts"]
 for item in reconciled_incoming:
  assert after[item["slug"]]["deposit"]==item["deposit"],item["slug"]
 assert sql("select jsonb_agg(to_jsonb(r) order by r.id)::text from broker_regulations r")==reg_before,"Regulatory status or licence unexpectedly changed"
