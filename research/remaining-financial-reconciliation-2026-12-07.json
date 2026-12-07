@@ -1,0 +1,37 @@
+{
+  "reviewedOn": "2026-12-07",
+  "sourceRun": 47782886921,
+  "method": "Compare every stored identity to independently retrieved official series. Numerical equality via JS Number; tolerance separately reported, not exact decimal proof. No production writes.",
+  "reports": [
+    {
+      "dataset": "world",
+      "sourceRows": 143,
+      "stored": 143,
+      "exact": 143,
+      "roundedWithin1e9": 0,
+      "missing": [],
+      "discrepancies": [],
+      "sourceJob": 146505879635
+    },
+    {
+      "dataset": "bis",
+      "sourceRows": 3958,
+      "stored": 3068,
+      "exact": 3068,
+      "roundedWithin1e9": 0,
+      "missing": [],
+      "discrepancies": [],
+      "sourceJob": 146505879931
+    },
+    {
+      "dataset": "cot",
+      "sourceRows": 378,
+      "stored": 378,
+      "exact": 378,
+      "roundedWithin1e9": 0,
+      "missing": [],
+      "discrepancies": [],
+      "sourceJob": 146505880212
+    }
+  ]
+}
