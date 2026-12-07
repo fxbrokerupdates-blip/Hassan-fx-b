@@ -259,6 +259,8 @@ observations=root/"research/broker-regulator-batch-disposition-observations-2026
 for _ in range(2): subprocess.run(["psql","-X","-q","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-f",str(observations)],check=True)
 assert sql("select count(*) from broker_regulations where observed_disposition in ('restricted','renunciation_review') and status='unverified' and verified_at is null")=="3"
 assert sql("select count(*) from broker_regulations where observed_disposition is not null and status='verified'")=="0"
+sql("DO $ BEGIN BEGIN UPDATE broker_regulations SET disposition_summary=NULL WHERE observed_disposition='restricted'; RAISE EXCEPTION 'Missing disposition evidence accepted'; EXCEPTION WHEN check_violation THEN NULL; END; END $")
+assert sql("select count(*) from broker_regulations where observed_disposition='restricted' and disposition_summary is not null")=="1"
 for item in regulatory_incoming:
  assert item["fact"] in after[item["slug"]]["facts"],item["slug"]
 assert before.keys()==after.keys()
@@ -419,6 +421,9 @@ with sync_playwright() as p:
   expect(page.locator("#broker-regulation").get_by_text("Recorded checked",exact=False)).to_be_visible()
   page.goto("http://localhost:3100/broker-regulation?q="+lic)
   expect(page.get_by_role("row").filter(has_text=lic).filter(has_text="Licensed-list entry matched")).to_be_visible()
+ page.goto("http://localhost:3100/brokers/trive")
+ expect(page.locator("[data-regulatory-disposition]").get_by_text("Restricted activity recorded",exact=True)).to_be_visible()
+ expect(page.locator("#broker-regulation").get_by_text("Not independently checked",exact=False)).to_be_visible()
  page.goto("http://localhost:3100/brokers/orbex")
  expect(page.locator("[data-regulatory-disposition]").get_by_text("Voluntary renunciation under examination",exact=True)).to_be_visible()
  expect(page.locator("#broker-regulation").get_by_text("under examination for voluntary renunciation",exact=False)).to_be_visible()
