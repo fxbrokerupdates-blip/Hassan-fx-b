@@ -5,7 +5,7 @@ select 'user_roles|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by u
 select 'user_preferences|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by user_id),'')) from public.user_preferences t;
 select 'user_consents|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.user_consents t;
 select 'brokers|'||md5(coalesce(string_agg((to_jsonb(t)-'profile_facts')::text,E'\n' order by id),'')) from public.brokers t;
-select 'regulations|'||md5(coalesce(string_agg((to_jsonb(t)-'legal_entity')::text,E'\n' order by id),'')) from public.broker_regulations t;
+select 'regulations|'||md5(coalesce(string_agg((to_jsonb(t)-ARRAY['legal_entity','observed_disposition','disposition_observed_on','disposition_effective_on','disposition_evidence_kind','disposition_source','disposition_summary'])::text,E'\n' order by id),'')) from public.broker_regulations t;
 select 'news|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.news_articles t;
 select 'saved|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.saved_content t;
 select 'watchlist|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by user_id,symbol),'')) from public.personal_watchlist t;
