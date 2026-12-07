@@ -56,6 +56,18 @@ with sync_playwright() as p:
  assert sql("select status from news_articles where id='%s' and published_at is not null"%aid)=="published"
  guest.goto(base+"/news/editorial-acceptance-fixture")
  expect(guest.get_by_role("heading",name="Editorial acceptance fixture",exact=True)).to_be_visible()
+ assert sql("select count(*) from fx_editorial_private.attestations where article_id='%s' and decision='published' and accuracy_confirmed and rights_confirmed"%aid)=="1"
+ assert sql("select count(*) from fx_editorial_private.attestations where article_id='%s' and decision='rejected' and rejection_reason='Fixture rejection reason'"%aid)=="1"
+ assert sql("select count(*) from fx_editorial_private.attestations a join news_articles n on n.id=a.article_id where a.article_id='%s' and a.decision='published' and a.version=fx_editorial_private.version(n)"%aid)=="1"
+ # Try the actual database boundary as a trusted worker; even service_role cannot bypass review.
+ def denied(q):
+  proc=subprocess.run(["psql","-X","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-tAc",q],capture_output=True,text=True)
+  assert proc.returncode!=0,(q,proc.stdout)
+ denied("set role service_role; update public.news_articles set summary='Unreviewed worker edit' where id='%s'"%aid)
+ denied("set role service_role; update public.news_articles set source_id=null where id='%s'"%aid)
+ denied("set role service_role; select * from fx_editorial_private.attestations")
+ denied("set role anon; select public.review_collected_article('%s','{}',true,true)"%aid)
+ assert sql("select summary from news_articles where id='%s'"%aid)=="Original fixture summary"
  # Actual member navigation; all nine currencies, values and timezone conversion.
  cal=base+"/economic-calendar"
  guest.goto(cal+"?range=all")

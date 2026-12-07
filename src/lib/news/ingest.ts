@@ -69,7 +69,8 @@ export async function ingestSource(db: SupabaseClient, source: Source, settings:
           brokers: brokers ?? [], hotKeywords: settings.hot_keywords, riskKeywords: settings.high_risk_keywords });
         const originalDate=normalizeDate(item.publishedAt);
         const gate=publicationGate({regulator,trusted:source.trusted,autoPublish:source.auto_publish,highRisk:c.highRisk,originalDate,link});
-        const publish=gate.publish&&!secFeed;
+        // Collected material always requires individual, version-bound attestation.
+        const publish=false;
         const base = slugify(item.title, 120) || "news";
         const row = {
           news_type: source.news_type, slug: `${base}-${hash.slice(0, 6)}`, title: truncate(item.title, 300),
@@ -77,7 +78,7 @@ export async function ingestSource(db: SupabaseClient, source: Source, settings:
           category_id: source.category_id, broker_id: regulator?null:(source.broker_id ?? c.brokerId), market: c.market, market_impact:c.marketImpact, country: source.country,
           source_id: source.id, source_name: source.name, original_url: link, original_published_at: originalDate,
           author_name: item.author ? truncate(item.author, 120) : null, priority: c.priority,
-          status: publish ? "published" : "pending_review", needs_review_reason: publish?null:[secFeed?"SEC filing metadata: review parent entity and original filing before publication":gate.reason,...c.reasons].filter(Boolean).join("; "),
+          status: publish ? "published" : "pending_review", needs_review_reason: publish?null:[secFeed?"SEC filing metadata: review parent entity and original filing before publication":(gate.reason??"Individual editorial attestation required"),...c.reasons].filter(Boolean).join("; "),
           published_at: publish ? new Date().toISOString() : null, dedupe_hash: hash, title_fingerprint: fingerprint(item.title), show_on_home: true,
         };
         const { error } = await db.from("news_articles").insert(row);

@@ -80,8 +80,13 @@ export async function saveResourceAction(key: string, id: string | null, _: Save
       const issue = collectedReviewError(before, {...before,...values}, fd.get("_source_accuracy_confirmed")==="on" && fd.get("_source_rights_confirmed")==="on", !sourceError && source?.collection_permitted===true);
       if (issue) return {error:issue};
     }
-    const { data: changed, error } = await supabase.from(resource.table).update(values).eq(pk, id).select(pk).maybeSingle();
-    if (error || !changed) return { error: error ? friendly(error) : "Record was not updated." };
+    if(resource.table==="news_articles"&&before.source_id&&["published","scheduled","rejected"].includes(String(values.status))){
+      const {data: reviewed,error}=await supabase.rpc("review_collected_article",{p_id:id,p_changes:values,p_accuracy:fd.get("_source_accuracy_confirmed")==="on",p_rights:fd.get("_source_rights_confirmed")==="on"});
+      if(error||reviewed!==id)return {error:error?friendly(error):"Editorial review was not recorded."};
+    }else{
+      const { data: changed, error } = await supabase.from(resource.table).update(values).eq(pk, id).select(pk).maybeSingle();
+      if (error || !changed) return { error: error ? friendly(error) : "Record was not updated." };
+    }
   }
 
   if (resource.table === "news_articles" && savedId) {

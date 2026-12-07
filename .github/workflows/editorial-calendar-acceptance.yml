@@ -2,7 +2,7 @@ name: Dedicated editorial and calendar acceptance
 on:
   push:
     branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
-    paths: ['src/lib/news/editorial-review.ts','src/app/admin/r/**','tests/unit/editorial-review.test.ts','tests/unit/economic-events.test.ts','tests/e2e/editorial_calendar_acceptance.py','src/lib/data/economic-events.ts','src/app/(public)/economic-calendar/**','.github/workflows/editorial-calendar-acceptance.yml']
+    paths: ['src/lib/news/editorial-review.ts','src/lib/news/ingest.ts','supabase/editorial-attestation-candidate.sql','src/app/admin/r/**','tests/unit/editorial-review.test.ts','tests/unit/economic-events.test.ts','tests/e2e/editorial_calendar_acceptance.py','src/lib/data/economic-events.ts','src/app/(public)/economic-calendar/**','.github/workflows/editorial-calendar-acceptance.yml']
 permissions:
   contents: read
 jobs:
