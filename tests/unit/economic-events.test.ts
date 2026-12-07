@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {eventStatus,selectEconomicEvents,calendarDate,upcomingEconomicReminders,type EconomicEvent} from "../../src/lib/data/economic-events";
+import {eventStatus,selectEconomicEvents,selectCalendarWindow,calendarDate,events,upcomingEconomicReminders,type EconomicEvent} from "../../src/lib/data/economic-events";
 const meeting:EconomicEvent={date:"2026-12-09",utc:null,currency:"USD",name:"Fixture meeting",provider:"Fixture",url:"https://example.invalid",impact:"High"};
 const release:EconomicEvent={...meeting,utc:"2026-12-09T13:30:00Z",name:"Fixture release",impact:"Medium"};
 describe("economic schedule selection",()=>{
@@ -36,4 +36,21 @@ describe("economic reminders",()=>{
  const now=new Date("2026-12-09T13:00:00Z");for(const day of ["2026-12-01","invalid","2026-12-10"])expect(upcomingEconomicReminders([high],day,now)).toEqual([]);
  expect(upcomingEconomicReminders([high],"2026-12-09",now)[0].dedupe_key).toBe(upcomingEconomicReminders([high],"2026-12-09",new Date("2026-12-09T13:15:00Z"))[0].dedupe_key);
  });
+});
+
+it("keeps next week Monday to Sunday in the selected timezone with cumulative medium impact",()=>{
+ const now=new Date("2026-12-07T04:00:00Z");
+ const rows=selectCalendarWindow(events,{range:"upcoming",window:"next_week",zone:"Asia/Kuala_Lumpur",impact:"Medium"},now);
+ expect(rows.some(e=>e.currency==="JPY")).toBe(true);
+ expect(rows.some(e=>e.currency==="GBP")).toBe(true);
+ expect(rows.every(e=>{const d=e.utc?calendarDate(new Date(e.utc),"Asia/Kuala_Lumpur"):e.date;return d>="2026-12-14"&&d<="2026-12-20"})).toBe(true);
+ expect(rows.some(e=>e.impact==="High")).toBe(true);
+ expect(rows.some(e=>e.impact==="Medium")).toBe(true);
+});
+it("uses Japan publisher midnight for date-only events and preserves UTC conversion",()=>{
+ const jp=events.find(e=>e.currency==="JPY"&&e.utc===null)!;
+ expect(eventStatus(jp,new Date("2026-12-18T14:59:59Z"))).toBe("date-only");
+ expect(eventStatus(jp,new Date("2026-12-18T15:00:00Z"))).toBe("elapsed");
+ expect(events.find(e=>e.currency==="AUD")?.utc).toBe("2026-12-08T03:30:00Z");
+ expect(events.find(e=>e.currency==="CAD")?.utc).toBe("2026-12-09T14:45:00Z");
 });
