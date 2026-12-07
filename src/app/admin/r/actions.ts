@@ -77,7 +77,7 @@ export async function saveResourceAction(key: string, id: string | null, _: Save
     if (!before) return {error:"Record unavailable."};
     if (resource.table === "news_articles" && before.source_id) {
       const {data: source, error: sourceError} = await supabase.from("news_sources").select("collection_permitted").eq("id", String(before.source_id)).maybeSingle();
-      const issue = collectedReviewError(before, {...before,...values}, fd.get("_source_review_confirmed")==="on", !sourceError && source?.collection_permitted===true);
+      const issue = collectedReviewError(before, {...before,...values}, fd.get("_source_accuracy_confirmed")==="on" && fd.get("_source_rights_confirmed")==="on", !sourceError && source?.collection_permitted===true);
       if (issue) return {error:issue};
     }
     const { data: changed, error } = await supabase.from(resource.table).update(values).eq(pk, id).select(pk).maybeSingle();

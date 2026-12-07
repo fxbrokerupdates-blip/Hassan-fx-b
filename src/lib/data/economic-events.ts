@@ -1,10 +1,18 @@
-export type EconomicEvent={date:string;utc:string|null;currency:string;name:string;provider:string;url:string;impact:"High"|"Medium"};
+export type EconomicEvent={date:string;utc:string|null;currency:string;name:string;provider:string;url:string;impact:"High"|"Medium"|"Low";actual?:{value:string;source:string};previous?:{value:string;source:string};revisedPrevious?:{value:string;source:string}};
 export const bls="https://www.bls.gov/schedule/2026/12_sched_list.htm",bea="https://www.bea.gov/news/schedule",fed="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",ecb="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html";
 export const ECONOMIC_SCHEDULE_CHECKED="2026-12-02";
 // Published schedule references reviewed on 2026-12-07; cached source versions may lag.
 // Do not advance the reminder freshness date without a confirmed current source.
 export const SCHEDULE_REFERENCE_REVIEWED="2026-12-07";
 export const events:EconomicEvent[]=[
+ {date:"2026-12-10",utc:"2026-12-10T08:30:00Z",currency:"CHF",name:"SNB monetary policy assessment",provider:"Swiss National Bank",url:"https://www.snb.ch/en/services-events/digital-services/event-schedule",impact:"High"},
+ {date:"2026-12-11",utc:"2026-12-11T08:00:00Z",currency:"CHF",name:"Direct investment — 2025",provider:"Swiss National Bank",url:"https://www.snb.ch/en/services-events/digital-services/event-schedule",impact:"Low"},
+ {date:"2026-12-09",utc:"2026-12-09T01:00:00Z",currency:"NZD",name:"RBNZ monetary policy statement and OCR",provider:"Reserve Bank of New Zealand",url:"https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",impact:"High"},
+ {date:"2026-11-09",utc:"2026-11-09T01:30:00Z",currency:"CNY",name:"CPI — October (year on year)",provider:"National Bureau of Statistics of China",url:"https://www.stats.gov.cn/sj/zxfb/202611/t20261109_1965795.html",impact:"High",actual:{value:"0.7%",source:"https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965808.html"},previous:{value:"0.9%",source:"https://www.stats.gov.cn/english/PressRelease/202610/t20261015_1965500.html"}},
+ {date:"2026-12-09",utc:"2026-12-09T01:30:00Z",currency:"CNY",name:"CPI — November (year on year)",provider:"National Bureau of Statistics of China",url:"https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",impact:"High",previous:{value:"0.7%",source:"https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965808.html"}},
+ {date:"2026-12-09",utc:"2026-12-09T01:30:00Z",currency:"CNY",name:"Industrial producer price index — November",provider:"National Bureau of Statistics of China",url:"https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",impact:"Medium"},
+ {date:"2026-12-15",utc:"2026-12-15T02:00:00Z",currency:"CNY",name:"National economic performance — November",provider:"National Bureau of Statistics of China",url:"https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",impact:"High"},
+ {date:"2026-12-31",utc:"2026-12-31T01:30:00Z",currency:"CNY",name:"Purchasing managers’ index — December",provider:"National Bureau of Statistics of China",url:"https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",impact:"High"},
  {date:"2026-12-08",utc:"2026-12-08T03:30:00Z",currency:"AUD",name:"RBA monetary policy decision",provider:"Reserve Bank of Australia",url:"https://www.rba.gov.au/media-releases/2025/mr-25-02.html",impact:"High"},
  {date:"2026-12-09",utc:"2026-12-09T14:45:00Z",currency:"CAD",name:"Bank of Canada interest rate announcement",provider:"Bank of Canada",url:"https://www.bankofcanada.ca/2025/08/bank-canada-publishes-2026-schedule-policy-interest-rate-announcements-other-major-publications/",impact:"High"},
  {date:"2026-12-10",utc:"2026-12-10T13:30:00Z",currency:"USD",name:"Real earnings — November",provider:"BLS",url:bls,impact:"Medium"},
@@ -38,7 +46,7 @@ export function calendarDate(now:Date,zone:CalendarZone){
 export function eventStatus(event:EconomicEvent,now:Date):"scheduled"|"date-only"|"elapsed"{
  if(event.utc)return Date.parse(event.utc)>=now.getTime()?"scheduled":"elapsed";
  // Date-only meetings refer to the publisher's local date, not the viewer's zone.
- const publisherZone=({USD:"America/New_York",EUR:"Europe/Brussels",GBP:"Europe/London",JPY:"Asia/Tokyo",AUD:"Australia/Sydney",CAD:"America/Toronto"} as Record<string,string>)[event.currency]??"UTC";
+ const publisherZone=({USD:"America/New_York",EUR:"Europe/Brussels",GBP:"Europe/London",JPY:"Asia/Tokyo",AUD:"Australia/Sydney",CAD:"America/Toronto",CHF:"Europe/Zurich",NZD:"Pacific/Auckland",CNY:"Asia/Shanghai"} as Record<string,string>)[event.currency]??"UTC";
  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:publisherZone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
  const today=["year","month","day"].map(t=>parts.find(p=>p.type===t)?.value).join("-");
  return event.date>=today?"date-only":"elapsed";
@@ -67,13 +75,15 @@ export function personalEconomicCandidates(rows:readonly EconomicEvent[],checked
  return rows.filter(e=>e.utc&&Date.parse(e.utc)>now.getTime()&&Date.parse(e.utc)<=now.getTime()+60*60000);
 }
 
-export type CalendarWindow="all"|"today"|"tomorrow"|"week"|"next_week";
-export const CALENDAR_CURRENCIES=["USD","EUR","AUD","CAD","GBP","JPY"] as const;
-export function selectCalendarWindow(rows:EconomicEvent[],filters:{currency?:string;impact?:string;range:"upcoming"|"all";window:CalendarWindow;zone:CalendarZone},now:Date){
+export type CalendarWindow="all"|"yesterday"|"today"|"tomorrow"|"week"|"next_week"|"custom";
+export const CALENDAR_CURRENCIES=["USD","EUR","AUD","CAD","GBP","JPY","CHF","NZD","CNY"] as const;
+export function selectCalendarWindow(rows:EconomicEvent[],filters:{currency?:string;impact?:string;range:"upcoming"|"all";window:CalendarWindow;zone:CalendarZone;from?:string;to?:string},now:Date){
  const today=calendarDate(now,filters.zone),shift=(days:number)=>new Date(Date.parse(today+"T00:00:00Z")+days*86400000).toISOString().slice(0,10);
  const weekday=new Date(today+"T00:00:00Z").getUTCDay(),monday=-((weekday+6)%7);
- const bounds=filters.window==="today"?[today,today]:filters.window==="tomorrow"?[shift(1),shift(1)]:filters.window==="week"?[shift(monday),shift(monday+6)]:filters.window==="next_week"?[shift(monday+7),shift(monday+13)]:null;
- return selectEconomicEvents(rows,{currency:filters.currency,impact:filters.impact==="Medium"?undefined:filters.impact,range:bounds?"all":filters.range},now).filter(e=>{
+ const valid=(d:string|undefined)=>!!d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+"T00:00:00Z").toISOString().slice(0,10)===d;
+ if(filters.window==="custom"&&(!valid(filters.from)||!valid(filters.to)||filters.from!>filters.to!))return [];
+ const bounds=filters.window==="custom"?[filters.from!,filters.to!]:filters.window==="yesterday"?[shift(-1),shift(-1)]:filters.window==="today"?[today,today]:filters.window==="tomorrow"?[shift(1),shift(1)]:filters.window==="week"?[shift(monday),shift(monday+6)]:filters.window==="next_week"?[shift(monday+7),shift(monday+13)]:null;
+ return selectEconomicEvents(rows,{currency:filters.currency,impact:filters.impact==="Medium"||filters.impact==="Low"?undefined:filters.impact,range:bounds?"all":filters.range},now).filter(e=>{
   const d=e.utc?calendarDate(new Date(e.utc),filters.zone):e.date;
   return (!bounds||(d>=bounds[0]&&d<=bounds[1]))&&(filters.impact!=="Medium"||e.impact==="Medium"||e.impact==="High");
  }).sort((a,b)=>(a.utc?calendarDate(new Date(a.utc),filters.zone):a.date).localeCompare(b.utc?calendarDate(new Date(b.utc),filters.zone):b.date)||(a.utc??"").localeCompare(b.utc??"")||a.name.localeCompare(b.name));

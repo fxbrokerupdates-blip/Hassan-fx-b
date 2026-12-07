@@ -2,7 +2,7 @@ name: Dedicated editorial and calendar acceptance
 on:
   push:
     branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
-    paths: ['src/lib/news/editorial-review.ts','src/app/admin/r/**','tests/unit/editorial-review.test.ts','tests/unit/economic-events.test.ts','.github/workflows/editorial-calendar-acceptance.yml']
+    paths: ['src/lib/news/editorial-review.ts','src/app/admin/r/**','tests/unit/editorial-review.test.ts','tests/unit/economic-events.test.ts','tests/e2e/editorial_calendar_acceptance.py','src/lib/data/economic-events.ts','src/app/(public)/economic-calendar/**','.github/workflows/editorial-calendar-acceptance.yml']
 permissions:
   contents: read
 jobs:
@@ -26,7 +26,7 @@ jobs:
           echo "FX_DESKTOP_ADMIN_STATE=$RUNNER_TEMP/fx-sessions/admin.json" >> "$GITHUB_ENV"
           echo "FX_DESKTOP_ARTIFACTS=$RUNNER_TEMP/fx-profile-evidence" >> "$GITHUB_ENV"
       - name: Python syntax preflight
-        run: python3 -m py_compile tests/e2e/prepare_desktop_sessions.py
+        run: python3 -m py_compile tests/e2e/prepare_desktop_sessions.py tests/e2e/editorial_calendar_acceptance.py
       - name: Install dependencies and browser
         run: |
           npm ci
@@ -50,3 +50,8 @@ jobs:
             sleep 1
           done
           exit 1
+      - name: Actual authenticated editorial and calendar browser acceptance
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/editorial_calendar_acceptance.py

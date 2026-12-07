@@ -1,0 +1,101 @@
+"""Dedicated real application browser acceptance; isolated stack only."""
+import os, subprocess
+from datetime import datetime, timezone, timedelta
+from playwright.sync_api import sync_playwright,expect
+assert os.environ.get("FX_ISOLATED_STACK")=="1" and os.environ.get("NEXT_PUBLIC_SUPABASE_URL")=="http://localhost:54321"
+def sql(q):
+ return subprocess.check_output(["psql","-X","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-tAc",q],text=True).strip()
+base="http://localhost:3100"
+sid=sql("""insert into news_sources(name,feed_url,source_type,news_type,enabled,collection_permitted,auto_publish) values('Editorial acceptance source','https://www.federalreserve.gov/feeds/press_monetary.xml','central_bank','trading',false,true,false) returning id""").splitlines()[0]
+aid=sql("""insert into news_articles(news_type,slug,title,summary,content_origin,source_id,source_name,original_url,original_published_at,status,is_sample) values('trading','editorial-acceptance-fixture','Editorial acceptance fixture','Original fixture summary','source_excerpt','%s','Editorial acceptance source','https://www.federalreserve.gov/fixture/editorial-test',now()-interval '1 day','pending_review',false) returning id"""%sid).splitlines()[0]
+with sync_playwright() as p:
+ browser=p.chromium.launch()
+ admin=browser.new_context(storage_state=os.environ["FX_DESKTOP_ADMIN_STATE"],viewport={"width":1440,"height":900}).new_page()
+ member=browser.new_context(storage_state=os.environ["FX_DESKTOP_MEMBER_STATE"]).new_page()
+ guest=browser.new_page()
+ editor=base+"/admin/r/news/"+aid
+ for denied in [member,guest]:
+  denied.goto(editor)
+  expect(denied.locator("[data-editorial-review]")).to_have_count(0)
+ guest.goto(base+"/news/editorial-acceptance-fixture")
+ expect(guest.get_by_role("heading",name="Editorial acceptance fixture",exact=True)).to_have_count(0)
+ admin.goto(base+"/admin/r/news?status=pending_review&q=Editorial+acceptance+fixture")
+ admin.locator('input[data-row][value="'+aid+'"]').check()
+ admin.once("dialog",lambda d:d.accept())
+ admin.get_by_role("button",name="Set Published",exact=True).click()
+ expect(admin.get_by_role("status").filter(has_text="individual source review")).to_be_visible()
+ assert sql("select status from news_articles where id='%s'"%aid)=="pending_review"
+ def load():
+  admin.goto(editor)
+  expect(admin.locator("[data-editorial-review]")).to_be_visible()
+ def save():
+  admin.get_by_role("button",name="Save",exact=True).click()
+ def confirm():
+  admin.locator('input[name="_source_accuracy_confirmed"]').check()
+  admin.locator('input[name="_source_rights_confirmed"]').check()
+ load()
+ expect(admin.get_by_role("link",name="Open original source")).to_have_attribute("href","https://www.federalreserve.gov/fixture/editorial-test")
+ expect(admin.locator("[data-editorial-review]")).to_contain_text("Original publication:")
+ admin.locator("#f-status").select_option("published")
+ admin.locator('input[name="_source_accuracy_confirmed"]').check()
+ save()
+ expect(admin.get_by_role("alert").filter(has_text="Confirm individual source")).to_be_visible()
+ load();admin.locator("#f-status").select_option("published")
+ admin.locator('input[name="_source_rights_confirmed"]').check();save()
+ expect(admin.get_by_role("alert").filter(has_text="Confirm individual source")).to_be_visible()
+ load();admin.locator("#f-status").select_option("published");confirm()
+ admin.locator("#f-summary").fill("");admin.locator("#f-content").fill("");save()
+ expect(admin.get_by_role("alert").filter(has_text="Add an original editorial")).to_be_visible()
+ load();admin.locator("#f-status").select_option("rejected");admin.locator("#f-needs_review_reason").fill("");save()
+ expect(admin.get_by_role("alert").filter(has_text="Record a rejection reason")).to_be_visible()
+ load();admin.locator("#f-status").select_option("rejected");admin.locator("#f-needs_review_reason").fill("Fixture rejection reason");save()
+ expect(admin.get_by_role("status").filter(has_text="Saved.")).to_be_visible()
+ assert sql("select status||':'||needs_review_reason from news_articles where id='%s'"%aid)=="rejected:Fixture rejection reason"
+ load();admin.locator("#f-status").select_option("published");confirm();save()
+ expect(admin.get_by_role("status").filter(has_text="Saved.")).to_be_visible()
+ assert sql("select status from news_articles where id='%s' and published_at is not null"%aid)=="published"
+ guest.goto(base+"/news/editorial-acceptance-fixture")
+ expect(guest.get_by_role("heading",name="Editorial acceptance fixture",exact=True)).to_be_visible()
+ # Actual member navigation; all nine currencies, values and timezone conversion.
+ cal=base+"/economic-calendar"
+ guest.goto(cal+"?range=all")
+ region=guest.get_by_role("region",name="Economic calendar results")
+ expect(region.locator("tr[data-currency]")).not_to_have_count(0)
+ for c in ["USD","EUR","GBP","AUD","CAD","JPY","CHF","NZD","CNY"]:
+  guest.goto(cal+"?range=all&currency="+c)
+  rows=guest.locator("tr[data-currency]")
+  assert rows.count()>0,c
+  assert all(v==c for v in rows.evaluate_all("rs=>rs.map(r=>r.dataset.currency)")),c
+ for impact in ["High","Medium","Low"]:
+  guest.goto(cal+"?range=all&impact="+impact)
+  vals=set(guest.locator("tr[data-impact]").evaluate_all("rs=>rs.map(r=>r.dataset.impact)"))
+  assert vals==({"High"} if impact=="High" else {"High","Medium"} if impact=="Medium" else {"High","Medium","Low"}),vals
+ guest.goto(cal+"?range=all&currency=CNY")
+ row=guest.locator("tr[data-currency]").filter(has_text="CPI — October (year on year)")
+ expect(row.locator("td").nth(5)).to_have_text("0.7%")
+ expect(row.locator("td").nth(6)).to_have_text("Unavailable")
+ expect(row.locator("td").nth(7)).to_have_text("0.9%")
+ for tz,clock in [("Asia/Kuala_Lumpur","21:30"),("Asia/Karachi","18:30"),("America/New_York","08:30")]:
+  guest.goto(cal+"?range=all&currency=USD&tz="+tz)
+  expect(guest.locator("tr[data-currency]").filter(has_text="CPI — November").locator("td").first).to_contain_text(clock)
+ guest.goto(cal+"?window=custom&from=2026-12-09&to=2026-12-10&tz=UTC")
+ assert guest.locator("tr[data-currency]").count()>0
+ assert all("2026-12-09"<=x<="2026-12-10" for x in guest.locator("tr[data-currency]").evaluate_all("rs=>rs.map(r=>r.dataset.eventDate)"))
+ for key,label in [("today","Today"),("tomorrow","Tomorrow"),("yesterday","Yesterday"),("week","This week"),("next_week","Next week")]:
+  guest.goto(cal+"?window="+key+"&tz=UTC")
+  expect(guest.get_by_role("navigation",name="Calendar date controls").get_by_role("link",name=label,exact=True)).to_have_attribute("aria-current","page")
+  today=datetime.now(timezone.utc).date()
+  mon=today-timedelta(days=today.weekday())
+  lo,hi=(today,today) if key=="today" else (today+timedelta(days=1),)*2 if key=="tomorrow" else (today-timedelta(days=1),)*2 if key=="yesterday" else (mon,mon+timedelta(days=6)) if key=="week" else (mon+timedelta(days=7),mon+timedelta(days=13))
+  assert all(lo.isoformat()<=x<=hi.isoformat() for x in guest.locator("tr[data-currency]").evaluate_all("rs=>rs.map(r=>r.dataset.eventDate)"))
+ guest.goto(cal+"?range=all&currency=JPY")
+ expect(guest.locator("tr[data-currency]").filter(has_text="final day")).to_contain_text("time not recorded")
+ member.goto(base+"/dashboard/calendar?range=all")
+ member.get_by_role("navigation",name="Calendar date controls").get_by_role("link",name="Next week",exact=True).click()
+ assert "/dashboard/calendar?" in member.url
+ for width in [390,1440]:
+  guest.set_viewport_size({"width":width,"height":900})
+  guest.goto(cal+"?range=all")
+  assert guest.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),width
+ browser.close()
+print("PASS: editorial approvals and rejection, public rendering, database readback and calendar navigation/filter/value acceptance")

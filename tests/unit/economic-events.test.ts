@@ -54,3 +54,16 @@ it("uses Japan publisher midnight for date-only events and preserves UTC convers
  expect(events.find(e=>e.currency==="AUD")?.utc).toBe("2026-12-08T03:30:00Z");
  expect(events.find(e=>e.currency==="CAD")?.utc).toBe("2026-12-09T14:45:00Z");
 });
+
+it("supports strict custom and yesterday windows, nine currencies and cumulative low impact",()=>{
+ const now=new Date("2026-12-10T05:00:00Z");
+ const opts={range:"all" as const,zone:"Asia/Kuala_Lumpur" as const};
+ const yesterday=selectCalendarWindow(events,{...opts,window:"yesterday"},now);
+ expect(yesterday.some(e=>e.currency==="NZD")).toBe(true);
+ expect(selectCalendarWindow(events,{...opts,window:"custom",from:"2026-02-30",to:"2026-12-31"},now)).toEqual([]);
+ const low=selectCalendarWindow(events,{...opts,window:"custom",from:"2026-12-09",to:"2026-12-11",impact:"Low"},now);
+ expect(new Set(low.map(e=>e.impact))).toEqual(new Set(["High","Medium","Low"]));
+ expect(calendarDate(new Date("2026-07-01T04:30:00Z"),"America/New_York")).toBe("2026-07-01");
+ expect(calendarDate(new Date("2026-12-01T04:30:00Z"),"America/New_York")).toBe("2026-11-30");
+ expect(events.find(e=>e.name==="CPI — October (year on year)")?.actual?.value).toBe("0.7%");
+});
