@@ -37,7 +37,7 @@ with sync_playwright() as p:
                 page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
                 page.locator(selector).first.wait_for(state="visible",timeout=25000)
                 page.screenshot(path=str(OUT/f"{w}-{name}.png"),full_page=True,animations="disabled")
-                dims=page.evaluate("({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth})")
+                dims=page.evaluate("({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,overflow:[...document.querySelectorAll(\'body *\')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&!e.closest(\'.bd-table-scroll,.bp-table-scroll,.bp-tabs,#nav,.fx-master-ticker\')}).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,90),right:Math.round(e.getBoundingClientRect().right)}))})")
                 check(f"{w} {name} containment",dims["scroll"]<=dims["viewport"]+1,dims)
                 check(f"{w} {name} route",page.locator("text=Unable to open page").count()==0)
                 if name=="directory":
