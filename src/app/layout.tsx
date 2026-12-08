@@ -8,6 +8,7 @@ import "@fontsource/barlow/600.css";
 import "@fontsource/barlow-semi-condensed/500.css";
 import "@fontsource/barlow-semi-condensed/600.css";
 import "./globals.css";
+import "./premium-v3.css";
 import { getSiteConfig } from "@/lib/data/site";
 import { env } from "@/lib/env";
 import { Ga4Tracker } from "@/components/analytics/ga4";

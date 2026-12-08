@@ -1,0 +1,300 @@
+name: Premium UI V3 Step 01 isolated acceptance
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'supabase/**'
+      - 'package*.json'
+      - '.github/workflows/premium-v3-step01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: premium-v3-step01-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  desktop:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [desktop, functional, email, mobile, visual-before, visual-after]
+    timeout-minutes: 40
+    env:
+      FX_ISOLATED_STACK: '1'
+    steps:
+      - name: Set runner-local paths
+        run: |
+          echo "FX_TEST_SESSION_DIR=$RUNNER_TEMP/fx-sessions" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_MEMBER_STATE=$RUNNER_TEMP/fx-sessions/member.json" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_ADMIN_STATE=$RUNNER_TEMP/fx-sessions/admin.json" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_ARTIFACTS=$RUNNER_TEMP/fx-desktop" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          npm ci
+          python3 -m venv "$RUNNER_TEMP/fx-venv"
+          "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/fx-venv/bin/python" -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+      - name: Lint
+        if: matrix.suite == 'desktop'
+        run: npm run lint
+      - name: Unit tests
+        if: ${{ !cancelled() && matrix.suite == 'desktop' }}
+        run: npm test
+      - name: Desktop screenshot inventory preflight
+        if: matrix.suite == 'desktop'
+        run: python3 -u tests/e2e/desktop_capture_manifest_test.py
+      - name: Production dependency advisory gate
+        if: ${{ !cancelled() && matrix.suite == 'desktop' }}
+        run: npm audit --omit=dev --audit-level=high
+      - name: Release isolation preflight unit checks (no environment secrets)
+        if: ${{ !cancelled() && matrix.suite == 'desktop' }}
+        run: node --test scripts/check-release-isolation.test.mjs
+      - name: Typecheck
+        if: ${{ !cancelled() && matrix.suite == 'desktop' }}
+        run: npm run typecheck
+      - name: Isolated database and application
+        id: stack
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "${{ matrix.suite }}" = functional ]; then export FX_SEED_HISTORICAL_RATES=0; fi
+          if [ "${{ matrix.suite }}" = email ]; then
+            export FX_TEST_EMAIL_VERIFICATION=1 FX_EMAIL_CAPTURE_DIR="$RUNNER_TEMP/fx-email-capture"
+            mkdir -m 700 "$FX_EMAIL_CAPTURE_DIR"
+            echo "FX_TEST_EMAIL_VERIFICATION=1" >> "$GITHUB_ENV"
+            echo "FX_EMAIL_CAPTURE_DIR=$FX_EMAIL_CAPTURE_DIR" >> "$GITHUB_ENV"
+          fi
+          bash tests/e2e/local-stack/start.sh
+          source .stack/app.env
+          mv pages "$RUNNER_TEMP/fx-static-pages"
+          if [ "${{ matrix.suite }}" = desktop ]; then node tests/e2e/local-stack/seed-economic-reminder.mjs; fi
+          if [ "${{ matrix.suite }}" = visual-before ]; then
+            git show 71f4127a6821a296e55e07bf3a496f6516468299:src/app/layout.tsx > src/app/layout.tsx
+            git show 71f4127a6821a296e55e07bf3a496f6516468299:src/components/brokers/premium-directory.module.css > src/components/brokers/premium-directory.module.css
+          fi
+          npm run build
+          nohup node_modules/.bin/next start -p 3100 > "$RUNNER_TEMP/fx-next.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3100/login >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/fx-next.log"
+          exit 1
+      - name: Actual fail-closed preview HTTP acceptance (isolated)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          bash tests/e2e/local-stack/preview-guard.sh
+      - name: Mandatory backup shell syntax validation
+        if: ${{ !cancelled() && matrix.suite == 'desktop' }}
+        id: backup_syntax
+        run: |
+          bash -n scripts/backup/create-encrypted-backup.sh
+          bash -n tests/e2e/local-stack/backup-restore.sh
+          bash -n tests/e2e/local-stack/backup-retention.sh
+          bash -n tests/e2e/local-stack/backup-encrypted.sh
+      - name: Isolated database backup and restore rehearsal
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.backup_syntax.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          bash tests/e2e/local-stack/backup-restore.sh
+      - name: Isolated backup retention and secondary recovery rehearsal
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.backup_syntax.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          bash tests/e2e/local-stack/backup-retention.sh
+      - name: Isolated encrypted backup and recovery rehearsal
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.backup_syntax.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          bash tests/e2e/local-stack/backup-encrypted.sh
+      - name: Read-only protected database boundary audit
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: psql -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f tests/db/security_boundary_audit.sql
+      - name: Official RSS database worker acceptance (isolated)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: psql -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f tests/db/official_news_worker.sql
+      - name: Measure actual production-build route performance (isolated)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/performance_measurement.py
+      - name: Populated financial observations acceptance (isolated)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/financial_acceptance.py
+      - name: Focused SEO route acceptance (isolated)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/seo_acceptance.py
+      - name: Guest desktop browser acceptance
+        id: guest_desktop
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'desktop' }}
+        env:
+          FX_DESKTOP_MODE: guest
+        run: |
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
+      - name: Prepare disposable authenticated sessions and diagnostics
+        id: sessions
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && (matrix.suite == 'desktop' || matrix.suite == 'mobile') }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+      - name: Concurrent AI request budget acceptance (isolated, no provider calls)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/ai_budget_acceptance.py
+      - name: Isolated notification delivery acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: psql -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f tests/db/notification_delivery.sql
+      - name: Actual scheduler economic reminder acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/economic_reminder_acceptance.py
+      - name: Personal economic UI and simultaneous price alert acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/personal_alert_acceptance.py
+      - name: Focused independent member, IB and recovery workflows
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/member_workflows.py
+      - name: Authenticated desktop browser acceptance
+        id: authenticated
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        env:
+          FX_DESKTOP_MODE: auth
+        run: |
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_smoke.py
+      - name: Mobile drawer and quick navigation acceptance (isolated)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'mobile' }}
+        run: |
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/mobile_drawer_acceptance.py
+      - name: Mobile public and member route acceptance (150 visits)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'mobile' }}
+        env:
+          FX_MOBILE_ARTIFACTS: ${{ runner.temp }}/fx-mobile
+        run: |
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/mobile_route_acceptance.py
+      - name: Mobile financial and authenticated workflow interactions
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'mobile' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/mobile_interactions.py
+      - name: Upload bounded mobile screenshot evidence
+        if: ${{ always() && matrix.suite == 'mobile' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mobile-isolated-screenshots
+          path: ${{ runner.temp }}/fx-mobile/*.png
+          retention-days: 1
+          if-no-files-found: warn
+      - name: Promotion lifecycle and simultaneous duplicate acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/promotion_lifecycle.py
+      - name: Desktop component and CMS acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_components.py
+      - name: Actual loopback SMTP signup and confirmation acceptance
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'email' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/email_verification_acceptance.py
+      - name: Remove disposable email evidence
+        if: ${{ always() && matrix.suite == 'email' }}
+        run: |
+          if [ -d "$RUNNER_TEMP/fx-email-capture" ]; then
+            find "$RUNNER_TEMP/fx-email-capture" -maxdepth 1 -type f -name '*.eml' -delete
+            find "$RUNNER_TEMP/fx-email-capture" -maxdepth 1 -type f -name '*.tmp' -delete
+          fi
+      - name: Existing functional E2E suite on independent fresh stack
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'functional' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/run.py
+      - name: Functional server failure diagnostics (isolated only)
+        if: ${{ failure() && matrix.suite == 'functional' && steps.stack.outcome == 'success' }}
+        run: |
+          # Only disposable loopback logs, no environment dump, cookies or auth logs.
+          tail -n 80 "$RUNNER_TEMP/fx-next.log" | sed -E 's/(eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)/[REDACTED JWT]/g'
+      - name: Scheduled broker news alerts acceptance (isolated, no external delivery)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/broker_news_alert_acceptance.py
+      - name: Official broker entity research presentation (isolated profiles)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/broker_entity_acceptance.py
+      - name: Full broker profile inventory acceptance (isolated)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.sessions.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/broker_profile_inventory_acceptance.py
+      - name: Generate full 1440px desktop review sheets
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && steps.guest_desktop.outcome == 'success' && steps.authenticated.outcome == 'success' && matrix.suite == 'desktop' }}
+        run: |
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_capture_manifest_test.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_review_sheets.py
+      - name: Upload complete isolated desktop screenshot evidence
+        if: ${{ always() && matrix.suite == 'desktop' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase1-desktop-screenshots
+          path: |
+            ${{ runner.temp }}/fx-desktop/*.png
+            ${{ runner.temp }}/fx-desktop/route-manifest-*.json
+            ${{ runner.temp }}/fx-desktop/review-1440-*.jpg
+            ${{ runner.temp }}/fx-desktop/broker-profiles/*.png
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload compact exact reference and route review evidence
+        if: ${{ always() && matrix.suite == 'desktop' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: premium-v2-visual-review
+          path: |
+            ${{ runner.temp }}/fx-desktop/reference-*.png
+            ${{ runner.temp }}/fx-desktop/review-1440-*.jpg
+            ${{ runner.temp }}/fx-desktop/route-manifest-*.json
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Nine-width V3 browser capture
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && (matrix.suite == 'visual-before' || matrix.suite == 'visual-after') }}
+        env:
+          FX_V3_MODE: ${{ matrix.suite == 'visual-before' && 'before' || 'after' }}
+          FX_V3_ARTIFACTS: ${{ runner.temp }}/fx-v3
+        run: |
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/premium_v3_step01.py
+      - name: Upload nine-width evidence
+        if: ${{ always() && (matrix.suite == 'visual-before' || matrix.suite == 'visual-after') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: premium-v3-${{ matrix.suite }}
+          path: ${{ runner.temp }}/fx-v3/
+          retention-days: 3
+          if-no-files-found: error

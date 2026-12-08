@@ -27,3 +27,13 @@
 @media(max-width:1150px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{width:100%}}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.search{grid-column:1/-1}.stats{gap:9px;padding:10px}.stats>div{flex:1 1 120px}.tabs a{font-size:11px;padding:8px}.card{padding:13px}.body{padding-inline:12px}.ribbon{padding-inline:12px}.resultbar>div:last-child{flex-wrap:wrap}.directory .gold{white-space:normal}}
+
+/* V3 shared tokens, retain directory layout and filter behavior. */
+.directory{background:var(--fx-v3-bg);color:var(--fx-v3-text)}
+.ribbon{background:var(--fx-v3-navy);border-color:var(--fx-v3-dark-border)}
+.card,.filters{background:var(--fx-v3-white);border-color:var(--fx-v3-border);border-radius:var(--fx-v3-radius);box-shadow:var(--fx-v3-shadow);padding:var(--fx-v3-space-3)}
+.gold,.tabs a[aria-current=page]{background:var(--fx-v3-gold);color:var(--fx-v3-deep)!important;border-color:transparent;box-shadow:none}
+.name{font-size:var(--fx-v3-card-size);color:var(--fx-v3-text)}
+.resultbar h2{font-size:var(--fx-v3-section-size)}
+.logo{border-radius:8px;border-color:var(--fx-v3-border)}
+@media(max-width:1023px){.filters select,.filters input,.filters button,.gold,.compare,.tabs a{min-height:var(--fx-v3-touch)}.filters select,.filters input{font-size:16px}}
