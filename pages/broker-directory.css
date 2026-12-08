@@ -720,3 +720,52 @@ body.reference-public:has(.bd-directory:not(.bp-reference)) #fx-master-ticker{mi
 @media(max-width:1350px){body.reference-public:has(.bd-directory:not(.bp-reference))>header .header>a:first-child:after{display:none}.bd-directory:not(.bp-reference) .bd-layout{grid-template-columns:minmax(165px,18fr) minmax(0,62fr) minmax(180px,20fr)}}
 @media(max-width:1100px){.bd-directory:not(.bp-reference) .bd-layout{grid-template-columns:190px minmax(0,1fr)}}
 @media(max-width:767px){body.reference-public:has(.bd-directory:not(.bp-reference))>header .header{grid-template-columns:minmax(100px,1fr) auto auto;grid-template-rows:45px 35px 40px;gap:0 6px;padding:0 7px}body.reference-public:has(.bd-directory:not(.bp-reference))>header #nav{gap:2px}.bd-directory:not(.bp-reference) .bd-layout{grid-template-columns:minmax(0,1fr)}.bd-directory:not(.bp-reference) .bd-hero h1{font-size:28px}.bd-directory:not(.bp-reference) .bd-hero p{font-size:12px}.bd-directory:not(.bp-reference) .bd-filters .bd-check{min-height:30px}.bd-directory:not(.bp-reference) .bd-filters select{min-height:36px}}
+
+/* Directory reference alignment: original artwork, readable compact table,
+   aligned panel tops and complete filter controls without excessive height. */
+@media(min-width:1101px){
+ body.reference-public:has(.bd-directory:not(.bp-reference))>header .header{grid-template-rows:47px 39px;grid-template-columns:minmax(200px,37%) minmax(0,1fr) auto auto auto;padding:0 16px;gap:0 13px}
+ body.reference-public:has(.bd-directory:not(.bp-reference))>header #nav{gap:clamp(8px,2.1vw,32px);padding:0 14px}
+ .bd-directory:not(.bp-reference) .bd-layout{grid-template-columns:minmax(210px,17.4fr) minmax(0,62.5fr) minmax(220px,20.1fr);gap:8px}
+ .bd-directory:not(.bp-reference) .bd-hero{min-height:99px;padding-bottom:9px}
+ .bd-directory:not(.bp-reference) .bd-hero img{width:33%;height:100%;object-fit:cover;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 15%)}
+ .bd-directory:not(.bp-reference) .bd-table{min-width:820px}
+ .bd-directory:not(.bp-reference) .bd-table td{height:44px}
+ .bd-directory:not(.bp-reference) .bd-table .bd-name{font-size:13px}
+ .bd-directory:not(.bp-reference) .bd-table .pb-logo{width:42px;flex-basis:42px;height:30px}
+ .bd-directory:not(.bp-reference) .bd-table td:nth-child(2){width:17%;min-width:135px}
+ .bd-directory:not(.bp-reference) .bd-table td:nth-child(3){width:14%}
+ .bd-directory:not(.bp-reference) .bd-table td:nth-child(4){width:11%}
+ .bd-directory:not(.bp-reference) .bd-table td:nth-child(7){width:12%}
+}
+.bd-directory:not(.bp-reference) .bd-hero{background:linear-gradient(90deg,#fff 45%,#f4f2eb 74%,#e7d5a5)}
+.bd-directory:not(.bp-reference) .bd-hero nav{padding-top:5px;padding-bottom:8px}
+.bd-directory:not(.bp-reference) .bd-hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(29px,2.35vw,37px);letter-spacing:-.7px}
+.bd-directory:not(.bp-reference) .bd-hero p{margin-top:4px;color:#1b2a40}
+.bd-directory:not(.bp-reference) .bd-filters{padding:10px 11px}
+.bd-directory:not(.bp-reference) .bd-filters .bd-side-heading{margin-bottom:5px}
+.bd-directory:not(.bp-reference) .bd-filters .bd-search{margin-bottom:5px}
+.bd-directory:not(.bp-reference) .bd-filters details{padding:4px 0}
+.bd-directory:not(.bp-reference) .bd-filters summary{margin-bottom:2px}
+.bd-directory:not(.bp-reference) .bd-filters .bd-checks{gap:1px}
+.bd-directory:not(.bp-reference) .bd-filters .bd-check{min-height:16px;line-height:1.15}
+.bd-directory:not(.bp-reference) .bd-filters .bd-check>small{font-size:10px}
+.bd-directory:not(.bp-reference) .bd-filters .bd-extra-filters{padding:0}
+.bd-directory:not(.bp-reference) .bd-filters .bd-muted{font-size:9.5px}
+.bd-directory:not(.bp-reference) .bd-filters input[type=range]{height:15px;margin:3px 0}
+.bd-directory:not(.bp-reference) .bd-filter-actions{margin-top:7px}
+.bd-directory:not(.bp-reference) .bd-table th{font-size:11px;font-weight:750;color:#111827}
+.bd-directory:not(.bp-reference) .bd-table td{font-size:12px}
+.bd-directory:not(.bp-reference) .bd-table .bd-muted{font-size:11px;color:#56647a}
+.bd-directory:not(.bp-reference) .bd-table .bd-name{color:#101828!important}
+.bd-directory:not(.bp-reference) .bd-table .pb-logo:not(:has(img)){background:#eef2f7;border:1px solid #dce2ea}
+.bd-directory:not(.bp-reference) .bd-table .pb-logo:not(:has(img))>span{font-size:8px;line-height:1.15;color:#203954;font-weight:750}
+.bd-directory:not(.bp-reference) .bd-quick button,.bd-directory:not(.bp-reference) .bd-compare-btn{box-shadow:0 1px 2px #172b4510}
+.bd-directory:not(.bp-reference) .bd-rail .bd-panel{background:#fff}
+.bd-directory:not(.bp-reference) .bd-rail .bd-compare-box{background:linear-gradient(#fff,#faf6ea)}
+.bd-directory:not(.bp-reference) .bd-rail-empty{padding:7px 0}
+.bd-directory:not(.bp-reference) .bd-note{font-size:10px}
+body.reference-public:has(.bd-directory:not(.bp-reference))>footer .wrap{max-width:none;padding-inline:clamp(15px,4vw,60px)}
+body.reference-public:has(.bd-directory:not(.bp-reference))>footer .foot-grid{gap:24px}
+body.reference-public:has(.bd-directory:not(.bp-reference))>footer .foot-grid p{font-size:12px;line-height:1.45}
+@media(max-width:767px){.bd-directory:not(.bp-reference) .bd-filters .bd-check{min-height:30px}.bd-directory:not(.bp-reference) .bd-hero img{width:43%;opacity:.35}}
