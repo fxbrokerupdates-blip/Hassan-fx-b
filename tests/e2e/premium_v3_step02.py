@@ -73,7 +73,11 @@ def assert_active(page,width,key):
 
 def focus_visible(locator):
     locator.focus()
-    assert locator.evaluate("e=>{const s=getComputedStyle(e);return s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>=1}"),"missing keyboard focus"
+    locator.page.keyboard.press("Shift+Tab")
+    locator.page.keyboard.press("Tab")
+    expect(locator).to_be_focused()
+    evidence=locator.evaluate("""e=>{const s=getComputedStyle(e);return {name:e.getAttribute('aria-label')||e.textContent,focusVisible:e.matches(':focus-visible'),style:s.outlineStyle,width:parseFloat(s.outlineWidth),color:s.outlineColor}}""")
+    assert evidence["focusVisible"] and evidence["style"]!="none" and evidence["width"]>=2, f"missing keyboard focus: {evidence}"
 
 def verify_popovers(page,width):
     header=page.locator("[data-v3-header]")
@@ -84,6 +88,7 @@ def verify_popovers(page,width):
         trigger.click();dialog=page.get_by_role("dialog",name="Menu",exact=True)
         expect(dialog).to_be_visible()
         expect(dialog.get_by_role("button",name="Close menu")).to_be_focused()
+        page.screenshot(path=str(OUT/f"{width}-mobile-drawer-top.png"),animations="disabled")
         assert page.evaluate("document.body.style.overflow")=="hidden"
         for _ in range(30):
             page.keyboard.press("Tab")
@@ -92,6 +97,7 @@ def verify_popovers(page,width):
             assert summary.bounding_box()["height"]>=44
             summary.click()
         discovered.update(dialog.locator("nav a").evaluate_all("els=>els.map(e=>e.getAttribute('href'))"))
+        dialog.locator(".fx-v3-drawer").evaluate("e=>e.scrollTop=0")
         page.screenshot(path=str(OUT/f"{width}-mobile-drawer.png"),animations="disabled")
         page.keyboard.press("Escape");expect(dialog).to_be_hidden();expect(trigger).to_be_focused()
         assert page.evaluate("document.body.style.overflow")!="hidden"
@@ -104,6 +110,7 @@ def verify_popovers(page,width):
         expect(search).to_be_hidden()
         return
     # Wide menus and the compact overflow both preserve secondary links.
+    expect(header.get_by_role("button",name="Open menu",exact=True)).to_be_hidden()
     for toggle in header.locator(".fx-v3-primary-links button").all():
         if not toggle.is_visible(): continue
         focus_visible(toggle);page.keyboard.press("Enter")
@@ -113,6 +120,7 @@ def verify_popovers(page,width):
         box=panel.bounding_box()
         assert box["x"]>=0 and box["x"]+box["width"]<=width+1,box
         discovered.update(panel.locator("a").evaluate_all("els=>els.map(e=>e.getAttribute('href'))"))
+        page.screenshot(path=str(OUT/f"{width}-submenu-{toggle.get_attribute('data-v3-trigger')}.png"),animations="disabled")
         page.keyboard.press("Escape");expect(panel).to_be_hidden();expect(toggle).to_be_focused()
     more=header.get_by_role("button",name="More resources",exact=True)
     focus_visible(more);page.keyboard.press("Enter")
@@ -122,6 +130,7 @@ def verify_popovers(page,width):
         if not summary.evaluate("e=>e.parentElement.open"):summary.click()
     discovered.update(panel.locator("a").evaluate_all("els=>els.map(e=>e.getAttribute('href'))"))
     box=panel.bounding_box();assert box["x"]>=0 and box["x"]+box["width"]<=width+1,box
+    panel.evaluate("e=>e.scrollTop=0")
     page.screenshot(path=str(OUT/f"{width}-desktop-menu.png"),animations="disabled")
     page.locator("main#main").click(position={"x":3,"y":3})
     expect(panel).to_be_hidden()
@@ -180,15 +189,32 @@ with sync_playwright() as p:
             finally:context.close()
     # Every discovered legitimate internal secondary destination must respond.
     if MODE=="after":
+        mandatory={"/compare-brokers","/broker-promotions","/broker-regulation","/broker-warnings","/market-intelligence","/currency-strength","/market-sentiment","/central-banks","/macroeconomic-data","/broker-updates","/trading-updates","/free-tools","/free-tools/banner-prompts","/free-tools/video-scripts","/ib-directory","/dashboard/trader","/dashboard/trader#journal","/dashboard/trader#watchlist","/dashboard/trader#plan","/dashboard/studio","/dashboard/saved","/dashboard/notifications","/community","/dashboard/settings","/category/promotions-bonuses","/category/regulatory-updates","/category/ib-affiliate","/category/scam-alerts","/trading-updates?market=gold","/trading-updates?market=forex","/trading-updates?market=crypto","/trading-updates?market=central_banks","/about","/contact","/legal"}
+        if mandatory-discovered:failures.append({"missing_secondary_destinations":sorted(mandatory-discovered)})
         context=browser.new_context(storage_state=STATE,viewport={"width":1440,"height":900})
         context.route("**/*",guard);page=context.new_page()
         for href in sorted(discovered):
             if not href or not href.startswith("/") or href.startswith("//"):continue
             try:
-                response=page.goto(BASE+href,wait_until="domcontentloaded",timeout=45000)
-                assert response and response.ok,(href,response.status if response else None)
-                assert urlparse(page.url).path==urlparse(href).path,(href,page.url)
-                interactions.append({"secondary":href,"http":response.status})
+                parsed=urlparse(href)
+                if parsed.fragment:
+                    # Same-document hash navigation legitimately returns no Response.
+                    # First verify the actual document, then the real anchor and scroll.
+                    base_href=href.split("#",1)[0]
+                    response=page.goto(BASE+base_href,wait_until="domcontentloaded",timeout=45000)
+                    if response is None:response=page.reload(wait_until="domcontentloaded",timeout=45000)
+                    assert response and response.ok,(href,response.status if response else None)
+                    target=page.locator("[id="+json.dumps(parsed.fragment)+"]")
+                    expect(target).to_have_count(1)
+                    page.goto(BASE+href,wait_until="domcontentloaded",timeout=45000)
+                    expect(page).to_have_url(BASE+href)
+                    expect(target).to_be_in_viewport(ratio=0.01)
+                    interactions.append({"secondary":href,"http":response.status,"fragment":parsed.fragment,"anchor_verified":True})
+                else:
+                    response=page.goto(BASE+href,wait_until="domcontentloaded",timeout=45000)
+                    assert response and response.ok,(href,response.status if response else None)
+                    assert urlparse(page.url).path==parsed.path and urlparse(page.url).query==parsed.query,(href,page.url)
+                    interactions.append({"secondary":href,"http":response.status})
             except Exception as err:failures.append({"secondary":href,"error":str(err)})
         context.close()
     browser.close()

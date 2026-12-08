@@ -251,3 +251,14 @@ a[href="#main"]:focus-visible {
 .fx-v3-drawer-more summary {cursor:pointer;font-weight:600;}
 .fx-v3-drawer-account {margin-top:12px;border-top:1px solid #35465c;padding-top:8px;}
 .fx-v3-drawer-account a,.fx-v3-drawer-account button {width:100%;}
+
+/* Step 02 acceptance recovery: a desktop-only header must not offer a hidden mobile dialog.
+   Explicit header focus outlines survive inherited legacy button styles and focus restoration. */
+@media(min-width:1024px){
+ .fx-public-terminal-shell header.fx-v3-header[data-v3-header] .fx-v3-drawer-trigger {display:none;}
+}
+.fx-public-terminal-shell header.fx-v3-header[data-v3-header] :is(a,button,input,summary):focus-visible,
+.fx-public-terminal-shell header.fx-v3-header[data-v3-header] :is(.fx-v3-chevron,[data-v3-trigger]):focus {
+ outline:2px solid #f3cf84;outline-offset:2px;
+}
+.fx-v3-more-compact {font-size:12px;}

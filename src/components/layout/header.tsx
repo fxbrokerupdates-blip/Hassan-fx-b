@@ -70,7 +70,7 @@ export function Header({nav,logoUrl,siteName,flags={}}:{nav:NavItem[];logoUrl:st
         </div>
         <div className="fx-v3-more" data-v3-popup="more">
           <button type="button" data-v3-trigger="more" aria-label="More resources" aria-expanded={popup==="more"} aria-controls="v3-menu-more" className={activeMore?"fx-v3-more-active":""} onClick={()=>toggle("more")}>
-            <span className="fx-v3-more-wide">More</span><span className="fx-v3-more-compact">{activeLabel??"Browse"}</span><ChevronDown size={13} aria-hidden/>
+            <span className="fx-v3-more-wide">More</span><span className="fx-v3-more-compact">Browse{activeLabel?" · "+activeLabel:""}</span><ChevronDown size={13} aria-hidden/>
           </button>
           {popup==="more"&&<div id="v3-menu-more" className="fx-v3-menu fx-v3-more-panel">
             <div className="fx-v3-overflow-groups">{groups.map(g=><details key={g.key} open={active===g.key||undefined}><summary>{g.label}</summary><Link href={g.href} data-nav-overflow={g.key} aria-current={active===g.key?"page":undefined} onClick={navigate}>{g.label}</Link>{secondary(g.links)}</details>)}</div>
