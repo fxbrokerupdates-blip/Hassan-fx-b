@@ -109,6 +109,13 @@ def capture(page, width, route, kind):
             result["keyboard"] = focus
             result["keyboard"]["target"] = page.evaluate("document.activeElement.getAttribute(\"href\") || document.activeElement.tagName")
             check(focus["tag"] not in ("BODY","HTML") and focus["visible"] and focus["indicator"], width, route, "first keyboard focus is not visibly indicated")
+            if width <= 430 and route == "/admin/r/brokers":
+                region = page.get_by_role("region", name="Broker Directory records")
+                check(region.is_visible(), width, route, "admin broker scroll region missing")
+                table = region.locator("table")
+                check(table.bounding_box()["width"] >= 680, width, route, "admin table columns compressed")
+                check(region.evaluate("(e) => e.scrollWidth > e.clientWidth && getComputedStyle(e).overflowX === 'auto'"), width, route, "admin table lacks contained horizontal scrolling")
+                check(region.get_attribute("tabindex") == "0", width, route, "admin table scroll region not keyboard focusable")
             if width <= 430 and route == "/trading-calculators":
                 account = page.get_by_label("Account balance", exact=True)
                 check(account.is_visible() and account.bounding_box()["height"] >= 44, width, route, "calculator touch target below 44px")

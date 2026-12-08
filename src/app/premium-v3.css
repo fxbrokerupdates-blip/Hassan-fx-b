@@ -153,3 +153,18 @@ a[href="#main"]:focus-visible {
   }
   .fx-admin-shell .fx-terminal-main :is(input,select,textarea) { max-width: 100%; }
 }
+
+/* Preserve readable admin table columns; scrolling belongs to the table region,
+   not the page. Keep all columns and the keyboard-accessible scroll container. */
+@media (max-width: 767px) {
+  .fx-admin-shell .fx-admin-resource-table .table-clean {
+    min-width: 680px;
+    table-layout: auto;
+  }
+  .fx-admin-shell .fx-admin-resource-table .table-clean :is(th,td) {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .fx-admin-shell .fx-admin-resource-table .table-clean th { white-space: nowrap; }
+  .fx-admin-shell .fx-admin-resource-table .table-clean td span { overflow-wrap: break-word; }
+}

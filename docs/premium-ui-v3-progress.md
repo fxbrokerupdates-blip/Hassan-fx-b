@@ -42,3 +42,8 @@ Existing staging broker comparison changes preserved. No production deployment, 
 - Public cards and member rows expose the same semantic broker identity. Existing 24 + 1 pagination, filtering, ordering, checked/unverified status, selected comparison and sample exclusion checks are retained, and the public live selection count is checked.
 - Alert fixtures insert pending collected articles, publish using the authorized authenticated review RPC, verify exact attestations and assert direct worker publication is denied. No production policy or trigger changed.
 - Step 01 remains unaccepted until corrected exact-head CI, image review, isolated preview and integrated regression are verified. Step 02 not started.
+
+## Visual evidence and mobile table refinement
+- Run 47980357381: verified artifact manifests for exact pre-V3 baseline and revision 8c6198fa. 63 before + 63 after + 14 authenticated PNGs, all HTTP 200, zero automated visual failures, 461 after-state targeted contrast checks. All 140 screenshots inspected via contact sheets.
+- Mobile admin broker list no longer overflowed the page but its columns were compressed enough to wrap short labels letter by letter. The table now has a readable minimum width inside the existing keyboard-focusable scroll region, with no column removed. New browser assertions verify containment and minimum width.
+- Desktop and integrated regression plus exact latest image inspection and hosted preview remain required. No acceptance promotion.
