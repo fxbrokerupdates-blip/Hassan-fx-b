@@ -33,3 +33,6 @@ Owner requested independent compact premium design, no pixel-copy constraint. Re
 
 ## Homepage polish 05
 Owner live screenshots show empty duplicate update panels, underused strength/calendar space and unconfigured-service presentation. Replaced duplicate/empty article panels with compact archive links, retained distinct articles and explicit feed-unavailable states, made newsletter link informational rather than resembling an input, improved logo slot and row alignment. No provider or data changes. Visual and browser acceptance of this exact release pending.
+
+## Homepage motion 06
+Owner requested graphics and animations. Added native navigation popovers, category-specific search labels, actual local catalog counts, market category tabs using existing on-demand TradingView widgets, currency-strength periods from aligned ECB observations, schedule countdown, original semantic topic SVG graphics and category labels, entry/chart/bar/hover motion with reduced-motion opt-out. No new provider entitlements, fake quotes, social links or ratings. Original high-resolution logo, fresh editorial and provider connectivity remain pending. Exact release browser and live provider checks pending. DNS and databases unchanged.
