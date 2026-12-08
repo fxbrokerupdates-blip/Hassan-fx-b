@@ -69,8 +69,8 @@ export function NewsFilters({ categories, brokers, markets, showType, showImpact
       <details className="fx-news-advanced md:col-span-2 lg:col-span-3" open={Boolean(v("source")||v("country")||v("from")||v("to"))}><summary>More filters</summary><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <input name="source" defaultValue={v("source")} placeholder="Source" aria-label="Source" className="input" maxLength={60} />
       <input name="country" defaultValue={v("country")} placeholder="Country (e.g. AE)" aria-label="Country" className="input" maxLength={2} />
-      <label className="flex items-center gap-2 text-sm text-muted">From<input type="date" name="from" defaultValue={v("from")} className="input" /></label>
-      <label className="flex items-center gap-2 text-sm text-muted">To<input type="date" name="to" defaultValue={v("to")} className="input" /></label>
+      <label className="flex items-center gap-2 text-sm text-muted">From<input type="date" aria-label="From date" name="from" defaultValue={v("from")} className="input" /></label>
+      <label className="flex items-center gap-2 text-sm text-muted">To<input type="date" aria-label="To date" name="to" defaultValue={v("to")} className="input" /></label>
       </div></details>
       <div className="flex gap-2 md:col-span-2 lg:col-span-1">
         <button className="btn-gold h-10 flex-1"><Filter className="size-4" />Apply</button>

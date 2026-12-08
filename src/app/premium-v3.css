@@ -120,3 +120,36 @@
   .fx-public-terminal-shell .fx-page-heading h1,
   .fx-public-terminal-shell .fx-page-heading[data-premium-page] h1 { font-size: 22px; }
 }
+
+/* Browser-confirmed focus and narrow admin containment recovery. */
+a[href="#main"]:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--fx-v3-deep) !important;
+}
+@media (max-width: 1023px) {
+  .fx-admin-shell .fx-terminal-main,
+  .fx-admin-shell .fx-terminal-main > div,
+  .fx-admin-shell .fx-admin-card,
+  .fx-admin-shell .fx-terminal-main form,
+  .fx-admin-shell .fx-terminal-main fieldset {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .fx-admin-shell .fx-admin-resource-table {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .fx-admin-shell .fx-admin-resource-table :is(th,td) {
+    position: relative;
+    overflow-wrap: anywhere;
+  }
+  .fx-admin-shell .fx-admin-resource-table:focus-visible {
+    outline: 2px solid var(--fx-v3-gold);
+    outline-offset: 2px;
+  }
+  .fx-admin-shell .fx-terminal-main :is(input,select,textarea) { max-width: 100%; }
+}

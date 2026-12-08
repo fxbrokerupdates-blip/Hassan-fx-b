@@ -32,7 +32,7 @@ def check(ok, width, route, reason):
         failures.append((width, route, reason))
 
 AUDIT = """() => {
-  const visible = e => !!e.getClientRects().length && getComputedStyle(e).visibility === 'visible';
+  const visible = e => !!e.getClientRects().length && e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true,contentVisibilityAuto:true}) && (!e.closest('details:not([open])') || !!e.closest('summary'));
   const all = s => [...document.querySelectorAll(s)].filter(visible);
   const name = e => (e.getAttribute('aria-label') || (e.getAttribute('aria-labelledby') || '').split(/ +/).map(id=>document.getElementById(id)?.textContent || '').join(' ').trim() || e.innerText || [...(e.labels || [])].map(x=>x.innerText).join(' ') || e.getAttribute('title') || e.getAttribute('alt') || e.querySelector('img[alt],svg title')?.textContent || e.querySelector('img[alt]')?.alt || '').trim();
   const unnamed = all('button:not([disabled]),[role=button],input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea:not([disabled])').filter(e=>!name(e) && !e.getAttribute('placeholder') && !['submit','reset'].includes(e.type)).map(e=>({tag:e.tagName,type:e.type||'',id:e.id||'',role:e.getAttribute('role')||''}));
@@ -58,6 +58,7 @@ AUDIT = """() => {
   const chart = all('.recharts-responsive-container,.fx-pro-chart,iframe[title*="chart" i]').map(e=>({width:Math.round(e.getBoundingClientRect().width),height:Math.round(e.getBoundingClientRect().height)}));
   const controls = all('button,a,[role=tab],input:not([type=hidden]),select,textarea,summary').filter(e=>e.matches('.btn-gold,.btn-outline,.input,[role=tab]')).map(e=>({tag:e.tagName,height:Math.round(e.getBoundingClientRect().height),width:Math.round(e.getBoundingClientRect().width)}));
   return {width:document.documentElement.clientWidth,scrollWidth:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),
+    overflowCandidates:all("body *").filter(e=>{const b=e.getBoundingClientRect();return b.right>innerWidth+2 && !e.closest(".overflow-x-auto,.fx-scroll-region")}).slice(0,12).map(e=>({tag:e.tagName,cls:typeof e.className==="string"?e.className.slice(0,140):"",right:Math.round(e.getBoundingClientRect().right)})),
     navy:getComputedStyle(document.documentElement).getPropertyValue('--fx-v3-navy').trim(),
     gold:getComputedStyle(document.documentElement).getPropertyValue('--fx-v3-gold').trim(),
     lang:document.documentElement.lang,main:!!document.querySelector('main,[role=main],#main'),
@@ -74,6 +75,8 @@ def capture(page, width, route, kind):
         response = page.goto(BASE + route, wait_until="domcontentloaded", timeout=45000)
         page.locator("body").wait_for()
         page.evaluate("document.fonts.ready")
+        page.wait_for_load_state("networkidle", timeout=15000)
+        page.evaluate("""async () => { await Promise.all([...document.images].filter(e=>e.getBoundingClientRect().top<innerHeight && e.getBoundingClientRect().bottom>0).map(e=>e.decode().catch(()=>{}))); }""")
         consent = page.get_by_role("button", name="Essential only", exact=True)
         if route == "/":
             try:
@@ -104,6 +107,7 @@ def capture(page, width, route, kind):
               return {tag:e.tagName,visible:e.matches(':focus-visible'),indicator:(s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>=1)||s.boxShadow!=='none'};
             }""")
             result["keyboard"] = focus
+            result["keyboard"]["target"] = page.evaluate("document.activeElement.getAttribute(\"href\") || document.activeElement.tagName")
             check(focus["tag"] not in ("BODY","HTML") and focus["visible"] and focus["indicator"], width, route, "first keyboard focus is not visibly indicated")
             if width <= 430 and route == "/trading-calculators":
                 account = page.get_by_label("Account balance", exact=True)

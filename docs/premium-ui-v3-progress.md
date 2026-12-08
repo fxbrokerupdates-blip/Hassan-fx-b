@@ -29,3 +29,9 @@ Existing staging broker comparison changes preserved. No production deployment, 
 - Canonical routes: /market-quotes, /economic-calendar, /trading-calculators. Both before and after require successful HTTP and exact route.
 - Successor adds loopback-only browser traffic, targeted opaque contrast, keyboard focus, visible names, legal navigation, promotional placement, calculator touch sizing and 14 authenticated supplemental captures. Existing desktop component tests cover interaction states and CMS.
 - Automated metrics are not a replacement for human visual inspection or full accessibility review. UI remains 0/40.
+
+## Second recovery — successor 47979621099
+- Exact baseline checkout, build and screenshot inventory passed; 63 before and 63 after public captures returned HTTP 200, plus 14 authenticated captures. All 126 public screenshots reviewed in contact sheets; none of the public routes reported page overflow. 450 targeted opaque contrast checks found no violations.
+- Candidate acceptance did not pass: 66 focus-indicator assertions, seven potential control-name findings (five news widths and two member calendar widths), and one 390px admin broker overflow. Explicit skip-link focus ring, date/checkbox accessible names and mobile admin scroll containment added; further acceptance required.
+- Visual review found inconsistent image/filter hydration in some captures, existing sparse fixtures and ultrawide margins. Capture now waits for network idle and visible image decoding; no fabricated data introduced. Individual page layout redesign is outside Step 01.
+- Hosted preview not yet verified for the corrected revision. No integration or production deployment authorized. UI remains 0/40.
