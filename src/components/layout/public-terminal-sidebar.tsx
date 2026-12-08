@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {Home,BarChart3,Landmark,TrendingUp,CalendarDays,Newspaper,Calculator,Users,Shield,ChevronDown,ArrowRight,Globe,LogIn} from "lucide-react";
-import {Logo} from "@/components/layout/logo";
+import {ChevronDown,Globe} from "lucide-react";
+import {SidebarFrame,SidebarLink} from "@/components/layout/premium-sidebar";
 import {activeNavigationGroup,activeNavigationHref,buildPublicNavigation} from "@/lib/public-navigation";
 import type {NavItem} from "@/types/db";
-const icons={home:Home,brokers:Landmark,markets:BarChart3,news:Newspaper,calendar:CalendarDays,tools:Calculator,ib:Users,workspace:TrendingUp};
+const icons:Record<string,string>={home:"home",brokers:"broker",markets:"market",news:"news",calendar:"calendar",tools:"tools",ib:"users",workspace:"trading"};
 export function PublicTerminalSidebar({nav,flags,logoUrl,name}:{nav:NavItem[];flags:Record<string,boolean>;logoUrl:string;name:string}){
  const pathname=usePathname();
  const {groups,more}=buildPublicNavigation(nav,flags);
@@ -13,8 +13,11 @@ export function PublicTerminalSidebar({nav,flags,logoUrl,name}:{nav:NavItem[];fl
  const selected=groups.find(g=>g.key===active);
  const current=selected?activeNavigationHref(pathname,[selected,...selected.links]):undefined;
  const moreCurrent=active?undefined:activeNavigationHref(pathname,more);
- return <aside className="fx-public-terminal-sidebar"><div className="fx-public-sidebar-brand"><Logo src={logoUrl} name={name}/></div><nav aria-label="Desktop navigation">{groups.map(g=>{
- const Icon=icons[g.key as keyof typeof icons]??Home;
- return <div key={g.key} className="fx-public-sidebar-item"><Link href={g.href} aria-current={active===g.key&&(current===g.href||!current)?"page":undefined} className={active===g.key?"fx-side-active":""}><Icon size={18}/><span>{g.label}</span></Link>{g.links.length>0&&<details key={pathname+g.href} open={active===g.key&&current!==g.href}><summary aria-label={g.label+" subpages"}><ChevronDown size={14}/></summary><div>{g.links.map(l=><Link key={l.href} href={l.href} aria-current={active===g.key&&current===l.href?"page":undefined}>{l.label}</Link>)}</div></details>}</div>;
- })}</nav><details key={"more:"+pathname} className="fx-side-more" open={!!moreCurrent}><summary><Globe size={16}/>More pages <ChevronDown size={13}/></summary><div>{more.map(n=><Link key={n.href} href={n.href} aria-current={moreCurrent===n.href?"page":undefined}>{n.label}</Link>)}</div></details><section className="fx-public-side-feature"><Shield size={23}/><h2>Your research workspace</h2><p>Market intelligence, broker research, daily content and trading tools.</p><Link href="/dashboard">Member dashboard <ArrowRight size={15}/></Link><Link className="fx-public-side-signin" href="/signup"><LogIn size={14}/> Create account</Link></section></aside>;
+ return <SidebarFrame scope="public" className="fx-public-terminal-sidebar" logoUrl={logoUrl} name={name} title="Research navigation">{({collapsed,expand})=><>
+   <nav aria-label="Desktop navigation">{groups.map(g=><div key={g.key} className="fx-public-sidebar-item">
+     <SidebarLink href={g.href} label={g.label} icon={icons[g.key]} active={active===g.key&&(current===g.href||!current)} highlight={active===g.key} collapsed={collapsed} className={active===g.key?"fx-side-active":""}/>
+     {g.links.length>0&&<details key={pathname+g.href+String(collapsed)} open={active===g.key&&current!==g.href&&!collapsed}><summary aria-label={g.label+" subpages"}><ChevronDown size={14} aria-hidden/></summary><div>{g.links.map(item=><Link key={item.href} href={item.href} aria-current={active===g.key&&current===item.href?"page":undefined}>{item.label}</Link>)}</div></details>}
+   </div>)}</nav>
+   {collapsed?<button type="button" className="fx-v3-sidebar-more-icon" title="Expand more pages" aria-label="Expand sidebar for more pages" onClick={expand}><Globe size={18} aria-hidden/></button>:<details key={"more:"+pathname} className="fx-side-more" open={!!moreCurrent}><summary><Globe size={16} aria-hidden/>More pages <ChevronDown size={13} aria-hidden/></summary><div>{more.map(n=><Link key={n.href} href={n.href} aria-current={moreCurrent===n.href?"page":undefined}>{n.label}</Link>)}</div></details>}
+ </>}</SidebarFrame>;
 }

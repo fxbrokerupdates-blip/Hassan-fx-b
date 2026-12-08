@@ -1,7 +1,7 @@
 # Premium UI V3 — progress ledger
 
 Functional acceptance baseline: 67/82 (unchanged).
-UI V3 accepted: 2/40. Steps 01 and 02 accepted and integrated; Step 03 pending.
+UI V3 accepted: 2/40. Steps 01 and 02 accepted and integrated; Step 03 implementation candidate; not accepted.
 
 Integration baseline: 68b61cb87efc53ba78290106c63dbc19bfe7879d
 Pre-V3 staging baseline: 71f4127a6821a296e55e07bf3a496f6516468299
@@ -77,3 +77,8 @@ Existing staging broker comparison changes preserved. No production deployment, 
 - Exact-head artifacts 16137418608 (before) and 16138059689 (after) inspected: 90 before, 90 after, 23 keyboard-focus and 31 menu interaction captures, 115 successful navigation records and zero failures. Three workspace fragment anchors, secondary route inventory, desktop hamburger removal, compact Browse, focus and account controls accepted.
 - Protected Vercel preview dpl_AgMTeZ3Gc7C9QxLn5Nvay3dgAbyb READY at https://fx-broker-updates-nextjs-test-7qerm7mjm.vercel.app, exact SHA above; 12 hosted read-only route requests returned 200 with real application HTML. Protection enabled; approved development database healthy and distinct from production; isolation guard verified. Account-authorized temporary access used without publishing token.
 - Four staging commits integrated into PR #5 (502 commits, staging 0 ahead/behind) via non-force fast-forward. Integrated regression passed. Official UI 2/40; functional 67/82 unchanged. Production untouched. Step 03 authorized after closure.
+
+## Step 03 — shared sidebar implementation candidate
+- Shared 210px expanded / 60px collapsed desktop sidebar frame and grouped navigation, per-area browser-local preferences with storage-disabled fallback, accessible icon names and keyboard/hover tooltips, compact rows and consistent icon/active styling.
+- Public sidebar retains centralized Step 02 route registry and full-width reference pages, removes redundant decorative workspace promotion; member and admin menus preserve server-filtered route inventories and existing feature/permission checks. Admin gets existing shared mobile drawer focus/scroll behavior. No authentication, database or API changes.
+- Focused branch premium-v3-step03-focused starts from accepted ledger 4ba10a0; targeted browser acceptance before staging/full regression. UI remains 2/40 until actual acceptance, preview, integration and integrated regression.

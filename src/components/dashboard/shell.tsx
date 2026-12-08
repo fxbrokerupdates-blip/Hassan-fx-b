@@ -2,15 +2,16 @@
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useMobileDrawer } from "@/components/layout/use-mobile-drawer";
-import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import {
-  BarChart3, CalendarDays, Calculator, Users, Search, ArrowUpRight, Bell, Bookmark, Building2, FileText, Heart, History, Home, Image as ImageIcon, LayoutDashboard, LifeBuoy, LogOut, Menu,
+  BarChart3, CalendarDays, Calculator, Users, Search, Bell, Bookmark, Building2, FileText, Heart, History, Home, Image as ImageIcon, LayoutDashboard, LifeBuoy, LogOut, Menu,
   Newspaper, Settings, Shield, Sparkles, TrendingUp, User, Video, X,
 } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { cn } from "@/lib/utils";
-import { activeMemberHref } from "@/lib/member-navigation";
+import { SidebarFrame,SidebarLink,SidebarMenu } from "@/components/layout/premium-sidebar";
+import { groupMemberItems } from "@/lib/sidebar-navigation";
 
 export interface ShellItem { href: string; label: string; icon: string; badge?: number }
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -18,36 +19,6 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   studio: Sparkles, brokers: Heart, saved: Bookmark, history: History, bell: Bell, user: User, settings: Settings,
   help: LifeBuoy, home: Home, file: FileText, shield: Shield,
 };
-
-function NavList({ items, onNavigate, search }: { items: ShellItem[]; onNavigate?: () => void; search: URLSearchParams }) {
-  const pathname = usePathname();
-  const activeHref = activeMemberHref(pathname, search, items);
-  return (
-    <nav aria-label="Dashboard" className="flex flex-col gap-0.5">
-      {items.map((it) => {
-        const Icon = ICONS[it.icon] ?? FileText;
-        const active = activeHref === it.href;
-        return (
-          <Link key={it.href} href={it.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
-            className={cn("flex items-center gap-3 rounded-lg px-3 py-2 text-[15px] transition",
-              active ? "bg-gold-500 font-semibold text-navy-950" : "text-white/85 hover:bg-white/5 hover:text-white")}>
-            <Icon className="size-[18px] shrink-0" />
-            <span className="flex-1">{it.label}</span>
-            {it.badge ? <span className={cn("rounded-full px-1.5 text-[11px] font-bold", active ? "bg-navy-950 text-gold-400" : "bg-hot text-white")}>{it.badge > 99 ? "99+" : it.badge}</span> : null}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
-
-function Nav(props: {items: ShellItem[]; onNavigate?: () => void}) {
-  const search = useSearchParams();
-  return <NavList {...props} search={search}/>;
-}
-function MemberNav(props: {items: ShellItem[]; onNavigate?: () => void}) {
-  return <Suspense fallback={<NavList {...props} search={new URLSearchParams()}/>}><Nav {...props}/></Suspense>;
-}
 
 export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNotifications=true,bottom, title, user, children, variant = "member", topLinks }: {
   items: ShellItem[]; desktopItems?:ShellItem[]; unread?:number;allowSaved?:boolean;allowNotifications?:boolean; bottom?: ShellItem[]; title: string; user: { name: string; email: string; isStaff: boolean };
@@ -68,23 +39,14 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
   }, [pathname]);
   return (
     <div className="min-h-screen bg-navy-950 lg:grid lg:grid-cols-[260px_1fr] fx-terminal-shell fx-member-shell">
-      <aside className="fx-terminal-sidebar sticky top-0 hidden h-screen flex-col overflow-y-auto border-r border-white/10 bg-navy-900 p-4 scrollbar-thin lg:flex">
-        <Logo className="mb-2" />
-        <p className="mb-4 px-1 text-[11px] font-semibold uppercase tracking-widest text-gold-400">{variant === "admin" ? "Admin Panel" : "Member Area"}</p>
-        <MemberNav items={desktopItems??items} />
-        <div className="fx-member-access"><Shield size={19}/><strong>Member Workspace</strong><p>Market research, content and trading tools.</p><Link href="/dashboard/settings">Manage preferences <ArrowUpRight size={13}/></Link></div>
-        <div className="mt-auto border-t border-white/10 pt-3">
-          {user.isStaff && variant === "member" && (
-            <Link href="/admin" className="flex items-center gap-3 rounded-lg px-3 py-2 text-[15px] text-white/85 hover:bg-white/5"><Shield className="size-[18px]" />Admin Panel</Link>
-          )}
-          {variant === "admin" && (
-            <Link href="/dashboard" className="flex items-center gap-3 rounded-lg px-3 py-2 text-[15px] text-white/85 hover:bg-white/5"><LayoutDashboard className="size-[18px]" />Member Dashboard</Link>
-          )}
-          <form action="/auth/signout" method="post">
-            <button className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] text-white/85 hover:bg-white/5"><LogOut className="size-[18px]" />Logout</button>
-          </form>
+      <SidebarFrame scope="member" className="fx-terminal-sidebar" title="Member workspace">{({collapsed})=><>
+        <SidebarMenu items={groupMemberItems(items,desktopItems)} label="Dashboard" collapsed={collapsed}/>
+        <div className="fx-v3-sidebar-footer">
+          {user.isStaff&&variant==="member"&&<SidebarLink href="/admin" label="Admin Panel" icon="shield" collapsed={collapsed}/>}
+          {variant==="admin"&&<SidebarLink href="/dashboard" label="Member Dashboard" icon="dashboard" collapsed={collapsed}/>}
+          <form action="/auth/signout" method="post"><button className="fx-v3-sidebar-link" type="submit" aria-label="Logout" title="Logout"><LogOut className="fx-v3-sidebar-icon" aria-hidden/><span className="fx-v3-sidebar-label">Logout</span></button></form>
         </div>
-      </aside>
+      </>}</SidebarFrame>
 
       <div className="min-w-0">
         <header className="fx-terminal-topbar sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-white/10 bg-navy-900/95 px-4 backdrop-blur lg:px-8">
@@ -122,10 +84,10 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
       {open && createPortal(
         <div ref={dialogRef} id="member-mobile-menu" className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Member menu">
           <button tabIndex={-1} aria-label="Dismiss menu backdrop" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
-          <div className="absolute left-0 top-0 h-full w-[82%] max-w-xs overflow-y-auto bg-navy-900 p-4">
+          <div className="fx-v3-workspace-drawer absolute left-0 top-0 h-full w-[82%] max-w-xs overflow-y-auto bg-navy-900 p-4">
             <div className="mb-4 flex items-center justify-between"><Logo className="min-w-0 shrink" /><button type="button" data-drawer-initial-focus className="grid min-h-11 min-w-11 shrink-0 place-items-center" onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-6" /></button></div>
             <form action="/search" role="search" className="mb-4 flex gap-2"><input name="q" aria-label="Search website" className="input min-w-0 flex-1" placeholder="Search…" maxLength={120} required/><button type="submit" className="btn-gold px-3" aria-label="Submit search"><Search className="size-5"/></button></form>
-            <MemberNav items={items} onNavigate={() => setOpen(false)} />
+            <SidebarMenu items={groupMemberItems(items)} label="Dashboard" onNavigate={() => setOpen(false)} />
             <form action="/auth/signout" method="post" className="mt-4 border-t border-white/10 pt-3">
               <button className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-white/85"><LogOut className="size-[18px]" />Logout</button>
             </form>

@@ -15,22 +15,22 @@ const NAV: { href: string; label: string; icon: string; perm: string; group: str
   { href: "/admin/content-performance", label: "Content Performance", icon: "trending", perm: "analytics.view", group: "Analytics" },
   { href: "/admin/r/segments", label: "Segments", icon: "users", perm: "analytics.view", group: "Analytics" },
   { href: "/admin/reports", label: "Reports & Export", icon: "download", perm: "analytics.export", group: "Analytics" },
-  { href: "/admin/users", label: "Users", icon: "user", perm: "users.view", group: "Users" },
-  { href: "/admin/staff", label: "Staff & Roles", icon: "shield", perm: "roles.manage", group: "Users" },
-  { href: "/admin/r/requests", label: "Account Requests", icon: "file", perm: "users.manage", group: "Users" },
-  { href: "/admin/r/news?news_type=broker", label: "Broker News", icon: "broker", perm: "news.view", group: "Content" },
-  { href: "/admin/r/news?news_type=trading", label: "Trading News", icon: "trading", perm: "news.view", group: "Content" },
-  { href: "/admin/r/categories", label: "Categories", icon: "tag", perm: "news.edit", group: "Content" },
-  { href: "/admin/r/brokers", label: "Broker Directory", icon: "building", perm: "brokers.manage", group: "Content" },
-  { href: "/admin/r/regulations", label: "Broker Licenses", icon: "shield", perm: "brokers.manage", group: "Content" },
-  { href: "/admin/r/promotions", label: "Broker Promotions", icon: "tag", perm: "brokers.manage", group: "Content" },
-  { href: "/admin/r/reviews", label: "Broker Reviews", icon: "file", perm: "brokers.manage", group: "Content" },
-  { href: "/admin/ib", label: "IB Moderation", icon: "users", perm: "brokers.manage", group: "Content" },
-  { href: "/admin/r/prompts", label: "Banner Prompts", icon: "image", perm: "prompts.manage", group: "Content" },
-  { href: "/admin/r/scripts", label: "Video Scripts", icon: "video", perm: "scripts.manage", group: "Content" },
-  { href: "/admin/r/reports", label: "Content Reports", icon: "flag", perm: "content_reports.manage", group: "Content" },
-  { href: "/admin/community", label: "Community Moderation", icon: "users", perm: "content_reports.manage", group: "Content" },
-  { href: "/admin/media", label: "Media Library", icon: "image", perm: "dashboard.view", group: "Content" },
+  { href: "/admin/users", label: "Users", icon: "user", perm: "users.view", group: "User management" },
+  { href: "/admin/staff", label: "Staff & Roles", icon: "shield", perm: "roles.manage", group: "User management" },
+  { href: "/admin/r/requests", label: "Account Requests", icon: "file", perm: "users.manage", group: "User management" },
+  { href: "/admin/r/news?news_type=broker", label: "Broker News", icon: "broker", perm: "news.view", group: "News & content" },
+  { href: "/admin/r/news?news_type=trading", label: "Trading News", icon: "trading", perm: "news.view", group: "News & content" },
+  { href: "/admin/r/categories", label: "Categories", icon: "tag", perm: "news.edit", group: "News & content" },
+  { href: "/admin/r/brokers", label: "Broker Directory", icon: "building", perm: "brokers.manage", group: "Broker management" },
+  { href: "/admin/r/regulations", label: "Broker Licenses", icon: "shield", perm: "brokers.manage", group: "Broker management" },
+  { href: "/admin/r/promotions", label: "Broker Promotions", icon: "tag", perm: "brokers.manage", group: "Broker management" },
+  { href: "/admin/r/reviews", label: "Broker Reviews", icon: "file", perm: "brokers.manage", group: "Broker management" },
+  { href: "/admin/ib", label: "IB Moderation", icon: "users", perm: "brokers.manage", group: "Broker management" },
+  { href: "/admin/r/prompts", label: "Banner Prompts", icon: "image", perm: "prompts.manage", group: "News & content" },
+  { href: "/admin/r/scripts", label: "Video Scripts", icon: "video", perm: "scripts.manage", group: "News & content" },
+  { href: "/admin/r/reports", label: "Content Reports", icon: "flag", perm: "content_reports.manage", group: "News & content" },
+  { href: "/admin/community", label: "Community Moderation", icon: "users", perm: "content_reports.manage", group: "News & content" },
+  { href: "/admin/media", label: "Media Library", icon: "image", perm: "dashboard.view", group: "News & content" },
   { href: "/admin/r/sources", label: "News Sources", icon: "rss", perm: "sources.manage", group: "Automation" },
   { href: "/admin/jobs", label: "Jobs & Refresh", icon: "refresh", perm: "jobs.manage", group: "Automation" },
   { href: "/admin/ai-studio", label: "AI Creator Studio", icon: "sparkles", perm: "ai.use_admin", group: "Automation" },
@@ -43,16 +43,17 @@ const NAV: { href: string; label: string; icon: string; perm: string; group: str
   { href: "/admin/r/subscribers", label: "Subscribers", icon: "users", perm: "newsletter.manage", group: "Marketing" },
   { href: "/admin/r/messages", label: "Inbox", icon: "inbox", perm: "inbox.manage", group: "Support" },
   { href: "/admin/r/enquiries", label: "Ad Enquiries", icon: "inbox", perm: "inbox.manage", group: "Support" },
-  { href: "/admin/settings", label: "Global Settings", icon: "settings", perm: "settings.manage", group: "System" },
-  { href: "/admin/r/flags", label: "Feature Flags", icon: "toggle", perm: "settings.manage", group: "System" },
-  { href: "/admin/r/redirects", label: "Redirects", icon: "link", perm: "settings.manage", group: "System" },
-  { href: "/admin/audit", label: "Audit Logs", icon: "file", perm: "audit.view", group: "System" },
-  { href: "/admin/health", label: "System Health", icon: "activity", perm: "health.view", group: "System" },
+  { href: "/admin/settings", label: "Global Settings", icon: "settings", perm: "settings.manage", group: "Settings & security" },
+  { href: "/admin/r/flags", label: "Feature Flags", icon: "toggle", perm: "settings.manage", group: "Settings & security" },
+  { href: "/admin/r/redirects", label: "Redirects", icon: "link", perm: "settings.manage", group: "Settings & security" },
+  { href: "/admin/audit", label: "Audit Logs", icon: "file", perm: "audit.view", group: "Settings & security" },
+  { href: "/admin/health", label: "System Health", icon: "activity", perm: "health.view", group: "Settings & security" },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const viewer = await requirePermission("dashboard.view");
-  const items = NAV.filter((n) => can(viewer, n.perm));
+  const order=["Dashboard","User management","Broker management","News & content","Analytics","Marketing","Automation","Support","Settings & security"];
+  const items = NAV.filter((n) => can(viewer, n.perm)).sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group));
   return (
     <AdminShell items={items} user={{ name: viewer.profile?.full_name || "Staff", email: viewer.email, roles: viewer.roles }}>
       {children}
