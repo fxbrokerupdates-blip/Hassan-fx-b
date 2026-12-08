@@ -1,0 +1,85 @@
+name: Premium UI V3 Step 02 nine-width navigation
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - '.github/workflows/premium-v3-step02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: premium-v3-step02-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  navigation:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [before, after]
+    timeout-minutes: 40
+    env:
+      FX_ISOLATED_STACK: '1'
+      FX_V3_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Select exact accepted Step 01 baseline or candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cp tests/e2e/premium_v3_step02.py "$RUNNER_TEMP/premium_v3_step02.py"
+          if [ "$FX_V3_MODE" = before ]; then
+            git checkout --detach bf1f8ef63818e0cb644634ed7d2cb249c50f68bd
+            test "$(git rev-parse HEAD)" = bf1f8ef63818e0cb644634ed7d2cb249c50f68bd
+          fi
+          echo "FX_V3_APP_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "FX_TEST_SESSION_DIR=$RUNNER_TEMP/fx-sessions" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_MEMBER_STATE=$RUNNER_TEMP/fx-sessions/member.json" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_ADMIN_STATE=$RUNNER_TEMP/fx-sessions/admin.json" >> "$GITHUB_ENV"
+          echo "FX_V3_ARTIFACTS=$RUNNER_TEMP/fx-step02" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned dependencies and Chromium
+        run: |
+          npm ci
+          python3 -m venv "$RUNNER_TEMP/fx-venv"
+          "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/fx-venv/bin/python" -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+      - name: Isolated database and production-mode application
+        run: |
+          set -euo pipefail
+          bash tests/e2e/local-stack/start.sh
+          source .stack/app.env
+          mv pages "$RUNNER_TEMP/fx-static-pages"
+          npm run build
+          nohup node_modules/.bin/next start -p 3100 > "$RUNNER_TEMP/fx-next.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3100/login >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Prepare genuine disposable member session
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+      - name: Nine-width header interactions and captures
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u "$RUNNER_TEMP/premium_v3_step02.py"
+      - name: Upload actual navigation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: premium-v3-step02-${{ matrix.mode }}
+          path: ${{ runner.temp }}/fx-step02/
+          retention-days: 3
+          if-no-files-found: error
