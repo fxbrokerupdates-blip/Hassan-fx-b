@@ -17,7 +17,7 @@
   seen.add(el);
   if(reduce.matches||!el.animate||document.body.classList.contains('reference-workspace'))return;
   const delay=Number(el.dataset.fxDelay||0);
-  const animation=el.animate([{opacity:.15,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:420,delay,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'});
+  const animation=el.animate([{opacity:.92},{opacity:1}],{duration:120,delay:Math.min(delay,35),easing:'ease-out',fill:'backwards'});
   active.add(animation);
   animation.onfinish=animation.oncancel=()=>active.delete(animation);
  }

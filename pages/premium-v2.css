@@ -1,5 +1,5 @@
 /* Premium V2 for the actual GitHub Pages frontend. Existing routes and Supabase policies remain intact. */
-:root{--v2-navy:#001830;--v2-deep:#000f1d;--v2-gold:#ffbe27;--v2-bg:#f5f8fc;--v2-text:#071426;--v2-border:#dce5f1}
+:root{--v2-navy:var(--fx-brand-navy);--v2-deep:var(--fx-brand-deep);--v2-gold:var(--fx-legacy-accent);--v2-bg:var(--fx-page);--v2-text:var(--fx-text);--v2-border:var(--fx-border)}
 body.reference-public,body.reference-landing{background:var(--v2-bg);color:var(--v2-text)}
 body.reference-public>header,body.reference-landing>header{background:var(--v2-deep);position:sticky;top:0;z-index:100}
 body.reference-public>header .header,body.reference-landing>header .header{max-width:1920px;width:100%;padding:8px clamp(12px,2vw,32px);gap:12px;min-height:64px}

@@ -1,0 +1,75 @@
+"""Loopback fixture tests only. No production writes or live data acceptance."""
+import json, os, pathlib, sys
+from urllib.parse import urlsplit, parse_qs
+from playwright.sync_api import sync_playwright
+BASE=os.environ.get("QA_BASE","http://127.0.0.1:8765")
+assert urlsplit(BASE).hostname in ("127.0.0.1","localhost")
+OUT=pathlib.Path(os.environ.get("QA_OUTPUT","ui-evidence/after")); OUT.mkdir(parents=True,exist_ok=True)
+WIDTHS=[320,390,768,1024,1366,1440,1920,2560]
+BROKERS=[dict(id="qa-"+str(i),slug="qa-broker-"+str(i).zfill(2),name="QA Broker "+str(i).zfill(2),website_url="https://example.com",short_description="Isolated browser fixture, not a real broker.",headquarters="QA Region",is_sponsored=False,affiliate_disclosure="",last_verified_at="2026-12-01",founded_year=2005,platforms=["MT4","MT5","WebTrader"],account_types=["Standard"],min_deposit="USD 100",instruments=["Forex"],payment_methods=["Bank transfer"],editorial_review="",countries_served=["QA Region"]) for i in range(1,13)]
+REGS=[dict(broker_id=b["id"],regulator="FCA — QA fixture",jurisdiction="UK",status="recorded",license_number="QA-ONLY",verification_url="https://example.com",verified_at="2026-12-01") for b in BROKERS]
+RATES=[dict(currency=c,period=d,units_per_eur=v+o) for c,v in [("USD",1.1),("GBP",.85),("JPY",160),("AUD",1.65),("NZD",1.8),("CAD",1.45),("CHF",.95)] for d,o in [("2026-12-01",0),("2026-12-02",.001)]]
+def intercept(route):
+    u=urlsplit(route.request.url)
+    if u.netloc==urlsplit(BASE).netloc: route.continue_(); return
+    if route.request.method=="OPTIONS":
+        route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"*","Access-Control-Allow-Methods":"GET,OPTIONS"}); return
+    if "/rest/v1/" in u.path and route.request.method=="GET":
+        table=u.path.rsplit("/",1)[-1]; q=parse_qs(u.query)
+        data={"brokers":BROKERS,"broker_regulations":REGS,"fx_reference_rates":RATES}.get(table,[])
+        for k in ("slug","broker_id","currency"):
+            v=q.get(k,[""])[0]
+            if v.startswith("eq."): data=[r for r in data if str(r.get(k))==v[3:]]
+        if "limit" in q: data=data[:int(q["limit"][0])]
+        route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps(data)); return
+    route.abort()
+results=[]
+def check(label,ok,detail=""): results.append(dict(name=label,passed=bool(ok),detail=str(detail)))
+with sync_playwright() as p:
+    browser=p.chromium.launch(headless=True)
+    for w in WIDTHS:
+        ctx=browser.new_context(viewport={"width":w,"height":900},reduced_motion="reduce")
+        ctx.route("**/*",intercept)
+        page=ctx.new_page(); errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero")]:
+            try:
+                page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
+                page.locator(selector).first.wait_for(state="visible",timeout=25000)
+                page.screenshot(path=str(OUT/f"{w}-{name}.png"),full_page=True,animations="disabled")
+                dims=page.evaluate("({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth})")
+                check(f"{w} {name} containment",dims["scroll"]<=dims["viewport"]+1,dims)
+                check(f"{w} {name} route",page.locator("text=Unable to open page").count()==0)
+                if name=="directory":
+                    check(f"{w} table rows",page.locator(".bd-table tbody tr").count()==10)
+                    page.locator("#fx-broker-search").fill("QA Broker 01")
+                    check(f"{w} search",page.locator(".bd-table tbody tr").count()==1)
+                    page.locator("#fx-broker-search").fill("")
+                    page.locator("[data-select-broker]").nth(0).check()
+                    page.locator("[data-select-broker]").nth(1).check()
+                    check(f"{w} comparison",page.locator("#pb-compare").is_enabled())
+                    page.locator("#pb-grid-view").click()
+                    check(f"{w} card view",page.locator(".bd-card").count()==10)
+                    page.locator("#pb-list-view").click()
+                    page.locator("#fx-broker-search").focus()
+                    page.keyboard.press("Tab")
+                    focus=page.evaluate("(()=>{const s=getComputedStyle(document.activeElement);return {width:parseFloat(s.outlineWidth),style:s.outlineStyle}})()")
+                    check(f"{w} keyboard focus",focus["width"]>=2 and focus["style"]!="none",focus)
+                if name=="profile":
+                    page.locator(".bp-tabs [data-pp-tab=accounts]").click()
+                    check(f"{w} account tab",page.locator("#pp-content h2").first.inner_text()=="Account Types")
+                    page.locator(".bp-tabs [data-pp-tab=overview]").click()
+                    check(f"{w} overview",page.locator(".bp-overview-top").count()==1)
+                    page.locator("#pp-save").click()
+                    check(f"{w} save",page.locator("#pp-save").get_attribute("aria-pressed")=="true")
+            except Exception as e:
+                check(f"{w} {name} render",False,str(e))
+                try: page.screenshot(path=str(OUT/f"{w}-{name}-failure.png"),full_page=True)
+                except Exception: pass
+        check(f"{w} no page exceptions",not errors,errors)
+        ctx.close()
+    browser.close()
+report={"fixture_only":True,"widths":WIDTHS,"captures":len(list(OUT.glob("*.png"))),"checks":results,"failures":[r for r in results if not r["passed"]]}
+(OUT/"report.json").write_text(json.dumps(report,indent=2))
+print(json.dumps({"captures":report["captures"],"checks":len(results),"failures":report["failures"]}))
+if report["failures"] or report["captures"]!=24: sys.exit(1)
