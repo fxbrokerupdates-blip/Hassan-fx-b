@@ -35,3 +35,10 @@ Existing staging broker comparison changes preserved. No production deployment, 
 - Candidate acceptance did not pass: 66 focus-indicator assertions, seven potential control-name findings (five news widths and two member calendar widths), and one 390px admin broker overflow. Explicit skip-link focus ring, date/checkbox accessible names and mobile admin scroll containment added; further acceptance required.
 - Visual review found inconsistent image/filter hydration in some captures, existing sparse fixtures and ultrawide margins. Capture now waits for network idle and visible image decoding; no fabricated data introduced. Individual page layout redesign is outside Step 01.
 - Hosted preview not yet verified for the corrected revision. No integration or production deployment authorized. UI remains 0/40.
+
+## Third recovery — desktop integration regressions
+- Run 47980357381 passed email, mobile, functional, visual-before and visual-after; desktop was still running when inspected. GA4 run 47980357397 failed the obsolete public directory selector after its earlier browser gates passed.
+- Member nav resolves one active destination by path/query specificity, with a nonempty path-aware Suspense fallback; mobile drawer includes the existing broker-directory destination. Desktop acceptance requires exactly one correct aria-current link.
+- Public cards and member rows expose the same semantic broker identity. Existing 24 + 1 pagination, filtering, ordering, checked/unverified status, selected comparison and sample exclusion checks are retained, and the public live selection count is checked.
+- Alert fixtures insert pending collected articles, publish using the authorized authenticated review RPC, verify exact attestations and assert direct worker publication is denied. No production policy or trigger changed.
+- Step 01 remains unaccepted until corrected exact-head CI, image review, isolated preview and integrated regression are verified. Step 02 not started.

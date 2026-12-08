@@ -2,7 +2,7 @@ name: Focused actual broker profile evidence acceptance
 on:
   push:
     branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
-    paths: ['research/broker-profile-inventory-2026-12-04.json','research/broker-regulator-batch-*.sql','tests/e2e/broker_profile_inventory_acceptance.py','src/lib/data/broker-field-states.ts','src/components/brokers/profile-facts.tsx','src/components/brokers/directory.tsx','src/components/brokers/premium-directory.tsx','src/components/brokers/premium-directory.module.css','src/components/brokers/selection-form.tsx','tests/unit/broker-field-states.test.ts','.github/workflows/broker-profile-evidence-acceptance.yml']
+    paths: ['research/broker-profile-inventory-2026-12-04.json','research/broker-regulator-batch-*.sql','tests/e2e/broker_profile_inventory_acceptance.py','src/lib/data/broker-field-states.ts','src/components/brokers/profile-facts.tsx','src/components/brokers/directory.tsx','src/components/brokers/premium-directory.tsx','src/components/brokers/premium-directory.module.css','src/components/brokers/selection-form.tsx','src/components/dashboard/shell.tsx','src/lib/member-navigation.ts','tests/unit/broker-field-states.test.ts','.github/workflows/broker-profile-evidence-acceptance.yml']
 permissions:
   contents: read
 jobs:

@@ -18,9 +18,21 @@ assert sid
 sql(f"""insert into favourite_brokers(user_id,broker_id,notify) values('{uid}','{bid}',true),('{aid}','{bid}',true)
 on conflict(user_id,broker_id) do update set notify=true;
 update notification_preferences set followed_broker=(user_id='{uid}') where user_id in ('{uid}','{aid}')""")
-def article(slug,status,sample=False):
-    return sql(f"""insert into news_articles(news_type,slug,title,summary,broker_id,source_id,content_origin,original_url,original_published_at,published_at,status,is_sample)
-values('broker','{slug}','{slug}','Synthetic isolated alert acceptance only','{bid}','{sid}','source_excerpt','https://example.invalid/{slug}',now()-interval '2 minutes',now()-interval '1 minute','{status}',{str(sample).lower()}) returning id""")
+def article(slug,status,sample=False,broker=None):
+    # Use the exact editorial lifecycle, never change triggers or grants.
+    broker=broker or bid
+    article_id=sql(f"""insert into news_articles(news_type,slug,title,summary,broker_id,source_id,content_origin,original_url,original_published_at,status,is_sample)
+values('broker','{slug}','{slug}','Synthetic isolated alert acceptance only','{broker}','{sid}','source_excerpt','https://example.invalid/{slug}',now()-interval '2 minutes','pending_review',{str(sample).lower()}) returning id""")
+    assert article_id and sql(f"select status from news_articles where id='{article_id}'")=="pending_review"
+    if status=="published":
+        sql(f"""begin; set local role authenticated;
+select set_config('request.jwt.claim.sub','{aid}',true);
+select set_config('request.jwt.claim.role','authenticated',true);
+select public.review_collected_article('{article_id}',jsonb_build_object('status','published'),true,true);
+commit;""")
+        assert sql(f"select count(*) from news_articles where id='{article_id}' and status='published' and published_at is not null")=="1"
+        assert sql(f"select count(*) from fx_editorial_private.attestations a join news_articles n on n.id=a.article_id where n.id='{article_id}' and a.reviewer_id='{aid}' and a.decision='published' and a.accuracy_confirmed and a.rights_confirmed and a.version=fx_editorial_private.version(n)")=="1"
+    return article_id
 eligible=article("isolated-broker-alert-published","published")
 pending=article("isolated-broker-alert-pending","pending_review")
 sample=article("isolated-broker-alert-sample","published",True)
@@ -29,8 +41,10 @@ retry=article("isolated-broker-alert-retry","published")
 scheduled=article("isolated-broker-alert-scheduled","published")
 editorial=article("isolated-broker-alert-editorial","published")
 other=sql("insert into brokers(slug,name,is_sample) values ('isolated-broker-alert-other','Isolated unrelated broker',false) returning id")
-mismatch=article("isolated-broker-alert-mismatch","published")
-sql(f"update news_articles set broker_id='{other}' where id='{mismatch}'")
+mismatch=article("isolated-broker-alert-mismatch","published",broker=other)
+blocked=subprocess.run(["psql","-X","-qAt","-h","localhost","-p","55433","-U","postgres","-d","app","-v","ON_ERROR_STOP=1","-c",f"set role service_role; update news_articles set status='published' where id='{pending}'"],capture_output=True,text=True)
+assert blocked.returncode!=0 and "Exact editorial version requires review" in blocked.stderr
+assert sql(f"select status from news_articles where id='{pending}'")=="pending_review"
 sql(f"""insert into notifications(title,category,status,dedupe_key,audience)
 values('Cancelled isolated broker notice','followed_broker','cancelled','article:{cancelled}',jsonb_build_object('type','broker_followers','broker_id','{bid}'))""")
 sql(f"""insert into notifications(title,category,status,dedupe_key,audience,link)

@@ -32,6 +32,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     f.banner_prompts && !blocked.has("banner_prompts") && { href: "/dashboard/prompts", label: "Daily Banner Prompts", icon: "prompts" },
     f.video_scripts && !blocked.has("video_scripts") && { href: "/dashboard/scripts", label: "Daily Video Scripts", icon: "scripts" },
     f.ai_studio && !blocked.has("ai_studio") && { href: "/dashboard/studio", label: "AI Creator Studio", icon: "studio" },
+    { href: "/dashboard/broker-directory", label: "Broker Directory", icon: "broker" },
     { href: "/dashboard/brokers", label: "Favourite Brokers", icon: "brokers" },
     { href: "/dashboard/ib", label: "IB Center", icon: "brokers" },
     { href: "/dashboard/trader", label: "Trader Workspace", icon: "trading" },

@@ -6,7 +6,7 @@ import os
 import json
 from desktop_capture_manifest import ROUTES, WIDTHS, MEMBER_ROUTES, AUTH_ROUTES, ADMIN_NAV, ADMIN_EXTRA, route_filename, run_identity, REFERENCE_CAPTURES, reference_filename, png_dimensions
 from pathlib import Path
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout, expect
 
 BASE = os.environ.get("FX_DESKTOP_BASE", "http://localhost:3100").rstrip("/")
 OUT = Path(os.environ.get("FX_DESKTOP_ARTIFACTS", "/tmp/fx-desktop-smoke"))
@@ -207,6 +207,9 @@ with sync_playwright() as p:
                     check(not errors, label + " runtime errors: " + "; ".join(errors))
                     if route in ("/dashboard/brokers", "/dashboard/broker-directory"):
                         current = page.locator('.fx-terminal-sidebar nav a[aria-current="page"]')
+                        # Wait for real streamed navigation; require exactly one correct link.
+                        expect(current).to_have_count(1, timeout=10000)
+                        expect(current).to_have_attribute("href", route, timeout=10000)
                         check(current.count() == 1 and current.get_attribute("href") == route, label + " unique active link")
                     if route == "/dashboard":
                         overview = page.locator(".fx-member-overview")

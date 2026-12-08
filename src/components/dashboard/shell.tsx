@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { cn } from "@/lib/utils";
+import { activeMemberHref } from "@/lib/member-navigation";
 
 export interface ShellItem { href: string; label: string; icon: string; badge?: number }
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -18,23 +19,14 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   help: LifeBuoy, home: Home, file: FileText, shield: Shield,
 };
 
-function isActive(pathname: string, search: URLSearchParams, href: string) {
-  const [p, q] = href.split("?");
-  if (p === "/dashboard") return pathname === "/dashboard";
-  if (pathname !== p && !pathname.startsWith(p + "/")) return false;
-  if (!q) return true;
-  const want = new URLSearchParams(q);
-  return [...want.entries()].every(([k, v]) => (search.get(k) ?? "all") === v);
-}
-
-function Nav({ items, onNavigate }: { items: ShellItem[]; onNavigate?: () => void }) {
+function NavList({ items, onNavigate, search }: { items: ShellItem[]; onNavigate?: () => void; search: URLSearchParams }) {
   const pathname = usePathname();
-  const sp = useSearchParams();
+  const activeHref = activeMemberHref(pathname, search, items);
   return (
     <nav aria-label="Dashboard" className="flex flex-col gap-0.5">
       {items.map((it) => {
         const Icon = ICONS[it.icon] ?? FileText;
-        const active = isActive(pathname, sp, it.href);
+        const active = activeHref === it.href;
         return (
           <Link key={it.href} href={it.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
             className={cn("flex items-center gap-3 rounded-lg px-3 py-2 text-[15px] transition",
@@ -47,6 +39,14 @@ function Nav({ items, onNavigate }: { items: ShellItem[]; onNavigate?: () => voi
       })}
     </nav>
   );
+}
+
+function Nav(props: {items: ShellItem[]; onNavigate?: () => void}) {
+  const search = useSearchParams();
+  return <NavList {...props} search={search}/>;
+}
+function MemberNav(props: {items: ShellItem[]; onNavigate?: () => void}) {
+  return <Suspense fallback={<NavList {...props} search={new URLSearchParams()}/>}><Nav {...props}/></Suspense>;
 }
 
 export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNotifications=true,bottom, title, user, children, variant = "member", topLinks }: {
@@ -71,7 +71,7 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
       <aside className="fx-terminal-sidebar sticky top-0 hidden h-screen flex-col overflow-y-auto border-r border-white/10 bg-navy-900 p-4 scrollbar-thin lg:flex">
         <Logo className="mb-2" />
         <p className="mb-4 px-1 text-[11px] font-semibold uppercase tracking-widest text-gold-400">{variant === "admin" ? "Admin Panel" : "Member Area"}</p>
-        <Suspense><Nav items={desktopItems??items} /></Suspense>
+        <MemberNav items={desktopItems??items} />
         <div className="fx-member-access"><Shield size={19}/><strong>Member Workspace</strong><p>Market research, content and trading tools.</p><Link href="/dashboard/settings">Manage preferences <ArrowUpRight size={13}/></Link></div>
         <div className="mt-auto border-t border-white/10 pt-3">
           {user.isStaff && variant === "member" && (
@@ -125,7 +125,7 @@ export function Shell({ items, desktopItems, unread=0, allowSaved=true,allowNoti
           <div className="absolute left-0 top-0 h-full w-[82%] max-w-xs overflow-y-auto bg-navy-900 p-4">
             <div className="mb-4 flex items-center justify-between"><Logo className="min-w-0 shrink" /><button type="button" data-drawer-initial-focus className="grid min-h-11 min-w-11 shrink-0 place-items-center" onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-6" /></button></div>
             <form action="/search" role="search" className="mb-4 flex gap-2"><input name="q" aria-label="Search website" className="input min-w-0 flex-1" placeholder="Search…" maxLength={120} required/><button type="submit" className="btn-gold px-3" aria-label="Submit search"><Search className="size-5"/></button></form>
-            <Suspense><Nav items={items} onNavigate={() => setOpen(false)} /></Suspense>
+            <MemberNav items={items} onNavigate={() => setOpen(false)} />
             <form action="/auth/signout" method="post" className="mt-4 border-t border-white/10 pt-3">
               <button className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-white/85"><LogOut className="size-[18px]" />Logout</button>
             </form>
