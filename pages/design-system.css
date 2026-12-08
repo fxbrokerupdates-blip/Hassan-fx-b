@@ -222,3 +222,28 @@ body.reference-landing:has(.hp-enterprise) .hp-foot-legal{margin-top:16px;paddin
 @media(max-width:900px){body.reference-landing:has(.hp-enterprise) .hp-foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
 @media(max-width:767px){body.reference-landing:has(.hp-enterprise)>header .header{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:45px 38px 42px;padding:0 8px;gap:0 5px}body.reference-landing:has(.hp-enterprise)>header .header .logo{max-width:165px;width:100%}body.reference-landing:has(.hp-enterprise)>header .hp-search-scope{width:76px}.hp-enterprise .hp-enterprise-hero.v2-hero{grid-template-columns:minmax(0,1fr);padding:16px 12px;gap:12px}.hp-enterprise .hp-enterprise-hero h1{font-size:28px}.hp-enterprise .v2-wrap{padding:10px}.hp-enterprise .v2-home-board,.hp-enterprise .v2-promo,.hp-enterprise .hp-updates{grid-template-columns:minmax(0,1fr)}.hp-enterprise .v2-dott{grid-column:auto}.hp-enterprise .v2-quick>a,.hp-enterprise .v2-quick>button{min-height:48px}.hp-enterprise .hp-resources{grid-template-columns:repeat(2,minmax(0,1fr))}.hp-enterprise .hp-panel{padding:12px}.hp-enterprise .hp-panel-action{min-height:44px}.hp-enterprise .hp-news-item{min-height:58px}body.reference-landing:has(.hp-enterprise) .hp-foot-grid{grid-template-columns:minmax(0,1fr);gap:16px}body.reference-landing:has(.hp-enterprise) .hp-foot-links{grid-template-columns:repeat(2,minmax(0,1fr))}.hp-enterprise .hp-market-mini>strong{font-size:15px}}
 @media(max-width:380px){.hp-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hp-enterprise .hp-resources{grid-template-columns:minmax(0,1fr)}.hp-enterprise .hp-enterprise-hero h1{font-size:25px}.hp-enterprise .hp-hero-links{gap:8px}.hp-enterprise .v2-quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Homepage final density pass: preserve actual content and working destinations. */
+.hp-enterprise .hp-panel .v2-panel-head h2{font-size:16px;line-height:1.3}
+.hp-enterprise .hp-broker-line{grid-template-columns:51px minmax(0,1fr) 12px;gap:8px}
+.hp-enterprise .hp-broker-line .pb-logo{width:51px;min-width:51px;height:30px}
+.hp-enterprise .hp-broker-info small,.hp-enterprise .hp-panel-subtitle{font-size:11px;line-height:1.35}
+.hp-enterprise #v2-home-strength .v2-strength{flex:1;min-height:27px;max-height:38px}
+.hp-enterprise #v2-home-strength .hp-data-source{margin-top:auto}
+.hp-enterprise .hp-calendar-rows{display:flex;flex-direction:column;flex:1}
+.hp-enterprise .hp-event{flex:1;min-height:52px}
+.hp-enterprise .hp-calendar .hp-data-source{margin:5px 0 8px;padding:0}
+.hp-enterprise .hp-panel-action{margin-top:auto}
+.hp-enterprise .hp-single-update{grid-template-columns:minmax(0,1fr)}
+.hp-enterprise .hp-update-shortcuts{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hp-enterprise .hp-update-shortcut{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--fx-border);border-radius:6px;color:var(--fx-text);min-height:43px;padding:8px 12px;font-size:13px;font-weight:600}
+.hp-enterprise .hp-update-shortcut svg{width:17px;height:17px;color:#947027;flex:none}
+.hp-enterprise .hp-update-shortcut small{margin-left:auto;color:var(--fx-muted);font-size:11px;font-weight:400}
+.hp-enterprise .hp-update-shortcut:hover{border-color:var(--fx-brand-gold)}
+.hp-enterprise .hp-unavailable .hp-arrow{visibility:hidden}
+.hp-enterprise .hp-unavailable .hp-link-status{font-size:10px;color:#526175}
+.hp-enterprise .hp-dott-features .inactive{background:#2b3d52!important;color:#dce5ef!important;border:1px solid #52637a!important;box-shadow:none!important}
+body.reference-landing:has(.hp-enterprise) .hp-newsletter-link{display:inline-flex;align-items:center;gap:8px;color:#f1dca6;border:1px solid #758196;border-radius:5px;font-size:12px;padding:8px 12px;min-height:34px}
+body.reference-landing:has(.hp-enterprise) .hp-newsletter-link svg{width:15px;height:15px}
+body.reference-landing:has(.hp-enterprise) .hp-foot-newsletter .hp-subscribe{display:flex;justify-content:flex-start}
+@media(max-width:767px){.hp-enterprise .hp-update-shortcuts{grid-template-columns:minmax(0,1fr)}.hp-enterprise .hp-update-shortcut{min-height:44px}.hp-enterprise .hp-event{min-height:52px}}

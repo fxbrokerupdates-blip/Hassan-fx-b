@@ -30,3 +30,6 @@ Candidate 02 isolated browser run 48052249742 passed homepage checks at all eigh
 
 ## Homepage polish 04
 Owner requested independent compact premium design, no pixel-copy constraint. Replaced tall hero quote table with source-backed mini market cards and observation sparklines; adjusted header, quick access, equal-height panels, approved logo selection (not ranking), news typography, Dott Plus, resources, duplicate-free update sections and footer. Search includes local market and calculator catalogs. Existing source timestamps and disconnected-service states retained. Missing provider live prices, approved logos for other brokers and new editorial content remain separate data tasks. No claim of final visual or accessibility acceptance.
+
+## Homepage polish 05
+Owner live screenshots show empty duplicate update panels, underused strength/calendar space and unconfigured-service presentation. Replaced duplicate/empty article panels with compact archive links, retained distinct articles and explicit feed-unavailable states, made newsletter link informational rather than resembling an input, improved logo slot and row alignment. No provider or data changes. Visual and browser acceptance of this exact release pending.
