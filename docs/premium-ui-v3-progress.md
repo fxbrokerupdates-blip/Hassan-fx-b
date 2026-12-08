@@ -1,7 +1,7 @@
 # Premium UI V3 — progress ledger
 
 Functional acceptance baseline: 67/82 (unchanged).
-UI V3 accepted: 0/40. Step 01 implementation candidate; not accepted until all gates pass. Step 02 not started.
+UI V3 accepted: 1/40. Step 01 accepted and integrated. Step 02 pending.
 
 Integration baseline: 68b61cb87efc53ba78290106c63dbc19bfe7879d
 Pre-V3 staging baseline: 71f4127a6821a296e55e07bf3a496f6516468299
@@ -47,3 +47,10 @@ Existing staging broker comparison changes preserved. No production deployment, 
 - Run 47980357381: verified artifact manifests for exact pre-V3 baseline and revision 8c6198fa. 63 before + 63 after + 14 authenticated PNGs, all HTTP 200, zero automated visual failures, 461 after-state targeted contrast checks. All 140 screenshots inspected via contact sheets.
 - Mobile admin broker list no longer overflowed the page but its columns were compressed enough to wrap short labels letter by letter. The table now has a readable minimum width inside the existing keyboard-focusable scroll region, with no column removed. New browser assertions verify containment and minimum width.
 - Desktop and integrated regression plus exact latest image inspection and hosted preview remain required. No acceptance promotion.
+
+## Step 01 — accepted 2026-12-08
+- Exact integrated revision: c2b6064cbd3e6910e4991fe1a44ab04dca74640f; PR #5 open/draft, 497 commits, staging synchronized.
+- All six staging jobs passed in 47981657562 and 47981191077; GA4 47981191073 and broker 47981191070 passed. Integrated run 47988359369 (all four jobs, including desktop 147214240092) and broker 47988359387 passed.
+- 63 before + 63 after + 14 authenticated screenshots inspected from exact-head artifacts 16132797063 and 16132917962; zero automated visual failures, readable contained mobile admin table. Targeted accessibility, legal and Dott Plus checks passed; not a claim of complete WCAG conformance.
+- Protected Vercel preview dpl_J528R8hL6aCdroAJv7r5YyhUA26e READY at https://fx-broker-updates-nextjs-test-qw6a2qmqw.vercel.app, exact source SHA above; preview-only database endpoint matched approved development project and differs from production. Eight checked development tables have RLS. Authenticated Vercel preview HTTP reads returned 200 for /, /brokers, /market-quotes, /news, /economic-calendar, /trading-calculators, /ib-programs and /login; temporary account-authorized access used, no share token recorded or protection disabled.
+- Official UI acceptance: 1/40; functional 67/82 unchanged. No production merge or activation.
