@@ -1,0 +1,47 @@
+name: Premium enterprise static acceptance
+on:
+  push:
+    branches: [main, premium-enterprise-quality]
+    paths: ['pages/**','scripts/check-static.mjs','tests/e2e/static-premium-acceptance.py','.github/workflows/premium-enterprise-static.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/check-static.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python -m pip install playwright==1.52.0 && python -m playwright install --with-deps chromium
+      - name: Before screenshot inventory
+        run: |
+          git worktree add --detach /tmp/fx-baseline 64fc7ece2f5350326514f3ed501ba84717f0b665
+          python -m http.server 8765 --bind 127.0.0.1 --directory /tmp/fx-baseline >/tmp/fx-before.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/pages/ >/dev/null && break; sleep 1; done
+          QA_OUTPUT=ui-evidence/before python tests/e2e/static-premium-acceptance.py || echo 'Baseline findings recorded. Candidate must pass.'
+      - name: Strict candidate browser acceptance
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 >/tmp/fx-after.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8766/pages/ >/dev/null && break; sleep 1; done
+          QA_BASE=http://127.0.0.1:8766 QA_OUTPUT=ui-evidence/after python tests/e2e/static-premium-acceptance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: premium-enterprise-before-after
+          path: ui-evidence/
+          retention-days: 7

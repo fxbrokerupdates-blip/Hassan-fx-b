@@ -8,11 +8,15 @@ function run(read,exists,compile) {
   function check(ok,label){if(!ok)throw new Error(label);passed++;}
   const html=read('pages/index.html');
   const refs=[...html.matchAll(/(?:src|href)="([^"#?]+)(?:\?v=([^"]+))?"/g)].filter(m=>!m[1].startsWith('https:')&&/\.(css|js)$/.test(m[1]));
-  check(refs.length===12,'Expected 12 local JS/CSS assets');
+  const expected=['app.js','broker-directory.css','calculators.css','calculators.js','config.js','design-system.css','markets.css','markets.js','member.css','member.js','motion.css','motion.js','news-reference.css','premium-v2.css','reference.css','styles.css'];
+  check(JSON.stringify(refs.map(m=>m[1]).sort())===JSON.stringify(expected),'Static asset contract changed');
   for(const m of refs)check(exists('pages/'+m[1]),'Missing asset '+m[1]);
   check(new Set(refs.map(m=>m[2])).size===1&&refs.every(m=>m[2]),'Inconsistent cache versions');
   for(const m of refs.filter(m=>m[1].endsWith('.js'))){compile(read('pages/'+m[1]));passed++;}
   check(html.includes('noindex,nofollow'),'Testing site must not be indexed');
+  const design=read('pages/design-system.css');
+  for(const token of ['--fx-brand-navy','--fx-brand-gold','--fx-font','--fx-space-2','--fx-touch','--fx-focus','--fx-row','--fx-border'])check(design.includes(token+':'),'Missing design token '+token);
+  check(design.includes('prefers-reduced-motion:reduce'),'Reduced motion safeguard missing');
   const app=read('pages/app.js');
   check(app.includes('FXCalculators?.route(path)'),'Calculator route missing');
   check(app.includes('DOMContentLoaded'), 'Deferred startup gate missing');
