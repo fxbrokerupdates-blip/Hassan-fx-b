@@ -310,3 +310,58 @@ body.reference-landing:has(.hp-enterprise)>header #nav .hp-nav-popup>a:hover{bac
  .hp-hero-stats strong{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.hp-enterprise *, .hp-nav-popup{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Homepage 07 — original vector artwork, quiet motion and real market sparklines. */
+.hp-enterprise .v2-hero-copy{position:relative;isolation:isolate}
+.hp-financial-art{position:absolute;z-index:-1;pointer-events:none;right:-8px;top:50%;width:min(58%,310px);transform:translateY(-50%);opacity:.25;mask-image:linear-gradient(90deg,transparent 3%,#000 43%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent 3%,#000 43%,#000 94%,transparent)}
+.hp-financial-art svg{width:100%;height:auto;display:block;overflow:visible}
+.hp-enterprise .v2-hero-copy h1{position:relative}
+.hp-enterprise .hp-market-trend{gap:5px;min-height:29px}
+.hp-enterprise .hp-market-trend .hp-real-spark{width:54%;max-width:84px;height:31px;flex-shrink:1;min-width:0}
+.hp-spark-unavailable{font-size:9px;color:#b7c7d9}
+.hp-enterprise .hp-market-mini:focus-visible{background:#263a51}
+.hp-enterprise .v2-dott{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:10px;padding:10px 14px;min-height:84px;background:radial-gradient(ellipse at 2% 50%,#2c3a46 0%,#14263b 34%,#14263b 100%);border:1px solid #b99a63}
+.hp-crown-art{width:70px;height:61px;display:grid;place-items:center;pointer-events:none}
+.hp-crown-art svg{width:100%;height:auto;display:block;overflow:visible}
+.hp-enterprise .hp-dott-copy{min-width:0;max-width:none}
+.hp-enterprise .hp-dott-copy h2{font-size:clamp(21px,1.65vw,27px);white-space:normal;line-height:1.12;letter-spacing:-.5px}
+.hp-enterprise .hp-dott-copy p{font-size:12px;line-height:1.4;margin:4px 0 0}
+.hp-enterprise .hp-dott-features{max-width:none;min-width:0;justify-content:flex-end;gap:6px 9px}
+.hp-enterprise .hp-dott-features>span{font-size:10.5px}
+.hp-enterprise .hp-dott-features .btn{font-size:11px}
+.hp-enterprise .v2-program{gap:10px;min-height:84px}
+.hp-program-art{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border:1px solid #e2e7ee;border-radius:8px;background:#f6f8fb;pointer-events:none}
+.hp-program-art svg{width:47px;height:42px;display:block}
+.hp-enterprise .v2-program>.hp-program-art{color:inherit}
+.hp-enterprise .v2-program>div{min-width:0;flex:1}
+.hp-enterprise .v2-program h2{font-size:14px;font-weight:650}
+.hp-enterprise .v2-program p{font-size:12px;line-height:1.35}
+.hp-enterprise .hp-loading{min-height:98px;display:grid;align-content:center;gap:9px;padding:8px;color:#526175;font-size:12px}
+.hp-enterprise .v2-hero-market .hp-loading{color:#bdcbdc}
+.hp-skeleton-bars{display:grid;gap:8px}
+.hp-skeleton-bars i{display:block;height:8px;max-width:100%;background:#e4eaf1;border-radius:4px}
+.hp-skeleton-bars i:nth-child(2){width:82%}.hp-skeleton-bars i:nth-child(3){width:67%}
+.hp-enterprise .v2-hero-market .hp-skeleton-bars i{background:#35485f}
+.hp-enterprise .hp-broker-info small{overflow-wrap:anywhere}
+.hp-enterprise .hp-news-graphic{background:linear-gradient(145deg,#203a53,#14263b);border:1px solid #40516a;box-shadow:none}
+.hp-enterprise .hp-news-graphic svg{width:35px;height:29px}
+@keyframes hp-art-enter{from{opacity:0;transform:translateY(-50%) translateX(6px)}to{opacity:.25;transform:translateY(-50%) translateX(0)}}
+@keyframes hp-crown-enter{from{opacity:.4;transform:translateY(3px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hp-graphic-enter{from{opacity:.5;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hp-skeleton-enter{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .hp-financial-art{animation:hp-art-enter 650ms ease-out both}
+ .hp-crown-metal{transform-origin:48px 38px;animation:hp-crown-enter 420ms ease-out both}
+ .hp-enterprise .hp-news-graphic,.hp-program-art{animation:hp-graphic-enter 220ms ease-out both}
+ .hp-skeleton-bars{animation:hp-skeleton-enter 260ms ease-out both}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .hp-enterprise .v2-quick svg,.hp-program-art svg,.hp-crown-art svg{transition:transform 180ms ease}
+ .hp-enterprise .v2-quick>a:hover svg,.hp-enterprise .v2-quick>button:hover svg{transform:translateY(-2px)}
+ .hp-enterprise .v2-program:hover .hp-program-art svg{transform:scale(1.04)}
+ .hp-enterprise .v2-dott:hover .hp-crown-art svg{transform:translateY(-2px)}
+}
+@media(min-width:1200px) and (max-width:1400px){.hp-enterprise .v2-dott{grid-template-columns:58px minmax(0,1fr) minmax(0,1.2fr);gap:7px;padding:10px}.hp-crown-art{width:58px;height:52px}.hp-program-art{flex-basis:43px;width:43px;height:46px}.hp-program-art svg{width:37px;height:36px}}
+@media(max-width:1190px){.hp-enterprise .v2-dott{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:767px){.hp-financial-art{width:min(48%,190px);right:0;opacity:.16}.hp-enterprise .v2-dott{grid-template-columns:58px minmax(0,1fr);gap:8px;padding:11px}.hp-crown-art{width:58px;height:50px}.hp-enterprise .hp-dott-features{grid-column:1/-1;justify-content:flex-start}.hp-enterprise .v2-program{min-height:76px}.hp-enterprise .hp-market-trend .hp-real-spark{width:45%;max-width:70px}.hp-enterprise .hp-market-trend{gap:3px}.hp-enterprise .hp-dott-copy h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.hp-financial-art,.hp-crown-metal,.hp-program-art,.hp-skeleton-bars{animation:none!important;transition:none!important}}

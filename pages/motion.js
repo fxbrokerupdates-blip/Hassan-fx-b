@@ -11,13 +11,13 @@
  const seen=new WeakSet();
  const bound=new WeakSet();
  const active=new Set();
- const targets='.hero-kicker,.hero-copy h1,.hero-copy .actions,.home-content .action-card,.home-content .tool-card,.home-content .newsbar,.home-content .panel:not(.motion-skeleton),.home-content .category,.page h1,.page .news-card,.article h1';
+ const targets='.hero-kicker,.hero-copy h1,.hero-copy .actions,.home-content .action-card,.home-content .tool-card,.home-content .newsbar,.home-content .panel:not(.motion-skeleton),.home-content .category,.page h1,.page .news-card,.article h1,.hp-enterprise .v2-promo,.hp-enterprise .hp-resources,.hp-enterprise .hp-update-list,.hp-enterprise .hp-update-shortcuts';
  function reveal(el){
   if(seen.has(el)||!el.isConnected)return;
   seen.add(el);
   if(reduce.matches||!el.animate||document.body.classList.contains('reference-workspace'))return;
   const delay=Number(el.dataset.fxDelay||0);
-  const animation=el.animate([{opacity:.15,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:420,delay,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'});
+  const home=!!el.closest('.hp-enterprise');const animation=el.animate([{opacity:home?.85:.15,translate:home?'0 3px':'0 9px'},{opacity:1,translate:'0 0'}],{duration:home?240:420,delay:home?Math.min(delay,45):delay,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'});
   active.add(animation);
   animation.onfinish=animation.oncancel=()=>active.delete(animation);
  }

@@ -41,6 +41,12 @@ with sync_playwright() as p:
                 check(f"{w} {name} containment",dims["scroll"]<=dims["viewport"]+1,dims)
                 check(f"{w} {name} route",page.locator("text=Unable to open page").count()==0)
                 if name=="home":
+                    check(f"{w} decorative financial artwork",page.locator('.hp-financial-art[aria-hidden="true"] svg').count()==1)
+                    check(f"{w} program artwork",page.locator('.hp-program-art[aria-hidden="true"] svg').count()==2)
+                    check(f"{w} actual FX sparklines",page.locator('.hp-real-spark polyline').count()==5)
+                    if page.locator("#v2-dott").count():
+                        check(f"{w} crown artwork",page.locator('.hp-crown-art[aria-hidden="true"] svg').count()==1)
+                    check(f"{w} reduced motion",page.locator(".hp-financial-art").evaluate("(e)=>getComputedStyle(e).animationName")=="none")
                     page.locator('[data-hp-strength="7"]').click()
                     check(f"{w} strength period selected",page.locator('[data-hp-strength="7"]').get_attribute("aria-pressed")=="true")
                     page.locator('[data-hp-strength="1"]').click()
