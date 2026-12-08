@@ -1,7 +1,7 @@
 # Premium UI V3 — progress ledger
 
 Functional acceptance baseline: 67/82 (unchanged).
-UI V3 accepted: 1/40. Step 01 accepted and integrated. Step 02 implementation candidate; not accepted.
+UI V3 accepted: 2/40. Steps 01 and 02 accepted and integrated; Step 03 pending.
 
 Integration baseline: 68b61cb87efc53ba78290106c63dbc19bfe7879d
 Pre-V3 staging baseline: 71f4127a6821a296e55e07bf3a496f6516468299
@@ -71,3 +71,9 @@ Existing staging broker comparison changes preserved. No production deployment, 
 ## Step 02 keyboard focus recovery — run 47992342435
 - Exact d551ae0 after manifest: 90/90 captures and 115 successful interaction records, including all three workspace hash anchors (200 and visible anchor); all required secondary destinations discovered. Desktop hamburger absence and compact Browse verified. Five desktop keyboard controls still reported :focus-visible with zero computed outline width; no other dedicated navigation failures.
 - Explicit gold outline longhands with scoped priority, inset contrast ring and exclusion of outline properties from transitions. Acceptance waits for the actual exact outline width/color/style and captures every focus state. No focus assertion removed. New candidate must pass before integration; UI remains 1/40 and Step 03 gated.
+
+## Step 02 — accepted 2026-12-08
+- Exact accepted application revision aba0e4b16d8df71118fadc46984234cb9b4ad099. Dedicated nine-width run 47993747672: 2/2 PASS; full candidate regression 47993747712: 6/6 PASS; integrated run 47996960699: 4/4 PASS, including final desktop job 147242568919. Previous GA4/component regression 47990730208 passed.
+- Exact-head artifacts 16137418608 (before) and 16138059689 (after) inspected: 90 before, 90 after, 23 keyboard-focus and 31 menu interaction captures, 115 successful navigation records and zero failures. Three workspace fragment anchors, secondary route inventory, desktop hamburger removal, compact Browse, focus and account controls accepted.
+- Protected Vercel preview dpl_AgMTeZ3Gc7C9QxLn5Nvay3dgAbyb READY at https://fx-broker-updates-nextjs-test-7qerm7mjm.vercel.app, exact SHA above; 12 hosted read-only route requests returned 200 with real application HTML. Protection enabled; approved development database healthy and distinct from production; isolation guard verified. Account-authorized temporary access used without publishing token.
+- Four staging commits integrated into PR #5 (502 commits, staging 0 ahead/behind) via non-force fast-forward. Integrated regression passed. Official UI 2/40; functional 67/82 unchanged. Production untouched. Step 03 authorized after closure.
