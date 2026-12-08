@@ -259,6 +259,12 @@ a[href="#main"]:focus-visible {
 }
 .fx-public-terminal-shell header.fx-v3-header[data-v3-header] :is(a,button,input,summary):focus-visible,
 .fx-public-terminal-shell header.fx-v3-header[data-v3-header] :is(.fx-v3-chevron,[data-v3-trigger]):focus {
- outline:2px solid #f3cf84;outline-offset:2px;
+ /* Do not let a reset, delayed transition or inherited outline utility suppress the ring. */
+ outline-style:solid !important;
+ outline-width:2px !important;
+ outline-color:#f3cf84 !important;
+ outline-offset:2px !important;
+ box-shadow:inset 0 0 0 2px #f3cf84 !important;
+ transition-property:color,background-color,border-color !important;
 }
 .fx-v3-more-compact {font-size:12px;}

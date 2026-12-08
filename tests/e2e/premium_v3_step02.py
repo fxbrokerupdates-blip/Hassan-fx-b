@@ -76,8 +76,16 @@ def focus_visible(locator):
     locator.page.keyboard.press("Shift+Tab")
     locator.page.keyboard.press("Tab")
     expect(locator).to_be_focused()
-    evidence=locator.evaluate("""e=>{const s=getComputedStyle(e);return {name:e.getAttribute('aria-label')||e.textContent,focusVisible:e.matches(':focus-visible'),style:s.outlineStyle,width:parseFloat(s.outlineWidth),color:s.outlineColor}}""")
-    assert evidence["focusVisible"] and evidence["style"]!="none" and evidence["width"]>=2, f"missing keyboard focus: {evidence}"
+    # Wait for the computed focus presentation to settle, not just the DOM focus event.
+    # The exact 2px ring and gold color must both be present; never accept an invisible ring.
+    expect(locator).to_have_css("outline-width","2px",timeout=3000)
+    expect(locator).to_have_css("outline-color","rgb(243, 207, 132)",timeout=3000)
+    expect(locator).to_have_css("outline-style","solid",timeout=3000)
+    evidence=locator.evaluate("""e=>{const s=getComputedStyle(e);return {name:e.getAttribute('aria-label')||e.textContent,focusVisible:e.matches(':focus-visible'),style:s.outlineStyle,width:parseFloat(s.outlineWidth),color:s.outlineColor,shadow:s.boxShadow}}""")
+    assert evidence["focusVisible"] and evidence["style"]=="solid" and evidence["width"]>=2 and evidence["shadow"]!="none", f"missing keyboard focus: {evidence}"
+    label=locator.get_attribute("data-v3-trigger") or "control"
+    width=locator.page.viewport_size["width"]
+    locator.page.screenshot(path=str(OUT/f"{width}-keyboard-focus-{label}.png"),animations="disabled")
 
 def verify_popovers(page,width):
     header=page.locator("[data-v3-header]")
