@@ -610,3 +610,44 @@ body.reference-public:has(.bp-reference) #fx-master-ticker .fx-master-ticker-lab
 .bp-panel .pp-source{padding:8px 3px;border-bottom:1px solid #e4e7ec}.bp-panel .pp-source small{font-size:11px;color:#64748b}
 @media(max-width:1190px){.bp-hero{grid-template-columns:105px minmax(0,1fr) 120px 190px;gap:10px}.bp-reference .bp-hero>.pb-logo{width:105px;height:105px;flex-basis:105px}.bp-overview-top{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.bp-overview-top>.bp-panel:last-child{grid-column:1/-1}.bp-overview-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){.bp-reference{padding:7px}.bp-hero{grid-template-columns:75px minmax(0,1fr);padding:12px;gap:10px}.bp-reference .bp-hero>.pb-logo{width:75px;height:75px;flex-basis:75px;border-radius:10px}.bp-reference .bp-hero>.pb-logo>span{font-size:14px}.bp-hero-info h1{font-size:26px}.bp-hero-info p{font-size:14px}.bp-rating{grid-column:1/-1;padding:7px}.bp-rating>b{font-size:24px}.bp-hero-actions{grid-column:1/-1}.bp-overview-top,.bp-overview-bottom{grid-template-columns:minmax(0,1fr)}.bp-overview-top>.bp-panel:last-child{grid-column:auto}.bp-tabs{padding:7px 0}.bp-tabs button{min-height:38px}.bp-chart-tools button{min-height:36px}}
+
+/* Page 02 reference correction: always show ten compact table rows on entry.
+   Keep profile and other route styles unchanged. */
+body.reference-public:has(.bd-directory:not(.bp-reference))>header #nav>a[aria-current=page]{color:#f8d77d!important;background:transparent!important;border-bottom:2px solid #e1bd62!important}
+.bd-directory:not(.bp-reference) .bd-hero{background:linear-gradient(90deg,#fff 42%,#f1eee5 78%,#c7b786);min-height:92px}
+.bd-directory:not(.bp-reference) .bd-hero img{width:34%;object-fit:cover;object-position:70% 55%;mask-image:linear-gradient(90deg,transparent,#000 36%)}
+.bd-directory:not(.bp-reference) .bd-layout{grid-template-columns:minmax(175px,17.2fr) minmax(0,62fr) minmax(195px,20fr);gap:8px}
+.bd-directory:not(.bp-reference) .bd-panel{border-color:#dce0e6;border-radius:8px}
+.bd-directory:not(.bp-reference) .bd-quick{padding:8px;gap:5px}
+.bd-directory:not(.bp-reference) .bd-controls{padding:7px 8px}
+.bd-directory:not(.bp-reference) .bd-table{min-width:760px;font-size:11.5px;line-height:1.2}
+.bd-directory:not(.bp-reference) .bd-table th{padding:7px 4px;background:linear-gradient(#f2f4f6,#e5e9ee);font-size:10.5px}
+.bd-directory:not(.bp-reference) .bd-table td{padding:5px 4px;height:43px}
+.bd-directory:not(.bp-reference) .bd-table td:nth-child(2){min-width:110px}
+.bd-directory:not(.bp-reference) .bd-table td:nth-child(3){max-width:130px;overflow-wrap:anywhere}
+.bd-directory:not(.bp-reference) .bd-table td:nth-child(5){max-width:100px;overflow-wrap:anywhere}
+.bd-directory:not(.bp-reference) .bd-table td:nth-child(7){max-width:108px}
+.bd-directory:not(.bp-reference) .bd-identity{gap:7px;min-width:0}
+.bd-directory:not(.bp-reference) .bd-table .pb-logo{width:43px;height:30px;flex:0 0 43px;border:0;background:#fff}
+.bd-directory:not(.bp-reference) .bd-table .pb-logo img{object-fit:contain}
+.bd-directory:not(.bp-reference) .bd-table .pb-logo>span{font-size:8px}
+.bd-directory:not(.bp-reference) .bd-name{font-size:12px;line-height:1.2}
+.bd-directory:not(.bp-reference) .bd-identity small{font-size:10px}
+.bd-directory:not(.bp-reference) .bd-record{font-size:10px;line-height:1.2}
+.bd-directory:not(.bp-reference) .bd-table .bd-muted{font-size:10px}
+.bd-directory:not(.bp-reference) .bd-actions{gap:4px}
+.bd-directory:not(.bp-reference) .bd-actions .bd-gold,.bd-directory:not(.bp-reference) .bd-compare-btn{font-size:10.5px;min-height:25px;padding:4px 6px;border-radius:5px}
+.bd-directory:not(.bp-reference) .bd-actions .bd-gold{background:linear-gradient(#ffebad,#d3a240);border-color:#e0c17b}
+.bd-directory:not(.bp-reference) .bd-filters details{padding:6px 0}
+.bd-directory:not(.bp-reference) .bd-checks{gap:3px;max-height:130px}
+.bd-directory:not(.bp-reference) .bd-check{line-height:1.2;min-height:18px}
+.bd-directory:not(.bp-reference) .bd-rail-empty{margin:2px 0;padding:9px 4px;color:#64748b;font-size:11px;line-height:1.35;text-align:left}
+.bd-directory:not(.bp-reference) .bd-rail .bd-panel h2{margin-bottom:5px}
+.bd-directory:not(.bp-reference) .bd-rail .bd-compare-box{background:linear-gradient(#fff,#f9f5e9)}
+.bd-directory:not(.bp-reference) .bd-compare-box>.bd-gold{min-height:30px}
+.bd-directory:not(.bp-reference) .bd-card{gap:5px;padding:9px}
+.bd-directory:not(.bp-reference) .bd-card-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.bd-directory:not(.bp-reference) .bd-card>.bd-link{justify-self:start}
+@media(min-width:1101px) and (max-width:1350px){.bd-directory:not(.bp-reference) .bd-layout{grid-template-columns:minmax(155px,17fr) minmax(0,64fr) minmax(175px,19fr)}}
+@media(max-width:1100px){.bd-directory:not(.bp-reference) .bd-layout{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:767px){.bd-directory:not(.bp-reference) .bd-layout{grid-template-columns:minmax(0,1fr)}.bd-directory:not(.bp-reference) .bd-table td{height:48px}.bd-directory:not(.bp-reference) .bd-card-facts{grid-template-columns:1fr}.bd-directory:not(.bp-reference) .bd-hero img{opacity:.25}}
