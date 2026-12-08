@@ -119,9 +119,9 @@ with sync_playwright() as p:
                     check(response is not None and response.ok, label + " HTTP")
                     if route == "/":
                         check(page.get_by_role("navigation",name="Main desktop navigation").is_visible(), label + " horizontal primary navigation")
-                        page.locator(".fx-v2-cms-menu summary").click()
-                        check(page.get_by_role("navigation",name="Main",exact=True).is_visible(), label + " accessible CMS navigation")
-                        page.locator(".fx-v2-cms-menu summary").click()
+                        page.get_by_role("button",name="More resources",exact=True).click()
+                        check(page.locator("#v3-menu-more").is_visible() and page.locator("#v3-menu-more a").count()>0, label + " accessible consolidated CMS navigation")
+                        page.keyboard.press("Escape")
                         check(not page.locator(".fx-public-terminal-sidebar").is_visible(), label + " full-width landing")
                     elif route in ("/brokers","/market-quotes","/market-intelligence","/news","/economic-calendar","/trading-calculators","/ib-directory","/ib-programs"):
                         check(not page.locator(".fx-public-terminal-sidebar").is_visible(), label + " full-width reference layout")

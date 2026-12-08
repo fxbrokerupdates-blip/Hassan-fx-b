@@ -1,7 +1,7 @@
 # Premium UI V3 — progress ledger
 
 Functional acceptance baseline: 67/82 (unchanged).
-UI V3 accepted: 1/40. Step 01 accepted and integrated. Step 02 pending.
+UI V3 accepted: 1/40. Step 01 accepted and integrated. Step 02 implementation candidate; not accepted.
 
 Integration baseline: 68b61cb87efc53ba78290106c63dbc19bfe7879d
 Pre-V3 staging baseline: 71f4127a6821a296e55e07bf3a496f6516468299
@@ -54,3 +54,9 @@ Existing staging broker comparison changes preserved. No production deployment, 
 - 63 before + 63 after + 14 authenticated screenshots inspected from exact-head artifacts 16132797063 and 16132917962; zero automated visual failures, readable contained mobile admin table. Targeted accessibility, legal and Dott Plus checks passed; not a claim of complete WCAG conformance.
 - Protected Vercel preview dpl_J528R8hL6aCdroAJv7r5YyhUA26e READY at https://fx-broker-updates-nextjs-test-qw6a2qmqw.vercel.app, exact source SHA above; preview-only database endpoint matched approved development project and differs from production. Eight checked development tables have RLS. Authenticated Vercel preview HTTP reads returned 200 for /, /brokers, /market-quotes, /news, /economic-calendar, /trading-calculators, /ib-programs and /login; temporary account-authorized access used, no share token recorded or protection disabled.
 - Official UI acceptance: 1/40; functional 67/82 unchanged. No production merge or activation.
+
+## Step 02 — header and navigation candidate
+- Centralized eight canonical destinations; deterministic longest-path active groups and CMS secondary links deduplicated by exact destination; disabled optional features and Dott Plus excluded from global navigation.
+- One compact 60px global header, dedicated scoped styles, responsive consolidated overflow menu, stable search/account slots, existing logo, notification, sign-in and sign-out functionality. Existing public research sidebar and mobile quick navigation share the registry; existing mobile drawer hook preserved.
+- Updated legacy CMS-navigation tests to assert the new visible primary/secondary destinations and keyboard behavior instead of the superseded duplicate menu. No reduction of inventory, security or other functional acceptance.
+- Official UI remains 1/40 until exact-head nine-width visual/functional acceptance, protected preview, integration and integrated regression pass.
