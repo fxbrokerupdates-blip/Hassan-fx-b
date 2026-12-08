@@ -5,6 +5,7 @@ export type NavigationGroup = NavigationLink & {key:string;links:NavigationLink[
 export const pathOf = (href:string) => href.split(/[?#]/)[0];
 const link = (label:string,href:string):NavigationLink => ({label,href});
 const group = (key:string,label:string,href:string,links:NavigationLink[]=[]):NavigationGroup => ({key,label,href,links});
+export function isDeferredPublicIb(href:string) { return /^\/ib-(directory|programs)(?:\/|$)/.test(pathOf(href)); }
 export function primaryNavigation(flags:Record<string,boolean> = {}):NavigationGroup[] {
   return [
     group("home","Home","/"),
@@ -13,7 +14,6 @@ export function primaryNavigation(flags:Record<string,boolean> = {}):NavigationG
     group("news","News","/news",[link("Broker updates","/broker-updates"),link("Trading updates","/trading-updates")]),
     group("calendar","Calendar","/economic-calendar"),
     group("tools","Trading Tools","/trading-calculators",[link("All tools","/free-tools"),...(flags.banner_prompts!==false?[link("Banner prompts","/free-tools/banner-prompts")]:[]),...(flags.video_scripts!==false?[link("Video scripts","/free-tools/video-scripts")]:[])]),
-    group("ib","IB Network","/ib-programs",[link("IB directory","/ib-directory")]),
     group("workspace","My Workspace","/dashboard",[link("Trading Workspace","/dashboard/trader"),link("Trading journal","/dashboard/trader#journal"),link("Watchlist","/dashboard/trader#watchlist"),link("Trading plan","/dashboard/trader#plan"),...(flags.ai_studio!==false?[link("AI Creator Studio","/dashboard/studio")]:[]),...(flags.saved_content!==false?[link("Saved Content","/dashboard/saved")]:[]),...(flags.notifications!==false?[link("Notifications","/dashboard/notifications")]:[]),link("Community","/community"),link("Settings","/dashboard/settings")]),
   ];
 }
@@ -43,7 +43,7 @@ export function buildPublicNavigation(nav:NavItem[],flags:Record<string,boolean>
   const disabled=new Set([...(flags.banner_prompts===false?["/free-tools/banner-prompts"]:[]),...(flags.video_scripts===false?["/free-tools/video-scripts"]:[]),...(flags.ai_studio===false?["/dashboard/studio"]:[]),...(flags.saved_content===false?["/dashboard/saved"]:[]),...(flags.notifications===false?["/dashboard/notifications"]:[])]);
   const byId=new Map(nav.map(n=>[n.id,n]));
   for(const n of [...nav].sort((a,b)=>a.sort_order-b.sort_order)){
-    if(n.is_visible===false||known.has(n.href)||disabled.has(pathOf(n.href))||/dott[\s_-]*plus/i.test(n.label+" "+n.href))continue;
+    if(n.is_visible===false||isDeferredPublicIb(n.href)||known.has(n.href)||disabled.has(pathOf(n.href))||/dott[\s_-]*plus/i.test(n.label+" "+n.href))continue;
     // CMS can retain legitimate internal/external links but must not add script URLs.
     if(!n.href.startsWith("/")&&!n.href.startsWith("https://"))continue;
     if(n.href.startsWith("//"))continue;

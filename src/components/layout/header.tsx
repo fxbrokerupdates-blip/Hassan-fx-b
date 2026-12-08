@@ -3,7 +3,7 @@ import Link from "next/link";
 import { createPortal } from "react-dom";
 import { usePathname,useRouter } from "next/navigation";
 import { useEffect,useMemo,useRef,useState } from "react";
-import { Bell,ChevronDown,LayoutDashboard,LogOut,Menu,Search,Shield,User,X } from "lucide-react";
+import { Bell,ChevronDown,LayoutDashboard,LogOut,Menu,Search,Shield,Star,User,X } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { useMobileDrawer } from "@/components/layout/use-mobile-drawer";
 import { activeNavigationGroup,activeNavigationHref,buildPublicNavigation,type NavigationLink } from "@/lib/public-navigation";
@@ -83,6 +83,7 @@ export function Header({nav,logoUrl,siteName,flags={}}:{nav:NavItem[];logoUrl:st
         <button type="button" className="fx-v3-icon-button" data-v3-trigger="search" aria-label="Search" aria-expanded={popup==="search"} aria-controls="v3-menu-search" onClick={()=>toggle("search")}><Search size={19} aria-hidden/></button>
         {popup==="search"&&<form id="v3-menu-search" onSubmit={onSearch} role="search" className="fx-v3-menu fx-v3-search-popover"><input name="q" aria-label="Search news" placeholder="Search website" maxLength={120} autoFocus/><button type="submit">Search</button></form>}
       </div>
+      <Link className="fx-v3-reference-watchlist" href="/dashboard/trader#watchlist" aria-label="Watchlist" onClick={navigate}><Star size={16} aria-hidden/><span>Watchlist</span></Link>
       <div className="fx-v3-account-slot">
         {viewer?<>{flags.notifications!==false&&<Link className="fx-v3-icon-button fx-v3-notification" href="/dashboard/notifications" aria-label={"Notifications"+(viewer.unread?", "+viewer.unread+" unread":"")} onClick={navigate}><Bell size={18} aria-hidden/>{viewer.unread>0&&<span>{Math.min(viewer.unread,99)}{viewer.unread>99?"+":""}</span>}</Link>}
           <div className="fx-v3-account" data-v3-popup="account"><button type="button" data-v3-trigger="account" aria-label="Account menu" aria-expanded={popup==="account"} aria-controls="v3-menu-account" onClick={()=>toggle("account")}><span className="fx-v3-avatar">{viewer.name.slice(0,1).toUpperCase()||"U"}</span><span className="fx-v3-account-name">{viewer.name.split(" ")[0]||"Account"}</span><ChevronDown size={13} aria-hidden/></button>{popup==="account"&&<div className="fx-v3-menu fx-v3-account-panel" id="v3-menu-account">{accountLinks}</div>}</div></>:<><Link href="/login" onClick={navigate} className="fx-v3-login">Login</Link><Link href="/signup" onClick={navigate} className="fx-v3-signup">Sign Up</Link></>}

@@ -1,5 +1,6 @@
 import {PublicTerminalSidebar} from "@/components/layout/public-terminal-sidebar";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { MarketReferenceTicker } from "@/components/layout/market-reference-ticker";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { getSiteConfig } from "@/lib/data/site";
@@ -18,6 +19,7 @@ export default async function PublicLayout({ children }: { children: React.React
         </div>
       )}
       <div className="fx-public-shell fx-public-terminal-shell"><PublicTerminalSidebar nav={config.nav} flags={config.flags} logoUrl={g.logo_url} name={g.name}/><div className="fx-public-workspace"><Header premium flags={config.flags} nav={config.nav} logoUrl={g.logo_url} siteName={g.name} />
+      {!maintenance.enabled && <MarketReferenceTicker/>}
       <main id="main" className="fx-public-main">{maintenance.enabled ? <MaintenanceNotice message={maintenance.message} /> : children}</main>
       <Footer config={config} /></div>
       {!maintenance.enabled && <MobileNav/>}</div>

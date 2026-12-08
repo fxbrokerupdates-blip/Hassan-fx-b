@@ -1,4 +1,5 @@
 import Link from "next/link";
+import {isDeferredPublicIb} from "@/lib/public-navigation";
 import { BarChart3, ChevronRight, Gift, Globe, Layers, Link2, Mail, Megaphone, TriangleAlert } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { SOCIAL_ICONS } from "@/components/ui/brand-icons";
@@ -53,7 +54,7 @@ export function Footer({ config }: { config: SiteConfig }) {
 
         {config.footer.map((col) => {
           const Icon = COLUMN_ICONS[col.column_key] ?? Gift;
-          const items = col.items.filter((i) => i.visible !== false && (!i.flag || config.flags[i.flag]));
+          const items = col.items.filter((i) => i.visible !== false && !isDeferredPublicIb(i.href) && (!i.flag || config.flags[i.flag]));
           return (
             <div key={col.id}>
               <h2 className="mb-4 flex items-center gap-2 font-condensed text-lg font-semibold text-gold-400">
