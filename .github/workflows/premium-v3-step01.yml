@@ -13,8 +13,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: premium-v3-step01-${{ github.ref }}
-  cancel-in-progress: true
+  group: premium-v3-step01-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   desktop:
     if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
@@ -36,6 +36,23 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact application revision and preserve candidate test harness
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cp tests/e2e/premium_v3_step01.py "$RUNNER_TEMP/premium_v3_step01.py"
+          if [ "${{ matrix.suite }}" = visual-before ]; then
+            baseline=71f4127a6821a296e55e07bf3a496f6516468299
+            git cat-file -e "$baseline^{commit}"
+            for path in src/app/layout.tsx src/app/globals.css src/components/brokers/premium-directory.module.css package-lock.json tests/e2e/local-stack/start.sh; do
+              git cat-file -e "$baseline:$path"
+            done
+            git checkout --detach "$baseline"
+            test "$(git rev-parse HEAD)" = "$baseline"
+          fi
+          echo "FX_V3_APP_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git rev-parse HEAD
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -80,10 +97,6 @@ jobs:
           source .stack/app.env
           mv pages "$RUNNER_TEMP/fx-static-pages"
           if [ "${{ matrix.suite }}" = desktop ]; then node tests/e2e/local-stack/seed-economic-reminder.mjs; fi
-          if [ "${{ matrix.suite }}" = visual-before ]; then
-            git show 71f4127a6821a296e55e07bf3a496f6516468299:src/app/layout.tsx > src/app/layout.tsx
-            git show 71f4127a6821a296e55e07bf3a496f6516468299:src/components/brokers/premium-directory.module.css > src/components/brokers/premium-directory.module.css
-          fi
           npm run build
           nohup node_modules/.bin/next start -p 3100 > "$RUNNER_TEMP/fx-next.log" 2>&1 &
           for i in $(seq 1 60); do
@@ -283,13 +296,19 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+      - name: Prepare disposable V3 member and admin sessions
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' && matrix.suite == 'visual-after' }}
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
       - name: Nine-width V3 browser capture
         if: ${{ !cancelled() && steps.stack.outcome == 'success' && (matrix.suite == 'visual-before' || matrix.suite == 'visual-after') }}
         env:
           FX_V3_MODE: ${{ matrix.suite == 'visual-before' && 'before' || 'after' }}
           FX_V3_ARTIFACTS: ${{ runner.temp }}/fx-v3
         run: |
-          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/premium_v3_step01.py
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u "$RUNNER_TEMP/premium_v3_step01.py"
       - name: Upload nine-width evidence
         if: ${{ always() && (matrix.suite == 'visual-before' || matrix.suite == 'visual-after') }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

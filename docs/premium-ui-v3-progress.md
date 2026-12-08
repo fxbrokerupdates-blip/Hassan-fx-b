@@ -21,3 +21,11 @@ Existing staging broker comparison changes preserved. No production deployment, 
 - Verify preview isolation and URL before publishing any preview link.
 - Fix actual failures, then integrate accepted staging revisions into PR #5 without altering functional completion.
 - Do not advance UI progress to 1/40 until every requirement is verified.
+
+## Regression recovery — run 47979023965
+- Before job 147183526841: shallow checkout could not restore baseline layout; screenshot artifact consequently absent.
+- After job 147183529350: 63 files captured, but 27 visits used incorrect route aliases (/markets, /calendar, /tools) and returned HTTP errors. Not valid visual acceptance.
+- Recovery verifies full history and baseline files, checks out the exact pre-V3 application before installing/building, retains the candidate test harness separately, and records the application SHA in evidence.
+- Canonical routes: /market-quotes, /economic-calendar, /trading-calculators. Both before and after require successful HTTP and exact route.
+- Successor adds loopback-only browser traffic, targeted opaque contrast, keyboard focus, visible names, legal navigation, promotional placement, calculator touch sizing and 14 authenticated supplemental captures. Existing desktop component tests cover interaction states and CMS.
+- Automated metrics are not a replacement for human visual inspection or full accessibility review. UI remains 0/40.
