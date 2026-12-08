@@ -84,3 +84,10 @@ Existing staging broker comparison changes preserved. No production deployment, 
 - Focused branch premium-v3-step03-focused starts from accepted ledger 4ba10a0; targeted browser acceptance before staging/full regression. UI remains 2/40 until actual acceptance, preview, integration and integrated regression.
 
 - Focused Step 03 acceptance: exact accepted baseline before and candidate after; 54 before and 84 after screenshots across nine widths and three roles, 27 interaction suites, measured 210/60px widths and content gains, persistence, tooltip/focus, group toggling, route inventory, mobile drawer and unauthorized admin exclusion. Full regression follows focused acceptance; no checkpoint advance yet.
+
+## Step 03 focused recovery — 47999042180
+- Baseline job 147249380473 PASS; candidate 147249380836 failed: 80/84 captures, 12/27 interactions. All 12 mobile suites passed; five public comparison visibility failures, eight member/admin nested-locator failures, and two ultrawide member content-gain failures.
+- Actual root causes: /compare-brokers had no full-width marker; layout exclusion previously relied on data-premium-page. Explicit data-full-width marker and scoped layout rule now suppress contextual sidebar without changing approved header or comparison theme. Existing desktop contrast assertion moved to /broker-regulation and comparison hidden assertion retained.
+- Corrected Playwright has locator to relative candidate scope; require exactly one group, visible active link, keyboard collapse hiding the link, keyboard reopening restoring link and retained focus. All assertions preserved or strengthened.
+- Removed 1800px cap only for shared member/admin financial workspace main; test measures actual available grid column and >=145px gain at every desktop width. Article-body prose capped at 78ch, without restricting financial dashboards or tables.
+- Focused recovery must pass before staging/full regression. Protected live preview authorized; production remains prohibited. Official UI 2/40, functional 67/82 unchanged.

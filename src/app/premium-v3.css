@@ -317,3 +317,14 @@ a[href="#main"]:focus-visible {
 .fx-v3-workspace-drawer{background:var(--fx-v3-navy)!important;overscroll-behavior:contain;}
 .fx-v3-workspace-drawer .fx-v3-sidebar-link,.fx-v3-workspace-drawer .fx-v3-sidebar-group>summary{min-height:44px;}
 @media(max-width:1023px){.fx-v3-sidebar{display:none!important;}}
+
+/* Step 03 recovery: explicit full-width layout marker independent of visual
+   page theme. Comparison retains its existing heading and financial content. */
+@media(min-width:1024px){
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-page-heading[data-full-width="true"]){display:block;}
+ .fx-public-terminal-shell:has(.fx-public-main>.fx-page-heading[data-full-width="true"])>.fx-v3-sidebar{display:none!important;}
+ /* Financial workspaces use their full remaining grid column at ultrawide sizes.
+    Article prose is not affected by this workspace-only override. */
+ .fx-terminal-shell:has(>.fx-v3-sidebar) .fx-terminal-main{width:100%;max-width:none;min-width:0;}
+}
+.fx-article-page #article-body .prose-fx{max-width:78ch;}

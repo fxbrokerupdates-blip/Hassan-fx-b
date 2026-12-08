@@ -78,7 +78,9 @@ def desktop(page,width,scope,start,next_route):
     expect(expand).to_be_focused()
     assert page.evaluate(f"localStorage.getItem('fxbu_sidebar_v3_{scope}')")=="collapsed"
     after=main.bounding_box()["width"]
-    assert after>=before+145,("content width did not grow",before,after)
+    dimensions=main.evaluate("e=>({width:e.getBoundingClientRect().width,maxWidth:getComputedStyle(e).maxWidth,container:e.parentElement.getBoundingClientRect().width})")
+    assert after>=before+145,("content width did not grow",before,after,dimensions)
+    if scope!="public":assert dimensions["maxWidth"]=="none" and abs(dimensions["width"]-dimensions["container"])<=2,dimensions
     contained(page)
     first=nav.locator("a.fx-v3-sidebar-link:visible").first
     first.focus()
@@ -100,7 +102,11 @@ def desktop(page,width,scope,start,next_route):
     # /compare-brokers is intentionally a full-width reference page; return to
     # contextual /broker-updates to check persistence, without adding a sidebar there.
     if scope=="public":
+        expect(page.locator('main>.fx-page-heading[data-full-width="true"]')).to_have_count(1)
         expect(side).to_be_hidden()
+        assert page.locator(".fx-public-terminal-shell").evaluate("e=>getComputedStyle(e).display")=="block"
+        assert page.locator("main#main").bounding_box()["width"]>=width-2
+        contained(page)
         load(page,start)
     expect(side).to_have_attribute("data-collapsed","true")
     expect(side).to_have_css("width","60px")
@@ -109,19 +115,28 @@ def desktop(page,width,scope,start,next_route):
     assert page.evaluate(f"localStorage.getItem('fxbu_sidebar_v3_{scope}')")=="expanded"
     contained(page)
     if scope=="public":
-        sub=side.get_by_role("summary",name="Brokers subpages") if False else side.locator('summary[aria-label="Brokers subpages"]')
+        sub=side.locator('summary[aria-label="Brokers subpages"]')
         sub.focus();page.keyboard.press("Enter")
         link=side.get_by_role("link",name="Compare brokers",exact=True)
         expect(link).to_be_visible();link.click();expect(page).to_have_url(BASE+"/compare-brokers")
         expect(side).to_be_hidden()
+        contained(page)
     else:
         check_active(nav,next_route)
-        section=nav.locator("details").filter(has=nav.locator(f'a[href="{next_route}"]')).first
+        # Playwright has locators are relative to each candidate details element.
+        # A locator rooted at the sidebar/nav incorrectly requires a nested sidebar.
+        section=nav.locator("details.fx-v3-sidebar-group").filter(has=page.locator(f'a[href="{next_route}"]'))
+        expect(section).to_have_count(1)
         expect(section).to_have_attribute("open","")
+        child=section.locator(f'a[href="{next_route}"]')
+        expect(child).to_be_visible()
         summary=section.locator("summary")
-        summary.focus();page.keyboard.press("Enter")
+        summary.focus();expect(summary).to_be_focused();page.keyboard.press("Enter")
         expect(section).not_to_have_attribute("open","")
+        expect(child).to_be_hidden()
         page.keyboard.press("Enter");expect(section).to_have_attribute("open","")
+        expect(child).to_be_visible()
+        assert section.evaluate("e=>e.contains(document.activeElement)"),"group keyboard focus lost"
         if scope=="admin":
             load(page,"/admin/r/news?news_type=trading")
             check_active(side.locator("nav"),"/admin/r/news?news_type=trading")
