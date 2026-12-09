@@ -2,7 +2,7 @@
 // but prohibit publishing a standalone public API. Not a primary real-time feed.
 // https://showmytrades.com/docs/api/economic-calendar
 import {CALENDAR_CURRENCIES} from "./economic-events";
-export const SMT_CALENDAR_URL="https://showmytrades.com/api/public/calendar/v1?days=30";
+export const SMT_CALENDAR_URL="https://showmytrades.com/api/public/calendar/v1?days=30&impact=all";
 export const SMT_SOURCE_URL="https://showmytrades.com/tools/economic-calendar";
 export const SMT_MIN_REFRESH_MS=15*60*1000;
 const impactLevels=["high","medium","low","holiday"] as const;
