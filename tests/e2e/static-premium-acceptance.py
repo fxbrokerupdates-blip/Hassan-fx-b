@@ -32,7 +32,7 @@ with sync_playwright() as p:
         ctx.route("**/*",intercept)
         page=ctx.new_page(); errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
-        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row"),("regulation","/broker-safety",".rs-regulator"),("promotions","/category/promotions-bonuses",".pm-empty"),("news","/news",".nd-enterprise .nd-empty"),("markets","/markets",".mv-enterprise #mv-chart")]:
+        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row"),("regulation","/broker-safety",".rs-regulator"),("promotions","/category/promotions-bonuses",".pm-empty"),("news","/news",".nd-enterprise .nd-empty"),("markets","/markets",".mv-enterprise #mv-chart"),("calendar","/economic-calendar",".ec-enterprise #fx-calendar")]:
             try:
                 page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
                 page.locator(selector).first.wait_for(state="visible",timeout=25000)
@@ -185,6 +185,18 @@ with sync_playwright() as p:
                     page.locator("#bc-clear").click()
                     check(f"{w} clear comparison",page.locator(".bc-empty").count()==1)
                     check(f"{w} empty difference disabled",page.locator("#bc-differences").is_disabled())
+                if name=="calendar":
+                    check(f"{w} calendar shared navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} calendar shared shell",page.locator(".ec-enterprise.bd-enterprise").count()==1)
+                    check(f"{w} calendar default importance",page.locator('[data-ec-impact="medium-high"]').get_attribute("aria-pressed")=="true")
+                    page.locator('[data-ec-impact="high"]').click()
+                    page.locator("#ec-country").select_option("us")
+                    config=page.locator("#fx-calendar script[src*='embed-widget-events']").text_content()
+                    check(f"{w} calendar provider config",'"importanceFilter":"1"' in config and '"countryFilter":"us"' in config)
+                    page.locator("#ec-reset").click()
+                    check(f"{w} calendar reset",page.locator("#ec-country").input_value()=="all" and page.locator('[data-ec-impact="medium-high"]').get_attribute("aria-pressed")=="true")
+                    check(f"{w} calendar full width",page.locator("#fx-calendar").evaluate("(e)=>e.getBoundingClientRect().right<=innerWidth+1"))
+                    check(f"{w} calendar source fallback",page.locator(".ec-official summary").count()==1)
                 if name=="markets":
                     check(f"{w} markets shared shell",page.locator(".mv-enterprise.bd-enterprise").count()==1)
                     check(f"{w} markets shared navigation",page.locator(".hp-nav-toggle").count()==5)

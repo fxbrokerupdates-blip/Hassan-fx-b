@@ -1647,3 +1647,37 @@ body.reference-public .mv-enterprise .mv-chart-tools button:focus-visible,body.r
 @media(max-width:1100px){.mv-enterprise .mv-chart-caption{display:none}}
 @media(max-width:650px){body.reference-public .mv-enterprise .mv-hero{min-height:72px}.mv-enterprise .mv-hero-art{width:58%!important;opacity:.2!important}body.reference-public .mv-enterprise .mv-nav>button,body.reference-public .mv-enterprise .mv-nav>a{min-height:40px}body.reference-public .mv-enterprise .mv-chart-tools button{min-height:40px}.mv-enterprise .mv-chart-controls{margin-left:0}}
 @media(hover:hover) and (pointer:fine){body.reference-public .mv-enterprise .mv-watch-picks button:hover{border-color:#f6c20c}body.reference-public .mv-enterprise #mv-fullscreen:hover{background:#294c78}}
+
+/* Economic calendar: shared market design, compact functional filters, reserved provider content. */
+body.reference-public:has(.ec-enterprise)>main{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:0;margin:0}
+body.reference-public .ec-enterprise .ec-hero{position:relative;min-height:76px}
+.ec-enterprise .ec-hero-art{position:absolute;right:clamp(12px,5vw,85px);top:50%;transform:translateY(-50%);display:grid;place-items:center;width:100px;height:65px;color:#f6c20c;background:radial-gradient(ellipse,#c9a22726,transparent 70%)}
+.ec-enterprise .ec-hero-art svg{width:50px;height:50px;opacity:.8;stroke-width:1.4}
+.ec-enterprise .ec-nav{margin-bottom:8px!important}
+.ec-enterprise .ec-active{display:flex;flex:1 1 auto;align-items:center;justify-content:center;gap:6px;border:1px solid #d3a92c;background:#fff1bf;box-shadow:inset 0 -2px #f6c20c;color:#101e35;border-radius:5px;min-height:32px;padding:4px 8px;font-size:12px;font-weight:650}
+.ec-enterprise .ec-active svg{width:16px;height:16px;color:#805700}
+.ec-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;background:#fff;border:1px solid #dce3eb;border-radius:7px;margin:8px 0;min-width:0}
+.ec-impact,.ec-country,.ec-actions,.ec-panel-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.ec-label{color:#526175;font-size:11px;font-weight:650}
+.ec-enterprise button[data-ec-impact],.ec-enterprise .ec-actions button,.ec-enterprise #ec-fullscreen,.ec-enterprise #ec-country{min-height:34px;background:#f5f8fb;border:1px solid #d0dbe8;border-radius:5px;color:#101e35;font:650 12px/1.3 var(--fx-font);padding:6px 9px;cursor:pointer;box-sizing:border-box;max-width:100%}
+.ec-enterprise button[data-ec-impact]{display:flex;align-items:center;gap:4px}
+.ec-enterprise button[data-ec-impact][aria-pressed=true]{background:#fff1bf;border-color:#d3a92c}
+.ec-enterprise .ec-high-dot,.ec-enterprise .ec-medium-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b91c1c}
+.ec-enterprise .ec-medium-dot{background:#a87800}
+.ec-enterprise .ec-actions{margin-left:auto}.ec-enterprise #ec-fullscreen{background:#101e35;color:#fff;border-color:#263b56}
+.ec-enterprise .ec-calendar-panel{min-width:0;max-width:100%;box-sizing:border-box;margin:8px 0;padding:9px}
+.ec-enterprise .ec-calendar-panel .mv-panel-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.ec-enterprise #ec-filter-status{color:#526175;font-size:11px}
+.ec-provider-note,.ec-calendar-foot{font-size:11px;color:#526175;margin:6px 0}
+.ec-calendar-host{min-height:660px;min-width:0;max-width:100%;background:#fff}
+.ec-calendar-host :is(.fx-tv-wrap,.tradingview-widget-container__widget,iframe){width:100%;max-width:100%;box-sizing:border-box}
+.ec-calendar-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;padding-top:6px;border-top:1px solid #e1e7ef}
+.ec-calendar-foot a{color:#294c78;font-weight:650}
+.ec-enterprise .ec-calendar-panel:fullscreen,.ec-enterprise .ec-calendar-panel.ec-expanded{position:fixed;inset:0;z-index:9999;margin:0;max-width:none;background:#fff;overflow:auto;border-radius:0}
+.ec-enterprise .ec-official{background:#edf3fb;border:1px solid #d6e2ef;border-radius:7px;margin:8px 0;padding:10px}
+.ec-official summary{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:700;color:#101e35;flex-wrap:wrap}
+.ec-official summary svg{width:18px;height:18px;color:#805700}.ec-official summary span{margin-left:auto;font-size:11px;font-weight:400;color:#526175}
+.ec-official .nd-calendar-table{margin-top:9px}.ec-official table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.ec-official th,.ec-official td{text-align:left;padding:6px;border-bottom:1px solid #d6e2ef;overflow-wrap:anywhere}.ec-official th:first-child{width:22%}.ec-official th:last-child{width:18%}.ec-official small{display:block;color:#526175}.ec-official .nd-event-flag{margin-right:5px}.ec-official .nd-impact.high{color:#9f2020;background:#fce6e5;padding:3px 5px;border-radius:4px}.ec-official .nd-source-note{font-size:11px;color:#526175}
+.ec-guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.ec-guide>div{min-width:0;padding:9px;border:1px solid #dce3eb;background:#fff;border-radius:6px;color:#101e35}.ec-guide>div:nth-child(2){background:#edf3fb}.ec-guide>div:nth-child(4){background:#fff8e4}.ec-guide p{font-size:11px;color:#526175;margin:4px 0 0}
+.ec-enterprise :is(button,select,summary):focus-visible{outline:2px solid #b48700;outline-offset:2px}
+@media(max-width:650px){.ec-enterprise .ec-hero-art{opacity:.22;right:8px}.ec-enterprise .ec-active{flex:1 1 28%;font-size:11px;min-height:40px}.ec-toolbar{align-items:stretch}.ec-impact,.ec-country,.ec-actions{flex:1 1 100%}.ec-enterprise button[data-ec-impact]{flex:1 1 auto;min-height:40px}.ec-country select{flex:1}.ec-enterprise .ec-actions button{flex:1;min-height:40px}.ec-guide{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-calendar-host{min-height:680px}.ec-official summary span{margin-left:0}}
