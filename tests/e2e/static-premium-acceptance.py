@@ -32,7 +32,7 @@ with sync_playwright() as p:
         ctx.route("**/*",intercept)
         page=ctx.new_page(); errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
-        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row"),("regulation","/broker-safety",".rs-regulator"),("promotions","/category/promotions-bonuses",".pm-empty")]:
+        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row"),("regulation","/broker-safety",".rs-regulator"),("promotions","/category/promotions-bonuses",".pm-empty"),("news","/news",".nd-enterprise .nd-empty")]:
             try:
                 page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
                 page.locator(selector).first.wait_for(state="visible",timeout=25000)
@@ -185,6 +185,12 @@ with sync_playwright() as p:
                     page.locator("#bc-clear").click()
                     check(f"{w} clear comparison",page.locator(".bc-empty").count()==1)
                     check(f"{w} empty difference disabled",page.locator("#bc-differences").is_disabled())
+                if name=="news":
+                    check(f"{w} news shared navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} news shared shell",page.locator(".nd-enterprise.bd-enterprise").count()==1)
+                    check(f"{w} news light theme",page.locator(".nd-enterprise .nd-latest").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)")
+                    check(f"{w} no fabricated breaking news",not page.locator("#nd-breaking").is_visible())
+                    check(f"{w} country filter available",page.locator("#nd-country").count()==1)
                 if name=="promotions":
                     check(f"{w} promotions shared navigation",page.locator(".hp-nav-toggle").count()==5)
                     check(f"{w} promotions shared shell",page.locator(".pm-enterprise.bd-enterprise").count()==1)
