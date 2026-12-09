@@ -1,0 +1,29 @@
+name: Public broker catalogue migration rehearsal
+on:
+  push:
+    branches: [phase-1-desktop-completion]
+    paths:
+      - '.github/workflows/broker-public-catalogue-rehearsal.yml'
+      - 'scripts/rehearse-broker-public-catalogue.sh'
+      - 'research/broker-public-catalogue-rehearsal-fixture-2026-12-09.sql'
+      - 'research/broker-production-evidence-snapshot-v2-rehearsal-2026-12-09.sql'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Start disposable local PostgreSQL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+          sudo systemctl start postgresql
+      - name: Rehearse migration, rollback and backup restoration
+        run: |
+          bash -n scripts/rehearse-broker-public-catalogue.sh
+          bash scripts/rehearse-broker-public-catalogue.sh
