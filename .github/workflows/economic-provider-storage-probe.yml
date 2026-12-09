@@ -12,7 +12,7 @@ jobs:
   storage:
     if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 16
     env:
       FX_ISOLATED_STACK: '1'
     steps:
