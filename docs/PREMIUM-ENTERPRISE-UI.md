@@ -48,3 +48,6 @@ Owner requested full Page 02 improvements. Reused homepage navigation and scoped
 
 ## Directory polish 10 — 2026-12-09
 Owner screenshot exposed inconsistent header, unreadable search placeholder, oversized banner and nested vertical table scrolling. Added scoped header normalization, three dynamic loaded-inventory statistics (not regulatory authorization), smaller banner and sidebars, larger logo slots, page-level vertical scrolling with horizontal containment, optional spread/trust-score columns (preserved via More columns), compact review empty states and stronger favourite controls. Existing filters, page size, selection and real records retained. Sticky table header exchanged for page scrolling to remove nested vertical scrollbar. No new verified data or official logo assets claimed. Exact release acceptance and visual review pending.
+
+## Directory filters 11 — 2026-12-09
+Premium filter sidebar: navy header, active-filter count, icon-led native accordions, custom native checkboxes/radios, genuine count badges, range progress and USD readout, styled native dropdowns, compact Apply/Reset and mobile sticky actions. Existing live-update logic remains; Apply returns to results. Reduced-motion and forced-colors support. Added fixture assertions; exact deployment and browser/visual acceptance pending. No new verified broker data.
