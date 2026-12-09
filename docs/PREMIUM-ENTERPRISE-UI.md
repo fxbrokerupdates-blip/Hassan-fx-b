@@ -72,3 +72,6 @@ Owner approved final compact adjustment. Added one searchable Add Broker control
 
 ## Regulation research center 18 — 2026-12-09
 Owner requested premium live redesign. Shared branded navigation, compact hero with actual resource counts, personal five-step checklist, searchable published broker records (not automatic licence verification), seven official organizations and eleven register/warning links, region/type/text filters, educational red flags, compact CTA and shared footer. Added official URLs confirmed from regulator sites, updated ASIC professional-register URL, retained all previous resource purposes. No regulator logo rights assumed: text monograms used. No live alert feed or safety score claimed. Responsive fixture coverage expanded to five pages at eight widths; browser acceptance and hosted inspection pending.
+
+## Regulation simple 19 — 2026-12-09
+Owner requested easier regulation page. Prioritize broker lookup and a compact regulator list with explicit Check licence and Warnings buttons. Remove redundant local navigation and permanent sidebar; retain all eleven resources, text/region/type filters, checklist, red flags and disclosures. Region and educational guides are optional expandable controls. Correct dark-on-dark panel headings. No new data or regulatory claims. Browser and hosted visual acceptance pending.
