@@ -131,6 +131,14 @@ with sync_playwright() as p:
  assert all(v in ["High","Medium"] for v in guest.locator("tr[data-impact]").evaluate_all("rs=>rs.map(r=>r.dataset.impact)"))
  guest.goto(cal+"?range=all&exact=1&currency=USD")
  assert guest.locator("tr[data-impact]").count()==0
+ # Isolated test only: verify actual server rendering of stored series data.
+ sql("insert into public.bls_series_history(series,period,observed_value,preliminary,received_at,source_url) values ('UNEMPLOYMENT','2025-10-01',4.0,false,now(),'https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000'),('UNEMPLOYMENT','2025-11-01',4.1,true,now(),'https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000')")
+ guest.goto(cal+"?range=all&currency=USD")
+ guest.get_by_role("link",name="Unemployment rate — November",exact=True).click()
+ history=guest.get_by_role("region",name="Historical economic observations")
+ expect(history).to_be_visible()
+ expect(history).to_contain_text("Latest: 4.1")
+ expect(history.get_by_role("img",name="Unemployment rate (%) historical observations chart")).to_be_visible()
  guest.goto(cal+"?range=all&currency=CNY")
  row=guest.locator("tr[data-currency]").filter(has_text="CPI — October (year on year)")
  expect(row.locator("td").nth(5)).to_have_text("0.7%")
