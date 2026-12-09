@@ -869,3 +869,19 @@ body.reference-public:has(.bc-enterprise) .hp-foot-legal>div>span{margin-left:au
 @media(prefers-reduced-motion:no-preference){.bc-compact .bc-toggle input::before{transition:left 120ms ease}.bc-compact .bc-picker>summary{transition:border-color 140ms,background-color 140ms}}
 @media(max-width:767px){.bd-directory.bd-enterprise.bc-compact{padding:8px}.bd-directory.bd-enterprise.bc-compact .bc-hero{padding:9px 10px;gap:6px}.bc-compact .bc-hero-side .bc-secondary{min-height:44px}.bc-compact .bc-slots{padding:7px;gap:6px}.bc-compact .bc-slot{min-height:74px;padding:6px}.bc-compact .bc-identity{align-items:flex-start;gap:5px}.bc-compact .bc-identity .pb-logo{width:30px;height:29px;flex-basis:30px}.bc-compact .bc-identity strong{font-size:12px}.bc-compact .bc-identity small,.bc-compact .bc-profile-link{font-size:10px}.bc-compact .bc-remove{width:28px;height:32px}.bc-compact .bc-picker>summary,.bc-compact .bc-slot-selected .bc-picker>summary,.bc-compact .bc-picker-fields input[type=search],.bc-compact .bc-picker-fields select{min-height:44px}.bc-compact .bc-table col.bc-feature-col{width:145px}.bc-compact .bc-table tbody th,.bc-compact .bc-table tbody td{padding:7px 8px}.bc-compact .bc-panel-head{padding:8px}.bc-compact .bc-selection-actions{gap:4px}.bc-compact .bc-secondary{min-height:44px}}
 @media(forced-colors:active){.bc-compact .bc-toggle input{appearance:auto;-webkit-appearance:auto}.bc-compact .bc-toggle input::before{content:none}}
+
+/* Comparison 16 — up to ten profiles, progressive selection and contained wide matrix. */
+.bc-compact .bc-slot[hidden]{display:none!important}
+.bc-compact .bc-table-scroll.bc-wide-table{max-height:min(65vh,640px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.bc-compact .bc-table-scroll.bc-wide-table .bc-table{min-width:calc(180px + var(--bc-brokers)*190px)}
+.bc-compact .bc-wide-table .bc-table col.bc-feature-col{width:180px}
+.bc-compact .bc-table thead th:first-child,.bc-compact .bc-table tbody th[scope=row]{position:sticky;left:0;z-index:2;box-shadow:1px 0 #dce3eb}
+.bc-compact .bc-table thead th:first-child{z-index:4;background:#14263b}
+.bc-compact .bc-wide-table .bc-table thead th{position:sticky;top:0;z-index:3}
+.bc-compact .bc-wide-table .bc-table thead th:first-child{z-index:5}
+.bc-table-identity{display:flex;align-items:center;gap:7px;min-width:0}
+.bc-table-identity .pb-logo{width:36px;height:26px;flex:0 0 36px;background:#fff;border:1px solid #dce3eb;border-radius:4px;color:#101e35}
+.bc-table-identity span{overflow-wrap:anywhere;min-width:0}
+.bd-directory.bd-enterprise #bd-selected{max-height:345px;overflow-y:auto;scrollbar-width:thin}
+.bd-directory.bd-enterprise .bd-compare-btn:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:767px){.bc-compact .bc-wide-table .bc-table col.bc-feature-col{width:132px}.bc-compact .bc-table-scroll.bc-wide-table .bc-table{min-width:calc(132px + var(--bc-brokers)*160px)}.bc-compact .bc-table-scroll.bc-wide-table{max-height:min(65vh,560px)}.bc-table-identity .pb-logo{width:28px;height:24px;flex-basis:28px}}

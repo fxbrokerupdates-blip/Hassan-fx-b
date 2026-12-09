@@ -63,3 +63,6 @@ Premium shared navigation and reference ticker, compact hero, four searchable na
 
 ## Comparison compact 15 — 2026-12-09
 Owner approved further density improvements. Reduced hero, card and table spacing; replaced always-visible search/select controls with a single compact expandable native picker containing search and select, selected identity row and remove control; added functional switch, explicit feature column width and mobile touch targets. Retained all source fields, disclosures, preselection, duplicate protection, difference filter and profile links. Added size and interaction assertions. Actual measured visual density and deployed acceptance pending.
+
+## Comparison ten 16 — 2026-12-09
+Owner approved up to ten brokers on the live static website. Shared maximum across directory and comparison, progressive reveal after four slots, incoming query deduplication and cap, native search/replace/remove, ten-column matrix, contained horizontal scrolling, frozen feature column, sticky wide-table header with logos, mobile sizing and expanded fixture assertions. Wide matrix uses a bounded scroll area so sticky headings work; small comparisons retain page scrolling. No broker data or API changes. Browser and live deployment acceptance pending.
