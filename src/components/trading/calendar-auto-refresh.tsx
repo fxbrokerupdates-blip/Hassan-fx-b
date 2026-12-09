@@ -1,21 +1,29 @@
 "use client";
 import {useEffect} from "react";
 import {useRouter} from "next/navigation";
-/** Refresh only the app-router server data, not the browser document.
- * This is bounded fallback polling, not a live economic release stream. */
+import {createSupabaseBrowser} from "@/lib/supabase/client";
+/** Receive only database invalidation signals. Keep bounded polling as fallback. */
 export function CalendarAutoRefresh(){
  const router=useRouter();
  useEffect(()=>{
-  let last=Date.now();
-  const refresh=()=>{
-   if(document.visibilityState!=="visible"||!navigator.onLine||Date.now()-last<60000)return;
-   last=Date.now();
-   router.refresh();
+  let last=Date.now(),pending:ReturnType<typeof setTimeout>|undefined,dirty=false;
+  const refresh=(force=false)=>{
+   if(document.visibilityState!=="visible"||!navigator.onLine)return;
+   if(Date.now()-last<(force?2000:60000))return;
+   last=Date.now();dirty=false;router.refresh();
   };
-  const timer=window.setInterval(refresh,60000);
-  document.addEventListener("visibilitychange",refresh);
-  window.addEventListener("online",refresh);
-  return ()=>{window.clearInterval(timer);document.removeEventListener("visibilitychange",refresh);window.removeEventListener("online",refresh);};
+  const changed=()=>{
+   dirty=true;
+   if(pending!==undefined)return;
+   pending=setTimeout(()=>{pending=undefined;refresh(true);},Math.max(100,2000-(Date.now()-last)));
+  };
+  const resume=()=>refresh(dirty);
+  const timer=window.setInterval(()=>refresh(dirty),60000);
+  document.addEventListener("visibilitychange",resume);
+  window.addEventListener("online",resume);
+  const client=createSupabaseBrowser();
+  const channel=client?.channel("economic-calendar-version").on("postgres_changes",{event:"UPDATE",schema:"public",table:"economic_calendar_version",filter:"id=eq.1"},changed).subscribe(status=>{if(status==="SUBSCRIBED")changed();});
+  return ()=>{window.clearInterval(timer);if(pending!==undefined)clearTimeout(pending);document.removeEventListener("visibilitychange",resume);window.removeEventListener("online",resume);if(channel)void client?.removeChannel(channel);};
  },[router]);
- return <p className="text-xs text-muted">Visible calendar checks stored data about once per minute. Source publication and collection may be slower.</p>;
+ return <p className="text-xs text-muted">Stored data updates on change signals when available, with a one-minute fallback. Source publication and collection may be slower.</p>;
 }
