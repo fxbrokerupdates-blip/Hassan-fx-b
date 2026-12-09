@@ -1,4 +1,4 @@
-export type EconomicEvent={date:string;utc:string|null;currency:string;name:string;provider:string;url:string;impact:"High"|"Medium"|"Low";cancelled?:boolean;actual?:{value:string;source:string};previous?:{value:string;source:string};revisedPrevious?:{value:string;source:string}};
+export type EconomicEvent={date:string;utc:string|null;currency:string;name:string;provider:string;url:string;impact:"High"|"Medium"|"Low";cancelled?:boolean;actual?:{value:string;source:string};previous?:{value:string;source:string};revisedPrevious?:{value:string;source:string};forecast?:{value:string;source:string}};
 export const bls="https://www.bls.gov/schedule/2026/12_sched_list.htm",bea="https://www.bea.gov/news/schedule",fed="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",ecb="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html";
 export const ECONOMIC_SCHEDULE_CHECKED="2026-12-02";
 // Published schedule references reviewed on 2026-12-07; cached source versions may lag.
@@ -76,16 +76,20 @@ export function personalEconomicCandidates(rows:readonly EconomicEvent[],checked
  return rows.filter(e=>!e.cancelled&&e.utc&&Date.parse(e.utc)>now.getTime()&&Date.parse(e.utc)<=now.getTime()+60*60000);
 }
 
-export type CalendarWindow="all"|"yesterday"|"today"|"tomorrow"|"week"|"next_week"|"custom";
+export type CalendarWindow="all"|"yesterday"|"today"|"tomorrow"|"last_week"|"week"|"next_week"|"month"|"next_month"|"custom";
+export const CALENDAR_IMPACTS=["High","Medium","Low"] as const;
+export function calendarSelection<T extends string>(raw:string|string[]|undefined,allowed:readonly T[]):T[]{const values=Array.isArray(raw)?raw:raw?[raw]:[];return allowed.filter(v=>values.includes(v));}
 export const CALENDAR_CURRENCIES=["USD","EUR","AUD","CAD","GBP","JPY","CHF","NZD","CNY"] as const;
-export function selectCalendarWindow(rows:EconomicEvent[],filters:{currency?:string;impact?:string;range:"upcoming"|"all";window:CalendarWindow;zone:CalendarZone;from?:string;to?:string},now:Date){
+export function selectCalendarWindow(rows:EconomicEvent[],filters:{currency?:string;impact?:string;range:"upcoming"|"all";currencies?:readonly string[];impacts?:readonly string[];window:CalendarWindow;zone:CalendarZone;from?:string;to?:string},now:Date){
  const today=calendarDate(now,filters.zone),shift=(days:number)=>new Date(Date.parse(today+"T00:00:00Z")+days*86400000).toISOString().slice(0,10);
  const weekday=new Date(today+"T00:00:00Z").getUTCDay(),monday=-((weekday+6)%7);
  const valid=(d:string|undefined)=>!!d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+"T00:00:00Z").toISOString().slice(0,10)===d;
  if(filters.window==="custom"&&(!valid(filters.from)||!valid(filters.to)||filters.from!>filters.to!))return [];
- const bounds=filters.window==="custom"?[filters.from!,filters.to!]:filters.window==="yesterday"?[shift(-1),shift(-1)]:filters.window==="today"?[today,today]:filters.window==="tomorrow"?[shift(1),shift(1)]:filters.window==="week"?[shift(monday),shift(monday+6)]:filters.window==="next_week"?[shift(monday+7),shift(monday+13)]:null;
- return selectEconomicEvents(rows,{currency:filters.currency,impact:filters.impact==="Medium"||filters.impact==="Low"?undefined:filters.impact,range:bounds?"all":filters.range},now).filter(e=>{
+ const monthStart=(offset:number)=>{const d=new Date(today+"T00:00:00Z");return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+offset,1)).toISOString().slice(0,10);};
+ const monthEnd=(offset:number)=>new Date(Date.parse(monthStart(offset+1))-86400000).toISOString().slice(0,10);
+ const bounds=filters.window==="custom"?[filters.from!,filters.to!]:filters.window==="yesterday"?[shift(-1),shift(-1)]:filters.window==="today"?[today,today]:filters.window==="tomorrow"?[shift(1),shift(1)]:filters.window==="last_week"?[shift(monday-7),shift(monday-1)]:filters.window==="week"?[shift(monday),shift(monday+6)]:filters.window==="next_week"?[shift(monday+7),shift(monday+13)]:filters.window==="month"?[monthStart(0),monthEnd(0)]:filters.window==="next_month"?[monthStart(1),monthEnd(1)]:null;
+ return selectEconomicEvents(rows,{currency:filters.currencies===undefined?filters.currency:undefined,impact:filters.impacts!==undefined||filters.impact==="Medium"||filters.impact==="Low"?undefined:filters.impact,range:bounds?"all":filters.range},now).filter(e=>{
   const d=e.utc?calendarDate(new Date(e.utc),filters.zone):e.date;
-  return (!bounds||(d>=bounds[0]&&d<=bounds[1]))&&(filters.impact!=="Medium"||e.impact==="Medium"||e.impact==="High");
+  return (!bounds||(d>=bounds[0]&&d<=bounds[1]))&&(filters.currencies===undefined||filters.currencies.includes(e.currency))&&(filters.impacts!==undefined?filters.impacts.includes(e.impact):(filters.impact!=="Medium"||e.impact==="Medium"||e.impact==="High"));
  }).sort((a,b)=>(a.utc?calendarDate(new Date(a.utc),filters.zone):a.date).localeCompare(b.utc?calendarDate(new Date(b.utc),filters.zone):b.date)||(a.utc??"").localeCompare(b.utc??"")||a.name.localeCompare(b.name));
 }
