@@ -24,7 +24,7 @@ export default async function JobsPage() {
         actions={<RunJobButton jobKey="news_refresh" label="Refresh all due sources" />} />
       {(jobError||logError||sourceError)&&<p role="alert" className="text-amber-300">Some job monitoring data is unavailable.</p>}
       <Card title="Economic calendar source monitoring">
-        <p className="text-sm text-muted">Historical and schedule collectors are not live release-vintage feeds. Check each job's latest successful collection, retry status and activation state.</p>
+        <p className="text-sm text-muted">Historical and schedule collectors are not live release-vintage feeds. Check the latest successful collection, retry status and activation state.</p>
         <div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Collector</th><th>Activation</th><th>Interval</th><th>Last execution</th><th>Status</th></tr></thead><tbody>{calendarJobs.map(j=><tr key={j.key}><td>{j.name}</td><td>{j.enabled?"Enabled":"Disabled"}</td><td>{j.interval_minutes} min</td><td>{j.last_run_at?formatDate(j.last_run_at,"UTC",true):"Never"}</td><td><StatusBadge value={j.last_status}/>{j.last_error&&<span className="block text-xs text-red-300">{j.last_error.slice(0,240)}</span>}</td></tr>)}{!calendarJobs.length&&<tr><td colSpan={5}>No calendar collectors installed.</td></tr>}</tbody></table></div>
       </Card>
       <Card title="Scheduled jobs">
