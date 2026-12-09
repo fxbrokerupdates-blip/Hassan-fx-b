@@ -1128,3 +1128,30 @@ body.reference-public:has(.bp-enterprise) #fx-master-ticker .fx-master-ticker-la
 @media(max-width:767px){.bp-enterprise .bp-intel-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.bp-enterprise .bp-intel-stats>div{padding:7px;gap:5px}.bp-enterprise .bp-intel-stats svg{width:16px;height:16px}.bp-enterprise .bp-intel-stats strong{font-size:12px}.bp-enterprise .bp-overview-top.bp-intel-grid{grid-template-columns:minmax(0,1fr)}.bp-enterprise .bp-intel-grid>.bp-intel-wide{grid-column:1/-1}}
 @media(hover:hover) and (pointer:fine){.bp-enterprise .bp-intel-grid .bp-panel:hover{border-color:#b9c6d5}.bp-enterprise .bp-detail-action:hover{text-decoration:underline}}
 @media(prefers-reduced-motion:no-preference){.bp-enterprise .bp-intel-grid .bp-panel{transition:border-color 150ms,box-shadow 150ms}}
+
+/* Premium broker research refinement — scoped to shared profile only. */
+.bp-enterprise .bp-profile-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:8px 0 0;padding:6px;background:#fff;border:1px solid #dce3eb;border-radius:7px}
+.bp-enterprise .bp-tool{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 9px;color:#101e35;background:#f5f7fb;border:1px solid #dce3eb;border-radius:5px;font:600 11px/1.3 var(--fx-font);text-decoration:none;cursor:pointer}
+.bp-enterprise .bp-tool svg{width:14px;height:14px;color:#805700;flex:none}
+.bp-enterprise .bp-tool-status{color:#35465a;font-size:11px;overflow-wrap:anywhere;min-width:0}
+.bp-enterprise .bp-tool-status:empty{display:none}
+.bp-enterprise .bp-icon-medallion{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:7px;background:linear-gradient(145deg,#fff8d9,#ffedaa);border:1px solid #edd078;box-shadow:inset 0 1px #fff9}
+.bp-enterprise .bp-icon-medallion svg{width:16px;height:16px;color:#805700}
+.bp-enterprise .bp-research-form{display:grid;gap:7px;padding:8px 0;min-width:0}
+.bp-enterprise .bp-cost-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bp-enterprise .bp-research-form label{display:grid;gap:4px;font-size:11px;font-weight:600;color:#344054;min-width:0}
+.bp-enterprise .bp-research-form input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #bac7d5;border-radius:5px;background:#fff;color:#101e35;padding:8px;font:inherit;min-height:36px}
+.bp-enterprise .bp-mini-gold{border:1px solid #bd8900;background:#f6c20c;color:#101e35;min-height:34px;border-radius:5px;padding:6px 10px;font-weight:700;cursor:pointer}
+.bp-enterprise .bp-cost-form :is(button,output){grid-column:1/-1}
+.bp-enterprise .bp-research-form output:not(:empty){display:block;border-left:3px solid #f6c20c;background:#f6f8fb;padding:8px;color:#101e35;font-size:12px;overflow-wrap:anywhere}
+.bp-enterprise .bp-research-timeline{list-style:none;margin:0;padding:2px 0 2px 12px;border-left:1px solid #dce3eb}
+.bp-enterprise .bp-research-timeline li{position:relative;display:grid;gap:3px;padding:5px 0 9px;font-size:12px;overflow-wrap:anywhere}
+.bp-enterprise .bp-research-timeline li:before{content:'';position:absolute;left:-16px;top:9px;width:7px;height:7px;background:#f6c20c;border:1px solid #805700;border-radius:50%}
+.bp-enterprise .bp-research-timeline time{font-size:10px;color:#526175}
+.bp-enterprise .bp-faq,.bp-enterprise .bp-panel .bp-intel-more{border-bottom:1px solid #e6eaf0;padding:4px 0}
+.bp-enterprise .bp-faq:last-child{border-bottom:0}
+.bp-enterprise :is(.bp-tool,.bp-mini-gold,input):focus-visible{outline:2px solid #805700;outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.bp-enterprise .bp-tool:hover{border-color:#bd8900;background:#fff5d7}.bp-enterprise .bp-mini-gold:hover{background:#e8ad00}.bp-enterprise .bp-intel-grid .bp-panel:hover{box-shadow:0 3px 12px #101e3510}}
+@media(prefers-reduced-motion:no-preference){.bp-enterprise :is(.bp-tool,.bp-mini-gold,.bp-icon-medallion){transition:background-color 150ms,border-color 150ms,transform 150ms}.bp-enterprise #pp-save[aria-pressed=true] svg{fill:#f6c20c;stroke:#f6c20c}.bp-enterprise .bp-tool:active,.bp-enterprise .bp-mini-gold:active{transform:translateY(1px)}}
+@media(max-width:420px){.bp-enterprise .bp-cost-form{grid-template-columns:minmax(0,1fr)}.bp-enterprise .bp-tool{min-height:40px}.bp-enterprise .bp-profile-tools{gap:4px}}
+@media print{body:has(.bp-enterprise) :is(header,footer,.bp-profile-tools,.bp-tabs,.bp-hero-actions,.bp-detail-action,.bp-research-form,.bp-crumb){display:none!important}body:has(.bp-enterprise) main{margin:0!important;padding:0!important;max-width:none!important}body:has(.bp-enterprise) .bp-enterprise{width:100%!important;max-width:none!important;padding:0!important;background:#fff!important}.bp-enterprise .bp-hero{display:block!important;background:#fff!important;color:#101e35!important;border:1px solid #ccc!important}.bp-enterprise .bp-hero :is(h1,p,small,strong,b,span){color:#101e35!important}.bp-enterprise .bp-hero>svg{display:none!important}.bp-enterprise .bp-intel-stats{display:grid!important}.bp-enterprise .bp-overview-top.bp-intel-grid{display:block!important}.bp-enterprise .bp-panel{break-inside:avoid;margin:0 0 8px;box-shadow:none!important}.bp-enterprise .bp-intel-wide{display:block!important}}
