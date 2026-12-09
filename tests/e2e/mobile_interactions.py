@@ -112,7 +112,7 @@ def financial(page,width):
     expect(page.get_by_role("table").locator("tbody tr").first).to_be_visible()
     check_table_scroll(page.get_by_role("region",name="Economic calendar results"))
     for row in page.get_by_role("table").locator("tbody tr").all():
-        expect(row.locator("td").nth(1)).to_have_text("USD")
+        expect(row.locator("td").nth(1)).to_have_text(re.compile(r"^(?:🇺🇸\s+)?USD$"))
         expect(row.locator("td").nth(2)).to_have_text("High")
     bounded(page,width)
     goto(page,"/currency-strength")
