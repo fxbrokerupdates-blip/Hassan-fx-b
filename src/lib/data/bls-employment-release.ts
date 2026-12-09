@@ -27,5 +27,8 @@ export function parseEmploymentRelease(html:string,releaseDate:string,reference:
  const previous=revision?Number(revision[1].replaceAll(",","")):null,revisedPrevious=revision?Number(revision[2].replaceAll(",","")):null;
  if(revision&&(!Number.isSafeInteger(previous)||!Number.isSafeInteger(revisedPrevious)))throw Error("Invalid revision");
  const source="https://www.bls.gov/news.release/archives/empsit_"+releaseDate.slice(5,7)+releaseDate.slice(8,10)+releaseDate.slice(0,4)+".htm";
- return {reference,releaseDate,actual,previous,revisedPrevious,source};
+ // Extract the explicitly reported headline unemployment rate only.
+ const unemploymentMatch= text.match(/\bunemployment rate (?:changed little|was unchanged|was little changed|was|edged up|edged down|rose|fell|increased|decreased)(?: in [A-Za-z]+)?(?: at| to)? (\d{1,2}\.\d) percent/i);
+ const unemployment=unemploymentMatch?Number(unemploymentMatch[1]):null;
+ return {reference,releaseDate,actual,previous,revisedPrevious,source,unemployment:unemployment!==null&&unemployment<=100?unemployment:null};
 }
