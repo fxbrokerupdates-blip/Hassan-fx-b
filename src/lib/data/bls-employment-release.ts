@@ -4,10 +4,10 @@ export const BLS_EMPLOYMENT_SUMMARY="https://www.bls.gov/news.release/empsit.nr0
 const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const numeric="[+-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)";
 export function parseEmploymentRelease(html:string,releaseDate:string,reference:string){
- if(html.length>2_000_000||!/^\\d{4}-\\d{2}-\\d{2}$/.test(releaseDate)||!/^\\d{4}-(0[1-9]|1[0-2])$/.test(reference))throw Error("Invalid release identity");
- const pre=html.match(/<pre\\b[^>]*>([\\s\\S]*?)<\\/pre>/i)?.[1];
+ if(html.length>2_000_000||!/^\d{4}-\d{2}-\d{2}$/.test(releaseDate)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(reference))throw Error("Invalid release identity");
+ const pre=html.match(/<pre\b[^>]*>([\s\S]*?)<\/pre>/i)?.[1];
  if(!pre)throw Error("BLS release text not found");
- const text=pre.replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&minus;|&#8722;/gi,"-").replace(/&ndash;|&mdash;|&#8211;|&#8212;/gi,"-").replace(/[−–—]/g,"-").replace(/\\s+/g," ").trim();
+ const text=pre.replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&minus;|&#8722;/gi,"-").replace(/&ndash;|&mdash;|&#8211;|&#8212;/gi,"-").replace(/[−–—]/g,"-").replace(/\s+/g," ").trim();
  const [year,month]=reference.split("-"),label=months[Number(month)-1],d=new Date(releaseDate+"T00:00:00Z");
  if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==releaseDate)throw Error("Invalid release date");
  const dateLabel=months[d.getUTCMonth()]+" "+d.getUTCDate()+", "+d.getUTCFullYear();
