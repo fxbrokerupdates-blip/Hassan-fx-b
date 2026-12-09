@@ -30,7 +30,7 @@ for key,table,check in [
   assert row and row["ok"] and not row.get("skipped"),result
   assert count>0 and coverage>0
   if key=="bls_series_refresh": assert coverage==5
-  if key=="international_series_refresh": assert coverage==2
+  if key=="international_series_refresh": assert coverage==3
   if key=="economic_secondary_refresh":
    with urllib.request.urlopen("http://localhost:3100/economic-calendar?range=all",timeout=30) as response: html=response.read().decode()
    assert "Cached schedule" in html
