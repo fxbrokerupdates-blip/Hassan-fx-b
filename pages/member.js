@@ -11,7 +11,7 @@ const message=(text,bad=false)=>{const el=root.querySelector('[data-message]');i
 const field=(name,label,opts='')=>'<label>'+label+'<input name="'+name+'" '+opts+' required></label>';
 const textarea=(name,label,opts='')=>'<label>'+label+'<textarea name="'+name+'" '+opts+' required></textarea></label>';
 const select=(name,label,values)=>'<label>'+label+'<select name="'+name+'">'+values.map(v=>'<option value="'+safe(v[0])+'">'+safe(v[1])+'</option>').join('')+'</select></label>';
-const box=(title,sub,body)=>'<section class="wrap member-shell"><div class="member-auth"><div class="member-eyebrow">FX BROKER UPDATES · FREE DEMO</div><h1>'+title+'</h1><p class="member-sub">'+sub+'</p>'+body+'<div data-message role="status" aria-live="polite"></div></div></section>';
+const box=(title,sub,body)=>'<section class="wrap member-shell bd-enterprise fx-auth-enterprise"><div class="member-auth"><div class="member-eyebrow">FX BROKER UPDATES · FREE DEMO</div><h1>'+title+'</h1><p class="member-sub">'+sub+'</p>'+body+'<div data-message role="status" aria-live="polite"></div></div></section>';
 function nav(session){if(!loginLink||!signupLink)return;loginLink.textContent=session?'Dashboard':'Login';loginLink.href=session?'#/dashboard':'#/login';signupLink.textContent=session?'Log Out':'Sign Up';signupLink.href=session?'#/logout':'#/signup';}
 let recovering=false,returnTo='/dashboard';
 const callbackHash=location.hash;
@@ -21,7 +21,7 @@ const initial=client?client.auth.getSession().then(({data})=>{nav(data.session);
 if(client)client.auth.onAuthStateChange((event,session)=>{nav(session);if(event==='PASSWORD_RECOVERY'){recovering=true;setTimeout(()=>go('/reset-password'),0);}if(event==='SIGNED_OUT'){wsContext=null;if(isWorkspaceRoute(location.hash.slice(1).split('?')[0]))setTimeout(()=>{if(isWorkspaceRoute(location.hash.slice(1).split('?')[0]))go('/login');},0);}});
 const authError=()=>box('Account service unavailable','The login service could not load.','<a href="#/" class="btn outline">Back to home</a>');
 function authForm(path){
- routeMode('public');
+ routeMode('public');newsSharedShell(run);
  if(!client){root.innerHTML=authError();return;}
  const signup=path==='/signup',forgot=path==='/forgot-password',reset=path==='/reset-password';
  const title=signup?'Create your free account':forgot?'Reset your password':reset?'Set a new password':'Welcome back';

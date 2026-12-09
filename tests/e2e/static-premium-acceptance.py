@@ -350,10 +350,24 @@ with sync_playwright() as p:
                 check(f"{w} {name} render",False,str(e))
                 try: page.screenshot(path=str(OUT/f"{w}-{name}-failure.png"),full_page=True)
                 except Exception: pass
+        migrated=["/market-intelligence","/market-briefing","/currency-strength","/currency-correlation","/market-volatility","/cot-reports","/market-sentiment","/central-banks","/economic-data","/forex-heatmap","/why-market-moving","/smart-market-radar","/before-you-trade","/trading-tools","/trading-sessions","/partnerships","/ib-directory","/partnership-compare","/academy","/glossary","/community","/free-tools","/free-tools/banner-prompts","/free-tools/video-scripts","/about","/privacy","/terms","/disclaimer","/advertise","/contact","/newsletter","/markets/eurusd","/markets/gbpusd","/markets/usdjpy","/markets/audusd","/markets/usdcad","/markets/usdchf","/markets/nzdusd","/markets/gbpjpy","/markets/xauusd","/markets/xagusd","/markets/wti","/markets/brent","/markets/natgas","/markets/btcusd","/markets/ethusd","/markets/solusd","/markets/bnbusd","/markets/dxy","/markets/sp500","/markets/nasdaq","/markets/aapl","/markets/nvda","/markets/us30","/markets/dax","/trading-tools/pip","/trading-tools/position-size","/trading-tools/margin","/trading-tools/profit","/trading-tools/risk-reward","/trading-tools/compounding","/trading-tools/ib-commission","/trading-tools/cashback","/trading-tools/swap","/trading-tools/spread","/trading-tools/drawdown","/trading-tools/fibonacci","/trading-tools/pivot","/trading-tools/currency-converter","/trading-tools/leverage","/trading-tools/trading-cost","/trading-tools/break-even","/trading-tools/recovery","/trading-tools/partial-close","/trading-tools/portfolio-risk","/trading-tools/position-management"] if w==1440 else ["/market-intelligence","/currency-correlation","/central-banks","/markets/xauusd","/trading-tools","/trading-tools/position-size","/partnerships","/academy","/free-tools","/privacy"]
+        for path in migrated:
+            try:
+                page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
+                page.locator(".fx-enterprise-page .fx-page-banner h1").wait_for(state="visible",timeout=20000)
+                check(f"{w} {path} shared shell",page.locator(".hp-nav-toggle").count()==5 and page.locator(".hp-footer").count()==1)
+                check(f"{w} {path} migrated page",page.locator(".fx-enterprise-page").count()==1 and page.locator(".fx-page-banner h1").inner_text() not in ["Page not found","Unable to open page","Account service unavailable"])
+                check(f"{w} {path} containment",page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"))
+                if path=="/trading-tools/position-size":
+                    check(f"{w} calculator result preserved",page.locator("#calc-output .calc-value").count()>0)
+                if path=="/market-intelligence":
+                    check(f"{w} observation selector preserved",page.locator("#fx-intel-window").count()==1)
+            except Exception as e:
+                check(f"{w} {path} migration render",False,str(e))
         check(f"{w} no page exceptions",not errors,errors)
         ctx.close()
     browser.close()
 report={"fixture_only":True,"widths":WIDTHS,"captures":len(list(OUT.glob("*.png"))),"checks":results,"failures":[r for r in results if not r["passed"]]}
 (OUT/"report.json").write_text(json.dumps(report,indent=2))
 print(json.dumps({"captures":report["captures"],"checks":len(results),"failures":report["failures"]}))
-if report["failures"] or report["captures"]!=40: sys.exit(1)
+if report["failures"] or report["captures"]!=len(WIDTHS)*9: sys.exit(1)
