@@ -29,7 +29,7 @@ jobs:
           python3 -m py_compile tests/e2e/live_economic_storage.py
           bash tests/e2e/local-stack/start.sh
           source .stack/app.env
-          for file in supabase/economic-secondary-cache-candidate.sql supabase/bls-series-history-candidate.sql supabase/international-series-history-candidate.sql; do
+          for file in supabase/economic-secondary-cache-candidate.sql supabase/bls-series-history-candidate.sql supabase/international-series-history-candidate.sql supabase/economic-calendar-realtime-candidate.sql; do
             psql -X -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f "$file"
           done
           psql -X -h localhost -p 55433 -U postgres -d app -c "notify pgrst, 'reload schema';"
