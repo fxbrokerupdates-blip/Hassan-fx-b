@@ -1,8 +1,8 @@
 /* Enterprise design tokens and first three reference page primitives.
    Existing CMS theme overrides and approved page-specific geometry retained. */
 :root{
- --fx-brand-navy:#101e35;--fx-brand-deep:#0b1526;--fx-brand-gold:#c6a15b;
- --fx-gold-text:#805917;--fx-gold-fill:#f1dca6;--fx-page:#f5f7fa;
+ --fx-brand-navy:#101e35;--fx-brand-deep:#0b1526;--fx-brand-gold:#f6c20c;--fx-gold-hover:#e8ad00;--fx-gold-soft:#fff6d7;--fx-gold-border:#bd8900;
+ --fx-gold-text:#805700;--fx-gold-fill:var(--fx-brand-gold);--fx-page:#f5f7fa;
  --fx-surface:#fff;--fx-surface-subtle:#f1f4f8;--fx-text:#101828;--fx-muted:#526175;
  --fx-border:#dce3eb;--fx-positive:#16733b;--fx-negative:#b42318;
  --fx-focus:#936716;--fx-focus-dark:#f0c970;
@@ -365,3 +365,66 @@ body.reference-landing:has(.hp-enterprise)>header #nav .hp-nav-popup>a:hover{bac
 @media(max-width:1190px){.hp-enterprise .v2-dott{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:767px){.hp-financial-art{width:min(48%,190px);right:0;opacity:.16}.hp-enterprise .v2-dott{grid-template-columns:58px minmax(0,1fr);gap:8px;padding:11px}.hp-crown-art{width:58px;height:50px}.hp-enterprise .hp-dott-features{grid-column:1/-1;justify-content:flex-start}.hp-enterprise .v2-program{min-height:76px}.hp-enterprise .hp-market-trend .hp-real-spark{width:45%;max-width:70px}.hp-enterprise .hp-market-trend{gap:3px}.hp-enterprise .hp-dott-copy h2{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.hp-financial-art,.hp-crown-metal,.hp-program-art,.hp-skeleton-bars{animation:none!important;transition:none!important}}
+
+/* Logo-derived yellow, accessible tonal variants, compact premium homepage. */
+:root{--gold:var(--fx-brand-gold);--bright:var(--fx-brand-gold);--v2-gold:var(--fx-brand-gold)}
+body.reference-landing:has(.hp-enterprise)>header #member-signup-link,body.reference-public>header #member-signup-link{background:var(--fx-brand-gold)!important;color:var(--fx-brand-deep)!important;border:1px solid var(--fx-gold-border)!important;box-shadow:none}
+body.reference-landing:has(.hp-enterprise)>header #member-signup-link:hover,body.reference-public>header #member-signup-link:hover{background:var(--fx-gold-hover)!important}
+body.reference-landing:has(.hp-enterprise)>header #nav a[aria-current=page],body.reference-public>header #nav a[aria-current=page]{color:var(--fx-brand-gold)!important;background:transparent!important;border-bottom-color:var(--fx-brand-gold)!important;box-shadow:none!important}
+body.reference-landing:has(.hp-enterprise)>header .header .logo{object-fit:contain;max-height:40px;object-position:left center}
+body.reference-landing:has(.hp-enterprise)>header .header-search{border-color:#dce3eb;box-shadow:none}
+body.reference-landing:has(.hp-enterprise)>header .hp-watchlist{color:var(--fx-brand-gold)}
+body.reference-landing:has(.hp-enterprise) .fx-master-ticker .hp-ticker-button{color:var(--fx-brand-gold);background:#223249;border-color:#465771}
+.hp-enterprise .hp-enterprise-hero .hp-eyebrow,.hp-enterprise .hp-enterprise-hero h1 span,.hp-enterprise .hp-hero-stats strong,.hp-enterprise .hp-market-all,.hp-enterprise .hp-market-meta>a{color:var(--fx-brand-gold)!important}
+.hp-enterprise .v2-actions .gold,.hp-enterprise .hp-dott-features .btn:not(.inactive){background:var(--fx-brand-gold)!important;color:#101e35!important;border-color:var(--fx-gold-border)!important;box-shadow:none}
+.hp-enterprise .v2-actions .gold:hover,.hp-enterprise .hp-dott-features .btn:not(.inactive):hover{background:var(--fx-gold-hover)!important}
+.hp-enterprise .v2-actions .outline{border-color:#74869c}
+.hp-enterprise .hp-market-tabs{gap:6px}
+.hp-enterprise .hp-market-tabs button{padding:5px 9px;border-radius:5px}
+.hp-enterprise .hp-market-tabs button[aria-pressed=true]{color:var(--fx-brand-gold);background:#263b52;border-color:#806d31}
+.hp-enterprise .hp-market-mini{padding-block:9px}
+.hp-enterprise .hp-market-trend .hp-real-spark{max-width:90px;height:33px}
+.hp-enterprise .hp-financial-art{opacity:.23;mask-image:linear-gradient(90deg,transparent 8%,#000 55%,#000 90%,transparent)}
+.hp-enterprise .v2-quick .v2-quick-dott{border-color:var(--fx-brand-gold);color:#fff}
+.hp-enterprise .v2-quick .v2-quick-dott svg{color:var(--fx-brand-gold)}
+.hp-enterprise .hp-panel .v2-panel-head{align-items:center;min-height:31px}
+.hp-enterprise .hp-panel .v2-panel-head h2{display:flex;align-items:center;gap:7px;min-width:0}
+.hp-enterprise .hp-panel .v2-panel-head h2 svg,.hp-enterprise .hp-resource>svg,.hp-enterprise .hp-update-shortcut svg{color:var(--fx-gold-text)}
+.hp-enterprise .hp-panel .v2-panel-head>a{white-space:nowrap;color:#46566b}
+.hp-enterprise .hp-panel-subtitle{color:#4d6076}
+.hp-enterprise .hp-broker-line{grid-template-columns:58px minmax(0,1fr) 12px;min-height:42px;gap:8px}
+.hp-enterprise .hp-broker-line .pb-logo{width:58px;min-width:58px;height:31px}
+.hp-enterprise .hp-broker-info small{color:#46566b}
+.hp-enterprise .hp-strength-tabs{display:inline-flex;align-self:flex-start;gap:2px;border:1px solid var(--fx-border);background:#f1f4f8;border-radius:6px;padding:2px;margin:4px 0 6px}
+.hp-enterprise .hp-strength-tabs button{background:transparent;border-radius:4px;min-height:25px;padding:4px 9px}
+.hp-enterprise .hp-strength-tabs button[aria-pressed=true]{background:var(--fx-brand-gold);color:#101e35;border-color:var(--fx-gold-border)}
+.hp-enterprise #hp-strength-values .v2-strength{grid-template-columns:54px minmax(0,1fr) 45px}
+.hp-enterprise .v2-strength b{display:flex;align-items:center;gap:5px}
+.hp-strength-flag{font-size:13px;line-height:1}
+.hp-enterprise .v2-strength>div{height:7px}
+.hp-enterprise .hp-calendar-empty{display:flex;flex:1;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px 12px 18px;gap:7px;min-height:170px;color:var(--fx-muted)}
+.hp-calendar-empty-art{width:78px;height:70px;color:var(--fx-gold-text)}
+.hp-calendar-empty-art svg{width:100%;height:100%;display:block}
+.hp-calendar-empty strong{font-size:14px;font-weight:650;color:var(--fx-text)}
+.hp-calendar-empty p{font-size:12px;line-height:1.5;max-width:270px;margin:0}
+.hp-calendar-empty small{font-size:11px;color:#526175;margin-top:3px}
+.hp-enterprise .hp-calendar:has(.hp-calendar-empty)>.hp-panel-action{background:var(--fx-brand-gold);color:#101e35;border-color:var(--fx-gold-border)}
+.hp-enterprise .hp-news-item{padding:8px 0;gap:10px;min-height:57px}
+.hp-enterprise .hp-news-graphic{color:var(--fx-brand-gold);border-color:#354c65}
+.hp-enterprise .hp-news-item small{color:#46566b;line-height:1.4}
+.hp-enterprise .hp-news-tag{color:#805700;background:var(--fx-gold-soft);border:1px solid #eedba0}
+.hp-enterprise .v2-dott{border-color:var(--fx-gold-border);background:radial-gradient(ellipse at 3% 50%,#303944,#14263b 35%)}
+.hp-enterprise .hp-dott-copy h2 span{color:var(--fx-brand-gold)!important}
+.hp-enterprise .hp-dott-features{gap:7px 10px}
+.hp-enterprise .hp-dott-features .inactive{color:#c9d3df!important;background:#26384c!important;border-color:#4c5d72!important}
+.hp-enterprise .hp-program-art{border-color:#e0e6ee;background:#f4f7fa}
+.hp-enterprise .v2-program h2{font-weight:700}
+.hp-enterprise .hp-resource small{color:#46566b}
+.hp-enterprise .hp-unavailable .hp-link-status{color:#526175;font-size:10px}
+body.reference-landing .hp-enterprise .hp-newsbar{background:var(--fx-gold-soft);border-color:var(--fx-gold-border);color:#101e35;min-height:36px;font-weight:650}
+body.reference-landing .hp-enterprise .hp-newsbar:hover{background:#ffedaf}
+body.reference-landing:has(.hp-enterprise) .hp-foot-grid h3,body.reference-landing:has(.hp-enterprise) .hp-newsletter-link{color:var(--fx-brand-gold)}
+.bd-directory:not(.bp-reference) .bd-table .bd-actions .bd-gold,.bd-directory:not(.bp-reference) .bd-filter-actions .bd-gold,.bp-reference .bp-gold{background:var(--fx-brand-gold);border-color:var(--fx-gold-border);color:#101e35!important;box-shadow:none}
+.bd-directory:not(.bp-reference) .bd-view button[aria-pressed=true],.bd-directory:not(.bp-reference) .bd-pagination button[aria-current=page]{background:var(--fx-brand-gold);color:#101e35;border-color:var(--fx-gold-border)}
+@media(max-width:767px){.hp-enterprise .hp-strength-tabs button{min-height:36px}.hp-enterprise .hp-calendar-empty{min-height:160px}.hp-enterprise .hp-broker-line{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.hp-enterprise .hp-financial-art{animation:none!important}}

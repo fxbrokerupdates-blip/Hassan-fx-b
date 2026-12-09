@@ -41,6 +41,11 @@ with sync_playwright() as p:
                 check(f"{w} {name} containment",dims["scroll"]<=dims["viewport"]+1,dims)
                 check(f"{w} {name} route",page.locator("text=Unable to open page").count()==0)
                 if name=="home":
+                    check(f"{w} brand yellow token",page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--fx-brand-gold').trim()")=="#f6c20c")
+                    check(f"{w} brand signup background",page.locator("#member-signup-link").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(246, 194, 12)")
+                    if page.locator(".hp-calendar-empty").count():
+                        check(f"{w} honest calendar empty state",page.locator(".hp-calendar-empty strong").inner_text()=="Upcoming events unavailable")
+                        check(f"{w} calendar destination",page.locator(".hp-calendar .hp-panel-action").get_attribute("href")=="#/economic-calendar")
                     check(f"{w} decorative financial artwork",page.locator('.hp-financial-art[aria-hidden="true"] svg').count()==1)
                     check(f"{w} program artwork",page.locator('.hp-program-art[aria-hidden="true"] svg').count()==2)
                     check(f"{w} actual FX sparklines",page.locator('.hp-real-spark polyline').count()==5)
