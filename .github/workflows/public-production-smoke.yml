@@ -1,0 +1,67 @@
+name: Read-only public production smoke
+on:
+  push:
+    branches: [phase-1-desktop-completion]
+    paths: ['.github/workflows/public-production-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify actual public website, canonical URLs and SEO endpoints
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, urllib.parse, ssl, json, re, xml.etree.ElementTree as ET
+          from concurrent.futures import ThreadPoolExecutor
+          hosts={"forexbrokerupdates.com","www.forexbrokerupdates.com"}
+          canonical="www.forexbrokerupdates.com"
+          class SameSiteRedirect(urllib.request.HTTPRedirectHandler):
+              max_redirections=4
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  u=urllib.parse.urlsplit(newurl)
+                  if u.scheme!="https" or u.hostname not in hosts or u.username or u.password or u.port not in (None,443):
+                      raise ValueError("redirect outside authorised HTTPS site")
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          def check(task):
+              name,url,kind=task
+              result={"route":name,"requested":url,"pass":False}
+              try:
+                  opener=urllib.request.build_opener(SameSiteRedirect(),urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+                  req=urllib.request.Request(url,headers={"User-Agent":"FXBrokerUpdates-public-release-smoke/1.0","Accept-Encoding":"identity"})
+                  with opener.open(req,timeout=18) as r:
+                      final=urllib.parse.urlsplit(r.url)
+                      body=r.read(2_000_001)
+                      if len(body)>2_000_000: raise ValueError("body exceeds read budget")
+                      result.update(status=r.status,final_url=r.url,bytes=len(body),content_type=r.headers.get_content_type())
+                      if final.scheme!="https" or final.hostname not in hosts or final.path.rstrip("/")!=urllib.parse.urlsplit(url).path.rstrip("/"): raise ValueError("unexpected final route")
+                      if r.status!=200: raise ValueError("non-200")
+                      if kind=="html":
+                          text=body.decode("utf-8",errors="replace")
+                          result["next_app"]=bool(re.search(r"/_next/(?:static|image)/?",text))
+                          if r.headers.get_content_type()!="text/html" or not result["next_app"]: raise ValueError("not identifiable Next.js app HTML")
+                          if re.search(r"<title>[^<]*(?:404|not found|error 404)",text,re.I): raise ValueError("error page title")
+                      elif kind=="robots":
+                          text=body.decode("utf-8",errors="replace")
+                          if not re.search(r"(?im)^user-agent\s*:",text) or not re.search(r"(?im)^sitemap\s*:\s*https://(?:www\.)?forexbrokerupdates\.com/",text): raise ValueError("robots or canonical sitemap missing")
+                      elif kind=="sitemap":
+                          root=ET.fromstring(body)
+                          if root.tag.rsplit("}",1)[-1] not in ("urlset","sitemapindex"): raise ValueError("invalid sitemap root")
+                          locs=[(e.text or "").strip() for e in root.iter() if e.tag.rsplit("}",1)[-1]=="loc"]
+                          result["entries"]=len(locs)
+                          if not locs or any(urllib.parse.urlsplit(x).scheme!="https" or urllib.parse.urlsplit(x).hostname not in hosts for x in locs): raise ValueError("empty or noncanonical sitemap entries")
+                      if name=="apex" and final.hostname!=canonical: raise ValueError("apex did not redirect to configured www host")
+                      result["pass"]=True
+              except urllib.error.HTTPError as e:
+                  result.update(status=e.code,reason="HTTP error")
+              except Exception as e:
+                  result["reason"]=str(e)[:180]
+              return result
+          base="https://"+canonical
+          tasks=[("apex","https://forexbrokerupdates.com/","html"),("home",base+"/","html"),("brokers",base+"/brokers","html"),("market quotes",base+"/market-quotes","html"),("calendar",base+"/economic-calendar","html"),("calculators",base+"/trading-calculators","html"),("robots",base+"/robots.txt","robots"),("sitemap",base+"/sitemap.xml","sitemap")]
+          with ThreadPoolExecutor(max_workers=3) as pool: results=list(pool.map(check,tasks))
+          print(json.dumps({"mode":"read-only public HTTP; no authenticated or browser acceptance","passed":sum(x["pass"] for x in results),"total":len(results),"results":results},indent=2))
+          if not all(x["pass"] for x in results): raise SystemExit(1)
+          PY
