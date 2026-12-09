@@ -75,3 +75,6 @@ Owner requested premium live redesign. Shared branded navigation, compact hero w
 
 ## Regulation simple 19 — 2026-12-09
 Owner requested easier regulation page. Prioritize broker lookup and a compact regulator list with explicit Check licence and Warnings buttons. Remove redundant local navigation and permanent sidebar; retain all eleven resources, text/region/type filters, checklist, red flags and disclosures. Region and educational guides are optional expandable controls. Correct dark-on-dark panel headings. No new data or regulatory claims. Browser and hosted visual acceptance pending.
+
+## Profile enterprise 20 — 2026-12-09
+Owner requested premium shared broker profile. Replaced unrelated news banner with compact brand identity and shared financial art, reused main navigation/ECB reference ticker/footer, refined ten accessible icon tabs, expanded existing TradingView reference chart to 300px desktop/250px mobile (attribution unchanged), reorganized overview panels with content-height layout, improved licence/source presentation, compact ratings and related broker controls. Existing official-site link validation, data, saved favourites, comparison, reviews, promotions, news and all tabs remain intact. No new logos or broker claims. Updated isolated fixture checks; browser and live rendered acceptance pending.
