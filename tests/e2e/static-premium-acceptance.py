@@ -191,6 +191,9 @@ with sync_playwright() as p:
                     check(f"{w} news light theme",page.locator(".nd-enterprise .nd-latest").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)")
                     check(f"{w} no fabricated breaking news",not page.locator("#nd-breaking").is_visible())
                     check(f"{w} country filter available",page.locator("#nd-country").count()==1)
+                    check(f"{w} country in search toolbar",page.locator("#filters #nd-country").count()==1)
+                    check(f"{w} honest freshness status",not page.locator("#nd-freshness").is_visible())
+                    check(f"{w} market contrast",page.locator(".nd-market-panel").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)")
                     if w==1440:
                         boot=[]
                         def inspect_boot(route):
