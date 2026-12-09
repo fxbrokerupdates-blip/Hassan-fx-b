@@ -8,11 +8,13 @@ import {dispatchBrokerNewsAlerts} from "@/lib/jobs/broker-news-alerts";
 import {dispatchWebPush} from "@/lib/jobs/web-push";
 import {dispatchNotificationEmail} from "@/lib/jobs/notification-email";
 import {refreshBlsCalendar,refreshOfficialCalendar} from "@/lib/jobs/economic-calendar-refresh";
+import {refreshSecondaryCalendar} from "@/lib/jobs/showmytrades-calendar";
 import {dispatchIbForward} from "@/lib/jobs/ib-forwarding";
 
 type Handler = (trigger: "schedule" | "manual") => Promise<Record<string, unknown>>;
 
 const handlers: Record<string, Handler> = {
+  async economic_secondary_refresh(){const db=createSupabaseAdmin();if(!db)throw Error("Service role not configured");return refreshSecondaryCalendar(db);},
   async economic_calendar_refresh(){return refreshBlsCalendar(createSupabaseAdmin()!);},
   async economic_calendar_bea_refresh(){return refreshOfficialCalendar(createSupabaseAdmin()!,"BEA");},
   async news_refresh(trigger) {
