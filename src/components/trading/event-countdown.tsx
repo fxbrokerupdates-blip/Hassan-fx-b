@@ -1,14 +1,19 @@
 "use client";
 import {useSyncExternalStore} from "react";
+import {calendarNow,synchronizeCalendarClock} from "@/lib/data/calendar-clock";
 // One shared clock for all rows; no per-event polling or network requests.
 let current:number|null=null;
 let timer:ReturnType<typeof setInterval>|undefined;
+let syncTimer:ReturnType<typeof setInterval>|undefined;
+let syncing:AbortController|undefined;
+function sync(){if(document.visibilityState!=="visible"||syncing)return;const c=new AbortController();syncing=c;const timeout=setTimeout(()=>c.abort(),3500);void synchronizeCalendarClock(c.signal).then(()=>tick()).catch(()=>undefined).finally(()=>{clearTimeout(timeout);if(syncing===c)syncing=undefined;});}
+function resume(){tick();sync();}
 const listeners=new Set<()=>void>();
-function tick(){current=Date.now();for(const listener of listeners)listener();}
+function tick(){current=calendarNow();for(const listener of listeners)listener();}
 function subscribe(listener:()=>void){
  listeners.add(listener);
- if(timer===undefined){current=Date.now();timer=setInterval(tick,1000);}
- return ()=>{listeners.delete(listener);if(!listeners.size&&timer!==undefined){clearInterval(timer);timer=undefined;current=null;}};
+ if(timer===undefined){current=calendarNow();timer=setInterval(tick,1000);syncTimer=setInterval(sync,300000);document.addEventListener("visibilitychange",resume);sync();}
+ return ()=>{listeners.delete(listener);if(!listeners.size&&timer!==undefined){clearInterval(timer);clearInterval(syncTimer);timer=undefined;syncTimer=undefined;syncing?.abort();syncing=undefined;document.removeEventListener("visibilitychange",resume);current=null;}};
 }
 const snapshot=()=>current;
 const serverSnapshot=()=>null;
