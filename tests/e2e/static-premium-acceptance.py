@@ -218,6 +218,10 @@ with sync_playwright() as p:
                     check(f"{w} profile chart intentionally absent",page.locator("#bp-market-chart,[data-bp-interval],iframe[src*='tradingview']").count()==0)
                     check(f"{w} four quick facts",page.locator(".bp-intel-stats>div").count()==4)
                     check(f"{w} broker intelligence sections",page.locator(".bp-intel-grid .bp-panel").count()==16)
+                    check(f"{w} independent profile columns",page.locator(".bp-profile-columns>.bp-column").count()==3)
+                    check(f"{w} compact missing field disclosure",page.locator(".bp-missing-details").count()>=1)
+                    if w>=1200:
+                        check(f"{w} horizontal profile actions",page.locator(".bp-hero-actions").evaluate("(e)=>getComputedStyle(e).display")== "flex")
                     page.locator(".bp-intel-more").filter(has=page.locator("summary",has_text="Trading cost calculator")).locator("summary").click()
                     cost=page.locator("[data-bp-cost]")
                     for k,v in [("lots","2"),("spread","0.8"),("pip","10"),("commission","7")]: cost.locator("[name="+k+"]").fill(v)
