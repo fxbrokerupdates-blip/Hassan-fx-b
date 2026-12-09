@@ -211,6 +211,17 @@ with sync_playwright() as p:
                     check(f"{w} broker research",page.locator(".rs-broker-row").count()==1)
                     check(f"{w} source disclaimer",page.locator(".rs-broker-row").get_by_text("Record only · authorization not confirmed").count()==1)
                 if name=="profile":
+                    if w==1440:
+                        pending=[]
+                        def inspect_pending(route):
+                            pending.append(page.evaluate("({shell:!!document.querySelector('.bp-loading-shell'),footer:document.getElementById('footer').getBoundingClientRect().top,viewport:innerHeight})"))
+                            intercept(route)
+                        page.route("**/rest/v1/brokers?*",inspect_pending)
+                        page.reload(wait_until="domcontentloaded")
+                        page.locator(".bp-reference .bp-hero").wait_for(timeout=25000)
+                        page.unroute("**/rest/v1/brokers?*",inspect_pending)
+                        check(f"{w} refresh loading shell reserves viewport",any(x["shell"] and x["footer"]>=x["viewport"] for x in pending),pending)
+                        check(f"{w} refresh skeleton removed after load",page.locator(".bp-loading-shell").count()==0)
                     check(f"{w} profile shared navigation",page.locator(".hp-nav-toggle").count()==5)
                     check(f"{w} profile premium shell",page.locator(".bp-enterprise").count()==1)
                     check(f"{w} profile no news artwork", "news-screen" not in page.locator(".bp-hero").evaluate("(e)=>getComputedStyle(e).backgroundImage"))
