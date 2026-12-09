@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import {calendarNow} from "@/lib/data/calendar-clock";
 export function CalendarSoundAlert({utc}:{utc:string|null}){
  const [enabled,setEnabled]=useState(false);
  const [message,setMessage]=useState("");
@@ -21,7 +22,7 @@ export function CalendarSoundAlert({utc}:{utc:string|null}){
  useEffect(()=>{
   if(!enabled||!utc||!Number.isFinite(target))return;
   const check=()=>{
-   const remaining=target-Date.now();
+   const remaining=target-calendarNow();
    const context=audio.current;
    if(remaining<=0||remaining>10000||document.visibilityState!=="visible"||alerted.current.has(utc)||!context||context.state!=="running")return;
    alerted.current.add(utc);
