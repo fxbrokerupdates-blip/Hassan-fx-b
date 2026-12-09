@@ -1622,3 +1622,28 @@ body.reference-public .mv-enterprise .mv-instrument-picker{position:relative;dis
 @media(max-width:900px){body.reference-public:has(.bd-enterprise) .hp-foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}body.reference-public:has(.bd-enterprise) .hp-foot-newsletter{grid-column:1/-1}}
 @media(max-width:767px){body.reference-public:has(.bd-enterprise) .hp-foot-grid{grid-template-columns:minmax(0,1fr);gap:16px}body.reference-public:has(.bd-enterprise) .hp-foot-links{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-research-split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){body.reference-public .mv-enterprise .mv-instrument-picker{flex:1 1 100%}.mv-picker-popup{width:100%}.mv-enterprise .mv-chart-tools button{min-height:36px}.mv-enterprise .mv-news-row{grid-template-columns:50px minmax(0,1fr) auto}}
+
+/* Final market overview finishing: one shared ticker, compact controls and clear impact hierarchy. */
+body.reference-public .mv-enterprise .mv-content{gap:8px}
+body.reference-public .mv-enterprise .mv-hero{min-height:76px;padding:8px 13px;margin-bottom:7px}
+body.reference-public .mv-enterprise .mv-hero-art{width:36%;height:100%;top:0;object-fit:cover;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 38%,#000 78%,transparent);opacity:.75}
+body.reference-public .mv-enterprise .mv-nav{padding:5px;gap:5px}
+body.reference-public .mv-enterprise .mv-nav>button,body.reference-public .mv-enterprise .mv-nav>a{min-height:32px;padding:4px 8px}
+body.reference-public .mv-enterprise .mv-chart-top{padding:0 0 7px;gap:9px}
+.mv-enterprise .mv-chart-caption{font-size:10px;color:#526175;white-space:nowrap}
+body.reference-public .mv-enterprise .mv-chart-tools{display:flex;gap:5px;background:transparent;border:0;box-shadow:none;padding:0}
+body.reference-public .mv-enterprise .mv-chart-tools button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:35px;border:1px solid #cbd8e8;border-radius:5px;background:#f5f8fb;color:#101e35;font-weight:650;padding:6px 10px}
+body.reference-public .mv-enterprise #mv-favourite[aria-pressed=true]{background:#fff1bf;border-color:#d3a92c}
+body.reference-public .mv-enterprise #mv-fullscreen{background:#101e35;color:#fff;border-color:#263b56}
+body.reference-public .mv-enterprise .mv-chart-tools button span:first-child{font-size:19px;line-height:1}
+body.reference-public .mv-enterprise .mv-watch{background:#101e35;border-color:#263b56}
+.mv-enterprise .mv-watch #mv-watch .fx-tv-wrap,.mv-enterprise .mv-watch #mv-watch .tradingview-widget-container__widget{background:transparent;border:0}
+.mv-enterprise .mv-watch-picks{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+body.reference-public .mv-enterprise .mv-watch-picks button{min-height:33px;flex:1 1 61px;padding:5px 6px;background:#20344e;border:1px solid #405675;color:#e6edf6;border-radius:5px;box-shadow:none;font-size:11px;font-weight:650}
+body.reference-public .mv-enterprise .mv-watch-picks button[aria-pressed=true]{background:#f6c20c;color:#101e35;border-color:#f6c20c;box-shadow:inset 0 -2px #b48b07}
+body.reference-public .mv-enterprise .nd-impact.high{display:inline-block;color:#9f2020;background:#fce6e5;border:1px solid #efc5c4;border-radius:4px;padding:2px 5px;font-weight:700}
+body.reference-public .mv-enterprise .nd-impact.medium{display:inline-block;color:#805700;background:#fff1bf;border-radius:4px;padding:2px 5px}
+body.reference-public .mv-enterprise .mv-chart-tools button:focus-visible,body.reference-public .mv-enterprise .mv-watch-picks button:focus-visible{outline:2px solid #b48700;outline-offset:2px}
+@media(max-width:1100px){.mv-enterprise .mv-chart-caption{display:none}}
+@media(max-width:650px){body.reference-public .mv-enterprise .mv-hero{min-height:72px}.mv-enterprise .mv-hero-art{width:58%!important;opacity:.2!important}body.reference-public .mv-enterprise .mv-nav>button,body.reference-public .mv-enterprise .mv-nav>a{min-height:40px}body.reference-public .mv-enterprise .mv-chart-tools button{min-height:40px}.mv-enterprise .mv-chart-controls{margin-left:0}}
+@media(hover:hover) and (pointer:fine){body.reference-public .mv-enterprise .mv-watch-picks button:hover{border-color:#f6c20c}body.reference-public .mv-enterprise #mv-fullscreen:hover{background:#294c78}}

@@ -1,0 +1,35 @@
+{
+  "source": "European Central Bank",
+  "checked_on": "2026-12-09",
+  "scope": "Seven currencies already tracked by fx_reference_rates",
+  "type": "Official daily reference rates, currency units per EUR; not live executable prices",
+  "observations": [
+    {
+      "period": "2026-12-07",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261207.pdf",
+      "rates": {
+        "USD": 1.0865,
+        "JPY": 174.31,
+        "GBP": 0.8367,
+        "CHF": 0.9259,
+        "AUD": 1.6482,
+        "CAD": 1.5447,
+        "NZD": 2.0119
+      }
+    },
+    {
+      "period": "2026-12-08",
+      "source_url": "https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf?69f0310a2ccb67ac8f9eb1fbbca67c0f=",
+      "rates": {
+        "USD": 1.0846,
+        "JPY": 174.25,
+        "GBP": 0.8349,
+        "CHF": 0.9278,
+        "AUD": 1.6488,
+        "CAD": 1.5469,
+        "NZD": 2.0072
+      }
+    }
+  ],
+  "import": "14 rows inserted into production existing table with ON CONFLICT DO NOTHING; no historical overwrites."
+}
