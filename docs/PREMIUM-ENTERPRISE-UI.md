@@ -66,3 +66,6 @@ Owner approved further density improvements. Reduced hero, card and table spacin
 
 ## Comparison ten 16 — 2026-12-09
 Owner approved up to ten brokers on the live static website. Shared maximum across directory and comparison, progressive reveal after four slots, incoming query deduplication and cap, native search/replace/remove, ten-column matrix, contained horizontal scrolling, frozen feature column, sticky wide-table header with logos, mobile sizing and expanded fixture assertions. Wide matrix uses a bounded scroll area so sticky headings work; small comparisons retain page scrolling. No broker data or API changes. Browser and live deployment acceptance pending.
+
+## Comparison final 17 — 2026-12-09
+Owner approved final compact adjustment. Added one searchable Add Broker control in selection toolbar, hid every empty card, preserved per-broker replace/remove, ten-broker cap, source-based comparison and native controls. Existing approved logo assets and honest name fallbacks retained; no new licensed assets or verified broker financial fields claimed. Browser fixtures updated for progressive add, cap, removal and zero empty slots. Final hosted and browser verification pending.
