@@ -14,6 +14,7 @@ except urllib.error.HTTPError as e:
 sql("update scheduled_jobs set enabled=false")
 request=urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["CRON_SECRET"]})
 failures=[]
+initial_version=int(sql("select version from economic_calendar_version where id=1"))
 for key,table,check in [
  ("bls_series_refresh","bls_series_latest","select count(distinct series) from bls_series_latest"),
  ("international_series_refresh","international_series_latest","select count(distinct series) from international_series_latest"),
@@ -41,3 +42,6 @@ for key,table,check in [
  finally:
   sql("update scheduled_jobs set enabled=false where key='"+key+"'")
 assert not failures,failures
+final_version=int(sql("select version from economic_calendar_version where id=1"))
+assert final_version>initial_version,(initial_version,final_version)
+print("REAL_COLLECTION_VERSION_SIGNAL",initial_version,final_version,flush=True)
