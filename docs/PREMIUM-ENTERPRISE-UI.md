@@ -60,3 +60,6 @@ Owner approved the compact Smart Filters direction subject to minor corrections.
 
 ## Broker comparison enterprise 14 — 2026-12-09
 Premium shared navigation and reference ticker, compact hero, four searchable native selection cards, unique selection, incoming selected query, remove/reset controls, categorized comparison with loaded regulatory records, source links, differences-only filter and honest unavailable fee states. Responsive table region, footer and reduced-motion support. Isolated eight-width comparison tests added. No new provider, data, database or DNS changes. Exact release acceptance and rendered inspection pending.
+
+## Comparison compact 15 — 2026-12-09
+Owner approved further density improvements. Reduced hero, card and table spacing; replaced always-visible search/select controls with a single compact expandable native picker containing search and select, selected identity row and remove control; added functional switch, explicit feature column width and mobile touch targets. Retained all source fields, disclosures, preselection, duplicate protection, difference filter and profile links. Added size and interaction assertions. Actual measured visual density and deployed acceptance pending.
