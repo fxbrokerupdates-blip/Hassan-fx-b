@@ -106,6 +106,15 @@ with sync_playwright() as p:
  # Actual member navigation; all nine currencies, values and timezone conversion.
  cal=base+"/economic-calendar"
  guest.goto(cal+"?range=all")
+ # Explicit opt-in only; no audio autoplay or implicit consent.
+ sound=guest.get_by_role("button",name="Sound alert: Off",exact=True)
+ if sound.count():
+  expect(sound).to_have_attribute("aria-pressed","false")
+  sound.click()
+  enabled=guest.get_by_role("button",name="Sound alert: On",exact=True)
+  expect(enabled).to_have_attribute("aria-pressed","true")
+  enabled.click()
+  expect(sound).to_have_attribute("aria-pressed","false")
  region=guest.get_by_role("region",name="Economic calendar results")
  expect(region.locator("tr[data-currency]")).not_to_have_count(0)
  for c in ["USD","EUR","GBP","AUD","CAD","JPY","CHF","NZD","CNY"]:
