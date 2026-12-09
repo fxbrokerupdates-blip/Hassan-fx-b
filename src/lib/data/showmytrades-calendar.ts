@@ -13,7 +13,7 @@ function object(value:unknown):Record<string,unknown>{
  return value as Record<string,unknown>;
 }
 function str(value:unknown,max:number,empty=false):string{
- if(typeof value!=="string"||value.length>max||(!empty&&!value.trim())||/[\u0000-\u001f\u007f]/.test(value))throw Error("Invalid calendar text");
+ if(typeof value!=="string"||value.length>max||(!empty&&!value.trim())||Array.from(value).some(c=>c.charCodeAt(0)<32||c.charCodeAt(0)===127))throw Error("Invalid calendar text");
  return value.trim();
 }
 function choice<T extends string>(value:unknown,allowed:readonly T[]):T{
