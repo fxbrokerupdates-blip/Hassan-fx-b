@@ -4,9 +4,11 @@ import {seriesUrl,type BlsSeries} from "@/lib/data/bls-public-series";
 import {BOC_RATE_URL,EUROSTAT_HICP_URL} from "@/lib/data/international-economic-series";
 import {ONS_CPI_URL} from "@/lib/data/ons-economic-series";
 import {RBA_TARGET_URL} from "@/lib/data/rba-economic-series";
+import {SNB_RATE_URL} from "@/lib/data/snb-economic-series";
 import type {EconomicEvent} from "@/lib/data/economic-events";
 const labels:Record<BlsSeries,string>={CPI:"Consumer price index",CORE_CPI:"Core consumer price index",PPI:"Final demand producer price index",PAYROLLS:"Nonfarm payroll employment (thousands)",UNEMPLOYMENT:"Unemployment rate (%)"};
 const international={
+ "SNB-LZ":{label:"SNB policy rate (%)",url:SNB_RATE_URL,publisher:"Swiss National Bank",daily:true},
  V39079:{label:"Bank of Canada overnight target (%)",url:BOC_RATE_URL,publisher:"Bank of Canada",daily:true},
  FIRMMCRTD:{label:"RBA cash rate target (%)",url:RBA_TARGET_URL,publisher:"Reserve Bank of Australia",daily:true},
  D7G7:{label:"UK CPI annual rate (%)",url:ONS_CPI_URL,publisher:"Office for National Statistics",daily:false},
@@ -14,6 +16,7 @@ const international={
 } as const;
 function internationalKey(event:EconomicEvent):keyof typeof international|null{
  const name=event.name.toLowerCase();
+ if(event.currency==="CHF"&&event.provider==="Swiss National Bank"&&name==="snb monetary policy assessment")return "SNB-LZ";
  if(event.currency==="CAD"&&event.provider==="Bank of Canada"&&name==="bank of canada interest rate announcement")return "V39079";
  if(event.currency==="AUD"&&event.provider==="Reserve Bank of Australia"&&name==="rba monetary policy decision")return "FIRMMCRTD";
  if(event.currency==="GBP"&&event.provider==="ONS"&&/^cpi.*(?:year on year|yoy|annual)/i.test(name)&&!/core|housing/i.test(name))return "D7G7";
