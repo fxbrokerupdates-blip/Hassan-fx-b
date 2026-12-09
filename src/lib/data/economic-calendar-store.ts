@@ -2,6 +2,7 @@ import "server-only";
 import {createSupabasePublic} from "@/lib/supabase/server";
 import {events,type EconomicEvent} from "./economic-events";
 import {createSupabaseAdmin} from "@/lib/supabase/admin";
+import {mergeEmploymentResults,type EmploymentReleaseRow} from "./economic-employment-results";
 import {mergeSecondaryCalendar} from "./economic-secondary-display";
 import {BLS_FEED,BEA_FEED,mergeCollectedEvents,type CollectedEvent} from "./bls-calendar";
 async function supplement(rows:EconomicEvent[]){
@@ -23,6 +24,9 @@ export async function loadEconomicCalendar(){
  const [collection,health]=await Promise.all([db.from("economic_calendar_collected").select("provider,uid,reference,name,event_date,event_utc,sequence,cancelled,impact").order("event_date",{ascending:false}).limit(1000),db.from("economic_calendar_source_health").select("source,last_success,last_status").in("source",["BLS","BEA"])]);
  if(collection.error||health.error)return {...await supplement(events),lastSuccess:null,status:"Unavailable",beaStatus:"Unavailable",beaLastSuccess:null};
  const rows:CollectedEvent[]=(collection.data??[]).map(x=>({uid:x.uid,reference:x.reference,name:x.name,date:x.event_date,utc:x.event_utc,sequence:x.sequence,cancelled:x.cancelled,impact:x.impact,currency:"USD",provider:x.provider,url:x.provider==="BEA"?BEA_FEED:BLS_FEED}));
+ const official=mergeCollectedEvents(events,rows);
+ const releases=await db.from("economic_employment_releases").select("release_date,reference_period,scheduled_utc,observed_at,payrolls,previous_payrolls,revised_previous,unemployment,source_url").order("release_date",{ascending:false}).limit(100);
+ const enriched=releases.error?official:mergeEmploymentResults(official,(releases.data??[]) as EmploymentReleaseRow[],new Date());
  const bls=health.data?.find(x=>x.source==="BLS"),bea=health.data?.find(x=>x.source==="BEA");
- return {...await supplement(mergeCollectedEvents(events,rows)),lastSuccess:bls?.last_success??null,status:bls?.last_status??"Not collected",beaStatus:bea?.last_status??"Not collected",beaLastSuccess:bea?.last_success??null};
+ return {...await supplement(enriched),lastSuccess:bls?.last_success??null,status:bls?.last_status??"Not collected",beaStatus:bea?.last_status??"Not collected",beaLastSuccess:bea?.last_success??null};
 }
