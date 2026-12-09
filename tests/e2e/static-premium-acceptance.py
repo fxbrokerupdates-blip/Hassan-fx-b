@@ -191,6 +191,18 @@ with sync_playwright() as p:
                     check(f"{w} news light theme",page.locator(".nd-enterprise .nd-latest").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)")
                     check(f"{w} no fabricated breaking news",not page.locator("#nd-breaking").is_visible())
                     check(f"{w} country filter available",page.locator("#nd-country").count()==1)
+                    if w==1440:
+                        boot=[]
+                        def inspect_boot(route):
+                            boot.append(page.evaluate("({shell:!!document.querySelector('.fx-public-boot'),header:getComputedStyle(document.querySelector('header')).visibility,footer:document.querySelector('footer').getBoundingClientRect().top,viewport:innerHeight})"))
+                            intercept(route)
+                        page.route("**/rest/v1/homepage_sections?*",inspect_boot)
+                        page.reload(wait_until="domcontentloaded")
+                        page.locator(".nd-enterprise .nd-latest").wait_for(timeout=25000)
+                        page.unroute("**/rest/v1/homepage_sections?*",inspect_boot)
+                        check(f"{w} initial public header visible and shell reserved",any(x["shell"] and x["header"]=="visible" and x["footer"]>=x["viewport"] for x in boot),boot)
+                        check(f"{w} public boot removed after route",page.locator(".fx-public-boot").count()==0)
+                        check(f"{w} news search placeholder contrast",page.locator(".nd-search input").evaluate("(e)=>getComputedStyle(e,'::placeholder').color")=="rgb(82, 97, 117)")
                 if name=="promotions":
                     check(f"{w} promotions shared navigation",page.locator(".hp-nav-toggle").count()==5)
                     check(f"{w} promotions shared shell",page.locator(".pm-enterprise.bd-enterprise").count()==1)
