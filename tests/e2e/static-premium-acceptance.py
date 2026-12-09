@@ -219,6 +219,8 @@ with sync_playwright() as p:
                     check(f"{w} four quick facts",page.locator(".bp-intel-stats>div").count()==4)
                     check(f"{w} broker intelligence sections",page.locator(".bp-intel-grid .bp-panel").count()==16)
                     check(f"{w} independent profile columns",page.locator(".bp-profile-columns>.bp-column").count()==3)
+                    check(f"{w} differentiated profile sections",page.locator(".bp-tone-company,.bp-tone-regulation,.bp-tone-funding,.bp-tone-research").count()==4)
+                    check(f"{w} distinct profile backgrounds",page.locator(".bp-tone-regulation").evaluate("(e)=>getComputedStyle(e).backgroundImage")!=page.locator(".bp-tone-company").evaluate("(e)=>getComputedStyle(e).backgroundImage"))
                     check(f"{w} compact missing field disclosure",page.locator(".bp-missing-details").count()>=1)
                     if w>=1200:
                         check(f"{w} horizontal profile actions",page.locator(".bp-hero-actions").evaluate("(e)=>getComputedStyle(e).display")== "flex")
