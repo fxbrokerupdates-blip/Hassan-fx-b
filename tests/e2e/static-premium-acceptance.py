@@ -32,7 +32,7 @@ with sync_playwright() as p:
         ctx.route("**/*",intercept)
         page=ctx.new_page(); errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
-        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row"),("regulation","/broker-safety",".rs-regulator")]:
+        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row"),("regulation","/broker-safety",".rs-regulator"),("promotions","/category/promotions-bonuses",".pm-empty")]:
             try:
                 page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
                 page.locator(selector).first.wait_for(state="visible",timeout=25000)
@@ -185,6 +185,14 @@ with sync_playwright() as p:
                     page.locator("#bc-clear").click()
                     check(f"{w} clear comparison",page.locator(".bc-empty").count()==1)
                     check(f"{w} empty difference disabled",page.locator("#bc-differences").is_disabled())
+                if name=="promotions":
+                    check(f"{w} promotions shared navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} promotions shared shell",page.locator(".pm-enterprise.bd-enterprise").count()==1)
+                    check(f"{w} promotions no market widgets",page.locator("#nd-market,#nd-calendar").count()==0)
+                    check(f"{w} promotions honest empty state",page.locator(".pm-empty h3").inner_text()=="No current offers recorded")
+                    page.locator("#pm-search").fill("unmatched")
+                    page.locator("#pm-reset").click()
+                    check(f"{w} promotions reset",page.locator("#pm-search").input_value()=="")
                 if name=="regulation":
                     check(f"{w} regulator organizations",page.locator(".rs-regulator").count()==21)
                     check(f"{w} official links",page.locator(".rs-reg-link a").count()==29)
