@@ -20,7 +20,7 @@ export function parseRbaTarget(raw:string,now:Date){
   const d=row[0];const match=d.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
   let period=match?match[3]+"-"+match[2].padStart(2,"0")+"-"+match[1].padStart(2,"0"):d;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(period)){
-   const iso=d.match(/^(\d{1,2}) ([A-Za-z]{3}) (\d{4})$/);
+   const iso=d.match(/^(\d{1,2})[ -]([A-Za-z]{3})[ -](\d{4})$/);
    if(!iso)throw Error("Invalid RBA date: "+d.slice(0,30));
    const m=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(iso[2].toLowerCase());
    if(m<0)throw Error("Invalid RBA month");
