@@ -4,7 +4,9 @@ const monthNames=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","N
 function monthNumber(x:unknown){
  if(typeof x!=="string")return null;
  if(/^(0[1-9]|1[0-2])$/.test(x))return x;
- const i=monthNames.indexOf(x.toUpperCase());
+ const full=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+ const upper=x.toUpperCase();
+ const i=monthNames.includes(upper)?monthNames.indexOf(upper):full.indexOf(upper);
  return i<0?null:String(i+1).padStart(2,"0");
 }
 function obj(x:unknown):Record<string,unknown>{if(!x||typeof x!=="object"||Array.isArray(x))throw Error("Invalid ONS object");return x as Record<string,unknown>;}
