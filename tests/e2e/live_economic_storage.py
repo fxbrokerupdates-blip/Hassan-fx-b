@@ -31,7 +31,7 @@ for key,table,check in [
   assert row and row["ok"] and not row.get("skipped"),result
   assert count>0 and coverage>0
   if key=="bls_series_refresh": assert coverage==5
-  if key=="international_series_refresh": assert coverage==4
+  if key=="international_series_refresh": assert coverage==5
   if key=="economic_secondary_refresh":
    assert int(sql("select count(distinct e->>'impact') from economic_secondary_cache c cross join lateral jsonb_array_elements(c.rows) e where e->>'impact' in ('high','medium','low')"))==3
    with urllib.request.urlopen("http://localhost:3100/economic-calendar?range=all",timeout=30) as response: html=response.read().decode()
