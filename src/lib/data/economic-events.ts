@@ -25,6 +25,8 @@ export const events:EconomicEvent[]=[
  {date:"2026-11-25",utc:"2026-11-25T13:30:00Z",currency:"USD",name:"GDP — Q3 second estimate",provider:"BEA",url:bea,impact:"High"},
  {date:"2026-11-25",utc:"2026-11-25T13:30:00Z",currency:"USD",name:"Personal income and outlays — October",provider:"BEA",url:bea,impact:"High"},
  {date:"2026-12-01",utc:"2026-12-01T15:00:00Z",currency:"USD",name:"JOLTS — October",provider:"BLS",url:bls,impact:"High"},
+ {date:"2027-01-08",utc:"2027-01-08T13:30:00Z",currency:"USD",name:"Employment situation — December (NFP)",provider:"BLS",url:"https://www.bls.gov/schedule/news_release/empsit.htm",impact:"High"},
+ {date:"2026-12-04",utc:"2026-12-04T13:30:00Z",currency:"USD",name:"Unemployment rate — November",provider:"BLS",url:"https://www.bls.gov/news.release/archives/empsit_12042026.htm",impact:"High",actual:{value:"4.0%",source:"https://www.bls.gov/news.release/archives/empsit_12042026.htm"}},
  {date:"2026-12-04",utc:"2026-12-04T13:30:00Z",currency:"USD",name:"Employment situation — November (NFP)",provider:"BLS",url:bls,impact:"High",actual:{value:"-6,000",source:"https://www.bls.gov/news.release/archives/empsit_12042026.htm"},previous:{value:"+165,000",source:"https://www.bls.gov/news.release/archives/empsit_11062026.htm"},revisedPrevious:{value:"+144,000",source:"https://www.bls.gov/news.release/archives/empsit_12042026.htm"}},
  {date:"2026-12-08",utc:"2026-12-08T13:30:00Z",currency:"USD",name:"Productivity and costs — Q3 revision",provider:"BLS",url:bls,impact:"Medium"},
  {date:"2026-12-08",utc:"2026-12-08T13:30:00Z",currency:"USD",name:"International trade — October",provider:"BEA",url:bea,impact:"Medium"},
