@@ -193,6 +193,13 @@ with sync_playwright() as p:
                     page.locator("#pm-search").fill("unmatched")
                     page.locator("#pm-reset").click()
                     check(f"{w} promotions reset",page.locator("#pm-search").input_value()=="")
+                    check(f"{w} promotions category controls",page.locator("[data-pm-kind]").count()==8)
+                    page.locator('[data-pm-kind="cashback"]').click()
+                    check(f"{w} promotion category active",page.locator('[data-pm-kind="cashback"]').get_attribute("aria-pressed")=="true")
+                    page.locator("#pm-state").select_option("ended")
+                    check(f"{w} ended records separate",page.locator(".pm-empty h3").inner_text()=="No ended records available")
+                    page.locator("#pm-reset").click()
+                    check(f"{w} category and state reset",page.locator('[data-pm-kind="all"]').get_attribute("aria-pressed")=="true" and page.locator("#pm-state").input_value()=="current")
                 if name=="regulation":
                     check(f"{w} regulator organizations",page.locator(".rs-regulator").count()==21)
                     check(f"{w} official links",page.locator(".rs-reg-link a").count()==29)

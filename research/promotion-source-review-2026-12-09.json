@@ -1,0 +1,27 @@
+{
+  "checked_on": "2026-12-09",
+  "status": "editorial_review_required_not_published",
+  "note": "Source research only; not a production promotion record. Confirm legal entity, local permissions, current availability and terms before approval. No logo permission inferred.",
+  "records": [
+    {
+      "broker": "FP Markets",
+      "title": "December 2026 welcome gift campaign",
+      "source_url": "https://cna.fpmarkets.com/int/rules-for-fp-markets-welcomegift-promotion-december2026",
+      "terms_url": "https://cna.fpmarkets.com/int/rules-for-fp-markets-welcomegift-promotion-december2026",
+      "starts_at": "2026-12-01T00:00:00+08:00",
+      "ends_at": "2027-01-01T00:00:00+08:00",
+      "eligibility_note": "Mainland China is stated in both eligibility and summary; other locations in clause 1.2 are absent from the summary and require clarification.",
+      "reward_note": "Tiered gift cards; minimum deposit and trading-volume conditions apply.",
+      "review_blocker": "Confirm inconsistent eligibility scope and contracting entity."
+    },
+    {
+      "broker": "FP Markets",
+      "title": "December 2026 deposit gift campaign",
+      "source_url": "https://cna.fpmarkets.com/int/fp-markets-depositgift-december26/",
+      "starts_at": "2026-12-01T00:00:00+08:00",
+      "ends_at": "2027-01-01T00:00:00+08:00",
+      "eligibility_note": "Publisher lists Mainland China, Hong Kong, Taiwan and Macau.",
+      "review_blocker": "Separate terms and contracting entity require review; not approved."
+    }
+  ]
+}
