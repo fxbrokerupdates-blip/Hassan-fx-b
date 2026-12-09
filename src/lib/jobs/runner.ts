@@ -9,6 +9,7 @@ import {dispatchWebPush} from "@/lib/jobs/web-push";
 import {dispatchNotificationEmail} from "@/lib/jobs/notification-email";
 import {refreshBlsCalendar,refreshOfficialCalendar} from "@/lib/jobs/economic-calendar-refresh";
 import {refreshInternationalSeries} from "@/lib/jobs/international-economic-series";
+import {refreshEmploymentResults} from "@/lib/jobs/economic-employment-results";
 import {refreshBlsSeries} from "@/lib/jobs/bls-public-series";
 import {refreshSecondaryCalendar} from "@/lib/jobs/showmytrades-calendar";
 import {dispatchIbForward} from "@/lib/jobs/ib-forwarding";
@@ -16,6 +17,7 @@ import {dispatchIbForward} from "@/lib/jobs/ib-forwarding";
 type Handler = (trigger: "schedule" | "manual") => Promise<Record<string, unknown>>;
 
 const handlers: Record<string, Handler> = {
+  async economic_employment_release(){const db=createSupabaseAdmin();if(!db)throw Error("Service role not configured");return refreshEmploymentResults(db);},
   async international_series_refresh(){const db=createSupabaseAdmin();if(!db)throw Error("Service role not configured");return refreshInternationalSeries(db);},
   async bls_series_refresh(){const db=createSupabaseAdmin();if(!db)throw Error("Service role not configured");return refreshBlsSeries(db);},
   async economic_secondary_refresh(){const db=createSupabaseAdmin();if(!db)throw Error("Service role not configured");return refreshSecondaryCalendar(db);},
