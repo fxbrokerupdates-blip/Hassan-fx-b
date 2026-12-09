@@ -1,0 +1,28 @@
+import type {EconomicEvent} from "./economic-events";
+import {CALENDAR_CURRENCIES} from "./economic-events";
+import {SMT_SOURCE_URL} from "./showmytrades-calendar";
+const normalize=(name:string)=>name.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function record(x:unknown):Record<string,unknown>|null{return x&&typeof x==="object"&&!Array.isArray(x)?x as Record<string,unknown>:null;}
+function value(x:unknown){const r=record(x);return r&&typeof r.value==="string"&&r.value.trim()&&r.value.length<=100&&r.source===SMT_SOURCE_URL?{value:r.value,source:SMT_SOURCE_URL}:undefined;}
+/** Supplement only fresh, corroborated schedules. Never override official dates,
+ * actuals, previous values or impact. Ambiguous same-time matches are withheld. */
+export function mergeSecondaryCalendar(official:EconomicEvent[],snapshot:unknown,generatedAt:string,now:Date){
+ const age=now.getTime()-Date.parse(generatedAt);
+ if(!Number.isFinite(age)||age< -60000||age>30*60000||!Array.isArray(snapshot)||snapshot.length>3000)return {rows:official,added:0,matched:0,held:0};
+ const rows=official.map(e=>({...e}));let added=0,matched=0,held=0;
+ for(const item of snapshot){
+  const r=record(item);
+  if(!r||r.provider!=="ShowMyTrades"||r.source!==SMT_SOURCE_URL||typeof r.id!=="string"||typeof r.name!=="string"||!r.name.trim()||r.name.length>240||typeof r.currency!=="string"||!(CALENDAR_CURRENCIES as readonly string[]).includes(r.currency)||typeof r.scheduledUtc!=="string"){held++;continue;}
+  const t=Date.parse(r.scheduledUtc);
+  if(!Number.isFinite(t)||t<=now.getTime()||t>now.getTime()+30*86400000||r.status!=="scheduled"&&r.status!=="moved"||r.confidence!=="official"&&r.confidence!=="sources_agree"){held++;continue;}
+  const impact=r.impact==="high"?"High":r.impact==="medium"?"Medium":r.impact==="low"?"Low":null;
+  if(!impact){held++;continue;}
+  const day=new Date(t).toISOString().slice(0,10),name=r.name,currency=r.currency;
+  const exact=rows.filter(e=>e.currency===currency&&normalize(e.name)===normalize(name)&&e.utc&&Date.parse(e.utc)===t);
+  if(exact.length===1&&!exact[0].cancelled){if(!exact[0].forecast)exact[0].forecast=value(r.forecast);matched++;continue;}
+  // Avoid adding a second listing for ambiguous same-day labels or simultaneous official releases.
+  if(exact.length||rows.some(e=>e.currency===currency&&(e.utc&&Date.parse(e.utc)===t||e.date===day&&normalize(e.name)===normalize(name)))){held++;continue;}
+  rows.push({date:day,utc:new Date(t).toISOString(),currency,name,provider:"ShowMyTrades",url:SMT_SOURCE_URL,impact,forecast:value(r.forecast),previous:value(r.previous),scheduleUnconfirmed:r.confirmedCountdown!==true,secondary:true});added++;
+ }
+ return {rows,added,matched,held};
+}
