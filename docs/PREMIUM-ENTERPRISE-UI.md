@@ -51,3 +51,6 @@ Owner screenshot exposed inconsistent header, unreadable search placeholder, ove
 
 ## Directory filters 11 — 2026-12-09
 Premium filter sidebar: navy header, active-filter count, icon-led native accordions, custom native checkboxes/radios, genuine count badges, range progress and USD readout, styled native dropdowns, compact Apply/Reset and mobile sticky actions. Existing live-update logic remains; Apply returns to results. Reduced-motion and forced-colors support. Added fixture assertions; exact deployment and browser/visual acceptance pending. No new verified broker data.
+
+## Smart filters 12 — 2026-12-09
+Owner requested an even more premium sidebar. Flat accordion structure, edge-to-edge branded header, country indicators for unambiguous authorities, active section counters, actual USD deposit shortcut controls, native platform selection tiles, and advanced sections collapsed by default. Existing filter chips remain accessible above results and actual filter semantics unchanged. No official broker data added. Original native checkboxes/selects, keyboard focus, and reduced-motion handling preserved. Fixture assertions added; browser and hosted visual acceptance pending.

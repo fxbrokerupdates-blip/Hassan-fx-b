@@ -675,3 +675,51 @@ body.reference-public:has(.bd-enterprise)>header .header-search button svg{strok
 @media(max-width:767px){.bd-directory.bd-enterprise .bd-filters .bd-filter-summary,.bd-directory.bd-enterprise .bd-filters .bd-check,.bd-directory.bd-enterprise .bd-filters>details>select{min-height:44px}.bd-directory.bd-enterprise .bd-filter-actions{position:sticky;bottom:0;z-index:2;padding:8px 0 5px;box-shadow:0 -4px 10px #101e3508}.bd-directory.bd-enterprise .bd-filter-actions .bd-gold,.bd-directory.bd-enterprise .bd-filter-actions .bd-link{min-height:44px}.bd-directory.bd-enterprise #bd-max-deposit{height:32px}}
 @media(prefers-reduced-motion:reduce){.bd-directory.bd-enterprise .bd-filters *{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.bd-directory.bd-enterprise .bd-filters .bd-check input:is([type=checkbox],[type=radio]),.bd-directory.bd-enterprise #bd-max-deposit{appearance:auto;-webkit-appearance:auto}.bd-directory.bd-enterprise .bd-filters .bd-check input::before{content:none!important}}
+
+/* Smart filters 12 — flat premium financial-terminal control surface. */
+.bd-directory.bd-enterprise .bd-smart-filters{padding:0 9px 9px;border-radius:9px;overflow:visible;box-shadow:0 2px 7px #101e3509}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-head{margin:0 -9px 9px;border-radius:8px 8px 0 0;padding:12px 10px 10px;background:linear-gradient(120deg,#101e35,#192e47);border-bottom:2px solid #f6c20c}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-head h2{font-size:14px;letter-spacing:-.25px}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-head .bd-link{border:0;background:transparent;padding:5px 3px;font-size:11px}
+.bd-smart-filters .bd-filter-caption{align-items:center;font-size:10px;gap:4px}
+.bd-smart-filters #bd-filter-count{background:#2b405a;border:1px solid #506079;border-radius:4px;padding:3px 5px;line-height:1.15}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-search{min-height:36px;background:#f8fafc;margin-bottom:4px}
+.bd-directory.bd-enterprise .bd-smart-filters>details{border:0;border-bottom:1px solid #e0e6ee;border-radius:0;background:transparent;margin:0;padding:4px 0}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-summary,.bd-directory.bd-enterprise .bd-smart-filters details[open]>.bd-filter-summary{background:transparent;border:0;padding:6px 2px;min-height:31px;border-radius:4px;gap:5px}
+.bd-smart-filters .bd-filter-summary>svg{box-sizing:content-box;background:#fff5d5;padding:4px;border-radius:5px;color:#805700;width:14px;height:14px}
+.bd-smart-filters .bd-filter-summary>span:not(.bd-group-active){flex:1;font-size:12px}
+.bd-smart-filters .bd-filter-summary>.bd-group-active{flex:0 0 auto;background:#f6c20c;color:#101e35;border-radius:4px;min-width:16px;padding:2px 4px;text-align:center;font-size:10px;font-weight:700}
+.bd-smart-filters .bd-group-active[hidden]{display:none}
+.bd-directory.bd-enterprise .bd-smart-filters>details>.bd-checks{padding:3px 0 5px;gap:2px}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-check{min-height:26px;padding:3px 5px;gap:5px;border:1px solid transparent;border-radius:5px;font-size:11px}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-check:has(input:checked){background:#fff5d5;border-color:#e5c76e}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-check input:is([type=checkbox],[type=radio]){flex-basis:14px;width:14px;height:14px}
+.bd-smart-filters .bd-reg-flag{font-size:12px;line-height:1;flex:none}
+.bd-directory.bd-enterprise .bd-smart-filters #bd-regulators .bd-check>span:not(.bd-reg-flag){flex:1;min-width:0}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-count-badge{background:#eef2f7;min-width:21px;padding:2px 4px;font-size:10px}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-extra-filters summary{padding:5px 4px;font-size:11px}
+.bd-smart-filters .bd-deposit-readout{padding:4px 1px 2px}
+.bd-smart-filters #bd-deposit-value{font-size:15px;background:transparent;border:0;padding:0;color:#101e35}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-range-label{padding:0 1px 3px}
+.bd-directory.bd-enterprise .bd-smart-filters #bd-max-deposit{border:0;box-shadow:none;outline-offset:3px;margin:1px 0}
+.bd-deposit-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px 0}
+.bd-deposit-presets button{border:1px solid #dce3eb;border-radius:4px;background:#f5f7fa;color:#243a53;font:600 10px/1.2 var(--fx-font);min-height:26px;padding:3px 2px;cursor:pointer;font-variant-numeric:tabular-nums}
+.bd-deposit-presets button[aria-pressed=true]{background:#f6c20c;border-color:#bd8900;color:#101e35}
+.bd-directory.bd-enterprise .bd-smart-filters>details>.bd-check{margin:1px 0}
+.bd-directory.bd-enterprise .bd-smart-filters>details>.bd-muted{padding:3px 2px 4px}
+.bd-directory.bd-enterprise .bd-smart-filters #bd-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.bd-smart-filters #bd-platforms>:not(.bd-platform-tile){grid-column:1/-1}
+.bd-directory.bd-enterprise .bd-smart-filters #bd-platforms>.bd-platform-tile{display:grid;position:relative;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:3px;min-height:66px;border:1px solid #dce3eb;padding:6px 2px;background:#f8fafc}
+.bd-directory.bd-enterprise .bd-smart-filters #bd-platforms>.bd-platform-tile:has(input:checked){background:#fff5d5;border-color:#bd8900}
+.bd-smart-filters .bd-platform-tile>input{position:absolute;top:4px;left:4px;transform:scale(.82);transform-origin:top left}
+.bd-smart-filters .bd-platform-art{color:#526175;display:block;line-height:0}
+.bd-smart-filters .bd-platform-art svg{width:19px;height:19px}
+.bd-smart-filters .bd-platform-tile>span:not(.bd-platform-art){font-size:10px;max-width:100%;overflow-wrap:anywhere}
+.bd-smart-filters .bd-platform-tile .bd-count-badge{font-size:9px;padding:1px 3px;min-width:15px}
+.bd-directory.bd-enterprise .bd-smart-filters>details>select{width:100%;margin:4px 0 5px;min-height:33px}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-actions{border:0;gap:6px;padding:9px 0 0;margin:0}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-actions .bd-gold{min-height:37px;font-size:12px;background:#f6c20c;color:#101e35!important;border:1px solid #bd8900;box-shadow:0 2px 4px #101e350d}
+.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-actions .bd-link{min-height:37px;padding:5px 8px;font-size:11px}
+@media(hover:hover) and (pointer:fine){.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-summary:hover{background:#f2f5f9}.bd-deposit-presets button:hover{border-color:#bd8900}.bd-directory.bd-enterprise .bd-smart-filters #bd-platforms>.bd-platform-tile:hover{border-color:#bd8900}}
+@media(prefers-reduced-motion:no-preference){.bd-smart-filters .bd-deposit-presets button,.bd-smart-filters .bd-platform-tile{transition:background-color 140ms,border-color 140ms}}
+@media(max-width:767px){.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-summary,.bd-directory.bd-enterprise .bd-smart-filters .bd-check,.bd-directory.bd-enterprise .bd-smart-filters>details>select,.bd-deposit-presets button{min-height:44px}.bd-directory.bd-enterprise .bd-smart-filters #bd-platforms>.bd-platform-tile{min-height:76px}.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-actions .bd-gold,.bd-directory.bd-enterprise .bd-smart-filters .bd-filter-actions .bd-link{min-height:44px}}
