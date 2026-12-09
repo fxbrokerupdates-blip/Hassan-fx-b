@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {eventStatus,selectEconomicEvents,selectCalendarWindow,calendarDate,events,upcomingEconomicReminders,type EconomicEvent} from "../../src/lib/data/economic-events";
+import {eventStatus,selectEconomicEvents,selectCalendarWindow,calendarDate,calendarSelection,CALENDAR_IMPACTS,events,upcomingEconomicReminders,type EconomicEvent} from "../../src/lib/data/economic-events";
 const meeting:EconomicEvent={date:"2026-12-09",utc:null,currency:"USD",name:"Fixture meeting",provider:"Fixture",url:"https://example.invalid",impact:"High"};
 const release:EconomicEvent={...meeting,utc:"2026-12-09T13:30:00Z",name:"Fixture release",impact:"Medium"};
 describe("economic schedule selection",()=>{
@@ -66,4 +66,24 @@ it("supports strict custom and yesterday windows, nine currencies and cumulative
  expect(calendarDate(new Date("2026-07-01T04:30:00Z"),"America/New_York")).toBe("2026-07-01");
  expect(calendarDate(new Date("2026-12-01T04:30:00Z"),"America/New_York")).toBe("2026-11-30");
  expect(events.find(e=>e.name==="CPI — October (year on year)")?.actual?.value).toBe("0.7%");
+});
+
+it("supports exact independent impact and currency selections, including empty sets",()=>{
+ const low={...release,impact:"Low" as const,currency:"EUR"};
+ const now=new Date("2026-12-09T00:00:00Z");
+ const opts={range:"all" as const,window:"all" as const,zone:"UTC" as const};
+ const rows=[meeting,release,low];
+ expect(selectCalendarWindow(rows,{...opts,impacts:["Medium"]},now)).toEqual([release]);
+ expect(selectCalendarWindow(rows,{...opts,impacts:["Low"]},now)).toEqual([low]);
+ expect(selectCalendarWindow(rows,{...opts,impacts:["High","Low"],currencies:["USD","EUR"]},now)).toEqual([meeting,low]);
+ expect(selectCalendarWindow(rows,{...opts,impacts:[]},now)).toEqual([]);
+ expect(selectCalendarWindow(rows,{...opts,currencies:[]},now)).toEqual([]);
+ expect(calendarSelection(["Low","High","Low","invalid"],CALENDAR_IMPACTS)).toEqual(["High","Low"]);
+});
+it("handles next month and last week across year and leap-month boundaries",()=>{
+ const row=(date:string)=>({...meeting,date});
+ const opts={range:"all" as const,zone:"UTC" as const};
+ expect(selectCalendarWindow([row("2027-01-01"),row("2027-01-31"),row("2027-02-01")],{...opts,window:"next_month"},new Date("2026-12-31T12:00:00Z")).map(e=>e.date)).toEqual(["2027-01-01","2027-01-31"]);
+ expect(selectCalendarWindow([row("2028-02-29"),row("2028-03-01")],{...opts,window:"month"},new Date("2028-02-01T12:00:00Z")).map(e=>e.date)).toEqual(["2028-02-29"]);
+ expect(selectCalendarWindow([row("2026-12-28"),row("2027-01-03"),row("2027-01-04")],{...opts,window:"last_week"},new Date("2027-01-04T12:00:00Z")).map(e=>e.date)).toEqual(["2026-12-28","2027-01-03"]);
 });

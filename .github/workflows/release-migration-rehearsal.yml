@@ -1,7 +1,7 @@
 name: Release migration reconciliation rehearsal
 on:
   push:
-    branches: [phase-3-4-acceptance-candidate]
+    branches: [phase-3-4-acceptance-candidate, economic-calendar-free-engine-batch01]
     paths: ['tests/e2e/local-stack/start.sh','tests/db/legacy-release-*.sql','tests/e2e/local-stack/apply-release-candidate.sh','tests/e2e/local-stack/rehearse-legacy-upgrade.sh','supabase/migrations/**','supabase/*candidate.sql','supabase/isolated-*-reconciliation.sql','.github/workflows/release-migration-rehearsal.yml']
 permissions:
   contents: read

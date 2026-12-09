@@ -106,8 +106,26 @@ with sync_playwright() as p:
  # Actual member navigation; all nine currencies, values and timezone conversion.
  cal=base+"/economic-calendar"
  guest.goto(cal+"?range=all")
+ # Explicit opt-in only; no audio autoplay or implicit consent.
+ sound=guest.get_by_role("button",name="Sound alert: Off",exact=True)
+ if sound.count():
+  expect(sound).to_have_attribute("aria-pressed","false")
+  sound.click()
+  enabled=guest.get_by_role("button",name="Sound alert: On",exact=True)
+  expect(enabled).to_have_attribute("aria-pressed","true")
+  enabled.click()
+  expect(sound).to_have_attribute("aria-pressed","false")
  region=guest.get_by_role("region",name="Economic calendar results")
  expect(region.locator("tr[data-currency]")).not_to_have_count(0)
+ guest.goto(cal+"?range=all&exact=1&currency=USD&currency=EUR&impact=High&tz=Asia/Kuala_Lumpur")
+ guest.get_by_role("button",name="Save filters",exact=True).click()
+ expect(guest.get_by_text("Filters saved on this browser.",exact=True)).to_be_visible()
+ guest.goto(cal+"?range=all&currency=JPY")
+ guest.get_by_role("button",name="Load filters",exact=True).click()
+ expect(guest.get_by_role("checkbox",name="Calendar currency USD")).to_be_checked()
+ expect(guest.get_by_role("checkbox",name="Calendar currency EUR")).to_be_checked()
+ expect(guest.get_by_role("checkbox",name="Calendar currency JPY")).not_to_be_checked()
+ expect(guest.get_by_role("combobox",name="Time zone")).to_have_value("Asia/Kuala_Lumpur")
  for c in ["USD","EUR","GBP","AUD","CAD","JPY","CHF","NZD","CNY"]:
   guest.goto(cal+"?range=all&currency="+c)
   rows=guest.locator("tr[data-currency]")
@@ -117,6 +135,36 @@ with sync_playwright() as p:
   guest.goto(cal+"?range=all&impact="+impact)
   vals=set(guest.locator("tr[data-impact]").evaluate_all("rs=>rs.map(r=>r.dataset.impact)"))
   assert vals==({"High"} if impact=="High" else {"High","Medium"} if impact=="Medium" else {"High","Medium","Low"}),vals
+ for level in ["High","Medium","Low"]:
+  guest.goto(cal+"?range=all")
+  link=guest.get_by_role("navigation",name="Quick impact filters").get_by_role("link",name=level+" only",exact=True)
+  link.click()
+  expect(link).to_have_attribute("aria-current","page")
+  expect(guest.locator("tr[data-impact]").first).to_be_visible()
+  vals=set(guest.locator("tr[data-impact]").evaluate_all("rs=>rs.map(r=>r.dataset.impact)"))
+  assert vals=={level},(level,vals,guest.url)
+ guest.goto(cal+"?range=all&exact=1&currency=USD&currency=EUR&impact=High&impact=Medium")
+ assert guest.locator("tr[data-impact]").count()>0
+ assert all(v in ["USD","EUR"] for v in guest.locator("tr[data-currency]").evaluate_all("rs=>rs.map(r=>r.dataset.currency)"))
+ assert all(v in ["High","Medium"] for v in guest.locator("tr[data-impact]").evaluate_all("rs=>rs.map(r=>r.dataset.impact)"))
+ guest.goto(cal+"?range=all&exact=1&currency=USD")
+ assert guest.locator("tr[data-impact]").count()==0
+ # Isolated test only: verify actual server rendering of stored series data.
+ sql("insert into public.bls_series_history(series,period,observed_value,preliminary,received_at,source_url) values ('UNEMPLOYMENT','2025-10-01',4.0,false,now(),'https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000'),('UNEMPLOYMENT','2025-11-01',4.1,true,now(),'https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000')")
+ guest.goto(cal+"?range=all&currency=USD")
+ guest.get_by_role("link",name="Unemployment rate — November",exact=True).click()
+ history=guest.get_by_role("region",name="Historical economic observations")
+ expect(history).to_be_visible()
+ expect(history).to_contain_text("Latest: 4.1")
+ expect(history.get_by_role("img",name="Unemployment rate (%) historical observations chart")).to_be_visible()
+ # Isolated policy-rate chart fixture: actual stored daily periods, no invented live results.
+ sql("insert into public.international_series_history(series,period,observed_value,observation_status,received_at) values ('FIRMMCRTD','2025-11-03',4.1,null,now()),('FIRMMCRTD','2025-11-04',4.2,null,now())")
+ guest.goto(cal+"?range=all&currency=AUD")
+ guest.get_by_role("link",name="RBA monetary policy decision",exact=True).click()
+ international=guest.get_by_role("region",name="Historical economic observations")
+ expect(international).to_contain_text("Latest: 4.2")
+ expect(international).to_contain_text("2025-11-04")
+ expect(international.get_by_role("img",name="RBA cash rate target (%) historical observations chart")).to_be_visible()
  guest.goto(cal+"?range=all&currency=CNY")
  row=guest.locator("tr[data-currency]").filter(has_text="CPI — October (year on year)")
  expect(row.locator("td").nth(5)).to_have_text("0.7%")
