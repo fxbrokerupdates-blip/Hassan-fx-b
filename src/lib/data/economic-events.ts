@@ -39,7 +39,7 @@ export const events:EconomicEvent[]=[
  {date:"2026-12-23",utc:"2026-12-23T13:30:00Z",currency:"USD",name:"Personal income and outlays — November",provider:"BEA",url:bea,impact:"High"},
 ];
 
-export const CALENDAR_ZONES={UTC:"UTC","Asia/Karachi":"Pakistan (PKT)","Asia/Kuala_Lumpur":"Malaysia (MYT)","America/New_York":"New York"} as const;
+export const CALENDAR_ZONES={UTC:"UTC","Asia/Karachi":"Pakistan (PKT)","Asia/Kuala_Lumpur":"Malaysia (MYT)","America/New_York":"New York","Europe/London":"London","Europe/Zurich":"Zurich","Europe/Paris":"Central Europe","Asia/Tokyo":"Tokyo","Asia/Shanghai":"China","Australia/Sydney":"Sydney","Pacific/Auckland":"Auckland","America/Toronto":"Toronto"} as const;
 export type CalendarZone=keyof typeof CALENDAR_ZONES;
 export function calendarDate(now:Date,zone:CalendarZone){
  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
