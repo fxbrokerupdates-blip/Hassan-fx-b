@@ -97,10 +97,18 @@ def financial(page,width):
     bounded(page,width)
     goto(page,"/economic-calendar")
     page.get_by_label("Date range").select_option("all")
-    page.get_by_label("Currency",exact=True).select_option("USD")
-    page.get_by_label("Impact",exact=True).select_option("High")
+    # Calendar now uses accessible independent multi-select checkboxes.
+    for control in page.get_by_role("checkbox",name=re.compile(r"^Calendar currency ")).all():
+        control.set_checked(control.get_attribute("value")=="USD")
+    for control in page.get_by_role("checkbox",name=re.compile(r"^Calendar impact ")).all():
+        control.set_checked(control.get_attribute("value")=="High")
+    expect(page.get_by_role("checkbox",name="Calendar currency USD")).to_be_checked()
+    expect(page.get_by_role("checkbox",name="Calendar impact High")).to_be_checked()
     page.get_by_role("button",name="Apply",exact=True).tap()
     page.wait_for_url("**/economic-calendar?*currency=USD*impact=High*")
+    from urllib.parse import parse_qs
+    params=parse_qs(urlparse(page.url).query)
+    assert params.get("exact")==["1"] and params.get("currency")==["USD"] and params.get("impact")==["High"],params
     expect(page.get_by_role("table").locator("tbody tr").first).to_be_visible()
     check_table_scroll(page.get_by_role("region",name="Economic calendar results"))
     for row in page.get_by_role("table").locator("tbody tr").all():
