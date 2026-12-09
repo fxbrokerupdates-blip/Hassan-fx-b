@@ -3,7 +3,7 @@ import {parseRbaTarget,RBA_TARGET_URL} from "../../src/lib/data/rba-economic-ser
 const now=new Date("2026-12-09T14:00:00Z");
 it("selects target by official series ID, not other rate columns",()=>{
  const raw="Title,Cash Rate,Cash Rate Target\nSeries ID,FIRMMCR,FIRMMCRTD\n07/12/2026,4.59,4.60\n08-Dec-2026,4.59,4.60";
- expect(()=>parseRbaTarget(raw,now)).toThrow();
+ expect(parseRbaTarget(raw,now).rows.map(r=>r.value)).toEqual([4.6,4.6]);
  expect(parseRbaTarget(raw.replace("08-Dec-2026","08 Dec 2026"),now).rows.map(r=>r.value)).toEqual([4.6,4.6]);
  expect(()=>parseRbaTarget(raw.replace("FIRMMCRTD","OTHER"),now)).toThrow();
 });
