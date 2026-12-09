@@ -10,10 +10,11 @@ DO $$ BEGIN
  IF public.import_international_series('EA21-HICP',now(),'[{"period":"2025-11","value":2.1,"status":null}]')<>1 THEN RAISE EXCEPTION 'Status revision lost'; END IF;
  IF public.import_international_series('V39079',now(),'[{"period":"2025-11-03","value":2.5,"status":null}]')<>1 THEN RAISE EXCEPTION 'Daily rate insert failed'; END IF;
  IF public.import_international_series('D7G7',now(),'[{"period":"2025-11","value":3.1,"status":null}]')<>1 THEN RAISE EXCEPTION 'UK CPI insert failed'; END IF;
+ IF public.import_international_series('FIRMMCRTD',now(),'[{"period":"2025-11-03","value":4.35,"status":null}]')<>1 THEN RAISE EXCEPTION 'RBA target insert failed'; END IF;
  IF (SELECT count(*) FROM public.international_series_history WHERE series='EA21-HICP')<>2 THEN RAISE EXCEPTION 'History lost'; END IF;
 END $$;
 RESET ROLE;
 SET LOCAL ROLE anon;
-DO $$ BEGIN IF (SELECT count(*) FROM public.international_series_latest)<>3 THEN RAISE EXCEPTION 'Latest view failed'; END IF; END $$;
+DO $$ BEGIN IF (SELECT count(*) FROM public.international_series_latest)<>4 THEN RAISE EXCEPTION 'Latest view failed'; END IF; END $$;
 RESET ROLE;
 ROLLBACK;
