@@ -33,3 +33,18 @@ export function mergeEmploymentResults(events:EconomicEvent[],results:Employment
  }
  return rows;
 }
+
+/** Only a recently collected official schedule can authorize a future automatic fetch.
+ * A stale curated date must not trigger an embargo-sensitive result request. */
+export function dueEmploymentRelease(events:(EconomicEvent&{reference:string})[],lastSuccess:string|null,now:Date){
+ const age=now.getTime()-Date.parse(lastSuccess??"");
+ if(!Number.isFinite(age)||age<0||age>24*3600000)return null;
+ const candidates=events.flatMap(e=>{
+  const identity=employmentReleaseIdentity(e);
+  if(!identity||identity.reference!==e.reference||!e.utc||e.cancelled||e.scheduleUnconfirmed)return [];
+  const t=Date.parse(e.utc);
+  return Number.isFinite(t)&&t<=now.getTime()&&t>=now.getTime()-24*3600000?[{...identity,utc:e.utc}]:[];
+ }).sort((a,b)=>Date.parse(b.utc)-Date.parse(a.utc));
+ if(!candidates.length||candidates.filter(c=>c.reference===candidates[0].reference).length!==1)return null;
+ return candidates[0];
+}
