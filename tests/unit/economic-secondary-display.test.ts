@@ -18,3 +18,17 @@ it("withholds stale, ambiguous, tentative, past and disagreeing schedules",()=>{
  const x=mergeSecondaryCalendar([official],[{...r,name:"Other"},{...r,currency:"EUR",status:"tentative"},{...r,currency:"EUR",confidence:"sources_disagree"},{...r,currency:"EUR",scheduledUtc:"2026-12-09T11:00:00Z"}],generated,now);
  expect(x.rows).toEqual([official]);expect(x.held).toBe(4);
 });
+
+it("shows only attributed delayed provider actuals and never replaces official evidence",()=>{
+ const released={...r,scheduledUtc:"2026-12-09T11:00:00Z",currency:"EUR",actual:{value:"2.5%",source:SMT_SOURCE_URL}};
+ const x=mergeSecondaryCalendar([official],[released],generated,now);
+ expect(x.rows[1].actual?.value).toBe("2.5%");expect(x.rows[1].actualSecondary).toBe(true);
+ const exact={...official,utc:released.scheduledUtc,actual:{value:"official",source:"https://www.bls.gov"}};
+ const y=mergeSecondaryCalendar([exact],[{...released,currency:"USD"}],generated,now);
+ expect(y.rows[0].actual?.value).toBe("official");expect(y.rows[0].actualSecondary).toBeUndefined();
+});
+it("keeps distinct secondary series at one timestamp with stable source IDs",()=>{
+ const a={...r,currency:"EUR",name:"CPI MoM",impact:"medium"},b={...a,id:"other",name:"CPI YoY",impact:"low"};
+ const x=mergeSecondaryCalendar([],[a,b],generated,now);
+ expect(x.added).toBe(2);expect(x.rows.map(e=>e.impact)).toEqual(["Medium","Low"]);
+});
