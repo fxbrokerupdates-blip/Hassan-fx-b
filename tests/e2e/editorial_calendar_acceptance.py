@@ -119,8 +119,12 @@ with sync_playwright() as p:
   assert vals==({"High"} if impact=="High" else {"High","Medium"} if impact=="Medium" else {"High","Medium","Low"}),vals
  for level in ["High","Medium","Low"]:
   guest.goto(cal+"?range=all")
-  guest.get_by_role("navigation",name="Quick impact filters").get_by_role("link",name=level+" only",exact=True).click()
-  assert set(guest.locator("tr[data-impact]").evaluate_all("rs=>rs.map(r=>r.dataset.impact)"))=={level}
+  link=guest.get_by_role("navigation",name="Quick impact filters").get_by_role("link",name=level+" only",exact=True)
+  link.click()
+  expect(link).to_have_attribute("aria-current","page")
+  expect(guest.locator("tr[data-impact]").first).to_be_visible()
+  vals=set(guest.locator("tr[data-impact]").evaluate_all("rs=>rs.map(r=>r.dataset.impact)"))
+  assert vals=={level},(level,vals,guest.url)
  guest.goto(cal+"?range=all&exact=1&currency=USD&currency=EUR&impact=High&impact=Medium")
  assert guest.locator("tr[data-impact]").count()>0
  assert all(v in ["USD","EUR"] for v in guest.locator("tr[data-currency]").evaluate_all("rs=>rs.map(r=>r.dataset.currency)"))
