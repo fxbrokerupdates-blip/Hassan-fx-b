@@ -71,5 +71,12 @@ export function parseBlsCalendar(raw:string){return parseOfficialCalendar(raw,"B
 export function parseBeaCalendar(raw:string){return parseOfficialCalendar(raw,"BEA");}
 export function mergeCollectedEvents(curated:EconomicEvent[],collected:CollectedEvent[]):EconomicEvent[]{
  const remaining=curated.filter(e=>!collected.some(c=>e.provider===c.provider&&e.name===c.name&&Math.abs(Date.parse(e.date)-Date.parse(c.date))<100*86400000));
- return [...remaining,...collected];
+ // Preserve evidence only when the collected schedule matches the exact release.
+ const enriched=collected.map(c=>{
+  const matches=curated.filter(e=>e.provider===c.provider&&e.currency===c.currency&&e.name===c.name&&e.date===c.date&&e.utc&&c.utc&&Date.parse(e.utc)===Date.parse(c.utc));
+  if(matches.length!==1||c.cancelled)return c;
+  const e=matches[0];
+  return {...c,actual:e.actual,previous:e.previous,revisedPrevious:e.revisedPrevious,forecast:e.forecast};
+ });
+ return [...remaining,...enriched];
 }
