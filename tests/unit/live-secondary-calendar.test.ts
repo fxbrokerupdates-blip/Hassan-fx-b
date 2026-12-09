@@ -9,5 +9,5 @@ it.runIf(process.env.FX_LIVE_SECONDARY_CALENDAR==="1")("validates real free cale
  expect(raw.length).toBeLessThanOrEqual(2_000_000);
  const parsed=parseShowMyTradesCalendar(raw,new Date());
  expect(parsed.rows.length).toBeGreaterThan(0);
- console.log(JSON.stringify({transportMs:Date.now()-start,events:parsed.rows.length,currencies:[...new Set(parsed.rows.map(r=>r.currency))],forecasts:parsed.rows.filter(r=>r.forecast).length,actuals:parsed.rows.filter(r=>r.actual).length,generatedAt:parsed.generatedAt}));
+ console.log(JSON.stringify({transportMs:Date.now()-start,events:parsed.rows.length,currencies:[...new Set(parsed.rows.map(r=>r.currency))],impacts:[...new Set(parsed.rows.map(r=>r.impact))],forecasts:parsed.rows.filter(r=>r.forecast).length,actuals:parsed.rows.filter(r=>r.actual).length,generatedAt:parsed.generatedAt}));
 },20000);
