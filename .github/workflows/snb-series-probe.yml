@@ -2,13 +2,13 @@ name: Official SNB series identity probe
 on:
   push:
     branches: [economic-calendar-free-engine-batch01]
-    paths: ['.github/workflows/snb-series-probe.yml','scripts/probe-snb-series.mjs']
+    paths: ['.github/workflows/snb-series-probe.yml','scripts/probe-snb-series.mjs','src/lib/data/snb-economic-series.ts','tests/unit/snb-economic-series.test.ts']
 permissions:
   contents: read
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -16,4 +16,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: node scripts/probe-snb-series.mjs
+      - run: npm ci
+      - run: npx vitest run tests/unit/snb-economic-series.test.ts
+        env:
+          FX_LIVE_SNB: '1'
