@@ -1,4 +1,4 @@
-export type EconomicEvent={date:string;utc:string|null;currency:string;name:string;provider:string;url:string;impact:"High"|"Medium"|"Low";cancelled?:boolean;actual?:{value:string;source:string};previous?:{value:string;source:string};revisedPrevious?:{value:string;source:string};forecast?:{value:string;source:string}};
+export type EconomicEvent={date:string;utc:string|null;currency:string;name:string;provider:string;url:string;impact:"High"|"Medium"|"Low";cancelled?:boolean;actual?:{value:string;source:string};previous?:{value:string;source:string};revisedPrevious?:{value:string;source:string};forecast?:{value:string;source:string};secondary?:boolean;scheduleUnconfirmed?:boolean};
 export const bls="https://www.bls.gov/schedule/2026/12_sched_list.htm",bea="https://www.bea.gov/news/schedule",fed="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",ecb="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html";
 export const ECONOMIC_SCHEDULE_CHECKED="2026-12-02";
 // Published schedule references reviewed on 2026-12-07; cached source versions may lag.
