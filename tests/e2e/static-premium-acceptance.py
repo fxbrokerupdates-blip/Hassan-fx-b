@@ -32,7 +32,7 @@ with sync_playwright() as p:
         ctx.route("**/*",intercept)
         page=ctx.new_page(); errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
-        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row")]:
+        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row"),("regulation","/broker-safety",".rs-regulator")]:
             try:
                 page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
                 page.locator(selector).first.wait_for(state="visible",timeout=25000)
@@ -185,6 +185,27 @@ with sync_playwright() as p:
                     page.locator("#bc-clear").click()
                     check(f"{w} clear comparison",page.locator(".bc-empty").count()==1)
                     check(f"{w} empty difference disabled",page.locator("#bc-differences").is_disabled())
+                if name=="regulation":
+                    check(f"{w} regulator organizations",page.locator(".rs-regulator").count()==7)
+                    check(f"{w} official links",page.locator(".rs-reg-link a").count()==11)
+                    check(f"{w} shared regulation navigation",page.locator(".hp-nav-toggle").count()==5)
+                    page.locator('[data-rs-type="warning"]').click()
+                    check(f"{w} warning filter",page.locator(".rs-reg-link a").count()==4)
+                    page.locator("#rs-search").fill("Malaysia")
+                    check(f"{w} country search",page.locator(".rs-regulator").count()==1)
+                    page.locator("#rs-search").fill("")
+                    page.locator('[data-rs-type="all"]').click()
+                    page.locator("#rs-region").select_option("Europe")
+                    check(f"{w} region filter",page.locator(".rs-regulator").count()==2)
+                    page.locator("#rs-region").select_option("")
+                    page.locator("[data-rs-step]").first.check()
+                    check(f"{w} checklist progress",page.locator("#rs-progress").inner_text()=="1 / 5")
+                    page.locator("#rs-reset").click()
+                    check(f"{w} checklist reset",page.locator("#rs-progress").inner_text()=="0 / 5")
+                    page.locator("#rs-broker-results").get_by_text("Enter a broker name",exact=False).wait_for(timeout=15000)
+                    page.locator("#rs-broker-search").fill("QA Broker 01")
+                    check(f"{w} broker research",page.locator(".rs-broker-row").count()==1)
+                    check(f"{w} source disclaimer",page.locator(".rs-broker-row").get_by_text("Record only · authorization not confirmed").count()==1)
                 if name=="profile":
                     page.locator(".bp-tabs [data-pp-tab=accounts]").click()
                     check(f"{w} account tab",page.locator("#pp-content h2").first.inner_text()=="Account Types")
@@ -202,4 +223,4 @@ with sync_playwright() as p:
 report={"fixture_only":True,"widths":WIDTHS,"captures":len(list(OUT.glob("*.png"))),"checks":results,"failures":[r for r in results if not r["passed"]]}
 (OUT/"report.json").write_text(json.dumps(report,indent=2))
 print(json.dumps({"captures":report["captures"],"checks":len(results),"failures":report["failures"]}))
-if report["failures"] or report["captures"]!=32: sys.exit(1)
+if report["failures"] or report["captures"]!=40: sys.exit(1)

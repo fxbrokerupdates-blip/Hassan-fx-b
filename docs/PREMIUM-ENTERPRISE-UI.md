@@ -69,3 +69,6 @@ Owner approved up to ten brokers on the live static website. Shared maximum acro
 
 ## Comparison final 17 — 2026-12-09
 Owner approved final compact adjustment. Added one searchable Add Broker control in selection toolbar, hid every empty card, preserved per-broker replace/remove, ten-broker cap, source-based comparison and native controls. Existing approved logo assets and honest name fallbacks retained; no new licensed assets or verified broker financial fields claimed. Browser fixtures updated for progressive add, cap, removal and zero empty slots. Final hosted and browser verification pending.
+
+## Regulation research center 18 — 2026-12-09
+Owner requested premium live redesign. Shared branded navigation, compact hero with actual resource counts, personal five-step checklist, searchable published broker records (not automatic licence verification), seven official organizations and eleven register/warning links, region/type/text filters, educational red flags, compact CTA and shared footer. Added official URLs confirmed from regulator sites, updated ASIC professional-register URL, retained all previous resource purposes. No regulator logo rights assumed: text monograms used. No live alert feed or safety score claimed. Responsive fixture coverage expanded to five pages at eight widths; browser acceptance and hosted inspection pending.
