@@ -54,3 +54,6 @@ Premium filter sidebar: navy header, active-filter count, icon-led native accord
 
 ## Smart filters 12 — 2026-12-09
 Owner requested an even more premium sidebar. Flat accordion structure, edge-to-edge branded header, country indicators for unambiguous authorities, active section counters, actual USD deposit shortcut controls, native platform selection tiles, and advanced sections collapsed by default. Existing filter chips remain accessible above results and actual filter semantics unchanged. No official broker data added. Original native checkboxes/selects, keyboard focus, and reduced-motion handling preserved. Fixture assertions added; browser and hosted visual acceptance pending.
+
+## Directory final detail 13 — 2026-12-09
+Owner approved the compact Smart Filters direction subject to minor corrections. Replaced emoji country indicators with local inline SVG flags for unambiguous regulatory authority mappings, aligned native platform checkboxes in a separate row from decorative platform icons, and added browser assertions for flag rendering, non-overlap and selection. No changes to broker data, official logo assets, ratings, source validation or existing filter conditions. Final acceptance and live rendered inspection remain required.

@@ -83,6 +83,13 @@ with sync_playwright() as p:
                     check(f"{w} smart filters",page.locator(".bd-smart-filters").count()==1)
                     check(f"{w} optional groups collapsed",page.locator(".bd-smart-filters > details").nth(3).get_attribute("open") is None)
                     check(f"{w} native platform tiles",page.locator(".bd-platform-tile input").count()==2)
+                    check(f"{w} vector regulation flag",page.locator('#bd-regulators .bd-reg-flag svg').count()>=1)
+                    check(f"{w} platform checkbox and icon separate",page.locator(".bd-platform-tile").first.evaluate("(e)=>{const a=e.querySelector('input').getBoundingClientRect(),b=e.querySelector('.bd-platform-art').getBoundingClientRect();return a.bottom<=b.top+1}"))
+                    tile=page.locator(".bd-platform-tile").first
+                    tile.locator("input").check()
+                    check(f"{w} native tile selection",tile.locator("input").is_checked())
+                    tile.locator("input").uncheck()
+
                     page.locator('[data-bd-deposit-preset="100"]').click()
                     check(f"{w} deposit preset amount",page.locator("#bd-max-deposit").input_value()=="100")
                     check(f"{w} deposit preset selected",page.locator('[data-bd-deposit-preset="100"]').get_attribute("aria-pressed")=="true")
