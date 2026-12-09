@@ -17,11 +17,16 @@ export default async function JobsPage() {
     supabase.from("job_execution_logs").select("*").order("started_at", { ascending: false }).limit(40),
     supabase.from("news_sources").select("id,name,enabled,next_run_at,last_success_at,consecutive_failures,last_error,refresh_minutes").order("next_run_at").limit(50),
   ]);
+  const calendarJobs=(jobs??[]).filter(j=>["economic_calendar_refresh","economic_calendar_bea_refresh","economic_secondary_refresh","bls_series_refresh","international_series_refresh"].includes(j.key));
   return (
     <div className="space-y-6">
       <AdminHeader title="Background Jobs &" gold="News Refresh" description="Jobs run from a server-side scheduler calling /api/cron/run with the CRON_SECRET — never from a browser tab. Each job holds a database lock so runs never overlap."
         actions={<RunJobButton jobKey="news_refresh" label="Refresh all due sources" />} />
       {(jobError||logError||sourceError)&&<p role="alert" className="text-amber-300">Some job monitoring data is unavailable.</p>}
+      <Card title="Economic calendar source monitoring">
+        <p className="text-sm text-muted">Historical and schedule collectors are not live release-vintage feeds. Check each job's latest successful collection, retry status and activation state.</p>
+        <div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Collector</th><th>Activation</th><th>Interval</th><th>Last execution</th><th>Status</th></tr></thead><tbody>{calendarJobs.map(j=><tr key={j.key}><td>{j.name}</td><td>{j.enabled?"Enabled":"Disabled"}</td><td>{j.interval_minutes} min</td><td>{j.last_run_at?formatDate(j.last_run_at,"UTC",true):"Never"}</td><td><StatusBadge value={j.last_status}/>{j.last_error&&<span className="block text-xs text-red-300">{j.last_error.slice(0,240)}</span>}</td></tr>)}{!calendarJobs.length&&<tr><td colSpan={5}>No calendar collectors installed.</td></tr>}</tbody></table></div>
+      </Card>
       <Card title="Scheduled jobs">
         <div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Job</th><th>Schedule</th><th>Last run</th><th>Status</th><th>Next run</th><th>Lock</th><th /></tr></thead>
           <tbody>{(jobs ?? []).map((j) => (
