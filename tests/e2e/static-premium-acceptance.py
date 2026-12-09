@@ -364,6 +364,36 @@ with sync_playwright() as p:
                     check(f"{w} observation selector preserved",page.locator("#fx-intel-window").count()==1)
             except Exception as e:
                 check(f"{w} {path} migration render",False,str(e))
+        # Dedicated account fixtures: isolated browser-side SDK, no actual accounts or writes.
+        for role in ("member","administrator"):
+            authctx=browser.new_context(viewport={"width":w,"height":900},reduced_motion="reduce")
+            authctx.route("**/*",intercept)
+            fixture_js="""window.supabase={createClient(){const user={id:'qa-user',email:'qa@example.invalid'};const session={user};return {auth:{getSession:async()=>({data:{session}}),getUser:async()=>({data:{user}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},from(table){const data=table==='profiles'?{id:user.id,full_name:'QA Member',email:user.email,status:'active'}:table==='user_roles'?[{role_key:ROLE}]:[];const result={data,error:null,count:0};let chain;chain=new Proxy({}, {get(_,key){if(key==='then')return (resolve,reject)=>Promise.resolve(result).then(resolve,reject);return ()=>chain;}});return chain;}}}};""".replace("ROLE",json.dumps(role))
+            authctx.route("**/supabase-js@*/dist/umd/supabase.js",lambda route:route.fulfill(status=200,content_type="application/javascript",body=fixture_js))
+            ap=authctx.new_page()
+            ae=[]
+            ap.on("pageerror",lambda e:ae.append(str(e)))
+            try:
+                ap.goto(BASE+"/pages/#"+("/admin/overview" if role=="administrator" else "/dashboard"),wait_until="domcontentloaded")
+                ap.locator(".ws-enterprise .ws-main").wait_for(state="visible",timeout=20000)
+                check(f"{w} {role} workspace shell",ap.locator(".ws-admin-enterprise" if role=="administrator" else ".ws-member-enterprise").count()==1)
+                check(f"{w} {role} navigation groups",ap.locator(".ws-nav-heading").count()==5)
+                check(f"{w} {role} workspace containment",ap.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"))
+                check(f"{w} {role} readable light cards",ap.locator(".ws-panel").first.evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)")
+                if w<=960:
+                    ap.locator("[data-ws-menu]").click()
+                    check(f"{w} {role} mobile menu opens",ap.locator("#ws-navigation").is_visible() and ap.locator("[data-ws-menu]").get_attribute("aria-expanded")=="true")
+                    ap.keyboard.press("Escape")
+                    check(f"{w} {role} mobile menu closes",not ap.locator("#ws-navigation").is_visible())
+                if role=="member":
+                    ap.goto(BASE+"/pages/#/admin/overview",wait_until="domcontentloaded")
+                    ap.get_by_role("heading",name="Access denied",exact=True).wait_for(timeout=20000)
+                    check(f"{w} non-admin cannot open admin",ap.locator(".ws-admin-enterprise").count()==0)
+                check(f"{w} {role} no page exceptions",not ae,ae)
+            except Exception as e:
+                check(f"{w} {role} workspace acceptance",False,str(e))
+            finally:
+                authctx.close()
         check(f"{w} no page exceptions",not errors,errors)
         ctx.close()
     browser.close()
