@@ -32,7 +32,7 @@ with sync_playwright() as p:
         ctx.route("**/*",intercept)
         page=ctx.new_page(); errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
-        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero")]:
+        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row")]:
             try:
                 page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
                 page.locator(selector).first.wait_for(state="visible",timeout=25000)
@@ -133,6 +133,24 @@ with sync_playwright() as p:
                     page.keyboard.press("Tab")
                     focus=page.evaluate("(()=>{const s=getComputedStyle(document.activeElement);return {width:parseFloat(s.outlineWidth),style:s.outlineStyle}})()")
                     check(f"{w} keyboard focus",focus["width"]>=2 and focus["style"]!="none",focus)
+                if name=="comparison":
+                    check(f"{w} comparison navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} preselected brokers",page.locator(".bc-slot-selected").count()==2)
+                    check(f"{w} unique selection",page.locator('[data-compare]').nth(1).locator('option[value="qa-broker-01"]').count()==0)
+                    check(f"{w} regulatory records",page.locator(".bc-table").get_by_text("FCA",exact=True).count()==2)
+                    check(f"{w} missing fee data",page.locator(".bc-unavailable").count()>=4)
+                    page.locator("#bc-differences").check()
+                    check(f"{w} difference filter",page.locator(".bc-no-differences").count()==1)
+                    page.locator("#bc-differences").uncheck()
+                    page.locator("[data-bc-search]").nth(2).fill("QA Broker 03")
+                    check(f"{w} searchable selection",page.locator("[data-compare]").nth(2).locator("option").count()==2)
+                    page.locator("[data-compare]").nth(2).select_option("qa-broker-03")
+                    check(f"{w} add broker",page.locator(".bc-slot-selected").count()==3)
+                    page.locator('[data-bc-remove="2"]').click()
+                    check(f"{w} remove broker",page.locator(".bc-slot-selected").count()==2)
+                    page.locator("#bc-clear").click()
+                    check(f"{w} clear comparison",page.locator(".bc-empty").count()==1)
+                    check(f"{w} empty difference disabled",page.locator("#bc-differences").is_disabled())
                 if name=="profile":
                     page.locator(".bp-tabs [data-pp-tab=accounts]").click()
                     check(f"{w} account tab",page.locator("#pp-content h2").first.inner_text()=="Account Types")
@@ -150,4 +168,4 @@ with sync_playwright() as p:
 report={"fixture_only":True,"widths":WIDTHS,"captures":len(list(OUT.glob("*.png"))),"checks":results,"failures":[r for r in results if not r["passed"]]}
 (OUT/"report.json").write_text(json.dumps(report,indent=2))
 print(json.dumps({"captures":report["captures"],"checks":len(results),"failures":report["failures"]}))
-if report["failures"] or report["captures"]!=24: sys.exit(1)
+if report["failures"] or report["captures"]!=32: sys.exit(1)

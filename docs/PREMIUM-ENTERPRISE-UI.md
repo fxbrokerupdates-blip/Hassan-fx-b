@@ -57,3 +57,6 @@ Owner requested an even more premium sidebar. Flat accordion structure, edge-to-
 
 ## Directory final detail 13 — 2026-12-09
 Owner approved the compact Smart Filters direction subject to minor corrections. Replaced emoji country indicators with local inline SVG flags for unambiguous regulatory authority mappings, aligned native platform checkboxes in a separate row from decorative platform icons, and added browser assertions for flag rendering, non-overlap and selection. No changes to broker data, official logo assets, ratings, source validation or existing filter conditions. Final acceptance and live rendered inspection remain required.
+
+## Broker comparison enterprise 14 — 2026-12-09
+Premium shared navigation and reference ticker, compact hero, four searchable native selection cards, unique selection, incoming selected query, remove/reset controls, categorized comparison with loaded regulatory records, source links, differences-only filter and honest unavailable fee states. Responsive table region, footer and reduced-motion support. Isolated eight-width comparison tests added. No new provider, data, database or DNS changes. Exact release acceptance and rendered inspection pending.
