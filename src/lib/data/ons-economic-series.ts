@@ -1,5 +1,12 @@
 // ONS v1 data API; historical monthly observations, not release vintages.
 export const ONS_CPI_URL="https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7g7/mm23";
+const monthNames=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+function monthNumber(x:unknown){
+ if(typeof x!=="string")return null;
+ if(/^(0[1-9]|1[0-2])$/.test(x))return x;
+ const i=monthNames.indexOf(x.toUpperCase());
+ return i<0?null:String(i+1).padStart(2,"0");
+}
 function obj(x:unknown):Record<string,unknown>{if(!x||typeof x!=="object"||Array.isArray(x))throw Error("Invalid ONS object");return x as Record<string,unknown>;}
 export function parseOnsCpi(raw:string,now:Date){
  if(raw.length>2_000_000||!Number.isFinite(now.getTime()))throw Error("Invalid ONS response");
@@ -10,8 +17,10 @@ export function parseOnsCpi(raw:string,now:Date){
  const latest=now.toISOString().slice(0,7);
  for(const item of b.months){
   const p=obj(item);
-  if(typeof p.year!=="string"||!/^\d{4}$/.test(p.year)||typeof p.month!=="string"||!/^(0[1-9]|1[0-2])$/.test(p.month))throw Error("Invalid ONS period");
-  const period=p.year+"-"+p.month;
+  const month=monthNumber(p.month);
+  if(typeof p.year!=="string"||!/^\d{4}$/.test(p.year)||!month)throw Error("Invalid ONS period");
+  const period=p.year+"-"+month;
+  if(typeof p.date==="string"&&p.date!==p.year+" "+monthNames[Number(month)-1]&&p.date!==period)throw Error("Conflicting ONS date");
   if(seen.has(period)||period>latest)throw Error("Duplicate or future ONS period");
   seen.add(period);
   if(p.value===""||p.value===null||p.value==="..")continue;
