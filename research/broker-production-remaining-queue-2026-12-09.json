@@ -1,0 +1,580 @@
+{
+  "date": "2026-12-09",
+  "scope": "Production database field population, not approval or publication acceptance",
+  "counts": {
+    "total": 100,
+    "websites": 100,
+    "deposit": 100,
+    "platforms": 100,
+    "account_types": 100,
+    "instruments": 100,
+    "payment_methods": 100,
+    "founded_year": 100,
+    "headquarters": 100,
+    "logos": 8,
+    "fully_verified": 0,
+    "sources": 793
+  },
+  "logoQueue": [
+    {
+      "slug": "activtrades",
+      "website_url": "https://www.activtrades.com/en/forex",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "acy",
+      "website_url": "https://acy.com/en/products/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "admirals",
+      "website_url": "https://admiralmarkets.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "amana",
+      "website_url": "https://amana.app/legal-documents",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "anzo-capital",
+      "website_url": "https://www.anzocapital.com/en",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "atfx",
+      "website_url": "https://www.atfx.com/en/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "avatrade",
+      "website_url": "https://www.avatrade.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "axi",
+      "website_url": "https://www.axi.com/int",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "axiory",
+      "website_url": "https://www.axiory.com/markets/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "blackbull",
+      "website_url": "https://blackbull.com/en/trading/instruments/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "blueberry",
+      "website_url": "https://blueberrymarkets.com/trading/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "capex",
+      "website_url": "https://www.capex.com/eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "capital-com",
+      "website_url": "https://capital.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "cfi",
+      "website_url": "https://cfi.trade/en/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "charles-schwab",
+      "website_url": "https://www.schwab.com/learn/story/what-is-forex-trading",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "cmc-markets",
+      "website_url": "https://www.cmcmarkets.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "colmex-pro",
+      "website_url": "https://www.colmexpro.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "d-prime",
+      "website_url": "https://www.dooprime.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "dukascopy",
+      "website_url": "https://www.dukascopy.com/swiss/english/forex/trading/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "easymarkets",
+      "website_url": "https://www.easy-markets.com/int/en-my/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "eightcap",
+      "website_url": "https://www.eightcap.com/en/traders/markets/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "equiti",
+      "website_url": "https://www.equiti.com/sc-en/products/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "errante",
+      "website_url": "https://www.errante.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "etoro",
+      "website_url": "https://www.etoro.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "exness",
+      "website_url": "https://www.exness.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fbs",
+      "website_url": "https://fbs.com/trading/specs/forex",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "finansero",
+      "website_url": "https://www.finansero.com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "finpros",
+      "website_url": "https://www.finpros.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "forex-com",
+      "website_url": "https://www.forex.com/en/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fortrade",
+      "website_url": "https://www.fortrade.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fp-markets",
+      "website_url": "https://www.fpmarkets.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fusion-markets",
+      "website_url": "https://fusionmarkets.com/Trading/Forex",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fxcc",
+      "website_url": "https://www.fxcc.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fxcm",
+      "website_url": "https://www.fxcm.com/markets/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fxgrow",
+      "website_url": "https://www.fxgrow.com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fxgt",
+      "website_url": "https://fxgt.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fxopen",
+      "website_url": "https://fxopen.com/en/forex-trading/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fxpesa",
+      "website_url": "https://www.fxpesa.com/ke-en/about-us/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fxpro",
+      "website_url": "https://www.fxpro.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fxtm",
+      "website_url": "https://www.fxtm.com/trading-instruments/forex",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "fxtrading-com",
+      "website_url": "https://help.fxtrading.com/en/articles/11470819-introduction-to-fxtrading-com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "gbe-brokers",
+      "website_url": "https://www.gbebrokers.com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "global-prime",
+      "website_url": "https://globalprime.com/trading/forex",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "go-markets",
+      "website_url": "https://www.gomarkets.com/en/markets/forex-cfds",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "hantec-markets",
+      "website_url": "https://hmarkets.com/trading-markets/currencies/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "hfm",
+      "website_url": "https://www.hfm.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "hycm",
+      "website_url": "https://hycm.com/en/products",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "ic-markets",
+      "website_url": "https://www.ic.com/en/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "ig",
+      "website_url": "https://www.ig.com/en",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "ingot-brokers",
+      "website_url": "https://ingotbrokers.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "instaforex",
+      "website_url": "https://www.instaforex.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "interactive-brokers",
+      "website_url": "https://www.interactivebrokers.com/en/trading/products-spot-currencies.php?menu=B",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "ironfx",
+      "website_url": "https://www.ironfxglobal.com/en/markets/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "jfd",
+      "website_url": "https://www.jfdbrokers.com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "libertex",
+      "website_url": "https://libertex.com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "lirunex",
+      "website_url": "https://www.lirunex.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "liteforex",
+      "website_url": "https://www.liteforex.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "lmax-global",
+      "website_url": "https://www.lmax.com/global/trading/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "markets-com",
+      "website_url": "https://www.markets.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "moneta-markets",
+      "website_url": "https://www.monetamarkets.com/trading/products/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "multibank-group",
+      "website_url": "https://multibankfx.com/en/products/forex",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "naga",
+      "website_url": "https://www.nagamarkets.com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "oanda",
+      "website_url": "https://www.oanda.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "octa",
+      "website_url": "https://www.octabroker.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "oexn",
+      "website_url": "https://www.oexn.com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "oneroyal",
+      "website_url": "https://www.oneroyal.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "oqtima",
+      "website_url": "https://www.oqtima.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "orbex",
+      "website_url": "https://www.orbex.com.cy",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "pepperstone",
+      "website_url": "https://pepperstone.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "phillip-nova",
+      "website_url": "https://www.phillipnova.com.sg/products/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "plus500",
+      "website_url": "https://www.plus500.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "pu-prime",
+      "website_url": "https://www.puprime.com/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "purple-trading",
+      "website_url": "https://www.purple-trading.com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "roboforex",
+      "website_url": "https://roboforex.com/forex-trading/assets/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "scope-markets",
+      "website_url": "https://www.scopemarkets.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "skilling",
+      "website_url": "https://www.skilling.com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "spreadex",
+      "website_url": "https://www.spreadex.com/financials/markets/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "squaredfinancial",
+      "website_url": "https://www.squaredfinancial.com",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "swissquote",
+      "website_url": "https://www.swissquote.com/en-ch/private/trade/products/forex",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "tastyfx",
+      "website_url": "https://www.tastyfx.com/markets/forex-trading/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "thinkmarkets",
+      "website_url": "https://www.thinkmarkets.com/en/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "tickmill",
+      "website_url": "https://www.tickmill.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "tmgm",
+      "website_url": "https://www.tmgm.com/en/trading/forex",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "trade-nation",
+      "website_url": "https://tradenation.com/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "trading-212",
+      "website_url": "https://www.trading212.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "trading-com",
+      "website_url": "https://www.trading.com/us/t1-account",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "trive",
+      "website_url": "https://www.trive.com/trading-forex-cfds",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "vantage",
+      "website_url": "https://www.vantagemarkets.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "vt-markets",
+      "website_url": "https://www.vtmarkets.com/en-asia/forex/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "windsor-brokers",
+      "website_url": "https://en.windsorbrokers.com/contact/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "xm",
+      "website_url": "https://www.xm.com/",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    },
+    {
+      "slug": "xtrend",
+      "website_url": "https://www.xtrend.eu",
+      "state": "requires official asset, usage review, local bytes, SHA-256 and acceptance"
+    }
+  ],
+  "regulatoryQueue": [
+    {
+      "slug": "activtrades",
+      "regulator": "FCA — ActivTrades Plc",
+      "license_number": "434413",
+      "status": "unverified",
+      "verification_url": "https://www.fca.org.uk/news/warnings/robo-investor-clone-fca-authorised-firm-clone-fca-authorised-firm"
+    },
+    {
+      "slug": "acy",
+      "regulator": "ASIC — ACY Securities Pty Ltd (January 2026 issuer report; current licence check pending)",
+      "license_number": null,
+      "status": "unverified",
+      "verification_url": "https://download.asic.gov.au/media/tq0he35c/rep828-published-20-january-2026.pdf"
+    },
+    {
+      "slug": "blueberry",
+      "regulator": "ASIC — Blueberry Australia Pty Ltd (January 2026 issuer report; current licence check pending)",
+      "license_number": null,
+      "status": "unverified",
+      "verification_url": "https://download.asic.gov.au/media/tq0he35c/rep828-published-20-january-2026.pdf"
+    },
+    {
+      "slug": "d-prime",
+      "regulator": "FCA — D Prime Vanuatu Limited (UK warning listed 13 November 2026; current home licence pending)",
+      "license_number": null,
+      "status": "unverified",
+      "verification_url": "https://www.fca.org.uk/news-warnings-glossary/d"
+    },
+    {
+      "slug": "equiti",
+      "regulator": "FCA — Equiti Capital UK Limited",
+      "license_number": "528328",
+      "status": "unverified",
+      "verification_url": "https://www.fca.org.uk/news/warnings/fx-digital-fx-digitalcom-clone-fca-authorised-firm"
+    },
+    {
+      "slug": "hantec-markets",
+      "regulator": "FCA — Hantec Markets Limited",
+      "license_number": "502635",
+      "status": "unverified",
+      "verification_url": "https://www.fca.org.uk/news/warnings/live-forex-times-clone-fca-authorised-firm"
+    },
+    {
+      "slug": "hycm",
+      "regulator": "FCA — HYCM Capital Markets (UK) Limited",
+      "license_number": "186171",
+      "status": "unverified",
+      "verification_url": "https://www.fca.org.uk/news/warnings/hycmcapitalmarkets-clone-fca-authorised-firm"
+    },
+    {
+      "slug": "multibank-group",
+      "regulator": "DFSA — MEX Australia PTY LTD (DIFC branch; F004403 voluntarily withdrawn 19 August 2022; not DFSA-authorised)",
+      "license_number": "F004403",
+      "status": "unverified",
+      "verification_url": "https://www.dfsa.ae/alerts/clarification-regulatory-status-mex-australia-pty-ltd"
+    },
+    {
+      "slug": "orbex",
+      "regulator": "CySEC — ORBEX Ltd — indexed CySEC register: voluntary renunciation under examination; current disposition not independently live-confirmed",
+      "license_number": "124/10",
+      "status": "unverified",
+      "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37624/"
+    },
+    {
+      "slug": "squaredfinancial",
+      "regulator": "CySEC — Squared Financial (CY) Ltd — indexed CySEC register: voluntary renunciation under examination; current disposition not independently live-confirmed",
+      "license_number": "329/17",
+      "status": "unverified",
+      "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/"
+    },
+    {
+      "slug": "trade-nation",
+      "regulator": "FCA — Trade Nation Financial UK Ltd",
+      "license_number": "525164",
+      "status": "unverified",
+      "verification_url": "https://www.fca.org.uk/news/warnings/tradenauscom-tradenationfxscom-pctradenationfxcc-clone-fca-authorised-firm"
+    },
+    {
+      "slug": "trive",
+      "regulator": "MFSA — Trive Financial Services Europe Limited (onboarding restriction effective 1 September 2026; client-account transaction restriction 24 September; competent person appointed 7 October 2026)",
+      "license_number": null,
+      "status": "unverified",
+      "verification_url": "https://www.mfsa.mt/publication/regulatory-action-against-trive-financial-services-europe-limited-the-company/"
+    },
+    {
+      "slug": "vantage",
+      "regulator": "ASIC — Vantage Global Prime Pty Ltd (January 2026 issuer report; current licence check pending)",
+      "license_number": null,
+      "status": "unverified",
+      "verification_url": "https://download.asic.gov.au/media/tq0he35c/rep828-published-20-january-2026.pdf"
+    }
+  ],
+  "releaseGates": [
+    "Official local logos with reviewed permissions and hashes",
+    "Exact entity/account scope and all detailed evidence reviewed",
+    "Isolated backup/restore and migration rehearsal",
+    "Public and admin browser acceptance and real CI evidence"
+  ],
+  "decision": "No verified badge, active-licence status or unreviewed logo granted by this audit."
+}
