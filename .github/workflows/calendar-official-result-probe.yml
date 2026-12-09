@@ -16,13 +16,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Generate bounded dependency lock repair candidate
-        run: |
-          cp package-lock.json "$RUNNER_TEMP/before-lock.json"
-          npm audit fix --package-lock-only --ignore-scripts --no-fund
-          node -e 'const a=require(process.env.RUNNER_TEMP+"/before-lock.json"),b=require("./package-lock.json");for(const key of new Set([...Object.keys(a.packages),...Object.keys(b.packages)])){if(JSON.stringify(a.packages[key])!==JSON.stringify(b.packages[key]))console.log(JSON.stringify({key,before:a.packages[key],after:b.packages[key]}))}'
-          git diff --stat
-          npm audit --audit-level=low
+      - run: npm audit --audit-level=low
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
   official-result:
