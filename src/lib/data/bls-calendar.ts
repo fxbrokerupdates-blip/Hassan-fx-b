@@ -58,7 +58,7 @@ function parseOfficialCalendar(raw:string,provider:CalendarProvider):CollectedEv
     const when=time(dt.value,/\bTZID=([^;]+)/.exec(dt.params)?.[1]??"");
     const key=info.name+"|"+info.reference;
     if(seen.has(uid)||keys.has(key))throw Error("Duplicate calendar identity");
-    seen.add(uid);keys.add(key);out.push({...info,...when,uid:provider==="BEA"?"bea:"+uid:uid,sequence:Number(seq),cancelled:status==="CANCELLED",currency:"USD",provider,url:provider==="BEA"?BEA_FEED:BLS_FEED});
+    seen.add(uid);keys.add(key);out.push({...info,...when,utc:status==="TENTATIVE"?null:when.utc,uid:provider==="BEA"?"bea:"+uid:uid,sequence:Number(seq),cancelled:status==="CANCELLED",currency:"USD",provider,url:provider==="BEA"?BEA_FEED:BLS_FEED});
    }
    block=null;continue;
   }
@@ -74,7 +74,7 @@ export function mergeCollectedEvents(curated:EconomicEvent[],collected:Collected
  // Preserve evidence only when the collected schedule matches the exact release.
  const enriched=collected.map(c=>{
   const matches=curated.filter(e=>e.provider===c.provider&&e.currency===c.currency&&e.name===c.name&&e.date===c.date&&e.utc&&c.utc&&Date.parse(e.utc)===Date.parse(c.utc));
-  if(matches.length!==1||c.cancelled)return c;
+  if(matches.length!==1||c.cancelled||!c.utc)return c;
   const e=matches[0];
   return {...c,actual:e.actual,previous:e.previous,revisedPrevious:e.revisedPrevious,forecast:e.forecast};
  });
