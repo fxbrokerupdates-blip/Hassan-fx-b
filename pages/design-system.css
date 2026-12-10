@@ -1904,3 +1904,5 @@ body.reference-workspace .ws-enterprise .ws-main .ws-market-empty{background:#ed
 .ec-enterprise .fx-ec-impact{font-size:11px}
 .ec-enterprise .fx-ec-impact:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:1px}
 @media(max-width:600px){.ec-enterprise .fx-ec-controlbar{gap:5px}.ec-enterprise .fx-ec-controlbar button,.ec-enterprise .fx-ec-controlbar select{min-height:36px;padding:6px 8px}.ec-enterprise .fx-ec-more-content{left:0;right:auto}}
+
+.ec-enterprise .fx-ec-forecast-credit{margin:6px 0 0;color:#52647b;font-size:11px}.ec-enterprise .fx-ec-forecast-credit a{color:#183d67;text-decoration:underline}
