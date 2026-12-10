@@ -126,6 +126,76 @@
         "https://www.xm.ke/mt4"
       ],
       "disclosures": "Editorially approved — TPXMGLOBAL Kenya Limited; Kenya Standard and Ultra Low retail accounts. 10 December 2026. Kenya retail account review: CMA indexed register lists TPXMGLOBAL Kenya Limited, licence 233; publisher legal pages confirm registration PVT-BEUX5EZV. Standard and Ultra Low each publish USD 5 equivalent opening minimum, Islamic option and negative balance protection subject to conditions. Kenya max leverage up to 400:1 depends on instrument. Main site advertises spreads from 0.8 pips, not an account-specific floor; exact per-account spreads and commissions not established by retrieved tables, do not infer global values. MT4 and MT5, subject to account eligibility. Specific deposit method availability shown in client portal; e-wallet and international wire withdrawal routes described, refunds to original method and profits to eligible routes. Publisher describes withdrawal processing within one business day after verification, clearing time varies. Partner referral information exists; exact entity-specific remuneration and acceptance not established. Promotions page exists; current eligibility and individual offer terms not verified, no live offer advertised. Excludes US, Canadian, Israeli and Iranian citizens and other sanctioned countries per publisher. Advantages: low published opening minimum and disclosed regional leverage. Limitations: variable costs, high CFD risk, method and country restrictions. Retail loss percentage not established; leveraged CFDs carry high risk of rapid losses. No endorsement or release approval. Direct CMA page unavailable; indexed current listing and publisher confirm entity. Verify register again before production release. Editorial approval is scoped content approval, not production release."
+    },
+    {
+      "slug": "oanda",
+      "entity": "OANDA Asia Pacific Pte. Ltd.",
+      "jurisdiction": "Singapore",
+      "scope": "Singapore retail OANDA One and published pricing tiers",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://eservices.mas.gov.sg/fid/institution/detail/1792-OANDA-Asia-Pacific-Pte-Ltd",
+      "evidence": [
+        "https://www.oanda.com/sg-en/trading/account-comparison/",
+        "https://www.oanda.com/sg-en/trading/our-pricing/",
+        "https://www.oanda.com/sg-en/legal/margin-rates-retail/",
+        "https://www.oanda.com/sg-en/trading/accredited-investor/",
+        "https://www.oanda.com/sg-en/trading/deposits-and-withdrawals/",
+        "https://help.oanda.com/sg/en/faqs/withdrawal-methods-sg.htm",
+        "https://help.oanda.com/sg/en/faqs/minimum-deposit-requirement.htm",
+        "https://help.oanda.com/sg/en/faqs/oanda-division.htm",
+        "https://www.oanda.com/sg-en/offers/",
+        "https://partners.oanda.com/en/partner-programmes/"
+      ],
+      "disclosures": "Editorially approved — OANDA Asia Pacific Pte. Ltd.; Singapore retail OANDA One and published pricing tiers. 10 December 2026. MAS directory identifies OANDA Asia Pacific Pte. Ltd. as a capital markets services licensee for OTC derivatives; no separate licence number displayed. Singapore retail pricing review: no standard opening or balance minimum, margin funds still needed. Premium tier qualification is SGD 20,000 or more than USD 30m traded in three months; Premium Plus SGD 100,000 or more than USD 200m in three months. Spread-only pricing includes the trade commission in the spread; core pricing advertises major FX spreads from zero with separate charges. Retrieved pricing and tier pages quote different commission bases/amounts (USD 3 per 100,000 vs USD 50/40 per million); exact current applicable schedule not established, confirm tier/sub-account and charging basis before trading. Retail FX margin example 5%, equivalent to 20:1; instrument-specific schedule applies. Singapore web/mobile, MT5 and TradingView; MT4 availability depends on sub-account. Bank transfer/FAST and eligible original payment methods; withdrawals generally returned to verified same-name account in original currency, with local bank transfers typically 1–2 business days and internet banking transfers 2–3 business days; banks may take longer. Swap-free Singapore terms not established; separate global entity terms do not apply. Group partner programme includes Singapore in entity list, acceptance and actual rates subject to agreement. Referral and other offers listed, current campaign dates/eligibility not verified; no live offer endorsed. Residency determines contracting division; exact exhaustive exclusions not established. Advantages: published pricing/margin schedules, several platforms, no standard opening minimum. Limitations: leverage, variable spreads, financing costs and inconsistent retrieved fee schedules; CFDs may cause substantial rapid losses. Current loss percentage not established. Editorial scope only, not release approval."
+    },
+    {
+      "slug": "fxtm",
+      "entity": "Exinity Capital East Africa Limited",
+      "jurisdiction": "Kenya",
+      "scope": "Kenya retail account comparison — final editorial review held",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://licensees.cma.or.ke/licenses/5/?q=E",
+      "evidence": [
+        "https://www.fxtm.com/en-KE/trading/accounts/",
+        "https://www.fxtm.com/en-KE/trading/accounts/advantage/",
+        "https://www.fxtm.com/en-KE/trading/accounts/advantage-plus/",
+        "https://www.fxtm.com/en-KE/trading/terms/margin-requirements/",
+        "https://www.fxtm.com/en-KE/trading/terms/deposits-withdrawals/",
+        "https://www.fxtm.com/en-KE/help/trading-account/account-types-and-conditions/leverage-offering/",
+        "https://www.fxtm.com/en/help/trading-accounts/account-types-and-conditions/how-much-do-i-need-to-get-started/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Exinity Capital East Africa Limited; Kenya retail account comparison — final editorial review held. 10 December 2026. CMA indexed register identifies Kenya entity Exinity Capital East Africa Limited, licence 135; direct regulator page unavailable, publisher confirms identity. Official Kenya margin page limits all accounts/assets to maximum 1:400, resolving prior generic 1:3000 claim. Advantage raw spreads from zero, commission from USD 3.50 per lot in retrieved comparison (charging basis requires confirmation). Older Kenya comparison lists Advantage Plus from 1.5 pips with no commission and USD 200 opening deposit; newer indexed menu advertises Rewards Plus at USD 100, from 1.5 pips and no commission. Older menu also references Edge/Micro; newer and opened snapshots do not reconcile current roster. Advantage Stocks older comparison USD 200, from 2 cents, no commission, 1:1, swap-free not applicable. Advantage and Advantage Plus swap-free available subject to terms. Payment and processing times depend on method and portal schedule; no universal time established. Withdrawal after no trading may incur banking costs or 3% charge per published terms. Kenya-specific affiliate commercial terms not established; rewards advertised, current campaign eligibility requires confirmation. Exact excluded-country list for Kenya not established; do not infer global availability. Advantages: entity-specific margin and account conditions available. Limitations: leverage, variable pricing, conflicting account menu/minimums and funding charges. CFD risk of rapid losses; exact current loss percentage not established. Hold editorial approval until current account roster and applicable opening amounts are reconciled."
+    },
+    {
+      "slug": "blackbull",
+      "entity": "Black Bull Group Limited",
+      "jurisdiction": "New Zealand",
+      "scope": "New Zealand derivatives issuer — review held until group account conditions scoped",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
+      "evidence": [
+        "https://blackbull.com/en/our-company/account-comparison/",
+        "https://blackbull.com/en/support/commissions-explained/",
+        "https://blackbull.com/en/support/what-are-your-minimum-deposits/",
+        "https://blackbull.com/en/support/restricted-countries/",
+        "https://blackbull.com/en/support/swap-free-accounts/",
+        "https://blackbull.com/en/support/swap-free-admin-charges/",
+        "https://blackbull.com/en/support/deposit-and-withdrawal-processing-times/",
+        "https://partners.blackbull.com/en/about/legal/compliance/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Black Bull Group Limited; New Zealand derivatives issuer — review held until group account conditions scoped. 10 December 2026. FMA official licensed-provider entry identifies Black Bull Group Limited, FSP403326, as licensed derivatives issuer. NZ website limits the offer to NZ residents and excludes EU, UK and India residents. Group account comparison shows ECN Standard, ECN Prime and Prime+, no opening minimum, Standard spread from 0.8 pips with no commission, Prime from zero with USD 3 per lot per side; Prime+ group pages show rebates and different effective commission descriptions. Current direct account comparison unavailable; exact contracting entity applicability, NZ leverage limits and Prime+ charge basis unresolved. Group swap-free policy lists eligible countries and administrative charges after five rollover periods; NZ-specific eligibility not established, do not apply other entities' swap-free terms. Payment guide lists method-dependent fees and timing; international bank transfers usually 1–3 business days after approval, additional bank delays possible; exact NZ methods and fees confirm in portal. Partner materials exist, exact NZ eligibility and terms not established; current verified promotion not established. Pros: FMA licence identity and group account comparison. Limitations: variable derivatives pricing, high leverage risk, scope of group terms uncertain; current NZ-specific loss warning and leverage schedule must be checked. Hold editorial approval pending direct NZ account-specific terms; no global authorization or recommendation."
     }
   ],
   "remainingProfiles": "Continue only genuinely unresolved fields from existing launch30 individual audit; no new audit.",
