@@ -78,9 +78,12 @@
       "evidence": [
         "https://archive.sbp.org.pk/epd/2022/FECL8.htm",
         "https://rbi.org.in/Scripts/bs_viewcontent.aspx?Id=4235",
-        "https://www.sc.com.my/resources/media/investor-alert-updates/investor-alert-list-as-at-2312026"
+        "https://www.sc.com.my/resources/media/investor-alert-updates/investor-alert-list-as-at-2312026",
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/81668/",
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+        "https://www.cysec.gov.cy/CMSPages/GetFile.aspx?guid=6734e2dc-6983-4f70-b07d-a66861dcbd41"
       ],
-      "disclosures": "Editorially reviewed, not approved — Octa/OctaFX regulatory warning review. 10 December 2026. SBP circular of 18 May 2022 names OctaFX among offshore forex platforms and describes prohibited purchases/remittances by Pakistan residents absent applicable permission. RBI current official alert-list search index lists OctaFX among unauthorized forex platforms; direct page retrieval failed. Malaysia SC announcement of 23 January 2026 names Octa My Sdn Bhd; this named entity must not be conflated with every group entity. Current contractual issuer, regional account schedule and eligibility remain unverified. No local authorization or promotional recommendation; hold.",
+      "disclosures": "Editorially reviewed, not approved — Octa/OctaFX regulatory warning review. 10 December 2026. SBP circular of 18 May 2022 names OctaFX among offshore forex platforms and describes prohibited purchases/remittances by Pakistan residents absent applicable permission. RBI current official alert-list search index lists OctaFX among unauthorized forex platforms; direct page retrieval failed. Malaysia SC announcement of 23 January 2026 names Octa My Sdn Bhd; this named entity must not be conflated with every group entity. Current contractual issuer, regional account schedule and eligibility remain unverified. No local authorization or promotional recommendation; hold. Additional 10 December official CySEC indexed firm record identifies Octa Markets Cyprus Ltd, licence 372/18, company 359992, reception/transmission, execution and dealing on own account in specified instruments; approved domains include octabroker.eu and octaeu.com. This is a distinct Cyprus entity and does not establish authorization for Asian clients. Official CySEC board announcement dated 3 September 2025 (decision 25 August 2025), visually verified page 1, states that the beneficial owner's voting rights over 95% of shares were suspended and management duties prohibited; do not equate this action with a broker licence suspension. Current judicial outcome or subsequent modification not independently established. Preserve country warnings and hold pending current retail terms, contracting entity and regulatory outcome.",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
       "publicationMode": "text_only"
@@ -92,9 +95,12 @@
       "decision": "editorial_reviewed_scope_pending_final_approval",
       "scope": "Pakistan regulatory warning review; brand/entity mapping pending",
       "evidence": [
-        "https://archive.sbp.org.pk/epd/2022/FECL8.htm"
+        "https://archive.sbp.org.pk/epd/2022/FECL8.htm",
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37685/",
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+        "https://www.easy-markets.com/eu/about/forex-account/"
       ],
-      "disclosures": "Editorially reviewed, not approved — easyMarkets country-specific review. 10 December 2026. SBP circular of 18 May 2022 names Easy Forex among offshore platforms and explains restrictions on Pakistan residents' offshore forex purchases and remittances. Verify historical Easy Forex name relationship and current contracting entity before attributing the named warning to any specific current licensee. No claim of Pakistan authorization, no local promotional CTA; current account pricing, regulator and country eligibility pending. Hold.",
+      "disclosures": "Editorially reviewed, not approved — easyMarkets country-specific review. 10 December 2026. SBP circular of 18 May 2022 names Easy Forex among offshore platforms and explains restrictions on Pakistan residents' offshore forex purchases and remittances. Verify historical Easy Forex name relationship and current contracting entity before attributing the named warning to any specific current licensee. No claim of Pakistan authorization, no local promotional CTA; current account pricing, regulator and country eligibility pending. Hold. Additional 10 December verification: CySEC current official firm index identifies Easy Forex Trading Ltd, licence 079/07. Official approved-domain listing associates easy-markets.com/eu, easymarkets.eu and easy-forex.com with this company, supporting the historic brand/domain connection. Do not conclude the Pakistan warning refers to every present legal entity. The opened EU account comparison URL redirects to the international table showing leverage up to 1:2000 and separate Standard/VIP prices; those terms cannot be assigned to Cyprus retail clients. Alternate easymarkets.eu inaccessible. Hold exact EU pricing, payments, eligibility and local regulatory approval; no promotion in unverified jurisdictions.",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
       "publicationMode": "text_only"
@@ -220,19 +226,23 @@
       "slug": "instaforex",
       "entity": "Instant Trading EU Ltd",
       "jurisdiction": "Cyprus",
-      "scope": "EU retail ECN accounts, current commercial schedule unresolved",
+      "scope": "Instant Trading EU Ltd, Cyprus retail MT4 floating-spread ECN, ECN PRO and ECN VIP accounts only; MT5 excluded",
       "evidence": [
         "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/71294/",
         "https://www.cysec.gov.cy/entities/investment-firms/approved-domains/",
         "https://www.instaforex.eu/account_types",
         "https://www.instaforex.eu/deposit_withdrawal",
-        "https://support.instaforex.eu/faq/general-information/minimum-deposit-leverage-trade-volume"
+        "https://support.instaforex.eu/faq/general-information/minimum-deposit-leverage-trade-volume",
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+        "https://www.instaforex.eu/account_registration",
+        "https://www.instaforex.eu/regulation"
       ],
-      "disclosures": "Editorially reviewed, not approved — Instant Trading EU Ltd. 10 December 2026. CySEC official index identifies licence 266/15 and approved instaforex.eu domain. EU table lists ECN Mini and ECN raw pricing, opening minima EUR 200 and EUR 1,000 respectively, and separate platform-dependent rates. Table footnote and headline FX commissions are not fully reconciled; older account page references different minima. EU help lists 30:1 maximum leverage. Deposit fees reimbursed subject to terms, withdrawal fees vary, typical arrival 1–3 business days and up to 10 in some cases. Margin call 100%, stop out 50%. Hold current full roster, pricing, Islamic and residence eligibility. No offshore group rates or local Asian authorization inferred.",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "disclosures": "Editorially approved — Instant Trading EU Ltd, Cyprus retail MT4 floating-spread account scope, 10 December 2026. Current CySEC indexed firm record identifies licence 266/15 and registration 266937; regulator approved-domain list includes instaforex.eu. Direct register page could not be opened; current indexed official record and live registration page identify the same company. EU account comparison and registration page agree on MT4 deposit tiers: ECN EUR 200, ECN PRO EUR 2,000, ECN VIP EUR 10,000 (or currency equivalent). Advertised indicative forex spread values in quote-price units are respectively 0.00010, 0.00007 and 0.00003; actual instrument spread may vary and these values are not universal pip floors. Retail maximum 30:1, 100% margin call and 50% stop out; FX minimum order typically 0.01 lot subject to account conditions (VIP table lists 0.1 lot while registration states 0.01; confirm). Separate FX commission amount is not represented as zero absent confirmed instrument schedule. MT5 raw-spread ECN/ECN Mini pricing is explicitly outside approval because table and footnote differ on commission basis; MT5 thresholds are separate. EU funding page lists eligible cards, bank and e-wallet methods; publisher reimburses deposit charges subject to terms, withdrawal fees vary. Example MT4 ECN SEPA fee EUR 20 up to EUR 20,000, card fee EUR/USD 1, normally handled by next working day, arrival depends on provider; not a guaranteed payout. Overnight swap applies; current Islamic terms, partner remuneration, offers and full residence eligibility not independently verified. Registration identifies US residents as excluded and includes risk/appropriateness acknowledgement. Current retail loss percentage not established; leveraged CFDs can cause rapid losses. No authorization in Pakistan, India or Malaysia inferred. Text branding only, production release held. Current record and all other account scopes require reconfirmation before release.",
+      "decision": "editorial_approved",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
-      "publicationMode": "text_only"
+      "publicationMode": "text_only",
+      "approvedOn": "2026-12-10"
     },
     {
       "slug": "d-prime",
