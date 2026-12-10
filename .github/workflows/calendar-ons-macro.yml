@@ -1,0 +1,41 @@
+name: ONS GDP and retail data acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/**','.github/workflows/calendar-ons-macro.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check backend/calendar-api/api/calendar/public.mjs && node --test backend/calendar-api/ons-macro.test.mjs
+      - name: Retrieve official published GDP and retail releases
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {onsFeed,parseOnsCalendar} from './backend/calendar-api/ons-calendar.mjs';
+          import {onsMacroIdentity,macroBulletinLink,parseOnsMacro,archiveOnsMacro} from './backend/calendar-api/ons-macro.mjs';
+          const read=async(url,accept)=>{const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{Accept:accept,'User-Agent':'FXBrokerUpdates original ONS release acceptance'}});if(!r.ok)throw Error('HTTP '+r.status);const s=await r.text();if(s.length>2000000)throw Error('Too large');return s;};
+          const now=new Date(),events=new Map(),failures=[],observations=[];
+          for(const offset of [0,-60,-120]){
+            try{for(const e of parseOnsCalendar(await read(onsFeed(new Date(now.getTime()+offset*86400000),'type-published'),'application/json')))if(onsMacroIdentity(e)&&e.utc&&!e.cancelled&&Date.parse(e.utc)<=now.getTime())events.set(e.uid,e)}catch(e){failures.push({offset,error:e.message});}
+          }
+          const sorted=[...events.values()].sort((a,b)=>Date.parse(b.utc)-Date.parse(a.utc));
+          const seen=new Set(),latest=[];
+          for(const kind of ['monthly','retail','quarterly']){
+            const release=sorted.find(e=>onsMacroIdentity(e).kind===kind);assert.ok(release,kind);
+            const url=macroBulletinLink(await read(release.url,'text/html'),release),rows=parseOnsMacro(await read(url,'text/html'),url,release,now);
+            assert.ok(rows.length>=1);latest.push(...rows);seen.add(release.uid);observations.push(...archiveOnsMacro(rows,now));
+          }
+          console.log('ONS_MACRO_LIVE '+JSON.stringify(latest.map(r=>({name:r.name,actual:r.actual.value,previous:r.previous?.value,revised:r.revisedPrevious?.value}))));
+          for(const release of sorted.filter(e=>!seen.has(e.uid)).slice(0,10)){
+            try{const url=macroBulletinLink(await read(release.url,'text/html'),release);observations.push(...archiveOnsMacro(parseOnsMacro(await read(url,'text/html'),url,release,now),now));}catch(e){failures.push({release:release.name,error:e.message});if(e.message==='HTTP 429')break;}
+          }
+          console.log('ONS_MACRO_ARCHIVE '+JSON.stringify({observations,failures}));
+          assert.ok(observations.length>=8);
+          JS
