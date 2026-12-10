@@ -24,17 +24,21 @@
       "slug": "capital-com",
       "entity": "Capital Com Securities (Singapore) Pte. Ltd.",
       "jurisdiction": "Singapore",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
-      "scope": "Singapore CFD account",
+      "decision": "editorial_approved",
+      "scope": "Capital Com Securities (Singapore) Pte. Ltd. Singapore retail CFD pricing; EUR/USD and Gold Spot instrument examples only",
       "evidence": [
         "https://eservices.mas.gov.sg/fid/institution/detail/437707-CAPITAL-COM-SECURITIES-SINGAPORE-PTE-LTD",
         "https://capital.com/en-sg/ways-to-trade/fees-and-charges",
-        "https://capital.com/en-sg"
+        "https://capital.com/en-sg",
+        "https://capital.com/en-sg/markets/forex/euro-us-dollar-rate",
+        "https://capital.com/en-sg/markets/commodities/gold-spot-commodity",
+        "https://help.capital.com/hc/en-us/articles/360016537600-How-long-do-withdrawals-take"
       ],
-      "disclosures": "Editorially reviewed, not approved — Capital Com Securities (Singapore) Pte. Ltd. Singapore CFD scope. 10 December 2026. MAS official directory search identifies entity; detailed record direct opening failed. Regional publisher fee index advertises minimum deposit and withdrawal of 20 SGD/USD/EUR/GBP, dynamic spreads, retail conversion charge 0.7% of spot forex rate, and overnight charges with some unleveraged exemptions. Singapore site advertises no deposit or withdrawal fees; bank/provider costs may apply. Exact current retail leverage, funding timetable, eligibility and permissions require confirmation. No global terms imported; no claim of Pakistan or India authorization. Hold editorial approval.",
+      "disclosures": "Editorially approved — Capital Com Securities (Singapore) Pte. Ltd., Singapore retail CFD scope. 10 December 2026. MAS official financial institutions directory indexed entry identifies the company as a capital markets services licensee for securities, collective investment schemes and OTC derivatives, and custodial services. Publisher Singapore footer confirms UEN 202524623N and identifies the contracting Singapore entity. Direct MAS page opening was unavailable, but detailed indexed official entry was retrieved, not merely a group claim. Singapore charges page publishes deposit and withdrawal minima of 20 SGD/USD/EUR/GBP, no provider deposit/withdrawal or CFD trade commission, variable spreads, overnight financing on applicable markets, retail conversion markup 0.7%, professional 0.5%, and guaranteed-stop fee only on trigger. The Singapore EUR/USD instrument snapshot shows 5% margin (20:1), minimum quantity 100 and zero commission; Singapore Gold Spot CFD snapshot shows 20% margin (5:1), minimum quantity 0.01 and zero commission. These are instrument examples, not platform-wide caps or fixed spreads. Regional homepage identifies bank transfers and cards; group help last updated 13 October 2026 describes usual internal withdrawal processing within 24 hours and up to five business days for receipt, but Singapore-specific processing guarantee is not confirmed. Individual eligibility, country acceptance, swap-free availability, IB remuneration and current promotions not established; no local authorization for Pakistan, India or Malaysia inferred. Publisher Singapore risk disclosure warns losses can exceed initial investment; do not claim negative balance protection. Advantages: scoped regulator listing and transparent regional fees; limitations: variable costs, leveraged losses and country/eligibility restrictions. Text-only branding; production release held pending full release gates and reconfirmation of direct regulatory record.",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
-      "publicationMode": "text_only"
+      "publicationMode": "text_only",
+      "approvedOn": "2026-12-10"
     },
     {
       "slug": "dukascopy",
@@ -46,9 +50,18 @@
         "https://www.finma.ch/en/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf",
         "https://www.dukascopy.com/swiss/english/forex/trading/",
         "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/link/",
-        "https://www.dukascopy.com/land/trading/bank/home/"
+        "https://www.dukascopy.com/land/trading/bank/home/",
+        "https://www.finma.ch/en/finma-public/authorised-institutions-individuals-and-products",
+        "https://www.finma.ch/en/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?la=de#page=6",
+        "https://www.esisuisse.ch/en/banks/bank-search?q=dukascopy",
+        "https://www.dukascopy.com/swiss/english/about/fee-schedule/",
+        "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/margin/?ibref=510",
+        "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/swap-free-accounts/?mob=1",
+        "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/funding-facilities/",
+        "https://www.dukascopy.com/land/open-live/",
+        "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/link/?mob=1"
       ],
-      "disclosures": "Editorially reviewed, not approved — Dukascopy Bank SA, Swiss forex/CFD scope. 10 December 2026. Official FINMA bank list search index identifies Dukascopy Bank SA in Geneva as bank; full register document not independently inspected. Publisher Swiss trading page advertises USD 100 deposit while another Swiss bank landing page limits USD 100 ECN account offer to Dukascopy Europe; do not assume uniform Swiss bank minimum. Commission varies with account equity, deposit or turnover according to publisher. Need current exact Swiss account pricing, funding, leverage and eligibility; hold. No local Asian authorization inferred.",
+      "disclosures": "Editorially reviewed, not approved — Dukascopy Bank SA, Swiss forex/CFD scope. 10 December 2026. Official FINMA bank list search index identifies Dukascopy Bank SA in Geneva as bank; full register document not independently inspected. Publisher Swiss trading page advertises USD 100 deposit while another Swiss bank landing page limits USD 100 ECN account offer to Dukascopy Europe; do not assume uniform Swiss bank minimum. Commission varies with account equity, deposit or turnover according to publisher. Need current exact Swiss account pricing, funding, leverage and eligibility; hold. No local Asian authorization inferred. Additional 10 December verified source reconciliation: FINMA authorized bank list indexed page dated 2 November 2026 identifies Dukascopy Bank SA, Geneva, category 5, with no cessation marker; FINMA list landing page updated 9 December 2026, but that day's specific row not independently extracted and PDF screenshot failed. Current esisuisse member search lists Dukascopy Bank SA. Swiss JForex fee table specifies USD 35 per USD 1 million traded for currencies and USD 52.50 for metals/other listed assets at the smallest deposit/equity/volume tier, charged on each opening or closing trade; rates decline with deposit, equity or volume. Swiss margin page specifies default 100:1, up to 200:1 on request subject to restrictions and CHF 20 minimum equity (not opening deposit). Swiss swap-free terms add USD 5 per million for FX and USD 7.50 per million for metals/CFDs plus deficit adjustment conditions. Swiss funding page requires own-name sources; withdrawal fee table includes USD 19 SHA or USD 35 OUR bank transfer, EUR 2.30 SEPA, variable method charges. Direct Swiss forex and opening pages quote USD 100 but Swiss general features and bank landing pages attach different entity qualifications to the USD 100 minimum. Do not guarantee a universal Swiss opening amount. Current timing and exact residence eligibility also not confirmed. Material minimum/contracting scope discrepancy remains held.",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
       "publicationMode": "text_only"
@@ -227,9 +240,10 @@
         "https://www.vfsc.vu/financial-dealers-licensee-list/",
         "https://www.dooprime.com/license-and-regulations",
         "https://www.dooprime.com/media-center/trading-guides-education/ecn-vs-stp-account",
-        "https://www.dooprime.com/media-center/trading-guides-education/d-prime-trading-costs-explained-spreads-fees-commissions"
+        "https://www.dooprime.com/media-center/trading-guides-education/d-prime-trading-costs-explained-spreads-fees-commissions",
+        "https://www.dooprimeapec.com/accounts-comparison"
       ],
-      "disclosures": "Editorially reviewed, not approved — D Prime Vanuatu Limited. 10 December 2026. VFSC official licensee list shows 700238 active, classes A B C. Publisher licence page identifies separate Cyprus payment facilitator and expressly excludes Malaysia, Indonesia, Sri Lanka, UAE and other countries. Group guide advertises Cent USD 5, STP/ECN USD 100 opening minimum and ECN USD 3 per lot per side; entity-specific applicability and funding/withdrawal and swap-free schedules still need confirmation. Do not infer Pakistan or India local permission. Hold.",
+      "disclosures": "Editorially reviewed, not approved — D Prime Vanuatu Limited. 10 December 2026. VFSC official licensee list shows 700238 active, classes A B C. Publisher licence page identifies separate Cyprus payment facilitator and expressly excludes Malaysia, Indonesia, Sri Lanka, UAE and other countries. Group guide advertises Cent USD 5, STP/ECN USD 100 opening minimum and ECN USD 3 per lot per side; entity-specific applicability and funding/withdrawal and swap-free schedules still need confirmation. Do not infer Pakistan or India local permission. Hold. Additional 10 December check: regional group account comparison explicitly names Vanuatu company 700238 and Cyprus administrative/payment facilitator HE454169; FAQs advertise USD 5 Cent and USD 100 STP/ECN opening amounts. The same page explicitly describes itself as centralized group comparison information, so precise contracting applicability and fee basis cannot be presumed. Keep prior USD 3 commission claim unconfirmed for this entity; no current transaction or payment terms approval.",
       "decision": "editorial_reviewed_scope_pending_final_approval",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
