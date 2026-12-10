@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {BLS_FEED,BEA_FEED,parseBlsCalendar,parseBeaCalendar,mergeCollectedEvents} from '../../official-calendar.mjs';
 import {onsFeed,parseOnsCalendar} from '../../ons-calendar.mjs';
+import {BLS_RELEASES,parseBlsRelease,attachBlsActuals} from '../../bls-actuals.mjs';
 const allowed=new Set(['https://forexbrokerupdates.com','https://www.forexbrokerupdates.com']);
 const snapshot=JSON.parse(await readFile(new URL('../../snapshot.json',import.meta.url),'utf8'));
 const cache=new Map(),pending=new Map();
@@ -11,9 +12,9 @@ async function download(url,accept='text/calendar'){
  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>2000000)throw Error('Feed exceeds limit');chunks.push(value)}}finally{await reader.cancel().catch(()=>{})}
  return Buffer.concat(chunks).toString('utf8');
 }
-async function collect(provider,url,parse,now,loader=download){
+async function collect(provider,url,parse,now,loader=download,ttl=3600000){
  const old=cache.get(provider);
- if(old&&now.getTime()-old.attempt<3600000)return old;
+ if(old&&now.getTime()-old.attempt<ttl)return old;
  if(pending.has(provider))return pending.get(provider);
  const task=(async()=>{
   let record;
@@ -29,16 +30,16 @@ export default async function handler(req,res){
  if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
  if(req.method==='OPTIONS'){res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');res.setHeader('Access-Control-Max-Age','600');return res.status(204).end();}
  if(req.method!=='GET'){res.setHeader('Allow','GET, OPTIONS');return res.status(405).json({error:'Method not allowed'});}
- const now=new Date(),[bls,bea,ons]=await Promise.all([collect('BLS',BLS_FEED,parseBlsCalendar,now),collect('BEA',BEA_FEED,parseBeaCalendar,now),collect('ONS',null,x=>x,now,async()=>{
+ const now=new Date(),[bls,bea,ons,...actuals]=await Promise.all([collect('BLS',BLS_FEED,parseBlsCalendar,now),collect('BEA',BEA_FEED,parseBeaCalendar,now),collect('ONS',null,x=>x,now,async()=>{
   const rows=new Map();
   for(const type of ['type-upcoming','type-published','type-cancelled']){
    const response=await download(onsFeed(now,type),'application/json');
    for(const row of parseOnsCalendar(response))rows.set(row.uid,row);
   }
   return [...rows.values()];
- })]);
+ }),...Object.entries(BLS_RELEASES).map(([kind,url])=>collect('BLS-'+kind,url,raw=>[{...parseBlsRelease(kind,raw),retrievedAt:new Date().toISOString()}],now,u=>download(u,'text/html'),900000))]);
  const records={BLS:bls,BEA:bea,ONS:ons},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
- const rows=mergeCollectedEvents(snapshot.events,collected);
+ const rows=attachBlsActuals(mergeCollectedEvents(snapshot.events,collected),actuals.flatMap(x=>x.rows),now);
  const events=rows.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
  const upcoming=!e.utc?e.date>=now.toISOString().slice(0,10):Date.parse(e.utc)>now.getTime();
  const confirmed=!!e.uid&&!!e.utc&&fresh.has(e.provider);
@@ -47,5 +48,5 @@ export default async function handler(req,res){
  }).sort((a,b)=>(a.utc||a.date).localeCompare(b.utc||b.date)).slice(0,1000);
  // Shared CDN caching is intentional; upstream official subscription is not fetched on every browser refresh.
  res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=60');
- return res.status(200).json({schema:1,generatedAt:now.toISOString(),scheduleChecked:snapshot.scheduleChecked,sourceHealth:Object.fromEntries(Object.entries(records).map(([p,r])=>[p,{status:r.status,lastSuccess:r.lastSuccess,events:r.rows.length}])),mode:fresh.size?'official-schedule':'curated-only',events});
+ return res.status(200).json({schema:1,generatedAt:now.toISOString(),scheduleChecked:snapshot.scheduleChecked,sourceHealth:Object.fromEntries(Object.entries({...records,...Object.fromEntries(Object.keys(BLS_RELEASES).map((k,i)=>['BLS-'+k,actuals[i]]))}).map(([p,r])=>[p,{status:r.status,lastSuccess:r.lastSuccess,events:r.rows.length}])),mode:fresh.size?'official-schedule':'curated-only',events});
 }
