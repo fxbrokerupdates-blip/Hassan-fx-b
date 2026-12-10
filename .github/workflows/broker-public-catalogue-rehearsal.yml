@@ -6,7 +6,7 @@ on:
       - '.github/workflows/broker-public-catalogue-rehearsal.yml'
       - 'scripts/rehearse-broker-public-catalogue.sh'
       - 'research/broker-public-catalogue-rehearsal-fixture-2026-12-09.sql'
-      - 'research/broker-production-evidence-snapshot-v2-rehearsal-2026-12-09.sql'
+      - 'research/broker-production-evidence-snapshot-v*-rehearsal-*.sql'
   workflow_dispatch:
 permissions:
   contents: read
