@@ -1,0 +1,45 @@
+{
+  "parent": "d98722ff75ec795651cb170430d098b9369488e7",
+  "scope": "Original 30 only",
+  "date": "2026-12-10",
+  "production": {
+    "broker_total": 100,
+    "active": 30,
+    "archived": 70,
+    "logos_mapped": 3,
+    "formal_approvals": 0,
+    "source_references": 939,
+    "new_source_references": 10
+  },
+  "development": {
+    "new_facts": 39,
+    "per_broker": {
+      "avatrade": 7,
+      "go-markets": 12,
+      "hfm": 4,
+      "xtb": 12,
+      "saxo": 4
+    },
+    "all_facts": 1418,
+    "valid_brokers": 100,
+    "launch_scoped_disclosures": 403,
+    "source_pairs": 84,
+    "missing_production_source_pairs": 0,
+    "import_rehearsal": "30/30 readback PASS; rollback",
+    "import_commit": "9ea83b25fed2f550037b7e0c83b080b216bdcd6e",
+    "note": "Saxo cutoff representation flagged conflicting, excluded from scoped import. Existing approved development JustMarkets snapshot unchanged."
+  },
+  "logo_rights": {
+    "new_integrations": 0,
+    "fxcm": "Official affiliate FAQ restricts use to approved channels; no directory-specific approval established",
+    "pepperstone": "Official press contact identified; no directory-specific approval",
+    "etoro": "2026 refreshed mark confirmed, rights unresolved"
+  },
+  "gates": {
+    "backup": "Full authorized private backup/export and independent restore still unresolved",
+    "production_structured_import": "Not applied",
+    "production_rls": "Not applied",
+    "deployment": "Not performed"
+  },
+  "resume": "Continue genuine missing field collection, licensed logo integration when clearance exists, full backup and restore, then approved production RLS, evidence integration, formal approvals and live release. No repeat of passed tests absent changes."
+}
