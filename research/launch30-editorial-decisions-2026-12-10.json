@@ -196,6 +196,68 @@
         "https://partners.blackbull.com/en/about/legal/compliance/"
       ],
       "disclosures": "Editorially reviewed, not approved — Black Bull Group Limited; New Zealand derivatives issuer — review held until group account conditions scoped. 10 December 2026. FMA official licensed-provider entry identifies Black Bull Group Limited, FSP403326, as licensed derivatives issuer. NZ website limits the offer to NZ residents and excludes EU, UK and India residents. Group account comparison shows ECN Standard, ECN Prime and Prime+, no opening minimum, Standard spread from 0.8 pips with no commission, Prime from zero with USD 3 per lot per side; Prime+ group pages show rebates and different effective commission descriptions. Current direct account comparison unavailable; exact contracting entity applicability, NZ leverage limits and Prime+ charge basis unresolved. Group swap-free policy lists eligible countries and administrative charges after five rollover periods; NZ-specific eligibility not established, do not apply other entities' swap-free terms. Payment guide lists method-dependent fees and timing; international bank transfers usually 1–3 business days after approval, additional bank delays possible; exact NZ methods and fees confirm in portal. Partner materials exist, exact NZ eligibility and terms not established; current verified promotion not established. Pros: FMA licence identity and group account comparison. Limitations: variable derivatives pricing, high leverage risk, scope of group terms uncertain; current NZ-specific loss warning and leverage schedule must be checked. Hold editorial approval pending direct NZ account-specific terms; no global authorization or recommendation."
+    },
+    {
+      "slug": "cmc-markets",
+      "entity": "CMC Markets UK plc",
+      "jurisdiction": "United Kingdom",
+      "scope": "UK retail CFDs, FX Active and spread betting; professional/institutional and investment products outside scope",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://register.fca.org.uk/s/firm?id=001b000000MfH7rAAF",
+      "evidence": [
+        "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+        "https://www.cmcmarkets.com/en-gb/support/faqs/fx-active",
+        "https://www.cmcmarkets.com/en-gb/trading-platforms/metatrader-4",
+        "https://www.cmcmarkets.com/en-gb/support/faqs/withdrawals",
+        "https://www.cmcmarkets.com/en-gb/important-information",
+        "https://www.cmcmarkets.com/en-gb/institutional/ib-programme"
+      ],
+      "disclosures": "Editorially approved — CMC Markets UK plc; UK retail CFDs, FX Active and spread betting; professional/institutional and investment products outside scope. 10 December 2026. CMC Markets UK plc, UK company 02448409, FCA firm reference 173730; regulator's recent indexed record identifies the firm and its restrictions, direct detailed page did not render. UK CFD, FX Active and spread betting accounts publish no opening minimum, up to 30:1 retail leverage subject to asset class; standard CFD and spread bet FX spreads start from 0.5 pips in published MT4 page. FX Active advertises zero minimum spreads on six major pairs and 0.0025% commission per transaction; other markets have different rates. Share CFD commissions and overnight charges apply where specified. Web/mobile and eligible MT4/TradingView access. Bank/card and open-banking deposits from own accounts; card refunds and registered bank withdrawal limits apply. UK withdrawal FAQ: registered bank requests before 4pm UK cutoff processed same day subject to checks, domestic receipt typically one to two working days, international three to five; cards up to five working days. Other information page quotes 11am cutoff; applicable channel/cutoff must be confirmed. Islamic terms not established for UK; no claim of swap-free availability. Institutional introducing broker programme is aimed at regulated entities, commercial terms and acceptance subject to agreement. Current eligible UK promotional offers not independently confirmed. No US residency eligibility claimed; exact exhaustive UK onboarding restrictions not established. Advantages: published account comparison and FX Active pricing; limitations: leverage risk, variable spreads, separate commissions and funding conditions. CFD and spread bet losses may be rapid; retrieved risk warning was 68% on one snapshot, current percentage must be checked before release. No endorsement or release approval."
+    },
+    {
+      "slug": "admirals",
+      "entity": "Admirals Europe Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "Cyprus retail Trade and Zero MT4/MT5; Invest.MT5 separately identified",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37716",
+      "evidence": [
+        "https://admiralmarkets.com/start-trading/account-types",
+        "https://admiralmarkets.com/start-trading/documents/admiral-markets-payments-terms-and-conditions",
+        "https://admiralmarkets.com/start-trading/islamic-account",
+        "https://admiralmarkets.com/partners",
+        "https://admiralmarkets.com/start-trading/documents"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Admirals Europe Ltd; Cyprus retail Trade and Zero MT4/MT5; Invest.MT5 separately identified. 10 December 2026. CySEC indexed entry confirms Admirals Europe Ltd licence 201/13, publisher registration 310328. Existing EU account comparison identified four trading accounts and Invest.MT5 with different opening amounts. Current opened account and funding pages resolved to an international template; account table not rendered and funding text explicitly applies to Admirals SC Ltd, so do not transfer international payment methods or pricing. EU payment terms state same-day processing before 18:00 EET, otherwise next working day, subject to checks and provider delays. EU Islamic account page states swap-free option available for Trade.MT5 subject to terms. EU partner page describes marketing partner eligibility for registered EU/UK businesses and regional exclusions; no directory partnership implied. Current EU account-level spreads/commission and leverage schedule, exact funding methods, regional eligibility and offer status require review; no artificial global values. Leveraged CFDs carry high risk. Approval held for material scope gaps."
+    },
+    {
+      "slug": "tickmill",
+      "entity": "Tickmill UK Ltd",
+      "jurisdiction": "United Kingdom",
+      "scope": "UK Classic and Raw retail FX/CFDs; Futures and professional terms separate",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://www.fca.org.uk/news/warnings/fxoptiontrade-limited-clone-fca-authorised-firm",
+      "evidence": [
+        "https://www.tickmill.com/uk/trading/accounts-overview/",
+        "https://www.tickmill.com/uk/trading/raw-account/",
+        "https://www.tickmill.com/uk/trading/classic-account",
+        "https://www.tickmill.com/uk/trading/islamic-account",
+        "https://www.tickmill.com/uk/conditions/deposit-and-withdrawal",
+        "https://www.tickmill.com/partners/introducing-broker"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Tickmill UK Ltd; UK Classic and Raw retail FX/CFDs; Futures and professional terms separate. 10 December 2026. Tickmill UK Ltd company 09592225, publisher FCA FRN 717270; FCA historical clone warning confirms firm identity, current independent firm permission status not retrieved. UK Classic from 1.6 pips and no separate trading commission; Raw from zero pips, USD 3 or account currency equivalent per lot per side on FX and precious metals; up to 1:30 for retail, minimum trade 0.01 lot. Classic opening amount USD 100, Raw comparison shows 100 without explicit currency in retrieved table. MT4/MT5. UK Islamic conversion option available subject to terms and potential administration fees. UK funding guide lists own-source withdrawal priority; bank-wire requests processed within one working day with estimated receipt two to seven working days, no separate broker wire fee but intermediaries may charge. Group partner programme exists, UK entity eligibility and terms not confirmed; current verified offers not established. UK page excludes US citizens/residents and unlawful jurisdictions, age 18+. Advantages: account-specific fee and platform tables; limitations: variable spreads, leverage, separate Raw charges and regional restrictions. Current publisher loss percentages differ across snapshots (68–69%), verify before release; rapid CFD losses possible. Hold final editorial approval until current FCA permission and applicable Raw opening currency are established."
     }
   ],
   "remainingProfiles": "Continue only genuinely unresolved fields from existing launch30 individual audit; no new audit.",
