@@ -10,6 +10,10 @@ WIDTHS=[320,390,768,1024,1366,1440,1920,2560]
 BROKERS=[dict(id="qa-"+str(i),slug="qa-broker-"+str(i).zfill(2),name="QA Broker "+str(i).zfill(2),website_url="https://example.com",short_description="Isolated browser fixture, not a real broker.",headquarters="QA Region",is_sponsored=False,affiliate_disclosure="",last_verified_at="2026-12-01",founded_year=2005,platforms=["MT4","MT5","WebTrader"],account_types=["Standard"],min_deposit="USD 100",instruments=["Forex"],payment_methods=["Bank transfer"],editorial_review="",countries_served=["QA Region"]) for i in range(1,13)]
 REGS=[dict(broker_id=b["id"],regulator="FCA — QA fixture",jurisdiction="UK",status="recorded",license_number="QA-ONLY",verification_url="https://example.com",verified_at="2026-12-01") for b in BROKERS]
 RATES=[dict(currency=c,period=d,units_per_eur=v+o) for c,v in [("USD",1.1),("GBP",.85),("JPY",160),("AUD",1.65),("NZD",1.8),("CAD",1.45),("CHF",.95)] for d,o in [("2026-12-01",0),("2026-12-02",.001)]]
+# Synthetic test data only; entity separation, conflict and stale-value protection.
+def qa_fact(field,value,entity="QA Entity A",jurisdiction="QA Region A",account="Standard",status="source_disclosure",category="account",checked=None):
+    return dict(category=category,field=field,value=value,entity=entity,jurisdiction=jurisdiction,account=account,status=status,source="https://example.org/qa-fixture",checkedOn=checked or datetime.now(timezone.utc).date().isoformat(),restrictions="Synthetic fixture only; not a real broker.")
+PROFILE_FACTS=[qa_fact("Minimum deposit","USD 123"),qa_fact("Spread","0.7 pips"),qa_fact("Commission","USD 4 per lot"),qa_fact("Maximum leverage","1:30"),qa_fact("Margin call","80%"),qa_fact("Minimum lot size","0.01 lot"),qa_fact("Withdrawal fees","USD 12",category="payment"),qa_fact("Withdrawal processing time","Two working days",category="payment"),qa_fact("Minimum deposit","USD 456",entity="QA Entity B",jurisdiction="QA Region B",account="Pro"),qa_fact("Spread","0.2 pips",entity="QA Entity B",jurisdiction="QA Region B",account="Pro"),qa_fact("Spread","0.9 pips",entity="QA Entity B",jurisdiction="QA Region B",account="Pro",status="conflicting"),qa_fact("Commission","USD 999",entity="QA Entity B",jurisdiction="QA Region B",account="Pro",status="historical",checked="2020-01-01")]
 def intercept(route):
     u=urlsplit(route.request.url)
     if u.netloc==urlsplit(BASE).netloc: route.continue_(); return
@@ -27,6 +31,12 @@ def intercept(route):
         route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps(dict(schema=1,generatedAt=now.isoformat(),scheduleChecked=today,mode="curated-only",events=rows)));return
     if "/rest/v1/" in u.path and route.request.method=="GET":
         table=u.path.rsplit("/",1)[-1]; q=parse_qs(u.query)
+        if table=="brokers" and q.get("select")==["profile_facts"]:
+            # qa-02 simulates the old production schema without the optional column.
+            if q.get("id")==["eq.qa-2"]:
+                route.fulfill(status=400,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps(dict(code="42703",message="column profile_facts does not exist")));return
+            data=[dict(profile_facts=PROFILE_FACTS)] if q.get("id")==["eq.qa-1"] else [dict(profile_facts=[])]
+            route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps(data));return
         data={"brokers":BROKERS,"broker_regulations":REGS,"fx_reference_rates":RATES}.get(table,[])
         for k in ("slug","broker_id","currency"):
             v=q.get(k,[""])[0]
@@ -362,6 +372,14 @@ with sync_playwright() as p:
                     check(f"{w} profile FAQ",page.locator(".bp-faq").count()==5)
                     check(f"{w} actual published platform",page.locator(".bp-panel-screen .bp-intel-tiles").get_by_text("MT4",exact=True).count()==1)
                     check(f"{w} account table",page.locator(".bp-intel-grid .bp-table tbody").get_by_text("Standard",exact=True).count()==1)
+                    standard=page.locator(".bp-intel-grid .bp-table tbody tr").filter(has_text="QA Entity A")
+                    pro=page.locator(".bp-intel-grid .bp-table tbody tr").filter(has_text="QA Entity B")
+                    check(f"{w} scoped account terms",standard.count()==1 and "USD 123" in standard.inner_text() and "0.7 pips" in standard.inner_text() and "USD 4 per lot" in standard.inner_text())
+                    check(f"{w} conflicting and historical values withheld",pro.count()==1 and "USD 456" in pro.inner_text() and pro.get_by_text("Not established",exact=True).count()==2 and "USD 999" not in pro.inner_text())
+                    check(f"{w} scoped funding visible","USD 12" in page.locator(".bp-tone-funding").inner_text() and "Two working days" in page.locator(".bp-tone-funding").inner_text())
+                    page.locator(".bp-tabs [data-pp-tab=fees]").click()
+                    check(f"{w} scoped trading details","1:30" in page.locator("#pp-content").inner_text() and "Conflicting evidence" in page.locator("#pp-content").inner_text() and "Historical" in page.locator("#pp-content").inner_text())
+                    page.locator(".bp-tabs [data-pp-tab=overview]").click()
                     page.get_by_text("Company, support, education & partnerships",exact=True).click()
                     check(f"{w} optional details",page.locator(".bp-intel-more").filter(has=page.locator("summary",has_text="Company, support, education & partnerships")).get_attribute("open") is not None)
                     page.locator(".bp-tabs [data-pp-tab=regulation]").click()
@@ -374,6 +392,10 @@ with sync_playwright() as p:
                     check(f"{w} overview",page.locator(".bp-overview-top").count()==1)
                     page.locator("#pp-save").click()
                     check(f"{w} save",page.locator("#pp-save").get_attribute("aria-pressed")=="true")
+                    if w==1440:
+                        page.goto(BASE+"/pages/#/brokers/qa-broker-02",wait_until="domcontentloaded")
+                        page.locator(".bp-reference .bp-hero").wait_for(timeout=25000)
+                        check("legacy schema profile fallback",page.locator(".bp-hero h1").inner_text()=="QA Broker 02" and page.locator(".bp-intel-grid .bp-table tbody").get_by_text("Standard",exact=True).count()==1 and "USD 123" not in page.locator(".bp-intel-grid .bp-table tbody").inner_text())
             except Exception as e:
                 check(f"{w} {name} render",False,str(e))
                 try: page.screenshot(path=str(OUT/f"{w}-{name}-failure.png"),full_page=True)
