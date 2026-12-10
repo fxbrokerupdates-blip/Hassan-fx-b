@@ -37,3 +37,16 @@ test('coverage counts exclude cancelled and uncertain actuals; last week is corr
  const c=coverage([past,next,{...past,cancelled:true}],now);
  assert.equal(c.released,1);assert.equal(c.actual,1);assert.equal(c.upcomingForecast,1);assert.equal(range([past,next],'last-week','Asia/Kuala_Lumpur',new Date(now)).length,1);
 });
+
+test('UK CPI and US PCE exact-basis semantic matching preserves separate measures and periods',()=>{
+ const a=event('CPI — October (year on year)','GBP');
+ const vendor=event('Consumer Price Index YoY','GBP',{id:'cpi',secondary:true,forecast:forecast('3.5%')});
+ assert.equal(mergeForecast([a],cache([vendor]),now).length,1);
+ assert.equal(mergeForecast([a],cache([vendor]),now)[0].forecast.value,'3.5%');
+ assert.equal(mergeForecast([a],cache([{...vendor,name:'Consumer Price Index MoM'}]),now).length,2);
+ assert.equal(mergeForecast([a],cache([{...vendor,name:'CPI — September (year on year)'}]),now).length,2);
+ const p=event('Core PCE price index — October (month on month)');
+ const q=event('Core PCE Price Index MoM','USD',{id:'pce',secondary:true,forecast:forecast('0.2%')});
+ assert.equal(mergeForecast([p],cache([q]),now).length,1);
+ assert.equal(mergeForecast([p],cache([{...q,name:'PCE Price Index MoM'}]),now).length,2);
+});
