@@ -1,0 +1,6 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {cadScheduleFallback,mergeCadSchedule,CAD_SCHEDULE_SOURCE} from './cad-schedule-fallback.mjs';
+test('published schedule and correct Eastern daylight saving conversion',()=>{const rows=cadScheduleFallback();assert.equal(rows.length,11);assert.equal(rows.find(r=>r.date==='2027-01-27').utc,'2027-01-27T14:45:00.000Z');assert.equal(rows.find(r=>r.date==='2027-04-28').utc,'2027-04-28T13:45:00.000Z');assert.ok(rows.every(r=>r.scheduleUnconfirmed&&r.url===CAD_SCHEDULE_SOURCE&&!r.actual&&!r.forecast));});
+test('exact existing release preserved without duplicate',()=>{const row=cadScheduleFallback().find(r=>r.date==='2026-12-09');const existing={...row,actual:{value:'fixture'},url:'https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/'};const rows=mergeCadSchedule([existing]);assert.equal(rows.length,11);assert.equal(rows.filter(r=>r.date===row.date).length,1);assert.deepEqual(rows[0],existing);});
+test('other currencies and unrelated events remain',()=>{const row={date:'2027-01-27',currency:'USD',name:'Other',provider:'Other'};const result=mergeCadSchedule([row]);assert.equal(result.length,12);assert.deepEqual(result[0],row);});
