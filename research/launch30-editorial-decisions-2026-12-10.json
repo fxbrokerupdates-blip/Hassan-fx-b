@@ -258,8 +258,32 @@
         "https://www.tickmill.com/partners/introducing-broker"
       ],
       "disclosures": "Editorially reviewed, not approved — Tickmill UK Ltd; UK Classic and Raw retail FX/CFDs; Futures and professional terms separate. 10 December 2026. Tickmill UK Ltd company 09592225, publisher FCA FRN 717270; FCA historical clone warning confirms firm identity, current independent firm permission status not retrieved. UK Classic from 1.6 pips and no separate trading commission; Raw from zero pips, USD 3 or account currency equivalent per lot per side on FX and precious metals; up to 1:30 for retail, minimum trade 0.01 lot. Classic opening amount USD 100, Raw comparison shows 100 without explicit currency in retrieved table. MT4/MT5. UK Islamic conversion option available subject to terms and potential administration fees. UK funding guide lists own-source withdrawal priority; bank-wire requests processed within one working day with estimated receipt two to seven working days, no separate broker wire fee but intermediaries may charge. Group partner programme exists, UK entity eligibility and terms not confirmed; current verified offers not established. UK page excludes US citizens/residents and unlawful jurisdictions, age 18+. Advantages: account-specific fee and platform tables; limitations: variable spreads, leverage, separate Raw charges and regional restrictions. Current publisher loss percentages differ across snapshots (68–69%), verify before release; rapid CFD losses possible. Hold final editorial approval until current FCA permission and applicable Raw opening currency are established."
+    },
+    {
+      "slug": "ic-markets",
+      "entity": "IC Markets (EU) Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "EU retail CFD accounts: Standard and both Raw Spread variants",
+      "decision": "editorial_approved",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "362/18",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80418/"
+      },
+      "evidence": [
+        "https://www.icmarkets.eu/en/trading-accounts/overview",
+        "https://www.icmarkets.eu/en/help-resources/faqs",
+        "https://www.icmarkets.eu/en/trading-accounts/funding",
+        "https://www.icmarkets.eu/en/trading-accounts/withdrawal",
+        "https://www.icmarkets.eu/en/start-forex-trading/"
+      ],
+      "disclosures": "Editorially approved — IC Markets (EU) Ltd; EU retail CFD accounts. 10 December 2026. CySEC register lists licence 362/18 and approved icmarkets.eu domain. Standard spread from 0.8 pips with no separate forex commission; MetaTrader Raw from zero with USD 3.50 per lot per side; cTrader Raw from zero with USD 3 per USD 100,000 as stated in the comparison table. Retail leverage up to 1:30; 50% stop-out listed across these accounts. Minimum funding stated as EUR 200 or equivalent in FAQ but USD 200 or equivalent on forex landing page; confirm currency-specific minimum. MT4/MT5, cTrader, TradingView and WebTrader subject to account compatibility. Own-name cards, e-wallets and bank methods; withdrawal processing within 24 hours, bank arrival about 2–5 business days; intermediary charges possible. Despite an Islamic navigation item, the EU FAQ explicitly says Islamic accounts are not currently offered, and also rules out bonuses and affiliate/IB arrangements for this entity. Website excludes residents of Brazil, Belgium, UK and US and jurisdictions where unlawful. Advantages: published account-specific pricing and platform choice. Limitations: leverage risk, potential overnight charges, inactivity fees and regional restrictions. Retrieved publisher warning states 72.52% of retail CFD accounts lose money; refresh before release. Professional terms excluded. Editorial approval does not authorize production release."
     }
   ],
-  "remainingProfiles": "Continue only genuinely unresolved fields from existing launch30 individual audit; no new audit.",
+  "remainingProfiles": 22,
   "releaseGate": "Private production export and independent restoration, exact scoped snapshot acceptance, RLS remediation and verified deployment required."
 }
