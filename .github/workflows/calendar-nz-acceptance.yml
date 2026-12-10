@@ -1,0 +1,28 @@
+name: Stats NZ official schedule acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/**','.github/workflows/calendar-nz-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  official:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check backend/calendar-api/api/calendar/public.mjs && node --check pages/calendar-api.js && node --test backend/calendar-api/nz-calendar.test.mjs
+      - name: Live publisher-linked ICS
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {NZ_PAGE,findNzFeed,parseNzCalendar} from './backend/calendar-api/nz-calendar.mjs';
+          async function read(u,a){const r=await fetch(u,{redirect:'error',signal:AbortSignal.timeout(20000),headers:{Accept:a,'User-Agent':'FXBrokerUpdates calendar acceptance'}});assert.ok(r.ok,'HTTP '+r.status);const text=await r.text();assert.ok(text.length<=2000000);return text;}
+          const url=findNzFeed(await read(NZ_PAGE,'text/html'));
+          console.log('Official ICS URL:',url);
+          const rows=parseNzCalendar(await read(url,'text/calendar'));
+          assert.ok(rows.some(x=>x.date>=new Date().toISOString().slice(0,10)));
+          console.log('Official NZD schedule rows:',rows.length);
+          JS
