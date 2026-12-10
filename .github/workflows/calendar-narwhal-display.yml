@@ -1,0 +1,31 @@
+name: Narwhal display forecast acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/narwhal-display*.mjs','backend/calendar-api/api/calendar/forecasts.mjs','pages/calendar-api.js','.github/workflows/calendar-narwhal-display.yml']
+  push:
+    branches: [main]
+    paths: ['backend/calendar-api/narwhal-display*.mjs','backend/calendar-api/api/calendar/forecasts.mjs','pages/calendar-api.js']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check pages/calendar-api.js && node --check backend/calendar-api/api/calendar/forecasts.mjs && node --test backend/calendar-api/narwhal-display.test.mjs backend/calendar-api/forecast-coverage.test.mjs
+      - name: Private production-scope acquisition, aggregate only
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          NARWHAL_API_KEY: ${{ secrets.NARWHAL_API_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          import {acquire} from './backend/calendar-api/narwhal-display.mjs';
+          const r=await acquire({key:process.env.NARWHAL_API_KEY});
+          const counts={};for(const e of r.rows)counts[e.currency]=(counts[e.currency]||0)+1;
+          console.log('NARWHAL_DISPLAY_AUDIT '+JSON.stringify({status:r.status,calls:r.calls,forecasts:r.rows.length,counts}));
+          if(!r.rows.length)process.exitCode=1;
+          JS
