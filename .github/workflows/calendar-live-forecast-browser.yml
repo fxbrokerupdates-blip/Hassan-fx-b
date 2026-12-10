@@ -1,0 +1,35 @@
+name: Live forecast browser acceptance
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/calendar-live-forecast-browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - run: python -m pip install playwright==1.58.0
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={"width":1440,"height":900})
+              page.goto("https://www.forexbrokerupdates.com/pages/?release=forecast6#/economic-calendar",wait_until="domcontentloaded")
+              page.locator("#fx-calendar .fx-ec-date-tabs").wait_for(timeout=45000)
+              page.locator("#fx-calendar .fx-ec-more summary").click()
+              page.locator('#fx-calendar select[aria-label="Calendar date range"]').select_option("all")
+              page.locator("#fx-calendar .fx-ec-more summary").click()
+              page.locator('[data-ec-impact="all"]').click()
+              page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release td:nth-child(6)')].some(x => x.innerText.trim() !== '—')",timeout=45000)
+              print("RELEASE ROWS",page.locator("#fx-calendar .fx-ec-release").count())
+              values=page.locator("#fx-calendar .fx-ec-release td:nth-child(6)").all_inner_texts()
+              print("FORECAST VALUES",sum(v.strip() not in ("","—") for v in values))
+              assert page.locator("#fx-calendar .fx-ec-forecast-credit a").get_attribute("href")=="https://showmytrades.com/tools/economic-calendar"
+              print("PASS live website direct forecast display and attribution")
+              browser.close()
+          PY
