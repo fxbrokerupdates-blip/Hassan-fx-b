@@ -90,20 +90,25 @@
     },
     {
       "slug": "easymarkets",
-      "entity": null,
-      "jurisdiction": "Country-specific review",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
-      "scope": "Pakistan regulatory warning review; brand/entity mapping pending",
+      "entity": "EF Worldwide Ltd",
+      "jurisdiction": "British Virgin Islands",
+      "decision": "editorial_approved",
+      "scope": "BVI international account comparison; Cyprus entity pricing excluded; Pakistan warning retained",
       "evidence": [
         "https://archive.sbp.org.pk/epd/2022/FECL8.htm",
         "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37685/",
         "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
-        "https://www.easy-markets.com/eu/about/forex-account/"
+        "https://www.easy-markets.com/eu/about/forex-account/",
+        "https://www.bvifsc.vg/regulated-entities/ef-worldwide-ltd-0",
+        "https://www.easy-markets.com/int/en-ca/about/forex-account/",
+        "https://www.easy-markets.com/int/about/deposit-withdrawal/",
+        "https://www.cysec.gov.cy/entities/investment-firms/approved-domains/"
       ],
-      "disclosures": "Editorially reviewed, not approved — easyMarkets country-specific review. 10 December 2026. SBP circular of 18 May 2022 names Easy Forex among offshore platforms and explains restrictions on Pakistan residents' offshore forex purchases and remittances. Verify historical Easy Forex name relationship and current contracting entity before attributing the named warning to any specific current licensee. No claim of Pakistan authorization, no local promotional CTA; current account pricing, regulator and country eligibility pending. Hold. Additional 10 December verification: CySEC current official firm index identifies Easy Forex Trading Ltd, licence 079/07. Official approved-domain listing associates easy-markets.com/eu, easymarkets.eu and easy-forex.com with this company, supporting the historic brand/domain connection. Do not conclude the Pakistan warning refers to every present legal entity. The opened EU account comparison URL redirects to the international table showing leverage up to 1:2000 and separate Standard/VIP prices; those terms cannot be assigned to Cyprus retail clients. Alternate easymarkets.eu inaccessible. Hold exact EU pricing, payments, eligibility and local regulatory approval; no promotion in unverified jurisdictions.",
+      "disclosures": "Editorially approved — easyMarkets, EF Worldwide Ltd, British Virgin Islands international published account comparison only, 10 December 2026. BVI FSC direct entity register dated 14 July 2026 identifies EF Worldwide Ltd as currently regulated for dealing as principal. Publisher international account page explicitly identifies BVI company 2031075, licence SIBA/L/20/1135 and separate BVI onboarding; licence number is publisher-disclosed. Account table advertises Web/App/TradingView USD 25 minimum, EUR/USD fixed spread from 0.6 pip, maximum 1:400; MT4/MT5 Standard USD 25, VIP USD 2,500, EUR/USD floating spreads from 1.2 and 0.6 pips respectively, maximum 1:2000, subject to market and contract conditions. All listed variants quote 0.01 lot minimum and no separate commission/account fees; financing and other charges may apply. Negative balance protection is advertised, subject to agreement. International funding page lists cards, eligible wallets and bank transfers; estimates depend on providers. Important explicit exception to headline no-fee claim: publisher FAQ states 10% withdrawal fee on USD 500 or more (single/multiple requests) that fail the stated minimum trading turnover of USD 200,000 per USD 500 withdrawn. Exact applicability to the BVI contract, receipt time, swap-free charges, current bonus and IB remuneration are not independently established; do not promise free or instant withdrawal. Publisher expressly says site not aimed at India and Japan; country exclusions also include USA and specified Canadian provinces. Pakistan SBP circular names Easy Forex; CySEC approved-domain register links historic easy-forex.com to Easy Forex Trading Ltd, a distinct Cyprus entity. Do not conflate BVI licence with Cyprus or Seychelles or imply local authorization. Malaysia-specific language pages and payment options are not evidence of local permission. Country CTAs held. High risk of leveraged losses. This scoped review is for factual editorial content, not endorsement or production release. Cyprus entity pricing still unresolved and excluded. Text branding only.",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
-      "publicationMode": "text_only"
+      "publicationMode": "text_only",
+      "approvedOn": "2026-12-10"
     },
     {
       "slug": "lirunex",
