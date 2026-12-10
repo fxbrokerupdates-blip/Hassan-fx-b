@@ -1,0 +1,28 @@
+name: Eurostat published data acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/**','.github/workflows/calendar-eurostat-news.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check backend/calendar-api/api/calendar/public.mjs && node --test backend/calendar-api/eurostat-news.test.mjs
+      - name: Verify directly published Eurostat aggregate data
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {EUROSTAT_NEWS,parseEurostatNews,archiveEurostat} from './backend/calendar-api/eurostat-news.mjs';
+          const now=new Date(),r=await fetch(EUROSTAT_NEWS,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{Accept:'text/html','User-Agent':'FXBrokerUpdates official Eurostat result acceptance'}});
+          assert.equal(r.status,200);const raw=await r.text();assert.ok(raw.length<2000000);
+          const rows=parseEurostatNews(raw,now);
+          assert.ok(rows.length>=5);assert.ok(rows.some(e=>e.series_key==='ea-hicp-yoy'));assert.ok(rows.some(e=>e.series_key==='ea-unemployment-rate'));assert.ok(rows.every(e=>e.currency==='EUR'&&e.country==='Euro area'&&e.actual&&e.attribution));
+          console.log('EUROSTAT_LIVE '+JSON.stringify(rows.map(r=>({name:r.name,actual:r.actual.value,previous:r.previous?.value,utc:r.utc}))));
+          console.log('EUROSTAT_ARCHIVE '+JSON.stringify({observations:archiveEurostat(rows,now)}));
+          JS
