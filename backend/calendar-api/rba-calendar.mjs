@@ -12,8 +12,8 @@ export function parseRbaSchedule(raw){
   for(const tr of t.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)){
    const c=[...tr[1].matchAll(/<(td|th)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m=>plain(m[2]));
    if(c.length<2||!months.includes(c[0])||!c[1]||/^[-–—]+$/.test(c[1]))continue;
-   const m=/^(\d{1,2})\s*[-–—]\s*(\d{1,2})\s+([A-Za-z]+)$/.exec(c[1]);if(!m||m[3]!==c[0]||Number(m[2])<=Number(m[1]))throw Error('Unsupported monetary meeting row: '+JSON.stringify(c.slice(0,2)).slice(0,160));
-   const date=year+'-'+String(months.indexOf(c[0])+1).padStart(2,'0')+'-'+m[2].padStart(2,'0');if(!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw Error('Invalid meeting date');
+   const m=/^(\d{1,2})(?:\s+([A-Za-z]+))?\s*[-–—]\s*(\d{1,2})\s+([A-Za-z]+)$/.exec(c[1]);if(!m||m[4]!==c[0]||!months.includes(m[2]||m[4]))throw Error('Unsupported monetary meeting row: '+JSON.stringify(c.slice(0,2)).slice(0,160));
+   const date=year+'-'+String(months.indexOf(c[0])+1).padStart(2,'0')+'-'+m[3].padStart(2,'0');const start=year+'-'+String(months.indexOf(m[2]||m[4])+1).padStart(2,'0')+'-'+m[1].padStart(2,'0');if(![start,date].every(d=>Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d)||Date.parse(date)-Date.parse(start)!==86400000)throw Error('Invalid meeting date range');
    out.set(date,{uid:'rba:policy:'+date,date,utc:null,currency:'AUD',provider:'Reserve Bank of Australia',name:'RBA monetary policy decision',impact:'High',url:RBA_SCHEDULE,attribution:'Source: Reserve Bank of Australia '+year,cancelled:false});
   }
  }
