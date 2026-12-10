@@ -4,9 +4,12 @@ const origin=new URL(NZ_PAGE).origin;
 export function findNzFeed(raw){
  if(typeof raw!=='string'||raw.length>2_000_000)throw Error('Invalid publisher page');
  const found=new Set();
- for(const m of raw.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
-  if(!/download\s+ics\s+calendar\s+file/i.test(m[2].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')))continue;
-  const u=new URL(m[1].replace(/&amp;/g,'&'),NZ_PAGE);
+ for(const m of raw.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){
+  const href=m[1].match(/\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'=<>]+))/i);
+  if(!href)continue;
+  const label=(m[2].replace(/<[^>]+>/g,' ')+ ' '+[...m[1].matchAll(/(?:aria-label|title)\s*=\s*["']([^"']+)["']/gi)].map(x=>x[1]).join(' ')).replace(/&(?:nbsp|#160|#xA0);/gi,' ').replace(/\s+/g,' ');
+  if(!/download\s+ics\s+calendar\s+file/i.test(label))continue;
+  const u=new URL((href[1]||href[2]||href[3]).replace(/&amp;/g,'&'),NZ_PAGE);
   if(u.origin!==origin||u.username||u.password||u.hash)throw Error('Unexpected subscription origin');
   found.add(u.href);
  }
