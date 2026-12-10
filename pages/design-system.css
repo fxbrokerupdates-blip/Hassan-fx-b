@@ -1874,3 +1874,33 @@ body.reference-workspace .ws-enterprise .ws-main .ws-market-empty{background:#ed
 .ec-enterprise .fx-ec-detail>a{display:block;margin:10px 0}
 .ec-enterprise .fx-ec-detail button{margin-top:8px}
 @media(max-width:600px){.ec-enterprise .fx-ec-date-tabs button{padding:7px 8px}.ec-enterprise .fx-ec-controlbar{flex-wrap:wrap}}
+
+/* Simple calendar: one toolbar, readable numbers, optional details. */
+.ec-enterprise .fx-ec-controlbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:8px 0;margin:0 0 5px}
+.ec-enterprise .fx-ec-controlbar .ec-impact{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.ec-enterprise .fx-ec-controlbar .ec-actions{display:flex;gap:4px;margin:0}
+.ec-enterprise .fx-ec-controlbar button,.ec-enterprise .fx-ec-controlbar select,.ec-enterprise .fx-ec-more>summary{min-height:34px;font-size:12px;font-weight:600;border:1px solid #d1dbe8;border-radius:5px;background:#f6f8fb;color:#15283f;padding:6px 9px}
+.ec-enterprise .fx-ec-controlbar button[aria-pressed=true]{background:#13243a;color:#fff;border-color:#13243a}
+.ec-enterprise .fx-ec-controlbar .ec-country{margin:0}
+.ec-enterprise .fx-ec-more{position:relative}
+.ec-enterprise .fx-ec-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:4px}
+.ec-enterprise .fx-ec-more>summary:after{content:"▾"}
+.ec-enterprise .fx-ec-more-content{position:absolute;z-index:12;right:0;top:calc(100% + 5px);width:min(290px,82vw);padding:12px;background:#fff;border:1px solid #cbd5e1;box-shadow:0 8px 20px #14243a20;border-radius:7px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ec-enterprise .fx-ec-data-status{font-size:11px;color:#52647b;margin:0 0 8px}
+.ec-enterprise .fx-ec-data-status summary,.ec-enterprise .ec-help summary{cursor:pointer;font-weight:600}
+.ec-enterprise .fx-ec-data-status p{margin:5px 0;line-height:1.5}
+.ec-enterprise .ec-help{padding:10px 12px;border:1px solid #dce3eb;border-radius:6px;background:#fff;font-size:12px;color:#15283f}
+.ec-enterprise .fx-native-calendar-table{min-width:840px;font-size:13px}
+.ec-enterprise .fx-native-calendar-table col.fx-ec-col-time{width:11%}
+.ec-enterprise .fx-native-calendar-table col.fx-ec-col-currency{width:11%}
+.ec-enterprise .fx-native-calendar-table col.fx-ec-col-impact{width:8%}
+.ec-enterprise .fx-native-calendar-table col.fx-ec-col-event{width:37%}
+.ec-enterprise .fx-native-calendar-table col:is(.fx-ec-col-actual,.fx-ec-col-forecast,.fx-ec-col-previous){width:11%}
+.ec-enterprise .fx-native-calendar-table th{font-size:12px;padding:9px 12px}
+.ec-enterprise .fx-native-calendar-table tr.fx-ec-release td{padding:9px 12px}
+.ec-enterprise .fx-native-calendar-table tr.fx-ec-day td{font-size:12px}
+.ec-enterprise .fx-native-calendar-table td small{font-size:11px}
+.ec-enterprise .fx-native-calendar-table .fx-ec-event-button{font-size:13px;font-weight:650}
+.ec-enterprise .fx-ec-impact{font-size:11px}
+.ec-enterprise .fx-ec-impact:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:1px}
+@media(max-width:600px){.ec-enterprise .fx-ec-controlbar{gap:5px}.ec-enterprise .fx-ec-controlbar button,.ec-enterprise .fx-ec-controlbar select{min-height:36px;padding:6px 8px}.ec-enterprise .fx-ec-more-content{left:0;right:auto}}
