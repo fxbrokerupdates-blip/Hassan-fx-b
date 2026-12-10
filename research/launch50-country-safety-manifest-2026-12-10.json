@@ -211,8 +211,8 @@
     },
     {
       "slug": "fxtm",
-      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
-      "editorialScope": "Kenya retail account comparison — final editorial review held",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Kenya Rewards Plus and Advantage retail forex terms; conflicting advertised minima disclosed, other account variants excluded",
       "productionRelease": "held",
       "country": {
         "PK": {
@@ -1203,8 +1203,8 @@
     },
     {
       "slug": "easymarkets",
-      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
-      "editorialScope": "Pakistan regulatory warning review; brand/entity mapping pending",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "BVI international account comparison; Cyprus entity pricing excluded; Pakistan warning retained",
       "productionRelease": "held",
       "country": {
         "PK": {
