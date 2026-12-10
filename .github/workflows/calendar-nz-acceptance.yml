@@ -20,7 +20,13 @@ jobs:
           import assert from 'node:assert/strict';
           import {NZ_PAGE,findNzFeed,parseNzCalendar} from './backend/calendar-api/nz-calendar.mjs';
           async function read(u,a){const r=await fetch(u,{redirect:'error',signal:AbortSignal.timeout(20000),headers:{Accept:a,'User-Agent':'FXBrokerUpdates calendar acceptance'}});assert.ok(r.ok,'HTTP '+r.status);const text=await r.text();assert.ok(text.length<=2000000);return text;}
-          const url=findNzFeed(await read(NZ_PAGE,'text/html'));
+          const html=await read(NZ_PAGE,'text/html');
+          let url;
+          try{url=findNzFeed(html);}catch(e){
+            const snippets=[...html.matchAll(/.{0,200}(?:download\s*ics|\.ics\b|calendar\/download).{0,200}/gi)].slice(0,12).map(x=>x[0].replace(/\s+/g,' '));
+            console.log('Public calendar markup candidates:',JSON.stringify(snippets));
+            throw e;
+          }
           console.log('Official ICS URL:',url);
           const rows=parseNzCalendar(await read(url,'text/calendar'));
           assert.ok(rows.some(x=>x.date>=new Date().toISOString().slice(0,10)));
