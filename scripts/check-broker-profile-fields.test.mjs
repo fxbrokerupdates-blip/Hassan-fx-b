@@ -21,3 +21,13 @@ for(const field of ["Minimum deposit","Spread","Commission","Maximum leverage","
 const conflict=structuredClone(row);conflict.research.facts[0].status="conflicting";
 assert.equal(count(conflict,[approval]),0);
 console.log("PASS manual approval count, snapshot invalidation, every required field, explicit scope, logo, acceptance and duplicate guards");
+
+const textRow={...row,logo:false,logo_url:null};
+const textApproval={...approval,publicationMode:"text_only",logo:null,snapshotSha256:snapshotHash(textRow),acceptance:{...approval.acceptance,snapshotSha256:snapshotHash(textRow),textPlaceholderVerified:true}};
+assert.equal(count(textRow,[textApproval],()=>false),1,"Explicit text-only acceptance");
+assert.equal(count(textRow,[{...textApproval,acceptance:{...textApproval.acceptance,textPlaceholderVerified:false}}]),0);
+assert.equal(count(textRow,[{...textApproval,publicationMode:undefined}]),0);
+assert.equal(count(row,[{...textApproval,snapshotSha256:snapshotHash(row),acceptance:{...textApproval.acceptance,snapshotSha256:snapshotHash(row)}}]),0,"Mapped image cannot masquerade as text-only");
+const textMissing=structuredClone(textRow);textMissing.research.facts=textMissing.research.facts.filter(f=>f.field!=="Commission");
+assert.equal(count(textMissing,[{...textApproval,snapshotSha256:snapshotHash(textMissing),acceptance:{...textApproval.acceptance,snapshotSha256:snapshotHash(textMissing)}}]),0,"Text-only never waives field requirements");
+console.log("PASS explicit text-only approval, image denial and missing-field guard");
