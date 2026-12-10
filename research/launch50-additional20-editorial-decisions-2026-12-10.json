@@ -44,8 +44,8 @@
       "slug": "dukascopy",
       "entity": "Dukascopy Bank SA",
       "jurisdiction": "Switzerland",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
-      "scope": "Swiss bank forex/CFD account",
+      "decision": "editorial_approved",
+      "scope": "Swiss Dukascopy Bank SA retail self-trading Forex/JForex account; separate EU entity excluded",
       "evidence": [
         "https://www.finma.ch/en/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf",
         "https://www.dukascopy.com/swiss/english/forex/trading/",
@@ -59,12 +59,15 @@
         "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/swap-free-accounts/?mob=1",
         "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/funding-facilities/",
         "https://www.dukascopy.com/land/open-live/",
-        "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/link/?mob=1"
+        "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/link/?mob=1",
+        "https://www.finma.ch/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?hash=FEF716937E1B880FBACAC8D05DF0FEE8&sc_lang=en",
+        "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/margin/"
       ],
-      "disclosures": "Editorially reviewed, not approved — Dukascopy Bank SA, Swiss forex/CFD scope. 10 December 2026. Official FINMA bank list search index identifies Dukascopy Bank SA in Geneva as bank; full register document not independently inspected. Publisher Swiss trading page advertises USD 100 deposit while another Swiss bank landing page limits USD 100 ECN account offer to Dukascopy Europe; do not assume uniform Swiss bank minimum. Commission varies with account equity, deposit or turnover according to publisher. Need current exact Swiss account pricing, funding, leverage and eligibility; hold. No local Asian authorization inferred. Additional 10 December verified source reconciliation: FINMA authorized bank list indexed page dated 2 November 2026 identifies Dukascopy Bank SA, Geneva, category 5, with no cessation marker; FINMA list landing page updated 9 December 2026, but that day's specific row not independently extracted and PDF screenshot failed. Current esisuisse member search lists Dukascopy Bank SA. Swiss JForex fee table specifies USD 35 per USD 1 million traded for currencies and USD 52.50 for metals/other listed assets at the smallest deposit/equity/volume tier, charged on each opening or closing trade; rates decline with deposit, equity or volume. Swiss margin page specifies default 100:1, up to 200:1 on request subject to restrictions and CHF 20 minimum equity (not opening deposit). Swiss swap-free terms add USD 5 per million for FX and USD 7.50 per million for metals/CFDs plus deficit adjustment conditions. Swiss funding page requires own-name sources; withdrawal fee table includes USD 19 SHA or USD 35 OUR bank transfer, EUR 2.30 SEPA, variable method charges. Direct Swiss forex and opening pages quote USD 100 but Swiss general features and bank landing pages attach different entity qualifications to the USD 100 minimum. Do not guarantee a universal Swiss opening amount. Current timing and exact residence eligibility also not confirmed. Material minimum/contracting scope discrepancy remains held.",
+      "disclosures": "Editorially approved — Dukascopy Bank SA, Swiss retail self-trading Forex/JForex scope, 10 December 2026. FINMA bank register dated 23 November 2026 directly lists Dukascopy Bank SA, Geneva, bank category 5, no cessation marker; PDF screenshot request failed, parsed register row was retrieved. Swiss general features and Swiss Forex FAQ both explicitly identify USD 100 as opening minimum for the bank; a separate promotional landing page restricts that ECN minimum to Dukascopy Europe. Disclose discrepancy, quote USD 100 only as advertised in the specific bank Forex documentation, confirm applicable minimum during onboarding, do not guarantee it. Swiss JForex fee schedule at smallest tier quotes USD 35 per USD 1 million of FX volume and USD 52.50 per million for listed metals/other assets; rate depends on deposits, equity and volume; opening and closing charges apply. Swiss regular trading margin defaults to 100:1 and may be set to 200:1 on request subject to restrictions; CHF 20 is maintenance equity, not opening deposit. Forex minimum order size 1,000 units. Swap-free additional volume fees USD 5 per million FX and USD 7.50 per million metals/CFDs, with contractual deficit adjustment conditions. Own-name funding includes wire/cards and eligible electronic wallets, incoming funds generally credited next business day following bank receipt; bank transfer fee schedule lists USD 19 SHA or USD 35 OUR, other methods differ; precise withdrawal arrival not guaranteed. Bank FAQ snapshot warns of leveraged loss including potential negative balance; no claim of universal negative balance protection. Publisher excludes solicitation of residents of Belgium, Israel, Russian Federation, Turkey, Canada including Quebec, and UK. Exact Asian country eligibility, partner remuneration and current promotions not independently established. No local Pakistan/India/Malaysia authorization inferred. Advantages: directly documented Swiss bank and fee schedule; limitations: leverage, variable commissions, conflicting promotional minimum and country eligibility. Text branding only; production release held.",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
-      "publicationMode": "text_only"
+      "publicationMode": "text_only",
+      "approvedOn": "2026-12-10"
     },
     {
       "slug": "octa",
@@ -235,19 +238,30 @@
       "slug": "d-prime",
       "entity": "D Prime Vanuatu Limited",
       "jurisdiction": "Vanuatu",
-      "scope": "Active Vanuatu licence and group account conditions",
+      "scope": "D Prime Vanuatu Limited ECN account only; STP and Cent minimum discrepancies excluded",
       "evidence": [
         "https://www.vfsc.vu/financial-dealers-licensee-list/",
         "https://www.dooprime.com/license-and-regulations",
         "https://www.dooprime.com/media-center/trading-guides-education/ecn-vs-stp-account",
         "https://www.dooprime.com/media-center/trading-guides-education/d-prime-trading-costs-explained-spreads-fees-commissions",
-        "https://www.dooprimeapec.com/accounts-comparison"
+        "https://www.dooprimeapec.com/accounts-comparison",
+        "https://help.dooprime.com/hc/en-gb/articles/15572576509455-About-ECN-account",
+        "https://www.dooprime.com/media-center/trading-guides-education/how-to-calculate-forex-swap-and-spread-costs",
+        "https://help.dooprime.com/hc/en-gb/articles/15572581155599-About-STP-account",
+        "https://help.dooprime.com/hc/en-gb/articles/15572606456335-About-Cent-account",
+        "https://help.dooprime.com/hc/en-gb/articles/15571940227599-Important-Guidelines-for-Making-Deposits",
+        "https://help.dooprime.com/hc/en-gb/articles/15571947099407-How-to-Withdraw-your-Funds",
+        "https://help.dooprime.com/hc/en-gb/articles/15588463085583-What-are-the-terms-and-conditions-of-the-Doo-Prime-Swap-Free-campaign",
+        "https://www.dooprime.com/media-center/platform-tool-insights/d-prime-ib-program-with-elite-ib-summit-2027",
+        "https://archive.sbp.org.pk/epd/2022/FECL8.htm",
+        "https://rbi.org.in/Scripts/bs_viewcontent.aspx?Id=4235"
       ],
-      "disclosures": "Editorially reviewed, not approved — D Prime Vanuatu Limited. 10 December 2026. VFSC official licensee list shows 700238 active, classes A B C. Publisher licence page identifies separate Cyprus payment facilitator and expressly excludes Malaysia, Indonesia, Sri Lanka, UAE and other countries. Group guide advertises Cent USD 5, STP/ECN USD 100 opening minimum and ECN USD 3 per lot per side; entity-specific applicability and funding/withdrawal and swap-free schedules still need confirmation. Do not infer Pakistan or India local permission. Hold. Additional 10 December check: regional group account comparison explicitly names Vanuatu company 700238 and Cyprus administrative/payment facilitator HE454169; FAQs advertise USD 5 Cent and USD 100 STP/ECN opening amounts. The same page explicitly describes itself as centralized group comparison information, so precise contracting applicability and fee basis cannot be presumed. Keep prior USD 3 commission claim unconfirmed for this entity; no current transaction or payment terms approval.",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "disclosures": "Editorially approved — D Prime Vanuatu Limited, ECN account only, 10 December 2026. Direct VFSC financial dealer list identifies licence 700238, classes A/B/C, active in retrieved register snapshot, granted 17 April 2023. Publisher's October/November 2026 costs material identifies Vanuatu company as brand operator, ECN USD 3 per standard lot per side (USD 6 round trip), and Help Center ECN page updated 3 April 2026 specifies USD 100 opening minimum, spread from zero, up to 1000:1 leverage subject to restrictions, 0.01 lot minimum, 30% stop out and market execution. This is publisher-disclosed ECN pricing, not guaranteed live cost. STP and Cent not approved within scope: April/September help pages and newer group guide conflict on opening amounts (STP none versus USD 100; Cent zero versus USD 5). Portal payment method limits vary; withdrawal is processed from wallet and subject to verified payment details, applicable method and regional rules. Exact method charges and receipt timing not confirmed. Entity-specific swap-free campaign terms identify Vanuatu company and conditional eligibility; limited instruments and period, status may be revoked under terms. Published IB campaign specifically targets India and Pakistan, but this is marketing evidence only, not lawful local authorization. SBP circular 18 May 2022 and RBI authorized-person/ETP restrictions require country-specific warning; no sign-up or promotional CTA for unverified jurisdictions. Do not infer local authorization from VFSC licence or promotions. Country-specific eligibility, full partner remuneration, withdrawal timeframe and current retail loss percentage unverified. Leveraged products carry significant loss risk. Text branding only; production release held. Prior other account scope remains incomplete.",
+      "decision": "editorial_approved",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
-      "publicationMode": "text_only"
+      "publicationMode": "text_only",
+      "approvedOn": "2026-12-10"
     },
     {
       "slug": "roboforex",
