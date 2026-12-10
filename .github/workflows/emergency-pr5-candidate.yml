@@ -1,0 +1,102 @@
+name: Emergency PR 5 integrated candidate
+on:
+  push:
+    branches: [calendar-boc-staging-recovery-20261210]
+    paths: ['.github/workflows/emergency-pr5-candidate.yml']
+permissions:
+  contents: read
+concurrency:
+  group: emergency-pr5-candidate
+  cancel-in-progress: false
+jobs:
+  create-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    outputs:
+      merged_sha: ${{ steps.merge.outputs.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Create two-parent merge on a new branch only
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: fx-release-recovery
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: fx-release-recovery
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=d77400e1d679586dc4bcf00b21a4cabffcd3b1e1
+          HEAD=94da04aca8e68c8d59bc792f5d42fc9c9aace149
+          TARGET=refs/heads/emergency-pr5-merged-candidate-20261210
+          test "$(git rev-parse origin/main)" = "$BASE"
+          test "$(git rev-parse origin/phase-1-desktop-completion)" = "$HEAD"
+          test -z "$(git ls-remote origin "$TARGET")"
+          git cat-file -e "$BASE^{commit}"
+          git cat-file -e "$HEAD^{commit}"
+          TREE="$(git merge-tree --write-tree "$BASE" "$HEAD")"
+          [[ "$TREE" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$TREE^{tree}"
+          SHA="$(printf '%s\n' 'Merge main and Phase 1 integration into isolated release candidate; no production promotion' | git commit-tree "$TREE" -p "$BASE" -p "$HEAD")"
+          test "$(git rev-list --parents -n 1 "$SHA")" = "$SHA $BASE $HEAD"
+          git merge-base --is-ancestor "$BASE" "$SHA"
+          git merge-base --is-ancestor "$HEAD" "$SHA"
+          git diff --check "$BASE" "$SHA"
+          git -c credential.helper= -c 'credential.helper=!f() { printf "username=x-access-token\npassword=%s\n" "$GH_TOKEN"; }; f' push origin "$SHA:$TARGET"
+          test "$(git ls-remote origin "$TARGET" | cut -f1)" = "$SHA"
+          printf 'sha=%s\n' "$SHA" >> "$GITHUB_OUTPUT"
+          printf 'Integrated candidate %s with both exact parents retained\n' "$SHA"
+  static-and-calendar:
+    needs: create-candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.create-candidate.outputs.merged_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node scripts/check-static.mjs
+      - run: node --test backend/calendar-api/history/collection.test.mjs backend/calendar-api/macro-actuals.test.mjs
+  unit-typecheck:
+    needs: create-candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.create-candidate.outputs.merged_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+  desktop-browser:
+    needs: create-candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.create-candidate.outputs.merged_sha }}
+          persist-credentials: false
+      - run: python -m pip install playwright==1.52.0 && python -m playwright install --with-deps chromium
+      - name: Strict candidate static browser acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m http.server 8766 --bind 127.0.0.1 > "$RUNNER_TEMP/fx-http.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8766/pages/ >/dev/null && break; sleep 1; done
+          QA_BASE=http://127.0.0.1:8766 QA_OUTPUT="$RUNNER_TEMP/ui-evidence" python tests/e2e/static-premium-acceptance.py
