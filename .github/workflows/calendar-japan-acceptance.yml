@@ -1,0 +1,27 @@
+name: Japan official labour calendar acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/**','.github/workflows/calendar-japan-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  official:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check backend/calendar-api/api/calendar/public.mjs && node --test backend/calendar-api/japan-calendar.test.mjs
+      - name: Live official schedule
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {JP_LABOUR,parseJapanLabour} from './backend/calendar-api/japan-calendar.mjs';
+          const r=await fetch(JP_LABOUR,{redirect:'error',signal:AbortSignal.timeout(20000),headers:{Accept:'text/html','User-Agent':'FXBrokerUpdates calendar acceptance'}});
+          assert.ok(r.ok,'Japan HTTP '+r.status);
+          const rows=parseJapanLabour(await r.text());
+          assert.ok(rows.some(x=>x.date>=new Date().toISOString().slice(0,10)));
+          console.log('Official Japan schedule rows:',rows.length);
+          JS
