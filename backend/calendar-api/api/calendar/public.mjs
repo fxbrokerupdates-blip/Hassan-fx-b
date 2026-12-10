@@ -8,6 +8,7 @@ import {JP_LABOUR,parseJapanLabour,mergeJapanSchedule} from '../../japan-calenda
 import {mergeCadSchedule} from '../../cad-schedule-fallback.mjs';
 import {PCE_INDEX,findPceLinks,parsePce,enrichPce,priorPceLink,comparePceVintages} from '../../bea-pce.mjs';
 import {cpiReference,bulletinLink,parseCpiBulletin,mergeOnsCpi} from '../../ons-cpi.mjs';
+import {onsMacroIdentity,macroBulletinLink,parseOnsMacro,mergeOnsMacro} from '../../ons-macro.mjs';
 const allowed=new Set(['https://forexbrokerupdates.com','https://www.forexbrokerupdates.com']);
 const snapshot=JSON.parse(await readFile(new URL('../../snapshot.json',import.meta.url),'utf8'));
 const cache=new Map(),pending=new Map();
@@ -51,8 +52,15 @@ export default async function handler(req,res){
   const release=candidates[0],url=bulletinLink(await download(release.url,'text/html'),release);
   return parseCpiBulletin(await download(url,'text/html'),url,release,now);
  });
+ const macro=await Promise.all(['monthly','retail','quarterly'].map(kind=>collect('ONS-'+kind,null,x=>x,now,async()=>{
+  if(ons.status!=='success')throw Error('ONS schedule unavailable');
+  const candidates=ons.rows.filter(e=>onsMacroIdentity(e)?.kind===kind&&!e.cancelled&&e.utc&&Date.parse(e.utc)<=now.getTime()).sort((a,b)=>Date.parse(b.utc)-Date.parse(a.utc));
+  if(!candidates.length)throw Error('No released bulletin');
+  const release=candidates[0],url=macroBulletinLink(await download(release.url,'text/html'),release);
+  return parseOnsMacro(await download(url,'text/html'),url,release,now);
+ })));
  const records={BLS:bls,BEA:bea,ONS:ons,ECB:ecb,'Reserve Bank of Australia':rba,'Statistics Bureau of Japan':jp},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
- const rows=mergeOnsCpi(enrichPce(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCadSchedule(mergeCollectedEvents(snapshot.events,collected)),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows),pce.rows,now),cpi.rows);
+ const rows=mergeOnsMacro(mergeOnsCpi(enrichPce(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCadSchedule(mergeCollectedEvents(snapshot.events,collected)),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows),pce.rows,now),cpi.rows),macro.flatMap(r=>r.rows));
  const events=rows.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
  const upcoming=!e.utc?e.date>=now.toISOString().slice(0,10):Date.parse(e.utc)>now.getTime();
  const confirmed=!!e.uid&&!!e.utc&&fresh.has(e.provider);
@@ -61,5 +69,5 @@ export default async function handler(req,res){
  }).sort((a,b)=>(a.utc||a.date).localeCompare(b.utc||b.date)).slice(0,1000);
  // Shared CDN caching is intentional; upstream official subscription is not fetched on every browser refresh.
  res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=60');
- return res.status(200).json({schema:1,generatedAt:now.toISOString(),scheduleChecked:snapshot.scheduleChecked,sourceHealth:Object.fromEntries(Object.entries({...records,'BEA-GDP':gdp,'BOC-Policy':policy,'BEA-PCE':pce,'ONS-CPI':cpi}).map(([p,r])=>[p,{status:r.status,lastSuccess:r.lastSuccess,events:r.rows.length}])),mode:fresh.size?'official-schedule':'curated-only',events});
+ return res.status(200).json({schema:1,generatedAt:now.toISOString(),scheduleChecked:snapshot.scheduleChecked,sourceHealth:Object.fromEntries(Object.entries({...records,'BEA-GDP':gdp,'BOC-Policy':policy,'BEA-PCE':pce,'ONS-CPI':cpi,'ONS-GDP-Monthly':macro[0],'ONS-Retail':macro[1],'ONS-GDP-Quarterly':macro[2]}).map(([p,r])=>[p,{status:r.status,lastSuccess:r.lastSuccess,events:r.rows.length}])),mode:fresh.size?'official-schedule':'curated-only',events});
 }
