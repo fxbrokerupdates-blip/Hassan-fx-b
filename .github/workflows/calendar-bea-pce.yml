@@ -18,7 +18,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
-          import {PCE_INDEX,findPceLinks,parsePce,archivePce} from './backend/calendar-api/bea-pce.mjs';
+          import {PCE_INDEX,findPceLinks,parsePce,archivePce,priorPceLink,comparePceVintages} from './backend/calendar-api/bea-pce.mjs';
           const read=async url=>{const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{Accept:'text/html','User-Agent':'FXBrokerUpdates public original release acceptance'}});if(!r.ok)throw Error('HTTP '+r.status);const s=await r.text();if(s.length>2000000)throw Error('Too large');return s;};
           const now=new Date(),current=findPceLinks(await read(PCE_INDEX));
           assert.equal(current.length,1);
@@ -26,6 +26,11 @@ jobs:
           assert.equal(latest.length,9);
           console.log('PCE_LIVE '+JSON.stringify(latest.map(r=>({name:r.name,actual:r.actual.value,previous:r.previous?.value,utc:r.utc}))));
           const links=new Set([...current,...findPceLinks(await read('https://www.bea.gov/news/schedule/full'))]);
+          const priorUrl=priorPceLink(latest,[...links]);
+          assert.ok(priorUrl,'Preceding official release not found');
+          const compared=comparePceVintages(latest,parsePce(await read(priorUrl),priorUrl,now));
+          assert.ok(compared.filter(r=>r.revisedPrevious).length>=1,'Expected verified prior-period revisions');
+          console.log('PCE_REVISED '+JSON.stringify(compared.filter(r=>r.revisedPrevious).map(r=>({name:r.name,previous:r.previous.value,revised:r.revisedPrevious.value}))));
           const observations=[],failures=[];
           for(const url of [...links].slice(0,24)){
             try{observations.push(...archivePce(parsePce(await read(url),url,now),now));}catch(e){failures.push({url,error:e.message});}

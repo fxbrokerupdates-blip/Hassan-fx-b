@@ -6,7 +6,7 @@ import {ECB_CALENDAR,parseEcbSchedule,mergeEcbSchedule} from '../../ecb-calendar
 import {RBA_SCHEDULE,parseRbaSchedule,mergeRbaSchedule} from '../../rba-calendar.mjs';
 import {JP_LABOUR,parseJapanLabour,mergeJapanSchedule} from '../../japan-calendar.mjs';
 import {mergeCadSchedule} from '../../cad-schedule-fallback.mjs';
-import {PCE_INDEX,findPceLinks,parsePce,enrichPce} from '../../bea-pce.mjs';
+import {PCE_INDEX,findPceLinks,parsePce,enrichPce,priorPceLink,comparePceVintages} from '../../bea-pce.mjs';
 const allowed=new Set(['https://forexbrokerupdates.com','https://www.forexbrokerupdates.com']);
 const snapshot=JSON.parse(await readFile(new URL('../../snapshot.json',import.meta.url),'utf8'));
 const cache=new Map(),pending=new Map();
@@ -42,7 +42,7 @@ export default async function handler(req,res){
    for(const row of parseOnsCalendar(response))rows.set(row.uid,row);
   }
   return [...rows.values()];
- }),collect('BEA-GDP',null,x=>x,now,async()=>{const url=findGdpRelease(await download(BEA_CURRENT,'text/html'));return [parseGdpRelease(await download(url,'text/html'),url)];}),collect('BOC-Policy',BOC_POLICY,parseBocPolicy,now,u=>download(u,'text/html')),collect('ECB',ECB_CALENDAR,parseEcbSchedule,now,u=>download(u,'text/html')),collect('RBA',RBA_SCHEDULE,parseRbaSchedule,now,u=>download(u,'text/html')),collect('Japan-Labour',JP_LABOUR,parseJapanLabour,now,u=>download(u,'text/html')),collect('BEA-PCE',null,x=>x,now,async()=>{const links=findPceLinks(await download(PCE_INDEX,'text/html'));if(links.length!==1)throw Error('Ambiguous current PCE release');return parsePce(await download(links[0],'text/html'),links[0],now);})]);
+ }),collect('BEA-GDP',null,x=>x,now,async()=>{const url=findGdpRelease(await download(BEA_CURRENT,'text/html'));return [parseGdpRelease(await download(url,'text/html'),url)];}),collect('BOC-Policy',BOC_POLICY,parseBocPolicy,now,u=>download(u,'text/html')),collect('ECB',ECB_CALENDAR,parseEcbSchedule,now,u=>download(u,'text/html')),collect('RBA',RBA_SCHEDULE,parseRbaSchedule,now,u=>download(u,'text/html')),collect('Japan-Labour',JP_LABOUR,parseJapanLabour,now,u=>download(u,'text/html')),collect('BEA-PCE',null,x=>x,now,async()=>{const links=findPceLinks(await download(PCE_INDEX,'text/html'));if(links.length!==1)throw Error('Ambiguous current PCE release');const latest=parsePce(await download(links[0],'text/html'),links[0],now);try{const prior=priorPceLink(latest,findPceLinks(await download('https://www.bea.gov/news/schedule/full','text/html')));if(prior)return comparePceVintages(latest,parsePce(await download(prior,'text/html'),prior,now));}catch{}return latest;})]);
  const records={BLS:bls,BEA:bea,ONS:ons,ECB:ecb,'Reserve Bank of Australia':rba,'Statistics Bureau of Japan':jp},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
  const rows=enrichPce(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCadSchedule(mergeCollectedEvents(snapshot.events,collected)),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows),pce.rows,now);
  const events=rows.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
