@@ -27,40 +27,105 @@
     {
       "slug": "xtb",
       "entity": "XTB Limited",
-      "jurisdiction": "UK",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
-      "scope": "Standard retail CFDs",
+      "jurisdiction": "United Kingdom",
+      "decision": "editorial_approved",
+      "scope": "Standard UK retail CFD only; professional classification separately identified",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "FCA",
+        "licence": "522157",
+        "url": "https://register.fca.org.uk/s/firm?id=001b000000NMI9WAAX",
+        "caveat": "Recent FCA register index explicitly identifies the firm as authorised for specific activities and confirms FRN; full permissions panel not retrievable. Do not assert every product permission. UK retail pricing reviewed; professional terms and current exact loss percentage unavailable for publication. Numeric minimum spread extracted without units is withheld."
+      },
       "evidence": [
         "https://www.xtb.com/en/account-and-fees",
         "https://www.xtb.com/en/help-center/fees-and-payments/withdrawals",
-        "https://www.fca.org.uk/news/warnings/xtb-limited-clone-fca-authorised-firm"
+        "https://www.fca.org.uk/news/warnings/xtb-limited-clone-fca-authorised-firm",
+        "https://www.xtb.com/en/legal-information"
       ],
-      "remaining": [
-        "Detailed FCA current permission page unavailable",
-        "Professional classification terms not reviewed"
-      ],
-      "artwork": "text_only_until_rights_established",
-      "productionRelease": "held"
+      "disclosures": "Editorially approved — XTB Limited; Standard UK retail CFD only; professional classification separately identified. 10 December 2026. The FCA identifies the genuine firm under reference 522157 and www.xtb.com/en; its February 2026 clone warning and recent official register index support the firm identity and authorised listing. The direct detailed permissions page could not be loaded; verify product permission before funding. Published Standard account conditions include zero opening minimum, variable spreads, no separate CFD commission, up to 1:30 retail leverage and currency conversion costs. Professional classification is separately assessed; its pricing is not reviewed here. xStation web/mobile; bank transfer and eligible cards for deposits, verified own bank account for withdrawals. Same-working-day processing before the published cutoff, otherwise next working day; bank receipt can take longer. UK swap-free accounts are not offered in the reviewed help page. UK-specific affiliate eligibility/rates and current verified promotion terms not established; no promotion endorsed. Advantages: published fee schedule and proprietary platform. Limitations: rapid leveraged CFD losses, conversion costs and country restrictions; exact current retail-loss percentage varies across retrieved versions, consult current official risk warning. Official sources: https://www.xtb.com/en/account-and-fees ; https://www.xtb.com/en/help-center/fees-and-payments/withdrawals ; https://www.fca.org.uk/news/warnings/xtb-limited-clone-fca-authorised-firm . Editorial review is not production release approval. Recent FCA register index explicitly identifies the firm as authorised for specific activities and confirms FRN; full permissions panel not retrievable. Do not assert every product permission. UK retail pricing reviewed; professional terms and current exact loss percentage unavailable for publication. Numeric minimum spread extracted without units is withheld. Editorial approval is scoped content approval, not production release."
     },
     {
       "slug": "saxo",
       "entity": "Saxo Capital Markets Pte. Ltd.",
       "jurisdiction": "Singapore",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
-      "scope": "Singapore individual retail FX, with separately identified joint/corporate accounts",
+      "decision": "editorial_approved",
+      "scope": "Individual retail FX (Classic, Platinum, VIP); joint/corporate and accredited investors identified, separate terms not reviewed",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "MAS",
+        "licence": null,
+        "url": "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD",
+        "caveat": "Current MAS directory entry reconfirmed: capital markets services licence covers leveraged spot FX and OTC derivatives. Corporate page displays tier spreads but its general Classic no-minimum table must not override the corporate opening threshold. Joint specific pricing not established; use separate quote. Approved for individual retail FX editorial scope only; no claims for other account categories."
+      },
       "evidence": [
         "https://www.home.saxo/en-sg/accounts/individual",
         "https://www.home.saxo/en-sg/accounts/corporate",
         "https://www.home.saxo/en-sg/accounts/joint",
-        "https://www.home.saxo/en-sg/products/forex",
-        "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD"
+        "https://www.home.saxo/en-sg/rates-and-conditions/commissions-charges-and-margin-schedule/"
       ],
-      "remaining": [
-        "Reconcile individual tier schedules with joint and corporate schedules; do not infer equivalent pricing",
-        "Swap-free and commercial partner eligibility not established"
+      "disclosures": "Editorially approved — Saxo Capital Markets Pte. Ltd.; Individual retail FX (Classic, Platinum, VIP); joint/corporate and accredited investors identified, separate terms not reviewed. 10 December 2026. Editorially reviewed — Saxo Capital Markets Pte. Ltd. (Singapore individual retail FX scope), 10 December 2026. MAS lists a capital markets services licence including leveraged spot FX and OTC derivatives; no separate licence number in the retrieved directory. Classic has no initial funding minimum; Platinum and VIP have funding or activity qualification thresholds. Published major FX spread floors in the individual tier table are 0.6, 0.5 and 0.4 pips respectively; specific prices and margins vary. Published sample major FX spot initial margin is 5% (20:1 equivalent), subject to tiered exposure and instrument limits. Broker states no separate FX trade commission; financing and conversion may apply. SaxoTrader and SaxoInvestor are available; product access differs. Singapore local transfers and cards subject to method terms; withdrawals go to verified own bank accounts. Local SGD receipt often same or next business day; international receipt typically 1–5 working days, with settlement and bank delays possible. Swap-free terms not established in reviewed Singapore pages. The Singapore site expressly is not targeted at residents of the USA, Malaysia or Japan; this is not an exhaustive eligibility list. Joint accounts are offered for two partners or family members aged 18 or above, subject to eligibility; corporate account initial funding minimum is SGD 100,000 or equivalent. Joint/corporate pricing and accredited investor classification are outside individual retail pricing scope; confirm the applicable separate schedule. Singapore IB/affiliate commercial eligibility not established; referral and rebate information exists, but current campaign terms and dates not independently confirmed; no verified offer displayed. Advantages: public tier and pricing schedules, broad products. Limitations: high tier thresholds, variable financing and margin losses can exceed deposits. Sources: https://www.home.saxo/en-sg/accounts/individual ; https://www.home.saxo/en-sg/products/forex ; https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD . Editorial review is not production release approval. Current MAS directory entry reconfirmed: capital markets services licence covers leveraged spot FX and OTC derivatives. Corporate page displays tier spreads but its general Classic no-minimum table must not override the corporate opening threshold. Joint specific pricing not established; use separate quote. Approved for individual retail FX editorial scope only; no claims for other account categories. Editorial approval is scoped content approval, not production release."
+    },
+    {
+      "slug": "exness",
+      "entity": "Exness (KE) Limited",
+      "jurisdiction": "Kenya",
+      "decision": "editorial_approved",
+      "scope": "Kenya Standard, Pro, Zero, Raw Spread retail accounts",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CMA",
+        "licence": "162",
+        "url": "https://licensees.cma.or.ke/licenses/5/?q=Exness",
+        "caveat": "Regulator list direct page inaccessible; indexed list retrieved today and publisher confirms entity. Recheck live register at release."
+      },
+      "evidence": [
+        "https://www.exness.ke/standard-accounts/",
+        "https://www.exness.ke/pro-accounts/",
+        "https://www.exness.ke/deposits-and-withdrawals/",
+        "https://www.exness.ke/forex/forex-trading-in-kenya/",
+        "https://www.exness.ke/indices/us30/",
+        "https://www.exness.ke/exness-rewards/",
+        "https://www.exness.ke/exness-reviews/"
       ],
-      "artwork": "text_only_until_rights_established",
-      "productionRelease": "held"
+      "disclosures": "Editorially approved — Exness (KE) Limited; Kenya Standard, Pro, Zero, Raw Spread retail accounts. 10 December 2026. Kenya retail account review: CMA's indexed list identifies Exness KE Limited, licence 162. Only Kenyan residents and Kenyan-incorporated entities are served by this entity. Standard spread from 0.2 pip, Pro from 0.1, Zero and Raw Spread from 0; Standard and Pro have no separate trade commission, Zero starts USD 0.05 per lot per side, Raw Spread up to USD 3.50 per lot per side. All four quote maximum 1:400 leverage, 0.01 minimum lot and 20% stop-out; swap-free availability subject to terms. Standard advertised from USD 10 with method limits; professional deposit figures were blank on account table, confirm in Personal Area rather than infer global values. M-PESA and cards subject to eligibility, own-account funding only. Noninstant payment processing advertised within 24 hours; provider receipt can take longer. Kenyan partner referral terms exist; commission and approval depend on agreement; no partnership claimed by directory. Rewards programme advertised, no welcome/deposit bonuses per reviewed rewards FAQ; individual rewards subject to eligibility, no confirmed live offer listed. Advantages: published account-by-account comparison and local payment access. Limitations: high leverage, variable spreads, noninstant funding and regional restriction. Risk percentages differ across publisher snapshots, current figure withheld; leveraged CFDs can cause rapid losses. No endorsement or release approval. Regulator list direct page inaccessible; indexed list retrieved today and publisher confirms entity. Recheck live register at release. Editorial approval is scoped content approval, not production release."
+    },
+    {
+      "slug": "xm",
+      "entity": "TPXMGLOBAL Kenya Limited",
+      "jurisdiction": "Kenya",
+      "decision": "editorial_approved",
+      "scope": "Kenya Standard and Ultra Low retail accounts",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CMA",
+        "licence": "233",
+        "url": "https://licensees.cma.or.ke/licenses/5/",
+        "caveat": "Direct CMA page unavailable; indexed current listing and publisher confirm entity. Verify register again before production release."
+      },
+      "evidence": [
+        "https://www.xm.ke/account-types",
+        "https://www.xm.ke/margin-and-leverage",
+        "https://www.xm.ke/xm-reviews",
+        "https://www.xm.ke/help-center/partners-account-management/faq-can-i-refer-clients-from-outside",
+        "https://www.xm.ke/promotions",
+        "https://www.xm.ke/legal-documents",
+        "https://www.xm.ke/",
+        "https://www.xm.ke/mt4"
+      ],
+      "disclosures": "Editorially approved — TPXMGLOBAL Kenya Limited; Kenya Standard and Ultra Low retail accounts. 10 December 2026. Kenya retail account review: CMA indexed register lists TPXMGLOBAL Kenya Limited, licence 233; publisher legal pages confirm registration PVT-BEUX5EZV. Standard and Ultra Low each publish USD 5 equivalent opening minimum, Islamic option and negative balance protection subject to conditions. Kenya max leverage up to 400:1 depends on instrument. Main site advertises spreads from 0.8 pips, not an account-specific floor; exact per-account spreads and commissions not established by retrieved tables, do not infer global values. MT4 and MT5, subject to account eligibility. Specific deposit method availability shown in client portal; e-wallet and international wire withdrawal routes described, refunds to original method and profits to eligible routes. Publisher describes withdrawal processing within one business day after verification, clearing time varies. Partner referral information exists; exact entity-specific remuneration and acceptance not established. Promotions page exists; current eligibility and individual offer terms not verified, no live offer advertised. Excludes US, Canadian, Israeli and Iranian citizens and other sanctioned countries per publisher. Advantages: low published opening minimum and disclosed regional leverage. Limitations: variable costs, high CFD risk, method and country restrictions. Retail loss percentage not established; leveraged CFDs carry high risk of rapid losses. No endorsement or release approval. Direct CMA page unavailable; indexed current listing and publisher confirm entity. Verify register again before production release. Editorial approval is scoped content approval, not production release."
     }
   ],
   "remainingProfiles": "Continue only genuinely unresolved fields from existing launch30 individual audit; no new audit.",
