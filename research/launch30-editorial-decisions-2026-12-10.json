@@ -586,8 +586,76 @@
         "https://www.vantagemarkets.com/promotions/deposit-bonus-2010-tnc/"
       ],
       "disclosures": "Editorially reviewed, not approved — Vantage Global Limited; Vanuatu retail CFD account terms; current account roster and product-specific pricing pending. 10 December 2026. VFSC current financial dealers list identifies Vantage Global Limited registration 700271, classes A B C, active. Entity-specific indexed Premium Unlimited terms confirm this counterparty; leverage is conditional and dynamically controlled, not guaranteed. Group comparison identifies Standard STP, RAW ECN, PRO ECN, Cent and swap-free accounts; September 2026 publisher article gives RAW USD 3 per standard lot each side and advertised spread from zero. These group figures are not independently scoped to all Vanuatu account variants. Entity-specific deposit bonus terms published but actual current eligibility and dates not established; do not advertise as active guarantee. Group withdrawal processing usually within 24 hours, method-dependent; Vanuatu-specific funding schedule not established. Hold for complete entity/account mapping, exact opening amounts, pricing, payment and leverage schedules. No regulatory inference for other group companies; high leveraged loss risk."
+    },
+    {
+      "slug": "fxcm",
+      "entity": "Stratos Europe Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "EEA individual retail CFD accounts (excluding Belgium), Swiss eligibility separately disclosed",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "392/20",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88692/"
+      },
+      "evidence": [
+        "https://www.fxcm.com/eu/help/what-is-the-minimum-deposit/",
+        "https://www.fxcm.com/eu/trading-details/spread-costs/",
+        "https://www.fxcm.com/eu/trading-details/forex-cfd-leverage/",
+        "https://www.fxcm.com/eu/legal/rate-card/",
+        "https://www.fxcm.com/eu/help/withdrawal-information-how-do-i-withdraw-funds/",
+        "https://www.fxcm.com/eu/platforms/compare-platforms/"
+      ],
+      "disclosures": "Editorially approved — Stratos Europe Ltd; EEA individual retail CFD accounts (excluding Belgium), Swiss eligibility separately disclosed. 10 December 2026. CySEC indexed firm entry identifies Stratos Europe Ltd (formerly FXCM EU Ltd), licence 392/20; broker EU legal footer confirms registration HE405643. EU individual initial deposit 50 account-currency units; subsequent card deposits 50, wire no transfer minimum. Retail default leverage 30:1 major FX, 20:1 non-major FX/gold/major indices, 10:1 other commodities/non-major indices, 5:1 equities, 2:1 crypto. Variable spread and applicable commissions and overnight charges; exact current instrument fee table unavailable because linked rate card PDF could not be retrieved. No invented minimum spread or commission. Trading Station, MT4 and TradingView. Own-name card principal returned to card; bank wires and eligible SEPA. Published internal withdrawal processing within one business day; domestic wire arrival about 1–2 working days, international 3–5, card 5 working days to billing cycle; provider delays apply. Card withdrawal no broker fee; wire fee may apply. EU Islamic account eligibility and specific partner remuneration not confirmed; no verified live promotion. EU legal footer permits EEA services except Belgium and identifies Switzerland separately; no other jurisdiction inferred. Advantages: published leverage and funding rules. Limitations: variable pricing, processing delays and leveraged risk. Retrieved EU risk warning 65% of retail CFD accounts lose money; refresh before publication. UK entity not covered; separate UK publisher reports application to cancel FCA licence, current status not independently established. No endorsement or release approval."
+    },
+    {
+      "slug": "eightcap",
+      "entity": "Eightcap Pty Ltd",
+      "jurisdiction": "Australia",
+      "scope": "Australian retail Standard and Raw accounts, current regulator status pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "ASIC",
+        "licence": "391441",
+        "url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1"
+      },
+      "evidence": [
+        "https://www.eightcap.com/en-au/traders/account-options/",
+        "https://www.eightcap.com/en-au/traders/make-a-withdrawal/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Eightcap Pty Ltd; Australian retail Standard and Raw accounts, current regulator status pending. 10 December 2026. Existing Australian publisher evidence identifies Eightcap Pty Ltd, AFSL 391441, Standard variable spread from 1.0 pip, no commission except shares, Raw from zero and USD/AUD/NZD/SGD/CAD 3.50, GBP 2.25 or EUR 2.75 per lot each side. Advertised $100 minimum currency not established. Published margin call 80%, stop out 50%. Withdrawal finance review 1–2 business days then provider processing; return to original method, third-party charges possible. Current direct ASIC licence status not independently retrieved, published issuer reference alone insufficient. Exact current payment list, Islamic, affiliate, promotions, eligibility and entity-specific loss warning require confirmation. Do not infer other entities or approve until regulatory and material scope gaps addressed."
+    },
+    {
+      "slug": "go-markets",
+      "entity": "GO Markets Pty Ltd",
+      "jurisdiction": "Australia",
+      "scope": "Australian retail Standard and GO Plus+ accounts, current regulator status pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "ASIC",
+        "licence": "254963",
+        "url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1"
+      },
+      "evidence": [
+        "https://www.gomarkets.com/en-au/faqs",
+        "https://www.gomarkets.com/en-au/accounts-and-pricing/account-types",
+        "https://www.gomarkets.com/en-au/accounts-and-pricing/deposits-withdrawals"
+      ],
+      "disclosures": "Editorially reviewed, not approved — GO Markets Pty Ltd; Australian retail Standard and GO Plus+ accounts, current regulator status pending. 10 December 2026. Existing Australian account table identifies Standard from 0.8 pip, no separate commission, GO Plus+ from zero and AUD 3 per lot each side; up to 30:1 leverage; no opening minimum per FAQ. Local eligible cards, PayPal, Skrill, Neteller, bank and BPAY. Own-name original funding routes, withdrawal typically within 24 hours, first withdrawal up to three working days; provider times separate. Retail negative-balance protection disclosed, wholesale excluded. AFSL 254963 issuer reference requires independent current ASIC status; no current direct licence record retrieved. Islamic terms, current Australian programme/offer availability, exhaustive country restrictions and risk warning not established. Hold for current regulator and remaining entity-specific fields."
     }
   ],
-  "remainingProfiles": 14,
+  "remainingProfiles": 13,
   "releaseGate": "Private production export and independent restoration, exact scoped snapshot acceptance, RLS remediation and verified deployment required."
 }
