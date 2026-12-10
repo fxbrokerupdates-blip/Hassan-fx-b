@@ -20,10 +20,10 @@ export function mergeSecondaryCalendar(official:EconomicEvent[],snapshot:unknown
   const impact=r.impact==="high"?"High":r.impact==="medium"?"Medium":r.impact==="low"?"Low":null;
   if(!impact){held++;continue;}
   const day=new Date(t).toISOString().slice(0,10),name=r.name,currency=r.currency;
-  const exact=rows.filter(e=>e.currency===currency&&normalize(e.name)===normalize(name)&&e.utc&&Date.parse(e.utc)===t);
-  if(exact.length===1&&!exact[0].cancelled){if(!exact[0].forecast)exact[0].forecast=value(r.forecast);if(past&&reported&&!exact[0].actual){exact[0].actual=reported;exact[0].actualSecondary=true;}matched++;continue;}
+  const exact=official.filter(e=>e.currency===currency&&normalize(e.name)===normalize(name)&&e.utc&&Date.parse(e.utc)===t);
+  if(exact.length===1&&!exact[0].cancelled){const target=rows[official.indexOf(exact[0])];if(!target.forecast)target.forecast=value(r.forecast);if(past&&reported&&!target.actual){target.actual=reported;target.actualSecondary=true;}matched++;continue;}
   // Avoid adding a second listing for ambiguous same-day labels or simultaneous official releases.
-  if(exact.length||official.some(e=>e.currency===currency&&(e.utc&&Date.parse(e.utc)===t||e.date===day&&normalize(e.name)===normalize(name)))){held++;continue;}
+  if(exact.length||rows.some(e=>e.secondary&&e.currency===currency&&normalize(e.name)===normalize(name)&&e.utc&&Date.parse(e.utc)===t)||official.some(e=>e.currency===currency&&(e.utc&&Date.parse(e.utc)===t||e.date===day&&normalize(e.name)===normalize(name)))){held++;continue;}
   rows.push({date:day,utc:new Date(t).toISOString(),currency,name,provider:"ShowMyTrades",url:SMT_SOURCE_URL,impact,forecast:value(r.forecast),previous:value(r.previous),actual:past?reported:undefined,actualSecondary:past&&!!reported,secondaryId:r.id,scheduleUnconfirmed:r.confirmedCountdown!==true,secondary:true});added++;
  }
  return {rows,added,matched,held};
