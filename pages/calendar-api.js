@@ -8,6 +8,13 @@ const forecastSource='https://showmytrades.com/tools/economic-calendar';
 let forecastCache={attempt:0,success:0,rows:[],status:'not checked'},forecastPending=null;
 // Retain returned releases long enough for Yesterday in every supported timezone.
 const recentReleaseWindowMs=48*3600000;
+const forecastFreshnessMs=30*60000;
+// The provider's clock is not the calendar payload generation time.
+function forecastResponse(data,now){
+ const generated=Date.parse(data?.generated_at),server=Number.isSafeInteger(data?.server_time)?data.server_time*1000:NaN;
+ if(!Number.isFinite(generated)||!Number.isFinite(server)||Math.abs(server-now)>5*60000||generated>server+60000||server-generated>forecastFreshnessMs||now-generated>forecastFreshnessMs)throw Error('Stale or invalid forecast response');
+ return {rows:forecastRows(data,now),generated};
+}
 const normalizedName=v=>v.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function forecastRows(data,now){
  if(!data||!Array.isArray(data.events)||data.events.length>5000)throw Error('Invalid forecast response');
@@ -17,7 +24,9 @@ function forecastRows(data,now){
   if(!r||typeof r.id!=='string'||r.id.length>240||seen.has(r.id)||typeof r.title!=='string'||!r.title.trim()||r.title.length>240||!Object.values(countryMap).includes(r.currency)||!Number.isSafeInteger(r.ts)||typeof r.time!=='string'||Date.parse(r.time)!==r.ts*1000||!['high','medium','low'].includes(r.impact)||!['scheduled','moved','tentative'].includes(r.status))continue;
   const t=r.ts*1000;if(t<now-recentReleaseWindowMs||t>now+30*86400000+60000)continue;
   seen.add(r.id);const utc=new Date(t).toISOString(),uncertain=r.status==='tentative'||!['official','sources_agree'].includes(r.confidence);
-  out.push({id:r.id,date:utc.slice(0,10),utc,currency:r.currency,name:r.title.trim(),impact:r.impact[0].toUpperCase()+r.impact.slice(1),provider:'ShowMyTrades',url:forecastSource,forecast:value(r.forecast),previous:value(r.previous),actual:t<=now&&!uncertain?value(r.actual):undefined,scheduleUnconfirmed:uncertain,secondary:true});
+  const forecast=value(r.forecast),updated=typeof r.forecast_updated_at==='string'?Date.parse(r.forecast_updated_at):NaN;
+  if(forecast&&Number.isFinite(updated)&&updated<=Math.min(now,t)+60000)forecast.updatedAt=new Date(updated).toISOString();
+  out.push({id:r.id,date:utc.slice(0,10),utc,currency:r.currency,name:r.title.trim(),impact:r.impact[0].toUpperCase()+r.impact.slice(1),provider:'ShowMyTrades',url:forecastSource,forecast,previous:value(r.previous),actual:t<=now&&!uncertain?value(r.actual):undefined,scheduleUnconfirmed:uncertain,secondary:true});
  }
  if(!out.length&&data.events.length)throw Error('No valid forecast entries');
  return out;
@@ -27,11 +36,11 @@ async function loadForecast(){
  if(now-forecastCache.attempt<900000)return forecastCache;
  forecastCache.attempt=now;
  forecastPending=(async()=>{try{
-  const res=await fetch(forecastEndpoint,{credentials:'omit',signal:AbortSignal.timeout(12000),cache:'default',redirect:'error',referrerPolicy:'no-referrer'});
+  const res=await fetch(forecastEndpoint,{credentials:'omit',signal:AbortSignal.timeout(12000),cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
   if(!res.ok)throw Error('Forecast unavailable');
   const raw=await res.text();if(raw.length>3000000)throw Error('Forecast response too large');
-  const rows=forecastRows(JSON.parse(raw),Date.now());
-  forecastCache={attempt:now,success:Date.now(),rows,status:'available'};
+  const {rows,generated}=forecastResponse(JSON.parse(raw),Date.now());
+  forecastCache={attempt:now,success:Math.min(Date.now(),generated),rows,status:'available'};
  }catch{forecastCache={...forecastCache,status:'unavailable'}}return forecastCache})().finally(()=>{forecastPending=null});
  return forecastPending;
 }
@@ -63,11 +72,12 @@ function range(rows,mode,zone,now,from,to){
 }
 function valid(e){return e&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&Number.isFinite(Date.parse(e.date))&&(!e.utc||Number.isFinite(Date.parse(e.utc)))&&Object.values(countryMap).includes(e.currency)&&['High','Medium','Low'].includes(e.impact)&&typeof e.name==='string'&&typeof e.provider==='string'}
 function link(url,label){try{const u=new URL(url);if(u.protocol==='https:'){const a=make('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}}catch{}return make('span',label)}
-function addValue(tr,v){const td=make('td');td.append(v&&typeof v.value==='string'?link(v.source,v.value):make('span','—'));tr.append(td)}
+function valueLink(v){const el=link(v.source,v.value);if(v.updatedAt)el.title='Provider recorded forecast update: '+v.updatedAt;return el;}
+function addValue(tr,v){const td=make('td');td.append(v&&typeof v.value==='string'?valueLink(v):make('span','—'));tr.append(td)}
 function showDetails(host,e,zone){
  const dialog=make('dialog');dialog.className='fx-ec-detail';const title=make('h2',shortName(e)),close=make('button','Close');close.type='button';close.className='btn outline';close.onclick=()=>dialog.close();dialog.append(title,make('p',e.currency+' · '+e.impact+' impact · '+e.provider));if(shortName(e)!==e.name)dialog.append(make('p','Official event: '+e.name));
  const d=e.utc?new Date(e.utc):null;dialog.append(make('p',(d?new Intl.DateTimeFormat('en-GB',{timeZone:zone,dateStyle:'medium',timeStyle:'short'}).format(d):e.date+' · Time TBC')+(e.scheduleUnconfirmed?' · Time unconfirmed':'')));
- const dl=make('dl');for(const [label,v] of [['Actual',e.actual],['Forecast',e.forecast],['Previous',e.previous],['Revised',e.revisedPrevious]]){dl.append(make('dt',label));const dd=make('dd');dd.append(v?link(v.source,v.value):make('span','Not available'));dl.append(dd)}dialog.append(dl,link(e.url,e.secondary?'Calendar provider ↗':'Official publisher ↗'),make('p','Historical series and release-vintage charts are not connected to this detail panel yet.'),close);host.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+ const dl=make('dl');for(const [label,v] of [['Actual',e.actual],['Forecast',e.forecast],['Previous',e.previous],['Revised',e.revisedPrevious]]){dl.append(make('dt',label));const dd=make('dd');dd.append(v?valueLink(v):make('span','Not available'));if(v?.updatedAt)dd.append(make('small',' · Provider recorded update: '+v.updatedAt));dl.append(dd)}dialog.append(dl,link(e.url,e.secondary?'Calendar provider ↗':'Official publisher ↗'),make('p','Historical series and release-vintage charts are not connected to this detail panel yet.'),close);host.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
 }
 function mount(host,filters,force=false){
  if(!host)return;

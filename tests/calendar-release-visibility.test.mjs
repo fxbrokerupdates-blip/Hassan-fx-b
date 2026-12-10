@@ -6,8 +6,8 @@ const code=fs.readFileSync(new URL('../pages/calendar-api.js',import.meta.url),'
 const marker='window.FXCalendar=Object.freeze({mount});';
 assert.equal(code.split(marker).length,2);
 const context={window:{}};
-vm.runInNewContext(code.replace(marker,'window.FXCalendar={forecastRows,mergeForecast,range};'),context);
-const {forecastRows,mergeForecast,range}=context.window.FXCalendar;
+vm.runInNewContext(code.replace(marker,'window.FXCalendar={forecastRows,mergeForecast,range,forecastResponse};'),context);
+const {forecastRows,mergeForecast,range,forecastResponse}=context.window.FXCalendar;
 const now=Date.parse('2026-12-10T07:00:00Z');
 const event=(id,offset,confidence='official',status='scheduled')=>{const t=now+offset*3600000;return {id,title:'CPI',currency:'USD',ts:t/1000,time:new Date(t).toISOString(),impact:'high',status,confidence,actual:'2.5%',forecast:'2.4%',previous:'2.3%'}};
 test('returned yesterday release survives parsing and merging',()=>{
@@ -31,4 +31,22 @@ test('official values have priority over exact secondary match',()=>{
  const merged=mergeForecast([official],{success:now,rows},now);
  assert.equal(merged.length,1);
  assert.equal(merged[0].actual.value,'2.6%');
+});
+
+test('fresh provider response is accepted and stale or invalid payload is rejected',()=>{
+ const body={generated_at:new Date(now-600000).toISOString(),server_time:now/1000,events:[event('fresh',2)]};
+ const result=forecastResponse(body,now);
+ assert.equal(result.rows.length,1);
+ assert.equal(result.generated,now-600000);
+ assert.throws(()=>forecastResponse({...body,generated_at:new Date(now-1800001).toISOString()},now));
+ assert.throws(()=>forecastResponse({...body,server_time:now/1000-3600},now));
+ assert.throws(()=>forecastResponse({...body,generated_at:new Date(now+120000).toISOString()},now));
+ assert.throws(()=>forecastResponse({...body,generated_at:undefined},now));
+});
+test('forecast timestamp is retained only for a real value and plausible update time',()=>{
+ const update=new Date(now-3600000).toISOString();
+ const rows=forecastRows({events:[{...event('valid',2),forecast_updated_at:update},{...event('future-time',3),forecast_updated_at:new Date(now+7200000).toISOString()},{...event('missing',4),forecast:'',forecast_updated_at:update}]},now);
+ assert.equal(rows[0].forecast.updatedAt,update);
+ assert.equal(rows[1].forecast.updatedAt,undefined);
+ assert.equal(rows[2].forecast,undefined);
 });

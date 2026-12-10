@@ -1,0 +1,36 @@
+name: Live consensus feed contract
+on:
+  pull_request:
+    branches: [main]
+    paths: ['pages/calendar-api.js','.github/workflows/calendar-forecast-live.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const origin='https://forexbrokerupdates.com';
+          const res=await fetch('https://showmytrades.com/api/public/calendar/v1?impact=all&days=30&format=json',{headers:{Origin:origin,Accept:'application/json'},signal:AbortSignal.timeout(20000),redirect:'error'});
+          assert.ok(res.ok,'Provider HTTP '+res.status);
+          assert.ok(['*',origin].includes(res.headers.get('access-control-allow-origin')),'Provider CORS missing');
+          const raw=await res.text();
+          assert.ok(raw.length<3000000);
+          const c={window:{}};
+          const js=fs.readFileSync('pages/calendar-api.js','utf8');
+          const marker='window.FXCalendar=Object.freeze({mount});';
+          assert.equal(js.split(marker).length,2);
+          vm.runInNewContext(js.replace(marker,'window.FXCalendar={forecastResponse};'),c);
+          const data=c.window.FXCalendar.forecastResponse(JSON.parse(raw),Date.now());
+          assert.ok(data.rows.length>0,'No accepted provider events');
+          const count=data.rows.filter(e=>e.forecast).length;
+          assert.ok(count>0,'No available provider forecast values');
+          console.log('Validated live provider contract; events='+data.rows.length+' forecasts='+count);
+          JS
