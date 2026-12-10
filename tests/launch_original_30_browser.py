@@ -26,6 +26,12 @@ async def check(browser,sem,label,fn):
 async def profile(page,slug,name):
     await page.goto(BASE+"#/brokers/"+slug,wait_until="domcontentloaded",timeout=45000)
     await expect(page.locator("#main h1")).to_have_text(name,timeout=45000)
+    tile=page.locator(".bp-hero > .pb-logo")
+    await expect(tile).to_have_attribute("data-text-fallback","true")
+    await expect(tile.locator("span")).to_have_text(name)
+    await expect(tile.locator("img")).to_have_count(0)
+    if slug=="justmarkets":
+        await expect(page.locator("#main")).to_contain_text("Editorially reviewed — JustMarkets Ltd (Cyprus)")
     for tab in ("accounts","fees","funding","sources","regulation"):
         btn=page.locator('.bp-tabs [data-pp-tab="'+tab+'"]')
         await expect(btn).to_be_visible(timeout=10000)
@@ -42,6 +48,8 @@ async def directory(page):
     await page.locator("#bd-size").select_option("50")
     cards=page.locator("[data-broker-card]")
     await expect(cards).to_have_count(30)
+    await expect(cards.locator(".pb-logo[data-text-fallback=true]")).to_have_count(30)
+    await expect(cards.locator(".pb-logo img")).to_have_count(0)
     assert set(await cards.evaluate_all("els=>els.map(e=>e.dataset.brokerCard)"))==set(NAMES)
     await page.locator("#fx-broker-search").fill("Exness")
     await expect(page.locator("#pb-results-count")).to_have_text("1 Brokers Found")
