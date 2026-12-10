@@ -1,0 +1,73 @@
+name: Production calendar browser data acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/calendar-production-browser-data.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Install pinned browser test runner
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install chromium --with-deps
+      - name: Verify genuine live rows on desktop and mobile
+        run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          URL='https://www.forexbrokerupdates.com/pages/#/economic-calendar'
+          API='https://fx-broker-calendar-api.vercel.app/api/calendar/public'
+          FEED='https://showmytrades.com/api/public/calendar/v1'
+          results=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for name,width,height in [('desktop',1440,900),('mobile',390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height},is_mobile=(name=='mobile'),has_touch=(name=='mobile'))
+                  network={}
+                  def record(response):
+                      for key,prefix in [('official',API),('consensus',FEED)]:
+                          if response.url.startswith(prefix): network[key]=response.status
+                  page.on('response',record)
+                  page.goto(URL,wait_until='domcontentloaded',timeout=45000)
+                  page.locator('#fx-calendar .fx-ec-controlbar').wait_for(timeout=30000)
+                  page.wait_for_function("""() => document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent.includes('ShowMyTrades: available')""",timeout=45000)
+                  page.get_by_role('button',name='All events',exact=True).click()
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  page.get_by_label('Calendar date range').select_option('all')
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  assert not page.locator('#fx-calendar .fx-ec-more').evaluate('(e)=>e.open')
+                  page.wait_for_function("""() => document.querySelectorAll('#fx-calendar .fx-ec-release').length>30""",timeout=20000)
+                  result=page.evaluate("""() => {
+                    let day='';
+                    const rows=[];
+                    for(const tr of document.querySelectorAll('#fx-calendar tbody tr')){
+                      if(tr.classList.contains('fx-ec-day')){day=tr.textContent.trim();continue;}
+                      if(!tr.classList.contains('fx-ec-release'))continue;
+                      const c=[...tr.cells];
+                      rows.push({key:[day,c[0].querySelector('strong')?.textContent,c[1].querySelector('strong')?.textContent,c[3].querySelector('button')?.textContent].join('|'),forecast:!!c[5].querySelector('a'),actual:!!c[4].querySelector('a'),previous:!!c[6].querySelector('a')});
+                    }
+                    const wrap=document.querySelector('#fx-calendar .fx-native-calendar-scroll');
+                    return {rendered:rows.length,uniqueDisplayKeys:new Set(rows.map(r=>r.key)).size,withForecast:rows.filter(r=>r.forecast).length,withActual:rows.filter(r=>r.actual).length,withPrevious:rows.filter(r=>r.previous).length,calendarEmbeds:document.querySelectorAll('#fx-calendar iframe').length,tableWidth:wrap?.scrollWidth,tableViewport:wrap?.clientWidth,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};
+                  }""")
+                  result.update({'viewport':name,'network':network})
+                  print('LIVE_BROWSER '+json.dumps(result),flush=True)
+                  assert network.get('official')==200 and network.get('consensus')==200,network
+                  assert result['withForecast']>0 and result['withActual']>0,result
+                  assert result['calendarEmbeds']==0,result
+                  assert result['tableViewport']<=width+1,result
+                  event=page.locator('#fx-calendar .fx-ec-release .fx-ec-event-button').first
+                  event.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
+                  event.click()
+                  page.locator('#fx-calendar dialog[open]').wait_for()
+                  assert page.locator('#fx-calendar dialog').get_by_text('Forecast',exact=True).count()==1
+                  page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
+                  results.append(result)
+                  page.close()
+              browser.close()
+          assert len(results)==2
+          PY
