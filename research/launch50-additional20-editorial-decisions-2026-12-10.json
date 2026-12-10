@@ -146,9 +146,10 @@
         "https://www.thinkmarkets.com/uk/account-types/",
         "https://www.thinkmarkets.com/uk/zero-account/",
         "https://www.thinkmarkets.com/uk/help-centre/manage-my-account/",
-        "https://www.thinkmarkets.com/uk/support/fees/"
+        "https://www.thinkmarkets.com/uk/support/fees/",
+        "https://www.thinkmarkets.com/uk/help-centre/about-thinkmarkets/"
       ],
-      "disclosures": "Editorially reviewed, not approved — ThinkMarkets UK retail scope. 10 December 2026. Publisher identifies TF Global Markets (UK) Limited, FRN 629628, company 09042646. UK account comparison lists Standard GBP 50 minimum, ThinkTrader GBP 10 and ThinkZero GBP 100, maximum leverage 30:1; Standard/ThinkTrader advertised spread from 0.4 pip and ThinkZero from zero. Separate UK ThinkZero page states USD 500 equivalent and GBP 2.50 per side on FX/gold/silver; UK help states GBP 500 minimum. Current opening amount conflicts, do not choose an arbitrary value. Publisher comparison discloses 75% retail CFD accounts lose money in retrieved snapshot, and explicitly excludes India and other jurisdictions; no Pakistan eligibility confirmed. Current official FCA record not independently retrieved. Hold pending regulator status, price reconciliation, payment and regional eligibility.",
+      "disclosures": "Editorially reviewed, not approved — ThinkMarkets UK retail scope. 10 December 2026. Publisher identifies TF Global Markets (UK) Limited, FRN 629628, company 09042646. UK account comparison lists Standard GBP 50 minimum, ThinkTrader GBP 10 and ThinkZero GBP 100, maximum leverage 30:1; Standard/ThinkTrader advertised spread from 0.4 pip and ThinkZero from zero. Separate UK ThinkZero page states USD 500 equivalent and GBP 2.50 per side on FX/gold/silver; UK help states GBP 500 minimum. Current opening amount conflicts, do not choose an arbitrary value. Publisher comparison discloses 75% retail CFD accounts lose money in retrieved snapshot, and explicitly excludes India and other jurisdictions; no Pakistan eligibility confirmed. Current official FCA record not independently retrieved. Hold pending regulator status, price reconciliation, payment and regional eligibility. Additional 10 December check: UK publisher account table advertises GBP 50 Standard minimum and 0.4 pip starting spread, while current UK help centre says Standard has no minimum requirement. Most instruments have no separate commission according to the UK help centre. This is an additional conflict; do not infer a uniform minimum. Current FCA record not independently retrieved. Hold.",
       "decision": "editorial_reviewed_scope_pending_final_approval",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
@@ -296,9 +297,10 @@
       "evidence": [
         "https://www.tmgm.com/en-au/trading-accounts",
         "https://www.tmgm.com/en/about/legal-document",
-        "https://www.asic.gov.au/newsroom-beta/search/?tag=business+names"
+        "https://www.asic.gov.au/newsroom-beta/search/?tag=business+names",
+        "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2024-releases/24-200mr-asic-calls-on-product-issuers-to-review-distribution-practices-for-ddo-compliance"
       ],
-      "disclosures": "Editorially reviewed, not approved — Trademax Australia Limited (TMGM). 10 December 2026. Publisher identifies AFSL 436416. ASIC search result identifies historical interim DDO stop orders against this entity; current status and subsequent outcome not independently established. Australian account page lists two account types; international VFSC leverage advertising must not be attributed to Australia. Current ASIC record, scoped fees, withdrawal, eligibility and swap-free conditions pending. Hold; do not suggest historical order remains active without current evidence.",
+      "disclosures": "Editorially reviewed, not approved — Trademax Australia Limited (TMGM). 10 December 2026. Publisher identifies AFSL 436416. ASIC search result identifies historical interim DDO stop orders against this entity; current status and subsequent outcome not independently established. Australian account page lists two account types; international VFSC leverage advertising must not be attributed to Australia. Current ASIC record, scoped fees, withdrawal, eligibility and swap-free conditions pending. Hold; do not suggest historical order remains active without current evidence. Additional 10 December check: ASIC 24-200MR September 2024 release references Trademax 24-109MR and confirms the relevant interim orders were revoked following changes to distribution questionnaires and compliance procedures. Do not describe the historical orders as active. Current AFSL status and product-specific prices still need verification. Hold.",
       "decision": "editorial_reviewed_scope_pending_final_approval",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
@@ -314,7 +316,7 @@
         "https://www.mitrade.com/au/about-us/charges",
         "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2023-releases/23-141mr-asic-issues-first-ddo-stop-order-for-failure-to-take-reasonable-steps-in-cfd-distribution"
       ],
-      "disclosures": "Editorially reviewed, not approved — Mitrade Global Pty Ltd. 10 December 2026. Australian publisher identifies AFSL 398528 and commission-free platform, variable spreads and other charges may apply. ASIC announced interim DDO stop order on 2 June 2023 for retail CFDs and margin FX; do not infer it remains current. Current record-level licence and subsequent order outcome, exact pricing, funding, local eligibility and product scope pending. No global rates or local Asia authorization inferred. Hold.",
+      "disclosures": "Editorially reviewed, not approved — Mitrade Global Pty Ltd. 10 December 2026. Australian publisher identifies AFSL 398528 and commission-free platform, variable spreads and other charges may apply. ASIC announced interim DDO stop order on 2 June 2023 for retail CFDs and margin FX; do not infer it remains current. Current record-level licence and subsequent order outcome, exact pricing, funding, local eligibility and product scope pending. No global rates or local Asia authorization inferred. Hold. Additional 10 December check: ASIC original release 23-141MR explicitly records revocation of the 2 June 2023 interim stop order on 26 July 2023. Historical action is not an active stop order; current licence and permissions remain to be independently verified. Hold.",
       "decision": "editorial_reviewed_scope_pending_final_approval",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
