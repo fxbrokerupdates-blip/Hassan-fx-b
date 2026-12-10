@@ -1,8 +1,9 @@
 name: Real economic provider to database acceptance
 on:
   push:
-    branches: [economic-calendar-free-engine-batch01]
+    branches: [economic-calendar-free-engine-batch01, phase-1-desktop-completion]
     paths: ['.github/workflows/economic-provider-storage-probe.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
