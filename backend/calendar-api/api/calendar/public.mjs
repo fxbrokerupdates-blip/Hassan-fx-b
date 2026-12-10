@@ -1,20 +1,43 @@
 import {readFile} from 'node:fs/promises';
+import {BLS_FEED,BEA_FEED,parseBlsCalendar,parseBeaCalendar,mergeCollectedEvents} from '../../official-calendar.mjs';
 const allowed=new Set(['https://forexbrokerupdates.com','https://www.forexbrokerupdates.com']);
 const snapshot=JSON.parse(await readFile(new URL('../../snapshot.json',import.meta.url),'utf8'));
-export default function handler(req,res){
+const cache=new Map(),pending=new Map();
+async function download(url){
+ const res=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(10000),headers:{Accept:'text/calendar','User-Agent':'FXBrokerUpdates calendar subscription'}});
+ if(!res.ok||!res.body)throw Error('Feed unavailable');
+ const reader=res.body.getReader();let size=0;const chunks=[];
+ try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>2000000)throw Error('Feed exceeds limit');chunks.push(value)}}finally{await reader.cancel().catch(()=>{})}
+ return Buffer.concat(chunks).toString('utf8');
+}
+async function collect(provider,url,parse,now){
+ const old=cache.get(provider);
+ if(old&&now.getTime()-old.attempt<3600000)return old;
+ if(pending.has(provider))return pending.get(provider);
+ const task=(async()=>{
+  let record;
+  try{const rows=parse(await download(url));record={rows,attempt:now.getTime(),lastSuccess:new Date().toISOString(),status:'success'};}
+  catch{record={rows:old?.rows??[],attempt:now.getTime(),lastSuccess:old?.lastSuccess??null,status:'unavailable'};}
+  cache.set(provider,record);return record;
+ })();pending.set(provider,task);try{return await task}finally{pending.delete(provider)}
+}
+export default async function handler(req,res){
  const origin=req.headers.origin;
- res.setHeader('Vary','Origin');
- res.setHeader('X-Content-Type-Options','nosniff');
- res.setHeader('Cache-Control','no-store');
+ res.setHeader('Vary','Origin');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','no-store');
  if(origin&&!allowed.has(origin))return res.status(403).json({error:'Origin not allowed'});
  if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
  if(req.method==='OPTIONS'){res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');res.setHeader('Access-Control-Max-Age','600');return res.status(204).end();}
  if(req.method!=='GET'){res.setHeader('Allow','GET, OPTIONS');return res.status(405).json({error:'Method not allowed'});}
- const now=new Date(),age=now.getTime()-Date.parse(snapshot.scheduleChecked+'T00:00:00Z');
- const stale=age>7*86400000||age<0;
- const events=snapshot.events.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000;}).map(e=>{
+ const now=new Date(),[bls,bea]=await Promise.all([collect('BLS',BLS_FEED,parseBlsCalendar,now),collect('BEA',BEA_FEED,parseBeaCalendar,now)]);
+ const records={BLS:bls,BEA:bea},collected=[...bls.rows,...bea.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
+ const rows=mergeCollectedEvents(snapshot.events,collected);
+ const events=rows.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
  const upcoming=!e.utc?e.date>=now.toISOString().slice(0,10):Date.parse(e.utc)>now.getTime();
- return {...e,scheduleUnconfirmed:stale&&upcoming,cancelled:!!e.cancelled,actual:upcoming?undefined:e.actual,revisedPrevious:upcoming?undefined:e.revisedPrevious};
- });
- return res.status(200).json({schema:1,generatedAt:now.toISOString(),scheduleChecked:snapshot.scheduleChecked,sourceHealth:{BLS:{status:'Curated snapshot only',lastSuccess:null},BEA:{status:'Curated snapshot only',lastSuccess:null}},mode:'curated-only',events});
+ const confirmed=!!e.uid&&!!e.utc&&fresh.has(e.provider);
+ const {uid,sequence,reference,...publicRow}=e;
+ return {...publicRow,scheduleUnconfirmed:upcoming&&!confirmed,cancelled:!!e.cancelled,actual:upcoming?undefined:e.actual,revisedPrevious:upcoming?undefined:e.revisedPrevious};
+ }).sort((a,b)=>(a.utc||a.date).localeCompare(b.utc||b.date)).slice(0,1000);
+ // Shared CDN caching is intentional; upstream official subscription is not fetched on every browser refresh.
+ res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=60');
+ return res.status(200).json({schema:1,generatedAt:now.toISOString(),scheduleChecked:snapshot.scheduleChecked,sourceHealth:Object.fromEntries(Object.entries(records).map(([p,r])=>[p,{status:r.status,lastSuccess:r.lastSuccess,events:r.rows.length}])),mode:fresh.size?'official-schedule':'curated-only',events});
 }
