@@ -666,8 +666,8 @@
       "slug": "eightcap",
       "entity": "Eightcap Pty Ltd",
       "jurisdiction": "Australia",
-      "scope": "Australian retail Standard and Raw accounts, current regulator status pending",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "scope": "Eightcap Pty Ltd Australian retail Standard and Raw forex account terms; official ASIC December 10 register snapshot",
+      "decision": "editorial_approved",
       "reviewedOn": "2026-12-10",
       "stagingDatabase": "uunqgrxixpbahftmdigc",
       "publicationMode": "text_only",
@@ -681,18 +681,21 @@
         "https://www.eightcap.com/en-au/traders/account-options/",
         "https://www.eightcap.com/en-au/traders/make-a-withdrawal/",
         "https://data.gov.au/data/api/3/action/package_show?id=ab7eddce-84df-4098-bc8f-500d0d9776d1",
-        "https://www.asic.gov.au/online-services/search-asic-registers/datagovau"
+        "https://www.asic.gov.au/online-services/search-asic-registers/datagovau",
+        "https://data.gov.au/data/api/3/action/datastore_search?resource_id=d98a113d-6b50-40e6-b65f-2612efc877f4&limit=5&filters=%7B%22AFS_LIC_NUM%22%3A%22391441%22%7D",
+        "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv"
       ],
-      "disclosures": "Editorially reviewed, not approved — Eightcap Pty Ltd; Australian retail Standard and Raw accounts, current regulator status pending. 10 December 2026. Existing Australian publisher evidence identifies Eightcap Pty Ltd, AFSL 391441, Standard variable spread from 1.0 pip, no commission except shares, Raw from zero and USD/AUD/NZD/SGD/CAD 3.50, GBP 2.25 or EUR 2.75 per lot each side. Advertised $100 minimum currency not established. Published margin call 80%, stop out 50%. Withdrawal finance review 1–2 business days then provider processing; return to original method, third-party charges possible. Current direct ASIC licence status not independently retrieved, published issuer reference alone insufficient. Exact current payment list, Islamic, affiliate, promotions, eligibility and entity-specific loss warning require confirmation. Do not infer other entities or approve until regulatory and material scope gaps addressed. Additional 10 December check: official ASIC AFS dataset metadata endpoint accessible, but indexed extract is stale and direct current dataset listing failed. Third-party check reports CURRENT in October; it is not an independently retrieved current ASIC record. Keep regulatory hold.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: Publisher AFSL 391441; current independent ASIC status not retrieved\naccountTypes: Australian publisher Standard and Raw\nminimumDeposit: $100 advertised; currency not confirmed\nstartingSpread: Standard from 1.0 pip; Raw from 0 (Australian publisher)\ncommission: Standard no separate fee except shares; Raw 3.50 USD/AUD/NZD/SGD/CAD; GBP 2.25 or EUR 2.75 per lot per side (publisher)\nleverage: Not independently verified for this entity\nfundingAndWithdrawal: Publisher finance review 1–2 business days before provider processing; original method rules\nislamicAccount: Not independently verified for this entity\ncountryRestrictions: Not independently verified for this entity\nremainingVerification: Current ASIC licence status and regional product schedule\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force.",
-      "presentationStatus": "prepared_with_disclosures",
-      "presentationSource": "research/launch50-presentation-data-2026-12-10.json"
+      "disclosures": "Editorially approved — Eightcap Pty Ltd, Australian retail Standard and Raw forex account scope, 10 December 2026. Direct Australian government data API returned a single ASIC register record for AFSL 391441, EIGHTCAP PTY LTD, ABN 73139495944, licence issue date 29 April 2011. Current dataset metadata identifies extract as at 10 December 2026 07:51; licence conditions cover general advice, issuing/dealing and market making in foreign exchange and derivatives for retail and wholesale clients. The dataset has no explicit live licence suspension-status field; presence is not a guarantee of unrestricted active status. Reconfirm live professional register and any restriction before release. Australian publisher Standard spread from 1.0 pip, no separate commission except shares; Raw spread from zero, 3.50 USD/AUD/NZD/SGD/CAD, GBP 2.25 or EUR 2.75 per standard lot per side (published account-currency schedule). Advertised $100 opening minimum has currency not established; do not convert or guarantee. Margin call 80%, stop out 50%; exact instrument leverage not independently confirmed. Finance review usually one to two business days before provider processing, original payment method and third-party charges may apply. Current entity-specific full payment schedule, Islamic eligibility, IB remuneration, promotions, country eligibility and current loss percentage not independently verified. No local Pakistan, India or Malaysia authorization inferred. High leveraged loss risk. This is factual scoped editorial approval, not universal broker verification, endorsement or release authorization. Text branding; production release held.",
+      "presentationStatus": "existing_scoped_approval",
+      "presentationSource": "research/launch50-presentation-data-2026-12-10.json",
+      "approvedOn": "2026-12-10"
     },
     {
       "slug": "go-markets",
       "entity": "GO Markets Pty Ltd",
       "jurisdiction": "Australia",
-      "scope": "Australian retail Standard and GO Plus+ accounts, current regulator status pending",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "scope": "GO Markets Pty Ltd Australian retail Standard and GO Plus+ forex account terms; official ASIC December 10 register snapshot",
+      "decision": "editorial_approved",
       "reviewedOn": "2026-12-10",
       "stagingDatabase": "uunqgrxixpbahftmdigc",
       "publicationMode": "text_only",
@@ -707,11 +710,14 @@
         "https://www.gomarkets.com/en-au/accounts-and-pricing/account-types",
         "https://www.gomarkets.com/en-au/accounts-and-pricing/deposits-withdrawals",
         "https://data.gov.au/data/api/3/action/package_show?id=ab7eddce-84df-4098-bc8f-500d0d9776d1",
-        "https://www.asic.gov.au/online-services/search-asic-registers/datagovau"
+        "https://www.asic.gov.au/online-services/search-asic-registers/datagovau",
+        "https://data.gov.au/data/api/3/action/datastore_search?resource_id=d98a113d-6b50-40e6-b65f-2612efc877f4&limit=5&filters=%7B%22AFS_LIC_NUM%22%3A%22254963%22%7D",
+        "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv"
       ],
-      "disclosures": "Editorially reviewed, not approved — GO Markets Pty Ltd; Australian retail Standard and GO Plus+ accounts, current regulator status pending. 10 December 2026. Existing Australian account table identifies Standard from 0.8 pip, no separate commission, GO Plus+ from zero and AUD 3 per lot each side; up to 30:1 leverage; no opening minimum per FAQ. Local eligible cards, PayPal, Skrill, Neteller, bank and BPAY. Own-name original funding routes, withdrawal typically within 24 hours, first withdrawal up to three working days; provider times separate. Retail negative-balance protection disclosed, wholesale excluded. AFSL 254963 issuer reference requires independent current ASIC status; no current direct licence record retrieved. Islamic terms, current Australian programme/offer availability, exhaustive country restrictions and risk warning not established. Hold for current regulator and remaining entity-specific fields. Additional 10 December check: official ASIC AFS dataset metadata accessible, but current record-level dataset listing unavailable. A secondary register report cites 23 November 2026 ASIC data, not directly retrieved current record. Hold pending direct licence status.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: Publisher AFSL 254963; current independent ASIC status not retrieved\naccountTypes: Australian Standard and GO Plus+\nminimumDeposit: Publisher FAQ: no opening minimum\nstartingSpread: Standard from 0.8 pip; GO Plus+ from 0\ncommission: Standard no separate fee; GO Plus+ AUD 3 per lot per side\nleverage: Australian publisher: up to 30:1\nfundingAndWithdrawal: Publisher lists cards, PayPal, Skrill, Neteller, bank and BPAY; typical processing 24h, first withdrawal up to 3 working days\nislamicAccount: Not independently verified for this entity\ncountryRestrictions: Not independently verified for this entity\nremainingVerification: Current ASIC licence status\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force.",
-      "presentationStatus": "prepared_with_disclosures",
-      "presentationSource": "research/launch50-presentation-data-2026-12-10.json"
+      "disclosures": "Editorially approved — GO Markets Pty Ltd, Australian retail Standard and GO Plus+ forex account scope, 10 December 2026. Direct Australian government data API returned a single ASIC register record AFSL 254963, GO MARKETS PTY LTD, ABN 85081864039, licence issue date 10 March 2004. Current dataset metadata identifies extract as at 10 December 2026 07:51; licence conditions include advice, issuing/dealing and market making in FX and derivatives for retail and wholesale clients. Dataset does not provide explicit live suspension status; presence is not a guarantee of unrestricted active licence, reconfirm professional register before release. Official Australian account table advertises Standard spread from 0.8 pip with no separate commission; GO Plus+ from zero with AUD 3 per standard lot per side (AUD 6 round turn). Australian leverage up to 30:1, subject to instrument and classification. Publisher FAQ states no opening minimum, method-specific minima may apply. Published funding routes include eligible cards, PayPal, Skrill, Neteller, bank and BPAY; own-name original funding routes, internal withdrawal processing usually 24 hours, first withdrawal may take up to three working days, provider receipt separate. Retail negative-balance protection published; wholesale excluded. Current Islamic terms, full country eligibility, retail loss percentage, IB terms and offers not independently established. No Pakistan, India or Malaysia local authorization inferred; leveraged CFDs can cause substantial loss. Factual scoped editorial approval, not endorsement or production approval. Text branding; production release held.",
+      "presentationStatus": "existing_scoped_approval",
+      "presentationSource": "research/launch50-presentation-data-2026-12-10.json",
+      "approvedOn": "2026-12-10"
     },
     {
       "slug": "fbs",
@@ -825,8 +831,6 @@
     "blackbull",
     "avatrade",
     "fusion-markets",
-    "eightcap",
-    "go-markets",
     "fbs",
     "fxpro",
     "hfm"
