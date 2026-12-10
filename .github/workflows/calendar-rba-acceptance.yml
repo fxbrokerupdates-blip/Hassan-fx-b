@@ -1,0 +1,28 @@
+name: RBA official schedule acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/**','.github/workflows/calendar-rba-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  official:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check backend/calendar-api/api/calendar/public.mjs && node --test backend/calendar-api/rba-calendar.test.mjs
+      - name: Official RBA schedule verification
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {RBA_SCHEDULE,parseRbaSchedule} from './backend/calendar-api/rba-calendar.mjs';
+          const r=await fetch(RBA_SCHEDULE,{redirect:'error',signal:AbortSignal.timeout(20000),headers:{Accept:'text/html','User-Agent':'FXBrokerUpdates calendar acceptance'}});
+          assert.ok(r.ok,'RBA HTTP '+r.status);
+          const rows=parseRbaSchedule(await r.text());
+          assert.ok(rows.some(x=>x.date>=new Date().toISOString().slice(0,10)),'No future official dates');
+          assert.ok(rows.every(x=>x.utc===null&&x.attribution.startsWith('Source: Reserve Bank of Australia ')));
+          console.log('Official RBA meeting dates:',rows.length);
+          JS
