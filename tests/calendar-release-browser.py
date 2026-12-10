@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-now = datetime.now(timezone.utc)
+now = datetime.now(timezone.utc).replace(microsecond=0)
 stamp = now.replace(hour=12, minute=0, second=0, microsecond=0) - timedelta(days=1)
 def event(id, title, t, status='scheduled'):
     return dict(id=id,title=title,currency='USD',ts=int(t.timestamp()),time=t.isoformat(),impact='high',status=status,confidence='official',actual='2.5%',forecast='2.4%',previous='2.3%')
