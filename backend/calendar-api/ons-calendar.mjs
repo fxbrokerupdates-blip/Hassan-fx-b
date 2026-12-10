@@ -23,11 +23,11 @@ export function parseOnsCalendar(raw){
  const data=JSON.parse(raw);
  if(!Array.isArray(data.releases)||data.releases.length>1000)throw Error('Invalid ONS release response');
  const total=data.breakdown?.total;
- if(!Number.isInteger(total)||total<0||total>data.releases.length)throw Error('Incomplete ONS result');
+ if(!Number.isInteger(total)||total<0||data.releases.length>=1000)throw Error('Incomplete ONS result');
  const rows=[],seen=new Set();
  for(const row of data.releases){
   const d=row?.description, name=d?.title;
-  if(typeof name!=='string'||name.length>240||d.language&&d.language!=='en'||d.census===true)continue;
+  if(typeof name!=='string'||name.length>240||d.language==='cy'||d.census===true)continue;
   const topic=topics.find(([pattern])=>pattern.test(name));if(!topic)continue;
   const uri=row.uri;
   if(typeof uri!=='string'||!/^\/releases\/[a-z0-9-]+$/i.test(uri)||seen.has(uri))throw Error('Invalid ONS release identity');
