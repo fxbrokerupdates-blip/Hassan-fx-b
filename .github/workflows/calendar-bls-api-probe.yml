@@ -1,0 +1,30 @@
+name: BLS authorized public API connectivity
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/calendar-bls-api-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Test official unregistered BLS API v1 in one bounded request
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const ids=['CUSR0000SA0','CES0000000001','LNS14000000','WPSFD4'];
+          const y=String(new Date().getUTCFullYear());
+          const r=await fetch('https://api.bls.gov/publicAPI/v1/timeseries/data/',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({seriesid:ids,startyear:String(Number(y)-1),endyear:y}),redirect:'error',signal:AbortSignal.timeout(20000)});
+          assert.ok(r.ok,'HTTP '+r.status);
+          const raw=await r.text();
+          assert.ok(raw.length<1000000);
+          const body=JSON.parse(raw);
+          assert.equal(body.status,'REQUEST_SUCCEEDED');
+          assert.ok(Array.isArray(body.Results?.series));
+          for(const id of ids){
+            const series=body.Results.series.find(s=>s.seriesID===id);
+            assert.ok(series?.data?.some(x=>/^M(0[1-9]|1[0-2])$/.test(x.period)&&/^\d{4}$/.test(x.year)&&/^-?\d+(\.\d+)?$/.test(x.value)),id+' has no numeric monthly observation');
+            console.log(id,'official series accessible; current/revised observations only');
+          }
+          JS
