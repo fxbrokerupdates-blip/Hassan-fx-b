@@ -1,8 +1,11 @@
 name: GitHub Pages calendar bridge check
 on:
   push:
-    branches: [github-pages-calendar-api-integration]
-    paths: ['pages/calendar-api.js','pages/markets.js','pages/index.html','.github/workflows/github-pages-calendar-bridge-check.yml']
+    branches: [github-pages-calendar-api-integration, calendar-release-visibility-20261210]
+    paths: ['pages/calendar-api.js','pages/markets.js','pages/index.html','tests/calendar-release-visibility.test.mjs','.github/workflows/github-pages-calendar-bridge-check.yml']
+  pull_request:
+    branches: [main]
+    paths: ['pages/calendar-api.js','pages/markets.js','pages/index.html','tests/calendar-release-visibility.test.mjs','.github/workflows/github-pages-calendar-bridge-check.yml']
 permissions:
   contents: read
 jobs:
@@ -13,6 +16,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node --check pages/calendar-api.js && node --check pages/markets.js
+      - run: node --test tests/calendar-release-visibility.test.mjs
       - run: |
           node --input-type=module <<'JS'
           import fs from 'node:fs';
