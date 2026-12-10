@@ -8,7 +8,7 @@ function run(read,exists,compile) {
   function check(ok,label){if(!ok)throw new Error(label);passed++;}
   const html=read('pages/index.html');
   const refs=[...html.matchAll(/(?:src|href)="([^"#?]+)(?:\?v=([^"]+))?"/g)].filter(m=>!m[1].startsWith('https:')&&/\.(css|js)$/.test(m[1]));
-  const expected=['app.js','broker-directory.css','calculators.css','calculators.js','config.js','design-system.css','markets.css','markets.js','member.css','member.js','motion.css','motion.js','news-reference.css','premium-v2.css','reference.css','styles.css'];
+  const expected=['app.js','broker-directory.css','calendar-api.js','calculators.css','calculators.js','config.js','design-system.css','markets.css','markets.js','member.css','member.js','motion.css','motion.js','news-reference.css','premium-v2.css','reference.css','styles.css'];
   check(JSON.stringify(refs.map(m=>m[1]).sort())===JSON.stringify(expected),'Static asset contract changed');
   for(const m of refs)check(exists('pages/'+m[1]),'Missing asset '+m[1]);
   check(new Set(refs.map(m=>m[2])).size===1&&refs.every(m=>m[2]),'Inconsistent cache versions');
@@ -38,6 +38,7 @@ function run(read,exists,compile) {
   for(const [slug,v] of [['ib-commission',{volume:1,rate:-1}],['cashback',{volume:1,rate:-1}],['break-even',{entry:1,side:1,lots:0,contract:1,fx:1,fees:0}]]){
     let rejected=false;try{api.calculate(slug,v)}catch{rejected=true;}check(rejected,'Invalid input accepted: '+slug);
   }
+  const calendarWin={};compile(read('pages/calendar-api.js'),'window')(calendarWin);check(typeof calendarWin.FXCalendar.mount==='function','Native calendar client missing');check(html.indexOf('calendar-api.js?')<html.indexOf('markets.js?'),'Calendar script load order');
   const marketWin={};compile(read('pages/markets.js'),'window')(marketWin);const markets=marketWin.FXMarkets;check(markets.instruments.length===20,'Market instrument count');check(new Set(markets.instruments.map(i=>i[0])).size===20,'Duplicate instrument');check(markets.route('/invalid')===false,'Unknown market route');check(app.includes('FXMarkets?.route(path)'),'Market route missing');return passed;
 }
 
