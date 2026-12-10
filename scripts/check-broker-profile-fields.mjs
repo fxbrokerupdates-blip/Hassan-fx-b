@@ -69,7 +69,7 @@ export function audit(rows,asOf,approvals=[],verifyLogo=localLogo){
   entry.accepted=entry.approvalIssues.length===0;
   entry.manualReviewRequired=!entry.accepted;
  }
- return {asOf,profiles:result.length,fullyAccepted:result.filter(r=>r.accepted).length,warning:"Acceptance requires a manual review record, exact snapshot, complete scoped coverage, approved logo and actual acceptance evidence. No cross-entity or cross-account promotion.",gapCounts:Object.fromEntries([...new Set(result.flatMap(r=>r.missingOrUnresolved))].sort().map(k=>[k,result.filter(r=>r.missingOrUnresolved.includes(k)).length])),rows:result};
+ return {asOf,profiles:result.length,fullyAccepted:result.filter(r=>r.accepted).length,warning:"Acceptance requires a manual review record, exact snapshot, complete scoped coverage, approved logo or explicitly accepted text-only rendering, and actual acceptance evidence. No cross-entity or cross-account promotion.",gapCounts:Object.fromEntries([...new Set(result.flatMap(r=>r.missingOrUnresolved))].sort().map(k=>[k,result.filter(r=>r.missingOrUnresolved.includes(k)).length])),rows:result};
 }
 
 export function snapshotHash(row){
@@ -95,7 +95,9 @@ function localLogo(approval,row){
 }
 export function validateApproval(row,coverage,a,asOf,verifyLogo=localLogo){
  const issues=[];
- if(coverage.missingOrUnresolved.length)issues.push("required field coverage incomplete");
+ // A text-only release is explicit, not an implicit exception for missing artwork.
+ const textOnly=a?.publicationMode==="text_only"&&a.logo===null&&row.logo===false&&row.logo_url===null&&a.acceptance?.textPlaceholderVerified===true;
+ if(coverage.missingOrUnresolved.some(field=>field!=="Logo"||!textOnly))issues.push("required field coverage incomplete");
  if(!a)return [...issues,"manual approval absent"];
  if(a.decision!=="approved"||typeof a.reviewer!=="string"||a.reviewer.trim().length<3||!fresh(a.reviewedOn,asOf))issues.push("reviewer/date/decision invalid");
  if(a.snapshotSha256!==snapshotHash(row))issues.push("profile snapshot changed");
@@ -112,7 +114,8 @@ export function validateApproval(row,coverage,a,asOf,verifyLogo=localLogo){
   if(!Array.isArray(scope.accounts)||!c||JSON.stringify([...scope.accounts].sort())!==JSON.stringify(c.accounts.map(x=>x.account).sort()))issues.push("reviewed account roster mismatch");
  }
  if(facts.some(f=>f.status==="conflicting"||f.status==="unverified"||!officialUrl(f.source)||!fresh(f.checkedOn,a.reviewedOn)))issues.push("unresolved or stale evidence");
- if(!a.logo||!officialUrl(a.logo.source)||!sha.test(a.logo.sha256??"")||a.logo.approved!==true||!verifyLogo(a,row))issues.push("approved logo bytes/source missing");
+ if(a.publicationMode==="text_only"){if(!textOnly)issues.push("text-only publication snapshot or acceptance invalid");}
+ else if(!a.logo||!officialUrl(a.logo.source)||!sha.test(a.logo.sha256??"")||a.logo.approved!==true||!verifyLogo(a,row))issues.push("approved logo bytes/source missing");
  if(!a.acceptance||!Number.isSafeInteger(a.acceptance.runId)||a.acceptance.runId<=0||!sha.test(a.acceptance.snapshotSha256??"")||a.acceptance.snapshotSha256!==a.snapshotSha256||a.acceptance.databasePersistence!==true||a.acceptance.publicDisplay!==true||a.acceptance.adminControls!==true)issues.push("exact actual acceptance evidence missing");
  return [...new Set(issues)];
 }
