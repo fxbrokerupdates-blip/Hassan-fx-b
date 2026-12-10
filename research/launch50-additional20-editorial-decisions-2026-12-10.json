@@ -97,6 +97,92 @@
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
       "publicationMode": "text_only"
+    },
+    {
+      "slug": "fxopen",
+      "entity": "FXOpen Ltd",
+      "jurisdiction": "United Kingdom",
+      "scope": "UK retail ECN, regulatory cancellation application",
+      "evidence": [
+        "https://register.fca.org.uk/s/firm?active_tab=2%3A55%3A9%3A55%3A9%3A55%3A9%3A55%3A9&id=001b000000NMhfLAAT",
+        "https://fxopen.com/en-gb/trading-accounts/",
+        "https://fxopen.com/en-gb/pricing/",
+        "https://support.fxopen.com/portal/en/kb/articles/withdrawals-11-8-2021"
+      ],
+      "disclosures": "Editorially reviewed, not approved — FXOpen Ltd UK retail ECN. 10 December 2026. FCA register indexed record FRN 579202 explicitly states Authorised - applied to cancel, substatus Applied to Cancel since 22 October 2026. This is not a completed cancellation or a normal unrestricted active licence; current onboarding must be confirmed before any promotion. UK publisher ECN schedule advertises opening minimum 300 GBP/USD/EUR, variable spreads from zero, leverage up to 30:1, margin call 100%, stop-out 50%, minimum 0.01 lot. FX commissions per side per 100,000 units vary by balance and base currency, USD 3.50 at balances under USD 1,000 and lower rates for larger balances. Islamic accounts replace swaps with equivalent overnight commission. UK wire withdrawals normally take three working days per help centre. Exact current payment eligibility, partner terms and promotions not verified. UK retail crypto CFDs excluded. Publisher site snapshot reports 60% retail CFD accounts lose money; current rate needs reconfirmation. Hold due to cancellation application and current service availability. No promotion or Asian local authorization implied.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "thinkmarkets",
+      "entity": "TF Global Markets (UK) Limited",
+      "jurisdiction": "United Kingdom",
+      "scope": "UK retail Standard, ThinkTrader, ThinkZero",
+      "evidence": [
+        "https://www.thinkmarkets.com/uk/account-types/",
+        "https://www.thinkmarkets.com/uk/zero-account/",
+        "https://www.thinkmarkets.com/uk/help-centre/manage-my-account/",
+        "https://www.thinkmarkets.com/uk/support/fees/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — ThinkMarkets UK retail scope. 10 December 2026. Publisher identifies TF Global Markets (UK) Limited, FRN 629628, company 09042646. UK account comparison lists Standard GBP 50 minimum, ThinkTrader GBP 10 and ThinkZero GBP 100, maximum leverage 30:1; Standard/ThinkTrader advertised spread from 0.4 pip and ThinkZero from zero. Separate UK ThinkZero page states USD 500 equivalent and GBP 2.50 per side on FX/gold/silver; UK help states GBP 500 minimum. Current opening amount conflicts, do not choose an arbitrary value. Publisher comparison discloses 75% retail CFD accounts lose money in retrieved snapshot, and explicitly excludes India and other jurisdictions; no Pakistan eligibility confirmed. Current official FCA record not independently retrieved. Hold pending regulator status, price reconciliation, payment and regional eligibility.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "atfx",
+      "entity": "ATFX Global Markets (Cy) Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "Cyprus regulated entity; retail account eligibility pending",
+      "evidence": [
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/76537/",
+        "https://www.cysec.gov.cy/el-GR/entities/investment-firms/approved-domains/",
+        "https://www.atfx.com/en/legal?showEntity=gm",
+        "https://www.atfx.com/en/trading-accounts"
+      ],
+      "disclosures": "Editorially reviewed, not approved — ATFX Global Markets (Cy) Ltd. 10 December 2026. CySEC official indexed firm entry identifies licence 285/15; regulator domain list names atfxgm.eu, atfx.eu and atfxconnect.com/en-eu. Group legal page identifies separate UK and UAE entities; UAE category 5 is not assumed to issue CFDs. International account table is not proven applicable to the Cyprus entity. Current retail acceptance, entity-specific pricing, funding, leverage, withdrawal, swap-free and partner schedule remain unavailable. Hold. No Asian local authorization inferred.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "multibank-group",
+      "entity": "MEX Australia Pty Ltd (former DIFC branch)",
+      "jurisdiction": "UAE/DIFC",
+      "scope": "Historical DFSA status and current entity mapping",
+      "evidence": [
+        "https://www.dfsa.ae/alerts/clarification-regulatory-status-mex-australia-pty-ltd",
+        "https://www.dfsa.ae/alerts/false-claims-certain-multibank-entities-are-authorised-dfsa",
+        "https://www.dfsa.ae/alerts/fake-difc-commercial-licence-used-fraudulent-scam",
+        "https://multibank.com/ae_en_index.html/accounts/account-forms",
+        "https://exchange.multibank.com/en/about/regulations"
+      ],
+      "disclosures": "Editorially reviewed, not approved — MultiBank group regulatory scope. 10 December 2026. DFSA official clarification states MEX Australia Pty Ltd voluntarily withdrew its DFSA licence and is no longer DFSA authorised; earlier DFSA alert warned of misleading group/IB claims. Do not describe this former DIFC branch as currently authorised, or conflate it with other entities licensed by other authorities. Group account forms separately identify MEX Markets under UAE CMA; current record-level licence and exact contractual counterparty require verification. Group pricing, funding, leverage and partner terms not imported. Hold pending current entity selection and commercial terms. No promotional CTA.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "vt-markets",
+      "entity": "VT Markets Limited",
+      "jurisdiction": "Mauritius",
+      "scope": "Mauritius product issuer, Asia group account terms pending",
+      "evidence": [
+        "https://www.vtmarkets.com/en-asia/regulation/",
+        "https://www.vtmarkets.com/en-asia/tradingaccounts/",
+        "https://get.vtmarkets.help/hc/en-us/articles/37317525821209-Is-VT-Markets-a-regulated-broker",
+        "https://www.vtmarketsglobal.com/regulation/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — VT Markets Limited, Mauritius. 10 December 2026. Publisher declares investment dealer licence GB23202269; independent FSC current record not retrieved. Publisher distinguishes Mauritius issuer from South African intermediary and UAE category 5 introduction/promotion branch. Group lists Cent, Standard STP, Raw ECN, Pro ECN and swap-free options subject to availability. Current entity-specific price, leverage, funding, residence eligibility and Islamic terms not established. No local Pakistan/India authorization inferred; hold.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
     }
   ]
 }
