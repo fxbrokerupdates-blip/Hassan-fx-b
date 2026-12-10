@@ -1,0 +1,35 @@
+name: BEA PCE original data acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/**','.github/workflows/calendar-bea-pce.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check backend/calendar-api/api/calendar/public.mjs && node --test backend/calendar-api/bea-pce.test.mjs
+      - name: Verify current and original historical BEA releases
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {PCE_INDEX,findPceLinks,parsePce,archivePce} from './backend/calendar-api/bea-pce.mjs';
+          const read=async url=>{const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{Accept:'text/html','User-Agent':'FXBrokerUpdates public original release acceptance'}});if(!r.ok)throw Error('HTTP '+r.status);const s=await r.text();if(s.length>2000000)throw Error('Too large');return s;};
+          const now=new Date(),current=findPceLinks(await read(PCE_INDEX));
+          assert.equal(current.length,1);
+          const latest=parsePce(await read(current[0]),current[0],now);
+          assert.equal(latest.length,9);
+          console.log('PCE_LIVE '+JSON.stringify(latest.map(r=>({name:r.name,actual:r.actual.value,previous:r.previous?.value,utc:r.utc}))));
+          const links=new Set([...current,...findPceLinks(await read('https://www.bea.gov/news/schedule/full'))]);
+          const observations=[],failures=[];
+          for(const url of [...links].slice(0,24)){
+            try{observations.push(...archivePce(parsePce(await read(url),url,now),now));}catch(e){failures.push({url,error:e.message});}
+          }
+          console.log('PCE_ARCHIVE '+JSON.stringify({discovered:links.size,observations,failures}));
+          assert.ok(observations.length>=16);
+          JS
