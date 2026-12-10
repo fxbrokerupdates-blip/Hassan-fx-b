@@ -1851,3 +1851,26 @@ body.reference-workspace .ws-enterprise .ws-main .ws-market-empty{background:#ed
 .ec-enterprise .fx-ec-impact.low{background:#e8eef5;color:#53657b}
 .ec-enterprise #fx-calendar .ec-toolbar select{max-width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:4px;background:white;color:#13243a}
 .ec-enterprise .fx-native-calendar-scroll>p{padding:16px;margin:0;color:#64748b}
+
+/* Compact native economic calendar controls and event inspection */
+.ec-enterprise .fx-ec-controlbar{border:0;padding:4px 0 6px;margin:2px 0;gap:6px;align-items:center}
+.ec-enterprise .fx-ec-date-tabs{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.ec-enterprise .fx-ec-date-tabs button{border:1px solid #cbd5e1;background:#f6f8fb;color:#15283f;border-radius:4px;padding:7px 11px;font:600 11px inherit;cursor:pointer}
+.ec-enterprise .fx-ec-date-tabs button[aria-pressed=true]{background:#13243a;color:white;border-color:#13243a}
+.ec-enterprise .fx-ec-custom{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px}
+.ec-enterprise .fx-ec-custom[hidden]{display:none}
+.ec-enterprise .fx-ec-custom input{max-width:145px;border:1px solid #cbd5e1;border-radius:4px;padding:5px;font:inherit;color:#13243a}
+.ec-enterprise .fx-native-calendar-table tr.fx-ec-day td{background:#e8eff7;color:#13243a;font-weight:700;padding:6px 10px;font-size:11px}
+.ec-enterprise .fx-native-calendar-table tr.fx-ec-release td{padding:7px 10px}
+.ec-enterprise .fx-ec-flag{font-size:15px;vertical-align:middle}
+.ec-enterprise .fx-ec-event-button{background:none;border:0;color:#13243a;padding:0;text-align:left;font:inherit;font-weight:700;cursor:pointer;white-space:normal}
+.ec-enterprise .fx-ec-event-button:hover{text-decoration:underline}
+.ec-enterprise .fx-ec-detail{max-width:min(540px,92vw);width:100%;max-height:85vh;overflow:auto;border:1px solid #cbd5e1;border-radius:10px;padding:18px;background:#fff;color:#13243a}
+.ec-enterprise .fx-ec-detail::backdrop{background:#07152599}
+.ec-enterprise .fx-ec-detail h2{font-size:17px;margin:0 0 10px}
+.ec-enterprise .fx-ec-detail p{font-size:12px;line-height:1.5;margin:8px 0}
+.ec-enterprise .fx-ec-detail dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:#f1f5f9;border-radius:6px;font-size:13px}
+.ec-enterprise .fx-ec-detail dd{margin:0;text-align:right;font-weight:700}
+.ec-enterprise .fx-ec-detail>a{display:block;margin:10px 0}
+.ec-enterprise .fx-ec-detail button{margin-top:8px}
+@media(max-width:600px){.ec-enterprise .fx-ec-date-tabs button{padding:7px 8px}.ec-enterprise .fx-ec-controlbar{flex-wrap:wrap}}
