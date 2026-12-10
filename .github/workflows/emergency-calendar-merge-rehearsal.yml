@@ -1,0 +1,50 @@
+name: Emergency calendar and merge rehearsal
+on:
+  push:
+    branches: [calendar-boc-staging-recovery-20261210]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calendar-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test backend/calendar-api/history/collection.test.mjs backend/calendar-api/macro-actuals.test.mjs
+  merge-rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Rehearse exact PR 5 snapshots without updating refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=895561b986354de3e8c04c5199d29594bbd56041
+          HEAD=94da04aca8e68c8d59bc792f5d42fc9c9aace149
+          git cat-file -e "$BASE^{commit}"
+          git cat-file -e "$HEAD^{commit}"
+          git rev-list --left-right --count "$BASE...$HEAD"
+          mkdir -p "$RUNNER_TEMP/merge-evidence"
+          set +e
+          git -c core.quotePath=false merge-tree --write-tree --name-only --messages "$BASE" "$HEAD" > "$RUNNER_TEMP/merge-evidence/merge-tree.txt" 2>&1
+          rc=$?
+          set -e
+          cat "$RUNNER_TEMP/merge-evidence/merge-tree.txt"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/merge-evidence/exit-status.txt"
+          test "$rc" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pr5-merge-rehearsal
+          path: ${{ runner.temp }}/merge-evidence/
+          retention-days: 3
