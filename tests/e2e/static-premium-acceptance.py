@@ -15,6 +15,10 @@ def intercept(route):
     if u.netloc==urlsplit(BASE).netloc: route.continue_(); return
     if route.request.method=="OPTIONS":
         route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"*","Access-Control-Allow-Methods":"GET,OPTIONS"}); return
+    if u.hostname=="showmytrades.com" and u.path=="/api/public/calendar/v1":
+        ts=int(datetime.now(timezone.utc).timestamp())+3600
+        rows=[dict(id="qa-forecast-only",title="QA forecast release",currency="GBP",impact="high",ts=ts,time=datetime.fromtimestamp(ts,timezone.utc).isoformat(),status="scheduled",confidence="official",forecast="1.2%",previous="1.1%",actual="9.9%")]
+        route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps(dict(events=rows)));return
     if u.hostname=="fx-broker-calendar-api.vercel.app" and u.path=="/api/calendar/public" and route.request.method=="GET":
         now=datetime.now(timezone.utc)
         today=now.date().isoformat()
@@ -212,6 +216,9 @@ with sync_playwright() as p:
                     geometry=page.locator("#fx-calendar table").evaluate("""t=>{const cells=[...t.tHead.rows[0].cells].map(c=>c.getBoundingClientRect());return {ordered:cells.every((c,i)=>c.width>=55&&(!i||c.left>=cells[i-1].right-1)),eventWidth:cells[3].width,rowHeight:t.querySelector('tr.fx-ec-release').getBoundingClientRect().height,legacy:t.closest('.nd-calendar-table')!==null}}""")
                     check(f"{w} calendar seven non-overlapping columns",geometry["ordered"] and geometry["eventWidth"]>=240 and not geometry["legacy"],geometry)
                     check(f"{w} compact calendar row",geometry["rowHeight"]<=76,geometry)
+                    page.locator("#ec-country").select_option("gb")
+                    page.locator("#fx-calendar .fx-ec-release").first.wait_for(state="visible",timeout=10000)
+                    check(f"{w} forecast data displayed", "1.2%" in page.locator("#fx-calendar tbody").inner_text() and "9.9%" not in page.locator("#fx-calendar tbody").inner_text())
                     page.locator("#ec-reset").click()
                     check(f"{w} calendar reset",page.locator("#ec-country").input_value()=="all" and page.locator('[data-ec-impact="medium-high"]').get_attribute("aria-pressed")=="true")
                     check(f"{w} calendar full width",page.locator("#fx-calendar").evaluate("(e)=>e.getBoundingClientRect().right<=innerWidth+1"))
