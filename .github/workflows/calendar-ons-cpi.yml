@@ -1,0 +1,36 @@
+name: ONS original CPI data acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/**','pages/calendar-api.js','.github/workflows/calendar-ons-cpi.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check backend/calendar-api/api/calendar/public.mjs && node --test backend/calendar-api/ons-cpi.test.mjs backend/calendar-api/forecast-coverage.test.mjs
+      - name: Verify actual original ONS CPI bulletins and historical observations
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {onsFeed,parseOnsCalendar} from './backend/calendar-api/ons-calendar.mjs';
+          import {cpiReference,bulletinLink,parseCpiBulletin,archiveOnsCpi} from './backend/calendar-api/ons-cpi.mjs';
+          const read=async(url,accept)=>{const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{Accept:accept,'User-Agent':'FXBrokerUpdates original ONS acceptance'}});if(!r.ok)throw Error('HTTP '+r.status);const s=await r.text();if(s.length>2000000)throw Error('Too large');return s;};
+          const now=new Date(),events=new Map(),failures=[],observations=[];
+          for(const offset of [0,-60,-120,-180]){
+            const at=new Date(now.getTime()+offset*86400000);
+            try{for(const e of parseOnsCalendar(await read(onsFeed(at,'type-published'),'application/json')))if(cpiReference(e.name)&&e.utc&&Date.parse(e.utc)<=now.getTime()&&!e.cancelled)events.set(e.uid,e)}catch(e){failures.push({offset,error:e.message});}
+          }
+          const sorted=[...events.values()].sort((a,b)=>Date.parse(b.utc)-Date.parse(a.utc));
+          assert.ok(sorted.length);
+          for(const release of sorted.slice(0,8)){
+            try{const url=bulletinLink(await read(release.url,'text/html'),release);const rows=parseCpiBulletin(await read(url,'text/html'),url,release,now);if(release===sorted[0]){assert.ok(rows.length>=4);console.log('ONS_CPI_LIVE '+JSON.stringify(rows.map(e=>({name:e.name,actual:e.actual.value,previous:e.previous?.value,utc:e.utc}))));}observations.push(...archiveOnsCpi(rows,now));}catch(e){failures.push({release:release.name,error:e.message});if(release===sorted[0])throw e;}
+          }
+          console.log('ONS_CPI_ARCHIVE '+JSON.stringify({discovered:sorted.length,observations,failures}));
+          assert.ok(observations.length>=8);
+          JS
