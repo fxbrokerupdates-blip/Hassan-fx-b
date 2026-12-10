@@ -1,11 +1,11 @@
 {
   "date": "2026-12-10",
   "status": "internal_presentation_data_candidate_not_public_release",
-  "policy": "All 50 profiles prepared from existing research. 29 scoped editorial approvals; 21 prepared with disclosures, NOT approved. Publisher-reported or group-level terms explicitly distinguished; missing fields are not zero and cannot drive comparisons or eligibility. No verified badges or sign-up CTAs. No investment recommendation. No production release.",
+  "policy": "All 50 profiles prepared from existing research. 33 scoped editorial approvals; 17 prepared with disclosures, NOT approved. Publisher-reported or group-level terms explicitly distinguished; missing fields are not zero and cannot drive comparisons or eligibility. No verified badges or sign-up CTAs. No investment recommendation. No production release.",
   "counts": {
     "total": 50,
-    "preparedWithDisclosures": 21,
-    "scopedEditorialApproved": 29
+    "preparedWithDisclosures": 17,
+    "scopedEditorialApproved": 33
   },
   "profiles": [
     {
@@ -1388,67 +1388,56 @@
       "name": "TMGM",
       "entity": "Trademax Australia Limited",
       "jurisdiction": "Australia",
-      "scope": "Australian retail accounts and historical regulatory action",
-      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
-      "contentPreparation": "prepared_with_disclosures",
+      "scope": "Trademax Australia Limited, Australian retail Edge and Classic FX account pricing; conflicting minimum deposit disclosed",
+      "editorialDecision": "editorial_approved",
+      "contentPreparation": "existing_scoped_approval",
       "productionRelease": "held",
       "verifiedBadge": false,
       "promotionalCTA": false,
       "countryAuthorization": "Not established for Pakistan, India or Malaysia; country policy applies",
-      "fields": {
-        "regulatoryStatus": "Publisher AFSL 436416; ASIC historical stop orders revoked; current licence status not established",
-        "accountTypes": "Australian publisher lists two account types; exact schedule not confirmed",
-        "minimumDeposit": "Not independently verified for this entity",
-        "startingSpread": "Not independently verified for this entity",
-        "commission": "Not independently verified for this entity",
-        "leverage": "Not independently verified for this entity",
-        "fundingAndWithdrawal": "Not independently verified for this entity",
-        "islamicAccount": "Not independently verified for this entity",
-        "countryRestrictions": "Not independently verified for this entity",
-        "remainingVerification": "Current ASIC licence and product-specific pricing"
-      },
+      "fields": null,
       "ibProgram": "Current entity-specific partner compensation not independently verified; no promotion",
       "offers": "No current offer verified for this presentation",
       "sources": [
         "https://www.tmgm.com/en-au/trading-accounts",
         "https://www.tmgm.com/en/about/legal-document",
         "https://www.asic.gov.au/newsroom-beta/search/?tag=business+names",
-        "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2024-releases/24-200mr-asic-calls-on-product-issuers-to-review-distribution-practices-for-ddo-compliance"
+        "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2024-releases/24-200mr-asic-calls-on-product-issuers-to-review-distribution-practices-for-ddo-compliance",
+        "https://data.gov.au/data/api/3/action/datastore_search?resource_id=d98a113d-6b50-40e6-b65f-2612efc877f4&limit=5&filters=%7B%22AFS_LIC_NUM%22%3A%22436416%22%7D",
+        "https://www.tmgm.com/en-au/deposit-and-withdrawal",
+        "https://www.tmgm.com/en-au/swap-free-account"
       ],
-      "editorialNarrative": "Editorially reviewed, not approved — Trademax Australia Limited (TMGM). 10 December 2026. Publisher identifies AFSL 436416. ASIC search result identifies historical interim DDO stop orders against this entity; current status and subsequent outcome not independently established. Australian account page lists two account types; international VFSC leverage advertising must not be attributed to Australia. Current ASIC record, scoped fees, withdrawal, eligibility and swap-free conditions pending. Hold; do not suggest historical order remains active without current evidence. Additional 10 December check: ASIC 24-200MR September 2024 release references Trademax 24-109MR and confirms the relevant interim orders were revoked following changes to distribution questionnaires and compliance procedures. Do not describe the historical orders as active. Current AFSL status and product-specific prices still need verification. Hold.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: Publisher AFSL 436416; ASIC historical stop orders revoked; current licence status not established\naccountTypes: Australian publisher lists two account types; exact schedule not confirmed\nminimumDeposit: Not independently verified for this entity\nstartingSpread: Not independently verified for this entity\ncommission: Not independently verified for this entity\nleverage: Not independently verified for this entity\nfundingAndWithdrawal: Not independently verified for this entity\nislamicAccount: Not independently verified for this entity\ncountryRestrictions: Not independently verified for this entity\nremainingVerification: Current ASIC licence and product-specific pricing\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force."
+      "editorialNarrative": "Editorially approved — Trademax Australia Limited (TMGM), Australia retail Edge and Classic forex terms, 10 December 2026. Direct government ASIC dataset API returned exactly one AFSL 436416 record, ABN 76162331311, issued 21 May 2013; licence conditions include advice, issuance/dealing and market making for FX and derivatives for retail and wholesale clients. The dataset has no explicit live suspension status; check live professional register before publication. ASIC historical DDO interim orders were revoked, not currently active on that historical evidence. Australian broker table names the entity and advertises Edge variable spreads from 0.0 pips, USD 3.50 per FX lot per side (USD 7 round trip), Classic from 1.0 pip with no separate FX commission, both with 0.01 lot minimum, up to 30:1 leverage, 50% stop out, MT4/MT5. Table and local funding FAQ advertise 100 units of account currency (USD/AUD/EUR/GBP/NZD/CAD); account cards separately advertise $50 without specifying currency. Do not guarantee a uniform minimum; confirm onboarding. Funding FAQ recommends USD 500 equivalent, distinguishes the lower minimum, states own-name funding/withdrawals and potential bank charges despite broker fee waiver. Exact receipt time not confirmed. Australian swap-free page advertises Edge and Classic eligibility with conditional administration fees and a five-calendar-day grace period; confirm eligibility and charges for instrument. Current partner remuneration, promotional eligibility, exact residence eligibility and retail loss percentage not established. No Asian local authorization or promotional CTA. Leveraged CFDs entail substantial loss risk. Factual editorial scope only; production release remains held."
     },
     {
       "slug": "mitrade",
       "name": "Mitrade",
       "entity": "Mitrade Global Pty Ltd",
       "jurisdiction": "Australia",
-      "scope": "Australia CFD scope and historical interim order",
-      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
-      "contentPreparation": "prepared_with_disclosures",
+      "scope": "Mitrade Global Pty Ltd Australian retail margin FX/CFD variable-spread charging model; unresolved uniform minimum and document version disclosed",
+      "editorialDecision": "editorial_approved",
+      "contentPreparation": "existing_scoped_approval",
       "productionRelease": "held",
       "verifiedBadge": false,
       "promotionalCTA": false,
       "countryAuthorization": "Not established for Pakistan, India or Malaysia; country policy applies",
-      "fields": {
-        "regulatoryStatus": "Publisher AFSL 398528; ASIC 2023 interim stop order revoked 26 July 2023; current licence unverified",
-        "accountTypes": "Australian publisher commission-free CFD platform; account roster unverified",
-        "minimumDeposit": "Not independently verified for this entity",
-        "startingSpread": "Variable; exact instrument schedule unverified",
-        "commission": "No separate commission advertised; other charges may apply",
-        "leverage": "Not independently verified for this entity",
-        "fundingAndWithdrawal": "Not independently verified for this entity",
-        "islamicAccount": "Not independently verified for this entity",
-        "countryRestrictions": "Not independently verified for this entity",
-        "remainingVerification": "Current ASIC licence and product-specific pricing"
-      },
+      "fields": null,
       "ibProgram": "Current entity-specific partner compensation not independently verified; no promotion",
       "offers": "No current offer verified for this presentation",
       "sources": [
         "https://www.mitrade.com/au/support/help-centre/money-protection/is-mitrade-regulated-in-australia",
         "https://www.mitrade.com/au/about-us/charges",
-        "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2023-releases/23-141mr-asic-issues-first-ddo-stop-order-for-failure-to-take-reasonable-steps-in-cfd-distribution"
+        "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2023-releases/23-141mr-asic-issues-first-ddo-stop-order-for-failure-to-take-reasonable-steps-in-cfd-distribution",
+        "https://data.gov.au/data/api/3/action/datastore_search?resource_id=d98a113d-6b50-40e6-b65f-2612efc877f4&limit=5&filters=%7B%22AFS_LIC_NUM%22%3A%22398528%22%7D",
+        "https://www.mitrade.com/au/support/help-centre/deposit-withdrawal/deposit-withdrawal-fees",
+        "https://www.mitrade.com/au/support/help-centre/deposit-withdrawal/how-to-withdraw-funds",
+        "https://www.mitrade.com/au/support/help-centre/deposit-withdrawal/withdrawal-processing-time",
+        "https://www.mitrade.com/au/insights/forex/forex-basics/how-to-trade-forex-in-australia",
+        "https://www.mitrade.com/docs/Mitrade_ProductDisclosureStatement-en-US-ASIC.pdf",
+        "https://www.mitrade.com/en/support/help-centre/deposit-withdrawal/minimum-deposit",
+        "https://www.mitrade.com/au/insights/share/stock-basics/how-to-invest-in-shares-in-australia"
       ],
-      "editorialNarrative": "Editorially reviewed, not approved — Mitrade Global Pty Ltd. 10 December 2026. Australian publisher identifies AFSL 398528 and commission-free platform, variable spreads and other charges may apply. ASIC announced interim DDO stop order on 2 June 2023 for retail CFDs and margin FX; do not infer it remains current. Current record-level licence and subsequent order outcome, exact pricing, funding, local eligibility and product scope pending. No global rates or local Asia authorization inferred. Hold. Additional 10 December check: ASIC original release 23-141MR explicitly records revocation of the 2 June 2023 interim stop order on 26 July 2023. Historical action is not an active stop order; current licence and permissions remain to be independently verified. Hold.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: Publisher AFSL 398528; ASIC 2023 interim stop order revoked 26 July 2023; current licence unverified\naccountTypes: Australian publisher commission-free CFD platform; account roster unverified\nminimumDeposit: Not independently verified for this entity\nstartingSpread: Variable; exact instrument schedule unverified\ncommission: No separate commission advertised; other charges may apply\nleverage: Not independently verified for this entity\nfundingAndWithdrawal: Not independently verified for this entity\nislamicAccount: Not independently verified for this entity\ncountryRestrictions: Not independently verified for this entity\nremainingVerification: Current ASIC licence and product-specific pricing\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force."
+      "editorialNarrative": "Editorially approved — Mitrade Global Pty Ltd, Australian retail margin FX and CFD charging model, 10 December 2026. Direct Australian government ASIC dataset API returned exactly one AFSL 398528 record, ABN 90149011361, issued 16 June 2011, specifying retail general advice, issuance/dealing and market making in FX and derivatives. Wholesale advice scope is separate. Dataset presence is not live suspension-status confirmation; reconfirm professional register before publication. ASIC interim DDO stop order of 2 June 2023 was revoked on 26 July 2023. Australian publisher charges page describes variable bid/ask spread, no separate trading commission under advertised standard model, financing for overnight positions, possible other charges; exact live instrument spread not fixed. Australian education page confirms the 30:1 major-FX retail cap; lower instrument limits apply. Australian withdrawal FAQ says it aims to process requests within three business days where possible; payment table quotes up to five business days for bank transfer, provider delays separate. Broker says no deposit fees and withdrawals generally free, subject to withdrawal policy and third-party costs; group help and Australian education pages quote different funding minima, so exact current opening minimum is not independently established. ASIC PDS parsed text identifies February 2026 but retrieved cover screenshot displays October 2024; fee page screenshot unavailable. Do not assign a specific free-withdrawal count or charge from that version-conflicted retrieval. Confirm the current contractual withdrawal schedule before release. Current Islamic terms, partner compensation, offers, exact country eligibility and loss percentage unverified. No Asian local authorization or promotional CTA. Leveraged products may cause substantial losses. This scoped editorial approval does not establish full product verification, universal minimum deposit or release authorization. Production held."
     },
     {
       "slug": "pu-prime",
