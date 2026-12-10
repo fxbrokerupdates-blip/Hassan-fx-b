@@ -723,9 +723,8 @@
       "slug": "pepperstone",
       "entity": "Pepperstone EU Limited",
       "jurisdiction": "Cyprus",
-      "scope": "Cyprus entity retail CFD accounts; EU-specific current funding and pricing schedule pending",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
-      "reviewedOn": "2026-12-10",
+      "scope": "Cyprus retail Standard and Razor CFD accounts",
+      "decision": "editorial_approved",
       "stagingDatabase": "uunqgrxixpbahftmdigc",
       "publicationMode": "text_only",
       "productionRelease": "held",
@@ -738,11 +737,16 @@
         "https://pepperstone.com/en-eu/",
         "https://pepperstone.com/en-eu/help-and-support/opening-an-account/is-pepperstone-licensed-and-regulated/",
         "https://pepperstone.com/en-eu/markets/commodities/spreads/",
-        "https://pepperstone.com/en-eu/support/its-been-more-than-5-business-days-why-havent-i-received-my-funds-yet/"
+        "https://pepperstone.com/en-eu/support/its-been-more-than-5-business-days-why-havent-i-received-my-funds-yet/",
+        "https://pepperstone.com/en-eu/ways-to-trade/trading-accounts/",
+        "https://pepperstone.com/en-eu/ways-to-trade/trading-accounts/funding-and-withdrawals/",
+        "https://pepperstone.com/en-eu/refer-a-friend-terms-and-conditions/",
+        "https://pepperstone.com/en-eu/go/evergreen-ways-to-trade-gold/"
       ],
-      "disclosures": "Editorially reviewed, not approved — Pepperstone EU Limited; Cyprus entity retail CFD accounts; EU-specific current funding and pricing schedule pending. 10 December 2026. Recent CySEC register index identifies Pepperstone EU Limited, licence 388/20, EU website confirms company HE398429. EU site advertises Razor spot-gold spread from 0.08; EU commodity table distinguishes Razor and Standard. Current EU Forex fee, opening deposit and funding pages were not established without redirecting to Bahamas or UK material. EU support advises contacting funding team if bank cannot locate a processed withdrawal after five business days; this is not a guaranteed receipt time. UK and Australia pricing previously collected remains separate. EU entity-specific full pricing, deposit, withdrawal, swap-free, partner and current offer terms require confirmation. Current EU FAQ displays 74.1% retail CFD loss warning; another EU page shows 72.9%; refresh before publication. Hold final approval rather than mixing entities."
+      "disclosures": "Editorially approved — Pepperstone EU Limited; Cyprus retail Standard and Razor CFD accounts. 10 December 2026. CySEC register lists licence 388/20, company 398429, order reception/transmission, execution and dealing on own account within listed instrument permissions. EU account comparison: Standard FX raw spread plus 1 pip markup, no separate commission on most markets; shares/ETF CFDs have separate fees. Razor FX from zero, USD 3.50 per standard lot per side from published schedule; spot gold advertised minimum differs between EU pages (0.08 and 0.1), so confirm live quote. Both accounts incur market-dependent overnight financing; platform rates apply. EU retail major FX regulatory ceiling 30:1; instrument-specific margin may be lower. MT4, MT5, cTrader and proprietary web/mobile platform; TradingView listed for Razor. Funding table: EUR 10 for cards, PayPal, Apple Pay, Google Pay; bank transfers have no stated minimum; no internal funding fees, intermediary charges possible. Electronic payments normally immediate deposits/up to one business day withdrawals; bank transfers up to two business days each way, subject to provider delays and bank holidays. Own-name funding, approved same-name/joint withdrawal routes only, no crypto funding in Europe. Current EU Islamic live account availability and commercial affiliate terms not established; do not apply offshore terms. EU refer-a-friend terms limited to professional clients; no current eligible retail offer established. EU site excludes Belgium, Spain and US residents; other restrictions depend on residence and law. Advantages: account-level pricing and funding schedule, platform choice. Limitations: spread variation, financing, share commissions, leveraged CFD loss risk; conflicting 72.9–74.1% loss-warning snapshots require refresh before publication. Editorial approval is not production release approval.",
+      "approvedOn": "2026-12-10"
     }
   ],
-  "remainingProfiles": 13,
+  "remainingProfiles": 12,
   "releaseGate": "Private production export and independent restoration, exact scoped snapshot acceptance, RLS remediation and verified deployment required."
 }
