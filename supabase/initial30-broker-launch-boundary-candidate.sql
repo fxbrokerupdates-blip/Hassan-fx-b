@@ -1,11 +1,11 @@
--- Owner-approved initial 30 broker launch boundary. Candidate only; apply after production backup/restore and release acceptance.
+-- Corrected original international 30-broker launch boundary; supersedes Asia-focused shortlist. Candidate only; apply after production backup/restore and release acceptance.
 -- All 100 rows retained. Existing approval timestamp must be set only after exact snapshot review.
 drop policy if exists launch_initial30_brokers on public.brokers;
 create policy launch_initial30_brokers on public.brokers as restrictive for select to anon,authenticated using (
  public.has_permission('brokers.manage') or (
- status='active' and not is_sample and slug in ('exness', 'xm', 'octa', 'hfm', 'd-prime', 'fbs', 'justmarkets', 'ic-markets', 'vantage', 'fxpro', 'fxtm', 'roboforex', 'instaforex', 'liteforex', 'fp-markets', 'pepperstone', 'tickmill', 'pu-prime', 'vt-markets', 'tmgm', 'multibank-group', 'eightcap', 'avatrade', 'axi', 'ironfx', 'blackbull', 'hantec-markets', 'equiti', 'fxgt', 'atfx')
+ status='active' and not is_sample and slug in ('admirals', 'avatrade', 'axi', 'blackbull', 'cmc-markets', 'eightcap', 'etoro', 'exness', 'fbs', 'forex-com', 'fp-markets', 'fusion-markets', 'fxcm', 'fxpro', 'fxtm', 'go-markets', 'hfm', 'ic-markets', 'ig', 'interactive-brokers', 'justmarkets', 'oanda', 'pepperstone', 'plus500', 'saxo', 'swissquote', 'tickmill', 'vantage', 'xm', 'xtb')
  and last_verified_at is not null and isfinite(last_verified_at) and last_verified_at<=now()
- and logo_url ~ '^/images/brokers/[a-z0-9-]+[.](png|jpg|jpeg|webp|svg)$'
+ and logo_url ~ '^/?images/brokers/[a-z0-9-]+[.](png|jpg|jpeg|webp|svg)$'
  )
 );
 -- Existing legacy permissive child policies may leak rows. Restrictive policies enforce the parent RLS.
