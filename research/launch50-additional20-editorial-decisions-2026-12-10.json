@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-10",
+  "policy": "Scoped editorial decisions, not release approval or investment recommendations. Unverified country information remains unavailable.",
+  "decisions": [
+    {
+      "slug": "phillip-nova",
+      "entity": "Phillip Nova Pte. Ltd.",
+      "jurisdiction": "Singapore",
+      "decision": "editorial_approved",
+      "scope": "Singapore retail MT5 forex only; other products and investor classifications excluded",
+      "evidence": [
+        "https://eservices.mas.gov.sg/fid/institution/detail/387-PHILLIP-NOVA-PTE-LTD",
+        "https://www.phillipnova.com.sg/forex-trading-online-fx-broker-singapore-phillip-nova/",
+        "https://www.phillipnova.com.sg/faq/funds-deposit-withdrawal/",
+        "https://www.phillipnova.com.sg/faq/risk-warning-statement-2/",
+        "https://www.phillipnova.com.sg/educational_articles/mas-regulated-brokers-vs-offshore-brokers-what-every-trader-should-know/"
+      ],
+      "disclosures": "Editorially approved — Phillip Nova Pte. Ltd., Singapore retail MT5 forex scope only. 10 December 2026. MAS official directory directly retrieved: Singapore capital markets services licensee for leveraged spot forex, OTC and exchange-traded derivatives, securities and collective investment schemes; product financing and custody also listed. Directory last updated 17 July 2026. Broker Singapore forex page advertises starting spreads of 0.6 pip, no initial deposit requirement, 5% forex margin (20:1) and a USD 1,000 micro-lot example. Separate broker material states zero ticket commission for MT5 forex; overnight swap and spread apply and vary. Other instruments have different margin; no blanket leverage claim. Retail customer knowledge assessment applies to specified investment products. Withdrawal FAQ describes original-name bank funding, no third-party transfers, one-business-day minimum and same-day cutoffs 11am online and 10am email/fax subject to processing and provider timing; foreign currency timing depends on banks. Bank remittance charges may apply. Corporate opening minima do not apply to this individual scope. Current swap-free eligibility, IB terms, offers, precise country eligibility and retail loss percentage not established; no claim of Pakistan, India or Malaysia authorization. Leveraged trading can cause substantial loss. Benefits: MAS directory entry and clear published MT5 pricing; limitations: variable costs, margin risk and eligibility checks. Text branding only; production release held.",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "capital-com",
+      "entity": "Capital Com Securities (Singapore) Pte. Ltd.",
+      "jurisdiction": "Singapore",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "scope": "Singapore CFD account",
+      "evidence": [
+        "https://eservices.mas.gov.sg/fid/institution/detail/437707-CAPITAL-COM-SECURITIES-SINGAPORE-PTE-LTD",
+        "https://capital.com/en-sg/ways-to-trade/fees-and-charges",
+        "https://capital.com/en-sg"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Capital Com Securities (Singapore) Pte. Ltd. Singapore CFD scope. 10 December 2026. MAS official directory search identifies entity; detailed record direct opening failed. Regional publisher fee index advertises minimum deposit and withdrawal of 20 SGD/USD/EUR/GBP, dynamic spreads, retail conversion charge 0.7% of spot forex rate, and overnight charges with some unleveraged exemptions. Singapore site advertises no deposit or withdrawal fees; bank/provider costs may apply. Exact current retail leverage, funding timetable, eligibility and permissions require confirmation. No global terms imported; no claim of Pakistan or India authorization. Hold editorial approval.",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "dukascopy",
+      "entity": "Dukascopy Bank SA",
+      "jurisdiction": "Switzerland",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "scope": "Swiss bank forex/CFD account",
+      "evidence": [
+        "https://www.finma.ch/en/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf",
+        "https://www.dukascopy.com/swiss/english/forex/trading/",
+        "https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/link/",
+        "https://www.dukascopy.com/land/trading/bank/home/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Dukascopy Bank SA, Swiss forex/CFD scope. 10 December 2026. Official FINMA bank list search index identifies Dukascopy Bank SA in Geneva as bank; full register document not independently inspected. Publisher Swiss trading page advertises USD 100 deposit while another Swiss bank landing page limits USD 100 ECN account offer to Dukascopy Europe; do not assume uniform Swiss bank minimum. Commission varies with account equity, deposit or turnover according to publisher. Need current exact Swiss account pricing, funding, leverage and eligibility; hold. No local Asian authorization inferred.",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "octa",
+      "entity": null,
+      "jurisdiction": "Country-specific review",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "scope": "Regulatory warnings; not local broker approval",
+      "evidence": [
+        "https://archive.sbp.org.pk/epd/2022/FECL8.htm",
+        "https://rbi.org.in/Scripts/bs_viewcontent.aspx?Id=4235",
+        "https://www.sc.com.my/resources/media/investor-alert-updates/investor-alert-list-as-at-2312026"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Octa/OctaFX regulatory warning review. 10 December 2026. SBP circular of 18 May 2022 names OctaFX among offshore forex platforms and describes prohibited purchases/remittances by Pakistan residents absent applicable permission. RBI current official alert-list search index lists OctaFX among unauthorized forex platforms; direct page retrieval failed. Malaysia SC announcement of 23 January 2026 names Octa My Sdn Bhd; this named entity must not be conflated with every group entity. Current contractual issuer, regional account schedule and eligibility remain unverified. No local authorization or promotional recommendation; hold.",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "easymarkets",
+      "entity": null,
+      "jurisdiction": "Country-specific review",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "scope": "Pakistan regulatory warning review; brand/entity mapping pending",
+      "evidence": [
+        "https://archive.sbp.org.pk/epd/2022/FECL8.htm"
+      ],
+      "disclosures": "Editorially reviewed, not approved — easyMarkets country-specific review. 10 December 2026. SBP circular of 18 May 2022 names Easy Forex among offshore platforms and explains restrictions on Pakistan residents' offshore forex purchases and remittances. Verify historical Easy Forex name relationship and current contracting entity before attributing the named warning to any specific current licensee. No claim of Pakistan authorization, no local promotional CTA; current account pricing, regulator and country eligibility pending. Hold.",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "lirunex",
+      "entity": "Lirunex Limited (Labuan listing)",
+      "jurisdiction": "Labuan/Malaysia",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "scope": "Labuan money-broker listing and mainland alert differentiation",
+      "evidence": [
+        "https://www.labuanfsa.gov.my/areas-of-business/financial-services/money-broking/list-of-money-brokers",
+        "https://www.sc.com.my/resources/media/investor-alert-updates/investor-alert-list-as-at-25102023"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Lirunex regional regulatory review. 10 December 2026. Labuan FSA money-broker directory index lists Lirunex Limited. Securities Commission Malaysia investor alert update dated 25 October 2023 names Lirunex. A Labuan money-broking listing is not proof of unrestricted Malaysian retail CFD authorization. Exact named warning entity/domain, contractual counterparty, permissible activity and account schedule require independent review. No local authorization or promotional CTA; hold.",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    }
+  ]
+}
