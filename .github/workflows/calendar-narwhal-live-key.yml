@@ -1,0 +1,25 @@
+name: Narwhal secure live acquisition
+on:
+  push:
+    branches: [narwhal-live-key-acceptance-20261211]
+    paths: ['.github/workflows/calendar-narwhal-live-key.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Bounded authenticated forecast probe
+        env:
+          NARWHAL_API_KEY: ${{ secrets.NARWHAL_API_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          import {probeNarwhal} from './backend/calendar-api/narwhal-private-probe.mjs';
+          const day=n=>new Date(Date.now()+n*86400000).toISOString().slice(0,10);
+          try{const result=await probeNarwhal({key:process.env.NARWHAL_API_KEY,startDate:day(-1),endDate:day(7),maxPages:5});console.log('NARWHAL_LIVE '+JSON.stringify(result));if(result.status!=='complete')process.exitCode=1;}catch(e){console.log('NARWHAL_FAILURE '+e.name);process.exitCode=1;}
+          JS
