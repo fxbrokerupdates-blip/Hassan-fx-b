@@ -169,9 +169,11 @@
         "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/76537/",
         "https://www.cysec.gov.cy/el-GR/entities/investment-firms/approved-domains/",
         "https://www.atfx.com/en/legal?showEntity=gm",
-        "https://www.atfx.com/en/trading-accounts"
+        "https://www.atfx.com/en/trading-accounts",
+        "https://www.atfx.com/en/terms-of-business",
+        "https://www.atfx.com/en/legal?setEntity=mu"
       ],
-      "disclosures": "Editorially reviewed, not approved — ATFX Global Markets (Cy) Ltd. 10 December 2026. CySEC official indexed firm entry identifies licence 285/15; regulator domain list names atfxgm.eu, atfx.eu and atfxconnect.com/en-eu. Group legal page identifies separate UK and UAE entities; UAE category 5 is not assumed to issue CFDs. International account table is not proven applicable to the Cyprus entity. Current retail acceptance, entity-specific pricing, funding, leverage, withdrawal, swap-free and partner schedule remain unavailable. Hold. No Asian local authorization inferred.",
+      "disclosures": "Editorially reviewed, not approved — ATFX Global Markets (Cy) Ltd. 10 December 2026. CySEC official indexed firm entry identifies licence 285/15; regulator domain list names atfxgm.eu, atfx.eu and atfxconnect.com/en-eu. Group legal page identifies separate UK and UAE entities; UAE category 5 is not assumed to issue CFDs. International account table is not proven applicable to the Cyprus entity. Current retail acceptance, entity-specific pricing, funding, leverage, withdrawal, swap-free and partner schedule remain unavailable. Hold. No Asian local authorization inferred. Additional verification 10 December 2026: publisher UK terms explicitly name AT Global Markets (UK) Limited, company 09827091, and distinguish retail negative balance protection and separate financial terms. Multi-entity legal index identifies UK FRN 760555 and UAE category 5 introduction/advice licence. UK contract is not evidence for Cyprus account pricing; current UK retail offer and direct FCA licence record were not retrieved. Hold.",
       "decision": "editorial_reviewed_scope_pending_final_approval",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
@@ -334,9 +336,10 @@
       "scope": "Institutional-only regulator disclosure; retail issuer unresolved",
       "evidence": [
         "https://www.puprime.com/regulation/",
-        "https://fsaseychelles.sc/regulated-entities/capital-markets"
+        "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "https://helpcenter.puprime.com/hc/en-001/articles/360004365175-Which-regulatory-body-is-PU-Prime-regulated-by"
       ],
-      "disclosures": "Editorially reviewed, not approved — PU Prime. 10 December 2026. Publisher regulation page explicitly qualifies Seychelles FSA licence as institutional clients only. FSA directory index references a representative accredited to PU Prime Limited; this alone is not a complete record of retail issuing permissions. Publisher excludes Singapore, China and Philippines among other jurisdictions. Current retail counterparty, licence, account pricing and eligible country scope unresolved. Hold; no local authorization claim.",
+      "disclosures": "Editorially reviewed, not approved — PU Prime. 10 December 2026. Publisher regulation page explicitly qualifies Seychelles FSA licence as institutional clients only. FSA directory index references a representative accredited to PU Prime Limited; this alone is not a complete record of retail issuing permissions. Publisher excludes Singapore, China and Philippines among other jurisdictions. Current retail counterparty, licence, account pricing and eligible country scope unresolved. Hold; no local authorization claim. Additional verification 10 December 2026: official help centre identifies Seychelles PU Prime Limited SD050, Mauritius PU Prime Ltd GB23202672 and Australian PU Prime Trading Pty Ltd AFSL 410681; publisher describes South African PU Prime (Pty) Ltd as intermediary rather than product issuer and UAE category 5 arrangement/promotion scope only. Publisher current regional restrictions expressly include India, Singapore, China and Philippines. Current independent Mauritius record not retrieved; help centre multi-entity list does not resolve prior institutional-only Seychelles disclosure or assign group account conditions. Hold, no Asian authorization inferred.",
       "decision": "editorial_reviewed_scope_pending_final_approval",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
@@ -351,9 +354,13 @@
         "https://windsorbrokers.com/products/trading-with-wb/account-types/",
         "https://windsorbrokers.com/knowledge-base/deposits-withdrawals/what-is-the-minimum-deposit/",
         "https://windsorbrokers.com/knowledge-base/trading/what-spreads-do-you-offer/",
-        "https://windsorbrokers.com/knowledge-base/opening-managing-account/how-can-i-create-a-live-account/"
+        "https://windsorbrokers.com/knowledge-base/opening-managing-account/how-can-i-create-a-live-account/",
+        "https://fsaseychelles.sc/regulated-entities/capital-markets/",
+        "https://licensees.cma.or.ke/licenses/5/?q=Windsor",
+        "https://www.bvifsc.vg/regulated-entities/windsor-global-markets-ltd",
+        "https://windsorbrokers.com/company/legal/trading-documents/"
       ],
-      "disclosures": "Editorially reviewed, not approved — Windsor Brokers group. 10 December 2026. Publisher states Prime recommended deposit USD 50 and spreads from 1 pip; Zero minimum 1,000 in USD/EUR/GBP account currency and spread from zero. Group site explicitly excludes Malaysia, Europe, UK, USA and other jurisdictions. Current applicable contractual issuer and independent regulator entry, commissions, leverage, funding, swap-free and country eligibility remain unverified. Hold; do not assign group prices to a specific entity or claim Malaysian availability.",
+      "disclosures": "Editorially reviewed, not approved — Windsor Brokers group. 10 December 2026. Publisher states Prime recommended deposit USD 50 and spreads from 1 pip; Zero minimum 1,000 in USD/EUR/GBP account currency and spread from zero. Group site explicitly excludes Malaysia, Europe, UK, USA and other jurisdictions. Current applicable contractual issuer and independent regulator entry, commissions, leverage, funding, swap-free and country eligibility remain unverified. Hold; do not assign group prices to a specific entity or claim Malaysian availability. Additional verification 10 December 2026: Seychelles FSA capital markets directory directly identifies Windsor Brokers International Ltd and the official Windsor website, distinct from Windsor Markets (Kenya) Limited identified by the Kenya CMA search index and Windsor Global Markets Ltd identified in the BVI FSC entity directory. Publisher legal documents index separates Seychelles, Kenya and Jordan agreements; linked Seychelles trading conditions could not be retrieved. Group site expressly excludes Malaysia and identifies Kenya/Jordan cryptocurrency CFD exclusions. Group Prime/Zero prices cannot be assumed for any particular entity; hold for contract and cost scope.",
       "decision": "editorial_reviewed_scope_pending_final_approval",
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
