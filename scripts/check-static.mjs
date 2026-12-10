@@ -9,7 +9,7 @@ function run(read,exists,compile) {
   const html=read('pages/index.html');
   const refs=[...html.matchAll(/(?:src|href)="([^"#?]+)(?:\?v=([^"]+))?"/g)].filter(m=>!m[1].startsWith('https:')&&/\.(css|js)$/.test(m[1]));
   const expected=['app.js','broker-directory.css','calendar-api.js','calculators.css','calculators.js','config.js','design-system.css','markets.css','markets.js','member.css','member.js','motion.css','motion.js','news-reference.css','premium-v2.css','reference.css','styles.css'];
-  check(JSON.stringify(refs.map(m=>m[1]).sort())===JSON.stringify(expected),'Static asset contract changed');
+  check(JSON.stringify(refs.map(m=>m[1]).sort())===JSON.stringify(expected.sort()),'Static asset contract changed');
   for(const m of refs)check(exists('pages/'+m[1]),'Missing asset '+m[1]);
   check(new Set(refs.map(m=>m[2])).size===1&&refs.every(m=>m[2]),'Inconsistent cache versions');
   for(const m of refs.filter(m=>m[1].endsWith('.js'))){compile(read('pages/'+m[1]));passed++;}
