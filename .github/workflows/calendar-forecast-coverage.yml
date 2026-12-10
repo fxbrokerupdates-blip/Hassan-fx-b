@@ -1,0 +1,18 @@
+name: Forecast coverage and matching acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['pages/calendar-api.js','backend/calendar-api/forecast-coverage*.mjs','.github/workflows/calendar-forecast-coverage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  forecast-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check pages/calendar-api.js && node --test backend/calendar-api/forecast-coverage.test.mjs
+      - run: node backend/calendar-api/forecast-coverage-audit.mjs
