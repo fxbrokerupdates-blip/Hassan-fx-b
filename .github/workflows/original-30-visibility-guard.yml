@@ -1,0 +1,42 @@
+name: Original 30 broker visibility guard
+on:
+  push:
+    branches: [owner-original-30-visibility-guard]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check syntax and exercise exact REST guard
+        run: |
+          node --check pages/app.js
+          node <<'JS'
+          const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
+          const src=fs.readFileSync('pages/app.js','utf8');
+          const start=src.indexOf('const LAUNCH_BROKER_SLUGS='), end=src.indexOf('const defaults=',start);
+          assert(start>=0 && end>start);
+          const id='11111111-1111-4111-8111-111111111111', hidden='22222222-2222-4222-8222-222222222222';
+          let parents=[{id}], calls=[];
+          const context=vm.createContext({C:{url:'https://unit.invalid',key:'test'},URLSearchParams,AbortController,setTimeout,clearTimeout,
+            fetch:async url=>{const u=new URL(url);calls.push(u);return {ok:true,json:async()=>u.pathname.endsWith('/brokers')?parents:[]};}});
+          vm.runInContext(src.slice(start,end)+'\nthis.run=rest;this.slugs=LAUNCH_BROKER_SLUGS;',context);
+          (async()=>{
+            assert.equal(context.slugs.length,30);assert.equal(new Set(context.slugs).size,30);
+            assert(context.slugs.includes('admirals'));assert(!context.slugs.includes('octa'));
+            await context.run('brokers',{slug:'eq.octa',status:'eq.archived',and:'(name.eq.Octa)'});
+            let q=calls.at(-1).searchParams;
+            assert.equal(q.get('slug'),'eq.octa');assert(q.get('and').includes('status.eq.active'));assert(q.get('and').includes('is_sample.eq.false'));assert(q.get('and').includes('and(name.eq.Octa)'));
+            for(const table of ['broker_regulations','broker_profile_sources','broker_reviews','broker_promotions','ib_programs']){
+              calls=[];await context.run(table,{broker_id:'eq.'+hidden,select:'id'});
+              assert.equal(calls.length,2);q=calls.at(-1).searchParams;
+              assert.equal(q.get('and'),'(broker_id.in.('+id+'))');assert.equal(q.get('broker_id'),'eq.'+hidden);
+            }
+            parents=[];calls=[];assert.equal((await context.run('broker_regulations')).length,0);assert.equal(calls.length,1);
+            parents=[{id:'not-a-uuid'}];calls=[];assert.equal((await context.run('ib_programs')).length,0);assert.equal(calls.length,1);
+            console.log('PASS: syntax, exact shortlist size, restrictive parent filters, five child routes, empty/malformed parent fail closed');
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
