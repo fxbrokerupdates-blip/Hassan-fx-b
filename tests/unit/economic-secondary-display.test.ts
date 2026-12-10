@@ -32,3 +32,5 @@ it("keeps distinct secondary series at one timestamp with stable source IDs",()=
  const x=mergeSecondaryCalendar([],[a,b],generated,now);
  expect(x.added).toBe(2);expect(x.rows.map(e=>e.impact)).toEqual(["Medium","Low"]);
 });
+
+it("does not merge different secondary IDs as an official match",()=>{const a={...r,currency:"EUR",forecast:undefined};const b={...a,id:"other",forecast:{value:"9%",source:SMT_SOURCE_URL}};const x=mergeSecondaryCalendar([],[a,b],generated,now);expect(x.added).toBe(1);expect(x.matched).toBe(0);expect(x.held).toBe(1);expect(x.rows[0].forecast).toBeUndefined();});
