@@ -35,7 +35,8 @@ function identity(e){
  }
  return n;
 }
-function sameEvent(a,b){return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&identity(a)===identity(b)&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
+function explicitMonth(e){return normalizedName(e.name).match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/)?.[1]??null;}
+function sameEvent(a,b){const am=explicitMonth(a),bm=explicitMonth(b);if(am&&bm&&am!==bm)return false;return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&identity(a)===identity(b)&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
 function coverage(rows,now){
  const past=rows.filter(e=>e.utc&&!e.cancelled&&!e.scheduleUnconfirmed&&Date.parse(e.utc)<=now);
  const upcoming=rows.filter(e=>e.utc&&!e.cancelled&&Date.parse(e.utc)>now);
