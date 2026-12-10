@@ -80,3 +80,22 @@ export function mergeCollectedEvents(curated:EconomicEvent[],collected:Collected
  });
  return [...remaining,...enriched];
 }
+
+/** Dynamic reminders use only fresh, confirmed collected records. Known moved,
+ * cancelled, tentative or stale records suppress matching static fallback. */
+export function officialReminderBatches(curated:EconomicEvent[],curatedChecked:string,collected:(CollectedEvent&{checkedAt:string})[],health:{source:string;lastSuccess:string|null;status:string|null}[],now:Date){
+ const age=(stamp:string|null)=>now.getTime()-Date.parse(stamp??"");
+ const fresh=(stamp:string|null)=>Number.isFinite(age(stamp))&&age(stamp)>=0&&age(stamp)<=24*3600000;
+ const known=(e:EconomicEvent)=>collected.some(c=>c.provider===e.provider&&c.name===e.name&&Math.abs(Date.parse(c.date)-Date.parse(e.date))<100*86400000);
+ const fallback=curated.filter(e=>!known(e)&&!e.secondary&&!e.scheduleUnconfirmed);
+ const batches=[{checked:curatedChecked,rows:fallback}];
+ for(const c of collected){
+  const h=health.find(x=>x.source===c.provider);
+  if(!h||h.status!=="success"||!fresh(h.lastSuccess)||!fresh(c.checkedAt)||c.cancelled||!c.utc||c.scheduleUnconfirmed)continue;
+  if(!Number.isFinite(Date.parse(c.utc))||Date.parse(c.utc)<=now.getTime()||Date.parse(c.utc)>now.getTime()+60*60000)continue;
+  const checked=c.checkedAt.slice(0,10);let batch=batches.find(x=>x.checked===checked);
+  if(!batch){batch={checked,rows:[]};batches.push(batch);}
+  batch.rows.push(c);
+ }
+ return batches;
+}
