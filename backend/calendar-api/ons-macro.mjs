@@ -14,7 +14,7 @@ export function onsMacroIdentity(release){
   const m=c.name.exec(release?.name||'');if(!m)continue;
   if(kind==='quarterly'){
    const a=months.indexOf(m[1]),z=months.indexOf(m[2]);if(a<0||a%3!==0||z!==a+2)continue;
-   return {kind,period:m[3]+'-Q'+(a/3+1),year:m[3],q:a/3+1,path:c.path+m[1].toLowerCase()+'to'+m[2].toLowerCase()+m[3],label:'Q'+(a/3+1),stage:'first'};
+   return {kind,period:m[3]+'-Q'+(a/3+1),year:m[3],q:a/3+1,path:c.path+m[1].toLowerCase()+'to'+m[2].toLowerCase()+m[3],label:'Q'+(a/3+1),stage:'initial'};
   }
   const ix=months.indexOf(m[1]);if(ix<0)continue;
   return {kind,period:m[2]+'-'+String(ix+1).padStart(2,'0'),year:m[2],month:m[1],priorMonth:months[(ix+11)%12],priorYear:String(Number(m[2])-(ix===0?1:0)),path:c.path+m[1].toLowerCase()+m[2],label:m[1],stage:'initial'};
