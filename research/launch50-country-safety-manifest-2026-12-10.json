@@ -652,8 +652,8 @@
     },
     {
       "slug": "vantage",
-      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
-      "editorialScope": "Vanuatu retail CFD account terms; current account roster and product-specific pricing pending",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Vantage Global Limited Vanuatu RAW ECN USD-denominated account only; other account scopes excluded",
       "productionRelease": "held",
       "country": {
         "PK": {
