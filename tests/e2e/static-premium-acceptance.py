@@ -16,9 +16,10 @@ def intercept(route):
     if route.request.method=="OPTIONS":
         route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"*","Access-Control-Allow-Methods":"GET,OPTIONS"}); return
     if u.hostname=="showmytrades.com" and u.path=="/api/public/calendar/v1":
-        ts=int(datetime.now(timezone.utc).timestamp())+3600
+        fixture_now=datetime.now(timezone.utc)
+        ts=int(fixture_now.timestamp())+3600
         rows=[dict(id="qa-forecast-only",title="QA forecast release",currency="GBP",impact="high",ts=ts,time=datetime.fromtimestamp(ts,timezone.utc).isoformat(),status="scheduled",confidence="official",forecast="1.2%",previous="1.1%",actual="9.9%")]
-        route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps(dict(events=rows)));return
+        route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps(dict(events=rows,generated_at=fixture_now.isoformat(),server_time=int(fixture_now.timestamp()))));return
     if u.hostname=="fx-broker-calendar-api.vercel.app" and u.path=="/api/calendar/public" and route.request.method=="GET":
         now=datetime.now(timezone.utc)
         today=now.date().isoformat()
@@ -130,7 +131,8 @@ with sync_playwright() as p:
                     check(f"{w} search",page.locator(".bd-table tbody tr").count()==1)
                     check(f"{w} search chip",page.locator('[data-bd-chip="search"]').count()==1)
                     page.locator('[data-bd-chip="search"]').click()
-                    check(f"{w} clear chip restores results",page.locator(".bd-table tbody tr").count()==12)
+                    page.wait_for_function("() => document.querySelector('#fx-broker-search')?.value === '' && document.querySelectorAll('.bd-table tbody tr').length === 12",timeout=5000)
+                    check(f"{w} clear chip restores results",page.locator(".bd-table tbody tr").count()==12 and page.locator("#fx-broker-search").input_value()=="")
                     page.locator("#fx-broker-search").fill("")
                     page.locator("[data-select-broker]").nth(0).check()
                     page.locator("[data-select-broker]").nth(1).check()
