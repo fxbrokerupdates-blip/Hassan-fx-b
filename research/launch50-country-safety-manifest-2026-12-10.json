@@ -1110,8 +1110,8 @@
     },
     {
       "slug": "tmgm",
-      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
-      "editorialScope": "Australian retail accounts and historical regulatory action",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Trademax Australia Limited, Australian retail Edge and Classic FX account pricing; conflicting minimum deposit disclosed",
       "productionRelease": "held",
       "country": {
         "PK": {
@@ -1134,7 +1134,7 @@
         "authorization": "not_established",
         "ctaAllowed": false
       },
-      "presentationStatus": "prepared_with_disclosures",
+      "presentationStatus": "existing_scoped_approval",
       "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
@@ -1378,8 +1378,8 @@
     },
     {
       "slug": "mitrade",
-      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
-      "editorialScope": "Australia CFD scope and historical interim order",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Mitrade Global Pty Ltd Australian retail margin FX/CFD variable-spread charging model; unresolved uniform minimum and document version disclosed",
       "productionRelease": "held",
       "country": {
         "PK": {
@@ -1402,7 +1402,7 @@
         "authorization": "not_established",
         "ctaAllowed": false
       },
-      "presentationStatus": "prepared_with_disclosures",
+      "presentationStatus": "existing_scoped_approval",
       "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
