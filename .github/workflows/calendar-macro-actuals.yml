@@ -1,0 +1,26 @@
+name: GDP and policy rate official acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/**','.github/workflows/calendar-macro-actuals.yml']
+permissions:
+  contents: read
+jobs:
+  parser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check backend/calendar-api/api/calendar/public.mjs
+      - run: node --test backend/calendar-api/macro-actuals.test.mjs
+      - name: Live official source contract
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {BEA_CURRENT,BOC_POLICY,findGdpRelease,parseGdpRelease,parseBocPolicy} from './backend/calendar-api/macro-actuals.mjs';
+          async function get(url){const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{Accept:'text/html','User-Agent':'FXBrokerUpdates calendar acceptance'}});assert.ok(r.ok,'HTTP '+r.status+' '+url);const s=await r.text();assert.ok(s.length<2000000);return s;}
+          const results=await Promise.allSettled([(async()=>{const url=findGdpRelease(await get(BEA_CURRENT));const r=parseGdpRelease(await get(url),url);console.log('BEA',r.date,r.reference,r.stage,r.actual.value);})(),(async()=>{const rows=parseBocPolicy(await get(BOC_POLICY));assert.ok(rows.length>1);console.log('Bank of Canada',rows.length,'published decisions');})()]);
+          for(const r of results)if(r.status==='rejected')console.error(r.reason);
+          assert.ok(results.every(r=>r.status==='fulfilled'),'One or more official sources failed');
+          JS
