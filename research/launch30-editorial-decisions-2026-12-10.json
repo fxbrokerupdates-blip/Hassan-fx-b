@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-10",
+  "policy": "Editorial approval evaluates accurately scoped content and explicit availability disclosures. It does not grant production release approval, verify unavailable information, authorize artwork, or replace final security acceptance.",
+  "decisions": [
+    {
+      "slug": "justmarkets",
+      "entity": "JustMarkets Ltd",
+      "jurisdiction": "Cyprus",
+      "decision": "editorial_approved",
+      "scope": "Cyprus retail Pro and Raw Spread accounts only",
+      "evidence": [
+        "https://justmarkets.eu/trading/account-types",
+        "https://justmarkets.eu/trading/deposit-withdrawal/",
+        "https://justmarkets.eu/company/regulations"
+      ],
+      "priorAcceptanceRun": 47513560892,
+      "priorApprovedSnapshot": "6e66f81285ce05ce1d2120883862dd975a3fc8c3578ab330bb883190b9c3d811",
+      "disclosures": [
+        "No confirmed current Cyprus-specific promotion",
+        "Cyprus IB commercial terms not established",
+        "Current retail loss percentage not independently retrieved",
+        "Current live regulator status requires reconfirmation before release"
+      ],
+      "artwork": "text_only_until_rights_established",
+      "productionRelease": "held"
+    },
+    {
+      "slug": "xtb",
+      "entity": "XTB Limited",
+      "jurisdiction": "UK",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "scope": "Standard retail CFDs",
+      "evidence": [
+        "https://www.xtb.com/en/account-and-fees",
+        "https://www.xtb.com/en/help-center/fees-and-payments/withdrawals",
+        "https://www.fca.org.uk/news/warnings/xtb-limited-clone-fca-authorised-firm"
+      ],
+      "remaining": [
+        "Detailed FCA current permission page unavailable",
+        "Professional classification terms not reviewed"
+      ],
+      "artwork": "text_only_until_rights_established",
+      "productionRelease": "held"
+    },
+    {
+      "slug": "saxo",
+      "entity": "Saxo Capital Markets Pte. Ltd.",
+      "jurisdiction": "Singapore",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "scope": "Singapore individual retail FX, with separately identified joint/corporate accounts",
+      "evidence": [
+        "https://www.home.saxo/en-sg/accounts/individual",
+        "https://www.home.saxo/en-sg/accounts/corporate",
+        "https://www.home.saxo/en-sg/accounts/joint",
+        "https://www.home.saxo/en-sg/products/forex",
+        "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD"
+      ],
+      "remaining": [
+        "Reconcile individual tier schedules with joint and corporate schedules; do not infer equivalent pricing",
+        "Swap-free and commercial partner eligibility not established"
+      ],
+      "artwork": "text_only_until_rights_established",
+      "productionRelease": "held"
+    }
+  ],
+  "remainingProfiles": "Continue only genuinely unresolved fields from existing launch30 individual audit; no new audit.",
+  "releaseGate": "Private production export and independent restoration, exact scoped snapshot acceptance, RLS remediation and verified deployment required."
+}
