@@ -1,0 +1,31 @@
+name: Calendar official collection readiness
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/history/**','.github/workflows/calendar-collection-readiness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: calendar-collection-readiness
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test backend/calendar-api/history/collection.test.mjs
+      - name: Read-only live collection probe (no persistence)
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {probeOfficialCollection} from './backend/calendar-api/history/collection.mjs';
+          const {rows,health}=await probeOfficialCollection();
+          assert.ok(rows.length>0,'No fresh eligible official observations');
+          console.log('Eligible observation count:',rows.length);
+          for(const [provider,h] of Object.entries(health))console.log(provider,h.status);
+          console.log('No persistent writes or forecast archival performed.');
+          JS
