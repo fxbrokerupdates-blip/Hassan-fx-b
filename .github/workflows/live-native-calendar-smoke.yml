@@ -1,0 +1,38 @@
+name: Live GitHub Pages calendar verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/live-native-calendar-smoke.yml','pages/calendar-api.js','pages/markets.js','pages/index.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Verify actual main domain publication
+        run: |
+          python3 - <<'PY'
+          import urllib.request, time
+          root="https://www.forexbrokerupdates.com/pages/"
+          def read(path):
+              req=urllib.request.Request(root+path,headers={"Cache-Control":"no-cache","User-Agent":"FXBU-Public-Release-Check"})
+              with urllib.request.urlopen(req,timeout=15) as res:
+                  return res.read().decode()
+          for attempt in range(12):
+              try:
+                  h=read("?release=native-calendar-2")
+                  assert "calendar-api.js?v=20261210-native-calendar-2" in h
+                  client=read("calendar-api.js?v=20261210-native-calendar-2")
+                  assert "https://fx-broker-calendar-api.vercel.app/api/calendar/public" in client
+                  code=read("markets.js?v=20261210-native-calendar-2")
+                  cal=code.split("function calendar(){",1)[1].split("function heatmap(){",1)[0]
+                  assert "FXCalendar.mount" in cal and "embed('fx-calendar'" not in cal
+                  print("PASS actual GitHub Pages main domain serves native calendar assets; no TradingView calendar embed")
+                  break
+              except Exception as e:
+                  print("Publication check",attempt+1,type(e).__name__,str(e),flush=True)
+                  if attempt==11: raise
+                  time.sleep(10)
+          PY
