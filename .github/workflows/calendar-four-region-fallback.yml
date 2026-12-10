@@ -1,0 +1,37 @@
+name: Four region dated fallback acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/snapshot.json','pages/calendar-api.js','.github/workflows/calendar-four-region-fallback.yml']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check pages/calendar-api.js
+      - name: Validate all eleven dated fallback events
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const data=JSON.parse(readFileSync('backend/calendar-api/snapshot.json','utf8'));
+          const rows=data.events.filter(e=>e.scheduleChecked==='2026-12-10');
+          const expected={NZD:4,EUR:2,CHF:2,CNY:3};
+          const actual={};
+          assert.equal(rows.length,11);
+          for(const e of rows){
+            actual[e.currency]=(actual[e.currency]||0)+1;
+            assert.ok(e.scheduleUnconfirmed&&e.attribution&&!e.actual&&!e.forecast&&!e.previous);
+            assert.ok(Number.isFinite(Date.parse(e.date)));
+            if(e.utc)assert.ok(Number.isFinite(Date.parse(e.utc)));
+            assert.equal(data.events.filter(x=>x.currency===e.currency&&x.name===e.name&&x.date===e.date).length,1);
+            assert.equal(new URL(e.url).protocol,'https:');
+          }
+          assert.deepEqual(actual,expected);
+          console.log('Verified 11 source-attributed dated fallback events for four regions');
+          JS
