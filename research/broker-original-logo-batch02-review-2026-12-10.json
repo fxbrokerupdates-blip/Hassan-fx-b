@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-10",
+  "owner_scope": "Retain all 100 brokers; maximize verified work in each batch, continue independent work when blocked, consolidated progress only",
+  "run": 48473822951,
+  "artifact": 16368070048,
+  "artifact_digest": "sha256:39c970e33741deab640b5bf9ae2eb2c8385972777af79571d7c233ae474eb048",
+  "attempted": 20,
+  "downloaded": 9,
+  "hash_verified": 9,
+  "visual_review": 9,
+  "publication_approved": 0,
+  "published": 0,
+  "candidates": [
+    {
+      "slug": "trade-nation",
+      "file": "trade-nation.png",
+      "sha256": "de1c0140c8f0ff0f2a946e83b75ed10e6c92b4ff08e2381a3c99d69dc04108fe",
+      "review": "Recognizable wordmark; contrast/size and publication basis must be checked before release",
+      "approved": false
+    },
+    {
+      "slug": "finansero",
+      "file": "finansero.webp",
+      "sha256": "8d57190b66a04fe01b57bad2cdb7298689a15b52f99ae50de7af1dc902749dc4",
+      "review": "Recognizable wordmark; contrast/size and publication basis must be checked before release",
+      "approved": false
+    },
+    {
+      "slug": "oexn",
+      "file": "oexn.png",
+      "sha256": "79823f230310dde2c815c91e30bca1b4cce7cbcd4b4289d38c0c9816246b8052",
+      "review": "Recognizable wordmark; contrast/size and publication basis must be checked before release",
+      "approved": false
+    },
+    {
+      "slug": "oanda",
+      "file": "oanda-header.svg",
+      "sha256": "7ce7bf87a82206e0d873f83d9dba30a389fba4e29ddb804ab9adad018ef0d348",
+      "review": "Recognizable wordmark; contrast/size and publication basis must be checked before release",
+      "approved": false
+    },
+    {
+      "slug": "tmgm",
+      "file": "tmgm.webp",
+      "sha256": "179d9ac3a2c26d8e1445c4bfd68953bff55028f0f296fc83af3fc9e1200142ee",
+      "review": "Recognizable wordmark; contrast/size and publication basis must be checked before release",
+      "approved": false
+    },
+    {
+      "slug": "tickmill",
+      "file": "tickmill.gif",
+      "sha256": "5028697626a619318c06df1bcf488e45c90a03cb033bd2e1a67e64379a1e66d0",
+      "review": "Recognizable wordmark; contrast/size and publication basis must be checked before release",
+      "approved": false
+    },
+    {
+      "slug": "eightcap",
+      "file": "eightcap.svg",
+      "sha256": "e92bcacb56d69e78236e5eb7da25e65093a5197724b1871aa1b60eb0d4ed1b34",
+      "review": "Recognizable wordmark; contrast/size and publication basis must be checked before release",
+      "approved": false
+    },
+    {
+      "slug": "finpros",
+      "file": "finpros.svg",
+      "sha256": "13f375a402383493d4038314af773b6e939512648846faef1df0d8dc382bc70f",
+      "review": "Recognizable wordmark; contrast/size and publication basis must be checked before release",
+      "approved": false
+    },
+    {
+      "slug": "lirunex",
+      "file": "lirunex.png",
+      "sha256": "35a83d05fb22a74b35944b815558ceee761eca0f6adab7da27f6b7e5e3be98e5",
+      "review": "Recognizable wordmark; contrast/size and publication basis must be checked before release",
+      "approved": false
+    }
+  ],
+  "held": {
+    "unsafe_or_unsupported_svg": [
+      "amana",
+      "roboforex",
+      "spreadex",
+      "errante",
+      "global-prime",
+      "fxtm",
+      "ingot-brokers",
+      "moneta-markets"
+    ],
+    "redirect": [
+      "colmex-pro",
+      "exness-release-2024"
+    ],
+    "not_found": [
+      "fusion-markets"
+    ]
+  },
+  "production_baseline": {
+    "brokers": 100,
+    "logo_mappings": 8,
+    "verified_regulatory_records": 87,
+    "brokers_with_verified_regulation": 85,
+    "active_ib_programs": 55,
+    "ib_brokers": 42,
+    "source_references": 866,
+    "approved_profiles": 0
+  },
+  "development_facts": 1232,
+  "production_facts_column": false,
+  "next": [
+    "Verify editorial publication basis and original file quality; no unapproved publishing",
+    "Resolve 13 regulatory records against official registers",
+    "Complete missing entity/account-specific terms",
+    "Independent restore gate before production schema changes",
+    "Continue other executable modules while external blockers remain"
+  ]
+}
