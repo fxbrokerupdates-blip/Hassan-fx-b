@@ -5,6 +5,7 @@ import {BEA_CURRENT,BOC_POLICY,findGdpRelease,parseGdpRelease,parseBocPolicy,enr
 import {ECB_CALENDAR,parseEcbSchedule,mergeEcbSchedule} from '../../ecb-calendar.mjs';
 import {RBA_SCHEDULE,parseRbaSchedule,mergeRbaSchedule} from '../../rba-calendar.mjs';
 import {JP_LABOUR,parseJapanLabour,mergeJapanSchedule} from '../../japan-calendar.mjs';
+import {NZ_PAGE,findNzFeed,parseNzCalendar,mergeNzSchedule} from '../../nz-calendar.mjs';
 const allowed=new Set(['https://forexbrokerupdates.com','https://www.forexbrokerupdates.com']);
 const snapshot=JSON.parse(await readFile(new URL('../../snapshot.json',import.meta.url),'utf8'));
 const cache=new Map(),pending=new Map();
@@ -33,16 +34,16 @@ export default async function handler(req,res){
  if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
  if(req.method==='OPTIONS'){res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');res.setHeader('Access-Control-Max-Age','600');return res.status(204).end();}
  if(req.method!=='GET'){res.setHeader('Allow','GET, OPTIONS');return res.status(405).json({error:'Method not allowed'});}
- const now=new Date(),[bls,bea,ons,gdp,policy,ecb,rba,jp]=await Promise.all([collect('BLS',BLS_FEED,parseBlsCalendar,now),collect('BEA',BEA_FEED,parseBeaCalendar,now),collect('ONS',null,x=>x,now,async()=>{
+ const now=new Date(),[bls,bea,ons,gdp,policy,ecb,rba,jp,nz]=await Promise.all([collect('BLS',BLS_FEED,parseBlsCalendar,now),collect('BEA',BEA_FEED,parseBeaCalendar,now),collect('ONS',null,x=>x,now,async()=>{
   const rows=new Map();
   for(const type of ['type-upcoming','type-published','type-cancelled']){
    const response=await download(onsFeed(now,type),'application/json');
    for(const row of parseOnsCalendar(response))rows.set(row.uid,row);
   }
   return [...rows.values()];
- }),collect('BEA-GDP',null,x=>x,now,async()=>{const url=findGdpRelease(await download(BEA_CURRENT,'text/html'));return [parseGdpRelease(await download(url,'text/html'),url)];}),collect('BOC-Policy',BOC_POLICY,parseBocPolicy,now,u=>download(u,'text/html')),collect('ECB',ECB_CALENDAR,parseEcbSchedule,now,u=>download(u,'text/html')),collect('RBA',RBA_SCHEDULE,parseRbaSchedule,now,u=>download(u,'text/html')),collect('Japan-Labour',JP_LABOUR,parseJapanLabour,now,u=>download(u,'text/html'))]);
- const records={BLS:bls,BEA:bea,ONS:ons,ECB:ecb,'Reserve Bank of Australia':rba,'Statistics Bureau of Japan':jp},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
- const rows=mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCollectedEvents(snapshot.events,collected),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows);
+ }),collect('BEA-GDP',null,x=>x,now,async()=>{const url=findGdpRelease(await download(BEA_CURRENT,'text/html'));return [parseGdpRelease(await download(url,'text/html'),url)];}),collect('BOC-Policy',BOC_POLICY,parseBocPolicy,now,u=>download(u,'text/html')),collect('ECB',ECB_CALENDAR,parseEcbSchedule,now,u=>download(u,'text/html')),collect('RBA',RBA_SCHEDULE,parseRbaSchedule,now,u=>download(u,'text/html')),collect('Japan-Labour',JP_LABOUR,parseJapanLabour,now,u=>download(u,'text/html')),collect('Stats NZ',null,x=>x,now,async()=>parseNzCalendar(await download(findNzFeed(await download(NZ_PAGE,'text/html')))))]);
+ const records={BLS:bls,BEA:bea,ONS:ons,ECB:ecb,'Reserve Bank of Australia':rba,'Statistics Bureau of Japan':jp,'Stats NZ':nz},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
+ const rows=mergeNzSchedule(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCollectedEvents(snapshot.events,collected),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows),nz.rows);
  const events=rows.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
  const upcoming=!e.utc?e.date>=now.toISOString().slice(0,10):Date.parse(e.utc)>now.getTime();
  const confirmed=!!e.uid&&!!e.utc&&fresh.has(e.provider);
