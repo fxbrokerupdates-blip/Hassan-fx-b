@@ -654,6 +654,93 @@
         "https://www.gomarkets.com/en-au/accounts-and-pricing/deposits-withdrawals"
       ],
       "disclosures": "Editorially reviewed, not approved — GO Markets Pty Ltd; Australian retail Standard and GO Plus+ accounts, current regulator status pending. 10 December 2026. Existing Australian account table identifies Standard from 0.8 pip, no separate commission, GO Plus+ from zero and AUD 3 per lot each side; up to 30:1 leverage; no opening minimum per FAQ. Local eligible cards, PayPal, Skrill, Neteller, bank and BPAY. Own-name original funding routes, withdrawal typically within 24 hours, first withdrawal up to three working days; provider times separate. Retail negative-balance protection disclosed, wholesale excluded. AFSL 254963 issuer reference requires independent current ASIC status; no current direct licence record retrieved. Islamic terms, current Australian programme/offer availability, exhaustive country restrictions and risk warning not established. Hold for current regulator and remaining entity-specific fields."
+    },
+    {
+      "slug": "fbs",
+      "entity": "FBS Markets Inc",
+      "jurisdiction": "Belize",
+      "scope": "Belize retail account — independent current licence confirmation pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "FSC Belize",
+        "licence": "4077102 (publisher disclosed)",
+        "url": "https://www.fsc.gov.bz/"
+      },
+      "evidence": [
+        "https://fbs.com/trading/conditions"
+      ],
+      "disclosures": "Editorially reviewed, not approved — FBS Markets Inc; Belize retail account — independent current licence confirmation pending. 10 December 2026. Previously collected exact Belize entity disclosures identify Standard retail terms: USD 5 opening amount, floating spread from 0.7 pip, no separate trading commission, up to 1:3000 subject to equity and instrument, 0.01 lot minimum, 40% margin call and 20% stop out. Swap-free terms apply only to eligible accounts. Current publisher conditions advertise multiple deposit and withdrawal methods; exact country/payment eligibility, receipt times and fees depend on client portal. Publisher licence reference 4077102 differs from older reference 000102/31; independent current Belize FSC register entry not retrieved. Seychelles FBS Trading (Seychelles) Ltd is separate; do not attach Belize commercial terms to it. Hold approval for direct regulator confirmation and remaining entity-specific commercial fields."
+    },
+    {
+      "slug": "fxpro",
+      "entity": "FxPro Financial Services Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "Cyprus entity verified in register index; account pricing attribution pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "078/07",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37670/"
+      },
+      "evidence": [
+        "https://www.fxpro.com/help-section/faq",
+        "https://www.fxpro.com/help-section/faq/accounts",
+        "https://www.fxpro.com/help-section/faq/accounting-and-vault"
+      ],
+      "disclosures": "Editorially reviewed, not approved — FxPro Financial Services Ltd; Cyprus entity verified in register index; account pricing attribution pending. 10 December 2026. Recent CySEC indexed register identifies FxPro Financial Services Ltd licence 078/07. Publisher group FAQ states Standard has no fixed opening minimum and no separate commission, Raw+ and cTrader FX/metals start from zero with USD 3.50 per lot each side. The retrieved FAQ is group-level and current Cyprus contracting scope was not established. Do not attribute global leverage, deposit/withdrawal rules, swap-free accounts, partner or promotions to Cyprus. Hold until current EU account-specific schedule and eligibility are established."
+    },
+    {
+      "slug": "hfm",
+      "entity": "HFM Investments Limited",
+      "jurisdiction": "Kenya",
+      "scope": "Kenya entity and CMA listing; current account-specific schedule unresolved",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CMA Kenya",
+        "licence": "155",
+        "url": "https://licensees.cma.or.ke/licenses/5/?q=hfm"
+      },
+      "evidence": [
+        "https://www.hfm.com/int/en/about/company-news",
+        "https://www.hfm.com/int/en/trading-accounts",
+        "https://www.hfm.com/ke/ph/trading-instruments/single-product?symbol=SGDJPY"
+      ],
+      "disclosures": "Editorially reviewed, not approved — HFM Investments Limited; Kenya entity and CMA listing; current account-specific schedule unresolved. 10 December 2026. Current CMA register index identifies HFM Investments Limited trading as HF Markets, publisher confirms licence 155. Kenya instrument page includes Premium, Zero, Cent and Pro account columns. International account comparison lists Cent, Zero, Pro and Premium, but international 1:2000 leverage, minimum deposits and swap-free terms are not established for Kenya. Do not apply group promotional offers, offshore pricing or payment schedule to Kenya. Hold final editorial approval until Kenya-specific account spread/commission, opening minimum, leverage, payment timing and eligibility schedules are established."
+    },
+    {
+      "slug": "pepperstone",
+      "entity": "Pepperstone EU Limited",
+      "jurisdiction": "Cyprus",
+      "scope": "Cyprus entity retail CFD accounts; EU-specific current funding and pricing schedule pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "388/20",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88151/"
+      },
+      "evidence": [
+        "https://pepperstone.com/en-eu/",
+        "https://pepperstone.com/en-eu/help-and-support/opening-an-account/is-pepperstone-licensed-and-regulated/",
+        "https://pepperstone.com/en-eu/markets/commodities/spreads/",
+        "https://pepperstone.com/en-eu/support/its-been-more-than-5-business-days-why-havent-i-received-my-funds-yet/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Pepperstone EU Limited; Cyprus entity retail CFD accounts; EU-specific current funding and pricing schedule pending. 10 December 2026. Recent CySEC register index identifies Pepperstone EU Limited, licence 388/20, EU website confirms company HE398429. EU site advertises Razor spot-gold spread from 0.08; EU commodity table distinguishes Razor and Standard. Current EU Forex fee, opening deposit and funding pages were not established without redirecting to Bahamas or UK material. EU support advises contacting funding team if bank cannot locate a processed withdrawal after five business days; this is not a guaranteed receipt time. UK and Australia pricing previously collected remains separate. EU entity-specific full pricing, deposit, withdrawal, swap-free, partner and current offer terms require confirmation. Current EU FAQ displays 74.1% retail CFD loss warning; another EU page shows 72.9%; refresh before publication. Hold final approval rather than mixing entities."
     }
   ],
   "remainingProfiles": 13,
