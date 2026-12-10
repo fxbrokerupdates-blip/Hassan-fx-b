@@ -10,7 +10,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch()
     page=browser.new_page(timezone_id='UTC')
     page.route('https://fx-broker-calendar-api.vercel.app/api/calendar/public',lambda r:r.fulfill(json=dict(schema=1,events=[],generatedAt=now.isoformat(),mode='official-schedule'),headers={'Access-Control-Allow-Origin':'*'}))
-    page.route('https://showmytrades.com/api/public/calendar/v1?**',lambda r:r.fulfill(json={'events':[event('past','Fixture CPI',stamp),event('tentative','Fixture uncertain',now-timedelta(hours=1),'tentative')]},headers={'Access-Control-Allow-Origin':'*'}))
+    page.route('https://showmytrades.com/api/public/calendar/v1?**',lambda r:r.fulfill(json={'generated_at':now.isoformat(),'server_time':int(now.timestamp()),'events':[event('past','Fixture CPI',stamp),event('tentative','Fixture uncertain',now-timedelta(hours=1),'tentative')]},headers={'Access-Control-Allow-Origin':'*'}))
     page.goto('about:blank')
     page.set_content('<div id="calendar"></div>')
     page.add_script_tag(path=str(Path(__file__).resolve().parents[1]/'pages/calendar-api.js'))
