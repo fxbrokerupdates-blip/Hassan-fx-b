@@ -513,8 +513,81 @@
         "https://dfsasupport.axi.com/en-AE/axidfsa--axicorp-prod/article/OL0AMaz8-what-is-the-difference-between-standard-and-pro-trading-accounts"
       ],
       "disclosures": "Editorially reviewed, not approved — AxiCorp Financial Services Pty Ltd (DIFC branch); Dubai arrangement permissions; retail CFD counterparty unresolved. 10 December 2026. DFSA register confirms F003742 with retail endorsement, but permission shown is arranging deals in futures, not a broad CFD issuing licence. Dubai help describes Standard spread from 0.6 pip and no separate commission, Pro from zero and USD 4.50 round trip, subject to account and instrument. Cannot attribute retail CFD execution or custody to this branch without identifying and independently verifying actual issuer in client agreement. Existing Australian pricing retained separately. Hold approval pending contracting counterparty and applicable jurisdiction. No global authorisation inferred."
+    },
+    {
+      "slug": "fp-markets",
+      "entity": "First Prudential Markets Limited",
+      "jurisdiction": "Seychelles",
+      "scope": "Seychelles retail Standard and Raw Forex/CFD accounts; regional Malaysia-facing disclosures, not Malaysian licensing",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "FSA Seychelles",
+        "licence": "SD130",
+        "url": "https://fsaseychelles.sc/regulated-entities/capital-markets/"
+      },
+      "evidence": [
+        "https://www.fpmarkets.com/en-my/account-types/",
+        "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+        "https://www.fpmarkets.com/en-my/transaction-fees/",
+        "https://www.fpmarkets.com/en-my/platforms/",
+        "https://www.fpmarkets.com/islamic-trading-accounts/",
+        "https://www.fpmarkets.com/en-my/become-introducing-broker-today/",
+        "https://www.fpmarkets.com/en-my/",
+        "https://www.fpmarkets.com/ms-my/legal-documents/"
+      ],
+      "disclosures": "Editorially approved — First Prudential Markets Limited; Seychelles retail Standard and Raw Forex/CFD accounts; regional Malaysia-facing disclosures, not Malaysian licensing. 10 December 2026. FSA securities dealer directory directly lists First Prudential Markets Limited trading as FP Markets; Malaysia-facing publisher footer identifies exact Seychelles company and licence SD130 (number is publisher-disclosed, regulator directory does not display number). This is not a Malaysian regulatory authorisation. Entity-specific account table states Standard spreads from 1.0 pip with zero separate commission; Raw from zero and USD 3 per standard lot each side. Both advertise up to 500:1 subject to instrument and client limits. The current retrieved regional table states AUD 100 or equivalent, earlier scoped table says USD 100; use the displayed currency and confirm actual onboarding amount. MT4/MT5 and eligible other platforms. Eligible cards, bank and e-wallets; entity transaction-fee page requires same-name funding and withdrawals, prohibits third-party payments and permits reversal of covered fees in non-trading cases. Exact current entity-specific withdrawal processing schedule not established because Seychelles funding links redirected to Australia; do not use Australian timetable. Swap-free terms advertised for Standard/Raw subject to approval and potential admin charges after grace periods. Regional introducing-broker programme published, no guaranteed commission or partnership. Current eligible promotion not established. Published exclusions include US, UK, EEA (check newer regional terms), sanctioned jurisdictions and other named countries; eligibility checked on onboarding. Advantages: regulator listing and clear Standard/Raw pricing. Limitations: high leverage, variable spreads, fees and cross-border regulatory risk; withdrawal timing not confirmed. Leveraged derivatives can produce substantial losses. Editorial approval does not confer release or local licensing."
+    },
+    {
+      "slug": "fusion-markets",
+      "entity": "Fusion Markets International Ltd",
+      "jurisdiction": "Seychelles",
+      "scope": "Seychelles entity identified; pricing and payment applicability pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "FSA Seychelles",
+        "licence": "SD096",
+        "url": "https://fsaseychelles.sc/regulated-entities/capital-markets/"
+      },
+      "evidence": [
+        "https://fusionmarkets.com/About-us/Regulations",
+        "https://fusionmarkets.com/Trading/Zero-Trading-Account",
+        "https://fusionmarkets.com/Trading/Trading-conditions",
+        "https://fusionmarkets.com/FAQ",
+        "https://fusionmarkets.com/static_images/FSA_Client_Services_Agreement_December_2026_7f60eb4820.pdf"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Fusion Markets International Ltd; Seychelles entity identified; pricing and payment applicability pending. 10 December 2026. FSA securities dealer directory directly lists Fusion Markets International Ltd. December 2026 client agreement names Seychelles company 8429725-1 and SD096; agreement text retrieved, PDF screenshot unavailable. Group Zero page advertises raw spreads from zero and USD 2.25 per standard lot per side; Classic embeds commission in spread, no opening balance minimum advertised, swap-free subject to conditions. The same page explicitly says information is not intended as solicitation outside Australia, despite listing Seychelles/Vanuatu entities. Do not assume these group prices, withdrawal under-one-hour statistics, payment routes or leverage apply to Seychelles contract. Hold for current entity-specific commercial schedule, eligible payment methods, withdrawal timeline and swap-free terms. Existing Australian and Vanuatu identities remain separate. CFDs involve substantial loss and may exceed deposit."
+    },
+    {
+      "slug": "vantage",
+      "entity": "Vantage Global Limited",
+      "jurisdiction": "Vanuatu",
+      "scope": "Vanuatu retail CFD account terms; current account roster and product-specific pricing pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "VFSC",
+        "licence": "700271",
+        "url": "https://www.vfsc.vu/financial-dealers-licensee-list/"
+      },
+      "evidence": [
+        "https://www.vantagemarkets.com/en/trading/accounts/premium-unlimited/unlimited-leverage-tnc/",
+        "https://www.vantagemarkets.com/media/cfd-trading-costs-swap-free-accounts-and-leverage-insights/",
+        "https://www.vantagemarkets.com/promotions/deposit-bonus-2010-tnc/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Vantage Global Limited; Vanuatu retail CFD account terms; current account roster and product-specific pricing pending. 10 December 2026. VFSC current financial dealers list identifies Vantage Global Limited registration 700271, classes A B C, active. Entity-specific indexed Premium Unlimited terms confirm this counterparty; leverage is conditional and dynamically controlled, not guaranteed. Group comparison identifies Standard STP, RAW ECN, PRO ECN, Cent and swap-free accounts; September 2026 publisher article gives RAW USD 3 per standard lot each side and advertised spread from zero. These group figures are not independently scoped to all Vanuatu account variants. Entity-specific deposit bonus terms published but actual current eligibility and dates not established; do not advertise as active guarantee. Group withdrawal processing usually within 24 hours, method-dependent; Vanuatu-specific funding schedule not established. Hold for complete entity/account mapping, exact opening amounts, pricing, payment and leverage schedules. No regulatory inference for other group companies; high leveraged loss risk."
     }
   ],
-  "remainingProfiles": 15,
+  "remainingProfiles": 14,
   "releaseGate": "Private production export and independent restoration, exact scoped snapshot acceptance, RLS remediation and verified deployment required."
 }
