@@ -39,7 +39,7 @@ assert_catalogue() {
  psql_local -d "$1" <<'SQL'
 DO $$ BEGIN
  IF (SELECT count(*) FROM brokers)<>100 OR
-    (SELECT sum(jsonb_array_length(profile_facts)) FROM brokers)<>1270 OR
+    (SELECT sum(jsonb_array_length(profile_facts)) FROM brokers)<>1275 OR
     EXISTS (SELECT 1 FROM brokers WHERE NOT public.valid_broker_profile_facts(profile_facts)
       OR last_verified_at IS NOT NULL OR is_sample OR status<>'active')
  THEN RAISE EXCEPTION 'Catalogue verification failed'; END IF;
@@ -67,4 +67,4 @@ fingerprint() {
  psql_local -At -d "$1" -c "SELECT md5(string_agg(to_jsonb(b)::text, E'\\n' ORDER BY slug)) FROM brokers b"
 }
 test "$(fingerprint "$source_db")" = "$(fingerprint "$restore_db")"
-echo 'PUBLIC_CATALOGUE_REHEARSAL_PASS: 100 exact rows, 1270 facts, rollback, validation, isolated restore, matching fingerprints; no production activation'
+echo 'PUBLIC_CATALOGUE_REHEARSAL_PASS: 100 exact rows, 1275 facts, rollback, validation, isolated restore, matching fingerprints; no production activation'
