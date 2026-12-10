@@ -28,3 +28,8 @@ test('bounded official query uses supported filters',()=>{
  assert.equal(url.searchParams.get('fromDate'),'2026-11-09');
  assert.equal(url.searchParams.get('toDate'),'2027-02-09');
 });
+
+test('companion time series are not separate market releases',()=>{
+ const rows=parseOnsCalendar(raw([row('cpi','Consumer price inflation, UK: December 2026'),row('cpiseries','Consumer price inflation, UK: December 2026 time series'),row('gdpseries','GDP quarterly national accounts, UK: July to September 2026 timeseries')]));
+ assert.equal(rows.length,1);assert.equal(rows[0].uid,'ons:/releases/cpi');
+});
