@@ -1,5 +1,6 @@
 """Loopback fixture tests only. No production writes or live data acceptance."""
 import json, os, pathlib, sys
+from datetime import datetime,timezone
 from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get("QA_BASE","http://127.0.0.1:8765")
@@ -14,6 +15,11 @@ def intercept(route):
     if u.netloc==urlsplit(BASE).netloc: route.continue_(); return
     if route.request.method=="OPTIONS":
         route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"*","Access-Control-Allow-Methods":"GET,OPTIONS"}); return
+    if u.hostname=="fx-broker-calendar-api.vercel.app" and u.path=="/api/calendar/public" and route.request.method=="GET":
+        now=datetime.now(timezone.utc)
+        today=now.date().isoformat()
+        rows=[dict(date=today,utc=None,currency=cc,name=name,provider="Fixture only",url="https://example.com",impact=impact) for cc,name,impact in [("USD","QA high release","High"),("USD","QA medium release","Medium"),("EUR","QA euro release","High")]]
+        route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps(dict(schema=1,generatedAt=now.isoformat(),scheduleChecked=today,mode="curated-only",events=rows)));return
     if "/rest/v1/" in u.path and route.request.method=="GET":
         table=u.path.rsplit("/",1)[-1]; q=parse_qs(u.query)
         data={"brokers":BROKERS,"broker_regulations":REGS,"fx_reference_rates":RATES}.get(table,[])
@@ -191,8 +197,11 @@ with sync_playwright() as p:
                     check(f"{w} calendar default importance",page.locator('[data-ec-impact="medium-high"]').get_attribute("aria-pressed")=="true")
                     page.locator('[data-ec-impact="high"]').click()
                     page.locator("#ec-country").select_option("us")
-                    config=page.locator("#fx-calendar script[src*='embed-widget-events']").text_content()
-                    check(f"{w} calendar provider config",'"importanceFilter":"1"' in config and '"countryFilter":"us"' in config)
+                    page.locator('#fx-calendar select[aria-label="Calendar date range"]').select_option("all")
+                    page.locator("#fx-calendar tbody tr").first.wait_for(state="visible",timeout=10000)
+                    check(f"{w} native calendar filter",page.locator("#fx-calendar tbody tr").count()==1 and "QA high release" in page.locator("#fx-calendar tbody").inner_text())
+                    check(f"{w} calendar no TradingView widget",page.locator("#fx-calendar iframe,#fx-calendar script[src*='tradingview']").count()==0)
+                    check(f"{w} calendar values columns",page.locator("#fx-calendar thead th").count()==8)
                     page.locator("#ec-reset").click()
                     check(f"{w} calendar reset",page.locator("#ec-country").input_value()=="all" and page.locator('[data-ec-impact="medium-high"]').get_attribute("aria-pressed")=="true")
                     check(f"{w} calendar full width",page.locator("#fx-calendar").evaluate("(e)=>e.getBoundingClientRect().right<=innerWidth+1"))
