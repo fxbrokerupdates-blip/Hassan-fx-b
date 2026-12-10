@@ -87,3 +87,10 @@ it("handles next month and last week across year and leap-month boundaries",()=>
  expect(selectCalendarWindow([row("2028-02-29"),row("2028-03-01")],{...opts,window:"month"},new Date("2028-02-01T12:00:00Z")).map(e=>e.date)).toEqual(["2028-02-29"]);
  expect(selectCalendarWindow([row("2026-12-28"),row("2027-01-03"),row("2027-01-04")],{...opts,window:"last_week"},new Date("2027-01-04T12:00:00Z")).map(e=>e.date)).toEqual(["2026-12-28","2027-01-03"]);
 });
+
+it("preserves exact dated policy releases and correct prior GDP vintage",()=>{
+ const rba=events.find(e=>e.name==="RBA monetary policy decision");expect(rba?.actual?.value).toBe("4.85%");expect(rba?.previous?.value).toBe("4.85%");
+ const cad=events.find(e=>e.name==="Bank of Canada interest rate announcement");expect(cad?.actual?.value).toBe("2.75%");expect(cad?.previous?.value).toBe("2.50%");
+ const gdp=events.find(e=>e.name==="GDP — Q3 second estimate");expect(gdp?.actual?.value).toBe("4.3% annualized");expect(gdp?.previous?.value).toBe("3.4% annualized");
+ const fed=events.find(e=>e.name==="FOMC policy meeting — final day");expect(fed?.actual?.value).toBe("4.00–4.25%");expect(fed?.previous?.value).toBe("3.75–4.00%");
+});
