@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {eventStatus,selectEconomicEvents,selectCalendarWindow,calendarDate,calendarSelection,CALENDAR_IMPACTS,events,upcomingEconomicReminders,type EconomicEvent} from "../../src/lib/data/economic-events";
+import {eventStatus,selectEconomicEvents,selectCalendarWindow,calendarDate,calendarSelection,CALENDAR_IMPACTS,events,upcomingEconomicReminders,personalEconomicCandidates,type EconomicEvent} from "../../src/lib/data/economic-events";
 const meeting:EconomicEvent={date:"2026-12-09",utc:null,currency:"USD",name:"Fixture meeting",provider:"Fixture",url:"https://example.invalid",impact:"High"};
 const release:EconomicEvent={...meeting,utc:"2026-12-09T13:30:00Z",name:"Fixture release",impact:"Medium"};
 describe("economic schedule selection",()=>{
@@ -93,4 +93,9 @@ it("preserves exact dated policy releases and correct prior GDP vintage",()=>{
  const cad=events.find(e=>e.name==="Bank of Canada interest rate announcement");expect(cad?.actual?.value).toBe("2.75%");expect(cad?.previous?.value).toBe("2.50%");
  const gdp=events.find(e=>e.name==="GDP — Q3 second estimate");expect(gdp?.actual?.value).toBe("4.3% annualized");expect(gdp?.previous?.value).toBe("3.4% annualized");
  const fed=events.find(e=>e.name==="FOMC policy meeting — final day");expect(fed?.actual?.value).toBe("4.00–4.25%");expect(fed?.previous?.value).toBe("3.75–4.00%");
+});
+
+it("excludes secondary, tentative and unsupported low impact notification candidates",()=>{
+ const now=new Date("2026-12-09T13:00:00Z"),high={...release,impact:"High" as const};const candidates=[high,{...high,secondary:true},{...high,scheduleUnconfirmed:true},{...high,impact:"Low" as const}];
+ expect(upcomingEconomicReminders(candidates,"2026-12-09",now)).toHaveLength(1);expect(personalEconomicCandidates(candidates,"2026-12-09",now)).toEqual([high]);
 });
