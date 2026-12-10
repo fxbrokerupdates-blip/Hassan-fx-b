@@ -49,3 +49,22 @@ export function enrichPce(events,rows,now){
 export function archivePce(rows,observedAt=new Date()){
  return rows.flatMap(r=>['actual','previous'].filter(k=>r[k]).map(k=>({provider:'BEA',currency:'USD',series_key:r.series_key,reference_period:r.reference,release_stage:'initial',released_at:r.utc,observed_at:observedAt.toISOString(),value_kind:k,metric:r[k].metric,value_text:r[k].value,source_url:r.url,source_policy:'official_storage_authorized'})));
 }
+
+export function priorPceLink(currentRows,links){
+ if(!currentRows.length)return null;
+ const ref=currentRows[0].previousReference;
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(ref)||!currentRows.every(r=>r.previousReference===ref))return null;
+ const [year,month]=ref.split('-'),suffix='/personal-income-and-outlays-'+months[Number(month)-1].toLowerCase()+'-'+year;
+ const matches=[...new Set(links.filter(url=>{try{return new URL(urlOk(url)).pathname.toLowerCase().replace(/\/$/,'').endsWith(suffix)}catch{return false}}))];
+ return matches.length===1?matches[0]:null;
+}
+export function comparePceVintages(current,prior){
+ return current.map(row=>{
+  const matches=prior.filter(p=>p.series_key===row.series_key&&p.reference===row.previousReference&&p.actual?.metric===row.actual?.metric&&Date.parse(p.utc)<Date.parse(row.utc));
+  if(matches.length!==1)return row;
+  const original=matches[0].actual;
+  if(!row.previous)return {...row,previous:original};
+  if(row.previous.value===original.value)return {...row,previous:original};
+  return {...row,previous:original,revisedPrevious:{...row.previous,note:'Updated prior period as reported in the current release'}};
+ });
+}
