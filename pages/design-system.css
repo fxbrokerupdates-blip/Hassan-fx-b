@@ -1915,3 +1915,11 @@ body.reference-workspace .ws-enterprise .ws-main .ws-market-empty{background:#ed
  .ec-enterprise .fx-ec-more-content>*{min-width:0;max-width:100%}
  .ec-enterprise .fx-ec-more-content input{box-sizing:border-box;min-width:0;max-width:100%}
 }
+
+/* Narrow broker directory: allow controls to wrap instead of extending the page. */
+@media(max-width:360px){
+ .bd-directory.bd-enterprise:not(.bp-reference) :is(.bd-layout,.bd-controls,.bd-pagination,.bd-inventory,.bd-stat,.bd-quick){min-width:0;max-width:100%;box-sizing:border-box}
+ .bd-directory.bd-enterprise:not(.bp-reference) :is(.bd-controls,.bd-pagination,.bd-quick){flex-wrap:wrap;gap:5px}
+ .bd-directory.bd-enterprise:not(.bp-reference) :is(.bd-controls,.bd-pagination,.bd-quick)>*{min-width:0;max-width:100%}
+ .bd-directory.bd-enterprise:not(.bp-reference) .bd-stat{overflow-wrap:anywhere}
+}
