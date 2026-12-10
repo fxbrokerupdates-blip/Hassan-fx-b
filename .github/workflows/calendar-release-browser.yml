@@ -1,0 +1,20 @@
+name: Calendar browser regression
+on:
+  push:
+    branches: [calendar-release-visibility-20261210]
+  pull_request:
+    branches: [main]
+    paths: ['pages/calendar-api.js','tests/calendar-release-browser.py','.github/workflows/calendar-release-browser.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install playwright==1.51.0
+      - run: python3 -m playwright install --with-deps chromium
+      - run: python3 tests/calendar-release-browser.py
