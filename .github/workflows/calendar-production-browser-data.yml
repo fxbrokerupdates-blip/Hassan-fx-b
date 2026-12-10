@@ -39,6 +39,8 @@ jobs:
                   page.get_by_role('button',name='All events',exact=True).click()
                   page.locator('#fx-calendar .fx-ec-more summary').click()
                   page.get_by_label('Calendar date range').select_option('all')
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  assert not page.locator('#fx-calendar .fx-ec-more').evaluate('(e)=>e.open')
                   page.wait_for_function("""() => document.querySelectorAll('#fx-calendar .fx-ec-release').length>30""",timeout=20000)
                   result=page.evaluate("""() => {
                     let day='';
@@ -58,7 +60,9 @@ jobs:
                   assert result['withForecast']>0 and result['withActual']>0,result
                   assert result['calendarEmbeds']==0,result
                   assert result['tableViewport']<=width+1,result
-                  page.locator('#fx-calendar .fx-ec-release .fx-ec-event-button').first.click()
+                  event=page.locator('#fx-calendar .fx-ec-release .fx-ec-event-button').first
+                  event.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
+                  event.click()
                   page.locator('#fx-calendar dialog[open]').wait_for()
                   assert page.locator('#fx-calendar dialog').get_by_text('Forecast',exact=True).count()==1
                   page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
