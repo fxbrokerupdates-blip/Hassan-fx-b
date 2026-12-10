@@ -1,0 +1,39 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=readFileSync(new URL('../../pages/calendar-api.js',import.meta.url),'utf8');
+const context={window:{},Intl,Date,URL};
+vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range})'),context);
+const {forecastResponse,mergeForecast,coverage,range}=context.window.FXCalendar;
+const now=Date.parse('2026-12-10T12:00:00Z'),utc='2026-12-10T13:30:00Z';
+const event=(name,currency='USD',extra={})=>({name,currency,utc,date:utc.slice(0,10),impact:'High',provider:'Official',...extra});
+const cache=(rows,success=now)=>({rows,success,status:'available'});
+const forecast=(value,source='https://showmytrades.com/tools/economic-calendar')=>({value,source});
+test('aliases merge same exact time, preserve official result, never copy previous to forecast',()=>{
+ const a=event('Employment situation — November (NFP)','USD',{actual:forecast('100K','https://www.bls.gov/'),previous:forecast('90K')});
+ const b=event('Nonfarm Payrolls','USD',{id:'x',secondary:true,forecast:forecast('85K'),actual:forecast('99K')});
+ const m=mergeForecast([a],cache([b]),now);
+ assert.equal(m.length,1);assert.equal(m[0].forecast.value,'85K');assert.equal(m[0].actual.value,'100K');
+ assert.equal(mergeForecast([a],cache([{...b,forecast:undefined}]),now)[0].forecast,undefined);
+});
+test('wrong currency, timestamp, units or series never merged',()=>{
+ const a=event('CPI YoY');
+ for(const b of [event('CPI MoM','USD',{id:'x',secondary:true,forecast:forecast('1%')}),event('CPI YoY','CAD',{id:'x',secondary:true,forecast:forecast('1%')}),event('CPI YoY','USD',{id:'x',secondary:true,utc:'2026-12-10T14:30:00Z',forecast:forecast('1%')})]){
+  const m=mergeForecast([a],cache([b]),now);assert.equal(m.length,2);assert.equal(m[0].forecast,undefined);
+ }
+});
+test('source priority, conflict detection, missing forecast failover and stale source exclusion',()=>{
+ const a=event('Nonfarm Payrolls');
+ const b=event('Nonfarm Payrolls','USD',{id:'x',secondary:true,forecast:forecast('85K')});
+ const c=event('Non Farm Payrolls','USD',{id:'y',secondary:true,provider:'Other',forecast:forecast('95K','https://example.org/')});
+ let m=mergeForecast([a],[cache([b]),cache([c])],now);
+ assert.equal(m.length,1);assert.equal(m[0].forecast.value,'85K');assert.equal(m[0].forecastConflict,true);
+ m=mergeForecast([a],[cache([b],now-31*60000),cache([c])],now);assert.equal(m[0].forecast.value,'95K');
+});
+test('coverage counts exclude cancelled and uncertain actuals; last week is correct',()=>{
+ const past=event('Past','USD',{utc:'2026-12-03T12:00:00Z',date:'2026-12-03',actual:forecast('1%')});
+ const next=event('Upcoming','USD',{forecast:forecast('2%')});
+ const c=coverage([past,next,{...past,cancelled:true}],now);
+ assert.equal(c.released,1);assert.equal(c.actual,1);assert.equal(c.upcomingForecast,1);assert.equal(range([past,next],'last-week','Asia/Kuala_Lumpur',new Date(now)).length,1);
+});
