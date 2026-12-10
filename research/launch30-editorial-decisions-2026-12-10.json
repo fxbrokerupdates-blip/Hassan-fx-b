@@ -357,8 +357,89 @@
         ],
         "disclosures": "Editorially reviewed, not approved — Tickmill UK Ltd; UK Classic and Raw retail FX/CFDs; Futures and professional terms separate. 10 December 2026. Tickmill UK Ltd company 09592225, publisher FCA FRN 717270; FCA historical clone warning confirms firm identity, current independent firm permission status not retrieved. UK Classic from 1.6 pips and no separate trading commission; Raw from zero pips, USD 3 or account currency equivalent per lot per side on FX and precious metals; up to 1:30 for retail, minimum trade 0.01 lot. Classic opening amount USD 100, Raw comparison shows 100 without explicit currency in retrieved table. MT4/MT5. UK Islamic conversion option available subject to terms and potential administration fees. UK funding guide lists own-source withdrawal priority; bank-wire requests processed within one working day with estimated receipt two to seven working days, no separate broker wire fee but intermediaries may charge. Group partner programme exists, UK entity eligibility and terms not confirmed; current verified offers not established. UK page excludes US citizens/residents and unlawful jurisdictions, age 18+. Advantages: account-specific fee and platform tables; limitations: variable spreads, leverage, separate Raw charges and regional restrictions. Current publisher loss percentages differ across snapshots (68–69%), verify before release; rapid CFD losses possible. Hold final editorial approval until current FCA permission and applicable Raw opening currency are established."
       }
+    },
+    {
+      "slug": "etoro",
+      "entity": "eToro (Europe) Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "European retail CFD and investment account; professional and corporate terms excluded",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "109/10",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37683/"
+      },
+      "evidence": [
+        "https://www.etoro.com/customer-service/regulation-license/",
+        "https://www.etoro.com/customer-service/terms-conditions/",
+        "https://www.etoro.com/trading/fees/",
+        "https://www.etoro.com/customer-service/deposit-faq/",
+        "https://www.etoro.com/customer-service/withdraw-faq/",
+        "https://www.etoro.com/customer-service/general-risk-disclosure/",
+        "https://www.etoro.com/trading/currency-accounts/",
+        "https://etoropartners.com/guidelines/",
+        "https://etoropartners.com/terms-and-conditions/",
+        "https://www.etoro.com/wp-content/uploads/2026/11/etoro_EU_TnC_Publication_2026-11-17_Clean.pdf"
+      ],
+      "disclosures": "Editorially approved — eToro (Europe) Ltd; European retail CFD and investment account; professional and corporate terms excluded. 10 December 2026. CySEC current indexed register identifies eToro (Europe) Ltd, licence 109/10. Separate MiCA crypto-asset permissions do not imply CFD protection for crypto holdings. Personal funded retail investment account; demo or unfunded users may contract with the unregulated group parent under published EU terms, so protections differ. Professional/corporate terms excluded. Minimum initial amount varies by residence; group FAQ lists USD 10–10,000, exact applicable amount shown during onboarding. FX CFDs incur a market spread and publisher spread markup/fee, with instrument-dependent amounts shown before execution; no universal minimum or separate per-lot commission claimed. EU retail major-FX regulatory ceiling 30:1; actual instrument limits vary. Overnight and conversion charges may apply. Proprietary web/mobile platform. Own-name funding via eligible cards, bank and selected payment providers; some countries exclude particular methods. Eligible EUR/DKK payment accounts are provided separately by eToro Money Malta. Publisher fee page lists USD account external withdrawal USD 5, minimum USD 30; local-currency external withdrawals have no fee or minimum in that schedule. FAQ describes confirmation within two business days, and card/wire receipt may take up to ten business days; provider checks can delay. Islamic terms for this entity not established in retrieved pages. Official affiliate guidelines explicitly identify Europe entity; acceptance, approved channels and compensation are contract-specific. Current eligible offer not verified. EU terms exclude US citizens/residents and Canadian residents; further restrictions and eligibility apply. Advantages: transparent trade-ticket charges and published product disclosures. Limitations: variable pricing, FX conversion and withdrawal fees, leveraged losses and differences between group entities. Exact current retail loss percentage not confirmed. No endorsement. Recent EU agreement text retrieved; PDF image rendering unavailable; refresh source at release."
+    },
+    {
+      "slug": "ig",
+      "entity": "IG Limited",
+      "jurisdiction": "Dubai (DIFC), UAE",
+      "scope": "Dubai retail CFD trading account; other IG entities and professional classifications excluded",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "DFSA",
+        "licence": "F001780",
+        "url": "https://www.dfsa.ae/public-register/firms/ig-limited"
+      },
+      "evidence": [
+        "https://www.ig.com/ae/charges/margin",
+        "https://www.ig.com/ae/how-does-ig-make-money",
+        "https://www.ig.com/ae/help-and-support/articles/605058-what-are-ig-s-product-details-per-market-incl-fees-and-charges",
+        "https://www.ig.com/ae/help-and-support/articles/587315-what-s-the-maximum-minimum-amount-i-can-deposit",
+        "https://www.ig.com/ae/ig-academy/placing-your-first-trade/funding-your-account",
+        "https://www.ig.com/ae/help-and-support/articles/587313-how-do-i-withdraw-funds-from-my-ig-account",
+        "https://www.ig.com/ae/help-and-support/articles/587314-why-haven-t-i-received-my-withdrawn-funds",
+        "https://www.ig.com/ae/about-us/international-offering",
+        "https://www.ig.com/ae/create-account"
+      ],
+      "disclosures": "Editorially approved — IG Limited; Dubai retail CFD trading account; other IG entities and professional classifications excluded. 10 December 2026. DFSA firm detail identifies IG Limited, F001780, licensed 10 June 2015, with retail endorsement and matched-principal dealing restriction. Dubai retail CFD scope only. EUR/USD advertised from 0.6 points; FX pricing is spread based, other products may charge commissions and overnight funding. Retail major-FX margin 3.33% (30:1 equivalent), major indices and gold 5%, individual equity margin 20%, subject to instrument and position tiers. Dubai product help lists CFD, MT4 and MT5 schedules, alongside proprietary web/mobile access. Bank transfer method has no minimum per local FAQ; local funding lesson quotes USD 50 card minimum, older international comparison USD 300 Dubai opening amount and different card availability. Do not infer a universal current opening amount; check account and portal methods. Own-name funding, withdrawal to verified original channel or bank; Dubai bank withdrawals before 2pm local time may arrive same day, up to three days; card issuer clearing typically two to five working days. Current swap-free Dubai terms not established; group affiliate programme exists but Dubai-specific acceptance/fees not established. No current verified promotion. Dubai onboarding subject to residence, sanctions and classification; exhaustive country list unavailable. Advantages: direct regulator detail, published margin and instrument schedules. Limitations: leveraged losses, overnight costs, variable spreads and unresolved funding-minimum differences; current retail-loss percentage not retrieved. No endorsement or release approval."
+    },
+    {
+      "slug": "avatrade",
+      "entity": "Ava Trade EU Ltd",
+      "jurisdiction": "Ireland",
+      "scope": "Ireland/EU retail CFD account; options and spread betting separate",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CBI",
+        "licence": "C53877",
+        "url": "https://registers.centralbank.ie/FirmDataPage.aspx?firmReferenceNumber=C53877"
+      },
+      "evidence": [
+        "https://www.avatrade.com/about-avatrade/compare-regulation",
+        "https://www.avatrade.com/about-avatrade/avatrade-withdrawals-deposits",
+        "https://www.avatrade.com/about-avatrade/why-avatrade/regulation",
+        "https://www.avatrade.com/trading-info",
+        "https://www.avatrade.com/trading-account"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Ava Trade EU Ltd; Ireland/EU retail CFD account; options and spread betting separate. 10 December 2026. Central Bank of Ireland indexed register identifies Ava Trade EU Ltd reference C53877; detailed current permission entry not retrievable. Official regional comparison identifies EU retail/professional/options/spread betting, card/wire opening amounts 100/500 in account currency, client money segregation and eligible compensation. Group funding page explicitly restricts e-payment withdrawal routes for EU clients; own-name card refunds then verified bank route, verified requests typically one to two working days before provider arrival. European retail leverage cap applies; do not use global 400:1 marketing value. Group forex page promotes 0.9 EUR/USD but same page uses global leverage, so EU-specific instrument spread and separate commission schedule not established. Group Islamic page exists; EU-specific eligibility/charges not established. Current EU partner terms and promotion eligibility not established. Exact country list unavailable. Advantages: published regional comparison and regulator identity; limitations: leveraged risk, entity-specific fee schedule unresolved. Hold final editorial approval for current entity-specific pricing and regulator details, rather than combining global values."
     }
   ],
-  "remainingProfiles": 19,
+  "remainingProfiles": 17,
   "releaseGate": "Private production export and independent restoration, exact scoped snapshot acceptance, RLS remediation and verified deployment required."
 }
