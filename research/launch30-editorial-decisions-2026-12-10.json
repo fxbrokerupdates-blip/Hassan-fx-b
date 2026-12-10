@@ -156,8 +156,8 @@
       "slug": "fxtm",
       "entity": "Exinity Capital East Africa Limited",
       "jurisdiction": "Kenya",
-      "scope": "Kenya retail account comparison — final editorial review held",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "scope": "Kenya Rewards Plus and Advantage retail forex terms; conflicting advertised minima disclosed, other account variants excluded",
+      "decision": "editorial_approved",
       "reviewedOn": "2026-12-10",
       "stagingDatabase": "uunqgrxixpbahftmdigc",
       "publicationMode": "text_only",
@@ -173,9 +173,14 @@
         "https://www.fxtm.com/en/help/trading-accounts/account-types-and-conditions/how-much-do-i-need-to-get-started/",
         "https://www.fxtm.com/en-KE/trading/markets/commodities-cfds/",
         "https://www.fxtm.com/en-KE/trading/markets/forex/",
-        "https://www.fxtm.com/en-KE/trading/terms/"
+        "https://www.fxtm.com/en-KE/trading/terms/",
+        "https://licensees.cma.or.ke/licenses/5/?q=Exinity+Capital+East+Africa",
+        "https://www.fxtm.com/en-KE/trading/terms/fees/",
+        "https://www.fxtm.com/en-KE/trading/accounts/advantage-plus/?section=%23other-accounts",
+        "https://www.fxtm.com/en-KE/trading/terms/margin-requirements/?section="
       ],
-      "disclosures": "Editorially reviewed, not approved — Exinity Capital East Africa Limited; Kenya retail account comparison — final editorial review held. 10 December 2026. CMA indexed register identifies Kenya entity Exinity Capital East Africa Limited, licence 135; direct regulator page unavailable, publisher confirms identity. Official Kenya margin page limits all accounts/assets to maximum 1:400, resolving prior generic 1:3000 claim. Advantage raw spreads from zero, commission from USD 3.50 per lot in retrieved comparison (charging basis requires confirmation). Older Kenya comparison lists Advantage Plus from 1.5 pips with no commission and USD 200 opening deposit; newer indexed menu advertises Rewards Plus at USD 100, from 1.5 pips and no commission. Older menu also references Edge/Micro; newer and opened snapshots do not reconcile current roster. Advantage Stocks older comparison USD 200, from 2 cents, no commission, 1:1, swap-free not applicable. Advantage and Advantage Plus swap-free available subject to terms. Payment and processing times depend on method and portal schedule; no universal time established. Withdrawal after no trading may incur banking costs or 3% charge per published terms. Kenya-specific affiliate commercial terms not established; rewards advertised, current campaign eligibility requires confirmation. Exact excluded-country list for Kenya not established; do not infer global availability. Advantages: entity-specific margin and account conditions available. Limitations: leverage, variable pricing, conflicting account menu/minimums and funding charges. CFD risk of rapid losses; exact current loss percentage not established. Hold editorial approval until current account roster and applicable opening amounts are reconciled. Additional 10 December evidence: newer Kenya account index lists Rewards Plus and Advantage, while direct older account comparison still lists Advantage Plus and Advantage Stocks; Kenya commodity page states USD 200 for Advantage and Rewards Plus, conflicting with general help USD 500 and USD 100 respectively. Do not substitute global minima. Approval remains held until current Kenya opening terms reconcile. Additional 10 December check: Kenya forex product page identifies Advantage and Rewards Plus and advertises USD 100 for Rewards Plus, while Kenya commodities page lists USD 200 for both. Opened older Kenya Advantage page also displayed 1:3000 in conflict with local 1:400 terms. No uniform deposit or leverage value inferred from those conflicting sources; hold."
+      "disclosures": "Editorially approved — Exinity Capital East Africa Limited (FXTM), Kenya retail Rewards Plus and Advantage forex account comparison, 10 December 2026. Current CMA official licensee search index directly identifies licence 135 and Nairobi entity; direct register rendering not independently confirmed. Publisher Kenya account comparison retrieved in newer indexed form explicitly lists Rewards Plus USD/EUR/GBP 100 minimum, 1.5 pip advertised starting spread, no separate commission, MT4/MT5, margin call 50%, stop out 20%; Advantage USD/EUR/GBP 200 advertised minimum, zero starting spread, USD 3.50 per FX lot per side (USD 7 round turn), MT4/MT5, margin call 80%, stop out 50%. Both quote floating leverage up to 1:400 and swap-free eligibility subject to conditions. Kenya forex page separately corroborates Rewards Plus USD 100; specific Advantage page corroborates USD/EUR/GBP 200. Kenya-specific margin and help pages expressly cap all accounts and instruments at 1:400 despite generic higher leverage tables. Older direct-rendered account comparison lists Advantage Plus at USD 200 and different roster; Kenya commodity page also quotes USD 200 for Rewards Plus. Therefore minima are advertised forex-page amounts, not guaranteed current universal opening requirements; confirm in onboarding, and do not present obsolete account variants or commodity minima as settled. Kenya account page says provider may charge payment fees; earlier published terms allow charges for withdrawals without trading. Exact payment methods and receipt times depend on portal, and current withdrawal schedule not independently confirmed. Swap-free available subject to terms; exact excluded instruments and administration charges remain unverified. Rewards and referral campaigns published, current individual eligibility and IB compensation not established. No authorization or promotion for Pakistan/India/Malaysia inferred. Leveraged CFDs can cause substantial losses. Current loss percentage, precise country eligibility and direct register reconfirmation remain release checks. Scope excludes stock-only and older account variants and non-forex pricing. Production release held; text branding only.",
+      "approvedOn": "2026-12-10"
     },
     {
       "slug": "blackbull",
@@ -799,7 +804,6 @@
     }
   ],
   "remainingProfiles": [
-    "fxtm",
     "blackbull",
     "avatrade",
     "fusion-markets",
