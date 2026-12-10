@@ -438,8 +438,83 @@
         "https://www.avatrade.com/trading-account"
       ],
       "disclosures": "Editorially reviewed, not approved — Ava Trade EU Ltd; Ireland/EU retail CFD account; options and spread betting separate. 10 December 2026. Central Bank of Ireland indexed register identifies Ava Trade EU Ltd reference C53877; detailed current permission entry not retrievable. Official regional comparison identifies EU retail/professional/options/spread betting, card/wire opening amounts 100/500 in account currency, client money segregation and eligible compensation. Group funding page explicitly restricts e-payment withdrawal routes for EU clients; own-name card refunds then verified bank route, verified requests typically one to two working days before provider arrival. European retail leverage cap applies; do not use global 400:1 marketing value. Group forex page promotes 0.9 EUR/USD but same page uses global leverage, so EU-specific instrument spread and separate commission schedule not established. Group Islamic page exists; EU-specific eligibility/charges not established. Current EU partner terms and promotion eligibility not established. Exact country list unavailable. Advantages: published regional comparison and regulator identity; limitations: leveraged risk, entity-specific fee schedule unresolved. Hold final editorial approval for current entity-specific pricing and regulator details, rather than combining global values."
+    },
+    {
+      "slug": "interactive-brokers",
+      "entity": "Interactive Brokers Singapore Pte. Ltd.",
+      "jurisdiction": "Singapore",
+      "scope": "Individual Singapore brokerage accounts, cash and margin; spot currencies subject to trading permissions",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "MAS",
+        "licence": null,
+        "url": "https://eservices.mas.gov.sg/fid/institution/detail/230005-INTERACTIVE-BROKERS-SINGAPORE-PTE-LTD"
+      },
+      "evidence": [
+        "https://www.interactivebrokers.com.sg/en/accounts/required-minimums.php",
+        "https://www.interactivebrokers.com.sg/en/pricing/commissions-spot-currencies.php",
+        "https://www.interactivebrokers.com.sg/en/accounts/configuring-your-account.php",
+        "https://www.interactivebrokers.com.sg/en/accounts/trading-and-market-data.php",
+        "https://www.interactivebrokers.com.sg/en/support/fund-my-account.php",
+        "https://www.interactivebrokers.com.sg/en/pricing/other-fees.php",
+        "https://www.interactivebrokers.com.sg/en/accounts/open-account-country-list.php",
+        "https://www.interactivebrokers.com.sg/en/accounts/broker.php",
+        "https://www.interactivebrokers.com.sg/en/accounts/referrer.php",
+        "https://www.interactivebrokers.com.sg/en/trading/products-spot-currencies.php",
+        "https://www.interactivebrokers.com.sg/en/trading/margin-rates.php"
+      ],
+      "disclosures": "Editorially approved — Interactive Brokers Singapore Pte. Ltd.; Individual Singapore brokerage accounts, cash and margin; spot currencies subject to trading permissions. 10 December 2026. MAS directory directly identifies Singapore entity as capital markets services licensee covering leveraged spot FX, OTC and exchange-traded derivatives, securities, collective investment schemes, financing and custody. No separate licence number displayed. Published individual account minimum USD 0 for Pro and Lite; Lite availability limited to eligible Singapore retail account holders. Cash and margin accounts differ; spot FX requires permission beyond currency conversion, borrowing only under eligible margin terms. Spot FX quotes can be as narrow as 0.1 pip, variable; commission tiers 0.20–0.08 basis points of trade value with minimum USD 2–1 per order according to volume; automatic conversion typically uses 0.03% exchange rate adjustment instead. GST may apply. Margin varies with product, currency, position and client eligibility; no universal leverage ratio established. TWS, desktop, portal and mobile platforms; GlobalTrader product coverage differs. Funding via eligible own-name bank routes, physical cash not accepted, third-party deposits generally rejected. Published fees allow two free withdrawal requests monthly, then SGD 15 for bank transfer or SGD 1 for eligible electronic route in listed schedule; correspondent fees and method-specific hold periods apply. Exact SGD arrival time not established; verify client portal before withdrawal. Islamic account terms not established. Separate broker onboarding and referral programme published, compensation and eligibility subject to agreement; no commercial relationship claimed or current offer advertised as guaranteed. Group country list does not establish contracting entity for every resident. Advantages: directly verified MAS scope, published tier commissions, multiple asset classes. Limitations: complex margin and eligibility rules, minimum order commissions, liquidation and substantial losses; no fixed spread or universal leverage guarantee. Editorial approval is not release approval."
+    },
+    {
+      "slug": "swissquote",
+      "entity": "Swissquote Bank Ltd (Swissquote Bank SA)",
+      "jurisdiction": "Switzerland",
+      "scope": "Swiss bank Forex and CFD Standard, Premium and Prime retail tiers",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "FINMA",
+        "licence": null,
+        "url": "https://www.finma.ch/en/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf%3Fla%3Den#page=11"
+      },
+      "evidence": [
+        "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+        "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/execution",
+        "https://www.swissquote.com/en-ch/private/trade/pricing/account-fees",
+        "https://www.swissquote.com/en-ch/private/help/legal-tax/documents-forms",
+        "https://www.swissquote.com/en-ch/private/help/trade/products/forex",
+        "https://www.swissquote.com/en-ch/partners/introducing-brokers"
+      ],
+      "disclosures": "Editorially approved — Swissquote Bank Ltd (Swissquote Bank SA); Swiss bank Forex and CFD Standard, Premium and Prime retail tiers. 10 December 2026. FINMA authorised banks list dated 18 May 2026 identifies Swissquote Bank SA in Gland as a bank, category 4; list text retrieved, screenshot unavailable. No separate licence number displayed; refresh register before release. Swiss Forex tier table lists Standard from 1.7 pips and USD 1,000, Premium from 1.4 and USD 10,000, Prime from 1.1 and USD 50,000, all no separate FX commission; other product fees apply. Standard published leverage 1:100, adjustable on request subject to approval, not universal instrument leverage. Minimum sizes 0.01, 0.1 and 1 lot respectively; published stop-out 30%, inactivity up to 10 account currency units monthly after six months. Professional bespoke terms excluded. CFXD, MetaTrader and TradingView execution conditions differ. Bank wire and eligible card funding; Swiss bank fee page lists withdrawal charges by currency and wire processing up to one working day, not guaranteed bank arrival; card withdrawals unavailable in that table. Card deposits may incur third-party costs based on residence. Swap-free request form listed in legal documents; current acceptance and fee terms not established. Swiss introducing broker programme published, actual rates/eligibility contractual; no verified current promotion included. Specific restricted-country list not established; residence and legal eligibility apply. Advantages: direct regulator bank listing, explicit retail tiers and personal IBAN. Limitations: higher initial balances, variable spreads, leverage and potentially losses exceeding deposits. Retrieved retail risk figure 68.22% under publisher's defined loss/margin criteria, refresh before release. Editorial approval is not production release."
+    },
+    {
+      "slug": "axi",
+      "entity": "AxiCorp Financial Services Pty Ltd (DIFC branch)",
+      "jurisdiction": "Dubai (DIFC), UAE",
+      "scope": "Dubai arrangement permissions; retail CFD counterparty unresolved",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "DFSA",
+        "licence": "F003742",
+        "url": "https://www.dfsa.ae/public-register/firms/axicorp-financial-services-pty-ltd"
+      },
+      "evidence": [
+        "https://dfsasupport.axi.com/en-AE/axidfsa--axicorp-prod/article/OL0AMaz8-what-is-the-difference-between-standard-and-pro-trading-accounts"
+      ],
+      "disclosures": "Editorially reviewed, not approved — AxiCorp Financial Services Pty Ltd (DIFC branch); Dubai arrangement permissions; retail CFD counterparty unresolved. 10 December 2026. DFSA register confirms F003742 with retail endorsement, but permission shown is arranging deals in futures, not a broad CFD issuing licence. Dubai help describes Standard spread from 0.6 pip and no separate commission, Pro from zero and USD 4.50 round trip, subject to account and instrument. Cannot attribute retail CFD execution or custody to this branch without identifying and independently verifying actual issuer in client agreement. Existing Australian pricing retained separately. Hold approval pending contracting counterparty and applicable jurisdiction. No global authorisation inferred."
     }
   ],
-  "remainingProfiles": 17,
+  "remainingProfiles": 15,
   "releaseGate": "Private production export and independent restoration, exact scoped snapshot acceptance, RLS remediation and verified deployment required."
 }
