@@ -1,0 +1,1425 @@
+{
+  "date": "2026-12-10",
+  "status": "candidate_country_safety_manifest_not_wired_to_public_site",
+  "policy": "Scoped editorial approvals are not local regulatory approval. Default deny promotional CTAs until exact contracting entity, local permission, country eligibility and current warning checks are independently verified. Unlisted names are not proof of authorization. No production release.",
+  "sources": {
+    "pk": {
+      "url": "https://archive.sbp.org.pk/epd/2022/FECL8.htm",
+      "date": "2022-05-18",
+      "note": "SBP circular identifies offshore forex/margin/CFD offers and restrictions on related resident purchases and outward remittances without applicable permission."
+    },
+    "in": {
+      "url": "https://rbi.org.in/Scripts/bs_viewcontent.aspx?Id=4235",
+      "note": "RBI alert list: named entities not authorized for forex or ETP operations. Search-index evidence retrieved 2026-12-10; direct open unavailable. List not exhaustive."
+    },
+    "inRule": {
+      "url": "https://www.rbi.org.in/scripts/PublicationsView.aspx?Id=23794",
+      "note": "RBI states residents may trade permitted forex transactions only through authorized persons and recognized exchanges as applicable."
+    },
+    "my": {
+      "url": "https://www.sc.com.my/regulation/enforcement/investor-alerts/sc-investor-alerts",
+      "note": "Official Malaysian investor-alert directory; entity and domain must be independently matched."
+    },
+    "ibkr": {
+      "url": "https://www.sc.com.my/resources/media/investor-alert-updates/investor-alert-list-as-at-3122026",
+      "date": "2026-12-03",
+      "note": "SC announcement names Interactive Brokers; exact domain and legal entity not established in announcement."
+    },
+    "octa": {
+      "url": "https://www.sc.com.my/resources/media/investor-alert-updates/investor-alert-list-as-at-2312026",
+      "date": "2026-01-23",
+      "note": "SC announcement names Octa My Sdn Bhd; do not conflate with every Octa entity."
+    },
+    "lirunex": {
+      "url": "https://www.sc.com.my/resources/media/investor-alert-updates/investor-alert-list-as-at-25102023",
+      "date": "2023-10-25",
+      "note": "SC announcement names Lirunex; precise legal entity/domain remains to be matched."
+    },
+    "dprime": {
+      "url": "https://www.dooprime.com/media-center/platform-tool-insights/d-prime-ib-program-with-elite-ib-summit-2027",
+      "note": "Publisher marketing evidence for India/Pakistan IBs, not local legal authorization."
+    }
+  },
+  "profiles": [
+    {
+      "slug": "justmarkets",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Cyprus retail Pro and Raw Spread accounts only",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "xtb",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Standard UK retail CFD only; professional classification separately identified",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "saxo",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Individual retail FX (Classic, Platinum, VIP); joint/corporate and accredited investors identified, separate terms not reviewed",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "exness",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Kenya Standard, Pro, Zero, Raw Spread retail accounts",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule",
+          "alertListedName": "Exness",
+          "source": "in",
+          "entityDomainMatch": "requires_reconfirmation"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "xm",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Kenya Standard and Ultra Low retail accounts",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule",
+          "alertListedName": "XM",
+          "source": "in",
+          "entityDomainMatch": "requires_reconfirmation"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "oanda",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Singapore retail OANDA One and published pricing tiers",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "fxtm",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Kenya retail account comparison — final editorial review held",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule",
+          "alertListedName": "FXTM",
+          "source": "in",
+          "entityDomainMatch": "requires_reconfirmation"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "blackbull",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "New Zealand derivatives issuer — review held until group account conditions scoped",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "cmc-markets",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "UK retail CFDs, FX Active and spread betting; professional/institutional and investment products outside scope",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "admirals",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Admirals Europe Ltd Cyprus retail Trade.MT4/MT5 and Zero.MT4/MT5; Invest.MT5 distinguished",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "ic-markets",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "EU retail CFD accounts: Standard and both Raw Spread variants",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "plus500",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Cyprus entity retail CFD account only",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "forex-com",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "US individual retail spot forex, Spread-only and RAW pricing accounts",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "tickmill",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "EU/EEA retail Classic and Raw CFD accounts",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "etoro",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "European retail CFD and investment account; professional and corporate terms excluded",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "ig",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Dubai retail CFD trading account; other IG entities and professional classifications excluded",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "avatrade",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Ireland/EU retail CFD account; options and spread betting separate",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule",
+          "alertListedName": "Ava Trade",
+          "source": "in",
+          "entityDomainMatch": "requires_reconfirmation"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "interactive-brokers",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Individual Singapore brokerage accounts, cash and margin; spot currencies subject to trading permissions",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my",
+          "alertListedName": "Interactive Brokers",
+          "source": "ibkr",
+          "entityDomainMatch": "requires_reconfirmation"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "swissquote",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Swiss bank Forex and CFD Standard, Premium and Prime retail tiers",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "axi",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "UAE/DIFC retail arrangement and AxiCorp Australian counterparty; Standard and Pro MT4 terms only",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "fp-markets",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Seychelles retail Standard and Raw Forex/CFD accounts; regional Malaysia-facing disclosures, not Malaysian licensing",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "fusion-markets",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Seychelles entity identified; pricing and payment applicability pending",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "vantage",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Vanuatu retail CFD account terms; current account roster and product-specific pricing pending",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "fxcm",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "EEA individual retail CFD accounts (excluding Belgium), Swiss eligibility separately disclosed",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "eightcap",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Australian retail Standard and Raw accounts, current regulator status pending",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "go-markets",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Australian retail Standard and GO Plus+ accounts, current regulator status pending",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "fbs",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Belize retail account — independent current licence confirmation pending",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "fxpro",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Cyprus entity verified in register index; account pricing attribution pending",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "hfm",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Kenya entity and CMA listing; current account-specific schedule unresolved",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "pepperstone",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Cyprus retail Standard and Razor CFD accounts",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "d-prime",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "D Prime Vanuatu Limited ECN account only; STP and Cent minimum discrepancies excluded",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      },
+      "marketingEvidence": "dprime"
+    },
+    {
+      "slug": "octa",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Regulatory warnings; not local broker approval",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk",
+          "namedWarning": "OctaFX"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule",
+          "alertListedName": "OctaFX",
+          "source": "in",
+          "entityDomainMatch": "requires_reconfirmation"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my",
+          "alertListedName": "Octa My Sdn Bhd",
+          "source": "octa",
+          "entityDomainMatch": "requires_reconfirmation"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "roboforex",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Belize published account information, regulator status pending",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "instaforex",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "EU retail ECN accounts, current commercial schedule unresolved",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "liteforex",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Cyprus ECN and Classic retail FX/CFD only",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "vt-markets",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Mauritius product issuer, Asia group account terms pending",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "tmgm",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Australian retail accounts and historical regulatory action",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "pu-prime",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Institutional-only regulator disclosure; retail issuer unresolved",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule",
+          "alertListedName": "PU Prime",
+          "source": "in",
+          "entityDomainMatch": "requires_reconfirmation"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "atfx",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Cyprus regulated entity; retail account eligibility pending",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "multibank-group",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Historical DFSA status and current entity mapping",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "thinkmarkets",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "UK retail Standard, ThinkTrader, ThinkZero",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "fxopen",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "UK retail ECN, regulatory cancellation application",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "easymarkets",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Pakistan regulatory warning review; brand/entity mapping pending",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk",
+          "namedWarning": "Easy Forex; current brand/entity relationship requires verification"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "windsor-brokers",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Group account data and country exclusion review",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "lirunex",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Labuan money-broker listing and mainland alert differentiation",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my",
+          "alertListedName": "Lirunex",
+          "source": "lirunex",
+          "entityDomainMatch": "requires_reconfirmation"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "mitrade",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Australia CFD scope and historical interim order",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "phillip-nova",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Singapore retail MT5 forex only; other products and investor classifications excluded",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "capital-com",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Capital Com Securities (Singapore) Pte. Ltd. Singapore retail CFD pricing; EUR/USD and Gold Spot instrument examples only",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "dukascopy",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Swiss Dukascopy Bank SA retail self-trading Forex/JForex account; separate EU entity excluded",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    },
+    {
+      "slug": "moneta-markets",
+      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
+      "editorialScope": "Group regulator mapping and CFD counterparty unresolved",
+      "productionRelease": "held",
+      "country": {
+        "PK": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "pk"
+        },
+        "IN": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "inRule"
+        },
+        "MY": {
+          "authorization": "not_established",
+          "ctaAllowed": false,
+          "rule": "my"
+        }
+      },
+      "otherCountryDefault": {
+        "authorization": "not_established",
+        "ctaAllowed": false
+      }
+    }
+  ]
+}
