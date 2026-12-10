@@ -1,0 +1,27 @@
+name: BEA public GDP historical import acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/history/bea-vintage-import*.mjs','.github/workflows/calendar-bea-vintage-import.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test backend/calendar-api/history/bea-vintage-import.test.mjs
+      - name: Retrieve publisher release archive
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {collectVintages} from './backend/calendar-api/history/bea-vintage-import.mjs';
+          const result=await collectVintages(3);
+          console.log('BEA_VINTAGE_IMPORT '+JSON.stringify(result));
+          assert.ok(result.observations.length>=8,'Expected at least eight independently parsed original releases');
+          assert.equal(new Set(result.observations.map(e=>e.reference_period+'|'+e.release_stage+'|'+e.released_at)).size,result.observations.length);
+          JS
