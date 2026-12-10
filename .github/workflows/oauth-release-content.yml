@@ -1,0 +1,92 @@
+name: Launch content and GA4 isolated acceptance
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths:
+      - 'src/lib/security/google-oauth.ts'
+      - 'src/lib/analytics/ga4-*.ts'
+      - 'src/components/analytics/**'
+      - 'src/app/api/analytics/ga4/**'
+      - 'src/app/api/saved/**'
+      - 'src/app/api/ai/sources/**'
+      - 'src/app/dashboard/**'
+      - 'src/components/dashboard/desktop-overview.tsx'
+      - 'src/lib/data/saved-content.ts'
+      - 'src/lib/ai/service.ts'
+      - 'tests/unit/ga4.test.ts'
+      - 'tests/e2e/launch_ga4_acceptance.py'
+      - 'tests/e2e/member_workflows.py'
+      - 'tests/e2e/desktop_components.py'
+      - 'src/app/(auth)/google-action.ts'
+      - 'src/app/(auth)/login/page.tsx'
+      - 'src/app/auth/callback/route.ts'
+      - 'src/lib/env.ts'
+      - 'src/lib/data/news.ts'
+      - 'src/lib/data/content.ts'
+      - 'tests/unit/google-oauth.test.ts'
+      - 'tests/unit/sample-content-mode.test.ts'
+      - 'tests/db/launch-content-fixtures.sql'
+      - 'tests/db/launch-content-boundary.sql'
+      - 'supabase/launch-content-boundary-candidate.sql'
+      - 'src/lib/data/market-metrics.ts'
+      - 'src/app/(public)/central-banks/page.tsx'
+      - 'src/app/(public)/market-intelligence/page.tsx'
+      - 'src/app/(public)/macroeconomic-data/page.tsx'
+      - 'src/app/(public)/ib-programs/page.tsx'
+      - 'tests/e2e/local-stack/start.sh'
+      - 'tests/e2e/seo_acceptance.py'
+      - '.github/workflows/oauth-release-content.yml'
+permissions:
+  contents: read
+jobs:
+  safeguards:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npx vitest run tests/unit/google-oauth.test.ts tests/unit/sample-content-mode.test.ts tests/unit/ga4.test.ts
+      - name: Actual isolated production-mode browser acceptance
+        env:
+          FX_ISOLATED_STACK: '1'
+          FX_GA4_BROWSER_FIXTURE: '1'
+          FX_TEST_SESSION_DIR: /tmp/fx-launch-sessions
+          FX_DESKTOP_MEMBER_STATE: /tmp/fx-launch-sessions/member.json
+          FX_DESKTOP_ADMIN_STATE: /tmp/fx-launch-sessions/admin.json
+        run: |
+          python3 -m venv "$RUNNER_TEMP/fx-venv"
+          "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/fx-venv/bin/python" -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+          bash tests/e2e/local-stack/start.sh
+          source .stack/app.env
+          mv pages "$RUNNER_TEMP/fx-static-pages"
+          npm run build
+          nohup node_modules/.bin/next start -p 3100 > "$RUNNER_TEMP/fx-next.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3100/login >/dev/null; then break; fi
+            sleep 1
+          done
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/seo_acceptance.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/launch_ga4_acceptance.py
+      - name: Reproduce affected authenticated member and desktop component regressions
+        env:
+          FX_ISOLATED_STACK: '1'
+          FX_TEST_SESSION_DIR: /tmp/fx-launch-sessions
+          FX_DESKTOP_MEMBER_STATE: /tmp/fx-launch-sessions/member.json
+          FX_DESKTOP_ADMIN_STATE: /tmp/fx-launch-sessions/admin.json
+        run: |
+          source .stack/app.env
+          export FX_DESKTOP_ARTIFACTS="$RUNNER_TEMP/fx-regression-desktop"
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/member_workflows.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/desktop_components.py

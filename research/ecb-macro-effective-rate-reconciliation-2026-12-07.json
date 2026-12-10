@@ -1,0 +1,31 @@
+{
+  "reviewedOn": "2026-12-07",
+  "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+  "sourceApiRun": 47782886921,
+  "sourceApiJob": 146505880030,
+  "method": "Official deposit facility effective dates, including initial 2025 baseline from official rate table. Carry forward the legally effective published policy rate on all calendar days until next change; not independent daily publications. Exact PostgreSQL numeric comparison of expected daily values.",
+  "changes": [
+    [
+      "2025-06-11",
+      "2.00"
+    ],
+    [
+      "2026-06-17",
+      "2.25"
+    ],
+    [
+      "2026-09-16",
+      "2.50"
+    ]
+  ],
+  "period": [
+    "2025-10-22",
+    "2026-12-06"
+  ],
+  "report": {
+    "checked": 411,
+    "matched": 411,
+    "missing": 0,
+    "discrepancies": []
+  }
+}

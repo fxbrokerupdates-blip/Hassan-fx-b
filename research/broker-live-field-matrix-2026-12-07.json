@@ -1,0 +1,6320 @@
+{
+  "asOf": "2026-12-07",
+  "source": "Development broker table readback; field classifications follow strict checker candidate aliases and are not new approvals.",
+  "profiles": 100,
+  "existingApprovalDates": 2,
+  "ranked": [
+    {
+      "slug": "justmarkets",
+      "name": "JustMarkets",
+      "existingApprovalDate": "2026-12-05 11:13:51.656799+00",
+      "depositPopulated": true,
+      "logoPopulated": true,
+      "missingOrUnresolved": [],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "JustMarkets Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Pro",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Raw Spread",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "key-to-trading",
+      "name": "Key to Trading",
+      "existingApprovalDate": "2026-12-05 04:07:54.81621+00",
+      "depositPopulated": true,
+      "logoPopulated": true,
+      "missingOrUnresolved": [],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Kleis EU Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "ECN RAW",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "m4markets",
+      "name": "M4Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": true,
+      "missingOrUnresolved": [
+        "Profile verification date",
+        "Spreads"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Harindale Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "conflicting",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Premium",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "conflicting",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "VIP",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": [
+            {
+              "field": "Spread",
+              "account": "Standard",
+              "source": "https://m4markets.eu/accounts/account-types/"
+            },
+            {
+              "field": "Spread",
+              "account": "Standard",
+              "source": "https://m4markets.eu/wp-content/uploads/2025/10/Costs-and-Charges_October-2025.pdf"
+            },
+            {
+              "field": "Spread",
+              "account": "Premium",
+              "source": "https://m4markets.eu/accounts/account-types/"
+            },
+            {
+              "field": "Spread",
+              "account": "Premium",
+              "source": "https://m4markets.eu/wp-content/uploads/2025/10/Costs-and-Charges_October-2025.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fxglobe",
+      "name": "FXGlobe",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": true,
+      "missingOrUnresolved": [
+        "Leverage",
+        "Profile verification date",
+        "Spreads"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "FXGlobe Limited",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Pathfinder",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "unverified",
+                "Commission": "source candidate",
+                "Leverage": "unverified",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Navigator",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "unverified",
+                "Commission": "source candidate",
+                "Leverage": "unverified",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Infinity",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "unverified",
+                "Commission": "source candidate",
+                "Leverage": "unverified",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Equities",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "unverified",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "liteforex",
+      "name": "LiteForex Europe",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Logo",
+        "Profile verification date",
+        "Spreads"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Liteforex (Europe) LTD",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "ECN",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "conflicting",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Classic",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "conflicting",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": [
+            {
+              "field": "Spread",
+              "account": "ECN",
+              "source": "https://www.liteforex.eu/trading/account-types/ecn/"
+            },
+            {
+              "field": "Spread",
+              "account": "ECN",
+              "source": "https://de.liteforex.eu/uploads/documents/pdf/europe/key-information-document-for-forex-de.pdf?v=d490e2f9"
+            },
+            {
+              "field": "Spread",
+              "account": "Classic",
+              "source": "https://www.liteforex.eu/trading/account-types/classic/"
+            },
+            {
+              "field": "Spread",
+              "account": "Classic",
+              "source": "https://de.liteforex.eu/uploads/documents/pdf/europe/key-information-document-for-forex-de.pdf?v=d490e2f9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fxpesa",
+      "name": "FXPesa",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Legal entity",
+        "Logo",
+        "Profile verification date",
+        "Regional restrictions"
+      ],
+      "unscopedFields": [
+        "Kenya platform menu"
+      ],
+      "scopes": [
+        {
+          "entity": "EGM Securities Limited",
+          "jurisdiction": "Kenya",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "missing",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Premier",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "lirunex",
+      "name": "Lirunex",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Commission",
+        "Logo",
+        "Profile verification date",
+        "Trading platforms"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Lirunex Limited",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "LX Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "historical"
+              }
+            },
+            {
+              "account": "LX Prime",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "conflicting",
+                "Leverage": "source candidate",
+                "Trading platforms": "historical"
+              }
+            },
+            {
+              "account": "LX Pro",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "conflicting",
+                "Leverage": "source candidate",
+                "Trading platforms": "historical"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": [
+            {
+              "field": "Commission",
+              "account": "LX Prime",
+              "source": "https://lxprime.eu/"
+            },
+            {
+              "field": "Commission",
+              "account": "LX Pro",
+              "source": "https://lxprime.eu/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gbe-brokers",
+      "name": "GBE Brokers",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Legal entity",
+        "Logo",
+        "Profile verification date",
+        "Regional restrictions",
+        "Trading platforms"
+      ],
+      "unscopedFields": [
+        "Platform menu"
+      ],
+      "scopes": [
+        {
+          "entity": "GBE Brokers Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "missing",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "GBE Classic",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "GBE Plus",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "GBE VIP",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "roboforex",
+      "name": "RoboForex",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Commission",
+        "Legal entity",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date"
+      ],
+      "unscopedFields": [
+        "Published platform options"
+      ],
+      "scopes": [
+        {
+          "entity": "RoboForex Ltd",
+          "jurisdiction": "Belize",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "ProCent",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Pro",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Prime",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "ECN",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "R StocksTrader",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "libertex",
+      "name": "Libertex",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Deposit methods",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Profile verification date",
+        "Trading platforms"
+      ],
+      "unscopedFields": [
+        "Published product"
+      ],
+      "scopes": [
+        {
+          "entity": "Indication Investments Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "CFD",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Invest",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "trading-com",
+      "name": "Trading.com",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Deposit methods",
+        "Legal entity",
+        "Logo",
+        "Profile verification date",
+        "Regional restrictions",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "US platform"
+      ],
+      "scopes": [
+        {
+          "entity": "Trading.com Markets Inc.",
+          "jurisdiction": "United States",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "T1",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "exness",
+      "name": "Exness",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Deposit methods",
+        "Legal entity",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published product categories",
+        "Standard pricing",
+        "Initial deposit",
+        "Professional account choices"
+      ],
+      "scopes": [
+        {
+          "entity": "Exness (KE) Limited",
+          "jurisdiction": "Kenya",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Pro",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Zero",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Raw Spread",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "mitrade",
+      "name": "Mitrade",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": true,
+      "missingOrUnresolved": [
+        "Commission",
+        "Leverage",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Mitrade EU Limited",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "unverified",
+                "Spreads": "unverified",
+                "Commission": "missing",
+                "Leverage": "unverified",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Professional",
+              "fields": {
+                "Minimum deposit": "unverified",
+                "Spreads": "unverified",
+                "Commission": "missing",
+                "Leverage": "unverified",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "iforex",
+      "name": "iFOREX Europe",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": true,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Leverage",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Trading platforms"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "ICFD Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "historical",
+            "Support": "source candidate"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "fp-markets",
+      "name": "FP Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Profile verification date",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Regional platform menu",
+        "Account pricing",
+        "Published funding minimum",
+        "Listed trading platforms"
+      ],
+      "scopes": [
+        {
+          "entity": "First Prudential Markets Limited",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Raw",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "charles-schwab",
+      "name": "Charles Schwab Futures and Forex",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Charles Schwab Futures and Forex LLC",
+          "jurisdiction": "United States",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Forex",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "eightcap",
+      "name": "Eightcap",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Profile verification date",
+        "Regional restrictions",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform options",
+        "Standard pricing",
+        "Raw pricing",
+        "Account minimum"
+      ],
+      "scopes": [
+        {
+          "entity": "Eightcap Pty Ltd",
+          "jurisdiction": "Australia",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Raw",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "thinkmarkets",
+      "name": "ThinkMarkets",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Commission",
+        "Deposit methods",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform"
+      ],
+      "scopes": [
+        {
+          "entity": "TF Global Markets (UK) Limited",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "conflicting",
+                "Spreads": "source candidate",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "ThinkTrader",
+              "fields": {
+                "Minimum deposit": "conflicting",
+                "Spreads": "source candidate",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "ThinkZero",
+              "fields": {
+                "Minimum deposit": "conflicting",
+                "Spreads": "source candidate",
+                "Commission": "conflicting",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Spread betting",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Spread Betting",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": [
+            {
+              "field": "Minimum deposit",
+              "account": "Standard",
+              "source": "https://www.thinkmarkets.com/uk/account-types/"
+            },
+            {
+              "field": "Minimum deposit",
+              "account": "ThinkTrader",
+              "source": "https://www.thinkmarkets.com/uk/account-types/"
+            },
+            {
+              "field": "Minimum deposit",
+              "account": "ThinkZero",
+              "source": "https://www.thinkmarkets.com/uk/account-types/"
+            },
+            {
+              "field": "Commission",
+              "account": "ThinkZero",
+              "source": "https://www.thinkmarkets.com/uk/zero-account/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "colmex-pro",
+      "name": "Colmex Pro",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Colmex Pro Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "historical",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Multi-asset trading account",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Equity Account",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "equiti",
+      "name": "Equiti",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published product",
+        "Account choices and minimum deposits",
+        "Published account pricing"
+      ],
+      "scopes": [
+        {
+          "entity": "Equiti Brokerage (Seychelles) Limited",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Premier",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "forex-com",
+      "name": "FOREX.com",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Commission",
+        "Deposit methods",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "GAIN Capital Group LLC",
+          "jurisdiction": "United States",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Spread-only",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "RAW pricing",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Spread-only / RAW pricing",
+              "fields": {
+                "Minimum deposit": "historical",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Individual forex account",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "xm",
+      "name": "XM",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Profile verification date",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published instrument examples"
+      ],
+      "scopes": [
+        {
+          "entity": "TPXMGLOBAL Kenya Limited",
+          "jurisdiction": "Kenya",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Ultra Low",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "fxcc",
+      "name": "FXCC",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published mobile platform"
+      ],
+      "scopes": [
+        {
+          "entity": "FX Central Clearing Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "ECN Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "ECN XL",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "ECN Advanced",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "unverified",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "fxcm",
+      "name": "FXCM",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu",
+        "Active Trader pricing",
+        "Spread display limitations",
+        "Trading strategy limitation"
+      ],
+      "scopes": [
+        {
+          "entity": "Stratos Markets Limited",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Active Trader",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "global-prime",
+      "name": "Global Prime",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "FMGP Trading Group Pty Ltd",
+          "jurisdiction": "Australia",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Raw",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "ic-markets",
+      "name": "IC Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "IC Markets (EU) Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "conflicting",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "conflicting",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Raw Spread",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Raw Spread (MetaTrader)",
+              "fields": {
+                "Minimum deposit": "conflicting",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Raw Spread (cTrader)",
+              "fields": {
+                "Minimum deposit": "conflicting",
+                "Spreads": "source candidate",
+                "Commission": "historical",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": [
+            {
+              "field": "Minimum deposit",
+              "account": "Standard",
+              "source": "https://www.icmarkets.eu/en/help-resources/faqs"
+            },
+            {
+              "field": "Minimum deposit",
+              "account": "Raw Spread (MetaTrader)",
+              "source": "https://www.icmarkets.eu/en/help-resources/faqs"
+            },
+            {
+              "field": "Minimum deposit",
+              "account": "Raw Spread (cTrader)",
+              "source": "https://www.icmarkets.eu/en/help-resources/faqs"
+            },
+            {
+              "field": "Deposit methods",
+              "account": null,
+              "source": "https://www.icmarkets.eu/en/help-resources/faqs"
+            }
+          ]
+        },
+        {
+          "entity": "International Capital Markets Pty Ltd",
+          "jurisdiction": "Australia",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "conflicting",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Raw Spread (MetaTrader)",
+              "fields": {
+                "Minimum deposit": "conflicting",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Raw Spread (cTrader/TradingView)",
+              "fields": {
+                "Minimum deposit": "conflicting",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": [
+            {
+              "field": "Starting deposit",
+              "account": "Standard",
+              "source": "https://icmarkets.com.au/en/trading-accounts/overview"
+            },
+            {
+              "field": "Starting deposit",
+              "account": "Raw Spread (MetaTrader)",
+              "source": "https://icmarkets.com.au/en/trading-accounts/overview"
+            },
+            {
+              "field": "Starting deposit",
+              "account": "Raw Spread (cTrader/TradingView)",
+              "source": "https://icmarkets.com.au/en/trading-accounts/overview"
+            }
+          ]
+        },
+        {
+          "entity": "Raw Trading Ltd",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Raw Spread (MetaTrader)",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "naga",
+      "name": "NAGA",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "NAGA Markets Europe Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "spreadex",
+      "name": "Spreadex",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms"
+      ],
+      "unscopedFields": [
+        "Published product categories"
+      ],
+      "scopes": [
+        {
+          "entity": "Spreadex Ltd",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "tastyfx",
+      "name": "tastyfx",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published account menu"
+      ],
+      "scopes": [
+        {
+          "entity": "tastyfx, LLC",
+          "jurisdiction": "United States",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "historical"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "trading-212",
+      "name": "Trading 212",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Trading 212 Markets Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Trading 212 UK Ltd.",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Trading 212 AU PTY LTD",
+          "jurisdiction": "Australia",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Trading 212 EU GmbH",
+          "jurisdiction": "Germany",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "admirals",
+      "name": "Admirals",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu",
+        "Published spot energy and cash index commission method"
+      ],
+      "scopes": [
+        {
+          "entity": "Admirals SC Ltd",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Trade.MT5",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "historical",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Zero.MT4",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "capex",
+      "name": "CAPEX.com",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Key Way Investments Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "KW Investments Ltd",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "dukascopy",
+      "name": "Dukascopy Bank",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Dukascopy Bank SA",
+          "jurisdiction": "Switzerland",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "historical",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "historical",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Forex/CFD",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "etoro",
+      "name": "eToro",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Product menu",
+        "Initial deposit varies by region",
+        "CFD trading charges"
+      ],
+      "scopes": [
+        {
+          "entity": "eToro (UK) Ltd",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "eToro (Europe) Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "fxpro",
+      "name": "FxPro",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu",
+        "Standard account deposit",
+        "Raw+ and cTrader FX/metals pricing",
+        "Standard pricing"
+      ],
+      "scopes": [
+        {
+          "entity": "FxPro UK Limited",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Spread Betting",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "jfd",
+      "name": "JFD Brokers",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu"
+      ],
+      "scopes": [
+        {
+          "entity": "JFD Group Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "oneroyal",
+      "name": "OneRoyal",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform menu"
+      ],
+      "scopes": [
+        {
+          "entity": "Royal Financial Trading (CY) Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "plus500",
+      "name": "Plus500",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Singapore product disclosure"
+      ],
+      "scopes": [
+        {
+          "entity": "Plus500SG Pte Ltd",
+          "jurisdiction": "Singapore",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "source candidate"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "swissquote",
+      "name": "Swissquote",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Swiss platform menu"
+      ],
+      "scopes": [
+        {
+          "entity": "Swissquote Bank Ltd",
+          "jurisdiction": "Switzerland",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "source candidate",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Premium",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Prime",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Professional",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "tickmill",
+      "name": "Tickmill",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu"
+      ],
+      "scopes": [
+        {
+          "entity": "Tickmill UK Ltd",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Classic",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Raw",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Classic and Raw FX/CFD accounts",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "separate futures and IBKR multi-asset arrangements",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "activtrades",
+      "name": "ActivTrades",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu",
+        "Opening deposit",
+        "FX spread disclosure",
+        "Trading Central access",
+        "Published individual account currencies",
+        "Published support hours",
+        "Published opening-deposit jurisdiction exception",
+        "Published withdrawal processing"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "acy",
+      "name": "ACY Securities",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published account comparison",
+        "Published Basic and ProZero opening amounts"
+      ],
+      "scopes": [
+        {
+          "entity": "ACY Securities Pty Ltd",
+          "jurisdiction": "Australia",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "ACY Capital LLC",
+          "jurisdiction": "St Vincent and the Grenadines",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "amana",
+      "name": "amana",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform options",
+        "Wire transfer minimum",
+        "Funding fees",
+        "E-wallet withdrawal fees",
+        "Legal document availability",
+        "Default app entity disclosure",
+        "Published local deposit availability"
+      ],
+      "scopes": [
+        {
+          "entity": "Amana Financial Services (Dubai) Limited",
+          "jurisdiction": "Dubai (DIFC), UAE",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "anzo-capital",
+      "name": "Anzo Capital",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published MYR payment minimum"
+      ],
+      "scopes": [
+        {
+          "entity": "Anzo Capital (SVG) LLC",
+          "jurisdiction": "St Vincent and the Grenadines",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "STP",
+              "fields": {
+                "Minimum deposit": "historical",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "ECN",
+              "fields": {
+                "Minimum deposit": "historical",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "atfx",
+      "name": "ATFX",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Indexed account roster"
+      ],
+      "scopes": [
+        {
+          "entity": "ATFX Global Markets (CY) Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "AT Global Markets (UK) Limited",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "historical",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "AT Global Markets (UK) Ltd",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "avatrade",
+      "name": "AvaTrade",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform options",
+        "Minimum initial funding",
+        "Payment regional restrictions"
+      ],
+      "scopes": [
+        {
+          "entity": "AVA Trade EU Ltd",
+          "jurisdiction": "Ireland",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Ava Trade EU Ltd",
+          "jurisdiction": "Ireland",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Ava Trade EU Ltd",
+          "jurisdiction": "Ireland / Europe",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Ava Trade EU Ltd",
+          "jurisdiction": "Ireland / EU",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Trading account",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "axi",
+      "name": "Axi",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform options"
+      ],
+      "scopes": [
+        {
+          "entity": "Axi Financial Services (UK) Limited",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Pro",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Retail",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "historical",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Dubai (DIFC), UAE",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "historical",
+                "Spreads": "historical",
+                "Commission": "historical",
+                "Leverage": "historical",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Pro",
+              "fields": {
+                "Minimum deposit": "historical",
+                "Spreads": "historical",
+                "Commission": "historical",
+                "Leverage": "historical",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Elite",
+              "fields": {
+                "Minimum deposit": "historical",
+                "Spreads": "historical",
+                "Commission": "historical",
+                "Leverage": "historical",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": [
+            {
+              "field": "Published comparison roster",
+              "account": null,
+              "source": "https://www.axi.com/au/getting-started"
+            }
+          ]
+        },
+        {
+          "entity": "AxiCorp Financial Services Pty Ltd",
+          "jurisdiction": "Australia; New Zealand",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "axiory",
+      "name": "Axiory",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform options",
+        "Account comparison",
+        "Published opening minimum",
+        "Published FX pricing",
+        "Published maximum leverage",
+        "Account platforms",
+        "Account platform announcement",
+        "Published bank-wire funding minimum"
+      ],
+      "scopes": [
+        {
+          "entity": "Axiory Global Limited",
+          "jurisdiction": "Belize",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Tradit Limited",
+          "jurisdiction": "Mauritius",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "blackbull",
+      "name": "BlackBull Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Account comparison",
+        "Advertised starting spreads",
+        "Separate investment funding",
+        "Published derivatives opening minimum",
+        "Published Prime commission",
+        "Published funding-method minimum caveat"
+      ],
+      "scopes": [
+        {
+          "entity": "Black Bull Group Limited",
+          "jurisdiction": "New Zealand",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "blueberry",
+      "name": "Blueberry",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform options",
+        "Account pricing",
+        "Initial funding",
+        "Direct CFD commission",
+        "Listed platforms",
+        "Published group residence exclusion"
+      ],
+      "scopes": [
+        {
+          "entity": "Blueberry Markets (Mauritius) Ltd",
+          "jurisdiction": "Mauritius",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Blueberry Markets (V) Ltd",
+          "jurisdiction": "Vanuatu",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "capital-com",
+      "name": "Capital.com",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Capital Com Group Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Capital Com SV Investments Limited",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": [
+            {
+              "field": "Payment-method scope conflict",
+              "account": null,
+              "source": "https://capital.com/en-eu/about-us/payments-and-withdrawals"
+            }
+          ]
+        },
+        {
+          "entity": "Capital Com (UK) Limited",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Trading account",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "cfi",
+      "name": "CFI",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "CFI Financial Markets LLC",
+          "jurisdiction": "UAE",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "CFI Financial Markets LLC",
+          "jurisdiction": "United Arab Emirates",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Zero Commission",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Dynamic Trader",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Credit Financier Invest (CFI) Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Zero Commission",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "historical",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Dynamic Trader",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "cmc-markets",
+      "name": "CMC Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Company history and platform disclosure"
+      ],
+      "scopes": [
+        {
+          "entity": "CMC Markets UK plc",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "CFD",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Spread betting",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "FX Active",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "CFD / FX Active / spread betting",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "CMC Pro",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Institutional",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "CMC Markets Middle East Limited",
+          "jurisdiction": "Dubai (DIFC), UAE",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "d-prime",
+      "name": "D Prime",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Mobile application",
+        "Account opening deposits",
+        "Cent account minimum (conflicting source)",
+        "Published commission schedule",
+        "Published copy-trading platforms"
+      ],
+      "scopes": [
+        {
+          "entity": "D Prime Vanuatu Limited",
+          "jurisdiction": "Vanuatu",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "D Prime Vanuatu Limited",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "easymarkets",
+      "name": "easyMarkets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform options",
+        "MT5 advertised opening deposit",
+        "MT5 access"
+      ],
+      "scopes": [
+        {
+          "entity": "EF Worldwide Ltd",
+          "jurisdiction": "British Virgin Islands",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Easy Forex Trading Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "errante",
+      "name": "Errante",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Errante Securities (Seychelles) Ltd",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "conflicting",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Premium",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "VIP",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Tailor Made",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": [
+            {
+              "field": "Maximum leverage",
+              "account": "Standard",
+              "source": "https://errante-global.com/account-types/"
+            }
+          ]
+        },
+        {
+          "entity": "Notely Trading Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "fbs",
+      "name": "FBS",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published product categories",
+        "Published spread and leverage",
+        "Historical initial deposit"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "finansero",
+      "name": "Finansero",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published product categories",
+        "Minimum funding"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "finpros",
+      "name": "FinPros",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "FinPros Financial Ltd",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Pro",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Finquotes Financial (Cyprus) Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "fortrade",
+      "name": "Fortrade",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published funding minimum",
+        "Trading application"
+      ],
+      "scopes": [
+        {
+          "entity": "Fortrade (Mauritius) Ltd",
+          "jurisdiction": "Mauritius",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "historical",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "historical",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "fusion-markets",
+      "name": "Fusion Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published account menu",
+        "Classic published pricing",
+        "Zero account size",
+        "cTrader commission basis"
+      ],
+      "scopes": [
+        {
+          "entity": "FMGP Trading Group Pty Ltd",
+          "jurisdiction": "Australia",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Fusion Markets International Ltd",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Gleneagle Securities Pty Limited",
+          "jurisdiction": "Vanuatu",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "fxgrow",
+      "name": "FXGrow",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu",
+        "Minimum trade size",
+        "Bank transfer conditions",
+        "Third-party funding"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "fxgt",
+      "name": "FXGT",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Account availability",
+        "Published account choices",
+        "Cent advertised entry",
+        "Account activation"
+      ],
+      "scopes": [
+        {
+          "entity": "GT Global Ltd",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "GT IO Markets (Pty) Ltd",
+          "jurisdiction": "South Africa",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "GT Global Markets Ltd",
+          "jurisdiction": "Vanuatu",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "GT Investment Services Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "GT Markets Capital Ltd",
+          "jurisdiction": "Mauritius",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "fxopen",
+      "name": "FXOpen",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Regional trading menu"
+      ],
+      "scopes": [
+        {
+          "entity": "FXOpen EU Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "ECN",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "FXOpen Ltd",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "ECN",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "fxtm",
+      "name": "FXTM",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published market menu",
+        "Initial deposit table",
+        "Subsequent deposits"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "fxtrading-com",
+      "name": "FXTRADING.com",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Account names",
+        "Published live account menu",
+        "Account activation methodology"
+      ],
+      "scopes": [
+        {
+          "entity": "Gleneagle Securities (Aust) Pty Limited",
+          "jurisdiction": "Australia",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Gleneagle Securities Pty Limited",
+          "jurisdiction": "Vanuatu",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "go-markets",
+      "name": "GO Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published product"
+      ],
+      "scopes": [
+        {
+          "entity": "GO Markets Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "historical",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "GO Plus+",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "hantec-markets",
+      "name": "Hantec Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published product",
+        "Global account platforms",
+        "Published funding options",
+        "Account change policy"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "hfm",
+      "name": "HFM",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "International platform menu",
+        "Account deposit comparison",
+        "Published starting spreads",
+        "International site audience"
+      ],
+      "scopes": [
+        {
+          "entity": "HFM Investments Limited",
+          "jurisdiction": "Kenya",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "hycm",
+      "name": "HYCM",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu",
+        "Account choices"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "ig",
+      "name": "IG",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "International CFD menu",
+        "Forex margin",
+        "CFD funding"
+      ],
+      "scopes": [
+        {
+          "entity": "IG Limited",
+          "jurisdiction": "Dubai (DIFC), UAE",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "IG Markets Ltd",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "CFD",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "IG Index Ltd",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "IG Trading and Investments Ltd",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "ingot-brokers",
+      "name": "INGOT Brokers",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu"
+      ],
+      "scopes": [
+        {
+          "entity": "Ingot Brokers Europe Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "INGOT Brokers Europe Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Ingot Ke Limited",
+          "jurisdiction": "Kenya",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "instaforex",
+      "name": "InstaForex",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published product"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "interactive-brokers",
+      "name": "Interactive Brokers",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Spot currency commission"
+      ],
+      "scopes": [
+        {
+          "entity": "Interactive Brokers LLC",
+          "jurisdiction": "United States",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Cash",
+              "fields": {
+                "Minimum deposit": "historical",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Interactive Brokers Singapore Pte. Ltd.",
+          "jurisdiction": "Singapore",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "ironfx",
+      "name": "IronFX",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Notesco I Limited",
+          "jurisdiction": "Marshall Islands",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "lmax-global",
+      "name": "LMAX Global",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Initial deposit disclosure",
+        "Intended clients"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "markets-com",
+      "name": "Markets.com",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform options"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "moneta-markets",
+      "name": "Moneta Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "UK restriction disclosed by website",
+        "Published account comparison",
+        "Published platforms"
+      ],
+      "scopes": [
+        {
+          "entity": "Moneta Markets Trading Limited",
+          "jurisdiction": "Mauritius",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "multibank-group",
+      "name": "MultiBank Group",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Historical platform menu"
+      ],
+      "scopes": [
+        {
+          "entity": "MEX Australia PTY Ltd",
+          "jurisdiction": "Dubai (DIFC), UAE",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "oanda",
+      "name": "OANDA",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Singapore platform menu"
+      ],
+      "scopes": [
+        {
+          "entity": "OANDA Corporation",
+          "jurisdiction": "United States",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Personal",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Joint",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Business",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Retirement (IRA)",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Eligible Contract Participant (ECP)",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "OANDA Asia Pacific Pte. Ltd.",
+          "jurisdiction": "Singapore",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Premium",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "octa",
+      "name": "Octa",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform options"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "oexn",
+      "name": "OEXN",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "OEXN Limited",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "oqtima",
+      "name": "Oqtima",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Historical market disclosure"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "orbex",
+      "name": "Orbex",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Starter account disclosure",
+        "Published client closure notice"
+      ],
+      "scopes": [
+        {
+          "entity": "ORBEX Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "pepperstone",
+      "name": "Pepperstone",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Pepperstone EU Limited",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "historical",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Pepperstone Group Limited",
+          "jurisdiction": "Australia",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "source candidate",
+            "Deposit methods": "source candidate",
+            "Withdrawal methods": "source candidate",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "conflicting",
+                "Commission": "missing",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            },
+            {
+              "account": "Razor",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "source candidate",
+                "Commission": "source candidate",
+                "Leverage": "source candidate",
+                "Trading platforms": "source candidate"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": [
+            {
+              "field": "Indicative starting spread",
+              "account": "Standard",
+              "source": "https://pepperstone.com/en-au/trading/trading-accounts"
+            },
+            {
+              "field": "FX spread model",
+              "account": "Standard",
+              "source": "https://pepperstone.com/en-au/trading/costs-and-fees"
+            }
+          ]
+        },
+        {
+          "entity": "Pepperstone Limited",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "source candidate",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [
+            {
+              "account": "Standard",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Razor",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "source candidate",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Spread betting",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "source candidate",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            },
+            {
+              "account": "Trading account",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": false,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "phillip-nova",
+      "name": "Phillip Nova",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Phillip Nova Pte Ltd",
+          "jurisdiction": "Singapore",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "historical",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Phillip Nova Pte. Ltd.",
+          "jurisdiction": "Singapore",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Forex and CFD (MT5)",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "pu-prime",
+      "name": "PU Prime",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu"
+      ],
+      "scopes": [
+        {
+          "entity": "PU Prime Trading Pty Ltd",
+          "jurisdiction": "Australia",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "PU Prime Ltd",
+          "jurisdiction": "Mauritius",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "PU Prime (Pty) Ltd",
+          "jurisdiction": "South Africa",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "PU Prime Financial Services LLC",
+          "jurisdiction": "United Arab Emirates",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "PU Prime Limited",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "historical",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "purple-trading",
+      "name": "Purple Trading",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform menu"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "saxo",
+      "name": "Saxo",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published platform options"
+      ],
+      "scopes": [
+        {
+          "entity": "Saxo Capital Markets Pte Ltd",
+          "jurisdiction": "Singapore",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "source candidate",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "source candidate"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Saxo Capital Markets Pte. Ltd.",
+          "jurisdiction": "Singapore",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "Classic individual",
+              "fields": {
+                "Minimum deposit": "source candidate",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "scope-markets",
+      "name": "Scope Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Legacy EU site redirect"
+      ],
+      "scopes": [
+        {
+          "entity": "SCFM Limited",
+          "jurisdiction": "Kenya",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "skilling",
+      "name": "Skilling",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Deposit FAQ",
+        "Account and platform"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "squaredfinancial",
+      "name": "SquaredFinancial",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Squared Financial (CY) Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": [
+            {
+              "field": "Regulatory status warning",
+              "account": null,
+              "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tmgm",
+      "name": "TMGM",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Cent account disclosure",
+        "Platform"
+      ],
+      "scopes": [
+        {
+          "entity": "Trademax Global Limited",
+          "jurisdiction": "Vanuatu",
+          "shared": {
+            "Legal entity": "historical",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Trademax Global Markets (SE) Limited",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "trade-nation",
+      "name": "Trade Nation",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published product"
+      ],
+      "scopes": [
+        {
+          "entity": "Trade Nation Financial UK Ltd",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "trive",
+      "name": "Trive",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published product"
+      ],
+      "scopes": [
+        {
+          "entity": "Pipbull Limited",
+          "jurisdiction": "Seychelles",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Trive Financial Services Europe Limited",
+          "jurisdiction": "Malta",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "vantage",
+      "name": "Vantage Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "International website disclaimer"
+      ],
+      "scopes": [
+        {
+          "entity": "Vantage Global Limited",
+          "jurisdiction": "Vanuatu",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "source candidate",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        },
+        {
+          "entity": "Vantage Global Prime LLP",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "vt-markets",
+      "name": "VT Markets",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Asia regional website",
+        "Published account opening terms"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "windsor-brokers",
+      "name": "Windsor Brokers",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Published market menu"
+      ],
+      "scopes": []
+    },
+    {
+      "slug": "xtb",
+      "name": "XTB",
+      "existingApprovalDate": null,
+      "depositPopulated": true,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [
+        "Platform transition"
+      ],
+      "scopes": [
+        {
+          "entity": "XTB Limited",
+          "jurisdiction": "United Kingdom",
+          "shared": {
+            "Legal entity": "source candidate",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [
+            {
+              "account": "CFD",
+              "fields": {
+                "Minimum deposit": "missing",
+                "Spreads": "missing",
+                "Commission": "missing",
+                "Leverage": "missing",
+                "Trading platforms": "missing"
+              }
+            }
+          ],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    },
+    {
+      "slug": "xtrend",
+      "name": "XTrend",
+      "existingApprovalDate": null,
+      "depositPopulated": false,
+      "logoPopulated": false,
+      "missingOrUnresolved": [
+        "Account types",
+        "Commission",
+        "Deposit methods",
+        "Instruments",
+        "Legal entity",
+        "Leverage",
+        "Logo",
+        "Minimum deposit",
+        "Profile verification date",
+        "Regional restrictions",
+        "Spreads",
+        "Support",
+        "Trading platforms",
+        "Withdrawal methods"
+      ],
+      "unscopedFields": [],
+      "scopes": [
+        {
+          "entity": "Rynat Trading Ltd",
+          "jurisdiction": "Cyprus",
+          "shared": {
+            "Legal entity": "missing",
+            "Account types": "missing complete menu",
+            "Instruments": "missing",
+            "Deposit methods": "missing",
+            "Withdrawal methods": "missing",
+            "Regional restrictions": "missing",
+            "Support": "missing"
+          },
+          "accounts": [],
+          "accountRosterNeedsReview": true,
+          "conflictingFacts": []
+        }
+      ]
+    }
+  ]
+}

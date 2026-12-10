@@ -1,0 +1,61 @@
+{
+  "checkedOn": "2026-12-10",
+  "scope": "Independent follow-up on official media assets and publication rights; supplements broker-logo-visual-review-2026-12-10.json",
+  "publicationChanges": 0,
+  "findings": [
+    {
+      "slug": "oanda",
+      "media": "https://www.oanda.com/group/media-resource-centre/",
+      "asset": "https://storage.googleapis.com/web-content.oanda.com/images/Logo_on_Dark.format-webp.width-228.webp",
+      "terms": [
+        "https://www.oanda.com/assets/documents/1359/Terms_of_Use_OAP_new_logo_Feb_2023.pdf",
+        "https://www.oanda.com/assets/documents/436/Terms_of_Use_OAU.pdf"
+      ],
+      "status": "hold_pending_written_permission",
+      "notes": "Official media logo listed. Asia Pacific and Australian website terms restrict trademark reuse; scope of any media-specific grant must be confirmed. PDF indexed text accessible; screenshot failed. Direct image retrieval failed; no asset approved."
+    },
+    {
+      "slug": "exness",
+      "media": "https://www.exness.com/exness-in-the-media/",
+      "brandAssets": "https://brandfolder.com/exness",
+      "affiliateAssets": "https://www.exness.com/blog/community/easy-guide-extra-income-exness-affiliate/",
+      "status": "hold_pending_original_asset_and_directory_scope",
+      "notes": "Publisher provides press assets for public mentions and affiliate assets for approved affiliates. Neither directory permission nor affiliation assumed. Media-kit download failed."
+    },
+    {
+      "slug": "etoro",
+      "media": "https://www.etoro.com/about/media-center/",
+      "brandUpdate": "https://www.etoro.com/news-and-analysis/press-releases/etoro-launches-new-app-ai-first-smart-and-social/",
+      "status": "hold_pending_current_original",
+      "notes": "2026 brand refresh includes new logo; do not reuse obsolete branding."
+    },
+    {
+      "slug": "interactive-brokers",
+      "media": "https://www.interactivebrokers.com/en/general/about/press-and-media.php",
+      "status": "press_contact_route",
+      "notes": "Official media contact route; no asset approval."
+    },
+    {
+      "slug": "capital-com",
+      "media": "https://capital.com/en-ae/media-centre",
+      "status": "press_contact_route",
+      "notes": "Official press contact route; no asset approval."
+    },
+    {
+      "slug": "cmc-markets",
+      "terms": [
+        "https://www.cmcmarkets.com/en-sg/important-information"
+      ],
+      "status": "existing_permission_hold_preserved"
+    }
+  ],
+  "independentArtifactCheck": {
+    "archives": 10,
+    "candidates": 78,
+    "sha256Matches": 78,
+    "recognizableBrands": 32,
+    "preferredCleanCandidatesFromExistingReview": 22,
+    "notes": "Recognizable marks include 10 unsuitable/dim or stylized variants held by earlier review. No change to existing stricter shortlist. No new publication approval."
+  },
+  "requestTemplate": "Please confirm whether FX Broker Updates may display your current official logo in an independent broker directory, comparison tables and broker profiles, for factual identification only, without implying sponsorship or endorsement. Please supply original SVG/PNG, permitted usage scope, brand guidelines and any required attribution. No logo will be published before the required approval."
+}

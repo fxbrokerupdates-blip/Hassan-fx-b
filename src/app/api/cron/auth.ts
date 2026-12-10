@@ -8,5 +8,6 @@ export function cronAuthorized(req: Request): boolean {
   if (!secret || secret.length < 16) return false;
   const got = req.headers.get("authorization") ?? "";
   const want = `Bearer ${secret}`;
-  return got.length === want.length && timingSafeEqual(Buffer.from(got), Buffer.from(want));
+  const actual=Buffer.from(got),expected=Buffer.from(want);
+  return actual.length===expected.length&&timingSafeEqual(actual,expected);
 }

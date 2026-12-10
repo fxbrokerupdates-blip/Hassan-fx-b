@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { SiteConfig } from "@/lib/data/site";
 import type { Article } from "@/types/db";
 import { absoluteUrl } from "@/lib/utils";
+import {env} from "@/lib/env";
+import {publicSeoUrl} from "@/lib/seo-rules";
 
 /** Safe JSON-LD script (escapes "<" to prevent script injection). */
 export function JsonLd({ data }: { data: unknown }) {
@@ -15,18 +17,19 @@ export function organizationJsonLd(config: SiteConfig) {
     "@type": "Organization",
     name: g.name,
     url: absoluteUrl("/"),
-    logo: absoluteUrl(g.logo_url || "/images/logo.png"),
+    logo: publicSeoUrl(g.logo_url,env.siteUrl)??absoluteUrl("/images/logo.png"),
     sameAs: config.social.map((s) => s.url).filter((u) => /^https:\/\/[^/]+\/.+/.test(u)),
   };
 }
 
 export function newsArticleJsonLd(a: Article, siteName: string) {
+  const image=publicSeoUrl(a.featured_image_url,env.siteUrl);
   return {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: a.title.slice(0, 110),
     description: a.summary ?? undefined,
-    image: a.featured_image_url ? [absoluteUrl(a.featured_image_url)] : undefined,
+    image: image?[image]:undefined,
     datePublished: a.published_at,
     dateModified: a.updated_at,
     author: [{ "@type": "Organization", name: a.author_name || siteName }],
@@ -47,12 +50,13 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
 export function pageMetadata({ title, description, path, image, noindex }: {
   title: string; description?: string; path: string; image?: string | null; noindex?: boolean;
 }): Metadata {
+  const safeImage=publicSeoUrl(image,env.siteUrl);
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, images: image ? [{ url: image }] : undefined },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: path, images: safeImage ? [{ url: safeImage }] : undefined },
+    twitter: { card: "summary_large_image", title, description, images:safeImage?[safeImage]:undefined },
     robots: noindex ? { index: false, follow: false } : undefined,
   };
 }

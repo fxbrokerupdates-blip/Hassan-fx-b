@@ -1,0 +1,103 @@
+name: Emergency integrated candidate final acceptance
+on:
+  push:
+    branches: [emergency-pr5-merged-candidate-20261210, release-reconciliation-20261210]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-and-calendar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node scripts/check-static.mjs
+      - run: node --test backend/calendar-api/*.test.mjs backend/calendar-api/history/*.test.mjs
+      - run: node --test scripts/check-release-isolation.test.mjs scripts/check-release-readiness.test.mjs
+  unit-typecheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+  desktop-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.52.0 && python -m playwright install --with-deps chromium
+      - name: Strict candidate browser acceptance on loopback
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m http.server 8766 --bind 127.0.0.1 > "$RUNNER_TEMP/fx-http.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8766/pages/ >/dev/null && break; sleep 1; done
+          QA_BASE=http://127.0.0.1:8766 QA_OUTPUT="$RUNNER_TEMP/ui-evidence" python tests/e2e/static-premium-acceptance.py
+  isolated-recovery-security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      FX_ISOLATED_STACK: '1'
+      FX_REHEARSE_LEGACY: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Representative legacy upgrade and security boundary checks (not production recovery)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+          bash tests/e2e/local-stack/start.sh
+          source .stack/app.env
+          bash tests/e2e/local-stack/rehearse-legacy-upgrade.sh
+  live-public-calendar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - run: python -m pip install playwright==1.58.0 && python -m playwright install chromium
+      - name: Existing production public calendar read-only
+        run: |
+          python - <<'PY'
+          import urllib.request,json
+          from playwright.sync_api import sync_playwright
+          url='https://fx-broker-calendar-api.vercel.app/api/calendar/public'
+          origin='https://www.forexbrokerupdates.com'
+          with urllib.request.urlopen(urllib.request.Request(url,headers={'Origin':origin}),timeout=45) as r:
+              assert r.status==200 and r.headers.get('Access-Control-Allow-Origin')==origin
+              d=json.load(r)
+          assert d['schema']==1 and d['mode']=='official-schedule' and d['events']
+          print('Live API rows',len(d['events']),'actuals',sum(bool(e.get('actual')) for e in d['events']))
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1440,'height':900})
+              page.goto(origin+'/pages/#/economic-calendar',wait_until='domcontentloaded')
+              page.locator('#fx-calendar .fx-ec-date-tabs').wait_for(timeout=45000)
+              page.locator('#fx-calendar .fx-ec-more summary').click()
+              page.locator('#fx-calendar select[aria-label="Calendar date range"]').select_option('all')
+              page.locator('#fx-calendar .fx-ec-more summary').click()
+              page.locator('[data-ec-impact="all"]').click()
+              page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release td:nth-child(6)')].some(x => x.innerText.trim() !== '—')",timeout=45000)
+              vals=page.locator('#fx-calendar .fx-ec-release td:nth-child(6)').all_inner_texts()
+              print('Live browser rows',page.locator('#fx-calendar .fx-ec-release').count(),'forecasts',sum(v.strip() not in ('','—') for v in vals))
+              assert page.locator('#fx-calendar .fx-ec-forecast-credit a').get_attribute('href')=='https://showmytrades.com/tools/economic-calendar'
+              browser.close()
+          PY

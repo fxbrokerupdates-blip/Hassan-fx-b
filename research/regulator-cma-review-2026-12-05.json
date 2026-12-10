@@ -1,0 +1,45 @@
+{
+  "run": 47474222342,
+  "reviewed": {
+    "slug": "avatrade",
+    "entity": "Ava Trade Kenya Limited",
+    "licence": "262",
+    "observations": [
+      {
+        "url": "https://licensees.cma.or.ke/",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T03:38:30.640728+00:00",
+        "responseDate": "Sat, 05 Dec 2026 03:38:30 GMT",
+        "age": null,
+        "sha256": "766907370c76ddf5efebf155676c98f95e6f031c6254ca7d813c9ebf5608bc60",
+        "fresh": true
+      },
+      {
+        "url": "https://licensees.cma.or.ke/licenses/5/",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T03:38:34.145494+00:00",
+        "responseDate": "Sat, 05 Dec 2026 03:38:34 GMT",
+        "age": null,
+        "sha256": "09060b07492f4bf1d07a895802797bd68934c336707e2aef571f8976141ff07f",
+        "fresh": true
+      },
+      {
+        "url": "https://licensees.cma.or.ke/licenses/5/?q=262",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T03:38:37.751981+00:00",
+        "responseDate": "Sat, 05 Dec 2026 03:38:37 GMT",
+        "age": null,
+        "sha256": "28bb600eaf648ab4b4873ac46d2a519c89cfe6ad782c09a3a2fed2cbe9f8e19b",
+        "fresh": true
+      }
+    ],
+    "categoryMatched": true,
+    "exactRowsMatched": [
+      true,
+      true
+    ],
+    "scope": "Non-dealing online foreign exchange broker category",
+    "domains": "Not displayed in the reviewed licence row",
+    "result": "current_observation_review_required"
+  }
+}

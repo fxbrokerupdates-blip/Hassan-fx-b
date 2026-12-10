@@ -58,6 +58,7 @@ export async function listNews(q: NewsQuery): Promise<NewsResult> {
   if (!db) return isDevelopmentMode ? sampleQuery(q) : { items: [], total: 0, page, pageSize, isSample: false };
 
   let query = db.from("news_articles").select(ARTICLE_LIST_FIELDS, { count: "exact" }).eq("status", "published");
+  if (!isDevelopmentMode) query=query.eq("is_sample",false);
   if (q.type && q.type !== "all") query = query.eq("news_type", q.type);
   if (q.market) query = query.eq("market", q.market);
   if (q.priority) query = query.eq("priority", q.priority);
@@ -92,14 +93,17 @@ export async function listNews(q: NewsQuery): Promise<NewsResult> {
 export const getArticle = cache(async (slug: string): Promise<Article | null> => {
   const db = createSupabasePublic();
   if (!db) return isDevelopmentMode ? (SAMPLE_ARTICLES.find((a) => a.slug === slug) ?? null) : null;
-  const { data } = await db.from("news_articles").select(ARTICLE_LIST_FIELDS).eq("slug", slug).eq("status", "published").maybeSingle();
+  let q=db.from("news_articles").select(ARTICLE_LIST_FIELDS).eq("slug",slug).eq("status","published");
+  if (!isDevelopmentMode) q=q.eq("is_sample",false);
+  const { data } = await q.maybeSingle();
   return (data as unknown as Article) ?? null;
 });
 
 export async function getRelated(article: Article, limit = 4): Promise<Article[]> {
   const db = createSupabasePublic();
-  if (!db) return SAMPLE_ARTICLES.filter((a) => a.id !== article.id && a.news_type === article.news_type).slice(0, limit);
+  if (!db) return isDevelopmentMode ? SAMPLE_ARTICLES.filter((a) => a.id !== article.id && a.news_type === article.news_type).slice(0, limit) : [];
   let q = db.from("news_articles").select(ARTICLE_LIST_FIELDS).eq("status", "published").neq("id", article.id);
+  if (!isDevelopmentMode) q=q.eq("is_sample",false);
   if (article.broker_id) q = q.eq("broker_id", article.broker_id);
   else if (article.market) q = q.eq("market", article.market);
   else if (article.category_id) q = q.eq("category_id", article.category_id);
@@ -107,8 +111,9 @@ export async function getRelated(article: Article, limit = 4): Promise<Article[]
   const { data } = await q.order("published_at", { ascending: false }).limit(limit);
   let rows = (data ?? []) as unknown as Article[];
   if (rows.length < limit) {
-    const { data: more } = await db.from("news_articles").select(ARTICLE_LIST_FIELDS).eq("status", "published")
-      .eq("news_type", article.news_type).neq("id", article.id).order("published_at", { ascending: false }).limit(limit);
+    let moreQuery=db.from("news_articles").select(ARTICLE_LIST_FIELDS).eq("status", "published").eq("news_type", article.news_type).neq("id", article.id);
+    if (!isDevelopmentMode) moreQuery=moreQuery.eq("is_sample",false);
+    const { data: more } = await moreQuery.order("published_at", { ascending: false }).limit(limit);
     const seen = new Set(rows.map((r) => r.id));
     rows = [...rows, ...((more ?? []) as unknown as Article[]).filter((r) => !seen.has(r.id))].slice(0, limit);
   }

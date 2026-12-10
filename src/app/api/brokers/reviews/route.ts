@@ -15,12 +15,14 @@ export async function POST(req:Request) {
  const {data,error:err}=await parseBody(req,Body,16000);
  if(!data) return error(err??"Invalid review");
  const db=await createSupabaseServer();
- const {data:broker}=await db.from("brokers").select("id").eq("id",data.broker_id).eq("status","active").eq("is_sample",false).maybeSingle();
+ const {data:broker,error:brokerError}=await db.from("brokers").select("id").eq("id",data.broker_id).eq("status","active").eq("is_sample",false).maybeSingle();
+ if(brokerError) return error("Could not check broker eligibility",500);
  if(!broker) return error("Broker not available",404);
  const {data:existing,error:lookup}=await db.from("broker_reviews").select("id").eq("broker_id",data.broker_id).eq("user_id",viewer.id).in("status",["pending","approved"]).limit(1);
  if(lookup) return error("Unable to check existing reviews",500);
  if(existing?.length) return error("You already have a submitted review for this broker",409);
  const {error:failure}=await db.from("broker_reviews").insert({...data,user_id:viewer.id,review_type:"user",status:"pending"});
+ if(failure?.code==="23505") return error("You already have a submitted review for this broker",409);
  if(failure) return error("Could not submit review",500);
  return json({ok:true,status:"pending"},201);
 }

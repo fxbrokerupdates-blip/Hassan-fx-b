@@ -4,7 +4,7 @@
  * hex colours → colour pickers, long strings → textareas, string arrays → comma lists,
  * arrays of objects → repeatable groups. Submits the edited JSON in a hidden "value" field.
  */
-import { useActionState, useState } from "react";
+import { useActionState, useId, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 
 type J = string | number | boolean | null | J[] | { [k: string]: J };
@@ -14,7 +14,8 @@ const human = (k: string) => k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUp
 const LONG = new Set(["message", "description", "subtitle", "risk_disclaimer", "about", "privacy", "terms", "disclaimer", "advertise", "default_description", "newsletter_text", "system_instructions"]);
 
 function Editor({ value, onChange, name, path }: { value: J; onChange: (v: J) => void; name: string; path: string }) {
-  const id = `j-${path.replace(/[^a-z0-9]/gi, "-")}`;
+  const instanceId = useId();
+  const id = `j-${instanceId}-${path.replace(/[^a-z0-9]/gi, "-")}`;
   if (typeof value === "boolean") {
     return <label className="flex items-center gap-2 text-sm"><input id={id} type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} className="size-4 accent-[var(--primary-gold)]" />{human(name)}</label>;
   }
@@ -43,12 +44,13 @@ function Editor({ value, onChange, name, path }: { value: J; onChange: (v: J) =>
       <div className="md:col-span-2 space-y-3">
         <p className="label">{human(name)}</p>
         {value.map((item, i) => (
-          <div key={i} className="relative rounded-lg border border-white/10 p-3">
+          <div key={i} role="group" aria-label={`${human(name)} item ${i + 1}`} className="relative rounded-lg border border-white/10 p-3">
             <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} className="absolute right-2 top-2 text-white/50 hover:text-red-300" aria-label="Remove item"><Trash2 className="size-4" /></button>
             <div className="grid gap-3 md:grid-cols-2">
               {Object.entries(item as Record<string, J>).map(([k, v]) => (
                 <Editor key={k} name={k} path={`${path}.${i}.${k}`} value={v} onChange={(nv) => onChange(value.map((x, j) => (j === i ? { ...(x as object), [k]: nv } : x)) as J)} />
               ))}
+              {path==="root.cards" && ["facebook","dott_plus","linkedin","banner","video"].includes(String((item as Record<string,J>).key)) && (["cta_label","image_url","visible"] as const).filter(k=>!(k in (item as Record<string,J>))).map(k=><Editor key={k} name={k} path={path+"."+i+"."+k} value={k==="visible"?true:""} onChange={nv=>onChange(value.map((x,j)=>j===i?{...(x as object),[k]:nv}:x) as J)}/>)}
             </div>
           </div>
         ))}
@@ -70,17 +72,26 @@ export function JsonForm({ initial, action, field = "value", visibility, submit 
 }) {
   const [value, setValue] = useState<J>(initial);
   const [state, formAction, pending] = useActionState<JState, FormData>(action, {});
+  const [sectionVisible, setSectionVisible] = useState(visibility ?? true);
   const [raw, setRaw] = useState(false);
+  const [rawText, setRawText] = useState("");
+  const [rawError, setRawError] = useState(false);
+  const rawErrorId = useId();
+  function editRaw(text: string) {
+    setRawText(text);
+    try { setValue(JSON.parse(text)); setRawError(false); }
+    catch { setRawError(true); }
+  }
   return (
     <form action={formAction} className="space-y-4">
       <input type="hidden" name={field} value={JSON.stringify(value)} />
-      {visibility !== undefined && <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_visible" defaultChecked={visibility} className="size-4 accent-[var(--primary-gold)]" />Section visible on the website</label>}
+      {visibility !== undefined && <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_visible" checked={sectionVisible} onChange={(e) => setSectionVisible(e.target.checked)} className="size-4 accent-[var(--primary-gold)]" />Section visible on the website</label>}
       {raw ? (
-        <textarea defaultValue={JSON.stringify(value, null, 2)} onBlur={(e) => { try { setValue(JSON.parse(e.target.value)); } catch { /* keep */ } }} className="input min-h-72 font-mono text-xs" aria-label="Raw JSON" />
+        <div><textarea value={rawText} onChange={(e) => editRaw(e.target.value)} className="input min-h-72 font-mono text-xs" aria-label="Raw JSON" aria-invalid={rawError} aria-describedby={rawError ? rawErrorId : undefined} />{rawError && <p role="alert" id={rawErrorId} className="mt-2 text-sm text-red-300">Invalid JSON. Correct the syntax before saving.</p>}</div>
       ) : <div className="grid gap-4 md:grid-cols-2"><Editor value={value} onChange={setValue} name="root" path="root" /></div>}
       <div className="flex flex-wrap items-center gap-3">
-        <button disabled={pending} className="btn-gold h-10 px-5">{pending ? "Saving…" : submit}</button>
-        <button type="button" onClick={() => setRaw((v) => !v)} className="text-xs text-muted underline">{raw ? "Form view" : "Advanced: raw JSON"}</button>
+        <button disabled={pending || (raw && rawError)} className="btn-gold h-10 px-5">{pending ? "Saving…" : submit}</button>
+        <button type="button" onClick={() => { if (!raw) { setRawText(JSON.stringify(value, null, 2)); setRawError(false); } else if (rawError) return; setRaw(!raw); }} disabled={raw && rawError} className="text-xs text-muted underline">{raw ? "Form view" : "Advanced: raw JSON"}</button>
         {state.error && <p role="alert" className="text-sm text-red-300">{state.error}</p>}
         {state.message && <p role="status" className="text-sm text-emerald-300">{state.message}</p>}
       </div>

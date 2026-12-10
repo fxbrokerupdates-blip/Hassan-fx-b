@@ -1,0 +1,70 @@
+{
+  "parent": "c7b7ee2e0b4be535f88740687cefb06106013787",
+  "scope": "Original international 30 only; no redesign or expanded shortlist",
+  "production": {
+    "total_brokers": 100,
+    "active": 30,
+    "archived": 70,
+    "broker_logos_mapped": 3,
+    "formal_approvals": 0,
+    "active_brokers_with_verified_regulation_record": 30,
+    "source_records": 929,
+    "source_records_added": 52,
+    "regulation_added": {
+      "broker": "FXTM",
+      "entity": "Exinity Capital East Africa Limited",
+      "jurisdiction": "Kenya",
+      "regulator": "CMA",
+      "licence": "135",
+      "source": "https://licensees.cma.or.ke/licenses/5/?q=E",
+      "caveat": "Fresh indexed regulator listing; opened regulator snapshot older; entity-specific, no global authorization."
+    }
+  },
+  "development": {
+    "new_facts": 28,
+    "scoped_disclosures": 365,
+    "covered_brokers": 30,
+    "import_rehearsal_readback": "30/30 PASS; rollback only; FXTM conflicting leverage excluded",
+    "import_commit": "75179ece29c06dbfaed6e1878a8b13aca3337a48",
+    "security_candidate_commit": "b4b4658866f81af5fbe916eaa998eec7da99b0ea",
+    "security_rehearsal": "PASS: zero public before approval; one approved fixture; 30 approved fixtures; archived records and child relations blocked. Member/staff isolation also passed with populated fixture offers and reviews. All rolled back."
+  },
+  "logo_clearance": {
+    "new_integrations": 0,
+    "mail_search": "No matching permission messages located in connected Gmail search to project address; not proof none exist",
+    "blackbull": {
+      "source": "https://partners.blackbull.com/en/support/resources/marketing-materials/logos/",
+      "conditions": "https://partners.blackbull.com/en/support/education/marketing-guidelines/",
+      "contact": "partners@blackbull.com",
+      "status": "Partner portal permission only; project eligibility or specific written consent not established."
+    },
+    "ibkr": {
+      "source": "https://www.interactivebrokers.com/en/IPO/ircontact.php",
+      "contact": "media@interactivebrokers.com",
+      "status": "Permission not established"
+    },
+    "swissquote": {
+      "source": "https://www.swissquote.com/en/group/media/contact",
+      "contact": "mediarelations@swissquote.ch",
+      "status": "Permission not established"
+    },
+    "cmc": {
+      "source": "https://www.cmcmarkets.com/en-au/public-relations",
+      "contact": "apacmedia@cmcmarkets.com",
+      "status": "Permission not established"
+    }
+  },
+  "release_gates": {
+    "full_private_backup": "BLOCKED: authorized full PostgreSQL export access and approved private destination not available via connected tools; earlier six-table rehearsal not full backup",
+    "production_migration": "Not applied; production profile_facts absent; production archived regulation visibility remains unresolved",
+    "formal_approvals": "Not set; missing logos and independent verification",
+    "deployment": "Not performed"
+  },
+  "resume": [
+    "Work in parallel on verified facts and actual official logo clearance, do not repeat passed browser or rollback tests unless changes require it.",
+    "Find authorized private full database backup/export and independent restoration environment; preserve gates.",
+    "Use tested scoped evidence import only after reviewed schema migration and backup/restore. Preserve conflicts and entity scope.",
+    "Apply reviewed security policy after gates and verify real production access with no fixtures.",
+    "Approve and release only all 30 exact profiles with accepted data and authorized original logos. No external outreach without approval."
+  ]
+}

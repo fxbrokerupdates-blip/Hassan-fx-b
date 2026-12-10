@@ -1,5 +1,6 @@
 import "server-only";
 import { serverEnv } from "@/lib/server-env";
+import {createSupabaseAdmin} from "@/lib/supabase/admin";
 import type { ProviderId } from "@/lib/ai/catalog";
 
 export interface ProviderRequest { system: string; user: string; model: string; temperature: number; maxTokens: number; timeoutMs: number }
@@ -58,8 +59,13 @@ async function anthropic(r: ProviderRequest): Promise<ProviderResult> {
 }
 
 /** Calls one provider. API keys never leave the server. */
-export async function callProvider(provider: ProviderId, req: ProviderRequest): Promise<ProviderResult> {
+export async function callProvider(provider: ProviderId, req: ProviderRequest, actor?:{userId:string;enforceUserLimit:boolean}): Promise<ProviderResult> {
   if (!isProviderConfigured(provider)) throw new ProviderError("This AI provider has not been configured", "not_configured");
+  const db=createSupabaseAdmin();
+  if(!db)throw new ProviderError("AI quota unavailable","provider_error");
+  const {data:allowed,error}=await db.rpc("reserve_ai_attempt",{p_user:actor?.userId??null,p_enforce_user_limit:actor?.enforceUserLimit??false});
+  if(error)throw new ProviderError("AI quota unavailable","provider_error");
+  if(allowed!==true)throw new ProviderError("AI attempt limit reached","rate_limited");
   let out: ProviderResult;
   switch (provider) {
     case "gemini": out = await gemini(req); break;

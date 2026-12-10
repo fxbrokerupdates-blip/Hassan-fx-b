@@ -1,12 +1,14 @@
 import "server-only";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { getAiSettings } from "@/lib/ai/service";
-import { callProvider, isProviderConfigured } from "@/lib/ai/providers";
+import { callProvider, isProviderConfigured,ProviderError } from "@/lib/ai/providers";
 import { buildSystemPrompt, buildUserPrompt } from "@/lib/ai/prompt-builder";
 import { truncate } from "@/lib/utils";
+import {runNewsDrafts} from "@/lib/jobs/news-drafts";
 
 interface AutomationSettings {
   enabled: boolean; publish_time_utc: string; prompts_count: number; scripts_count: number; languages: string[];
+  market_analysis_drafts?:boolean; broker_article_drafts?:boolean;
   categories: string[]; durations: number[]; auto_generate_drafts: boolean; require_approval: boolean; auto_publish: boolean;
 }
 const RATIOS = ["1:1", "4:5", "9:16", "16:9"] as const;
@@ -29,18 +31,20 @@ export function parseScriptSections(text: string) {
 export async function runDailyAutomation(force = false): Promise<Record<string, unknown>> {
   const db = createSupabaseAdmin();
   if (!db) throw new Error("Service role not configured");
-  const { data: s } = await db.from("website_settings").select("value").eq("key", "automation.daily").maybeSingle();
+  const {data:s,error:settingsError}=await db.from("website_settings").select("value").eq("key","automation.daily").maybeSingle();
+  if(settingsError)throw new Error("Automation settings unavailable");
   const cfg = (s?.value ?? {}) as AutomationSettings;
   if (!cfg.enabled && !force) return { skipped: "automation disabled" };
   const [hh, mm] = (cfg.publish_time_utc ?? "06:00").split(":").map(Number);
   const now = new Date();
   if (!force && (now.getUTCHours() * 60 + now.getUTCMinutes()) < hh * 60 + (mm || 0)) return { skipped: "before publish time" };
   const today = now.toISOString().slice(0, 10);
+  if (!cfg.auto_generate_drafts) return { skipped: "draft generation disabled" };
+  const editorial=await runNewsDrafts(db,{market:cfg.market_analysis_drafts===true,broker:cfg.broker_article_drafts===true},now);
   if (!force) {
     const { count } = await db.from("banner_prompts").select("id", { count: "exact", head: true }).contains("tags", ["auto"]).eq("publish_date", today);
-    if ((count ?? 0) > 0) return { skipped: "already generated today" };
+    if ((count ?? 0) > 0) return { skipped: "already generated today",...editorial };
   }
-  if (!cfg.auto_generate_drafts) return { skipped: "draft generation disabled" };
   const ai = await getAiSettings();
   if (!ai?.enabled || !isProviderConfigured(ai.active_provider)) throw new Error("AI provider not configured or disabled");
 
@@ -48,7 +52,7 @@ export async function runDailyAutomation(force = false): Promise<Record<string, 
     .eq("status", "published").gte("published_at", new Date(Date.now() - 36 * 3600_000).toISOString())
     .order("priority", { ascending: true }).order("view_count", { ascending: false }).limit(20);
   const items = news ?? [];
-  if (!items.length) return { skipped: "no recent published news" };
+  if (!items.length) return { skipped: "no recent published news",...editorial };
   const system = buildSystemPrompt(ai.system_instructions, []);
   const status = cfg.auto_publish && !cfg.require_approval ? "published" : "draft";
   const langs = cfg.languages?.length ? cfg.languages : ["en"];
@@ -62,6 +66,7 @@ export async function runDailyAutomation(force = false): Promise<Record<string, 
       await db.from("ai_usage_logs").insert({ feature: "automation", provider: ai.active_provider, model: ai.model, status: "success", input_tokens: r.inputTokens ?? null, output_tokens: r.outputTokens ?? null, latency_ms: Date.now() - started });
       return r.text.trim();
     } catch (e) {
+      if(e instanceof ProviderError&&e.code==="rate_limited")throw new Error("AI automation attempt limit reached");
       await db.from("ai_usage_logs").insert({ feature: "automation", provider: ai.active_provider, model: ai.model, status: "failed", error_code: String(e).slice(0, 200), latency_ms: Date.now() - started });
       return null;
     }
@@ -73,8 +78,9 @@ export async function runDailyAutomation(force = false): Promise<Record<string, 
     const text = await call("banner_prompt", a, { aspect_ratio: ratio, language: lang });
     if (!text) continue;
     const category = a.news_type === "broker" ? "broker_news" : a.market === "gold" ? "gold" : a.market === "forex" ? "forex" : a.market === "crypto" ? "crypto" : "trading_news";
-    await db.from("banner_prompts").insert({ title: truncate(`Banner: ${a.title}`, 200), prompt_text: text.slice(0, 8000), category, aspect_ratio: ratio, language: lang,
+    const {error:insertError}=await db.from("banner_prompts").insert({ title: truncate(`Banner: ${a.title}`, 200), prompt_text: text.slice(0, 8000), category, aspect_ratio: ratio, language: lang,
       related_article_id: a.id, publish_date: today, status, published_at: status === "published" ? now.toISOString() : null, tags: ["auto"] });
+    if(insertError)throw new Error("Could not store automated banner draft");
     prompts++;
   }
   const durations = cfg.durations?.length ? cfg.durations : [40];
@@ -85,10 +91,11 @@ export async function runDailyAutomation(force = false): Promise<Record<string, 
     const text = await call(d >= 90 ? "long_video_script" : "short_video_script", a, { duration_seconds: d, language: lang });
     if (!text) continue;
     const sec = parseScriptSections(text);
-    await db.from("video_scripts").insert({ title: truncate(a.title, 200), topic: a.news_type === "broker" ? "Broker news" : "Market update",
+    const {error:insertError}=await db.from("video_scripts").insert({ title: truncate(a.title, 200), topic: a.news_type === "broker" ? "Broker news" : "Market update",
       hook: sec.hook.slice(0, 2000), body: sec.body.slice(0, 8000), closing: sec.closing, cta: sec.cta, duration_seconds: [15, 30, 40, 60, 90, 120].includes(d) ? d : 40,
       language: lang, related_article_id: a.id, publish_date: today, status, published_at: status === "published" ? now.toISOString() : null });
+    if(insertError)throw new Error("Could not store automated script draft");
     scripts++;
   }
-  return { prompts, scripts, status };
+  return { prompts, scripts, status,...editorial };
 }

@@ -1906,3 +1906,20 @@ body.reference-workspace .ws-enterprise .ws-main .ws-market-empty{background:#ed
 @media(max-width:600px){.ec-enterprise .fx-ec-controlbar{gap:5px}.ec-enterprise .fx-ec-controlbar button,.ec-enterprise .fx-ec-controlbar select{min-height:36px;padding:6px 8px}.ec-enterprise .fx-ec-more-content{left:0;right:auto}}
 
 .ec-enterprise .fx-ec-forecast-credit{margin:6px 0 0;color:#52647b;font-size:11px}.ec-enterprise .fx-ec-forecast-credit a{color:#183d67;text-decoration:underline}
+
+/* Release regression: mobile calendar filters stay in the document flow; data table retains its own horizontal scrollbar. */
+@media(max-width:600px){
+ .ec-enterprise .fx-ec-more{min-width:0;max-width:100%}
+ .ec-enterprise .fx-ec-more[open]{flex:1 1 100%;min-width:0}
+ .ec-enterprise .fx-ec-more-content{position:static;width:100%;max-width:100%;box-sizing:border-box;margin-top:5px;box-shadow:none}
+ .ec-enterprise .fx-ec-more-content>*{min-width:0;max-width:100%}
+ .ec-enterprise .fx-ec-more-content input{box-sizing:border-box;min-width:0;max-width:100%}
+}
+
+/* Narrow broker directory: allow controls to wrap instead of extending the page. */
+@media(max-width:360px){
+ .bd-directory.bd-enterprise:not(.bp-reference) :is(.bd-layout,.bd-controls,.bd-pagination,.bd-inventory,.bd-stat,.bd-quick){min-width:0;max-width:100%;box-sizing:border-box}
+ .bd-directory.bd-enterprise:not(.bp-reference) :is(.bd-controls,.bd-pagination,.bd-quick){flex-wrap:wrap;gap:5px}
+ .bd-directory.bd-enterprise:not(.bp-reference) :is(.bd-controls,.bd-pagination,.bd-quick)>*{min-width:0;max-width:100%}
+ .bd-directory.bd-enterprise:not(.bp-reference) .bd-stat{overflow-wrap:anywhere}
+}

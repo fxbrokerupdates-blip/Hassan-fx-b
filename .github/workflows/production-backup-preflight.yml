@@ -1,0 +1,26 @@
+name: Private production backup preflight
+on:
+  push:
+    branches: [phase-1-desktop-completion]
+    paths:
+      - scripts/backup/export-production-private.sh
+      - .github/workflows/production-backup-preflight.yml
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and authorization guard
+        shell: bash
+        run: |
+          bash -n scripts/backup/export-production-private.sh
+          if env -i PATH="$PATH" bash scripts/backup/export-production-private.sh >guard.log 2>&1; then
+            echo "Unexpected authorization bypass"; exit 1
+          fi
+          grep -Fx 'Explicit production export approval required' guard.log
+          if env -i PATH="$PATH" FX_PRODUCTION_EXPORT_APPROVED=jxmskfnhivbzcbeflzcs bash scripts/backup/export-production-private.sh >guard.log 2>&1; then
+            echo "Unexpected workspace bypass"; exit 1
+          fi
+          grep -Fx 'Encrypted workspace, consistent snapshot window and approved offsite mount required' guard.log
