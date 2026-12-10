@@ -36,7 +36,7 @@ function identity(e){
  return n;
 }
 function explicitMonth(e){return normalizedName(e.name).match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/)?.[1]??null;}
-function sameEvent(a,b){const am=explicitMonth(a),bm=explicitMonth(b);if(am&&bm&&am!==bm)return false;return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&identity(a)===identity(b)&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
+function sameEvent(a,b){const am=explicitMonth(a),bm=explicitMonth(b);if(am&&bm&&am!==bm)return false;const ap=a.reference||a.period,bp=b.reference||b.period;if(ap&&bp&&ap!==bp)return false;return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&identity(a)===identity(b)&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
 function coverage(rows,now){
  const past=rows.filter(e=>e.utc&&!e.cancelled&&!e.scheduleUnconfirmed&&Date.parse(e.utc)<=now);
  const upcoming=rows.filter(e=>e.utc&&!e.cancelled&&Date.parse(e.utc)>now);
@@ -52,7 +52,7 @@ function forecastRows(data,now){
   seen.add(r.id);const utc=new Date(t).toISOString(),uncertain=r.status==='tentative'||!['official','sources_agree'].includes(r.confidence);
   const forecast=value(r.forecast),updated=typeof r.forecast_updated_at==='string'?Date.parse(r.forecast_updated_at):NaN;
   if(forecast&&Number.isFinite(updated)&&updated<=Math.min(now,t)+60000)forecast.updatedAt=new Date(updated).toISOString();
-  out.push({id:r.id,date:utc.slice(0,10),utc,currency:r.currency,name:r.title.trim(),impact:r.impact[0].toUpperCase()+r.impact.slice(1),provider:'ShowMyTrades',url:forecastSource,forecast,previous:value(r.previous),actual:t<=now&&!uncertain?value(r.actual):undefined,scheduleUnconfirmed:uncertain,secondary:true});
+  out.push({id:r.id,date:utc.slice(0,10),utc,currency:r.currency,name:r.title.trim(),impact:r.impact[0].toUpperCase()+r.impact.slice(1),provider:'ShowMyTrades',url:forecastSource,period:typeof r.period==='string'&&/^\d{4}-\d{2}$/.test(r.period)?r.period:undefined,confidence:r.confidence,providerStatus:r.status,forecast,previous:value(r.previous),actual:t<=now&&!uncertain?value(r.actual):undefined,scheduleUnconfirmed:uncertain,secondary:true});
  }
  if(!out.length&&data.events.length)throw Error('No valid forecast entries');
  return out;
@@ -83,7 +83,7 @@ function mergeOneForecast(official,secondary,now){
  for(const e of secondary.rows){
   if(Date.parse(e.utc)<now-recentReleaseWindowMs||seen.has(e.id))continue;seen.add(e.id);
   const matches=rows.filter(o=>sameEvent(o,e));
-  if(matches.length===1){const o=matches[0];if(!o.cancelled&&!e.scheduleUnconfirmed){if(o.forecast&&e.forecast&&o.forecast.source!==e.forecast.source&&o.forecast.value!==e.forecast.value)o.forecastConflict=true;o.forecast=o.forecast||e.forecast;o.previous=o.previous||e.previous;if(!o.actual&&e.actual)o.actual=e.actual;}continue}
+  if(matches.length===1){const o=matches[0];if(!o.cancelled&&(!e.scheduleUnconfirmed||(!o.secondary&&!o.scheduleUnconfirmed&&e.confidence==='single_source'&&e.providerStatus==='scheduled'))){if(o.forecast&&e.forecast&&o.forecast.source!==e.forecast.source&&o.forecast.value!==e.forecast.value)o.forecastConflict=true;o.forecast=o.forecast||e.forecast;if(!e.scheduleUnconfirmed){o.previous=o.previous||e.previous;if(!o.actual&&e.actual)o.actual=e.actual;}}continue}
   if(matches.length||rows.some(o=>o.secondary&&o.currency===e.currency&&o.utc===e.utc&&normalizedName(o.name)===normalizedName(e.name)))continue;
   rows.push(e);
  }
