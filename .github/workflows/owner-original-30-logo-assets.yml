@@ -1,0 +1,38 @@
+name: Launch 30 original logo candidates
+on:
+  push:
+    branches: [owner-original-30-visibility-guard]
+    paths:
+      - '.github/workflows/owner-original-30-logo-assets.yml'
+      - 'scripts/owner_original_30_logo_assets.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Syntax check
+        run: python3 -m py_compile scripts/owner_original_30_logo_assets.py
+      - name: Install isolated image and browser tools
+        run: |
+          python3 -m venv /tmp/original-assets
+          /tmp/original-assets/bin/pip install playwright==1.51.0 pillow==11.2.1
+          /tmp/original-assets/bin/python -m playwright install chromium
+      - name: Retrieve original-source candidates
+        run: /tmp/original-assets/bin/python -u scripts/owner_original_30_logo_assets.py --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-30-logo-candidates-${{ matrix.shard }}
+          path: logo-original-review/
+          if-no-files-found: error
+          retention-days: 7
