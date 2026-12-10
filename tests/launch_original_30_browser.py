@@ -54,6 +54,10 @@ async def directory(page):
     await expect(cards.first).to_have_attribute("data-broker-card","xtb")
     values=await page.locator("#bd-assets option").evaluate_all("els=>els.map(e=>e.value).filter(Boolean)")
     if values:
+        details=page.locator("details").filter(has=page.locator("#bd-assets"))
+        if await details.get_attribute("open") is None:
+            await details.locator("summary").click()
+        await expect(page.locator("#bd-assets")).to_be_visible()
         await page.locator("#bd-assets").select_option(values[0])
         await page.locator("#pb-apply").click()
         assert set(await cards.evaluate_all("els=>els.map(e=>e.dataset.brokerCard)")).issubset(NAMES)
