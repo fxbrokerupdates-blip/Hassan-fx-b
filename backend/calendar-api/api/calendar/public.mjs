@@ -4,6 +4,7 @@ import {onsFeed,parseOnsCalendar} from '../../ons-calendar.mjs';
 import {BEA_CURRENT,BOC_POLICY,findGdpRelease,parseGdpRelease,parseBocPolicy,enrichOfficialMacro} from '../../macro-actuals.mjs';
 import {ECB_CALENDAR,parseEcbSchedule,mergeEcbSchedule} from '../../ecb-calendar.mjs';
 import {RBA_SCHEDULE,parseRbaSchedule,mergeRbaSchedule} from '../../rba-calendar.mjs';
+import {JP_LABOUR,parseJapanLabour,mergeJapanSchedule} from '../../japan-calendar.mjs';
 const allowed=new Set(['https://forexbrokerupdates.com','https://www.forexbrokerupdates.com']);
 const snapshot=JSON.parse(await readFile(new URL('../../snapshot.json',import.meta.url),'utf8'));
 const cache=new Map(),pending=new Map();
@@ -16,12 +17,12 @@ async function download(url,accept='text/calendar'){
 }
 async function collect(provider,url,parse,now,loader=download){
  const old=cache.get(provider);
- if(old&&now.getTime()-old.attempt<3600000)return old;
+ if(old&&now.getTime()-old.attempt<(old.status==='success'?3600000:300000))return old;
  if(pending.has(provider))return pending.get(provider);
  const task=(async()=>{
   let record;
   try{const rows=parse(await loader(url));record={rows,attempt:now.getTime(),lastSuccess:new Date().toISOString(),status:'success'};}
-  catch{record={rows:old?.rows??[],attempt:now.getTime(),lastSuccess:old?.lastSuccess??null,status:'unavailable'};}
+  catch{record={rows:old?.lastSuccess&&now.getTime()-Date.parse(old.lastSuccess)<24*3600000?old.rows:[],attempt:now.getTime(),lastSuccess:old?.lastSuccess??null,status:'unavailable'};}
   cache.set(provider,record);return record;
  })();pending.set(provider,task);try{return await task}finally{pending.delete(provider)}
 }
@@ -32,16 +33,16 @@ export default async function handler(req,res){
  if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
  if(req.method==='OPTIONS'){res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');res.setHeader('Access-Control-Max-Age','600');return res.status(204).end();}
  if(req.method!=='GET'){res.setHeader('Allow','GET, OPTIONS');return res.status(405).json({error:'Method not allowed'});}
- const now=new Date(),[bls,bea,ons,gdp,policy,ecb,rba]=await Promise.all([collect('BLS',BLS_FEED,parseBlsCalendar,now),collect('BEA',BEA_FEED,parseBeaCalendar,now),collect('ONS',null,x=>x,now,async()=>{
+ const now=new Date(),[bls,bea,ons,gdp,policy,ecb,rba,jp]=await Promise.all([collect('BLS',BLS_FEED,parseBlsCalendar,now),collect('BEA',BEA_FEED,parseBeaCalendar,now),collect('ONS',null,x=>x,now,async()=>{
   const rows=new Map();
   for(const type of ['type-upcoming','type-published','type-cancelled']){
    const response=await download(onsFeed(now,type),'application/json');
    for(const row of parseOnsCalendar(response))rows.set(row.uid,row);
   }
   return [...rows.values()];
- }),collect('BEA-GDP',null,x=>x,now,async()=>{const url=findGdpRelease(await download(BEA_CURRENT,'text/html'));return [parseGdpRelease(await download(url,'text/html'),url)];}),collect('BOC-Policy',BOC_POLICY,parseBocPolicy,now,u=>download(u,'text/html')),collect('ECB',ECB_CALENDAR,parseEcbSchedule,now,u=>download(u,'text/html')),collect('RBA',RBA_SCHEDULE,parseRbaSchedule,now,u=>download(u,'text/html'))]);
- const records={BLS:bls,BEA:bea,ONS:ons,ECB:ecb,'Reserve Bank of Australia':rba},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
- const rows=mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCollectedEvents(snapshot.events,collected),gdp.rows,policy.rows,now),ecb.rows),rba.rows);
+ }),collect('BEA-GDP',null,x=>x,now,async()=>{const url=findGdpRelease(await download(BEA_CURRENT,'text/html'));return [parseGdpRelease(await download(url,'text/html'),url)];}),collect('BOC-Policy',BOC_POLICY,parseBocPolicy,now,u=>download(u,'text/html')),collect('ECB',ECB_CALENDAR,parseEcbSchedule,now,u=>download(u,'text/html')),collect('RBA',RBA_SCHEDULE,parseRbaSchedule,now,u=>download(u,'text/html')),collect('Japan-Labour',JP_LABOUR,parseJapanLabour,now,u=>download(u,'text/html'))]);
+ const records={BLS:bls,BEA:bea,ONS:ons,ECB:ecb,'Reserve Bank of Australia':rba,'Statistics Bureau of Japan':jp},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
+ const rows=mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCollectedEvents(snapshot.events,collected),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows);
  const events=rows.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
  const upcoming=!e.utc?e.date>=now.toISOString().slice(0,10):Date.parse(e.utc)>now.getTime();
  const confirmed=!!e.uid&&!!e.utc&&fresh.has(e.provider);
