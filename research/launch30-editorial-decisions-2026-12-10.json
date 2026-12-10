@@ -239,27 +239,6 @@
       "disclosures": "Editorially reviewed, not approved — Admirals Europe Ltd; Cyprus retail Trade and Zero MT4/MT5; Invest.MT5 separately identified. 10 December 2026. CySEC indexed entry confirms Admirals Europe Ltd licence 201/13, publisher registration 310328. Existing EU account comparison identified four trading accounts and Invest.MT5 with different opening amounts. Current opened account and funding pages resolved to an international template; account table not rendered and funding text explicitly applies to Admirals SC Ltd, so do not transfer international payment methods or pricing. EU payment terms state same-day processing before 18:00 EET, otherwise next working day, subject to checks and provider delays. EU Islamic account page states swap-free option available for Trade.MT5 subject to terms. EU partner page describes marketing partner eligibility for registered EU/UK businesses and regional exclusions; no directory partnership implied. Current EU account-level spreads/commission and leverage schedule, exact funding methods, regional eligibility and offer status require review; no artificial global values. Leveraged CFDs carry high risk. Approval held for material scope gaps."
     },
     {
-      "slug": "tickmill",
-      "entity": "Tickmill UK Ltd",
-      "jurisdiction": "United Kingdom",
-      "scope": "UK Classic and Raw retail FX/CFDs; Futures and professional terms separate",
-      "decision": "editorial_reviewed_scope_pending_final_approval",
-      "reviewedOn": "2026-12-10",
-      "stagingDatabase": "uunqgrxixpbahftmdigc",
-      "publicationMode": "text_only",
-      "productionRelease": "held",
-      "regulatorSource": "https://www.fca.org.uk/news/warnings/fxoptiontrade-limited-clone-fca-authorised-firm",
-      "evidence": [
-        "https://www.tickmill.com/uk/trading/accounts-overview/",
-        "https://www.tickmill.com/uk/trading/raw-account/",
-        "https://www.tickmill.com/uk/trading/classic-account",
-        "https://www.tickmill.com/uk/trading/islamic-account",
-        "https://www.tickmill.com/uk/conditions/deposit-and-withdrawal",
-        "https://www.tickmill.com/partners/introducing-broker"
-      ],
-      "disclosures": "Editorially reviewed, not approved — Tickmill UK Ltd; UK Classic and Raw retail FX/CFDs; Futures and professional terms separate. 10 December 2026. Tickmill UK Ltd company 09592225, publisher FCA FRN 717270; FCA historical clone warning confirms firm identity, current independent firm permission status not retrieved. UK Classic from 1.6 pips and no separate trading commission; Raw from zero pips, USD 3 or account currency equivalent per lot per side on FX and precious metals; up to 1:30 for retail, minimum trade 0.01 lot. Classic opening amount USD 100, Raw comparison shows 100 without explicit currency in retrieved table. MT4/MT5. UK Islamic conversion option available subject to terms and potential administration fees. UK funding guide lists own-source withdrawal priority; bank-wire requests processed within one working day with estimated receipt two to seven working days, no separate broker wire fee but intermediaries may charge. Group partner programme exists, UK entity eligibility and terms not confirmed; current verified offers not established. UK page excludes US citizens/residents and unlawful jurisdictions, age 18+. Advantages: account-specific fee and platform tables; limitations: variable spreads, leverage, separate Raw charges and regional restrictions. Current publisher loss percentages differ across snapshots (68–69%), verify before release; rapid CFD losses possible. Hold final editorial approval until current FCA permission and applicable Raw opening currency are established."
-    },
-    {
       "slug": "ic-markets",
       "entity": "IC Markets (EU) Ltd",
       "jurisdiction": "Cyprus",
@@ -331,8 +310,55 @@
         "https://www.forex.com/en-us/help-and-support/margin-and-leverage/"
       ],
       "disclosures": "Editorially approved — GAIN Capital Group LLC d/b/a FOREX.com; US individual retail spot forex. 10 December 2026. CFTC official forex dealer list names Gain Capital Group LLC (Forex.com); NFA ID 0339826 identifies the firm in publisher disclosures and historical regulator material, but direct current BASIC detail was not retrieved. Reconfirm the registration and permissions before release. Spread-only pricing has no separate trading commission; a fixed universal minimum spread is not confirmed. RAW Pricing publishes spreads from zero on major pairs and USD 7 per USD 100,000 notional per side. Default platform leverage up to 50:1 subject to pair, position size and margin requirements. Opening minimum USD 100 per US FAQ; ACH/debit funding minimum USD 100 per transaction, bank wire no transaction minimum. FOREX.com web/desktop/mobile and MT5, confirm account compatibility. Same-name ACH, verified debit card and wire; ACH funds held five business days before eligible withdrawal. Withdrawal FAQ states domestic wires up to two business days and international up to five, plus bank receipt time; USD 25 domestic and USD 40 international wire fee, fee waived for withdrawals above USD 10,000 per detailed page. Popular FAQ lists USD 25 without full distinction, so confirm current fees before submitting. Islamic account availability for this US entity not established. US affiliate terms, eligible current offers and exhaustive residence restrictions not established; offshore offers excluded. Advantages: transparent RAW fee calculation, several platforms, published funding/withdrawal rules. Limitations: off-exchange counterparty and leverage risks, spreads can widen, payment holds and fees; losses can exceed initial investment. No current percentage claimed. Futures, options, international CFD and other legal entities excluded. Editorial approval does not authorize release."
+    },
+    {
+      "slug": "tickmill",
+      "entity": "Tickmill Europe Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "EU/EEA retail Classic and Raw CFD accounts",
+      "decision": "editorial_approved",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "278/15",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/74706/"
+      },
+      "evidence": [
+        "https://www.tickmill.com/eu/trading/accounts-overview/",
+        "https://www.tickmill.com/eu/trading/classic-account/",
+        "https://www.tickmill.com/eu/trading/raw-account/",
+        "https://www.tickmill.com/eu/trading/islamic-account/",
+        "https://www.tickmill.com/eu/conditions/deposit-and-withdrawal",
+        "https://www.tickmill.com/eu/partners/affiliate-program/",
+        "https://www.tickmill.com/eu/interest-rates"
+      ],
+      "disclosures": "Editorially approved — Tickmill Europe Ltd, EU/EEA retail Classic and Raw CFD scope, 10 December 2026. Cyprus regulator listing confirms 278/15. Current EU publisher indexed account tables describe a USD 100 opening amount and retail leverage up to 1:30. Classic variable spread starts at 1.6 pips, no separate commission; Raw starts at zero with USD 3 per standard FX lot per side or currency equivalent. MT4/MT5 and web access; Islamic conversion for either account is advertised subject to conditions. EU payment page identifies own-name bank, card and eligible e-wallet methods; withdrawal requests usually processed within one working day, bank arrival table estimates 2–7 working days, cards up to eight; bank and provider delays apply. No separate broker withdrawal fee in reviewed table; intermediary charges may apply. EU/EEA residents are the stated audience; exact country-specific onboarding requires confirmation. EU CPA affiliate application advertised; terms and actual remuneration depend on agreement. Interest on unused funds has published terms; individual qualification and current rate not independently verified, no promotion advertised as guaranteed. Advantages: published account comparison and funding schedule. Limitations: leveraged CFD risk, variable spread, financing and Raw commission. Recent account page warning states 74% of retail accounts lose money, earlier pages 73%; refresh before release. Direct account pages could not be opened today, indexed official publisher disclosures used and caveat retained. Editorial approval is not release approval; previous UK review retained in ledger history, not applied to EU terms.",
+      "priorReview": {
+        "slug": "tickmill",
+        "entity": "Tickmill UK Ltd",
+        "jurisdiction": "United Kingdom",
+        "scope": "UK Classic and Raw retail FX/CFDs; Futures and professional terms separate",
+        "decision": "editorial_reviewed_scope_pending_final_approval",
+        "reviewedOn": "2026-12-10",
+        "stagingDatabase": "uunqgrxixpbahftmdigc",
+        "publicationMode": "text_only",
+        "productionRelease": "held",
+        "regulatorSource": "https://www.fca.org.uk/news/warnings/fxoptiontrade-limited-clone-fca-authorised-firm",
+        "evidence": [
+          "https://www.tickmill.com/uk/trading/accounts-overview/",
+          "https://www.tickmill.com/uk/trading/raw-account/",
+          "https://www.tickmill.com/uk/trading/classic-account",
+          "https://www.tickmill.com/uk/trading/islamic-account",
+          "https://www.tickmill.com/uk/conditions/deposit-and-withdrawal",
+          "https://www.tickmill.com/partners/introducing-broker"
+        ],
+        "disclosures": "Editorially reviewed, not approved — Tickmill UK Ltd; UK Classic and Raw retail FX/CFDs; Futures and professional terms separate. 10 December 2026. Tickmill UK Ltd company 09592225, publisher FCA FRN 717270; FCA historical clone warning confirms firm identity, current independent firm permission status not retrieved. UK Classic from 1.6 pips and no separate trading commission; Raw from zero pips, USD 3 or account currency equivalent per lot per side on FX and precious metals; up to 1:30 for retail, minimum trade 0.01 lot. Classic opening amount USD 100, Raw comparison shows 100 without explicit currency in retrieved table. MT4/MT5. UK Islamic conversion option available subject to terms and potential administration fees. UK funding guide lists own-source withdrawal priority; bank-wire requests processed within one working day with estimated receipt two to seven working days, no separate broker wire fee but intermediaries may charge. Group partner programme exists, UK entity eligibility and terms not confirmed; current verified offers not established. UK page excludes US citizens/residents and unlawful jurisdictions, age 18+. Advantages: account-specific fee and platform tables; limitations: variable spreads, leverage, separate Raw charges and regional restrictions. Current publisher loss percentages differ across snapshots (68–69%), verify before release; rapid CFD losses possible. Hold final editorial approval until current FCA permission and applicable Raw opening currency are established."
+      }
     }
   ],
-  "remainingProfiles": 20,
+  "remainingProfiles": 19,
   "releaseGate": "Private production export and independent restoration, exact scoped snapshot acceptance, RLS remediation and verified deployment required."
 }
