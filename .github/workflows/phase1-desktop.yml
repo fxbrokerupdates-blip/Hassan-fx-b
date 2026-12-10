@@ -1,7 +1,7 @@
 name: Phase 1 isolated desktop acceptance
 on:
   push:
-    branches: [phase-1-desktop-completion, economic-calendar-free-engine-batch01]
+    branches: [phase-1-desktop-completion, economic-calendar-free-engine-batch01, release-reconciliation-20261210]
     paths:
       - 'src/**'
       - 'tests/**'
