@@ -1825,12 +1825,29 @@ body.reference-workspace .ws-enterprise .ws-page-heading .member-sub{color:#dce7
 body.reference-workspace .ws-enterprise .ws-panel [data-chart] small{color:#526175}
 body.reference-workspace .ws-enterprise .ws-main .ws-market-empty{background:#edf3fb;color:#526175}
 
-/* Native economic calendar: contain wide data table on small screens. */
-.ec-calendar-host{min-width:0;max-width:100%;}
-.ec-calendar-host .nd-calendar-table{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;}
-.ec-calendar-host .nd-calendar-table table{min-width:760px;width:100%;border-collapse:collapse;}
-.ec-calendar-host .nd-calendar-table th,.ec-calendar-host .nd-calendar-table td{padding:8px 10px;vertical-align:middle;text-align:left;border-bottom:1px solid var(--fx-border,#dce4ee);font-variant-numeric:tabular-nums;}
-.ec-calendar-host .nd-calendar-table th{background:#13243a;color:white;white-space:nowrap;}
-.ec-calendar-host .nd-calendar-table td small{display:block;font-size:11px;color:#52647b;}
-.ec-calendar-host .nd-calendar-table td:nth-child(n+5){white-space:nowrap;}
-.ec-calendar-host .ec-toolbar select{max-width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:4px;background:white;color:#13243a;}
+/* Native economic calendar — independent from the three-column reference table. */
+.ec-enterprise #fx-calendar{min-height:0;min-width:0;max-width:100%;background:#fff}
+.ec-enterprise .fx-native-calendar-scroll{display:block;max-width:100%;width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid #dbe3ed;border-radius:6px}
+.ec-enterprise .fx-native-calendar-table{display:table;width:100%;min-width:920px;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.4;color:#15283f}
+.ec-enterprise .fx-native-calendar-table col.fx-ec-col-time{width:12%}
+.ec-enterprise .fx-native-calendar-table col.fx-ec-col-currency{width:7%}
+.ec-enterprise .fx-native-calendar-table col.fx-ec-col-impact{width:8%}
+.ec-enterprise .fx-native-calendar-table col.fx-ec-col-event{width:33%}
+.ec-enterprise .fx-native-calendar-table col:is(.fx-ec-col-actual,.fx-ec-col-forecast,.fx-ec-col-previous,.fx-ec-col-revised){width:10%}
+.ec-enterprise .fx-native-calendar-table :is(th,td){display:table-cell;position:static;width:auto;min-width:0;padding:8px 10px;vertical-align:middle;text-align:left;border-bottom:1px solid #e4eaf1;font-variant-numeric:tabular-nums;overflow-wrap:normal;white-space:normal}
+.ec-enterprise .fx-native-calendar-table th{background:#13243a;color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.ec-enterprise .fx-native-calendar-table tbody tr:nth-child(even){background:#f7f9fc}
+.ec-enterprise .fx-native-calendar-table tbody tr:hover{background:#edf3f9}
+.ec-enterprise .fx-native-calendar-table td:first-child{white-space:nowrap}
+.ec-enterprise .fx-native-calendar-table td:nth-child(n+5),.ec-enterprise .fx-native-calendar-table th:nth-child(n+5){text-align:right}
+.ec-enterprise .fx-native-calendar-table td:nth-child(n+5){font-weight:600;overflow-wrap:anywhere}
+.ec-enterprise .fx-native-calendar-table td a{display:inline;color:#15283f;text-decoration:none;overflow-wrap:anywhere}
+.ec-enterprise .fx-native-calendar-table td a:hover{text-decoration:underline}
+.ec-enterprise .fx-native-calendar-table td small{display:block;font-size:10px;color:#64748b;margin-top:2px;line-height:1.3}
+.ec-enterprise .fx-native-calendar-table td.fx-ec-event a{font-weight:650}
+.ec-enterprise .fx-ec-impact{display:inline-block;border-radius:4px;font-size:10px;font-weight:700;line-height:1.4;padding:3px 6px;white-space:nowrap}
+.ec-enterprise .fx-ec-impact.high{background:#fce8e8;color:#a91e2c}
+.ec-enterprise .fx-ec-impact.medium{background:#fff3cf;color:#865a12}
+.ec-enterprise .fx-ec-impact.low{background:#e8eef5;color:#53657b}
+.ec-enterprise #fx-calendar .ec-toolbar select{max-width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:4px;background:white;color:#13243a}
+.ec-enterprise .fx-native-calendar-scroll>p{padding:16px;margin:0;color:#64748b}
