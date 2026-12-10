@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {findGdpRelease,parseGdpRelease,parseBocPolicy,enrichOfficialMacro,BOC_POLICY} from './macro-actuals.mjs';
+const path='/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026';
+const url='https://www.bea.gov'+path;
+const headline='GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026';
+const raw='<h1>'+headline+'</h1><p>EMBARGOED UNTIL RELEASE AT 8:30 a.m. EST, Wednesday, November 25, 2026</p><p>Real gross domestic product (GDP) <a>decreased at an annual rate of 1.2 percent</a> in the third quarter of 2026.</p>';
+const table='<table><tr><th>Date*</th><th>Target (%)</th><th>Change (%)</th></tr><tr><td>December 9, 2026</td><td>2.75</td><td>+0.25</td></tr><tr><td>October 28, 2026</td><td>2.50</td><td>+0.25</td></tr></table>';
+test('discover exact national GDP publication only',()=>{assert.equal(findGdpRelease('<a href="'+path+'">'+headline+'</a>'),url);assert.throws(()=>findGdpRelease('<a href="https://evil.example'+path+'">'+headline+'</a>'));assert.throws(()=>findGdpRelease('<a href="'+path+'">GDP by County</a>'));});
+test('GDP publication vintage and sign',()=>{const g=parseGdpRelease(raw,url);assert.equal(g.reference,'2026-Q3');assert.equal(g.stage,'second');assert.equal(g.date,'2026-11-25');assert.equal(g.actual.value,'-1.2% annualized');assert.throws(()=>parseGdpRelease(raw.replace('third quarter','second quarter'),url));});
+test('Canada announced rate and previous rate, not effective date',()=>{const p=parseBocPolicy(table);assert.equal(p[0].date,'2026-12-09');assert.equal(p[0].actual.value,'2.75%');assert.equal(p[0].previous.value,'2.50%');assert.equal(p[0].actual.source,BOC_POLICY);assert.throws(()=>parseBocPolicy(table.replace('2.75','oops')));});
+test('exact identity, time and cancellation gates',()=>{const g=parseGdpRelease(raw,url),p=parseBocPolicy(table),e={provider:'BEA',currency:'USD',name:'GDP — Q3 second estimate',reference:'2026-Q3',date:'2026-11-25',utc:'2026-11-25T13:30:00Z'},c={provider:'Bank of Canada',currency:'CAD',name:'Bank of Canada interest rate announcement',date:'2026-12-09',utc:'2026-12-09T14:45:00Z'},now=new Date('2026-12-10');const out=enrichOfficialMacro([e,c,{...e,cancelled:true},{...e,reference:'2025-Q3'},{...e,utc:'2026-12-11T00:00:00Z'},{...c,date:'2026-12-08'}],[g],p,now);assert.equal(out[0].actual.value,'-1.2% annualized');assert.equal(out[1].previous.value,'2.50%');for(const x of out.slice(2))assert.equal(x.actual,undefined);});
