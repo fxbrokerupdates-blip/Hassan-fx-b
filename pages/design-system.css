@@ -1824,3 +1824,13 @@ body.reference-workspace .ws-enterprise .btn.outline,.ws-enterprise .ws-filters 
 body.reference-workspace .ws-enterprise .ws-page-heading .member-sub{color:#dce7f5}
 body.reference-workspace .ws-enterprise .ws-panel [data-chart] small{color:#526175}
 body.reference-workspace .ws-enterprise .ws-main .ws-market-empty{background:#edf3fb;color:#526175}
+
+/* Native economic calendar: contain wide data table on small screens. */
+.ec-calendar-host{min-width:0;max-width:100%;}
+.ec-calendar-host .nd-calendar-table{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;}
+.ec-calendar-host .nd-calendar-table table{min-width:760px;width:100%;border-collapse:collapse;}
+.ec-calendar-host .nd-calendar-table th,.ec-calendar-host .nd-calendar-table td{padding:8px 10px;vertical-align:middle;text-align:left;border-bottom:1px solid var(--fx-border,#dce4ee);font-variant-numeric:tabular-nums;}
+.ec-calendar-host .nd-calendar-table th{background:#13243a;color:white;white-space:nowrap;}
+.ec-calendar-host .nd-calendar-table td small{display:block;font-size:11px;color:#52647b;}
+.ec-calendar-host .nd-calendar-table td:nth-child(n+5){white-space:nowrap;}
+.ec-calendar-host .ec-toolbar select{max-width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:4px;background:white;color:#13243a;}
