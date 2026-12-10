@@ -638,7 +638,7 @@ panel('wallet','Deposits & Withdrawals',tiles(field('payment_methods'),'wallet')
 panel('layers','Related Brokers',relatedRows)+
 panel('gift','Promotions & Bonuses',promoSummary+action('promotions','View offers →'))+'</div>'+
 '<div class="bp-column">'+panel('shield','Regulation & Safety',renderRegs()+'<p class="bp-note">A recorded licence is not proof of current authorization or local eligibility.</p>'+action('regulation','Licence details →'))+
-panel('file','Recorded Facts & Limitations','<p class="bp-note">Published facts only; no independent performance verdict.</p>'+highlights)+
+panel('file','Recorded Facts & Limitations','<p class="bp-note">Published facts only; no independent performance verdict. Editorial review is separate from release approval.</p>'+(typeof b.editorial_review==='string'&&b.editorial_review.trim()?'<p class="bp-note">'+esc(b.editorial_review)+'</p>':unavailable('Individual editorial review not available.'))+highlights)+
 panel('file','Official Source Evidence','<p class="bp-note">Review original sources, check dates and the exact legal entity before funding.</p>'+renderSources()+action('sources','View source evidence →'))+
 panel('clock','Broker Activity & Checks',activity)+
 panel('news','Latest Broker News',newsSummary+action('news','All broker news →'))+'</div>'+
