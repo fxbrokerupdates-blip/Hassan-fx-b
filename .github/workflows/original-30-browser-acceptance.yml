@@ -1,0 +1,36 @@
+name: Original 30 broker browser acceptance
+on:
+  push:
+    branches: [owner-original-30-visibility-guard]
+    paths:
+      - 'pages/app.js'
+      - 'tests/launch_original_30_browser.py'
+      - '.github/workflows/original-30-browser-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install isolated browser and start local candidate
+        run: |
+          python3 -m venv /tmp/launch-browser
+          /tmp/launch-browser/bin/pip install playwright==1.51.0
+          /tmp/launch-browser/bin/python -m playwright install chromium
+          python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/fx-launch-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8080/pages/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8080/pages/ >/dev/null
+      - name: Read-only browser acceptance with actual public production data
+        run: /tmp/launch-browser/bin/python -u tests/launch_original_30_browser.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: launch-browser-results
+          path: launch-browser-results.json
+          if-no-files-found: warn
+          retention-days: 7
