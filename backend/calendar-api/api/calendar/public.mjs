@@ -1,22 +1,23 @@
 import {readFile} from 'node:fs/promises';
 import {BLS_FEED,BEA_FEED,parseBlsCalendar,parseBeaCalendar,mergeCollectedEvents} from '../../official-calendar.mjs';
+import {onsFeed,parseOnsCalendar} from '../../ons-calendar.mjs';
 const allowed=new Set(['https://forexbrokerupdates.com','https://www.forexbrokerupdates.com']);
 const snapshot=JSON.parse(await readFile(new URL('../../snapshot.json',import.meta.url),'utf8'));
 const cache=new Map(),pending=new Map();
-async function download(url){
- const res=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(10000),headers:{Accept:'text/calendar','User-Agent':'FXBrokerUpdates calendar subscription'}});
+async function download(url,accept='text/calendar'){
+ const res=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(10000),headers:{Accept:accept,'User-Agent':'FXBrokerUpdates calendar subscription'}});
  if(!res.ok||!res.body)throw Error('Feed unavailable');
  const reader=res.body.getReader();let size=0;const chunks=[];
  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>2000000)throw Error('Feed exceeds limit');chunks.push(value)}}finally{await reader.cancel().catch(()=>{})}
  return Buffer.concat(chunks).toString('utf8');
 }
-async function collect(provider,url,parse,now){
+async function collect(provider,url,parse,now,loader=download){
  const old=cache.get(provider);
  if(old&&now.getTime()-old.attempt<3600000)return old;
  if(pending.has(provider))return pending.get(provider);
  const task=(async()=>{
   let record;
-  try{const rows=parse(await download(url));record={rows,attempt:now.getTime(),lastSuccess:new Date().toISOString(),status:'success'};}
+  try{const rows=parse(await loader(url));record={rows,attempt:now.getTime(),lastSuccess:new Date().toISOString(),status:'success'};}
   catch{record={rows:old?.rows??[],attempt:now.getTime(),lastSuccess:old?.lastSuccess??null,status:'unavailable'};}
   cache.set(provider,record);return record;
  })();pending.set(provider,task);try{return await task}finally{pending.delete(provider)}
@@ -28,8 +29,15 @@ export default async function handler(req,res){
  if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
  if(req.method==='OPTIONS'){res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');res.setHeader('Access-Control-Max-Age','600');return res.status(204).end();}
  if(req.method!=='GET'){res.setHeader('Allow','GET, OPTIONS');return res.status(405).json({error:'Method not allowed'});}
- const now=new Date(),[bls,bea]=await Promise.all([collect('BLS',BLS_FEED,parseBlsCalendar,now),collect('BEA',BEA_FEED,parseBeaCalendar,now)]);
- const records={BLS:bls,BEA:bea},collected=[...bls.rows,...bea.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
+ const now=new Date(),[bls,bea,ons]=await Promise.all([collect('BLS',BLS_FEED,parseBlsCalendar,now),collect('BEA',BEA_FEED,parseBeaCalendar,now),collect('ONS',null,x=>x,now,async()=>{
+  const rows=new Map();
+  for(const type of ['type-upcoming','type-published','type-cancelled']){
+   const response=await download(onsFeed(now,type),'application/json');
+   for(const row of parseOnsCalendar(response))rows.set(row.uid,row);
+  }
+  return [...rows.values()];
+ })]);
+ const records={BLS:bls,BEA:bea,ONS:ons},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
  const rows=mergeCollectedEvents(snapshot.events,collected);
  const events=rows.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
  const upcoming=!e.utc?e.date>=now.toISOString().slice(0,10):Date.parse(e.utc)>now.getTime();

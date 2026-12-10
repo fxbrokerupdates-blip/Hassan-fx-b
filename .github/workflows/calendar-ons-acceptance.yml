@@ -1,0 +1,40 @@
+name: ONS calendar candidate acceptance
+on:
+  push:
+    branches: [calendar-ons-official-schedule-20261210]
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/**','.github/workflows/calendar-ons-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  parser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check backend/calendar-api/api/calendar/public.mjs && node --test backend/calendar-api/ons-calendar.test.mjs
+  official-live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {onsFeed,parseOnsCalendar} from './backend/calendar-api/ons-calendar.mjs';
+          let total=0;
+          for(const type of ['type-upcoming','type-published','type-cancelled']){
+            const res=await fetch(onsFeed(new Date(),type),{redirect:'error',signal:AbortSignal.timeout(20000),headers:{Accept:'application/json','User-Agent':'FXBrokerUpdates calendar subscription'}});
+            assert(res.ok,'ONS HTTP '+res.status);
+            const raw=await res.text();assert(raw.length<=2000000);
+            const rows=parseOnsCalendar(raw);
+            console.log(type,rows.length);
+            total+=rows.length;
+          }
+          assert(total>0,'No selected ONS releases');
+          JS
