@@ -282,8 +282,31 @@
         "https://www.icmarkets.eu/en/start-forex-trading/"
       ],
       "disclosures": "Editorially approved — IC Markets (EU) Ltd; EU retail CFD accounts. 10 December 2026. CySEC register lists licence 362/18 and approved icmarkets.eu domain. Standard spread from 0.8 pips with no separate forex commission; MetaTrader Raw from zero with USD 3.50 per lot per side; cTrader Raw from zero with USD 3 per USD 100,000 as stated in the comparison table. Retail leverage up to 1:30; 50% stop-out listed across these accounts. Minimum funding stated as EUR 200 or equivalent in FAQ but USD 200 or equivalent on forex landing page; confirm currency-specific minimum. MT4/MT5, cTrader, TradingView and WebTrader subject to account compatibility. Own-name cards, e-wallets and bank methods; withdrawal processing within 24 hours, bank arrival about 2–5 business days; intermediary charges possible. Despite an Islamic navigation item, the EU FAQ explicitly says Islamic accounts are not currently offered, and also rules out bonuses and affiliate/IB arrangements for this entity. Website excludes residents of Brazil, Belgium, UK and US and jurisdictions where unlawful. Advantages: published account-specific pricing and platform choice. Limitations: leverage risk, potential overnight charges, inactivity fees and regional restrictions. Retrieved publisher warning states 72.52% of retail CFD accounts lose money; refresh before release. Professional terms excluded. Editorial approval does not authorize production release."
+    },
+    {
+      "slug": "plus500",
+      "entity": "Plus500CY Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "Cyprus entity retail CFD account only",
+      "decision": "editorial_approved",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "250/14",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40631/"
+      },
+      "evidence": [
+        "https://www.plus500.com/en-cy/help/feescharges",
+        "https://www.plus500.com/en-cy/help/termsandagreements",
+        "https://www.plus500.com/en-cy/tradingacademy/faq/deposits",
+        "https://www.plus500.com/en-cy/tradingacademy/faq/withdrawals/whatisprocessingtimeforeachmethod"
+      ],
+      "disclosures": "Editorially approved — Plus500CY Ltd; Cyprus entity retail CFD scope. 10 December 2026. CySEC register lists licence 250/14. Retail and separately qualified professional classification, demo account; no professional terms approval. Retail CFD pricing is spread-based with no separate dealing commission; actual instrument spread shown in platform, not a fixed universal minimum. Overnight funding, currency conversion, wider guaranteed-stop spreads and inactivity charges may apply; reviewed fee page shows conversion fee up to 0.7% of realised net P/L and inactivity up to USD 10 monthly after three months without login. EU retail major-FX regulatory ceiling 1:30; actual instrument margin requirements must be checked on platform. Own-name funding methods, with minimum varying by method and displayed in deposit screen. Card, bank transfer, PayPal and Skrill subject to eligibility. Withdrawal normally processed within one business day; receipt depends on intermediary and original funding method, and subminimum withdrawals may attract charges. Current entity-specific Islamic availability not confirmed. Group affiliate link exists; Plus500CY-specific contractual eligibility and commercial terms not confirmed. Retail bonuses unavailable according to Cyprus terms page. Country restrictions apply, UK retail crypto CFD access excluded; exhaustive residency list not confirmed. Proprietary platform and public charges disclosure are advantages; no MetaTrader support established, variable spreads, leverage losses and other charges are limitations. Retrieved Cyprus pages show 79–80% loss warnings from different snapshots; refresh exact percentage before release. Editorial approval is not production release approval."
     }
   ],
-  "remainingProfiles": 22,
+  "remainingProfiles": 21,
   "releaseGate": "Private production export and independent restoration, exact scoped snapshot acceptance, RLS remediation and verified deployment required."
 }
