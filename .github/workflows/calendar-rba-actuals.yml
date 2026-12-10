@@ -1,0 +1,34 @@
+name: RBA official policy actuals acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/**','.github/workflows/calendar-rba-actuals.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check backend/calendar-api/api/calendar/public.mjs && node --test backend/calendar-api/rba-actuals.test.mjs
+      - name: Match three years of publisher decisions to official cash rate records
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {RBA_RATES,RBA_DECISIONS,decisionDates,cashRateDecisions,archiveRba} from './backend/calendar-api/rba-actuals.mjs';
+          const read=async url=>{const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{Accept:'text/html','User-Agent':'FXBrokerUpdates original RBA release acceptance'}});if(!r.ok)throw Error('HTTP '+r.status);const s=await r.text();if(s.length>2000000)throw Error('Too large');return s;};
+          const now=new Date(),year=Number(new Intl.DateTimeFormat('en',{timeZone:'Australia/Sydney',year:'numeric'}).format(now)),rates=await read(RBA_RATES);
+          const dates=new Map();
+          for(const y of [year,year-1,year-2]){
+            const index=decisionDates(await read(y===year?RBA_DECISIONS:RBA_DECISIONS+y+'/'),y);
+            for(const [url,date] of index)dates.set(url,date);
+          }
+          const rows=cashRateDecisions(rates,dates,now),observations=archiveRba(rows,now);
+          assert.ok(rows.length>=16);assert.equal(new Set(rows.map(r=>r.date)).size,rows.length);
+          const latest=rows.at(-1);
+          console.log('RBA_LIVE '+JSON.stringify({date:latest.date,utc:latest.utc,actual:latest.actual.value,previous:latest.previous.value}));
+          console.log('RBA_ARCHIVE '+JSON.stringify({discovered:dates.size,decisions:rows.length,observations}));
+          JS
