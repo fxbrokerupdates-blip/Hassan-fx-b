@@ -183,6 +183,152 @@
       "reviewedOn": "2026-12-10",
       "productionRelease": "held",
       "publicationMode": "text_only"
+    },
+    {
+      "slug": "liteforex",
+      "entity": "Liteforex (Europe) Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "Cyprus ECN and Classic retail FX/CFD only",
+      "decision": "editorial_approved",
+      "evidence": [
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37642/",
+        "https://www.liteforex.eu/",
+        "https://www.liteforex.eu/trading/account-types/"
+      ],
+      "disclosures": "Editorially approved — Liteforex (Europe) Ltd, scoped ECN and Classic account comparison. 10 December 2026. CySEC official indexed firm entry identifies licence 093/08; publisher identifies company HE230122. EU-specific account table shows both accounts USD 50 minimum, ECN variable spreads from 0 points with separate commission, Classic from 2 points without separate commission; points are not converted to pips. MT4/MT5, 0.01 lot minimum, margin call 100%, stop out 50%, negative balance protection and dormant fee EUR 3 monthly per published table. Leverage varies by instrument and classification; exact current schedule and ECN commission amounts not independently retrieved, do not infer group rates. Website lists card, bank and electronic transfer routes, but exact fees and receipt times not confirmed. Swap-free terms, current offer and partner compensation unavailable. Publisher explicitly limits the entity to EEA, UAE and Marshall Islands residents: no Pakistan, India or Malaysia eligibility under this scope. Risk percentages differ across retrieved snapshots (81% and 85%); current percentage withheld. Leveraged CFDs involve high risk. Current regulator permissions, commercial fee details and publication gates to be reconfirmed before production release; no endorsement. Text branding only.",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "instaforex",
+      "entity": "Instant Trading EU Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "EU retail ECN accounts, current commercial schedule unresolved",
+      "evidence": [
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/71294/",
+        "https://www.cysec.gov.cy/entities/investment-firms/approved-domains/",
+        "https://www.instaforex.eu/account_types",
+        "https://www.instaforex.eu/deposit_withdrawal",
+        "https://support.instaforex.eu/faq/general-information/minimum-deposit-leverage-trade-volume"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Instant Trading EU Ltd. 10 December 2026. CySEC official index identifies licence 266/15 and approved instaforex.eu domain. EU table lists ECN Mini and ECN raw pricing, opening minima EUR 200 and EUR 1,000 respectively, and separate platform-dependent rates. Table footnote and headline FX commissions are not fully reconciled; older account page references different minima. EU help lists 30:1 maximum leverage. Deposit fees reimbursed subject to terms, withdrawal fees vary, typical arrival 1–3 business days and up to 10 in some cases. Margin call 100%, stop out 50%. Hold current full roster, pricing, Islamic and residence eligibility. No offshore group rates or local Asian authorization inferred.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "d-prime",
+      "entity": "D Prime Vanuatu Limited",
+      "jurisdiction": "Vanuatu",
+      "scope": "Active Vanuatu licence and group account conditions",
+      "evidence": [
+        "https://www.vfsc.vu/financial-dealers-licensee-list/",
+        "https://www.dooprime.com/license-and-regulations",
+        "https://www.dooprime.com/media-center/trading-guides-education/ecn-vs-stp-account",
+        "https://www.dooprime.com/media-center/trading-guides-education/d-prime-trading-costs-explained-spreads-fees-commissions"
+      ],
+      "disclosures": "Editorially reviewed, not approved — D Prime Vanuatu Limited. 10 December 2026. VFSC official licensee list shows 700238 active, classes A B C. Publisher licence page identifies separate Cyprus payment facilitator and expressly excludes Malaysia, Indonesia, Sri Lanka, UAE and other countries. Group guide advertises Cent USD 5, STP/ECN USD 100 opening minimum and ECN USD 3 per lot per side; entity-specific applicability and funding/withdrawal and swap-free schedules still need confirmation. Do not infer Pakistan or India local permission. Hold.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "roboforex",
+      "entity": "RoboForex Ltd",
+      "jurisdiction": "Belize",
+      "scope": "Belize published account information, regulator status pending",
+      "evidence": [
+        "https://roboforex.com/about/company/regulation/",
+        "https://roboforex.com/help/faq/payments/what-is-the-minimum-deposit/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — RoboForex Ltd, Belize. 10 December 2026. Publisher identifies FSC reference 9759600 under Securities Industry Act 2021 and declares principal/agent securities trading and other activities; current independent Belize register record not retrieved. Publisher help advertises USD 10 or equivalent opening minimum for ProCent, Pro, Prime and ECN accounts. Exact account rates, leverage, payment conditions, local eligibility and swap-free policy require scoped verification. Publisher risk snapshot 75.85% retail CFD accounts lose money. Hold.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "tmgm",
+      "entity": "Trademax Australia Limited",
+      "jurisdiction": "Australia",
+      "scope": "Australian retail accounts and historical regulatory action",
+      "evidence": [
+        "https://www.tmgm.com/en-au/trading-accounts",
+        "https://www.tmgm.com/en/about/legal-document",
+        "https://www.asic.gov.au/newsroom-beta/search/?tag=business+names"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Trademax Australia Limited (TMGM). 10 December 2026. Publisher identifies AFSL 436416. ASIC search result identifies historical interim DDO stop orders against this entity; current status and subsequent outcome not independently established. Australian account page lists two account types; international VFSC leverage advertising must not be attributed to Australia. Current ASIC record, scoped fees, withdrawal, eligibility and swap-free conditions pending. Hold; do not suggest historical order remains active without current evidence.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "mitrade",
+      "entity": "Mitrade Global Pty Ltd",
+      "jurisdiction": "Australia",
+      "scope": "Australia CFD scope and historical interim order",
+      "evidence": [
+        "https://www.mitrade.com/au/support/help-centre/money-protection/is-mitrade-regulated-in-australia",
+        "https://www.mitrade.com/au/about-us/charges",
+        "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2023-releases/23-141mr-asic-issues-first-ddo-stop-order-for-failure-to-take-reasonable-steps-in-cfd-distribution"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Mitrade Global Pty Ltd. 10 December 2026. Australian publisher identifies AFSL 398528 and commission-free platform, variable spreads and other charges may apply. ASIC announced interim DDO stop order on 2 June 2023 for retail CFDs and margin FX; do not infer it remains current. Current record-level licence and subsequent order outcome, exact pricing, funding, local eligibility and product scope pending. No global rates or local Asia authorization inferred. Hold.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "pu-prime",
+      "entity": "PU Prime Limited",
+      "jurisdiction": "Seychelles entity research",
+      "scope": "Institutional-only regulator disclosure; retail issuer unresolved",
+      "evidence": [
+        "https://www.puprime.com/regulation/",
+        "https://fsaseychelles.sc/regulated-entities/capital-markets"
+      ],
+      "disclosures": "Editorially reviewed, not approved — PU Prime. 10 December 2026. Publisher regulation page explicitly qualifies Seychelles FSA licence as institutional clients only. FSA directory index references a representative accredited to PU Prime Limited; this alone is not a complete record of retail issuing permissions. Publisher excludes Singapore, China and Philippines among other jurisdictions. Current retail counterparty, licence, account pricing and eligible country scope unresolved. Hold; no local authorization claim.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "windsor-brokers",
+      "entity": null,
+      "jurisdiction": "Multi-entity, issuer pending",
+      "scope": "Group account data and country exclusion review",
+      "evidence": [
+        "https://windsorbrokers.com/products/trading-with-wb/account-types/",
+        "https://windsorbrokers.com/knowledge-base/deposits-withdrawals/what-is-the-minimum-deposit/",
+        "https://windsorbrokers.com/knowledge-base/trading/what-spreads-do-you-offer/",
+        "https://windsorbrokers.com/knowledge-base/opening-managing-account/how-can-i-create-a-live-account/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Windsor Brokers group. 10 December 2026. Publisher states Prime recommended deposit USD 50 and spreads from 1 pip; Zero minimum 1,000 in USD/EUR/GBP account currency and spread from zero. Group site explicitly excludes Malaysia, Europe, UK, USA and other jurisdictions. Current applicable contractual issuer and independent regulator entry, commissions, leverage, funding, swap-free and country eligibility remain unverified. Hold; do not assign group prices to a specific entity or claim Malaysian availability.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
+    },
+    {
+      "slug": "moneta-markets",
+      "entity": "Moneta Global Financial Services L.L.C",
+      "jurisdiction": "UAE introduction/promotion scope",
+      "scope": "Group regulator mapping and CFD counterparty unresolved",
+      "evidence": [
+        "https://www.monetamarkets.com/regulation/",
+        "https://help.monetamarkets.com/hc/en-us/articles/55892242746777-Is-Moneta-Markets-regulated",
+        "https://help.monetamarkets.com/hc/en-us/articles/55896004846361-What-types-of-trading-accounts-does-Moneta-Markets-offer"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Moneta Markets. 10 December 2026. Group publisher identifies UAE Moneta Global Financial Services LLC category 5 reference 20200000459 for introduction and promotion only; independent current register status not retrieved. Group explicitly distinguishes UK entity from international entities, and other entities cannot rely on UK authorisation. Retail issuer for target audience, current independent licence and entity-specific price, payments, leverage and eligibility pending. Hold; regional language website is not local authorization.",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "productionRelease": "held",
+      "publicationMode": "text_only"
     }
   ]
 }
