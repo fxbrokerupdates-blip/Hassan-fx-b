@@ -1,0 +1,10 @@
+BEGIN;
+CREATE ROLE fx_calendar_bea_writer NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
+GRANT fx_calendar_bea_writer TO postgres;
+GRANT USAGE ON SCHEMA fx_calendar_history, fx_calendar_transport TO fx_calendar_bea_writer;
+GRANT INSERT ON fx_calendar_history.release_observation TO fx_calendar_bea_writer;
+GRANT USAGE ON SEQUENCE fx_calendar_history.release_observation_observation_id_seq TO fx_calendar_bea_writer;
+GRANT EXECUTE ON FUNCTION fx_calendar_history.ingest_bea_gdp(jsonb), fx_calendar_history.collect_bea_gdp() TO fx_calendar_bea_writer;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA fx_calendar_transport TO fx_calendar_bea_writer;
+CREATE POLICY bea_writer_insert ON fx_calendar_history.release_observation FOR INSERT TO fx_calendar_bea_writer WITH CHECK (provider='BEA' AND currency='USD' AND series_key='real-gdp-saar' AND value_kind='actual' AND metric='Real GDP, seasonally adjusted annual rate' AND source_policy='official_storage_authorized' AND source_url LIKE 'https://www.bea.gov/news/%');
+COMMIT;
