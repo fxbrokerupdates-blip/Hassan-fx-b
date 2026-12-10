@@ -22,16 +22,17 @@ jobs:
                   return res.read().decode()
           for attempt in range(12):
               try:
-                  h=read("?release=native-calendar-5")
-                  assert "calendar-api.js?v=20261210-native-calendar-5" in h
-                  client=read("calendar-api.js?v=20261210-native-calendar-5")
+                  h=read("?release=native-calendar-6")
+                  assert "calendar-api.js?v=20261210-native-calendar-6" in h
+                  client=read("calendar-api.js?v=20261210-native-calendar-6")
                   assert "https://fx-broker-calendar-api.vercel.app/api/calendar/public" in client
                   assert "fx-native-calendar-table" in client and "fx-native-calendar-scroll" in client
                   assert "fx-ec-date-tabs" in client and "showDetails" in client and "fx-ec-day" in client
-                  css=read("design-system.css?v=20261210-native-calendar-5")
+                  css=read("design-system.css?v=20261210-native-calendar-6")
                   assert "col.fx-ec-col-event{width:37%}" in css
+                  assert "showmytrades.com/api/public/calendar/v1" in client and "mergeForecast" in client and "forecastSource" in client
                   assert "cell.colSpan=7" in client and "fx-ec-more" in client and "fx-ec-data-status" in client
-                  code=read("markets.js?v=20261210-native-calendar-5")
+                  code=read("markets.js?v=20261210-native-calendar-6")
                   cal=code.split("function calendar(){",1)[1].split("function heatmap(){",1)[0]
                   assert "FXCalendar.mount" in cal and "embed('fx-calendar'" not in cal and "How to read this calendar" in cal
                   print("PASS actual GitHub Pages main domain serves native calendar assets; no TradingView calendar embed")
