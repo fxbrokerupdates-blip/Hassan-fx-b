@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {displayRows,acquire,source} from './narwhal-display.mjs';
+const now=Date.parse('2026-12-10T16:00:00Z');
+const r={release_id:'00000000-0000-4000-8000-000000000001',country:'USA',name:'Inflation',at:'2026-12-11T13:30:00Z',date_basis:'official',period:'2026-11',importance:'high',status:'scheduled',values:[{measure:'cpi_yoy',unit:'percent',transformation:'year_over_year',consensus:'0'},{measure:'cpi_mom',unit:'percent',transformation:'month_over_month',previous:'0.3'}]};
+test('forecast zero preserved, missing consensus never filled from previous',()=>{const rows=displayRows([r],now);assert.equal(rows.length,1);assert.equal(rows[0].forecast.value,'0%');assert.equal(rows[0].forecast.source,source);assert.equal(rows[0].name,'CPI YoY');assert.equal(rows[0].actual,undefined);});
+test('skip separately marked terms, indicative dates, and duplicate values',()=>{assert.equal(displayRows([{...r,notice:'restricted'},{...r,date_basis:'indicative'},{...r,values:[r.values[0],r.values[0]]}],now).length,0);});
+test('preserve distinct reference periods and currency units',()=>{const rows=displayRows([{...r,values:[{...r.values[0],period:'2026-10'},r.values[0],{measure:'trade_balance',unit:'currency',currency:'USD',scale:'billions',consensus:'-1.5'}]}],now);assert.equal(rows.length,3);assert.equal(rows[2].forecast.value,'-1.5 USD billions');assert.notEqual(rows[0].id,rows[1].id);});
+test('authenticated bounded query, no calls without key and no paid fallback',async()=>{assert.equal((await acquire({key:'',now})).calls,0);let n=0;const p=await acquire({key:'fixture',now,fetcher:async(u,o)=>{assert.equal(o.headers.Authorization,'Bearer fixture');assert.equal(u.hostname,'api.narwhalapi.com');n++;return {ok:false,status:402}}});assert.equal(n,1);assert.equal(p.rows.length,0);assert.equal(p.status,'http_402');});
