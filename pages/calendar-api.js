@@ -23,7 +23,7 @@ function mount(host,filters,force=false){
   const toolbar=make('div');toolbar.className='ec-toolbar';const dates=make('select'),zone=make('select');dates.setAttribute('aria-label','Calendar date range');zone.setAttribute('aria-label','Calendar timezone');
   for(const [v,t] of [['today','Today'],['tomorrow','Tomorrow'],['week','This week'],['next-week','Next week'],['all','All dates']]){const o=make('option',t);o.value=v;dates.append(o)}
   for(const [v,t] of zones){const o=make('option',t);o.value=v;zone.append(o)}
-  toolbar.append(dates,zone);const status=make('p','Loading FX Broker Updates calendar…');status.setAttribute('role','status');status.className='ec-provider-note';
+  dates.value='week';toolbar.append(dates,zone);const status=make('p','Loading FX Broker Updates calendar…');status.setAttribute('role','status');status.className='ec-provider-note';
   const tableWrap=make('div');tableWrap.className='nd-calendar-table';host.replaceChildren(toolbar,status,tableWrap);
   s={dates,zone,status,tableWrap,rows:[],filters,loading:false,loaded:false,lastSuccess:null,lastAttempt:0,meta:null};states.set(host,s);
   const paint=()=>{if(!host.isConnected)return;const now=new Date(),rows=range(s.rows,s.dates.value,s.zone.value,now).filter(e=>(s.filters.country==='all'||e.currency===countryMap[s.filters.country])&&(s.filters.impact==='all'||s.filters.impact==='high'&&e.impact==='High'||s.filters.impact==='medium-high'&&e.impact!=='Low')).sort((a,b)=>(a.utc||a.date).localeCompare(b.utc||b.date));
@@ -32,7 +32,7 @@ function mount(host,filters,force=false){
    table.append(body);s.tableWrap.replaceChildren(rows.length?table:make('p',s.loaded?'No published events for these filters.':'Calendar data not yet available.'));
   };s.paint=paint;dates.onchange=paint;zone.onchange=paint;
   s.load=async()=>{if(s.loading||!host.isConnected)return;s.loading=true;s.lastAttempt=Date.now();const ac=new AbortController(),timeout=setTimeout(()=>ac.abort(),12000);try{const res=await fetch(endpoint,{credentials:'omit',signal:ac.signal,cache:'no-store'});if(!res.ok)throw Error('API unavailable');const data=await res.json();if(data.schema!==1||!Array.isArray(data.events)||data.events.length>1000||!Number.isFinite(Date.parse(data.generatedAt)))throw Error('Invalid calendar response');if(!host.isConnected)return;s.rows=data.events.filter(valid);s.loaded=true;s.lastSuccess=new Date();s.meta=data;s.status.textContent=(data.mode==='curated-only'?'Dated official schedule snapshot · live feed not active · ':'Official-source schedule · ')+'response '+new Date(data.generatedAt).toLocaleString()+' · curated snapshot '+String(data.scheduleChecked||'unknown')+' · BLS '+String(data.sourceHealth?.BLS?.status||'unknown')+' · BEA '+String(data.sourceHealth?.BEA?.status||'unknown')+'. Not a live-release speed guarantee.';paint()}catch{if(host.isConnected){s.status.textContent=s.loaded?'Refresh unavailable; showing last received official snapshot (may be stale).':'FX Broker Updates API unavailable. See official schedule reference below.';paint()}}finally{clearTimeout(timeout);s.loading=false}};
-  const timer=setInterval(()=>{if(!host.isConnected){clearInterval(timer);return}paint();if(Date.now()-s.lastAttempt>=60000)s.load()},1000);
+  const timer=setInterval(()=>{if(!host.isConnected){clearInterval(timer);return}if(Date.now()-s.lastAttempt>=60000)s.load()},1000);
  }
  s.filters=filters;s.paint();if(force||!s.loaded)s.load();
 }
