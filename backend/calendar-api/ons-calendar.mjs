@@ -28,6 +28,8 @@ export function parseOnsCalendar(raw){
  for(const row of data.releases){
   const d=row?.description, name=d?.title;
   if(typeof name!=='string'||name.length>240||d.language==='cy'||d.census===true)continue;
+  // Companion time-series publications are not independent market releases.
+  if(/\btime\s*series\s*$/i.test(name))continue;
   const topic=topics.find(([pattern])=>pattern.test(name));if(!topic)continue;
   const uri=row.uri;
   if(typeof uri!=='string'||!/^\/releases\/[a-z0-9-]+$/i.test(uri)||seen.has(uri))throw Error('Invalid ONS release identity');
