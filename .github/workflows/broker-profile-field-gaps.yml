@@ -1,0 +1,19 @@
+name: Broker profile field-level gap check
+on:
+  push:
+    branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
+    paths: ['scripts/check-broker-profile-fields.mjs','scripts/check-broker-profile-fields.test.mjs','research/broker-profile-approvals.json','research/broker-profile-inventory-2026-12-04.json','.github/workflows/broker-profile-field-gaps.yml']
+permissions:
+  contents: read
+jobs:
+  field-check:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/check-broker-profile-fields.test.mjs
+      - name: Check all existing profiles without granting acceptance
+        run: node scripts/check-broker-profile-fields.mjs

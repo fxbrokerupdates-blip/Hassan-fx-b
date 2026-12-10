@@ -1,0 +1,27 @@
+name: Release readiness preflight
+on:
+  push:
+    branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
+    paths: ['scripts/check-release-*.mjs','.github/workflows/release-readiness.yml']
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Test redacted release gate and isolation
+        run: |
+          node --test scripts/check-release-isolation.test.mjs scripts/check-release-readiness.test.mjs
+          printf '{}' > "$RUNNER_TEMP/missing-release.json"
+          if node scripts/check-release-readiness.mjs "$RUNNER_TEMP/missing-release.json"; then
+            echo "Unexpected release approval"
+            exit 1
+          fi
+          echo "PASS missing evidence rejected; no deployment or production mutation"

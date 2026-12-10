@@ -1,4 +1,4 @@
-import { XMLParser } from "fast-xml-parser";
+import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { createHash } from "node:crypto";
 
 export interface FeedItem { title: string; link: string; publishedAt: string | null; summary: string; author?: string }
@@ -33,12 +33,15 @@ const text = (v: unknown): string => {
 /** Parses RSS 2.0, Atom and JSON Feed into normalized items. */
 export function parseFeed(body: string): FeedItem[] {
   const trimmed = body.trim();
+  if (!trimmed || /<!\s*(DOCTYPE|ENTITY)\b/i.test(trimmed)) throw new Error("Invalid or unsafe feed document");
   if (trimmed.startsWith("{")) {
     try {
       const j = JSON.parse(trimmed) as { items?: { title?: string; url?: string; date_published?: string; summary?: string; content_text?: string }[] };
-      return (j.items ?? []).map((i) => ({ title: stripHtml(i.title ?? ""), link: i.url ?? "", publishedAt: i.date_published ?? null, summary: stripHtml(i.summary ?? i.content_text ?? "") }));
-    } catch { return []; }
+      if (!Array.isArray(j.items)) throw new Error("Missing items");
+      return j.items.filter(i=>i && typeof i.title==="string" && typeof i.url==="string").map((i) => ({ title: stripHtml(i.title!), link: i.url!, publishedAt: typeof i.date_published==="string"?i.date_published:null, summary: stripHtml(typeof i.summary==="string"?i.summary:typeof i.content_text==="string"?i.content_text:"") }));
+    } catch { throw new Error("Invalid JSON feed document"); }
   }
+  if (XMLValidator.validate(trimmed)!==true) throw new Error("Malformed XML feed document");
   const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", processEntities: false, htmlEntities: false });
   const doc = parser.parse(trimmed) as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
   const rssItems = doc?.rss?.channel?.item ?? doc?.["rdf:RDF"]?.item;
@@ -58,7 +61,8 @@ export function parseFeed(body: string): FeedItem[] {
         summary: stripHtml(text(e.summary) || text(e.content)), author: stripHtml(text(e.author?.name)) || undefined };
     });
   }
-  return [];
+  if (doc?.rss?.channel || doc?.["rdf:RDF"] || doc?.feed) return [];
+  throw new Error("Unrecognized feed document");
 }
 
 const STOP = new Set("a an the and or of to in on for with at by from is are was be as its it this that after over amid into new says report".split(" "));
@@ -90,6 +94,29 @@ export function normalizeDate(s: string | null): string | null {
   if (!s) return null;
   const d = new Date(s);
   if (Number.isNaN(d.getTime())) return null;
-  const now = Date.now();
-  return new Date(Math.min(d.getTime(), now)).toISOString(); // never in the future
+  return d.getTime()>Date.now()?null:d.toISOString(); // preserve actual date; never invent a timestamp
+}
+
+/** Exact URL duplicates remain enforced by the database. Similar title detection is
+ * intentionally conservative: retain distinct release figures and opposite directions. */
+export function similarStory(a:string,b:string,threshold:number):boolean{
+ const tokensA=titleTokens(a),tokensB=titleTokens(b);
+ if(new Set(tokensA).size<4||new Set(tokensB).size<4)return false;
+ const numbers=(s:string)=>(s.match(/[+-]?\d+(?:[.,]\d+)*%?/g)??[]).sort().join("|");
+ if(numbers(a)!==numbers(b))return false;
+ const direction=(s:string)=>[...new Set(s.toLowerCase().match(/\b(?:rise[sn]?|rose|rising|gain(?:s|ed)?|up|higher|fall[sn]?|fell|falling|drop(?:s|ped)?|down|lower|cut(?:s)?|hike(?:s|d)?|increase(?:s|d)?|decrease(?:s|d)?|not|no)\b/g)??[])].sort().join("|");
+ if(direction(a)!==direction(b))return false;
+ return jaccard(tokensA,tokensB)>=threshold;
+}
+export function validArticleUrl(raw:string):boolean{
+ try{const u=new URL(raw);return (u.protocol==="https:"||u.protocol==="http:")&&!u.username&&!u.password&&!!u.hostname;}catch{return false;}
+}
+export function publicationGate(input:{regulator:boolean;trusted:boolean;autoPublish:boolean;highRisk:boolean;originalDate:string|null;link:string},now=Date.now()):{publish:boolean;reason:string|null}{
+ if(input.regulator)return {publish:false,reason:"Regulatory notice: confirm exact entity, source, date and jurisdiction before publication"};
+ if(input.highRisk)return {publish:false,reason:"High-risk or promotional content requires review"};
+ if(!input.trusted||!input.autoPublish)return {publish:false,reason:"Untrusted or non-auto-publish source"};
+ if(!input.originalDate||!Number.isFinite(Date.parse(input.originalDate))||Date.parse(input.originalDate)>now)return {publish:false,reason:"Missing, invalid or future source publication date"};
+ if(now-Date.parse(input.originalDate)>72*3600_000)return {publish:false,reason:"Historical source item requires review"};
+ if(!validArticleUrl(input.link)||!input.link.startsWith("https://"))return {publish:false,reason:"Non-HTTPS article link requires review"};
+ return {publish:true,reason:null};
 }

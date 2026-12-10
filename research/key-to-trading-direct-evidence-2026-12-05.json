@@ -1,0 +1,257 @@
+{
+  "run": 47476944879,
+  "observations": [
+    {
+      "page": "accounts-overview/",
+      "observation": {
+        "url": "https://keytotrading.com/accounts-overview/?profile_review=20261205",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:07:43.004023+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:07:43 GMT",
+        "age": "0",
+        "sha256": "e82131bd11c067c12cc7252f586ccbbfd08312cf94d16bc0e2c3ca45a5b781ff",
+        "fresh": true,
+        "pageTitle": "Trade Online with a Standard or ECN RAW Account"
+      },
+      "excerpts": {
+        "two types of accounts": "er to meet the traders’ needs, we offer two types of accounts: the ECN RAW account and the Standard account. Pick the one that best suits you to start trading. With both the accounts you get a true ECN execution through our trading platform, the only difference between the two accounts is how the commission is charged. As we are not market makers, our fee is fixed and the total spread is variable as it is the case for any interbank liquidity pool and centralized market. ECN RAW ACCOUNT With the ECN RAW account, you",
+        "the commission is": "ference between the two accounts is how the commission is charged. As we are not market makers, our fee is fixed and the total spread is variable as it is the case for any interbank liquidity pool and centralized market. ECN RAW ACCOUNT With the ECN RAW account, you get the raw market spread as the execution commission is paid separately. You can view the commissions paid in the column “commission” directly on the platform (trade and account history tabs). The commission is €8 per traded lot round turn. (€4 to open",
+        "Standard account commission": "rket spread + 1 pip (1 pip = 10 points) Standard account commission : 0 Why choose Key to Trading accounts Low minimum initial deposit: just €100 to start trading. You can choose to pay the commission per lot (ECN RAW account) or not to pay it (Standard account). Scalping without restriction, news trading allowed. No restrictions on pending orders. No dealing desk: direct market access, no conflict of interest. Trading account tailored for you Trade with a true ECN Broker. Choose the account that best suits your tr",
+        "minimum opening": "odities & Shares Hedge/FIFO Hedge Hedge Minimum opening €100 €100 Min. distance pending orders No limit No limit Margin call / Stop Out 100% / 50% 100% / 50% Scalping / News trading No limit No limit Open an Account Standard Account Minimum trade size 0.01 lot Max trade size 1000 FX pairs spread 1.0 pip + ECN raw spread Commission 0 Markets FX, Indices, Commodities & Shares Hedge/FIFO Hedge Minimum opening €100 Min. distance pending orders No limit Margin call / Stop Out 100% / 50% Scalping / News trading No limit ",
+        "WebTerminal": "ls Free Wire Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Fundi",
+        "MetaTrader 5": " Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Funding Deposits ",
+        "KLEIS EU LTD": " Contact us Education Client Area Login KLEIS EU LTD , is a limited company registered in Cyprus under company number HE433552, and is authorized and regulated by the Cyprus Securities and Exchange Commission with License No 436/23. Its registered office is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. The head office address is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The informat",
+        "not intended for residents": " EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any country or jurisdiction where such distribution or use would be",
+        "third party": "OUR ACCOUNT AND NEVER SEND MONEY TO ANY THIRD PARTY. I understand",
+        "trading name of Kleis": "0 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any co"
+      }
+    },
+    {
+      "page": "forex/",
+      "observation": {
+        "url": "https://keytotrading.com/forex/?profile_review=20261205",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:07:44.833197+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:07:44 GMT",
+        "age": "0",
+        "sha256": "a83d775c7ce6fb6acea844116e8540826b1e0c9903fd5620b42ee9c48284b5cb",
+        "fresh": true,
+        "pageTitle": "What is it and how to do online trading in Forex"
+      },
+      "excerpts": {
+        "30:1": "air Tier Leverage * Margin AUDUSD Major 30:1 3.33% EURUSD Major 30:1 3.33% GBPUSD Major 30:1 3.33% NZDUSD Major 30:1 3.33% USDCAD Major 30:1 3.33% USDCHF Major 30:1 3.33% USDJPY Major 30:1 3.33% AUDCAD Minor 20:1 5.00% AUDCHF Minor 20:1 5.00% AUDJPY Minor 20:1 5.00% AUDNZD Minor 20:1 5.00% CADCHF Minor 20:1 5.00% CADJPY Minor 20:1 5.00% CHFJPY Minor 20:1 5.00% EURAUD Minor 20:1 5.00% EURCAD Minor 20:1 5.00% EURCHF Minor 20:1 5.00% EURGBP Minor 20:1 5.00% EURJPY Minor 20:1 5.00% EURNZD Minor 20:1 5.00% GBPAUD Minor ",
+        "20:1": "3% USDJPY Major 30:1 3.33% AUDCAD Minor 20:1 5.00% AUDCHF Minor 20:1 5.00% AUDJPY Minor 20:1 5.00% AUDNZD Minor 20:1 5.00% CADCHF Minor 20:1 5.00% CADJPY Minor 20:1 5.00% CHFJPY Minor 20:1 5.00% EURAUD Minor 20:1 5.00% EURCAD Minor 20:1 5.00% EURCHF Minor 20:1 5.00% EURGBP Minor 20:1 5.00% EURJPY Minor 20:1 5.00% EURNZD Minor 20:1 5.00% GBPAUD Minor 20:1 5.00% GBPCAD Minor 20:1 5.00% GBPCHF Minor 20:1 5.00% GBPJPY Minor 20:1 5.00% GBPNZD Minor 20:1 5.00% NZDCAD Minor 20:1 5.00% NZDCHF Minor 20:1 5.00% NZDJPY Minor ",
+        "WebTerminal": "ls Free Wire Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Fundi",
+        "MetaTrader 5": " Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Funding Deposits ",
+        "KLEIS EU LTD": " Contact us Education Client Area Login KLEIS EU LTD , is a limited company registered in Cyprus under company number HE433552, and is authorized and regulated by the Cyprus Securities and Exchange Commission with License No 436/23. Its registered office is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. The head office address is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The informat",
+        "not intended for residents": " EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any country or jurisdiction where such distribution or use would be",
+        "third party": "OUR ACCOUNT AND NEVER SEND MONEY TO ANY THIRD PARTY. I understand",
+        "trading name of Kleis": "0 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any co"
+      }
+    },
+    {
+      "page": "deposit-methods/",
+      "observation": {
+        "url": "https://keytotrading.com/deposit-methods/?profile_review=20261205",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:07:46.300444+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:07:46 GMT",
+        "age": "0",
+        "sha256": "b3e148aae9284b2463e67ff5ce2980bd6ff73fc505de1da0eb39c29628150b18",
+        "fresh": true,
+        "pageTitle": "Deposits - Key To Trading"
+      },
+      "excerpts": {
+        "Wire transfer Time": " card deposits from corporate accounts. Wire transfer Time 2 - 4 days Commission Free Alpha Bank Cyprus Ltd | Cyprus | Central Bank of Cyprus Deposit Now MasterCard Time Instant Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Deposit Now Visa Time Instant Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Deposit Now Financial Institution / Payment Service Provider Country Competent Authority Alpha Bank Cyprus Ltd Cyprus Central Bank of Cyprus P",
+        "MasterCard Time": "us | Central Bank of Cyprus Deposit Now MasterCard Time Instant Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Deposit Now Visa Time Instant Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Deposit Now Financial Institution / Payment Service Provider Country Competent Authority Alpha Bank Cyprus Ltd Cyprus Central Bank of Cyprus Payabl. (CY) Limited Cyprus Central Bank of Cyprus More info Key to Trading is always at your side. We work hard to",
+        "Visa Time": "us | Central Bank of Cyprus Deposit Now Visa Time Instant Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Deposit Now Financial Institution / Payment Service Provider Country Competent Authority Alpha Bank Cyprus Ltd Cyprus Central Bank of Cyprus Payabl. (CY) Limited Cyprus Central Bank of Cyprus More info Key to Trading is always at your side. We work hard to provide you with the best technology and trading conditions available on the market. Safety is your as well as our prior",
+        "WebTerminal": "ls Free Wire Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Fundi",
+        "MetaTrader 5": " Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Funding Deposits ",
+        "KLEIS EU LTD": " Contact us Education Client Area Login KLEIS EU LTD , is a limited company registered in Cyprus under company number HE433552, and is authorized and regulated by the Cyprus Securities and Exchange Commission with License No 436/23. Its registered office is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. The head office address is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The informat",
+        "not intended for residents": " EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any country or jurisdiction where such distribution or use would be",
+        "third party": "table below. Please note: Payments from third party accounts are strictly forbidden, you can only make transfers from an account in your same name. We don’t accept credit/debit card deposits from corporate accounts. Wire transfer Time 2 - 4 days Commission Free Alpha Bank Cyprus Ltd | Cyprus | Central Bank of Cyprus Deposit Now MasterCard Time Instant Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Deposit Now Visa Time Instant Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited ",
+        "trading name of Kleis": "0 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any co"
+      }
+    },
+    {
+      "page": "withdrawal-methods/",
+      "observation": {
+        "url": "https://keytotrading.com/withdrawal-methods/?profile_review=20261205",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:07:47.983084+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:07:47 GMT",
+        "age": "0",
+        "sha256": "75ea7522b235bf8fe0e06c62deefdfcecd02d2a53923149225e2348a6388a678",
+        "fresh": true,
+        "pageTitle": "Withdrawals - Key To Trading"
+      },
+      "excerpts": {
+        "Wire transfer Time": " each withdrawal method are as follows: Wire transfer Time 2 - 4 days Commission Free Alpha Bank Cyprus Ltd | Cyprus | Central Bank of Cyprus Withdraw Now MasterCard Time 1 - 2 days Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Withdraw Now Visa Time 1 - 2 days Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Withdraw Now Financial Institution / Payment Service Provider Country Competent Authority Alpha Bank Cyprus Ltd Cyprus Central Bank of",
+        "MasterCard Time": "s | Central Bank of Cyprus Withdraw Now MasterCard Time 1 - 2 days Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Withdraw Now Visa Time 1 - 2 days Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Withdraw Now Financial Institution / Payment Service Provider Country Competent Authority Alpha Bank Cyprus Ltd Cyprus Central Bank of Cyprus Payabl. (CY) Limited Cyprus Central Bank of Cyprus More info Key to Trading is always at your side. We work",
+        "Visa Time": "s | Central Bank of Cyprus Withdraw Now Visa Time 1 - 2 days Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Withdraw Now Financial Institution / Payment Service Provider Country Competent Authority Alpha Bank Cyprus Ltd Cyprus Central Bank of Cyprus Payabl. (CY) Limited Cyprus Central Bank of Cyprus More info Key to Trading is always at your side. We work hard to provide you with the best technology and trading conditions available on the market. Safety is your as well as our p",
+        "WebTerminal": "ls Free Wire Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Fundi",
+        "MetaTrader 5": " Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Funding Deposits ",
+        "KLEIS EU LTD": " Contact us Education Client Area Login KLEIS EU LTD , is a limited company registered in Cyprus under company number HE433552, and is authorized and regulated by the Cyprus Securities and Exchange Commission with License No 436/23. Its registered office is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. The head office address is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The informat",
+        "not intended for residents": " EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any country or jurisdiction where such distribution or use would be",
+        "third party": "OUR ACCOUNT AND NEVER SEND MONEY TO ANY THIRD PARTY. I understand",
+        "same source": "note that withdrawal is returned to the same source your trading account was funded from. Payments to third parties are strictly forbidden. The conditions of each withdrawal method are as follows: Wire transfer Time 2 - 4 days Commission Free Alpha Bank Cyprus Ltd | Cyprus | Central Bank of Cyprus Withdraw Now MasterCard Time 1 - 2 days Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | Central Bank of Cyprus Withdraw Now Visa Time 1 - 2 days Commission EU 0% - NO-EU 2.5% Payabl. (CY) Limited | Cyprus | ",
+        "trading name of Kleis": "0 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any co"
+      }
+    },
+    {
+      "page": "contact/",
+      "observation": {
+        "url": "https://keytotrading.com/contact/?profile_review=20261205",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:07:49.593126+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:07:49 GMT",
+        "age": "0",
+        "sha256": "3ce9cb3e29480175d8df61b3ae3416d2bc0c5d33c9f177b6d64843209ae95af6",
+        "fresh": true,
+        "pageTitle": "Contact us - Key To Trading"
+      },
+      "excerpts": {
+        "WebTerminal": "ls Free Wire Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Fundi",
+        "MetaTrader 5": " Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Funding Deposits ",
+        "KLEIS EU LTD": " Contact us Education Client Area Login KLEIS EU LTD , is a limited company registered in Cyprus under company number HE433552, and is authorized and regulated by the Cyprus Securities and Exchange Commission with License No 436/23. Its registered office is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. The head office address is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The informat",
+        "not intended for residents": " EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any country or jurisdiction where such distribution or use would be",
+        "third party": "OUR ACCOUNT AND NEVER SEND MONEY TO ANY THIRD PARTY. I understand",
+        "trading name of Kleis": "0 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any co"
+      }
+    },
+    {
+      "page": "legal-documents/",
+      "observation": {
+        "url": "https://keytotrading.com/legal-documents/?profile_review=20261205",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:07:50.954234+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:07:50 GMT",
+        "age": "0",
+        "sha256": "1fafcc8835a129cca3f7a2418819923ebb0917c5592fd25397d3b1671b515fb8",
+        "fresh": true,
+        "pageTitle": "Legal Documents - Key To Trading"
+      },
+      "excerpts": {
+        "WebTerminal": "ls Free Wire Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Fundi",
+        "MetaTrader 5": " Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Funding Deposits ",
+        "KLEIS EU LTD": " Contact us Education Client Area Login KLEIS EU LTD , is a limited company registered in Cyprus under company number HE433552, and is authorized and regulated by the Cyprus Securities and Exchange Commission with License No 436/23. Its registered office is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. The head office address is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The informat",
+        "not intended for residents": " EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any country or jurisdiction where such distribution or use would be",
+        "third party": "OUR ACCOUNT AND NEVER SEND MONEY TO ANY THIRD PARTY. I understand",
+        "trading name of Kleis": "0 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any co"
+      }
+    },
+    {
+      "page": "shares/",
+      "observation": {
+        "url": "https://keytotrading.com/shares/?profile_review=20261205",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:07:52.296122+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:07:52 GMT",
+        "age": "0",
+        "sha256": "b00b5e09c89c4ef13c342f2830e1aa27aad10ddaa1675bb130e367fc7753be3e",
+        "fresh": true,
+        "pageTitle": "Shares - Key To Trading"
+      },
+      "excerpts": {
+        "5:1": "ription Leverage * Margin AAPL.OQ Apple 5:1 20% AIG.N American International Group 5:1 20% AMZN.OQ Amazon Com 5:1 20% AXP.N American Express 5:1 20% BA.N Boeing 5:1 20% BABA.N Alibaba 5:1 20% BAC.N Bank Of America 5:1 20% C.N Citigroup 5:1 20% CBKG.DE Commerzbank AG 5:1 20% CSCO.OQ Cisco Systems 5:1 20% CVX.N Chevron 5:1 20% DBKGn.DE Deutsche Bank 5:1 20% EBAY.OQ Ebay 5:1 20% F.N Ford Motor 5:1 20% FB.OQ Facebook 5:1 20% FDX.N Fedex 5:1 20% GE.N General Electric 5:1 20% GM.N General Motors 5:1 20% GOOG.OQ Alphabet ",
+        "WebTerminal": "ls Free Wire Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Fundi",
+        "MetaTrader 5": " Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Funding Deposits ",
+        "KLEIS EU LTD": " Contact us Education Client Area Login KLEIS EU LTD , is a limited company registered in Cyprus under company number HE433552, and is authorized and regulated by the Cyprus Securities and Exchange Commission with License No 436/23. Its registered office is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. The head office address is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The informat",
+        "not intended for residents": " EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any country or jurisdiction where such distribution or use would be",
+        "third party": "OUR ACCOUNT AND NEVER SEND MONEY TO ANY THIRD PARTY. I understand",
+        "trading name of Kleis": "0 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any co"
+      }
+    },
+    {
+      "page": "indices-trading/",
+      "observation": {
+        "url": "https://keytotrading.com/indices-trading/?profile_review=20261205",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:07:53.627210+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:07:53 GMT",
+        "age": "0",
+        "sha256": "80b1c27a807d84b88a2b75c91d2ff3eb7d7b219305ac6f0cfeb347b213409242",
+        "fresh": true,
+        "pageTitle": "Trade Online on Cash Indices Cash"
+      },
+      "excerpts": {
+        "20:1": "everage * Margin XUSTEC Nasdaq 100 (US) 20:1 5% XUS500 S&P 500 (US) 20:1 5% XUS30 Dow Jones 30 (US) 20:1 5% XUK100 FTSE 100 (UK) 20:1 5% XJP225 Nikkei 225 (Japan) 20:1 5% XGER30 DAX (Germany) 20:1 5% XFRA40 CAC 40 (France) 20:1 5% XEU50 Euro Stoxx 50 20:1 5% XAUS200 ASX 200 (Australia) 20:1 5% ITA40 FTSE MIB (Italy) 20:1 5% *For the avoidance of doubt, the maximum leverage limit specified above represents the maximum level of leverage the Company is permitted to provide in accordance with applicable European regula",
+        "WebTerminal": "ls Free Wire Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Fundi",
+        "MetaTrader 5": " Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Funding Deposits ",
+        "KLEIS EU LTD": " Contact us Education Client Area Login KLEIS EU LTD , is a limited company registered in Cyprus under company number HE433552, and is authorized and regulated by the Cyprus Securities and Exchange Commission with License No 436/23. Its registered office is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. The head office address is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The informat",
+        "not intended for residents": " EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any country or jurisdiction where such distribution or use would be",
+        "third party": "OUR ACCOUNT AND NEVER SEND MONEY TO ANY THIRD PARTY. I understand",
+        "trading name of Kleis": "0 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any co"
+      }
+    },
+    {
+      "page": "commodities/",
+      "observation": {
+        "url": "https://keytotrading.com/commodities/?profile_review=20261205",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:07:54.816210+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:07:54 GMT",
+        "age": "0",
+        "sha256": "25cdb7869520ab95e344a26b21a69835dfe33e8dba2d3195919bef284aefe41b",
+        "fresh": true,
+        "pageTitle": "Trade Online on Raw Materials, Energy and Metals"
+      },
+      "excerpts": {
+        "20:1": "AUUSD Gold vs USD Precious metal (gold) 20:1 5% XAGUSD Silver vs USD Metal (other than gold) 10:1 10% XWTI WTI Crude Oil Commodity 10:1 10% XBRENT Brent Crude Oil Commodity 10:1 10% NGAS Natural Gas Commodity 10:1 10% *For the avoidance of doubt, the maximum leverage limit specified above represents the maximum level of leverage the Company is permitted to provide in accordance with applicable European regulatory requirements. The Company reserves the right, acting in compliance with such requirements and on a case",
+        "10:1": "D Silver vs USD Metal (other than gold) 10:1 10% XWTI WTI Crude Oil Commodity 10:1 10% XBRENT Brent Crude Oil Commodity 10:1 10% NGAS Natural Gas Commodity 10:1 10% *For the avoidance of doubt, the maximum leverage limit specified above represents the maximum level of leverage the Company is permitted to provide in accordance with applicable European regulatory requirements. The Company reserves the right, acting in compliance with such requirements and on a case-by-case basis, to apply a lower leverage limit where",
+        "WebTerminal": "ls Free Wire Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Fundi",
+        "MetaTrader 5": " Transfers Trading Platform WebTerminal MetaTrader 5 Education Thoughts & Insights Webinar Learn to Trade Forex Learn to Trade CFDs Learn to Trade Shares Open a Real Account Open a Demo Account Contact us Client Area Login ENG ITA Open a Real Account Open a Demo Account Contact us ENG ITA Client Area Login About us About Legal Documents Contact us Trading Accounts Accounts Overview Spreads ECN Technology Overnight Swaps Stop out / Margin Call Levels Markets Forex Indices Trading Commodities Shares Funding Deposits ",
+        "KLEIS EU LTD": " Contact us Education Client Area Login KLEIS EU LTD , is a limited company registered in Cyprus under company number HE433552, and is authorized and regulated by the Cyprus Securities and Exchange Commission with License No 436/23. Its registered office is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. The head office address is at 254 Archiepiskopou Leontiou I, Maximos Court A , 7th Floor , 3020 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The informat",
+        "not intended for residents": " EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any country or jurisdiction where such distribution or use would be",
+        "third party": "OUR ACCOUNT AND NEVER SEND MONEY TO ANY THIRD PARTY. I understand",
+        "trading name of Kleis": "0 Limassol, Cyprus. Key to Trading is a trading name of Kleis EU Ltd The information on this site is not intended for residents of the Afghanistan, Australia, Belarus, Belgium, Canada, Central African Republic, Crimea – Region of Ukraine, Cuba, Democratic Republic of the Congo, Iran, Israel, Iraq, Haiti, Japan, Myanmar (formerly Burma), North Korea, Lebanon, Liberia, Libya, Russian Federation, Rwanda, Somalia, Sudan, Syria, United States of America, Venezuela, Vietnam, Yemen, Zimbabwe or use by any person in any co"
+      }
+    },
+    {
+      "logo": "https://keytotrading.com/wp-content/themes/ktm/images/logo-widget.jpg",
+      "sha256": "4cfc454c58991cc31815e7c868d3c07b8827cbcc5a56867dd59c9d9b50a9aea8",
+      "bytes": 13746
+    },
+    {
+      "alternativeFSPR": {
+        "url": "https://fsp-register.companiesoffice.govt.nz/help-centre/getting-started-on-the-register/searching/",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:07:58.385072+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:07:58 GMT",
+        "age": null,
+        "sha256": "2d88bfdba37a7c814564531df9aee1846bb4516b13aced79cddda4acdced6cfb",
+        "fresh": true,
+        "pageTitle": "Searching the Financial Service Providers Register | Financial Service Providers"
+      },
+      "exactLicenceFound": false
+    }
+  ],
+  "review": "All nine direct official pages returned fresh responses. Current funding lists supersede older indexed Skrill disclosure; current menu MT5/WebTerminal only. Official logo visually inspected, source and SHA retained. No actual account or financial transaction performed.",
+  "profile": {
+    "website_url": "https://www.keytotrading.com",
+    "logo_url": "/images/brokers/key-to-trading.jpg",
+    "last_verified_at": "2026-12-05T04:07:54.816210+00:00",
+    "platforms": [
+      "MetaTrader 5",
+      "WebTerminal"
+    ],
+    "account_types": [
+      "Standard",
+      "ECN RAW"
+    ],
+    "instruments": [
+      "Forex CFDs",
+      "Index CFDs",
+      "Commodity CFDs",
+      "Share CFDs"
+    ],
+    "payment_methods": [
+      "Bank wire",
+      "Mastercard",
+      "Visa"
+    ],
+    "min_deposit": "EUR 100 (both published accounts)",
+    "headquarters": "Limassol, Cyprus",
+    "short_description": "Cyprus-based Key to Trading, operated by Kleis EU Ltd, publishes Standard and ECN RAW accounts for forex and CFDs."
+  }
+}

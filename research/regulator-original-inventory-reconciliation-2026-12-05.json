@@ -1,0 +1,2795 @@
+{
+  "originalInventory": "research/broker-regulation-inventory-2026-12-04.csv",
+  "reviewDate": "2026-12-05",
+  "originalRecords": 95,
+  "dispositionCounts": {
+    "current authorization unavailable": 15,
+    "current authorization confirmed": 77,
+    "former or withdrawn authorization confirmed": 1,
+    "restricted authorization confirmed": 2
+  },
+  "verifiedNumberedRecords": 72,
+  "developmentRows": 95,
+  "fullyAcceptedProfiles": 1,
+  "checkpoint": "2.4 remains open: unresolved current authorizations and final integrated acceptance; FSP identifiers recorded separately from independently confirmed licence numbers",
+  "rows": [
+    {
+      "originalRow": 2,
+      "slug": "activtrades",
+      "regulator": "FCA",
+      "original": {
+        "regulator": "FCA — ActivTrades Plc",
+        "licence": "434413",
+        "jurisdiction": "United Kingdom",
+        "status": "unverified",
+        "url": "https://www.fca.org.uk/news/warnings/robo-investor-clone-fca-authorised-firm-clone-fca-authorised-firm",
+        "verifiedAt": null
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-remaining-access-reviewed-2026-12-05.json",
+      "run": 47478863298,
+      "observedAt": "2026-12-05T04:29:01.232817+00:00",
+      "source": "https://register.fca.org.uk/s/search?q=434413&type=Companies",
+      "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
+      "development": {
+        "slug": "activtrades",
+        "regulator": "FCA",
+        "license_number": "434413",
+        "legal_entity": "ActivTrades Plc",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/robo-investor-clone-fca-authorised-firm-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 3,
+      "slug": "acy",
+      "regulator": "ASIC",
+      "original": {
+        "regulator": "ASIC — ACY Securities Pty Ltd (January 2026 issuer report; current licence check pending)",
+        "licence": null,
+        "jurisdiction": "Australia",
+        "status": "unverified",
+        "url": "https://download.asic.gov.au/media/tq0he35c/rep828-published-20-january-2026.pdf",
+        "verifiedAt": null
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-asic-reviewed-2026-12-05.json",
+      "run": 47480105144,
+      "observedAt": "2026-12-05T04:43:02.592608+00:00",
+      "source": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+      "reason": "Listed in ASIC's official current AFS licensee dataset extract dated 3 December 2026 (retrieved 5 December 2026). General financial product advice, issuing/dealing and market making in derivatives and FX contracts for retail and wholesale clients; other permissions include specified securities and managed investment schemes. MDA-specific permissions separately limited. Weekly snapshot, not a live status guarantee; regulator-approved domains not established in this extract.",
+      "development": {
+        "slug": "acy",
+        "regulator": "ASIC",
+        "license_number": "403863",
+        "legal_entity": "ACY Securities Pty Ltd",
+        "status": "verified",
+        "verification_url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+        "verified_at": "2026-12-05 04:43:02.592608+00"
+      }
+    },
+    {
+      "originalRow": 4,
+      "slug": "admirals",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Admirals Europe Ltd",
+        "licence": "201/13",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37716/",
+        "verifiedAt": "2026-11-25 04:37:50.287652+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:04.254799+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37716/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "admirals",
+        "regulator": "CySEC",
+        "license_number": "201/13",
+        "legal_entity": "Admirals Europe Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37716",
+        "verified_at": "2026-12-05 03:41:04.254799+00"
+      }
+    },
+    {
+      "originalRow": 5,
+      "slug": "amana",
+      "regulator": "DFSA",
+      "original": {
+        "regulator": "DFSA — Amana Financial Services (Dubai) Limited",
+        "licence": "F003269",
+        "jurisdiction": "Dubai (DIFC), UAE",
+        "status": "verified",
+        "url": "https://www.dfsa.ae/public-register/firms/amana-financial-services-dubai-limited",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-dfsa-review-batch-2026-12-05.json",
+      "run": 47473777487,
+      "observedAt": "2026-12-05T03:32:20.626108+00:00",
+      "source": "https://www.dfsa.ae/public-register/firms/amana-financial-services-dubai-limited",
+      "reason": "Carrying on authorised Financial Services with or for Retail Clients Holding or Controlling Client Assets Financial Service Investments Arranging Deals in Investments Debentures, Futures, Options, Shares, Units Dealing in Investments as Principal Futures, Options, Shares Restrictions Dealing in Investments as Principal is limited to deals undertaken on a Matched Principal basis only.",
+      "development": {
+        "slug": "amana",
+        "regulator": "DFSA",
+        "license_number": "F003269",
+        "legal_entity": "Amana Financial Services (Dubai) Limited",
+        "status": "verified",
+        "verification_url": "https://www.dfsa.ae/public-register/firms/amana-financial-services-dubai-limited",
+        "verified_at": "2026-12-05 03:32:20.626108+00"
+      }
+    },
+    {
+      "originalRow": 6,
+      "slug": "anzo-capital",
+      "regulator": "CMA",
+      "original": {
+        "regulator": "CMA — ANZO CAPITAL LIMITED",
+        "licence": "219",
+        "jurisdiction": "Kenya",
+        "status": "verified",
+        "url": "https://licensees.cma.or.ke/licenses/5/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:19:51.303412+00:00",
+      "source": "https://licensees.cma.or.ke/licenses/5/?q=219",
+      "reason": "Exact current licensed-category and licence search matched. Non-dealing online foreign exchange broker category; no dealing authority inferred. Regulator-listed website: https://www.anzocapital.com/en",
+      "development": {
+        "slug": "anzo-capital",
+        "regulator": "CMA",
+        "license_number": "219",
+        "legal_entity": "ANZO CAPITAL LIMITED",
+        "status": "verified",
+        "verification_url": "https://licensees.cma.or.ke/licenses/5/?q=219",
+        "verified_at": "2026-12-05 04:19:51.303412+00"
+      }
+    },
+    {
+      "originalRow": 7,
+      "slug": "atfx",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — ATFX Global Markets (Cy) Ltd",
+        "licence": "285/15",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/76537/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:19:15.460516+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/76537/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: atfx.eu; atfxgm.eu; www.atfxconnect.com/en-eu/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "atfx",
+        "regulator": "CySEC",
+        "license_number": "285/15",
+        "legal_entity": "ATFX Global Markets (Cy) Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/76537/",
+        "verified_at": "2026-12-05 04:19:15.460516+00"
+      }
+    },
+    {
+      "originalRow": 8,
+      "slug": "avatrade",
+      "regulator": "CMA",
+      "original": {
+        "regulator": "CMA — Ava Trade Kenya Limited",
+        "licence": "262",
+        "jurisdiction": "Kenya",
+        "status": "verified",
+        "url": "https://licensees.cma.or.ke/licenses/5/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cma-review-2026-12-05.json",
+      "run": 47474222342,
+      "observedAt": "2026-12-05T03:38:37.751981+00:00",
+      "source": "https://licensees.cma.or.ke/",
+      "reason": "Non-dealing online foreign exchange broker category",
+      "development": {
+        "slug": "avatrade",
+        "regulator": "CMA",
+        "license_number": "262",
+        "legal_entity": "Ava Trade Kenya Limited",
+        "status": "verified",
+        "verification_url": "https://licensees.cma.or.ke/licenses/5/?q=262",
+        "verified_at": "2026-12-05 03:38:37.751981+00"
+      }
+    },
+    {
+      "originalRow": 9,
+      "slug": "axi",
+      "regulator": "DFSA",
+      "original": {
+        "regulator": "DFSA — AxiCorp Financial Services Pty Ltd",
+        "licence": "F003742",
+        "jurisdiction": "Dubai (DIFC), UAE",
+        "status": "verified",
+        "url": "https://www.dfsa.ae/public-register/firms/axicorp-financial-services-pty-ltd",
+        "verifiedAt": "2026-11-25 04:36:14.493724+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-dfsa-review-batch-2026-12-05.json",
+      "run": 47473777487,
+      "observedAt": "2026-12-05T03:32:22.518214+00:00",
+      "source": "https://www.dfsa.ae/public-register/firms/axicorp-financial-services-pty-ltd",
+      "reason": "Carrying on authorised Financial Services with or for Retail Clients Financial Service Investments Arranging Deals in Investments Futures",
+      "development": {
+        "slug": "axi",
+        "regulator": "DFSA",
+        "license_number": "F003742",
+        "legal_entity": "AxiCorp Financial Services Pty Ltd",
+        "status": "verified",
+        "verification_url": "https://www.dfsa.ae/public-register/firms/axicorp-financial-services-pty-ltd",
+        "verified_at": "2026-12-05 03:32:22.518214+00"
+      }
+    },
+    {
+      "originalRow": 10,
+      "slug": "blackbull",
+      "regulator": "FMA",
+      "original": {
+        "regulator": "FMA — Black Bull Group Limited",
+        "licence": "FSP403326",
+        "jurisdiction": "New Zealand",
+        "status": "verified",
+        "url": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "observedAt": "2026-12-05T06:48:04.191642Z",
+      "source": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
+      "reason": "Exact official FMA detail lists Black Bull Group Limited, trading name Blackbull Markets, derivatives issuer category, FSP403326, licence granted 12 August 2020 and active status. Search index crawled 5 December 2026 also reports ACTIVE; opened detail is a cached copy and cache-busted access was unavailable. FSP is a financial service provider identifier, not an independently established separate licence number. Scope is the listed NZ entity and category only; recorded evidence check, not a guarantee of real-time status.",
+      "development": {
+        "slug": "blackbull",
+        "regulator": "FMA",
+        "license_number": "FSP403326",
+        "legal_entity": "Black Bull Group Limited",
+        "status": "verified",
+        "verification_url": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
+        "verified_at": "2026-12-05 06:48:04.191642+00"
+      },
+      "previousObservation": {
+        "run": 47473085866,
+        "observedAt": "2026-12-05T03:25:13.200264+00:00",
+        "reason": "Both exact FMA detail and directory search returned HTTP 403; no current derivatives-issuer confirmation."
+      },
+      "supplementalEvidence": [
+        {
+          "source": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
+          "reviewDate": "2026-12-05",
+          "evidenceType": "official regulator exact entity page and current search index",
+          "sourcePageDate": "2022-08-31",
+          "identifierType": "FSP registration number",
+          "identifier": "FSP403326",
+          "licenceGranted": "2020-08-12",
+          "licenceCategory": "Derivatives issuers",
+          "reportedStatus": "ACTIVE",
+          "limitations": "Search index reports crawled today; opened page cached three months; cache-busted page unavailable."
+        },
+        {
+          "source": "https://www.fma.govt.nz/business/licensed-providers/?BasicSearch=Black+Bull+Group+Limited",
+          "reviewDate": "2026-12-05",
+          "evidenceType": "official regulator directory search index",
+          "finding": "Identical entity and FSP number licensed as derivatives issuer; direct open failed."
+        }
+      ]
+    },
+    {
+      "originalRow": 11,
+      "slug": "blueberry",
+      "regulator": "ASIC",
+      "original": {
+        "regulator": "ASIC — Blueberry Australia Pty Ltd (January 2026 issuer report; current licence check pending)",
+        "licence": null,
+        "jurisdiction": "Australia",
+        "status": "unverified",
+        "url": "https://download.asic.gov.au/media/tq0he35c/rep828-published-20-january-2026.pdf",
+        "verifiedAt": null
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-asic-reviewed-2026-12-05.json",
+      "run": 47480105144,
+      "observedAt": "2026-12-05T04:43:02.592608+00:00",
+      "source": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+      "reason": "Listed in ASIC's official current AFS licensee dataset extract dated 3 December 2026 (retrieved 5 December 2026). General advice, issuing/dealing and market making in derivatives and FX contracts for retail and wholesale clients; specified deposit/payment product advice and dealing on behalf of another person. Weekly snapshot, not a live status guarantee; regulator-approved domains not established in this extract.",
+      "development": {
+        "slug": "blueberry",
+        "regulator": "ASIC",
+        "license_number": "535887",
+        "legal_entity": "Blueberry Australia Pty Ltd",
+        "status": "verified",
+        "verification_url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+        "verified_at": "2026-12-05 04:43:02.592608+00"
+      }
+    },
+    {
+      "originalRow": 12,
+      "slug": "capex",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Key Way Investments Ltd",
+        "licence": "292/16",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/77479/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:19:14.674877+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/77479/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 9. Approved domains: www.capex.com/cz; www.capex.com/de; www.capex.com/el; www.capex.com/es; www.capex.com/eu; www.capex.com/hu; www.capex.com/it; www.capex.com/pl; www.capex.com/ro; www.keywayinvestments.com; www.keywayinvestments.ro. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "capex",
+        "regulator": "CySEC",
+        "license_number": "292/16",
+        "legal_entity": "Key Way Investments Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/77479/",
+        "verified_at": "2026-12-05 04:19:14.674877+00"
+      }
+    },
+    {
+      "originalRow": 13,
+      "slug": "capital-com",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Capital Com SV Investments Ltd",
+        "licence": "319/17",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/42294/",
+        "verifiedAt": "2026-11-25 04:36:14.493724+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:19:27.094627+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/42294/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: capital.com/de-at/; capital.com/de-de/; capital.com/el-gr/; capital.com/en-eu/; capital.com/es-es/; capital.com/fr-fr/; capital.com/hu-hu/; capital.com/it-it/; capital.com/nl-nl/; capital.com/pl-pl/; https://capital.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "capital-com",
+        "regulator": "CySEC",
+        "license_number": "319/17",
+        "legal_entity": "Capital Com SV Investments Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/42294/",
+        "verified_at": "2026-12-05 04:19:27.094627+00"
+      }
+    },
+    {
+      "originalRow": 14,
+      "slug": "cfi",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Credit Financier Invest (CFI) Ltd",
+        "licence": "179/12",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37696/",
+        "verifiedAt": "2026-11-25 04:45:07.420833+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:19:27.973301+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37696/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.cfi.trade. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "cfi",
+        "regulator": "CySEC",
+        "license_number": "179/12",
+        "legal_entity": "Credit Financier Invest (CFI) Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37696/",
+        "verified_at": "2026-12-05 04:19:27.973301+00"
+      }
+    },
+    {
+      "originalRow": 15,
+      "slug": "charles-schwab",
+      "regulator": "CFTC",
+      "original": {
+        "regulator": "CFTC — Charles Schwab Futures and Forex LLC (FCM)",
+        "licence": null,
+        "jurisdiction": "United States",
+        "status": "verified",
+        "url": "https://www.cftc.gov/sites/default/files/2026-11/01%20-%20FCM%20Webpage%20Update%20-%20September%202026.pdf",
+        "verifiedAt": "2026-11-25 05:47:09.118514+00"
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-remaining-access-reviewed-2026-12-05.json",
+      "run": 47478863298,
+      "observedAt": "2026-12-05T04:29:05.485915+00:00",
+      "source": "https://basic.nfa.futures.org/",
+      "reason": "NFA BASIC connection failed; original dated monthly CFTC report does not establish present authorization.",
+      "development": {
+        "slug": "charles-schwab",
+        "regulator": "CFTC",
+        "license_number": null,
+        "legal_entity": "Charles Schwab Futures and Forex LLC",
+        "status": "unverified",
+        "verification_url": "https://www.cftc.gov/sites/default/files/2026-11/01%20-%20FCM%20Webpage%20Update%20-%20September%202026.pdf",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 16,
+      "slug": "cmc-markets",
+      "regulator": "DFSA",
+      "original": {
+        "regulator": "DFSA — CMC Markets Middle East Limited",
+        "licence": "F002740",
+        "jurisdiction": "Dubai (DIFC), UAE",
+        "status": "verified",
+        "url": "https://www.dfsa.ae/public-register/firms/cmc-markets-middle-east-limited",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-dfsa-review-batch-2026-12-05.json",
+      "run": 47473777487,
+      "observedAt": "2026-12-05T03:32:26.730161+00:00",
+      "source": "https://www.dfsa.ae/public-register/firms/cmc-markets-middle-east-limited",
+      "reason": "Carrying on authorised Financial Services with or for Retail Clients Holding or Controlling Client Assets Financial Service Investments Arranging Deals in Investments Futures, Options, Shares Dealing in Investments as Principal Futures, Options, Shares Dealing in Investments as Agent Futures, Options, Shares Arranging Custody Futures, Options, Shares Restrictions Dealing in Investments as Principal is limited to deals undertaken on a Matched Principal basis only.",
+      "development": {
+        "slug": "cmc-markets",
+        "regulator": "DFSA",
+        "license_number": "F002740",
+        "legal_entity": "CMC Markets Middle East Limited",
+        "status": "verified",
+        "verification_url": "https://www.dfsa.ae/public-register/firms/cmc-markets-middle-east-limited",
+        "verified_at": "2026-12-05 03:32:26.730161+00"
+      }
+    },
+    {
+      "originalRow": 17,
+      "slug": "colmex-pro",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Colmex Pro Ltd",
+        "licence": "123/10",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37695/",
+        "verifiedAt": "2026-11-25 04:45:07.420833+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:03.068515+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37695/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "colmex-pro",
+        "regulator": "CySEC",
+        "license_number": "123/10",
+        "legal_entity": "Colmex Pro Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37695/",
+        "verified_at": "2026-12-05 03:41:03.068515+00"
+      }
+    },
+    {
+      "originalRow": 18,
+      "slug": "d-prime",
+      "regulator": "FCA",
+      "original": {
+        "regulator": "FCA — D Prime Vanuatu Limited (UK warning listed 13 November 2026; current home licence pending)",
+        "licence": null,
+        "jurisdiction": "United Kingdom",
+        "status": "unverified",
+        "url": "https://www.fca.org.uk/news-warnings-glossary/d",
+        "verifiedAt": null
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-remaining-access-reviewed-2026-12-05.json",
+      "run": 47478863298,
+      "observedAt": "2026-12-05T04:29:06.428060+00:00",
+      "source": "https://register.fca.org.uk/s/search?q=D%20Prime%20Vanuatu%20Limited&type=Companies",
+      "reason": "UK warning remains unverified for authorization; separate VFSC current index and cached register identify active home-country classes A/B/C. Separate company number is not a verified licence identifier.",
+      "development": {
+        "slug": "d-prime",
+        "regulator": "FCA",
+        "license_number": null,
+        "legal_entity": "D Prime Vanuatu Limited",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news-warnings-glossary/d",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      },
+      "supplementalEvidence": [
+        {
+          "source": "https://www.vfsc.vu/financial-dealers-licensee-list/",
+          "reviewDate": "2026-12-05",
+          "finding": "Financial Dealers Licensee List exact entity, 17 April 2023, company number 700238, classes A/B/C, active; current indexed extract matches opened cached copy.",
+          "identifierType": "Company number, not independent licence number",
+          "limitations": "UK warning unchanged; current UK authorization not established."
+        }
+      ]
+    },
+    {
+      "originalRow": 19,
+      "slug": "dukascopy",
+      "regulator": "FINMA",
+      "original": {
+        "regulator": "FINMA — Dukascopy Bank SA",
+        "licence": null,
+        "jurisdiction": "Switzerland",
+        "status": "verified",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?la=de",
+        "verifiedAt": "2026-11-25 05:47:09.118514+00"
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-remaining-access-reviewed-2026-12-05.json",
+      "run": 47478863298,
+      "observedAt": "2026-12-05T04:29:09.581654+00:00",
+      "source": "https://www.finma.ch/en/finma-public/authorised-institutions-individuals-and-products/",
+      "reason": "Exact 30 November 2026 FINMA French bank list entry retrieved; no separate licence identifier and screenshot unavailable. Dated bank authorization observation; not a current numbered licence badge.",
+      "development": {
+        "slug": "dukascopy",
+        "regulator": "FINMA",
+        "license_number": null,
+        "legal_entity": "Dukascopy Bank SA",
+        "status": "unverified",
+        "verification_url": "https://www.finma.ch/fr/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?hash=BFE26CE88A3155CBEF75798253490020&sc_lang=fr",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      },
+      "supplementalEvidence": [
+        {
+          "source": "https://www.finma.ch/fr/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?hash=BFE26CE88A3155CBEF75798253490020&sc_lang=fr",
+          "reviewDate": "2026-12-05",
+          "documentDate": "2026-11-30",
+          "page": 6,
+          "finding": "Bank category 5; exact entity; no cessation mark in extracted row.",
+          "limitations": "PDF text retrieved; screenshot unavailable. No numbered licence."
+        }
+      ]
+    },
+    {
+      "originalRow": 20,
+      "slug": "easymarkets",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Easy Forex Trading Ltd",
+        "licence": "079/07",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37685/",
+        "verifiedAt": "2026-11-25 04:42:19.857276+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:19:38.586748+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37685/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 2,4,9 Client order execution: 2,4,9 Own-account dealing: 2,4,9. Approved domains: easy-markets.com/eu; easymarkets.eu; https://www.easy-markets.com/; https://www.emarkets-global.com/eu/; www.easy-forex.com; www.easy-forex.com/eu; www.emarkets-global.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "easymarkets",
+        "regulator": "CySEC",
+        "license_number": "079/07",
+        "legal_entity": "Easy Forex Trading Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37685/",
+        "verified_at": "2026-12-05 04:19:38.586748+00"
+      }
+    },
+    {
+      "originalRow": 21,
+      "slug": "eightcap",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Eightcap EU Ltd",
+        "licence": "246/14",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40651/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:19:39.116212+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40651/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: https://www.eightcap.com/en-eu/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "eightcap",
+        "regulator": "CySEC",
+        "license_number": "246/14",
+        "legal_entity": "Eightcap EU Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40651/",
+        "verified_at": "2026-12-05 04:19:39.116212+00"
+      }
+    },
+    {
+      "originalRow": 22,
+      "slug": "equiti",
+      "regulator": "FCA",
+      "original": {
+        "regulator": "FCA — Equiti Capital UK Limited",
+        "licence": "528328",
+        "jurisdiction": "United Kingdom",
+        "status": "unverified",
+        "url": "https://www.fca.org.uk/news/warnings/fx-digital-fx-digitalcom-clone-fca-authorised-firm",
+        "verifiedAt": null
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-remaining-access-reviewed-2026-12-05.json",
+      "run": 47478863298,
+      "observedAt": "2026-12-05T04:29:10.783808+00:00",
+      "source": "https://register.fca.org.uk/s/search?q=528328&type=Companies",
+      "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
+      "development": {
+        "slug": "equiti",
+        "regulator": "FCA",
+        "license_number": "528328",
+        "legal_entity": "Equiti Capital UK Limited",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/fx-digital-fx-digitalcom-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 23,
+      "slug": "errante",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Notely Trading Ltd",
+        "licence": "383/20",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:08.858684+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86468/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "errante",
+        "regulator": "CySEC",
+        "license_number": "383/20",
+        "legal_entity": "Notely Trading Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86468/",
+        "verified_at": "2026-12-05 03:41:08.858684+00"
+      }
+    },
+    {
+      "originalRow": 24,
+      "slug": "etoro",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Etoro (Europe) Ltd",
+        "licence": "109/10",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37683/",
+        "verifiedAt": "2026-11-25 04:36:14.493724+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:16.431459+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37683/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "etoro",
+        "regulator": "CySEC",
+        "license_number": "109/10",
+        "legal_entity": "Etoro (Europe) Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37683/",
+        "verified_at": "2026-12-05 03:41:16.431459+00"
+      }
+    },
+    {
+      "originalRow": 25,
+      "slug": "exness",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Exness (Cy) Ltd",
+        "licence": "178/12",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37681/",
+        "verifiedAt": "2026-11-25 04:36:14.493724+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:19:49.409433+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37681/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4. Approved domains: www.exness.eu. Permissions are entity-specific; additional eligibility and restrictions may apply. Broker's Cyprus legal disclosure states that this entity does not serve retail clients or individual investors (exness.eu); this is not a retail licence endorsement.",
+      "development": {
+        "slug": "exness",
+        "regulator": "CySEC",
+        "license_number": "178/12",
+        "legal_entity": "Exness (Cy) Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37681/",
+        "verified_at": "2026-12-05 04:19:49.409433+00"
+      }
+    },
+    {
+      "originalRow": 26,
+      "slug": "fbs",
+      "regulator": "FSA",
+      "original": {
+        "regulator": "FSA — FBS Trading (Seychelles) Ltd",
+        "licence": null,
+        "jurisdiction": "Seychelles",
+        "status": "verified",
+        "url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verifiedAt": "2026-11-25 05:46:03.966565+00"
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:20:10.259730+00:00",
+      "source": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+      "reason": "Exact named entities listed; licence numbers and exact category boundaries not established in captured excerpts. No active licence badge.",
+      "development": {
+        "slug": "fbs",
+        "regulator": "FSA",
+        "license_number": null,
+        "legal_entity": "FBS Trading (Seychelles) Ltd",
+        "status": "unverified",
+        "verification_url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 27,
+      "slug": "finansero",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Global Trade CIF Ltd",
+        "licence": "190/13",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:19:49.149759+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37572/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.finansero.com; www.globaltradecif.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "finansero",
+        "regulator": "CySEC",
+        "license_number": "190/13",
+        "legal_entity": "Global Trade CIF Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37572/",
+        "verified_at": "2026-12-05 04:19:49.149759+00"
+      }
+    },
+    {
+      "originalRow": 28,
+      "slug": "finpros",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Finquotes Financial (Cyprus) Ltd",
+        "licence": "418/22",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/94428/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:13.000441+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/94428/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "finpros",
+        "regulator": "CySEC",
+        "license_number": "418/22",
+        "legal_entity": "Finquotes Financial (Cyprus) Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/94428/",
+        "verified_at": "2026-12-05 03:41:13.000441+00"
+      }
+    },
+    {
+      "originalRow": 29,
+      "slug": "forex-com",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — StoneX Europe Ltd",
+        "licence": "400/21",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/90368/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-exceptions-reviewed-2026-12-05.json",
+      "run": 47478796483,
+      "observedAt": "2026-12-05T04:28:24.997331+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/90368/",
+      "reason": "Licensed-list entry matched; no status flag or former-licence match on reviewed register. Services (official instrument codes): Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10. Approved domains: https://www.forex.com/de-de/; https://www.forex.com/pl-pl/; www.forex.com/ie. Permissions are entity-specific; eligibility and additional restrictions may apply.",
+      "development": {
+        "slug": "forex-com",
+        "regulator": "CySEC",
+        "license_number": "400/21",
+        "legal_entity": "StoneX Europe Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/90368/",
+        "verified_at": "2026-12-05 04:28:24.997331+00"
+      }
+    },
+    {
+      "originalRow": 30,
+      "slug": "fortrade",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Fortrade Cyprus Ltd",
+        "licence": "385/20",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:17.426218+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86639/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "fortrade",
+        "regulator": "CySEC",
+        "license_number": "385/20",
+        "legal_entity": "Fortrade Cyprus Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86639/",
+        "verified_at": "2026-12-05 03:41:17.426218+00"
+      }
+    },
+    {
+      "originalRow": 31,
+      "slug": "fp-markets",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — First Prudential Markets Ltd",
+        "licence": "371/18",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/82198/",
+        "verifiedAt": "2026-11-25 04:37:50.287652+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:00.211086+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/82198/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9. Approved domains: www.fpmarkets.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "fp-markets",
+        "regulator": "CySEC",
+        "license_number": "371/18",
+        "legal_entity": "First Prudential Markets Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/82198/",
+        "verified_at": "2026-12-05 04:20:00.211086+00"
+      }
+    },
+    {
+      "originalRow": 32,
+      "slug": "fusion-markets",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Fusion Markets EU Ltd",
+        "licence": "444/24",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/98248/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:05.144111+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/98248/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9. Approved domains: www.fusionmarkets.com/eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "fusion-markets",
+        "regulator": "CySEC",
+        "license_number": "444/24",
+        "legal_entity": "Fusion Markets EU Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/98248/",
+        "verified_at": "2026-12-05 04:20:05.144111+00"
+      }
+    },
+    {
+      "originalRow": 33,
+      "slug": "fxcc",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — FX Central Clearing Ltd",
+        "licence": "121/10",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37673/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:11.868458+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37673/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.fxcc.eu/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "fxcc",
+        "regulator": "CySEC",
+        "license_number": "121/10",
+        "legal_entity": "FX Central Clearing Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37673/",
+        "verified_at": "2026-12-05 04:20:11.868458+00"
+      }
+    },
+    {
+      "originalRow": 34,
+      "slug": "fxcm",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Stratos Europe Ltd",
+        "licence": "392/20",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:17.926802+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88692/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,3,4,9 Client order execution: 1,3,4,9 Own-account dealing: 1,3,4,9. Approved domains: http://fxcm.com/espana; http://fxcm.com/eu; http://fxcm.com/fr; http://fxcm.com/gr; http://fxcm.com/it; http://www.fxcm.com/de; https://www.fxcm.com/nl/; https://www.fxcm.com/pl/; https://www.fxcm.com/se/; https://www.tradu.com/eu; www.stratos.support/eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "fxcm",
+        "regulator": "CySEC",
+        "license_number": "392/20",
+        "legal_entity": "Stratos Europe Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88692/",
+        "verified_at": "2026-12-05 04:20:17.926802+00"
+      }
+    },
+    {
+      "originalRow": 35,
+      "slug": "fxglobe",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — FXGLOBE Ltd",
+        "licence": "205/13",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37672/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:19.685816+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37672/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "fxglobe",
+        "regulator": "CySEC",
+        "license_number": "205/13",
+        "legal_entity": "FXGLOBE Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37672/",
+        "verified_at": "2026-12-05 03:41:19.685816+00"
+      }
+    },
+    {
+      "originalRow": 36,
+      "slug": "fxgrow",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Growell Capital Ltd",
+        "licence": "214/13",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37666/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:23.285637+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37666/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 9 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.fxgrow.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "fxgrow",
+        "regulator": "CySEC",
+        "license_number": "214/13",
+        "legal_entity": "Growell Capital Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37666/",
+        "verified_at": "2026-12-05 04:20:23.285637+00"
+      }
+    },
+    {
+      "originalRow": 37,
+      "slug": "fxgt",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — GT Investment Services Ltd",
+        "licence": "382/20",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86307/",
+        "verifiedAt": "2026-11-25 04:42:19.857276+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-exceptions-reviewed-2026-12-05.json",
+      "run": 47478796483,
+      "observedAt": "2026-12-05T04:28:28.417846+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86307/",
+      "reason": "Licensed-list entry matched; no status flag or former-licence match on reviewed register. Services (official instrument codes): Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10. Approved domains: www.fxgt.eu. Permissions are entity-specific; eligibility and additional restrictions may apply. Broker's official security-of-funds disclosure limits GT Investment Services Ltd to eligible counterparties; not a retail authorization.",
+      "development": {
+        "slug": "fxgt",
+        "regulator": "CySEC",
+        "license_number": "382/20",
+        "legal_entity": "GT Investment Services Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86307/",
+        "verified_at": "2026-12-05 04:28:28.417846+00"
+      }
+    },
+    {
+      "originalRow": 38,
+      "slug": "fxopen",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — FXOpen EU Ltd",
+        "licence": "194/13",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37576/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:20.611147+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37576/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "fxopen",
+        "regulator": "CySEC",
+        "license_number": "194/13",
+        "legal_entity": "FXOpen EU Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37576/",
+        "verified_at": "2026-12-05 03:41:20.611147+00"
+      }
+    },
+    {
+      "originalRow": 39,
+      "slug": "fxpesa",
+      "regulator": "CMA",
+      "original": {
+        "regulator": "CMA — EGM Securities Limited (FX Pesa)",
+        "licence": "107",
+        "jurisdiction": "Kenya",
+        "status": "verified",
+        "url": "https://licensees.cma.or.ke/licenses/5/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:19:52.866954+00:00",
+      "source": "https://licensees.cma.or.ke/licenses/5/?q=107",
+      "reason": "Exact current licensed-category and licence search matched. Non-dealing online foreign exchange broker category; no dealing authority inferred. Regulator-listed website: https://www.fxpesa.com/",
+      "development": {
+        "slug": "fxpesa",
+        "regulator": "CMA",
+        "license_number": "107",
+        "legal_entity": "EGM Securities Limited",
+        "status": "verified",
+        "verification_url": "https://licensees.cma.or.ke/licenses/5/?q=107",
+        "verified_at": "2026-12-05 04:19:52.866954+00"
+      }
+    },
+    {
+      "originalRow": 40,
+      "slug": "fxpro",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — FXPRO Financial Services Ltd",
+        "licence": "078/07",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37670/",
+        "verifiedAt": "2026-11-25 04:36:14.493724+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:33.096983+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37670/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,9 Client order execution: 4,5,9 Own-account dealing: 4,5,9 Portfolio management: 1,2,3,4,5,9 Investment advice: 1,2,3,4,5,9. Approved domains: fxpro.com.au; fxpro.org.cn; www.fxpro-thailand.com; www.fxpro-vn.com; www.fxpro.ae; www.fxpro.cn; www.fxpro.co.uk; www.fxpro.com; www.fxpro.com.my; www.fxpro.cz; www.fxpro.de; www.fxpro.dk; www.fxpro.ee; www.fxpro.es; www.fxpro.fr; www.fxpro.hr; www.fxpro.hu; www.fxpro.it; www.fxpro.no; www.fxpro.pl; www.fxpro.ro; www.fxpro.ru; www.fxpro.se; www.fxpro.vn. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "fxpro",
+        "regulator": "CySEC",
+        "license_number": "078/07",
+        "legal_entity": "FXPRO Financial Services Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37670/",
+        "verified_at": "2026-12-05 04:20:33.096983+00"
+      }
+    },
+    {
+      "originalRow": 41,
+      "slug": "gbe-brokers",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — GBE Brokers Ltd",
+        "licence": "240/14",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40644/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:22.079717+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40644/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "gbe-brokers",
+        "regulator": "CySEC",
+        "license_number": "240/14",
+        "legal_entity": "GBE Brokers Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40644/",
+        "verified_at": "2026-12-05 03:41:22.079717+00"
+      }
+    },
+    {
+      "originalRow": 42,
+      "slug": "go-markets",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Go Markets Ltd",
+        "licence": "322/17",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/42449/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:25.036209+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/42449/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "go-markets",
+        "regulator": "CySEC",
+        "license_number": "322/17",
+        "legal_entity": "GO Markets Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/42449/",
+        "verified_at": "2026-12-05 03:41:25.036209+00"
+      }
+    },
+    {
+      "originalRow": 43,
+      "slug": "hantec-markets",
+      "regulator": "FCA",
+      "original": {
+        "regulator": "FCA — Hantec Markets Limited",
+        "licence": "502635",
+        "jurisdiction": "United Kingdom",
+        "status": "unverified",
+        "url": "https://www.fca.org.uk/news/warnings/live-forex-times-clone-fca-authorised-firm",
+        "verifiedAt": null
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-remaining-access-reviewed-2026-12-05.json",
+      "run": 47478863298,
+      "observedAt": "2026-12-05T04:29:13.521065+00:00",
+      "source": "https://register.fca.org.uk/s/search?q=502635&type=Companies",
+      "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
+      "development": {
+        "slug": "hantec-markets",
+        "regulator": "FCA",
+        "license_number": "502635",
+        "legal_entity": "Hantec Markets Limited",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/live-forex-times-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 44,
+      "slug": "hfm",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — HF Markets (Europe) Ltd",
+        "licence": "183/12",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37662/",
+        "verifiedAt": "2026-11-25 04:36:14.493724+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:33.700260+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37662/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10 Investment advice: 1,2,3,4,5,6,7,8,9,10. Approved domains: https://www.hfaffiliates.com/eu/en/index.html; www.hfeu.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "hfm",
+        "regulator": "CySEC",
+        "license_number": "183/12",
+        "legal_entity": "HF Markets (Europe) Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37662/",
+        "verified_at": "2026-12-05 04:20:33.70026+00"
+      }
+    },
+    {
+      "originalRow": 45,
+      "slug": "hycm",
+      "regulator": "FCA",
+      "original": {
+        "regulator": "FCA — HYCM Capital Markets (UK) Limited",
+        "licence": "186171",
+        "jurisdiction": "United Kingdom",
+        "status": "unverified",
+        "url": "https://www.fca.org.uk/news/warnings/hycmcapitalmarkets-clone-fca-authorised-firm",
+        "verifiedAt": null
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-remaining-access-reviewed-2026-12-05.json",
+      "run": 47478863298,
+      "observedAt": "2026-12-05T04:29:15.963383+00:00",
+      "source": "https://register.fca.org.uk/s/search?q=186171&type=Companies",
+      "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
+      "development": {
+        "slug": "hycm",
+        "regulator": "FCA",
+        "license_number": "186171",
+        "legal_entity": "HYCM Capital Markets (UK) Limited",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/hycmcapitalmarkets-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 46,
+      "slug": "ic-markets",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — IC Markets (EU) Ltd",
+        "licence": "362/18",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80418/",
+        "verifiedAt": "2026-11-25 04:37:50.287652+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:43.060785+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80418/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,9 Client order execution: 1,9 Own-account dealing: 1,9. Approved domains: https://www.ic.com/eu; www.icmarkets.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "ic-markets",
+        "regulator": "CySEC",
+        "license_number": "362/18",
+        "legal_entity": "IC Markets (EU) Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80418/",
+        "verified_at": "2026-12-05 04:20:43.060785+00"
+      }
+    },
+    {
+      "originalRow": 47,
+      "slug": "iforex",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — ICFD Ltd",
+        "licence": "143/11",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37660/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:30.744676+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37660/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "iforex",
+        "regulator": "CySEC",
+        "license_number": "143/11",
+        "legal_entity": "ICFD Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37660/",
+        "verified_at": "2026-12-05 03:41:30.744676+00"
+      }
+    },
+    {
+      "originalRow": 48,
+      "slug": "ig",
+      "regulator": "DFSA",
+      "original": {
+        "regulator": "DFSA — IG Limited",
+        "licence": "F001780",
+        "jurisdiction": "Dubai (DIFC), UAE",
+        "status": "verified",
+        "url": "https://www.dfsa.ae/public-register/firms/ig-limited",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-current-review-2026-12-05.json",
+      "run": 47473085866,
+      "observedAt": "2026-12-05T03:25:12.934529+00:00",
+      "source": "https://www.dfsa.ae/public-register/firms/ig-limited",
+      "reason": "Carrying on authorised Financial Services with or for Retail Clients Holding or Controlling Client Assets Financial Service Investments Arranging Deals in Investments Certificates, Debentures, Futures, Options, Shares, Structured Products, Warrants, Units, Crypto Tokens Dealing in Investments as Principal Certificates, Debentures, Futures, Options, Shares, Structured Products, Warrants, Units, Crypto Tokens Providing Custody Certificates, Debentures, Shares, Units Restrictions Dealing in Investments as Principal is limited to deals undertaken on a Matched Principal basis only.",
+      "development": {
+        "slug": "ig",
+        "regulator": "DFSA",
+        "license_number": "F001780",
+        "legal_entity": "IG Limited",
+        "status": "verified",
+        "verification_url": "https://www.dfsa.ae/public-register/firms/ig-limited",
+        "verified_at": "2026-12-05 03:25:12.934529+00"
+      }
+    },
+    {
+      "originalRow": 49,
+      "slug": "ingot-brokers",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Ingot Brokers Europe Ltd",
+        "licence": "462/25",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/101696/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:28.006760+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/101696/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "ingot-brokers",
+        "regulator": "CySEC",
+        "license_number": "462/25",
+        "legal_entity": "Ingot Brokers Europe Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/101696/",
+        "verified_at": "2026-12-05 03:41:28.00676+00"
+      }
+    },
+    {
+      "originalRow": 50,
+      "slug": "instaforex",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Instant Trading EU Ltd",
+        "licence": "266/15",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/71294/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:45.451991+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/71294/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.forexmart.eu; www.instaforex.eu; www.instatradesolution.hu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "instaforex",
+        "regulator": "CySEC",
+        "license_number": "266/15",
+        "legal_entity": "Instant Trading EU Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/71294/",
+        "verified_at": "2026-12-05 04:20:45.451991+00"
+      }
+    },
+    {
+      "originalRow": 51,
+      "slug": "interactive-brokers",
+      "regulator": "MAS",
+      "original": {
+        "regulator": "MAS — Interactive Brokers Singapore Pte. Ltd.",
+        "licence": null,
+        "jurisdiction": "Singapore",
+        "status": "verified",
+        "url": "https://eservices.mas.gov.sg/fid/institution/detail/230005-INTERACTIVE-BROKERS-SINGAPORE-PTE-LTD",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:20:01.305683+00:00",
+      "source": "https://eservices.mas.gov.sg/fid/institution/detail/230005-INTERACTIVE-BROKERS-SINGAPORE-PTE-LTD",
+      "reason": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in securities, collective investment schemes, exchange-traded and OTC derivatives, leveraged spot FX; product financing and custody. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+      "development": {
+        "slug": "interactive-brokers",
+        "regulator": "MAS",
+        "license_number": null,
+        "legal_entity": "Interactive Brokers Singapore Pte. Ltd.",
+        "status": "unverified",
+        "verification_url": "https://eservices.mas.gov.sg/fid/institution/detail/230005-INTERACTIVE-BROKERS-SINGAPORE-PTE-LTD",
+        "verified_at": null
+      }
+    },
+    {
+      "originalRow": 52,
+      "slug": "ironfx",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Notesco Financial Services Ltd",
+        "licence": "125/10",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:53.588538+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37655/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.fxlift.eu; www.ironfx.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "ironfx",
+        "regulator": "CySEC",
+        "license_number": "125/10",
+        "legal_entity": "Notesco Financial Services Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37655/",
+        "verified_at": "2026-12-05 04:20:53.588538+00"
+      }
+    },
+    {
+      "originalRow": 53,
+      "slug": "jfd",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — JFD Group Ltd",
+        "licence": "150/11",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37654/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:20:56.175015+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37654/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,9 Portfolio management: 1,2,3,4,5,6,7,8,9,10 Investment advice: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.jfdbrokers.com; www.jfdchange.com; www.jfdeurope.com; www.jfdpartners.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "jfd",
+        "regulator": "CySEC",
+        "license_number": "150/11",
+        "legal_entity": "JFD Group Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37654/",
+        "verified_at": "2026-12-05 04:20:56.175015+00"
+      }
+    },
+    {
+      "originalRow": 54,
+      "slug": "justmarkets",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — JustMarkets Ltd",
+        "licence": "401/21",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/91036/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:04.385460+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/91036/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9 Portfolio management: 9 Investment advice: 9. Approved domains: justmarkets.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "justmarkets",
+        "regulator": "CySEC",
+        "license_number": "401/21",
+        "legal_entity": "JustMarkets Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/91036/",
+        "verified_at": "2026-12-05 04:21:04.38546+00"
+      }
+    },
+    {
+      "originalRow": 55,
+      "slug": "key-to-trading",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Kleis EU LTD",
+        "licence": "436/23",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:31.800704+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/95736/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "key-to-trading",
+        "regulator": "CySEC",
+        "license_number": "436/23",
+        "legal_entity": "Kleis EU Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/95736/",
+        "verified_at": "2026-12-05 03:41:31.800704+00"
+      }
+    },
+    {
+      "originalRow": 56,
+      "slug": "libertex",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Indication Investments Ltd",
+        "licence": "164/12",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37658/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-exceptions-reviewed-2026-12-05.json",
+      "run": 47478796483,
+      "observedAt": "2026-12-05T04:28:38.467639+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37658/",
+      "reason": "Licensed-list entry matched; no status flag or former-licence match on reviewed register. Services (official instrument codes): Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10. Approved domains: https://libertex.com; www.libertex.de. Permissions are entity-specific; eligibility and additional restrictions may apply.",
+      "development": {
+        "slug": "libertex",
+        "regulator": "CySEC",
+        "license_number": "164/12",
+        "legal_entity": "Indication Investments Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37658/",
+        "verified_at": "2026-12-05 04:28:38.467639+00"
+      }
+    },
+    {
+      "originalRow": 57,
+      "slug": "lirunex",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Lirunex Ltd",
+        "licence": "338/17",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/44669/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:40.641166+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/44669/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "lirunex",
+        "regulator": "CySEC",
+        "license_number": "338/17",
+        "legal_entity": "Lirunex Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/44669/",
+        "verified_at": "2026-12-05 03:41:40.641166+00"
+      }
+    },
+    {
+      "originalRow": 58,
+      "slug": "liteforex",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Liteforex (Europe) Ltd",
+        "licence": "093/08",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37642/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:15.542977+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37642/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: de.liteforex.eu; es.liteforex.eu; fr.liteforex.eu; it.liteforex.eu; pt.liteforex.eu; ru.liteforex.eu; social.liteforex.eu; www.liteforex.eu; www.liteforex.pl. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "liteforex",
+        "regulator": "CySEC",
+        "license_number": "093/08",
+        "legal_entity": "Liteforex (Europe) Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37642/",
+        "verified_at": "2026-12-05 04:21:15.542977+00"
+      }
+    },
+    {
+      "originalRow": 59,
+      "slug": "lmax-global",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — LMAX Broker Europe Ltd",
+        "licence": "310/16",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:17.728015+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/38465/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.lmax.com/global//eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "lmax-global",
+        "regulator": "CySEC",
+        "license_number": "310/16",
+        "legal_entity": "LMAX Broker Europe Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/38465/",
+        "verified_at": "2026-12-05 04:21:17.728015+00"
+      }
+    },
+    {
+      "originalRow": 60,
+      "slug": "m4markets",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Harindale Ltd",
+        "licence": "301/16",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/79360/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:26.143763+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/79360/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.m4markets.eu/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "m4markets",
+        "regulator": "CySEC",
+        "license_number": "301/16",
+        "legal_entity": "Harindale Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/79360/",
+        "verified_at": "2026-12-05 04:21:26.143763+00"
+      }
+    },
+    {
+      "originalRow": 61,
+      "slug": "markets-com",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Safecap Investments Ltd",
+        "licence": "092/08",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37601/",
+        "verifiedAt": "2026-11-25 04:45:07.420833+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:27.786133+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37601/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 9. Approved domains: www.markets.com/en. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "markets-com",
+        "regulator": "CySEC",
+        "license_number": "092/08",
+        "legal_entity": "Safecap Investments Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37601/",
+        "verified_at": "2026-12-05 04:21:27.786133+00"
+      }
+    },
+    {
+      "originalRow": 62,
+      "slug": "mitrade",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — MiTrade EU Limited",
+        "licence": "438/23",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:36.256331+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/96505/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,4,5,9 Client order execution: 1,4,5,9 Own-account dealing: 1,4,5,9. Approved domains: http://www.mitrade.eu/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "mitrade",
+        "regulator": "CySEC",
+        "license_number": "438/23",
+        "legal_entity": "MiTrade EU Limited",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/96505/",
+        "verified_at": "2026-12-05 04:21:36.256331+00"
+      }
+    },
+    {
+      "originalRow": 63,
+      "slug": "moneta-markets",
+      "regulator": "FSA",
+      "original": {
+        "regulator": "FSA — Moneta Markets Ltd",
+        "licence": null,
+        "jurisdiction": "Seychelles",
+        "status": "verified",
+        "url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verifiedAt": "2026-11-25 05:46:03.966565+00"
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:20:10.259730+00:00",
+      "source": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+      "reason": "Exact named entities listed; licence numbers and exact category boundaries not established in captured excerpts. No active licence badge.",
+      "development": {
+        "slug": "moneta-markets",
+        "regulator": "FSA",
+        "license_number": null,
+        "legal_entity": "Moneta Markets Ltd",
+        "status": "unverified",
+        "verification_url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 64,
+      "slug": "multibank-group",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — MEX Europe Ltd",
+        "licence": "430/23",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:47:42.29031+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:35.971539+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/94970/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.mexeurope.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "multibank-group",
+        "regulator": "CySEC",
+        "license_number": "430/23",
+        "legal_entity": "MEX Europe Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/94970/",
+        "verified_at": "2026-12-05 04:21:35.971539+00"
+      }
+    },
+    {
+      "originalRow": 65,
+      "slug": "multibank-group",
+      "regulator": "DFSA",
+      "original": {
+        "regulator": "DFSA — MEX Australia PTY LTD (DIFC branch; licence voluntarily withdrawn in 2022)",
+        "licence": null,
+        "jurisdiction": "Dubai (DIFC), UAE",
+        "status": "unverified",
+        "url": "https://www.dfsa.ae/alerts/clarification-regulatory-status-mex-australia-pty-ltd",
+        "verifiedAt": null
+      },
+      "disposition": "former or withdrawn authorization confirmed",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:19:57.482089+00:00",
+      "source": "https://www.dfsa.ae/alerts/clarification-regulatory-status-mex-australia-pty-ltd",
+      "reason": "The DFSA's 8 November 2022 notice records voluntary withdrawal of the MEX Australia PTY Ltd licence. On 5 December 2026 the exact official firm search still listed F004403 as withdrawn. Not an active authorization; does not determine the status of other group entities.",
+      "development": {
+        "slug": "multibank-group",
+        "regulator": "DFSA",
+        "license_number": "F004403",
+        "legal_entity": "MEX Australia PTY Ltd",
+        "status": "unverified",
+        "verification_url": "https://www.dfsa.ae/alerts/clarification-regulatory-status-mex-australia-pty-ltd",
+        "verified_at": null
+      }
+    },
+    {
+      "originalRow": 66,
+      "slug": "naga",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Naga Markets Europe Ltd",
+        "licence": "204/13",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:40.354956+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37704/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "naga",
+        "regulator": "CySEC",
+        "license_number": "204/13",
+        "legal_entity": "Naga Markets Europe Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37704/",
+        "verified_at": "2026-12-05 03:41:40.354956+00"
+      }
+    },
+    {
+      "originalRow": 67,
+      "slug": "oanda",
+      "regulator": "MAS",
+      "original": {
+        "regulator": "MAS — OANDA Asia Pacific Pte. Ltd.",
+        "licence": null,
+        "jurisdiction": "Singapore",
+        "status": "verified",
+        "url": "https://eservices.mas.gov.sg/fid/institution/detail/1792-OANDA-Asia-Pacific-Pte-Ltd",
+        "verifiedAt": "2026-11-25 05:46:03.966565+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:20:03.090043+00:00",
+      "source": "https://eservices.mas.gov.sg/fid/institution/detail/1792-OANDA-Asia-Pacific-Pte-Ltd",
+      "reason": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in OTC derivatives; exempt financial adviser for OTC derivatives advice and research. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+      "development": {
+        "slug": "oanda",
+        "regulator": "MAS",
+        "license_number": null,
+        "legal_entity": "OANDA Asia Pacific Pte. Ltd.",
+        "status": "unverified",
+        "verification_url": "https://eservices.mas.gov.sg/fid/institution/detail/1792-OANDA-Asia-Pacific-Pte-Ltd",
+        "verified_at": null
+      }
+    },
+    {
+      "originalRow": 68,
+      "slug": "octa",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Octa Markets Cyprus Ltd",
+        "licence": "372/18",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/81668/",
+        "verifiedAt": "2026-11-25 04:45:07.420833+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:46.721913+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/81668/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,4,9 Client order execution: 1,4,9 Own-account dealing: 1,4,9. Approved domains: www.octa.market; www.octa.markets; www.octa.trade; www.octa.trading; www.octabroker.eu; www.octaeu.com; www.octaeu.net; www.octaeu.org; www.octaeurope.com; www.octamarket.eu; www.octatrade.eu; www.octatrading.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "octa",
+        "regulator": "CySEC",
+        "license_number": "372/18",
+        "legal_entity": "Octa Markets Cyprus Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/81668/",
+        "verified_at": "2026-12-05 04:21:46.721913+00"
+      }
+    },
+    {
+      "originalRow": 69,
+      "slug": "oexn",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — OEXN Limited",
+        "licence": "423/22",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:48.547664+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/93856/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "oexn",
+        "regulator": "CySEC",
+        "license_number": "423/22",
+        "legal_entity": "OEXN Limited",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/93856/",
+        "verified_at": "2026-12-05 03:41:48.547664+00"
+      }
+    },
+    {
+      "originalRow": 70,
+      "slug": "oneroyal",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Royal Financial Trading (Cy) Ltd",
+        "licence": "312/16",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:47.154252+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/38531/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Investment advice: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.oneroyal.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "oneroyal",
+        "regulator": "CySEC",
+        "license_number": "312/16",
+        "legal_entity": "Royal Financial Trading (Cy) Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/38531/",
+        "verified_at": "2026-12-05 04:21:47.154252+00"
+      }
+    },
+    {
+      "originalRow": 71,
+      "slug": "oqtima",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Oqtima EU Ltd",
+        "licence": "406/21",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:56.435780+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/91839/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9. Approved domains: www.oqtima.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "oqtima",
+        "regulator": "CySEC",
+        "license_number": "406/21",
+        "legal_entity": "Oqtima EU Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/91839/",
+        "verified_at": "2026-12-05 04:21:56.43578+00"
+      }
+    },
+    {
+      "originalRow": 72,
+      "slug": "orbex",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — ORBEX Ltd",
+        "licence": "124/10",
+        "jurisdiction": "Cyprus",
+        "status": "unverified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37624/",
+        "verifiedAt": null
+      },
+      "disposition": "restricted authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:21:57.125235+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37624/",
+      "reason": "Official licence entry is under examination for voluntary renunciation. Not established as active or revoked. Approved domains on reviewed register: www.orbex.com.cy.",
+      "development": {
+        "slug": "orbex",
+        "regulator": "CySEC",
+        "license_number": "124/10",
+        "legal_entity": "ORBEX Ltd",
+        "status": "unverified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37624/",
+        "verified_at": null
+      }
+    },
+    {
+      "originalRow": 73,
+      "slug": "pepperstone",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Pepperstone EU Limited",
+        "licence": "388/20",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88151/",
+        "verifiedAt": "2026-11-25 04:36:14.493724+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:22:06.282759+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88151/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,4,5,9 Client order execution: 1,4,5,9 Own-account dealing: 1,4,5,9. Approved domains: https://pepperstone.com/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "pepperstone",
+        "regulator": "CySEC",
+        "license_number": "388/20",
+        "legal_entity": "Pepperstone EU Limited",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88151/",
+        "verified_at": "2026-12-05 04:22:06.282759+00"
+      }
+    },
+    {
+      "originalRow": 74,
+      "slug": "phillip-nova",
+      "regulator": "MAS",
+      "original": {
+        "regulator": "MAS — Phillip Nova Pte. Ltd.",
+        "licence": null,
+        "jurisdiction": "Singapore",
+        "status": "verified",
+        "url": "https://eservices.mas.gov.sg/fid/institution/detail/387-PHILLIP-NOVA-PTE-LTD",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:20:04.748514+00:00",
+      "source": "https://eservices.mas.gov.sg/fid/institution/detail/387-PHILLIP-NOVA-PTE-LTD",
+      "reason": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in securities, collective investment schemes, exchange-traded and OTC derivatives, leveraged spot FX; product financing, custody and specified exempt advisory activities. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+      "development": {
+        "slug": "phillip-nova",
+        "regulator": "MAS",
+        "license_number": null,
+        "legal_entity": "Phillip Nova Pte. Ltd.",
+        "status": "unverified",
+        "verification_url": "https://eservices.mas.gov.sg/fid/institution/detail/387-PHILLIP-NOVA-PTE-LTD",
+        "verified_at": null
+      }
+    },
+    {
+      "originalRow": 75,
+      "slug": "plus500",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Plus500CY Ltd",
+        "licence": "250/14",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40631/",
+        "verifiedAt": "2026-11-25 04:36:14.493724+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-exceptions-reviewed-2026-12-05.json",
+      "run": 47478796483,
+      "observedAt": "2026-12-05T04:28:45.493372+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40631/",
+      "reason": "Licensed-list entry matched; no status flag or former-licence match on reviewed register. Services (official instrument codes): Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10. Approved domains: www.plus500.ae; www.plus500.at; www.plus500.be; www.plus500.bg; www.plus500.ch; www.plus500.co; www.plus500.com; www.plus500.com.cy; www.plus500.com.hr; www.plus500.com.mt; www.plus500.com.mx; www.plus500.com.my; www.plus500.com.uy; www.plus500.cz; www.plus500.de; www.plus500.dk; www.plus500.ee; www.plus500.es; www.plus500.eu; www.plus500.fi; www.plus500.fr; www.plus500.gr; www.plus500.hr; www.plus500.hu; www.plus500.ie; www.plus500.is; www.plus500.it; www.plus500.li; www.plus500.lt; www.plus500.lu; www.plus500.lv; www.plus500.nl; www.plus500.no; www.plus500.pl; www.plus500.pt; www.plus500.ro; www.plus500.rs; www.plus500.ru; www.plus500.se; www.plus500.si; www.plus500.sk. Permissions are entity-specific; eligibility and additional restrictions may apply.",
+      "development": {
+        "slug": "plus500",
+        "regulator": "CySEC",
+        "license_number": "250/14",
+        "legal_entity": "Plus500CY Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40631/",
+        "verified_at": "2026-12-05 04:28:45.493372+00"
+      }
+    },
+    {
+      "originalRow": 76,
+      "slug": "pu-prime",
+      "regulator": "FSA",
+      "original": {
+        "regulator": "FSA — PU Prime Limited",
+        "licence": null,
+        "jurisdiction": "Seychelles",
+        "status": "verified",
+        "url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verifiedAt": "2026-11-25 05:46:03.966565+00"
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:20:10.259730+00:00",
+      "source": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+      "reason": "Exact named entities listed; licence numbers and exact category boundaries not established in captured excerpts. No active licence badge.",
+      "development": {
+        "slug": "pu-prime",
+        "regulator": "FSA",
+        "license_number": null,
+        "legal_entity": "PU Prime Limited",
+        "status": "unverified",
+        "verification_url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 77,
+      "slug": "purple-trading",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — L.F. Investment Ltd",
+        "licence": "271/15",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/72454/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:22:17.379231+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/72454/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,9 Client order execution: 1,2,3,4,5,9 Portfolio management: 1,2,3,4,5,9. Approved domains: www.purple-trading.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "purple-trading",
+        "regulator": "CySEC",
+        "license_number": "271/15",
+        "legal_entity": "L.F. Investment Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/72454/",
+        "verified_at": "2026-12-05 04:22:17.379231+00"
+      }
+    },
+    {
+      "originalRow": 78,
+      "slug": "saxo",
+      "regulator": "MAS",
+      "original": {
+        "regulator": "MAS — Saxo Capital Markets Pte. Ltd.",
+        "licence": null,
+        "jurisdiction": "Singapore",
+        "status": "verified",
+        "url": "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:20:06.439148+00:00",
+      "source": "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD",
+      "reason": "Official MAS directory lists this exact entity as a Capital Markets Services Licensee. Dealing in securities, collective investment schemes, exchange-traded and OTC derivatives, leveraged spot FX; product financing, custody and specified exempt research activities. A licence number is not displayed in this directory entry; numbered-licence verification badge withheld. No broader group authorization implied.",
+      "development": {
+        "slug": "saxo",
+        "regulator": "MAS",
+        "license_number": null,
+        "legal_entity": "Saxo Capital Markets Pte. Ltd.",
+        "status": "unverified",
+        "verification_url": "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD",
+        "verified_at": null
+      }
+    },
+    {
+      "originalRow": 79,
+      "slug": "scope-markets",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — SM Capital Markets Ltd",
+        "licence": "339/17",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:22:17.422469+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/45918/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.scopemarkets.eu; www.scopeprime.eu; www.smcapitalmarkets.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "scope-markets",
+        "regulator": "CySEC",
+        "license_number": "339/17",
+        "legal_entity": "SM Capital Markets Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/45918/",
+        "verified_at": "2026-12-05 04:22:17.422469+00"
+      }
+    },
+    {
+      "originalRow": 80,
+      "slug": "skilling",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Skilling Ltd",
+        "licence": "357/18",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/79572/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:22:27.100510+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/79572/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9 Own-account dealing: 9 Portfolio management: 9. Approved domains: www.skilling.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "skilling",
+        "regulator": "CySEC",
+        "license_number": "357/18",
+        "legal_entity": "Skilling Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/79572/",
+        "verified_at": "2026-12-05 04:22:27.10051+00"
+      }
+    },
+    {
+      "originalRow": 81,
+      "slug": "spreadex",
+      "regulator": "FCA",
+      "original": {
+        "regulator": "FCA — Spreadex Limited",
+        "licence": "190941",
+        "jurisdiction": "United Kingdom",
+        "status": "verified",
+        "url": "https://www.fca.org.uk/news/warnings/spreadex-ukcom-clone-fca-authorised-firm",
+        "verifiedAt": "2026-11-25 05:46:03.966565+00"
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-remaining-access-reviewed-2026-12-05.json",
+      "run": 47478863298,
+      "observedAt": "2026-12-05T04:29:18.532155+00:00",
+      "source": "https://register.fca.org.uk/s/search?q=190941&type=Companies",
+      "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
+      "development": {
+        "slug": "spreadex",
+        "regulator": "FCA",
+        "license_number": "190941",
+        "legal_entity": "Spreadex Limited",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/spreadex-ukcom-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 82,
+      "slug": "squaredfinancial",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Squared Financial (CY) Ltd",
+        "licence": "329/17",
+        "jurisdiction": "Cyprus",
+        "status": "unverified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/",
+        "verifiedAt": null
+      },
+      "disposition": "restricted authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:48.268571+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/",
+      "reason": "Under examination for voluntary renunciation; neither active authorization nor completed withdrawal established.",
+      "development": {
+        "slug": "squaredfinancial",
+        "regulator": "CySEC",
+        "license_number": "329/17",
+        "legal_entity": "Squared Financial (CY) Ltd",
+        "status": "unverified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/",
+        "verified_at": null
+      }
+    },
+    {
+      "originalRow": 83,
+      "slug": "swissquote",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Swissquote Capital Markets Limited",
+        "licence": "422/22",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/93739/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:22:28.133076+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/93739/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.swissquote.com/en-eu; www.swissquote.cy; www.swissquote.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "swissquote",
+        "regulator": "CySEC",
+        "license_number": "422/22",
+        "legal_entity": "Swissquote Capital Markets Limited",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/93739/",
+        "verified_at": "2026-12-05 04:22:28.133076+00"
+      }
+    },
+    {
+      "originalRow": 84,
+      "slug": "tastyfx",
+      "regulator": "CFTC",
+      "original": {
+        "regulator": "CFTC — tastyfx LLC (RFED)",
+        "licence": null,
+        "jurisdiction": "United States",
+        "status": "verified",
+        "url": "https://www.cftc.gov/sites/default/files/2026-11/01%20-%20FCM%20Webpage%20Update%20-%20September%202026.pdf",
+        "verifiedAt": "2026-11-25 05:47:09.118514+00"
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-remaining-access-reviewed-2026-12-05.json",
+      "run": 47478863298,
+      "observedAt": "2026-12-05T04:29:20.774571+00:00",
+      "source": "https://basic.nfa.futures.org/",
+      "reason": "NFA BASIC connection failed; original dated monthly CFTC report does not establish present authorization.",
+      "development": {
+        "slug": "tastyfx",
+        "regulator": "CFTC",
+        "license_number": null,
+        "legal_entity": "tastyfx LLC",
+        "status": "unverified",
+        "verification_url": "https://www.cftc.gov/sites/default/files/2026-11/01%20-%20FCM%20Webpage%20Update%20-%20September%202026.pdf",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 85,
+      "slug": "thinkmarkets",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — TF Global Markets (Europe) Ltd",
+        "licence": "215/13",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37717/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-exceptions-reviewed-2026-12-05.json",
+      "run": 47478796483,
+      "observedAt": "2026-12-05T04:28:55.166572+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37717/",
+      "reason": "Licensed-list entry matched; no status flag or former-licence match on reviewed register. Services (official instrument codes): Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,9 Execution of orders on behalf of clients: 1,2,3,4,9 Portfolio management. : 1,2,3,4,9. Approved domains: https://www.thinkmarkets.com/cz/; https://www.thinkmarkets.com/de/; https://www.thinkmarkets.com/es/; https://www.thinkmarkets.com/gr/; https://www.thinkmarkets.com/it/; https://www.thinkmarkets.com/pl/; www.thinkmarkets.com; www.thinkmarkets.com/eu; www.thinkmarkets.com/europe. Permissions are entity-specific; eligibility and additional restrictions may apply.",
+      "development": {
+        "slug": "thinkmarkets",
+        "regulator": "CySEC",
+        "license_number": "215/13",
+        "legal_entity": "TF Global Markets (Europe) Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37717/",
+        "verified_at": "2026-12-05 04:28:55.166572+00"
+      }
+    },
+    {
+      "originalRow": 86,
+      "slug": "tickmill",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Tickmill Europe Ltd",
+        "licence": "278/15",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/74706/",
+        "verifiedAt": "2026-11-25 05:45:32.944537+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:22:38.533081+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/74706/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.tickmill.com/eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "tickmill",
+        "regulator": "CySEC",
+        "license_number": "278/15",
+        "legal_entity": "Tickmill Europe Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/74706/",
+        "verified_at": "2026-12-05 04:22:38.533081+00"
+      }
+    },
+    {
+      "originalRow": 87,
+      "slug": "tmgm",
+      "regulator": "FSA",
+      "original": {
+        "regulator": "FSA — Trademax Global Markets (SE) Limited",
+        "licence": null,
+        "jurisdiction": "Seychelles",
+        "status": "verified",
+        "url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verifiedAt": "2026-11-25 05:46:03.966565+00"
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:20:10.259730+00:00",
+      "source": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+      "reason": "Exact named entities listed; licence numbers and exact category boundaries not established in captured excerpts. No active licence badge.",
+      "development": {
+        "slug": "tmgm",
+        "regulator": "FSA",
+        "license_number": null,
+        "legal_entity": "Trademax Global Markets (SE) Limited",
+        "status": "unverified",
+        "verification_url": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 88,
+      "slug": "trade-nation",
+      "regulator": "FCA",
+      "original": {
+        "regulator": "FCA — Trade Nation Financial UK Ltd",
+        "licence": "525164",
+        "jurisdiction": "United Kingdom",
+        "status": "unverified",
+        "url": "https://www.fca.org.uk/news/warnings/tradenauscom-tradenationfxscom-pctradenationfxcc-clone-fca-authorised-firm",
+        "verifiedAt": null
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-remaining-access-reviewed-2026-12-05.json",
+      "run": 47478863298,
+      "observedAt": "2026-12-05T04:29:21.564199+00:00",
+      "source": "https://register.fca.org.uk/s/search?q=525164&type=Companies",
+      "reason": "Historical clone warning confirms genuine named firm and FRN, but current register returned only page shell without exact permissions.",
+      "development": {
+        "slug": "trade-nation",
+        "regulator": "FCA",
+        "license_number": "525164",
+        "legal_entity": "Trade Nation Financial UK Ltd",
+        "status": "unverified",
+        "verification_url": "https://www.fca.org.uk/news/warnings/tradenauscom-tradenationfxscom-pctradenationfxcc-clone-fca-authorised-firm",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 89,
+      "slug": "trading-212",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Trading 212 Markets Ltd",
+        "licence": "398/21",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/89835/",
+        "verifiedAt": "2026-11-25 04:42:19.857276+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:22:49.023403+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/89835/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,3,9 Client order execution: 1,3,9 Own-account dealing: 1,3,9. Approved domains: www.trading212.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "trading-212",
+        "regulator": "CySEC",
+        "license_number": "398/21",
+        "legal_entity": "Trading 212 Markets Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/89835/",
+        "verified_at": "2026-12-05 04:22:49.023403+00"
+      }
+    },
+    {
+      "originalRow": 90,
+      "slug": "trading-com",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Trading.Com Markets EU Limited",
+        "licence": "256/14",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/70555/",
+        "verifiedAt": "2026-11-25 04:45:07.420833+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:22:50.499881+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/70555/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.trading.com/eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "trading-com",
+        "regulator": "CySEC",
+        "license_number": "256/14",
+        "legal_entity": "Trading.Com Markets EU Limited",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/70555/",
+        "verified_at": "2026-12-05 04:22:50.499881+00"
+      }
+    },
+    {
+      "originalRow": 91,
+      "slug": "trive",
+      "regulator": "MFSA",
+      "original": {
+        "regulator": "MFSA — Trive Financial Services Europe Limited (new-client onboarding restriction announced 24 September 2026)",
+        "licence": null,
+        "jurisdiction": "Malta",
+        "status": "unverified",
+        "url": "https://www.mfsa.mt/publication/regulatory-action-against-trive-financial-services-europe-limited-the-company/",
+        "verifiedAt": null
+      },
+      "disposition": "current authorization unavailable",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:19:59.233625+00:00",
+      "source": "https://www.mfsa.mt/publication/regulatory-action-against-trive-financial-services-europe-limited-the-company/",
+      "reason": "HTTP 403 on direct notice. Official indexed notice dated 24 September 2026, updated 7 October, reports onboarding and transaction directives and competent-person appointment. Current restriction/authorization requires confirmation; no verified badge.",
+      "development": {
+        "slug": "trive",
+        "regulator": "MFSA",
+        "license_number": null,
+        "legal_entity": "Trive Financial Services Europe Limited",
+        "status": "unverified",
+        "verification_url": "https://www.mfsa.mt/publication/regulatory-action-against-trive-financial-services-europe-limited-the-company/",
+        "verified_at": null
+      },
+      "persistence": {
+        "commit": "4918a76e806847d0bb28719b015d2b71a6717d34",
+        "checkedOn": "2026-12-05",
+        "status": "exact development readback; authorization remains unresolved"
+      }
+    },
+    {
+      "originalRow": 92,
+      "slug": "vantage",
+      "regulator": "ASIC",
+      "original": {
+        "regulator": "ASIC — Vantage Global Prime Pty Ltd (January 2026 issuer report; current licence check pending)",
+        "licence": null,
+        "jurisdiction": "Australia",
+        "status": "unverified",
+        "url": "https://download.asic.gov.au/media/tq0he35c/rep828-published-20-january-2026.pdf",
+        "verifiedAt": null
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-asic-reviewed-2026-12-05.json",
+      "run": 47480105144,
+      "observedAt": "2026-12-05T04:43:02.592608+00:00",
+      "source": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+      "reason": "Listed in ASIC's official current AFS licensee dataset extract dated 3 December 2026 (retrieved 5 December 2026). General financial product advice, issuing/dealing and market making in derivatives and FX contracts for retail and wholesale clients. The Australian broker disclosure states its services are not intended for residents outside Australia. Weekly snapshot, not a live status guarantee; regulator-approved domains not established in this extract.",
+      "development": {
+        "slug": "vantage",
+        "regulator": "ASIC",
+        "license_number": "428901",
+        "legal_entity": "Vantage Global Prime Pty Ltd",
+        "status": "verified",
+        "verification_url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1/resource/d98a113d-6b50-40e6-b65f-2612efc877f4/download/afs_lic_202612.csv",
+        "verified_at": "2026-12-05 04:43:02.592608+00"
+      }
+    },
+    {
+      "originalRow": 93,
+      "slug": "windsor-brokers",
+      "regulator": "CMA",
+      "original": {
+        "regulator": "CMA — Windsor Markets Kenya Limited",
+        "licence": "156",
+        "jurisdiction": "Kenya",
+        "status": "verified",
+        "url": "https://licensees.cma.or.ke/licenses/5/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-small-groups-reviewed-2026-12-05.json",
+      "run": 47478033818,
+      "observedAt": "2026-12-05T04:19:54.440815+00:00",
+      "source": "https://licensees.cma.or.ke/licenses/5/?q=156",
+      "reason": "Exact current licensed-category and licence search matched. Non-dealing online foreign exchange broker category; no dealing authority inferred. Regulator-listed website: https://en.windsorbrokers.com/contact/",
+      "development": {
+        "slug": "windsor-brokers",
+        "regulator": "CMA",
+        "license_number": "156",
+        "legal_entity": "Windsor Markets Kenya Limited",
+        "status": "verified",
+        "verification_url": "https://licensees.cma.or.ke/licenses/5/?q=156",
+        "verified_at": "2026-12-05 04:19:54.440815+00"
+      }
+    },
+    {
+      "originalRow": 94,
+      "slug": "xm",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Trading Point of Financial Instruments Ltd",
+        "licence": "120/10",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37582",
+        "verifiedAt": "2026-11-25 04:36:14.493724+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:22:59.501434+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37582/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.pipaffiliates.com; www.trading-point.com; www.xm.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "xm",
+        "regulator": "CySEC",
+        "license_number": "120/10",
+        "legal_entity": "Trading Point of Financial Instruments Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37582/",
+        "verified_at": "2026-12-05 04:22:59.501434+00"
+      }
+    },
+    {
+      "originalRow": 95,
+      "slug": "xtb",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — XTB Ltd",
+        "licence": "169/12",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37686/",
+        "verifiedAt": "2026-11-25 04:42:19.857276+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-original-cysec-reviewed-2026-12-05.json",
+      "run": 47477963633,
+      "observedAt": "2026-12-05T04:23:02.532979+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37686/",
+      "reason": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.xtb.com/cy. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "development": {
+        "slug": "xtb",
+        "regulator": "CySEC",
+        "license_number": "169/12",
+        "legal_entity": "XTB Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37686/",
+        "verified_at": "2026-12-05 04:23:02.532979+00"
+      }
+    },
+    {
+      "originalRow": 96,
+      "slug": "xtrend",
+      "regulator": "CySEC",
+      "original": {
+        "regulator": "CySEC — Rynat Trading Ltd",
+        "licence": "303/16",
+        "jurisdiction": "Cyprus",
+        "status": "verified",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+        "verifiedAt": "2026-11-25 05:44:47.413251+00"
+      },
+      "disposition": "current authorization confirmed",
+      "evidenceFile": "research/regulator-cysec-reviewed-2026-12-05.json",
+      "run": 47474547094,
+      "observedAt": "2026-12-05T03:41:58.152501+00:00",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80163/",
+      "reason": "No status flag in reviewed licensed list/detail; permissions limited to listed service/instrument codes. No claim that all retail products or group entities are authorised.",
+      "development": {
+        "slug": "xtrend",
+        "regulator": "CySEC",
+        "license_number": "303/16",
+        "legal_entity": "Rynat Trading Ltd",
+        "status": "verified",
+        "verification_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80163/",
+        "verified_at": "2026-12-05 03:41:58.152501+00"
+      }
+    }
+  ],
+  "verifiedFspIdentifiers": 1
+}

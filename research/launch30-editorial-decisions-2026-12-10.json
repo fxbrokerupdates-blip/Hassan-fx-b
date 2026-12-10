@@ -1,0 +1,835 @@
+{
+  "date": "2026-12-10",
+  "policy": "Editorial approval evaluates accurately scoped content and explicit availability disclosures. It does not grant production release approval, verify unavailable information, authorize artwork, or replace final security acceptance.",
+  "decisions": [
+    {
+      "slug": "justmarkets",
+      "entity": "JustMarkets Ltd",
+      "jurisdiction": "Cyprus",
+      "decision": "editorial_approved",
+      "scope": "Cyprus retail Pro and Raw Spread accounts only",
+      "evidence": [
+        "https://justmarkets.eu/trading/account-types",
+        "https://justmarkets.eu/trading/deposit-withdrawal/",
+        "https://justmarkets.eu/company/regulations"
+      ],
+      "priorAcceptanceRun": 47513560892,
+      "priorApprovedSnapshot": "6e66f81285ce05ce1d2120883862dd975a3fc8c3578ab330bb883190b9c3d811",
+      "disclosures": [
+        "No confirmed current Cyprus-specific promotion",
+        "Cyprus IB commercial terms not established",
+        "Current retail loss percentage not independently retrieved",
+        "Current live regulator status requires reconfirmation before release"
+      ],
+      "artwork": "text_only_until_rights_established",
+      "productionRelease": "held"
+    },
+    {
+      "slug": "xtb",
+      "entity": "XTB Limited",
+      "jurisdiction": "United Kingdom",
+      "decision": "editorial_approved",
+      "scope": "Standard UK retail CFD only; professional classification separately identified",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "FCA",
+        "licence": "522157",
+        "url": "https://register.fca.org.uk/s/firm?id=001b000000NMI9WAAX",
+        "caveat": "Recent FCA register index explicitly identifies the firm as authorised for specific activities and confirms FRN; full permissions panel not retrievable. Do not assert every product permission. UK retail pricing reviewed; professional terms and current exact loss percentage unavailable for publication. Numeric minimum spread extracted without units is withheld."
+      },
+      "evidence": [
+        "https://www.xtb.com/en/account-and-fees",
+        "https://www.xtb.com/en/help-center/fees-and-payments/withdrawals",
+        "https://www.fca.org.uk/news/warnings/xtb-limited-clone-fca-authorised-firm",
+        "https://www.xtb.com/en/legal-information"
+      ],
+      "disclosures": "Editorially approved — XTB Limited; Standard UK retail CFD only; professional classification separately identified. 10 December 2026. The FCA identifies the genuine firm under reference 522157 and www.xtb.com/en; its February 2026 clone warning and recent official register index support the firm identity and authorised listing. The direct detailed permissions page could not be loaded; verify product permission before funding. Published Standard account conditions include zero opening minimum, variable spreads, no separate CFD commission, up to 1:30 retail leverage and currency conversion costs. Professional classification is separately assessed; its pricing is not reviewed here. xStation web/mobile; bank transfer and eligible cards for deposits, verified own bank account for withdrawals. Same-working-day processing before the published cutoff, otherwise next working day; bank receipt can take longer. UK swap-free accounts are not offered in the reviewed help page. UK-specific affiliate eligibility/rates and current verified promotion terms not established; no promotion endorsed. Advantages: published fee schedule and proprietary platform. Limitations: rapid leveraged CFD losses, conversion costs and country restrictions; exact current retail-loss percentage varies across retrieved versions, consult current official risk warning. Official sources: https://www.xtb.com/en/account-and-fees ; https://www.xtb.com/en/help-center/fees-and-payments/withdrawals ; https://www.fca.org.uk/news/warnings/xtb-limited-clone-fca-authorised-firm . Editorial review is not production release approval. Recent FCA register index explicitly identifies the firm as authorised for specific activities and confirms FRN; full permissions panel not retrievable. Do not assert every product permission. UK retail pricing reviewed; professional terms and current exact loss percentage unavailable for publication. Numeric minimum spread extracted without units is withheld. Editorial approval is scoped content approval, not production release."
+    },
+    {
+      "slug": "saxo",
+      "entity": "Saxo Capital Markets Pte. Ltd.",
+      "jurisdiction": "Singapore",
+      "decision": "editorial_approved",
+      "scope": "Individual retail FX (Classic, Platinum, VIP); joint/corporate and accredited investors identified, separate terms not reviewed",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "MAS",
+        "licence": null,
+        "url": "https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD",
+        "caveat": "Current MAS directory entry reconfirmed: capital markets services licence covers leveraged spot FX and OTC derivatives. Corporate page displays tier spreads but its general Classic no-minimum table must not override the corporate opening threshold. Joint specific pricing not established; use separate quote. Approved for individual retail FX editorial scope only; no claims for other account categories."
+      },
+      "evidence": [
+        "https://www.home.saxo/en-sg/accounts/individual",
+        "https://www.home.saxo/en-sg/accounts/corporate",
+        "https://www.home.saxo/en-sg/accounts/joint",
+        "https://www.home.saxo/en-sg/rates-and-conditions/commissions-charges-and-margin-schedule/"
+      ],
+      "disclosures": "Editorially approved — Saxo Capital Markets Pte. Ltd.; Individual retail FX (Classic, Platinum, VIP); joint/corporate and accredited investors identified, separate terms not reviewed. 10 December 2026. Editorially reviewed — Saxo Capital Markets Pte. Ltd. (Singapore individual retail FX scope), 10 December 2026. MAS lists a capital markets services licence including leveraged spot FX and OTC derivatives; no separate licence number in the retrieved directory. Classic has no initial funding minimum; Platinum and VIP have funding or activity qualification thresholds. Published major FX spread floors in the individual tier table are 0.6, 0.5 and 0.4 pips respectively; specific prices and margins vary. Published sample major FX spot initial margin is 5% (20:1 equivalent), subject to tiered exposure and instrument limits. Broker states no separate FX trade commission; financing and conversion may apply. SaxoTrader and SaxoInvestor are available; product access differs. Singapore local transfers and cards subject to method terms; withdrawals go to verified own bank accounts. Local SGD receipt often same or next business day; international receipt typically 1–5 working days, with settlement and bank delays possible. Swap-free terms not established in reviewed Singapore pages. The Singapore site expressly is not targeted at residents of the USA, Malaysia or Japan; this is not an exhaustive eligibility list. Joint accounts are offered for two partners or family members aged 18 or above, subject to eligibility; corporate account initial funding minimum is SGD 100,000 or equivalent. Joint/corporate pricing and accredited investor classification are outside individual retail pricing scope; confirm the applicable separate schedule. Singapore IB/affiliate commercial eligibility not established; referral and rebate information exists, but current campaign terms and dates not independently confirmed; no verified offer displayed. Advantages: public tier and pricing schedules, broad products. Limitations: high tier thresholds, variable financing and margin losses can exceed deposits. Sources: https://www.home.saxo/en-sg/accounts/individual ; https://www.home.saxo/en-sg/products/forex ; https://eservices.mas.gov.sg/fid/institution/detail/1553-SAXO-CAPITAL-MARKETS-PTE-LTD . Editorial review is not production release approval. Current MAS directory entry reconfirmed: capital markets services licence covers leveraged spot FX and OTC derivatives. Corporate page displays tier spreads but its general Classic no-minimum table must not override the corporate opening threshold. Joint specific pricing not established; use separate quote. Approved for individual retail FX editorial scope only; no claims for other account categories. Editorial approval is scoped content approval, not production release."
+    },
+    {
+      "slug": "exness",
+      "entity": "Exness (KE) Limited",
+      "jurisdiction": "Kenya",
+      "decision": "editorial_approved",
+      "scope": "Kenya Standard, Pro, Zero, Raw Spread retail accounts",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CMA",
+        "licence": "162",
+        "url": "https://licensees.cma.or.ke/licenses/5/?q=Exness",
+        "caveat": "Regulator list direct page inaccessible; indexed list retrieved today and publisher confirms entity. Recheck live register at release."
+      },
+      "evidence": [
+        "https://www.exness.ke/standard-accounts/",
+        "https://www.exness.ke/pro-accounts/",
+        "https://www.exness.ke/deposits-and-withdrawals/",
+        "https://www.exness.ke/forex/forex-trading-in-kenya/",
+        "https://www.exness.ke/indices/us30/",
+        "https://www.exness.ke/exness-rewards/",
+        "https://www.exness.ke/exness-reviews/"
+      ],
+      "disclosures": "Editorially approved — Exness (KE) Limited; Kenya Standard, Pro, Zero, Raw Spread retail accounts. 10 December 2026. Kenya retail account review: CMA's indexed list identifies Exness KE Limited, licence 162. Only Kenyan residents and Kenyan-incorporated entities are served by this entity. Standard spread from 0.2 pip, Pro from 0.1, Zero and Raw Spread from 0; Standard and Pro have no separate trade commission, Zero starts USD 0.05 per lot per side, Raw Spread up to USD 3.50 per lot per side. All four quote maximum 1:400 leverage, 0.01 minimum lot and 20% stop-out; swap-free availability subject to terms. Standard advertised from USD 10 with method limits; professional deposit figures were blank on account table, confirm in Personal Area rather than infer global values. M-PESA and cards subject to eligibility, own-account funding only. Noninstant payment processing advertised within 24 hours; provider receipt can take longer. Kenyan partner referral terms exist; commission and approval depend on agreement; no partnership claimed by directory. Rewards programme advertised, no welcome/deposit bonuses per reviewed rewards FAQ; individual rewards subject to eligibility, no confirmed live offer listed. Advantages: published account-by-account comparison and local payment access. Limitations: high leverage, variable spreads, noninstant funding and regional restriction. Risk percentages differ across publisher snapshots, current figure withheld; leveraged CFDs can cause rapid losses. No endorsement or release approval. Regulator list direct page inaccessible; indexed list retrieved today and publisher confirms entity. Recheck live register at release. Editorial approval is scoped content approval, not production release."
+    },
+    {
+      "slug": "xm",
+      "entity": "TPXMGLOBAL Kenya Limited",
+      "jurisdiction": "Kenya",
+      "decision": "editorial_approved",
+      "scope": "Kenya Standard and Ultra Low retail accounts",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CMA",
+        "licence": "233",
+        "url": "https://licensees.cma.or.ke/licenses/5/",
+        "caveat": "Direct CMA page unavailable; indexed current listing and publisher confirm entity. Verify register again before production release."
+      },
+      "evidence": [
+        "https://www.xm.ke/account-types",
+        "https://www.xm.ke/margin-and-leverage",
+        "https://www.xm.ke/xm-reviews",
+        "https://www.xm.ke/help-center/partners-account-management/faq-can-i-refer-clients-from-outside",
+        "https://www.xm.ke/promotions",
+        "https://www.xm.ke/legal-documents",
+        "https://www.xm.ke/",
+        "https://www.xm.ke/mt4"
+      ],
+      "disclosures": "Editorially approved — TPXMGLOBAL Kenya Limited; Kenya Standard and Ultra Low retail accounts. 10 December 2026. Kenya retail account review: CMA indexed register lists TPXMGLOBAL Kenya Limited, licence 233; publisher legal pages confirm registration PVT-BEUX5EZV. Standard and Ultra Low each publish USD 5 equivalent opening minimum, Islamic option and negative balance protection subject to conditions. Kenya max leverage up to 400:1 depends on instrument. Main site advertises spreads from 0.8 pips, not an account-specific floor; exact per-account spreads and commissions not established by retrieved tables, do not infer global values. MT4 and MT5, subject to account eligibility. Specific deposit method availability shown in client portal; e-wallet and international wire withdrawal routes described, refunds to original method and profits to eligible routes. Publisher describes withdrawal processing within one business day after verification, clearing time varies. Partner referral information exists; exact entity-specific remuneration and acceptance not established. Promotions page exists; current eligibility and individual offer terms not verified, no live offer advertised. Excludes US, Canadian, Israeli and Iranian citizens and other sanctioned countries per publisher. Advantages: low published opening minimum and disclosed regional leverage. Limitations: variable costs, high CFD risk, method and country restrictions. Retail loss percentage not established; leveraged CFDs carry high risk of rapid losses. No endorsement or release approval. Direct CMA page unavailable; indexed current listing and publisher confirm entity. Verify register again before production release. Editorial approval is scoped content approval, not production release."
+    },
+    {
+      "slug": "oanda",
+      "entity": "OANDA Asia Pacific Pte. Ltd.",
+      "jurisdiction": "Singapore",
+      "scope": "Singapore retail OANDA One and published pricing tiers",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://eservices.mas.gov.sg/fid/institution/detail/1792-OANDA-Asia-Pacific-Pte-Ltd",
+      "evidence": [
+        "https://www.oanda.com/sg-en/trading/account-comparison/",
+        "https://www.oanda.com/sg-en/trading/our-pricing/",
+        "https://www.oanda.com/sg-en/legal/margin-rates-retail/",
+        "https://www.oanda.com/sg-en/trading/accredited-investor/",
+        "https://www.oanda.com/sg-en/trading/deposits-and-withdrawals/",
+        "https://help.oanda.com/sg/en/faqs/withdrawal-methods-sg.htm",
+        "https://help.oanda.com/sg/en/faqs/minimum-deposit-requirement.htm",
+        "https://help.oanda.com/sg/en/faqs/oanda-division.htm",
+        "https://www.oanda.com/sg-en/offers/",
+        "https://partners.oanda.com/en/partner-programmes/"
+      ],
+      "disclosures": "Editorially approved — OANDA Asia Pacific Pte. Ltd.; Singapore retail OANDA One and published pricing tiers. 10 December 2026. MAS directory identifies OANDA Asia Pacific Pte. Ltd. as a capital markets services licensee for OTC derivatives; no separate licence number displayed. Singapore retail pricing review: no standard opening or balance minimum, margin funds still needed. Premium tier qualification is SGD 20,000 or more than USD 30m traded in three months; Premium Plus SGD 100,000 or more than USD 200m in three months. Spread-only pricing includes the trade commission in the spread; core pricing advertises major FX spreads from zero with separate charges. Retrieved pricing and tier pages quote different commission bases/amounts (USD 3 per 100,000 vs USD 50/40 per million); exact current applicable schedule not established, confirm tier/sub-account and charging basis before trading. Retail FX margin example 5%, equivalent to 20:1; instrument-specific schedule applies. Singapore web/mobile, MT5 and TradingView; MT4 availability depends on sub-account. Bank transfer/FAST and eligible original payment methods; withdrawals generally returned to verified same-name account in original currency, with local bank transfers typically 1–2 business days and internet banking transfers 2–3 business days; banks may take longer. Swap-free Singapore terms not established; separate global entity terms do not apply. Group partner programme includes Singapore in entity list, acceptance and actual rates subject to agreement. Referral and other offers listed, current campaign dates/eligibility not verified; no live offer endorsed. Residency determines contracting division; exact exhaustive exclusions not established. Advantages: published pricing/margin schedules, several platforms, no standard opening minimum. Limitations: leverage, variable spreads, financing costs and inconsistent retrieved fee schedules; CFDs may cause substantial rapid losses. Current loss percentage not established. Editorial scope only, not release approval."
+    },
+    {
+      "slug": "fxtm",
+      "entity": "Exinity Capital East Africa Limited",
+      "jurisdiction": "Kenya",
+      "scope": "Kenya Rewards Plus and Advantage retail forex terms; conflicting advertised minima disclosed, other account variants excluded",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://licensees.cma.or.ke/licenses/5/?q=E",
+      "evidence": [
+        "https://www.fxtm.com/en-KE/trading/accounts/",
+        "https://www.fxtm.com/en-KE/trading/accounts/advantage/",
+        "https://www.fxtm.com/en-KE/trading/accounts/advantage-plus/",
+        "https://www.fxtm.com/en-KE/trading/terms/margin-requirements/",
+        "https://www.fxtm.com/en-KE/trading/terms/deposits-withdrawals/",
+        "https://www.fxtm.com/en-KE/help/trading-account/account-types-and-conditions/leverage-offering/",
+        "https://www.fxtm.com/en/help/trading-accounts/account-types-and-conditions/how-much-do-i-need-to-get-started/",
+        "https://www.fxtm.com/en-KE/trading/markets/commodities-cfds/",
+        "https://www.fxtm.com/en-KE/trading/markets/forex/",
+        "https://www.fxtm.com/en-KE/trading/terms/",
+        "https://licensees.cma.or.ke/licenses/5/?q=Exinity+Capital+East+Africa",
+        "https://www.fxtm.com/en-KE/trading/terms/fees/",
+        "https://www.fxtm.com/en-KE/trading/accounts/advantage-plus/?section=%23other-accounts",
+        "https://www.fxtm.com/en-KE/trading/terms/margin-requirements/?section="
+      ],
+      "disclosures": "Editorially approved — Exinity Capital East Africa Limited (FXTM), Kenya retail Rewards Plus and Advantage forex account comparison, 10 December 2026. Current CMA official licensee search index directly identifies licence 135 and Nairobi entity; direct register rendering not independently confirmed. Publisher Kenya account comparison retrieved in newer indexed form explicitly lists Rewards Plus USD/EUR/GBP 100 minimum, 1.5 pip advertised starting spread, no separate commission, MT4/MT5, margin call 50%, stop out 20%; Advantage USD/EUR/GBP 200 advertised minimum, zero starting spread, USD 3.50 per FX lot per side (USD 7 round turn), MT4/MT5, margin call 80%, stop out 50%. Both quote floating leverage up to 1:400 and swap-free eligibility subject to conditions. Kenya forex page separately corroborates Rewards Plus USD 100; specific Advantage page corroborates USD/EUR/GBP 200. Kenya-specific margin and help pages expressly cap all accounts and instruments at 1:400 despite generic higher leverage tables. Older direct-rendered account comparison lists Advantage Plus at USD 200 and different roster; Kenya commodity page also quotes USD 200 for Rewards Plus. Therefore minima are advertised forex-page amounts, not guaranteed current universal opening requirements; confirm in onboarding, and do not present obsolete account variants or commodity minima as settled. Kenya account page says provider may charge payment fees; earlier published terms allow charges for withdrawals without trading. Exact payment methods and receipt times depend on portal, and current withdrawal schedule not independently confirmed. Swap-free available subject to terms; exact excluded instruments and administration charges remain unverified. Rewards and referral campaigns published, current individual eligibility and IB compensation not established. No authorization or promotion for Pakistan/India/Malaysia inferred. Leveraged CFDs can cause substantial losses. Current loss percentage, precise country eligibility and direct register reconfirmation remain release checks. Scope excludes stock-only and older account variants and non-forex pricing. Production release held; text branding only.",
+      "approvedOn": "2026-12-10"
+    },
+    {
+      "slug": "blackbull",
+      "entity": "Black Bull Group Limited",
+      "jurisdiction": "New Zealand",
+      "scope": "New Zealand derivatives issuer — review held until group account conditions scoped",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
+      "evidence": [
+        "https://blackbull.com/en/our-company/account-comparison/",
+        "https://blackbull.com/en/support/commissions-explained/",
+        "https://blackbull.com/en/support/what-are-your-minimum-deposits/",
+        "https://blackbull.com/en/support/restricted-countries/",
+        "https://blackbull.com/en/support/swap-free-accounts/",
+        "https://blackbull.com/en/support/swap-free-admin-charges/",
+        "https://blackbull.com/en/support/deposit-and-withdrawal-processing-times/",
+        "https://partners.blackbull.com/en/about/legal/compliance/",
+        "https://blackbull.com/wp-content/uploads/2023/09/ProductDisclosureStatement_-_13_Sept_2023.pdf",
+        "https://blackbull.com/wp-content/uploads/2024/09/BlackBull-PDS-September-2024.pdf",
+        "https://blackbull.com/en/support/trading-conditions-overview/?nocache=1",
+        "https://www.fma.govt.nz/business/licensed-providers/black-bull-group-limited/",
+        "https://www.fma.govt.nz/library/warnings-and-alerts/blackbull-markets/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Black Bull Group Limited; New Zealand derivatives issuer — review held until group account conditions scoped. 10 December 2026. FMA official licensed-provider entry identifies Black Bull Group Limited, FSP403326, as licensed derivatives issuer. NZ website limits the offer to NZ residents and excludes EU, UK and India residents. Group account comparison shows ECN Standard, ECN Prime and Prime+, no opening minimum, Standard spread from 0.8 pips with no commission, Prime from zero with USD 3 per lot per side; Prime+ group pages show rebates and different effective commission descriptions. Current direct account comparison unavailable; exact contracting entity applicability, NZ leverage limits and Prime+ charge basis unresolved. Group swap-free policy lists eligible countries and administrative charges after five rollover periods; NZ-specific eligibility not established, do not apply other entities' swap-free terms. Payment guide lists method-dependent fees and timing; international bank transfers usually 1–3 business days after approval, additional bank delays possible; exact NZ methods and fees confirm in portal. Partner materials exist, exact NZ eligibility and terms not established; current verified promotion not established. Pros: FMA licence identity and group account comparison. Limitations: variable derivatives pricing, high leverage risk, scope of group terms uncertain; current NZ-specific loss warning and leverage schedule must be checked. Hold editorial approval pending direct NZ account-specific terms; no global authorization or recommendation. Additional 10 December evidence: older NZ issuer PDS (13 September 2023) indexed Prime commission USD 6 per lot on certain CFDs; newer September 2024 PDS identified but direct retrieval failed. Group support describes USD 3 per side per USD 100,000 traded. Do not treat historical PDS or differently denominated group terms as current NZ prices. Approval remains held. Additional 10 December check: current indexed group commission support page describes Prime USD 3 per lot, while trading conditions article specifies USD 3 each side per USD 100,000 traded. Both list multiple entities; do not resolve NZ contractual denominator by assumption. Hold. Additional verification 10 December 2026: FMA licensed-provider listing independently identifies Black Bull Group Limited FSP403326 as derivatives issuer. FMA separate imposter warning concerns entities falsely claiming association; it is not a licence suspension of the genuine firm. Publisher September 2024 PDS index identifies issuer and issue date 12 September 2024, but full document retrieval failed; historical 2023 document is not substituted. Current group support says Standard no commission; group comparison lists up to 1:500, but current NZ-specific product margin and contract schedule remain unconfirmed. Hold.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: FMA listed derivatives issuer FSP403326; snapshot, not fresh guarantee\naccountTypes: Group advertises ECN Standard, Prime, Prime+; NZ-specific terms not confirmed\nminimumDeposit: Group advertises USD 0; NZ scope not confirmed\nstartingSpread: Group advertises Standard 0.8 pip, Prime from zero; NZ scope unverified\ncommission: Prime group sources conflict: USD 3 per lot vs per USD 100,000, per side\nleverage: Not independently verified for this entity\nfundingAndWithdrawal: Group states bank transfers generally 1–3 business days after approval; NZ method schedule unverified\nislamicAccount: Group swap-free eligibility and charges not confirmed for NZ\ncountryRestrictions: NZ offer described as NZ-resident only; India, EU and UK excluded in retrieved publisher snapshot\nremainingVerification: Current NZ product disclosure and pricing basis unresolved\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force.",
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationSource": "research/launch50-presentation-data-2026-12-10.json"
+    },
+    {
+      "slug": "cmc-markets",
+      "entity": "CMC Markets UK plc",
+      "jurisdiction": "United Kingdom",
+      "scope": "UK retail CFDs, FX Active and spread betting; professional/institutional and investment products outside scope",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://register.fca.org.uk/s/firm?id=001b000000MfH7rAAF",
+      "evidence": [
+        "https://www.cmcmarkets.com/en-gb/support/faqs/compare-accounts",
+        "https://www.cmcmarkets.com/en-gb/support/faqs/fx-active",
+        "https://www.cmcmarkets.com/en-gb/trading-platforms/metatrader-4",
+        "https://www.cmcmarkets.com/en-gb/support/faqs/withdrawals",
+        "https://www.cmcmarkets.com/en-gb/important-information",
+        "https://www.cmcmarkets.com/en-gb/institutional/ib-programme"
+      ],
+      "disclosures": "Editorially approved — CMC Markets UK plc; UK retail CFDs, FX Active and spread betting; professional/institutional and investment products outside scope. 10 December 2026. CMC Markets UK plc, UK company 02448409, FCA firm reference 173730; regulator's recent indexed record identifies the firm and its restrictions, direct detailed page did not render. UK CFD, FX Active and spread betting accounts publish no opening minimum, up to 30:1 retail leverage subject to asset class; standard CFD and spread bet FX spreads start from 0.5 pips in published MT4 page. FX Active advertises zero minimum spreads on six major pairs and 0.0025% commission per transaction; other markets have different rates. Share CFD commissions and overnight charges apply where specified. Web/mobile and eligible MT4/TradingView access. Bank/card and open-banking deposits from own accounts; card refunds and registered bank withdrawal limits apply. UK withdrawal FAQ: registered bank requests before 4pm UK cutoff processed same day subject to checks, domestic receipt typically one to two working days, international three to five; cards up to five working days. Other information page quotes 11am cutoff; applicable channel/cutoff must be confirmed. Islamic terms not established for UK; no claim of swap-free availability. Institutional introducing broker programme is aimed at regulated entities, commercial terms and acceptance subject to agreement. Current eligible UK promotional offers not independently confirmed. No US residency eligibility claimed; exact exhaustive UK onboarding restrictions not established. Advantages: published account comparison and FX Active pricing; limitations: leverage risk, variable spreads, separate commissions and funding conditions. CFD and spread bet losses may be rapid; retrieved risk warning was 68% on one snapshot, current percentage must be checked before release. No endorsement or release approval."
+    },
+    {
+      "slug": "admirals",
+      "entity": "Admirals Europe Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "Admirals Europe Ltd Cyprus retail Trade.MT4/MT5 and Zero.MT4/MT5; Invest.MT5 distinguished",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulatorSource": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37716",
+      "evidence": [
+        "https://admiralmarkets.com/start-trading/account-types",
+        "https://admiralmarkets.com/start-trading/documents/admiral-markets-payments-terms-and-conditions",
+        "https://admiralmarkets.com/start-trading/islamic-account",
+        "https://admiralmarkets.com/partners",
+        "https://admiralmarkets.com/start-trading/documents",
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37716",
+        "https://admiralmarkets.com/ro/start-trading",
+        "https://admiralmarkets.com/ro/education/faq/trading-with-us-faq"
+      ],
+      "disclosures": "Editorially approved — Admirals Europe Ltd, Cyprus retail Trade and Zero MT4/MT5; Invest.MT5 separately identified. 10 December 2026. Official CySEC entry 201/13, registration 310328, lists order transmission, execution and dealing on own account; approved domains listed separately. Publisher's EU-labelled account comparison indexed today provides minimum activation deposit EUR 100 or USD 100 for each CFD account, other currencies for MT5; Invest.MT5 EUR 1 or USD 1. Retail FX leverage 30:1 majors and 20:1 other applicable pairs; stop-out 50%, negative balance protection, FX minimum 0.01 lot. Trade accounts starting spread 0.5 pip, FX/metals no separate commission; Zero accounts starting spread zero with indicative USD 1.80–3 per standard lot per side depending on monthly volume. Share/ETF CFD commissions and other instrument charges differ. Swap-free option on Trade.MT5 only, eligibility and admin charges subject to terms. Current Romanian EU account landing page corroborates price structure; direct English page may geolocate to Seychelles and is not used to attribute its funding or pricing to Europe. Earlier EU payment terms describe same-day internal processing before 18:00 EET subject to checks; exact payment methods, provider receipt time and fees are not confirmed for each residence, check dashboard. EU marketing partner programme previously identified; exact IB compensation and current promotion unavailable. Publisher EU comparison warns 76% of retail CFD accounts lose money, dated snapshot not a guarantee of current rate. Belgium excluded on comparison page; full residence eligibility not established. Strengths: regulator-listed entity and detailed regional account comparison. Limitations: variable pricing, leveraged losses, jurisdiction-specific payment choices. Text branding only; production release held.",
+      "approvedOn": "2026-12-10"
+    },
+    {
+      "slug": "ic-markets",
+      "entity": "IC Markets (EU) Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "EU retail CFD accounts: Standard and both Raw Spread variants",
+      "decision": "editorial_approved",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "362/18",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80418/"
+      },
+      "evidence": [
+        "https://www.icmarkets.eu/en/trading-accounts/overview",
+        "https://www.icmarkets.eu/en/help-resources/faqs",
+        "https://www.icmarkets.eu/en/trading-accounts/funding",
+        "https://www.icmarkets.eu/en/trading-accounts/withdrawal",
+        "https://www.icmarkets.eu/en/start-forex-trading/"
+      ],
+      "disclosures": "Editorially approved — IC Markets (EU) Ltd; EU retail CFD accounts. 10 December 2026. CySEC register lists licence 362/18 and approved icmarkets.eu domain. Standard spread from 0.8 pips with no separate forex commission; MetaTrader Raw from zero with USD 3.50 per lot per side; cTrader Raw from zero with USD 3 per USD 100,000 as stated in the comparison table. Retail leverage up to 1:30; 50% stop-out listed across these accounts. Minimum funding stated as EUR 200 or equivalent in FAQ but USD 200 or equivalent on forex landing page; confirm currency-specific minimum. MT4/MT5, cTrader, TradingView and WebTrader subject to account compatibility. Own-name cards, e-wallets and bank methods; withdrawal processing within 24 hours, bank arrival about 2–5 business days; intermediary charges possible. Despite an Islamic navigation item, the EU FAQ explicitly says Islamic accounts are not currently offered, and also rules out bonuses and affiliate/IB arrangements for this entity. Website excludes residents of Brazil, Belgium, UK and US and jurisdictions where unlawful. Advantages: published account-specific pricing and platform choice. Limitations: leverage risk, potential overnight charges, inactivity fees and regional restrictions. Retrieved publisher warning states 72.52% of retail CFD accounts lose money; refresh before release. Professional terms excluded. Editorial approval does not authorize production release."
+    },
+    {
+      "slug": "plus500",
+      "entity": "Plus500CY Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "Cyprus entity retail CFD account only",
+      "decision": "editorial_approved",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "250/14",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40631/"
+      },
+      "evidence": [
+        "https://www.plus500.com/en-cy/help/feescharges",
+        "https://www.plus500.com/en-cy/help/termsandagreements",
+        "https://www.plus500.com/en-cy/tradingacademy/faq/deposits",
+        "https://www.plus500.com/en-cy/tradingacademy/faq/withdrawals/whatisprocessingtimeforeachmethod"
+      ],
+      "disclosures": "Editorially approved — Plus500CY Ltd; Cyprus entity retail CFD scope. 10 December 2026. CySEC register lists licence 250/14. Retail and separately qualified professional classification, demo account; no professional terms approval. Retail CFD pricing is spread-based with no separate dealing commission; actual instrument spread shown in platform, not a fixed universal minimum. Overnight funding, currency conversion, wider guaranteed-stop spreads and inactivity charges may apply; reviewed fee page shows conversion fee up to 0.7% of realised net P/L and inactivity up to USD 10 monthly after three months without login. EU retail major-FX regulatory ceiling 1:30; actual instrument margin requirements must be checked on platform. Own-name funding methods, with minimum varying by method and displayed in deposit screen. Card, bank transfer, PayPal and Skrill subject to eligibility. Withdrawal normally processed within one business day; receipt depends on intermediary and original funding method, and subminimum withdrawals may attract charges. Current entity-specific Islamic availability not confirmed. Group affiliate link exists; Plus500CY-specific contractual eligibility and commercial terms not confirmed. Retail bonuses unavailable according to Cyprus terms page. Country restrictions apply, UK retail crypto CFD access excluded; exhaustive residency list not confirmed. Proprietary platform and public charges disclosure are advantages; no MetaTrader support established, variable spreads, leverage losses and other charges are limitations. Retrieved Cyprus pages show 79–80% loss warnings from different snapshots; refresh exact percentage before release. Editorial approval is not production release approval."
+    },
+    {
+      "slug": "forex-com",
+      "entity": "GAIN Capital Group LLC d/b/a FOREX.com",
+      "jurisdiction": "United States",
+      "scope": "US individual retail spot forex, Spread-only and RAW pricing accounts",
+      "decision": "editorial_approved",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CFTC / NFA",
+        "licence": "0339826",
+        "url": "https://www.cftc.gov/LearnAndProtect/forexfrauds",
+        "caveat": "CFTC dealer list confirms firm; NFA BASIC detail pending."
+      },
+      "evidence": [
+        "https://www.forex.com/en-us/trading-accounts/",
+        "https://www.forex.com/en-us/trading-accounts/raw-pricing-account/",
+        "https://www.forex.com/en-us/help-and-support/funding-your-account/",
+        "https://www.forex.com/en-us/help-and-support/popular-faqs/",
+        "https://www.forex.com/en-us/help-and-support/withdrawals/",
+        "https://www.forex.com/en-us/help-and-support/margin-and-leverage/"
+      ],
+      "disclosures": "Editorially approved — GAIN Capital Group LLC d/b/a FOREX.com; US individual retail spot forex. 10 December 2026. CFTC official forex dealer list names Gain Capital Group LLC (Forex.com); NFA ID 0339826 identifies the firm in publisher disclosures and historical regulator material, but direct current BASIC detail was not retrieved. Reconfirm the registration and permissions before release. Spread-only pricing has no separate trading commission; a fixed universal minimum spread is not confirmed. RAW Pricing publishes spreads from zero on major pairs and USD 7 per USD 100,000 notional per side. Default platform leverage up to 50:1 subject to pair, position size and margin requirements. Opening minimum USD 100 per US FAQ; ACH/debit funding minimum USD 100 per transaction, bank wire no transaction minimum. FOREX.com web/desktop/mobile and MT5, confirm account compatibility. Same-name ACH, verified debit card and wire; ACH funds held five business days before eligible withdrawal. Withdrawal FAQ states domestic wires up to two business days and international up to five, plus bank receipt time; USD 25 domestic and USD 40 international wire fee, fee waived for withdrawals above USD 10,000 per detailed page. Popular FAQ lists USD 25 without full distinction, so confirm current fees before submitting. Islamic account availability for this US entity not established. US affiliate terms, eligible current offers and exhaustive residence restrictions not established; offshore offers excluded. Advantages: transparent RAW fee calculation, several platforms, published funding/withdrawal rules. Limitations: off-exchange counterparty and leverage risks, spreads can widen, payment holds and fees; losses can exceed initial investment. No current percentage claimed. Futures, options, international CFD and other legal entities excluded. Editorial approval does not authorize release."
+    },
+    {
+      "slug": "tickmill",
+      "entity": "Tickmill Europe Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "EU/EEA retail Classic and Raw CFD accounts",
+      "decision": "editorial_approved",
+      "approvedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "278/15",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/74706/"
+      },
+      "evidence": [
+        "https://www.tickmill.com/eu/trading/accounts-overview/",
+        "https://www.tickmill.com/eu/trading/classic-account/",
+        "https://www.tickmill.com/eu/trading/raw-account/",
+        "https://www.tickmill.com/eu/trading/islamic-account/",
+        "https://www.tickmill.com/eu/conditions/deposit-and-withdrawal",
+        "https://www.tickmill.com/eu/partners/affiliate-program/",
+        "https://www.tickmill.com/eu/interest-rates"
+      ],
+      "disclosures": "Editorially approved — Tickmill Europe Ltd, EU/EEA retail Classic and Raw CFD scope, 10 December 2026. Cyprus regulator listing confirms 278/15. Current EU publisher indexed account tables describe a USD 100 opening amount and retail leverage up to 1:30. Classic variable spread starts at 1.6 pips, no separate commission; Raw starts at zero with USD 3 per standard FX lot per side or currency equivalent. MT4/MT5 and web access; Islamic conversion for either account is advertised subject to conditions. EU payment page identifies own-name bank, card and eligible e-wallet methods; withdrawal requests usually processed within one working day, bank arrival table estimates 2–7 working days, cards up to eight; bank and provider delays apply. No separate broker withdrawal fee in reviewed table; intermediary charges may apply. EU/EEA residents are the stated audience; exact country-specific onboarding requires confirmation. EU CPA affiliate application advertised; terms and actual remuneration depend on agreement. Interest on unused funds has published terms; individual qualification and current rate not independently verified, no promotion advertised as guaranteed. Advantages: published account comparison and funding schedule. Limitations: leveraged CFD risk, variable spread, financing and Raw commission. Recent account page warning states 74% of retail accounts lose money, earlier pages 73%; refresh before release. Direct account pages could not be opened today, indexed official publisher disclosures used and caveat retained. Editorial approval is not release approval; previous UK review retained in ledger history, not applied to EU terms.",
+      "priorReview": {
+        "slug": "tickmill",
+        "entity": "Tickmill UK Ltd",
+        "jurisdiction": "United Kingdom",
+        "scope": "UK Classic and Raw retail FX/CFDs; Futures and professional terms separate",
+        "decision": "editorial_reviewed_scope_pending_final_approval",
+        "reviewedOn": "2026-12-10",
+        "stagingDatabase": "uunqgrxixpbahftmdigc",
+        "publicationMode": "text_only",
+        "productionRelease": "held",
+        "regulatorSource": "https://www.fca.org.uk/news/warnings/fxoptiontrade-limited-clone-fca-authorised-firm",
+        "evidence": [
+          "https://www.tickmill.com/uk/trading/accounts-overview/",
+          "https://www.tickmill.com/uk/trading/raw-account/",
+          "https://www.tickmill.com/uk/trading/classic-account",
+          "https://www.tickmill.com/uk/trading/islamic-account",
+          "https://www.tickmill.com/uk/conditions/deposit-and-withdrawal",
+          "https://www.tickmill.com/partners/introducing-broker"
+        ],
+        "disclosures": "Editorially reviewed, not approved — Tickmill UK Ltd; UK Classic and Raw retail FX/CFDs; Futures and professional terms separate. 10 December 2026. Tickmill UK Ltd company 09592225, publisher FCA FRN 717270; FCA historical clone warning confirms firm identity, current independent firm permission status not retrieved. UK Classic from 1.6 pips and no separate trading commission; Raw from zero pips, USD 3 or account currency equivalent per lot per side on FX and precious metals; up to 1:30 for retail, minimum trade 0.01 lot. Classic opening amount USD 100, Raw comparison shows 100 without explicit currency in retrieved table. MT4/MT5. UK Islamic conversion option available subject to terms and potential administration fees. UK funding guide lists own-source withdrawal priority; bank-wire requests processed within one working day with estimated receipt two to seven working days, no separate broker wire fee but intermediaries may charge. Group partner programme exists, UK entity eligibility and terms not confirmed; current verified offers not established. UK page excludes US citizens/residents and unlawful jurisdictions, age 18+. Advantages: account-specific fee and platform tables; limitations: variable spreads, leverage, separate Raw charges and regional restrictions. Current publisher loss percentages differ across snapshots (68–69%), verify before release; rapid CFD losses possible. Hold final editorial approval until current FCA permission and applicable Raw opening currency are established."
+      }
+    },
+    {
+      "slug": "etoro",
+      "entity": "eToro (Europe) Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "European retail CFD and investment account; professional and corporate terms excluded",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "109/10",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37683/"
+      },
+      "evidence": [
+        "https://www.etoro.com/customer-service/regulation-license/",
+        "https://www.etoro.com/customer-service/terms-conditions/",
+        "https://www.etoro.com/trading/fees/",
+        "https://www.etoro.com/customer-service/deposit-faq/",
+        "https://www.etoro.com/customer-service/withdraw-faq/",
+        "https://www.etoro.com/customer-service/general-risk-disclosure/",
+        "https://www.etoro.com/trading/currency-accounts/",
+        "https://etoropartners.com/guidelines/",
+        "https://etoropartners.com/terms-and-conditions/",
+        "https://www.etoro.com/wp-content/uploads/2026/11/etoro_EU_TnC_Publication_2026-11-17_Clean.pdf"
+      ],
+      "disclosures": "Editorially approved — eToro (Europe) Ltd; European retail CFD and investment account; professional and corporate terms excluded. 10 December 2026. CySEC current indexed register identifies eToro (Europe) Ltd, licence 109/10. Separate MiCA crypto-asset permissions do not imply CFD protection for crypto holdings. Personal funded retail investment account; demo or unfunded users may contract with the unregulated group parent under published EU terms, so protections differ. Professional/corporate terms excluded. Minimum initial amount varies by residence; group FAQ lists USD 10–10,000, exact applicable amount shown during onboarding. FX CFDs incur a market spread and publisher spread markup/fee, with instrument-dependent amounts shown before execution; no universal minimum or separate per-lot commission claimed. EU retail major-FX regulatory ceiling 30:1; actual instrument limits vary. Overnight and conversion charges may apply. Proprietary web/mobile platform. Own-name funding via eligible cards, bank and selected payment providers; some countries exclude particular methods. Eligible EUR/DKK payment accounts are provided separately by eToro Money Malta. Publisher fee page lists USD account external withdrawal USD 5, minimum USD 30; local-currency external withdrawals have no fee or minimum in that schedule. FAQ describes confirmation within two business days, and card/wire receipt may take up to ten business days; provider checks can delay. Islamic terms for this entity not established in retrieved pages. Official affiliate guidelines explicitly identify Europe entity; acceptance, approved channels and compensation are contract-specific. Current eligible offer not verified. EU terms exclude US citizens/residents and Canadian residents; further restrictions and eligibility apply. Advantages: transparent trade-ticket charges and published product disclosures. Limitations: variable pricing, FX conversion and withdrawal fees, leveraged losses and differences between group entities. Exact current retail loss percentage not confirmed. No endorsement. Recent EU agreement text retrieved; PDF image rendering unavailable; refresh source at release."
+    },
+    {
+      "slug": "ig",
+      "entity": "IG Limited",
+      "jurisdiction": "Dubai (DIFC), UAE",
+      "scope": "Dubai retail CFD trading account; other IG entities and professional classifications excluded",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "DFSA",
+        "licence": "F001780",
+        "url": "https://www.dfsa.ae/public-register/firms/ig-limited"
+      },
+      "evidence": [
+        "https://www.ig.com/ae/charges/margin",
+        "https://www.ig.com/ae/how-does-ig-make-money",
+        "https://www.ig.com/ae/help-and-support/articles/605058-what-are-ig-s-product-details-per-market-incl-fees-and-charges",
+        "https://www.ig.com/ae/help-and-support/articles/587315-what-s-the-maximum-minimum-amount-i-can-deposit",
+        "https://www.ig.com/ae/ig-academy/placing-your-first-trade/funding-your-account",
+        "https://www.ig.com/ae/help-and-support/articles/587313-how-do-i-withdraw-funds-from-my-ig-account",
+        "https://www.ig.com/ae/help-and-support/articles/587314-why-haven-t-i-received-my-withdrawn-funds",
+        "https://www.ig.com/ae/about-us/international-offering",
+        "https://www.ig.com/ae/create-account"
+      ],
+      "disclosures": "Editorially approved — IG Limited; Dubai retail CFD trading account; other IG entities and professional classifications excluded. 10 December 2026. DFSA firm detail identifies IG Limited, F001780, licensed 10 June 2015, with retail endorsement and matched-principal dealing restriction. Dubai retail CFD scope only. EUR/USD advertised from 0.6 points; FX pricing is spread based, other products may charge commissions and overnight funding. Retail major-FX margin 3.33% (30:1 equivalent), major indices and gold 5%, individual equity margin 20%, subject to instrument and position tiers. Dubai product help lists CFD, MT4 and MT5 schedules, alongside proprietary web/mobile access. Bank transfer method has no minimum per local FAQ; local funding lesson quotes USD 50 card minimum, older international comparison USD 300 Dubai opening amount and different card availability. Do not infer a universal current opening amount; check account and portal methods. Own-name funding, withdrawal to verified original channel or bank; Dubai bank withdrawals before 2pm local time may arrive same day, up to three days; card issuer clearing typically two to five working days. Current swap-free Dubai terms not established; group affiliate programme exists but Dubai-specific acceptance/fees not established. No current verified promotion. Dubai onboarding subject to residence, sanctions and classification; exhaustive country list unavailable. Advantages: direct regulator detail, published margin and instrument schedules. Limitations: leveraged losses, overnight costs, variable spreads and unresolved funding-minimum differences; current retail-loss percentage not retrieved. No endorsement or release approval."
+    },
+    {
+      "slug": "avatrade",
+      "entity": "Ava Trade EU Ltd",
+      "jurisdiction": "Ireland",
+      "scope": "Ireland/EU retail CFD account; options and spread betting separate",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CBI",
+        "licence": "C53877",
+        "url": "https://registers.centralbank.ie/FirmDataPage.aspx?firmReferenceNumber=C53877"
+      },
+      "evidence": [
+        "https://www.avatrade.com/about-avatrade/compare-regulation",
+        "https://www.avatrade.com/about-avatrade/avatrade-withdrawals-deposits",
+        "https://www.avatrade.com/about-avatrade/why-avatrade/regulation",
+        "https://www.avatrade.com/trading-info",
+        "https://www.avatrade.com/trading-account",
+        "https://registers.centralbank.ie/FirmDataPage.aspx?firmReferenceNumber=C53877",
+        "https://origin.avatrades.net/legal-docs/eu/key-information-document/key-information-document-cfd-en.pdf",
+        "https://registers.centralbank.ie/%28X%281%29S%28kqw0zhblnobjvb55wbhyzj55%29%29/FirmDataPage.aspx?firmReferenceNumber=C53877",
+        "https://www.centralbank.ie/news/article/warning-notice-tradervesta-central-bank-of-ireland-issues-warning-on-unauthorised-firm-12-dec-2024",
+        "https://www.avatrade.com/about-avatrade/legal-documentation",
+        "https://www.avatrade.com/about-avatrade/compare-regulation?aclid=181496108",
+        "https://www.avatrade.com/forex"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Ava Trade EU Ltd; Ireland/EU retail CFD account; options and spread betting separate. 10 December 2026. Central Bank of Ireland indexed register identifies Ava Trade EU Ltd reference C53877; detailed current permission entry not retrievable. Official regional comparison identifies EU retail/professional/options/spread betting, card/wire opening amounts 100/500 in account currency, client money segregation and eligible compensation. Group funding page explicitly restricts e-payment withdrawal routes for EU clients; own-name card refunds then verified bank route, verified requests typically one to two working days before provider arrival. European retail leverage cap applies; do not use global 400:1 marketing value. Group forex page promotes 0.9 EUR/USD but same page uses global leverage, so EU-specific instrument spread and separate commission schedule not established. Group Islamic page exists; EU-specific eligibility/charges not established. Current EU partner terms and promotion eligibility not established. Exact country list unavailable. Advantages: published regional comparison and regulator identity; limitations: leveraged risk, entity-specific fee schedule unresolved. Hold final editorial approval for current entity-specific pricing and regulator details, rather than combining global values. Additional 10 December evidence: official CBI indexed firm profile identifies C53877 as MiFID investment firm; direct page open failed. Issuer-specific EU FX CFD KID indexed under Ava Trade EU Limited confirms contractual product identity; direct PDF unavailable, exact applicable costs remain unresolved. Group fee schedule cannot be assumed EU-specific. Approval remains held. Additional 10 December check: Central Bank of Ireland official indexed firm profile C53877 and its official 12 December 2024 clone warning independently corroborate the authorized entity identity. The publisher's regional comparison identifies Ava Trade EU Ltd separately from non-EU companies. Fee page is group-level and EU-specific full pricing still unresolved; retain hold. Additional 10 December check: current publisher legal and trading-info indexes identify Ava Trade EU Ltd, C53877, among group issuers; issuer comparison separately maps EU FX/CFDs/options/spread betting. Group forex page quotes EUR/USD from 0.9 pips, but multiple entities are listed and specific EU fee basis remains unresolved. No staging-site fee terms promoted to verified pricing. Hold.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: CBI indexed MiFID firm record C53877; direct current permissions not retrieved\naccountTypes: EU comparison lists retail, professional, options and spread betting; distinct eligibility\nminimumDeposit: Publisher EU comparison: card 100 / wire 500 in applicable currency; confirm current minima\nstartingSpread: Not independently verified for this entity\ncommission: Not independently verified for this entity\nleverage: EU retail limits apply; instrument-specific schedule unverified\nfundingAndWithdrawal: EU e-payment restrictions; verified withdrawal processing usually 1–2 working days before provider arrival per publisher\nislamicAccount: EU-specific Islamic account terms not established\ncountryRestrictions: Not independently verified for this entity\nremainingVerification: EU-specific fee schedule and current register permissions\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force.",
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationSource": "research/launch50-presentation-data-2026-12-10.json"
+    },
+    {
+      "slug": "interactive-brokers",
+      "entity": "Interactive Brokers Singapore Pte. Ltd.",
+      "jurisdiction": "Singapore",
+      "scope": "Individual Singapore brokerage accounts, cash and margin; spot currencies subject to trading permissions",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "MAS",
+        "licence": null,
+        "url": "https://eservices.mas.gov.sg/fid/institution/detail/230005-INTERACTIVE-BROKERS-SINGAPORE-PTE-LTD"
+      },
+      "evidence": [
+        "https://www.interactivebrokers.com.sg/en/accounts/required-minimums.php",
+        "https://www.interactivebrokers.com.sg/en/pricing/commissions-spot-currencies.php",
+        "https://www.interactivebrokers.com.sg/en/accounts/configuring-your-account.php",
+        "https://www.interactivebrokers.com.sg/en/accounts/trading-and-market-data.php",
+        "https://www.interactivebrokers.com.sg/en/support/fund-my-account.php",
+        "https://www.interactivebrokers.com.sg/en/pricing/other-fees.php",
+        "https://www.interactivebrokers.com.sg/en/accounts/open-account-country-list.php",
+        "https://www.interactivebrokers.com.sg/en/accounts/broker.php",
+        "https://www.interactivebrokers.com.sg/en/accounts/referrer.php",
+        "https://www.interactivebrokers.com.sg/en/trading/products-spot-currencies.php",
+        "https://www.interactivebrokers.com.sg/en/trading/margin-rates.php"
+      ],
+      "disclosures": "Editorially approved — Interactive Brokers Singapore Pte. Ltd.; Individual Singapore brokerage accounts, cash and margin; spot currencies subject to trading permissions. 10 December 2026. MAS directory directly identifies Singapore entity as capital markets services licensee covering leveraged spot FX, OTC and exchange-traded derivatives, securities, collective investment schemes, financing and custody. No separate licence number displayed. Published individual account minimum USD 0 for Pro and Lite; Lite availability limited to eligible Singapore retail account holders. Cash and margin accounts differ; spot FX requires permission beyond currency conversion, borrowing only under eligible margin terms. Spot FX quotes can be as narrow as 0.1 pip, variable; commission tiers 0.20–0.08 basis points of trade value with minimum USD 2–1 per order according to volume; automatic conversion typically uses 0.03% exchange rate adjustment instead. GST may apply. Margin varies with product, currency, position and client eligibility; no universal leverage ratio established. TWS, desktop, portal and mobile platforms; GlobalTrader product coverage differs. Funding via eligible own-name bank routes, physical cash not accepted, third-party deposits generally rejected. Published fees allow two free withdrawal requests monthly, then SGD 15 for bank transfer or SGD 1 for eligible electronic route in listed schedule; correspondent fees and method-specific hold periods apply. Exact SGD arrival time not established; verify client portal before withdrawal. Islamic account terms not established. Separate broker onboarding and referral programme published, compensation and eligibility subject to agreement; no commercial relationship claimed or current offer advertised as guaranteed. Group country list does not establish contracting entity for every resident. Advantages: directly verified MAS scope, published tier commissions, multiple asset classes. Limitations: complex margin and eligibility rules, minimum order commissions, liquidation and substantial losses; no fixed spread or universal leverage guarantee. Editorial approval is not release approval."
+    },
+    {
+      "slug": "swissquote",
+      "entity": "Swissquote Bank Ltd (Swissquote Bank SA)",
+      "jurisdiction": "Switzerland",
+      "scope": "Swiss bank Forex and CFD Standard, Premium and Prime retail tiers",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "FINMA",
+        "licence": null,
+        "url": "https://www.finma.ch/en/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf%3Fla%3Den#page=11"
+      },
+      "evidence": [
+        "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/account-types",
+        "https://www.swissquote.com/en-ch/private/trade/pricing/forex-cfds/execution",
+        "https://www.swissquote.com/en-ch/private/trade/pricing/account-fees",
+        "https://www.swissquote.com/en-ch/private/help/legal-tax/documents-forms",
+        "https://www.swissquote.com/en-ch/private/help/trade/products/forex",
+        "https://www.swissquote.com/en-ch/partners/introducing-brokers"
+      ],
+      "disclosures": "Editorially approved — Swissquote Bank Ltd (Swissquote Bank SA); Swiss bank Forex and CFD Standard, Premium and Prime retail tiers. 10 December 2026. FINMA authorised banks list dated 18 May 2026 identifies Swissquote Bank SA in Gland as a bank, category 4; list text retrieved, screenshot unavailable. No separate licence number displayed; refresh register before release. Swiss Forex tier table lists Standard from 1.7 pips and USD 1,000, Premium from 1.4 and USD 10,000, Prime from 1.1 and USD 50,000, all no separate FX commission; other product fees apply. Standard published leverage 1:100, adjustable on request subject to approval, not universal instrument leverage. Minimum sizes 0.01, 0.1 and 1 lot respectively; published stop-out 30%, inactivity up to 10 account currency units monthly after six months. Professional bespoke terms excluded. CFXD, MetaTrader and TradingView execution conditions differ. Bank wire and eligible card funding; Swiss bank fee page lists withdrawal charges by currency and wire processing up to one working day, not guaranteed bank arrival; card withdrawals unavailable in that table. Card deposits may incur third-party costs based on residence. Swap-free request form listed in legal documents; current acceptance and fee terms not established. Swiss introducing broker programme published, actual rates/eligibility contractual; no verified current promotion included. Specific restricted-country list not established; residence and legal eligibility apply. Advantages: direct regulator bank listing, explicit retail tiers and personal IBAN. Limitations: higher initial balances, variable spreads, leverage and potentially losses exceeding deposits. Retrieved retail risk figure 68.22% under publisher's defined loss/margin criteria, refresh before release. Editorial approval is not production release."
+    },
+    {
+      "slug": "axi",
+      "entity": "AxiCorp Financial Services Pty Ltd (DIFC branch)",
+      "jurisdiction": "Dubai (DIFC), UAE",
+      "scope": "UAE/DIFC retail arrangement and AxiCorp Australian counterparty; Standard and Pro MT4 terms only",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "DFSA",
+        "licence": "F003742",
+        "url": "https://www.dfsa.ae/public-register/firms/axicorp-financial-services-pty-ltd"
+      },
+      "evidence": [
+        "https://dfsasupport.axi.com/en-AE/axidfsa--axicorp-prod/article/OL0AMaz8-what-is-the-difference-between-standard-and-pro-trading-accounts",
+        "https://www.dfsa.ae/public-register/firms/axicorp-financial-services-pty-ltd",
+        "https://axidocs.s3.amazonaws.com/media/dfsa/axicorp-difc-retail-fx-disclosure.pdf",
+        "https://axidocs.s3.amazonaws.com/media/dfsa/axitrader-product-schedule.pdf",
+        "https://www.axi.group/en-ae/legal-documentation",
+        "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2021-releases/21-044mr-asic-imposes-additional-licence-conditions-on-retail-otc-derivatives-issuer-axicorp-financial-services-pty-ltd",
+        "https://dfsasupport.axi.com/en-AE/axidfsa--axicorp-prod/article/40vibhWm-how-long-does-a-withdrawal-take",
+        "https://dfsasupport.axi.com/en-US/axidfsa--axicorp-prod/article/66IKmOKo-what-is-the-minimum-and-maximum-i-can-deposit",
+        "https://dfsasupport.axi.com/en-AE/axidfsa--axicorp-prod/article/c_Hq_sib-what-is-a-swapfree-islamic-account",
+        "https://www.axi-trading.com/en-ae/partnerships/introducing-broker-program"
+      ],
+      "disclosures": "Editorially approved — UAE/DIFC retail arrangement and AxiCorp Australian counterparty; Standard and Pro MT4 terms only. 10 December 2026. DFSA register F003742 shows retail endorsement and futures arrangement permission; not independent CFD issuance or custody authorization. UAE legal page confirms category 4 and no client asset or money custody. July 2026 retail risk disclosure identifies Australian AxiCorp Financial Services Pty Ltd as RSI counterparty and DIFC branch as service provider; offshore activities are not necessarily DFSA-regulated. ASIC 2021 notice independently identifies AFSL 318232 and OTC derivatives business; 2020 suspension decision was set aside on 9 March 2021 and additional licence conditions imposed. Current Australian licence status must be independently reconfirmed before release; no global permission claim. DIFC retail MT4 schedule effective 29 September 2025: Standard costs included in variable spread; Pro FX/bullion commission USD 4.50 per standard contract charged at opening in USD account; do not infer a per-side charge. Liquidation level 50% unless otherwise agreed; margin instrument-specific, published examples 3.33%, 5%, 10%, live platform takes precedence. Typical FX minimum 0.01 lot. Swap-free separate account subject to eligibility; exact fees and full country eligibility not confirmed. Payment minima vary by method and region; Middle East card/wallet examples AED 35/40 deposits, AED 1 withdrawal, portal controls. Withdrawal processing target 24–48 hours, bank receipt additional, original-source rules. UAE IB programme advertised, exact compensation and eligibility not established; no active promotion verified. Risk disclosure warns of substantial losses and possible excess losses, while dated retail schedule describes negative balance protection across accounts; do not guarantee protection without current applicable agreement. Advantages: scoped fee schedule and direct DFSA listing; limitations: arrangement-only permission, counterparty conflicts, variable margins, regulatory history. PDF text retrieved, screenshot attempts unavailable. Text branding only. Production release held pending current ASIC status and release/security gates.",
+      "approvedOn": "2026-12-10"
+    },
+    {
+      "slug": "fp-markets",
+      "entity": "First Prudential Markets Limited",
+      "jurisdiction": "Seychelles",
+      "scope": "Seychelles retail Standard and Raw Forex/CFD accounts; regional Malaysia-facing disclosures, not Malaysian licensing",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "FSA Seychelles",
+        "licence": "SD130",
+        "url": "https://fsaseychelles.sc/regulated-entities/capital-markets/"
+      },
+      "evidence": [
+        "https://www.fpmarkets.com/en-my/account-types/",
+        "https://www.fpmarkets.com/ms-my/account-types/forex-account-types/",
+        "https://www.fpmarkets.com/en-my/transaction-fees/",
+        "https://www.fpmarkets.com/en-my/platforms/",
+        "https://www.fpmarkets.com/islamic-trading-accounts/",
+        "https://www.fpmarkets.com/en-my/become-introducing-broker-today/",
+        "https://www.fpmarkets.com/en-my/",
+        "https://www.fpmarkets.com/ms-my/legal-documents/"
+      ],
+      "disclosures": "Editorially approved — First Prudential Markets Limited; Seychelles retail Standard and Raw Forex/CFD accounts; regional Malaysia-facing disclosures, not Malaysian licensing. 10 December 2026. FSA securities dealer directory directly lists First Prudential Markets Limited trading as FP Markets; Malaysia-facing publisher footer identifies exact Seychelles company and licence SD130 (number is publisher-disclosed, regulator directory does not display number). This is not a Malaysian regulatory authorisation. Entity-specific account table states Standard spreads from 1.0 pip with zero separate commission; Raw from zero and USD 3 per standard lot each side. Both advertise up to 500:1 subject to instrument and client limits. The current retrieved regional table states AUD 100 or equivalent, earlier scoped table says USD 100; use the displayed currency and confirm actual onboarding amount. MT4/MT5 and eligible other platforms. Eligible cards, bank and e-wallets; entity transaction-fee page requires same-name funding and withdrawals, prohibits third-party payments and permits reversal of covered fees in non-trading cases. Exact current entity-specific withdrawal processing schedule not established because Seychelles funding links redirected to Australia; do not use Australian timetable. Swap-free terms advertised for Standard/Raw subject to approval and potential admin charges after grace periods. Regional introducing-broker programme published, no guaranteed commission or partnership. Current eligible promotion not established. Published exclusions include US, UK, EEA (check newer regional terms), sanctioned jurisdictions and other named countries; eligibility checked on onboarding. Advantages: regulator listing and clear Standard/Raw pricing. Limitations: high leverage, variable spreads, fees and cross-border regulatory risk; withdrawal timing not confirmed. Leveraged derivatives can produce substantial losses. Editorial approval does not confer release or local licensing."
+    },
+    {
+      "slug": "fusion-markets",
+      "entity": "Fusion Markets International Ltd",
+      "jurisdiction": "Seychelles",
+      "scope": "Seychelles entity identified; pricing and payment applicability pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "FSA Seychelles",
+        "licence": "SD096",
+        "url": "https://fsaseychelles.sc/regulated-entities/capital-markets/"
+      },
+      "evidence": [
+        "https://fusionmarkets.com/About-us/Regulations",
+        "https://fusionmarkets.com/Trading/Zero-Trading-Account",
+        "https://fusionmarkets.com/Trading/Trading-conditions",
+        "https://fusionmarkets.com/FAQ",
+        "https://fusionmarkets.com/static_images/FSA_Client_Services_Agreement_December_2026_7f60eb4820.pdf",
+        "https://fusionmarkets.com/Contact-us",
+        "https://webdisk.fsaseychelles.sc/regulated-entities/capital-markets"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Fusion Markets International Ltd; Seychelles entity identified; pricing and payment applicability pending. 10 December 2026. FSA securities dealer directory directly lists Fusion Markets International Ltd. December 2026 client agreement names Seychelles company 8429725-1 and SD096; agreement text retrieved, PDF screenshot unavailable. Group Zero page advertises raw spreads from zero and USD 2.25 per standard lot per side; Classic embeds commission in spread, no opening balance minimum advertised, swap-free subject to conditions. The same page explicitly says information is not intended as solicitation outside Australia, despite listing Seychelles/Vanuatu entities. Do not assume these group prices, withdrawal under-one-hour statistics, payment routes or leverage apply to Seychelles contract. Hold for current entity-specific commercial schedule, eligible payment methods, withdrawal timeline and swap-free terms. Existing Australian and Vanuatu identities remain separate. CFDs involve substantial loss and may exceed deposit. Additional 10 December check: official contact page expressly identifies jurisdiction and payment-method dependence for internal processing times and provider arrival; Australian-only disclaimer reinforces that common group terms cannot be transferred to Seychelles. Hold entity-specific commercial schedule. Additional 10 December check: official Seychelles FSA directory indexed mirror names Fusion Markets International Ltd as securities dealer and identifies an accredited representative; current publisher regulatory page specifies SD096 and separate Seychelles agreement, but also expressly disclaims solicitation outside Australia. The legal page excludes several jurisdictions including Japan, Myanmar and New Zealand. This does not resolve Seychelles commercial fee attribution; hold, and do not apply Australian conditions or infer other country eligibility.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: Seychelles FSA directory lists Fusion Markets International Ltd; agreement names SD096\naccountTypes: Group Zero and Classic accounts, entity attribution unconfirmed\nminimumDeposit: Not independently verified for this entity\nstartingSpread: Group advertises Zero from 0; not confirmed for Seychelles\ncommission: Group advertises Zero USD 2.25 per standard lot per side; not confirmed for Seychelles\nleverage: Not independently verified for this entity\nfundingAndWithdrawal: Not independently verified for this entity\nislamicAccount: Not independently verified for this entity\ncountryRestrictions: Publisher legal page excludes Japan, Myanmar and NZ; exact country scope unverified\nremainingVerification: Seychelles commercial schedule and country/payment applicability\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force.",
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationSource": "research/launch50-presentation-data-2026-12-10.json"
+    },
+    {
+      "slug": "vantage",
+      "entity": "Vantage Global Limited",
+      "jurisdiction": "Vanuatu",
+      "scope": "Vantage Global Limited Vanuatu RAW ECN USD-denominated account only; other account scopes excluded",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "VFSC",
+        "licence": "700271",
+        "url": "https://www.vfsc.vu/financial-dealers-licensee-list/"
+      },
+      "evidence": [
+        "https://www.vantagemarkets.com/en/trading/accounts/premium-unlimited/unlimited-leverage-tnc/",
+        "https://www.vantagemarkets.com/media/cfd-trading-costs-swap-free-accounts-and-leverage-insights/",
+        "https://www.vantagemarkets.com/promotions/deposit-bonus-2010-tnc/",
+        "https://www.vantagemarkets.com/en/promotions/v-together/",
+        "https://www.vfsc.vu/financial-dealers-licensee-list/",
+        "https://www.vantagemarkets.com/en/trading/accounts/raw-ecn/",
+        "https://www.vtg-mkt-apac.com/id/trading/accounts/raw-ecn/",
+        "https://www.vantagemarketsea.com/ms/trading/support/",
+        "https://www.vantagemarkets.com/en/academy/best-day-trading-platforms/",
+        "https://www.vantagemarkets.com/?p=46180"
+      ],
+      "disclosures": "Editorially approved — Vantage Global Limited, Vanuatu RAW ECN USD-denominated CFD account scope only. 10 December 2026. Direct VFSC financial dealer register lists entity 700271, licence date 22 August 2023, classes A/B/C and active status in retrieved snapshot. The RAW ECN publisher page explicitly identifies Vantage Global Limited as the account-opening entity rather than its UK FCA entity. Page was geolocated to Indonesian regional content; the scope is the named Vanuatu offer, not authorization to serve Indonesian or other Asian residents. Its published RAW terms show variable major FX spreads starting at zero, USD 3 per standard lot per side (USD 6 round trip), margin call 50%, stop-out 20%, MT4/MT5 access. FAQ distinguishes USD 50 recommended initial funding and USD 50 subsequent deposit minimum from ability to open and maintain a zero-balance account without account maintenance fees. September 2026 published cost guide corroborates USD-account RAW commission; actual pricing varies. General publisher material describes up to 1:1000 for eligible accounts but exact RAW instrument/account leverage is not established; do not import Premium Unlimited leverage. Regional funding support page also names the Vanuatu sign-up entity and lists card and eligible wallet/bank funding; specific routes and costs vary by country and provider. Publisher describes generally processing withdrawals within 24 hours, not a guaranteed receipt time; bank/provider fees and checks may apply. The regional pages do not establish lawful local access in Pakistan, India or Malaysia. Swap-free account terms are separate; group publication notes possible administration fees. No current promotional eligibility, entity-specific IB compensation or retail loss percentage established. International disclosure expressly distinguishes FCA protections and does not guarantee negative balance protection. Leveraged CFDs carry substantial loss risk. Other account scopes, country authorization and production release remain held; text branding only.",
+      "approvedOn": "2026-12-10"
+    },
+    {
+      "slug": "fxcm",
+      "entity": "Stratos Europe Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "EEA individual retail CFD accounts (excluding Belgium), Swiss eligibility separately disclosed",
+      "decision": "editorial_approved",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "392/20",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88692/"
+      },
+      "evidence": [
+        "https://www.fxcm.com/eu/help/what-is-the-minimum-deposit/",
+        "https://www.fxcm.com/eu/trading-details/spread-costs/",
+        "https://www.fxcm.com/eu/trading-details/forex-cfd-leverage/",
+        "https://www.fxcm.com/eu/legal/rate-card/",
+        "https://www.fxcm.com/eu/help/withdrawal-information-how-do-i-withdraw-funds/",
+        "https://www.fxcm.com/eu/platforms/compare-platforms/"
+      ],
+      "disclosures": "Editorially approved — Stratos Europe Ltd; EEA individual retail CFD accounts (excluding Belgium), Swiss eligibility separately disclosed. 10 December 2026. CySEC indexed firm entry identifies Stratos Europe Ltd (formerly FXCM EU Ltd), licence 392/20; broker EU legal footer confirms registration HE405643. EU individual initial deposit 50 account-currency units; subsequent card deposits 50, wire no transfer minimum. Retail default leverage 30:1 major FX, 20:1 non-major FX/gold/major indices, 10:1 other commodities/non-major indices, 5:1 equities, 2:1 crypto. Variable spread and applicable commissions and overnight charges; exact current instrument fee table unavailable because linked rate card PDF could not be retrieved. No invented minimum spread or commission. Trading Station, MT4 and TradingView. Own-name card principal returned to card; bank wires and eligible SEPA. Published internal withdrawal processing within one business day; domestic wire arrival about 1–2 working days, international 3–5, card 5 working days to billing cycle; provider delays apply. Card withdrawal no broker fee; wire fee may apply. EU Islamic account eligibility and specific partner remuneration not confirmed; no verified live promotion. EU legal footer permits EEA services except Belgium and identifies Switzerland separately; no other jurisdiction inferred. Advantages: published leverage and funding rules. Limitations: variable pricing, processing delays and leveraged risk. Retrieved EU risk warning 65% of retail CFD accounts lose money; refresh before publication. UK entity not covered; separate UK publisher reports application to cancel FCA licence, current status not independently established. No endorsement or release approval."
+    },
+    {
+      "slug": "eightcap",
+      "entity": "Eightcap Pty Ltd",
+      "jurisdiction": "Australia",
+      "scope": "Australian retail Standard and Raw accounts, current regulator status pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "ASIC",
+        "licence": "391441",
+        "url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1"
+      },
+      "evidence": [
+        "https://www.eightcap.com/en-au/traders/account-options/",
+        "https://www.eightcap.com/en-au/traders/make-a-withdrawal/",
+        "https://data.gov.au/data/api/3/action/package_show?id=ab7eddce-84df-4098-bc8f-500d0d9776d1",
+        "https://www.asic.gov.au/online-services/search-asic-registers/datagovau"
+      ],
+      "disclosures": "Editorially reviewed, not approved — Eightcap Pty Ltd; Australian retail Standard and Raw accounts, current regulator status pending. 10 December 2026. Existing Australian publisher evidence identifies Eightcap Pty Ltd, AFSL 391441, Standard variable spread from 1.0 pip, no commission except shares, Raw from zero and USD/AUD/NZD/SGD/CAD 3.50, GBP 2.25 or EUR 2.75 per lot each side. Advertised $100 minimum currency not established. Published margin call 80%, stop out 50%. Withdrawal finance review 1–2 business days then provider processing; return to original method, third-party charges possible. Current direct ASIC licence status not independently retrieved, published issuer reference alone insufficient. Exact current payment list, Islamic, affiliate, promotions, eligibility and entity-specific loss warning require confirmation. Do not infer other entities or approve until regulatory and material scope gaps addressed. Additional 10 December check: official ASIC AFS dataset metadata endpoint accessible, but indexed extract is stale and direct current dataset listing failed. Third-party check reports CURRENT in October; it is not an independently retrieved current ASIC record. Keep regulatory hold.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: Publisher AFSL 391441; current independent ASIC status not retrieved\naccountTypes: Australian publisher Standard and Raw\nminimumDeposit: $100 advertised; currency not confirmed\nstartingSpread: Standard from 1.0 pip; Raw from 0 (Australian publisher)\ncommission: Standard no separate fee except shares; Raw 3.50 USD/AUD/NZD/SGD/CAD; GBP 2.25 or EUR 2.75 per lot per side (publisher)\nleverage: Not independently verified for this entity\nfundingAndWithdrawal: Publisher finance review 1–2 business days before provider processing; original method rules\nislamicAccount: Not independently verified for this entity\ncountryRestrictions: Not independently verified for this entity\nremainingVerification: Current ASIC licence status and regional product schedule\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force.",
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationSource": "research/launch50-presentation-data-2026-12-10.json"
+    },
+    {
+      "slug": "go-markets",
+      "entity": "GO Markets Pty Ltd",
+      "jurisdiction": "Australia",
+      "scope": "Australian retail Standard and GO Plus+ accounts, current regulator status pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "ASIC",
+        "licence": "254963",
+        "url": "https://data.gov.au/data/dataset/ab7eddce-84df-4098-bc8f-500d0d9776d1"
+      },
+      "evidence": [
+        "https://www.gomarkets.com/en-au/faqs",
+        "https://www.gomarkets.com/en-au/accounts-and-pricing/account-types",
+        "https://www.gomarkets.com/en-au/accounts-and-pricing/deposits-withdrawals",
+        "https://data.gov.au/data/api/3/action/package_show?id=ab7eddce-84df-4098-bc8f-500d0d9776d1",
+        "https://www.asic.gov.au/online-services/search-asic-registers/datagovau"
+      ],
+      "disclosures": "Editorially reviewed, not approved — GO Markets Pty Ltd; Australian retail Standard and GO Plus+ accounts, current regulator status pending. 10 December 2026. Existing Australian account table identifies Standard from 0.8 pip, no separate commission, GO Plus+ from zero and AUD 3 per lot each side; up to 30:1 leverage; no opening minimum per FAQ. Local eligible cards, PayPal, Skrill, Neteller, bank and BPAY. Own-name original funding routes, withdrawal typically within 24 hours, first withdrawal up to three working days; provider times separate. Retail negative-balance protection disclosed, wholesale excluded. AFSL 254963 issuer reference requires independent current ASIC status; no current direct licence record retrieved. Islamic terms, current Australian programme/offer availability, exhaustive country restrictions and risk warning not established. Hold for current regulator and remaining entity-specific fields. Additional 10 December check: official ASIC AFS dataset metadata accessible, but current record-level dataset listing unavailable. A secondary register report cites 23 November 2026 ASIC data, not directly retrieved current record. Hold pending direct licence status.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: Publisher AFSL 254963; current independent ASIC status not retrieved\naccountTypes: Australian Standard and GO Plus+\nminimumDeposit: Publisher FAQ: no opening minimum\nstartingSpread: Standard from 0.8 pip; GO Plus+ from 0\ncommission: Standard no separate fee; GO Plus+ AUD 3 per lot per side\nleverage: Australian publisher: up to 30:1\nfundingAndWithdrawal: Publisher lists cards, PayPal, Skrill, Neteller, bank and BPAY; typical processing 24h, first withdrawal up to 3 working days\nislamicAccount: Not independently verified for this entity\ncountryRestrictions: Not independently verified for this entity\nremainingVerification: Current ASIC licence status\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force.",
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationSource": "research/launch50-presentation-data-2026-12-10.json"
+    },
+    {
+      "slug": "fbs",
+      "entity": "FBS Markets Inc",
+      "jurisdiction": "Belize",
+      "scope": "Belize retail account — independent current licence confirmation pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "FSC Belize",
+        "licence": "4077102 (publisher disclosed)",
+        "url": "https://www.fsc.gov.bz/"
+      },
+      "evidence": [
+        "https://fbs.com/trading/conditions",
+        "https://fbs.com/about?lang=en",
+        "https://www.belizefsc.org.bz/",
+        "https://www.belizefsc.org.bz/faqs/"
+      ],
+      "disclosures": "Editorially reviewed, not approved — FBS Markets Inc; Belize retail account — independent current licence confirmation pending. 10 December 2026. Previously collected exact Belize entity disclosures identify Standard retail terms: USD 5 opening amount, floating spread from 0.7 pip, no separate trading commission, up to 1:3000 subject to equity and instrument, 0.01 lot minimum, 40% margin call and 20% stop out. Swap-free terms apply only to eligible accounts. Current publisher conditions advertise multiple deposit and withdrawal methods; exact country/payment eligibility, receipt times and fees depend on client portal. Publisher licence reference 4077102 differs from older reference 000102/31; independent current Belize FSC register entry not retrieved. Seychelles FBS Trading (Seychelles) Ltd is separate; do not attach Belize commercial terms to it. Hold approval for direct regulator confirmation and remaining entity-specific commercial fields. Additional 10 December check: current official publisher About page names FBS Markets Inc, registration 000001317 and FSC reference 4077102 under Securities Industry Act 2021; non-exhaustive exclusions USA, EU, UK, Israel, India, Iran and Myanmar. Belize regulator's current website directs verification to LicenSys; direct access failed in this session. Independent record-level status remains unverified; approval held.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: Publisher Belize FSC reference 4077102; older 000102/31; independent current status not retrieved\naccountTypes: Belize Standard (publisher)\nminimumDeposit: USD 5 advertised\nstartingSpread: From 0.7 pip floating\ncommission: No separate commission advertised\nleverage: Up to 1:3000 subject to equity/instrument (publisher)\nfundingAndWithdrawal: Method and country eligibility, fees and timing not established\nislamicAccount: Eligible accounts only; exact charges unverified\ncountryRestrictions: Publisher excludes India, USA, EU, UK, Israel, Iran, Myanmar; non-exhaustive\nremainingVerification: Independent Belize licence verification\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force.",
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationSource": "research/launch50-presentation-data-2026-12-10.json"
+    },
+    {
+      "slug": "fxpro",
+      "entity": "FxPro Financial Services Ltd",
+      "jurisdiction": "Cyprus",
+      "scope": "Cyprus entity verified in register index; account pricing attribution pending",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "078/07",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37670/"
+      },
+      "evidence": [
+        "https://www.fxpro.com/help-section/faq",
+        "https://www.fxpro.com/help-section/faq/accounts",
+        "https://www.fxpro.com/help-section/faq/accounting-and-vault",
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/?categories=licenced",
+        "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37670/",
+        "https://pt.fxpro.com/help-section/faq",
+        "https://pt.fxpro.com/help-section/faq/safety",
+        "https://www.es.fxpro.com/help-section/faq"
+      ],
+      "disclosures": "Editorially reviewed, not approved — FxPro Financial Services Ltd; Cyprus entity verified in register index; account pricing attribution pending. 10 December 2026. Recent CySEC indexed register identifies FxPro Financial Services Ltd licence 078/07. Publisher group FAQ states Standard has no fixed opening minimum and no separate commission, Raw+ and cTrader FX/metals start from zero with USD 3.50 per lot each side. The retrieved FAQ is group-level and current Cyprus contracting scope was not established. Do not attribute global leverage, deposit/withdrawal rules, swap-free accounts, partner or promotions to Cyprus. Hold until current EU account-specific schedule and eligibility are established. Additional 10 December check: official CySEC current licensed-firm index and exact firm entry both identify FXPRO Financial Services Ltd, 078/07. No independently scoped Cyprus commercial schedule retrieved. Approval held; do not import global conditions. Additional 10 December check: Spanish and Portuguese official FAQs distinguish FxPro Financial Services Limited base currencies (EUR, USD, GBP, AUD, CHF, JPY, PLN, ZAR) and the CySEC-specific Direct login. They describe group Raw+/cTrader FX and metal commissions of USD 3.50 per lot per side, Standard no separate commission with spread and swaps. These multi-entity FAQs do not establish which account variants are currently offered under the Cyprus contract; do not assign group terms as confirmed Cyprus pricing. Hold.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: CySEC indexed firm record 078/07; pricing scope unverified\naccountTypes: Group Standard, Raw+ and cTrader; Cyprus roster not confirmed\nminimumDeposit: Not independently verified for this entity\nstartingSpread: Group raw starting spread zero; Cyprus scope unconfirmed\ncommission: Group Raw+/cTrader USD 3.50 per lot per side for FX/metals; Cyprus scope unconfirmed\nleverage: Not independently verified for this entity\nfundingAndWithdrawal: Not independently verified for this entity\nislamicAccount: Not independently verified for this entity\ncountryRestrictions: Not independently verified for this entity\nremainingVerification: Cyprus-specific account schedule and eligibility\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force.",
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationSource": "research/launch50-presentation-data-2026-12-10.json"
+    },
+    {
+      "slug": "hfm",
+      "entity": "HFM Investments Limited",
+      "jurisdiction": "Kenya",
+      "scope": "Kenya entity and CMA listing; current account-specific schedule unresolved",
+      "decision": "editorial_reviewed_scope_pending_final_approval",
+      "reviewedOn": "2026-12-10",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CMA Kenya",
+        "licence": "155",
+        "url": "https://licensees.cma.or.ke/licenses/5/?q=hfm"
+      },
+      "evidence": [
+        "https://www.hfm.com/int/en/about/company-news",
+        "https://www.hfm.com/int/en/trading-accounts",
+        "https://www.hfm.com/ke/ph/trading-instruments/single-product?symbol=SGDJPY",
+        "https://www.hfm.com/ke/en/trading-accounts",
+        "https://register.hfm.com/ke/en/new-live-account?mcid=20620"
+      ],
+      "disclosures": "Editorially reviewed, not approved — HFM Investments Limited; Kenya entity and CMA listing; current account-specific schedule unresolved. 10 December 2026. Current CMA register index identifies HFM Investments Limited trading as HF Markets, publisher confirms licence 155. Kenya instrument page includes Premium, Zero, Cent and Pro account columns. International account comparison lists Cent, Zero, Pro and Premium, but international 1:2000 leverage, minimum deposits and swap-free terms are not established for Kenya. Do not apply group promotional offers, offshore pricing or payment schedule to Kenya. Hold final editorial approval until Kenya-specific account spread/commission, opening minimum, leverage, payment timing and eligibility schedules are established. Additional 10 December evidence: Kenya English account comparison URL redirected to international account comparison; international minimum deposits and leverage remain unscoped and must not be imported. Approval remains held. Additional 10 December evidence: Kenya-specific official live-account registration page names HFM Investments Ltd, confirms local entity restrictions including USA, Canada, Sudan, Syria, Iran, North Korea, UAE and Türkiye (non-exhaustive), and warns that payments must use official channels, not third-party collectors. Regional account price schedule remains unresolved; no international price or leverage imported.\n\nPresentation profile prepared 10 December 2026 — NOT FINAL EDITORIAL APPROVAL. regulatoryStatus: CMA indexed Kenya HFM Investments Ltd licence 155; direct record recheck required\naccountTypes: Kenya instrument page lists Premium, Zero, Cent and Pro\nminimumDeposit: Not independently verified for this entity\nstartingSpread: Not independently verified for this entity\ncommission: Not independently verified for this entity\nleverage: Not independently verified for this entity\nfundingAndWithdrawal: Official Kenya registration warns against third-party payment collectors; exact methods and timing unverified\nislamicAccount: Not independently verified for this entity\ncountryRestrictions: Publisher Kenya registration lists exclusions; local Asian authorization not established\nremainingVerification: Kenya account-specific commercial terms\nIB/promotion: no independently verified current terms. Pakistan/India/Malaysia authorization not established; no promotional CTA. Production release held. Original verification hold remains in force.",
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationSource": "research/launch50-presentation-data-2026-12-10.json"
+    },
+    {
+      "slug": "pepperstone",
+      "entity": "Pepperstone EU Limited",
+      "jurisdiction": "Cyprus",
+      "scope": "Cyprus retail Standard and Razor CFD accounts",
+      "decision": "editorial_approved",
+      "stagingDatabase": "uunqgrxixpbahftmdigc",
+      "publicationMode": "text_only",
+      "productionRelease": "held",
+      "regulator": {
+        "name": "CySEC",
+        "licence": "388/20",
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88151/"
+      },
+      "evidence": [
+        "https://pepperstone.com/en-eu/",
+        "https://pepperstone.com/en-eu/help-and-support/opening-an-account/is-pepperstone-licensed-and-regulated/",
+        "https://pepperstone.com/en-eu/markets/commodities/spreads/",
+        "https://pepperstone.com/en-eu/support/its-been-more-than-5-business-days-why-havent-i-received-my-funds-yet/",
+        "https://pepperstone.com/en-eu/ways-to-trade/trading-accounts/",
+        "https://pepperstone.com/en-eu/ways-to-trade/trading-accounts/funding-and-withdrawals/",
+        "https://pepperstone.com/en-eu/refer-a-friend-terms-and-conditions/",
+        "https://pepperstone.com/en-eu/go/evergreen-ways-to-trade-gold/"
+      ],
+      "disclosures": "Editorially approved — Pepperstone EU Limited; Cyprus retail Standard and Razor CFD accounts. 10 December 2026. CySEC register lists licence 388/20, company 398429, order reception/transmission, execution and dealing on own account within listed instrument permissions. EU account comparison: Standard FX raw spread plus 1 pip markup, no separate commission on most markets; shares/ETF CFDs have separate fees. Razor FX from zero, USD 3.50 per standard lot per side from published schedule; spot gold advertised minimum differs between EU pages (0.08 and 0.1), so confirm live quote. Both accounts incur market-dependent overnight financing; platform rates apply. EU retail major FX regulatory ceiling 30:1; instrument-specific margin may be lower. MT4, MT5, cTrader and proprietary web/mobile platform; TradingView listed for Razor. Funding table: EUR 10 for cards, PayPal, Apple Pay, Google Pay; bank transfers have no stated minimum; no internal funding fees, intermediary charges possible. Electronic payments normally immediate deposits/up to one business day withdrawals; bank transfers up to two business days each way, subject to provider delays and bank holidays. Own-name funding, approved same-name/joint withdrawal routes only, no crypto funding in Europe. Current EU Islamic live account availability and commercial affiliate terms not established; do not apply offshore terms. EU refer-a-friend terms limited to professional clients; no current eligible retail offer established. EU site excludes Belgium, Spain and US residents; other restrictions depend on residence and law. Advantages: account-level pricing and funding schedule, platform choice. Limitations: spread variation, financing, share commissions, leveraged CFD loss risk; conflicting 72.9–74.1% loss-warning snapshots require refresh before publication. Editorial approval is not production release approval.",
+      "approvedOn": "2026-12-10"
+    }
+  ],
+  "remainingProfiles": [
+    "blackbull",
+    "avatrade",
+    "fusion-markets",
+    "eightcap",
+    "go-markets",
+    "fbs",
+    "fxpro",
+    "hfm"
+  ],
+  "releaseGate": "Private production export and independent restoration, exact scoped snapshot acceptance, RLS remediation and verified deployment required."
+}

@@ -64,14 +64,14 @@ export function buildRecord(resource: Resource, fd: FormData, isNew: boolean): B
         break;
       }
       case "json": {
-        if (!str) { target[f.name] = f.name === "items" ? [] : {}; break; }
+        if (!str) { target[f.name] = ["items","profile_facts"].includes(f.name) ? [] : {}; break; }
         try { target[f.name] = JSON.parse(str); } catch { fail("Invalid JSON"); }
         break;
       }
       case "slug": {
         const from = f.slugFrom ? String(fd.get(f.slugFrom) ?? "") : "";
-        const s = slugify(str || from, 150);
-        if (s.length < 2) { if (isNew || str) fail("Could not create a valid slug"); break; }
+        const s = slugify(str || from, f.max ?? 150);
+        if (s.length < (resource.table === "news_articles" ? 3 : 2)) { if (isNew || str) fail("Could not create a valid slug"); break; }
         target[f.name] = s;
         break;
       }

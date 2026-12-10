@@ -1,0 +1,22 @@
+{
+  "slug": "m4markets",
+  "page": "https://m4markets.eu/",
+  "element": {
+    "tag": "IMG",
+    "src": "https://m4markets.eu/wp-content/uploads/2024/12/Logo.svg",
+    "alt": "M4Markets",
+    "cls": "custom-logo",
+    "label": null,
+    "outer": "<img src=\"https://m4markets.eu/wp-content/uploads/2024/12/Logo.svg\" class=\"custom-logo\" alt=\"M4Markets\" decoding=\"async\">",
+    "parent": "<a href=\"https://m4markets.eu/\" class=\"custom-logo-link\" rel=\"home\" aria-current=\"page\"><img src=\"https://m4markets.eu/wp-content/uploads/2024/12/Logo.svg\" class=\"custom-logo\" alt=\"M4Markets\" decoding=\"async\"></a>",
+    "rect": {
+      "w": 195,
+      "h": 33
+    }
+  },
+  "bytes": 5525,
+  "sha256": "836c927e82cb93344eb2a6bcfb3d6ccc6aec20723a540e193a7a5bf886b4aa02",
+  "runId": 47523599872,
+  "jobId": 145685076232,
+  "review": "Exact official rendered header inspected. No full profile approval."
+}

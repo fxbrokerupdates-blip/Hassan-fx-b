@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-10",
+  "supersedes": "e08870ba4bf682d16fc07a2d8cf19371f2d7213a",
+  "approvedSlugs": [
+    "admirals",
+    "avatrade",
+    "axi",
+    "blackbull",
+    "cmc-markets",
+    "eightcap",
+    "etoro",
+    "exness",
+    "fbs",
+    "forex-com",
+    "fp-markets",
+    "fusion-markets",
+    "fxcm",
+    "fxpro",
+    "fxtm",
+    "go-markets",
+    "hfm",
+    "ic-markets",
+    "ig",
+    "interactive-brokers",
+    "justmarkets",
+    "oanda",
+    "pepperstone",
+    "plus500",
+    "saxo",
+    "swissquote",
+    "tickmill",
+    "vantage",
+    "xm",
+    "xtb"
+  ],
+  "production": {
+    "active": 30,
+    "archived": 70,
+    "total": 100,
+    "changed": 28,
+    "logosMapped": 3,
+    "fullyApproved": 0,
+    "brokersWithVerifiedRegulationRecord": 29,
+    "sourceRows": 877,
+    "activeSourceRows": 275,
+    "anonymousBrokerRows": 30,
+    "anonymousRegulations": 100,
+    "securityGate": "OPEN: broker_regulations_read leaks archived rows; production RLS changes pending full backup and independent restore"
+  },
+  "development": {
+    "factsAll": 1351,
+    "factsLaunch": 607,
+    "scopedPublisherDisclosureFacts": 338,
+    "newFacts": 31,
+    "restoreRehearsal": {
+      "tables": 6,
+      "rows": 1127,
+      "matchedFingerprints": 6,
+      "rolledBack": true,
+      "fullProductionBackup": false,
+      "hashes": {
+        "brokers": "f3e66307def61ed316c7f17ae66eeed4c0de56072556ac2e26b4ad035b4ba79b",
+        "regulations": "8d82a6e931249d320f139042f6a12b641719aff564156c6cf1f9701b90e7a5b3",
+        "sources": "7c3bddfbe9d9ef15f9d43e22218c26e22d0f7bd50afc83f9c2bd6e1e9922b229",
+        "ib": "2788f665b847cb20b42766b3543190bc44ce2dc460abc64769f3cc0aa44de08b",
+        "empty": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "anonRlsRehearsal": "30 brokers; zero archived related rows across five child tables; rollback; nonstaff/staff and populated promo/review tests pending"
+  },
+  "frontend": {
+    "branch": "owner-original-30-visibility-guard",
+    "guardCommit": "5fd92504089c17790781c266cb8244ee795e1b00",
+    "evidenceCommit": "4f9cd6a0debf65577427cd9a5204876dc213377a",
+    "rlsCandidateCommit": "41c223d10a44ff30bc59cc8d0b257c68e2814523",
+    "guardRun": 48479671526,
+    "browserRun": 48479671598,
+    "browserArtifact": 16370471086,
+    "browserResults": "38/39; all 30 profiles, 7 archived samples, comparison pass; directory instrument filter test attempted collapsed control",
+    "filterTestFix": "bbdd48fd63148737a15105dcf88b33bd72453df0",
+    "deployed": false
+  },
+  "logos": {
+    "run": 48479067726,
+    "artifacts": [
+      16370045771,
+      16370030153,
+      16370020837,
+      16369975284,
+      16368773919,
+      16368598925
+    ],
+    "targets": 24,
+    "successfulJobs": 6,
+    "newFiles": 5,
+    "newBrokers": 4,
+    "priorOriginals": [
+      "eightcap",
+      "oanda",
+      "tickmill"
+    ],
+    "newOriginals": [
+      "exness",
+      "etoro",
+      "vantage",
+      "swissquote"
+    ],
+    "note": "Swissquote wordmark partial; Exness includes icon and wordmark. Hashes checked; publication permissions unresolved. Do not publish without clearance. 3 mapped originals unchanged."
+  },
+  "next": [
+    "Verify filter fix CI and extend archived route coverage",
+    "Review original media kits, obtain exact permitted logo assets and current entity/account evidence; FXTM independent licence unresolved",
+    "Obtain authorized full private backup and restore including auth/storage/schema; do not use public artifacts for production data",
+    "Test child RLS including nonstaff/staff and populated rows; audit service-role API visibility; apply only after gates",
+    "Integrate qualified evidence and deploy GitHub Pages frontend plus Vercel API only after mandatory acceptance; no apex redirect"
+  ],
+  "blockers": [
+    "No authorized direct pg_dump/offsite destination or full independent restore established",
+    "No production profile_facts column; staged UI gracefully falls back",
+    "Uncleared logo rights and incomplete profiles",
+    "No deployment performed"
+  ]
+}

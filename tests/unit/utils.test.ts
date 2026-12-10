@@ -23,6 +23,8 @@ describe("utils", () => {
     expect(safeNextPath("//evil.com")).toBe("/dashboard");
     expect(safeNextPath("https://evil.com")).toBe("/dashboard");
     expect(safeNextPath("/\\evil.com")).toBe("/dashboard");
+    for(const path of ["/\t/other.example","/\n/other.example","/\r/other.example","/\u0000/other.example"])expect(safeNextPath(path)).toBe("/dashboard");
+    expect(safeNextPath("/dashboard/news?type=all&q=gold%20news")).toBe("/dashboard/news?type=all&q=gold%20news");
   });
   it("estimates reading time and truncates", () => {
     expect(readingMinutes("word ".repeat(660))).toBe(3);

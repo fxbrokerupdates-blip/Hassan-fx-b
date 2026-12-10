@@ -8,8 +8,11 @@ import "@fontsource/barlow/600.css";
 import "@fontsource/barlow-semi-condensed/500.css";
 import "@fontsource/barlow-semi-condensed/600.css";
 import "./globals.css";
+import "./premium-v3.css";
 import { getSiteConfig } from "@/lib/data/site";
 import { env } from "@/lib/env";
+import { Ga4Tracker } from "@/components/analytics/ga4";
+import { ga4Config } from "@/lib/analytics/ga4-config";
 import { AnalyticsTracker } from "@/components/analytics/tracker";
 import { ServiceWorkerRegister } from "@/components/layout/sw-register";
 
@@ -56,6 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         {children}
         <AnalyticsTracker config={tracking} />
+        <Ga4Tracker enabled={tracking.enabled&&!!ga4Config()}/>
         {flags.pwa ? <ServiceWorkerRegister /> : null}
       </body>
     </html>

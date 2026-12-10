@@ -3,9 +3,11 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient as createJsClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { env, isSupabaseConfigured } from "@/lib/env";
+import { databaseEnvironmentAllowed } from "@/lib/security/preview-isolation";
 
 /** Per-request client bound to the visitor's auth cookies. RLS applies. */
 export async function createSupabaseServer(): Promise<SupabaseClient> {
+  if (!databaseEnvironmentAllowed()) throw new Error("Preview database isolation required");
   if (!isSupabaseConfigured) throw new Error("Supabase is not configured");
   const cookieStore = await cookies();
   return createServerClient(env.supabaseUrl, env.supabaseAnonKey, {
@@ -30,7 +32,7 @@ export async function createSupabaseServer(): Promise<SupabaseClient> {
 /** Cookie-less anonymous client for public, cacheable reads. RLS applies as `anon`. */
 let publicClient: SupabaseClient | null = null;
 export function createSupabasePublic(): SupabaseClient | null {
-  if (!isSupabaseConfigured) return null;
+  if (!databaseEnvironmentAllowed() || !isSupabaseConfigured) return null;
   publicClient ??= createJsClient(env.supabaseUrl, env.supabaseAnonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });

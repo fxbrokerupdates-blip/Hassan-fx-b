@@ -18,9 +18,9 @@ export default async function AutomationPage() {
   ]);
   return (
     <div className="max-w-5xl space-y-6">
-      <AdminHeader title="Daily Content" gold="Automation" description="Drafts daily banner prompts and video scripts from trending published news using the configured AI provider. With approval required (recommended), drafts wait in Banner Prompts / Video Scripts for an editor." />
+      <AdminHeader title="Daily Content" gold="Automation" description="Drafts daily banner prompts and video scripts. Optional market analysis and broker articles always require editorial review, an explicitly permitted source and a configured AI provider." />
       <Card title="Workflow settings">
-        <JsonForm initial={(s?.value ?? {}) as never} action={saveSettingAction.bind(null, "automation.daily")} />
+        <JsonForm initial={{market_analysis_drafts:false,broker_article_drafts:false,...(s?.value??{})} as never} action={saveSettingAction.bind(null, "automation.daily")} />
         <p className="mt-3 text-xs text-muted">Durations: 15, 30, 40, 60, 90, 120. Languages: en, ur, roman_ur, hi, ar. Publish time is UTC.</p>
       </Card>
       <Card title="Run" actions={<RunJobButton jobKey="daily_content" label="Generate drafts now" />}>

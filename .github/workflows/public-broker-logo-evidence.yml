@@ -1,0 +1,20 @@
+name: Public broker logo evidence
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths: ['.github/workflows/public-broker-logo-evidence.yml','scripts/public_broker_logo_evidence.py']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/logo-env
+          /tmp/logo-env/bin/pip install playwright==1.51.0
+          /tmp/logo-env/bin/python -m playwright install chromium
+          /tmp/logo-env/bin/python -u scripts/public_broker_logo_evidence.py

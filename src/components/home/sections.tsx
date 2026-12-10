@@ -6,6 +6,8 @@ import {
 import { NamedIcon } from "@/components/ui/icon";
 import { FacebookIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 import { TrackedLink } from "@/components/analytics/tracked-link";
+import {safePartnerDestination} from "@/lib/home-card-policy";
+import {CardArtwork} from "./card-artwork";
 import type { HomepageContent } from "@/lib/defaults";
 import type { Article, Category } from "@/types/db";
 import { formatDate, cn } from "@/lib/utils";
@@ -61,55 +63,40 @@ export function Hero({ data }: { data: HomepageContent["hero"] }) {
 
 /* ---------------- Social + Dott Plus cards ---------------- */
 function SocialIcon({ k, image }: { k: string; image?: string }) {
-  if (k === "facebook") return <span className="grid size-[56px] place-items-center rounded-[12px] bg-[#1877F2]"><FacebookIcon className="size-10 text-white" /></span>;
-  if (k === "linkedin") return <span className="grid size-[56px] place-items-center rounded-[12px] bg-[#0A66C2]"><LinkedinIcon className="size-9 text-white" /></span>;
-  return (
-    <span className="grid size-[58px] place-items-center overflow-hidden rounded-[12px] bg-white">
-      {image ? <Image src={image} alt="" width={116} height={116} className="size-full object-cover" /> : null}
-    </span>
-  );
+  if (k === "facebook" || k === "linkedin") {
+    const Icon=k==="facebook"?FacebookIcon:LinkedinIcon;
+    return <span className={"grid size-[56px] place-items-center overflow-hidden rounded-[12px] "+(k==="facebook"?"bg-[#1877F2]":"bg-[#0A66C2]")}><CardArtwork src={image} width={112} height={112} className="size-full object-contain"><Icon className={k==="facebook"?"size-10 text-white":"size-9 text-white"}/></CardArtwork></span>;
+  }
+  return <span className="grid size-[58px] place-items-center overflow-hidden rounded-[12px] bg-white"><CardArtwork src={image} fallback="/images/dott-plus.png" width={116} height={116} className="size-full object-cover"><Download className="size-7 text-navy-900"/></CardArtwork></span>;
 }
 
 export function SocialCards({ data }: { data: HomepageContent["social_cards"] }) {
-  const cards = data.cards.filter((c) => c.visible !== false);
+  const cards = data.cards.filter(c => c.visible !== false);
+  if (!cards.length) return null;
   return (
-    <section aria-label="Community and partner links" className="container-site mt-4 grid gap-4 md:grid-cols-3 md:gap-[18px]">
-      {cards.map((c) => (
-        <TrackedLink key={c.key} href={c.href} external={c.external}
-          event={c.key === "dott_plus" ? "dott_plus_click" : c.key === "facebook" ? "facebook_click" : c.key === "linkedin" ? "linkedin_click" : "external_link_click"}
-          meta={{ placement: "home_cards" }}
-          className="card-navy group flex min-h-[86px] items-center gap-4 px-6 py-3 transition hover:border-gold-400 hover:shadow-[var(--shadow-gold)]">
-          <SocialIcon k={c.key} image={"image_url" in c ? (c.image_url as string) : undefined} />
-          <span className="min-w-0 flex-1">
-            <span className="block font-condensed text-[23px] font-semibold leading-7">{c.title}</span>
-            <span className="block text-[15px] leading-[18px] text-white/90">{c.description}</span>
-          </span>
-          {c.key === "dott_plus" ? (
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gold-500 text-navy-950"><Download className="size-[18px]" /></span>
-          ) : (
-            <span className="grid size-8 shrink-0 place-items-center rounded-full border-[1.5px] border-white/90 transition group-hover:border-gold-400 group-hover:text-gold-400">
-              <ArrowRight className="size-4" />
-            </span>
-          )}
-        </TrackedLink>
-      ))}
+    <section aria-label="Community and partner links" className="container-site mt-4 grid gap-3 fx-mobile-partners md:grid-cols-3">
+      {cards.map(c => {
+        const enabled = safePartnerDestination(c.href);
+        const cls = "card-navy fx-mobile-partner group flex min-h-[86px] items-center gap-3 px-4 py-3" + (c.key === "dott_plus" ? " fx-mobile-partner-feature" : "");
+        const body = <><SocialIcon k={c.key} image={c.image_url}/><span className="min-w-0 flex-1"><span className="block font-condensed text-xl font-semibold">{c.title}</span><span className="block text-sm text-white/85">{c.description}</span>{!enabled && <span className="block text-xs text-muted">Link coming soon</span>}{enabled&&c.cta_label?.trim()&&<span className="block text-xs text-gold-400">{c.cta_label}</span>}</span>{enabled && <ArrowRight className="size-5 shrink-0 text-gold-400" aria-hidden="true"/>}</>;
+        return enabled ? <TrackedLink key={c.key} href={c.href} external={c.external} event={c.key === "dott_plus" ? "dott_plus_click" : c.key === "facebook" ? "facebook_click" : c.key === "linkedin" ? "linkedin_click" : "external_link_click"} meta={{placement:"home_cards"}} className={cls}>{body}</TrackedLink> : <div key={c.key} className={cls}>{body}</div>;
+      })}
       <p className="sr-only">Dott Plus is an external partner application. FX Broker Updates does not provide courses or trading signals.</p>
     </section>
   );
 }
 
 /** Desktop-only partner strip, using the existing admin-managed homepage cards. */
-export function DesktopPartnerCards({data}:{data:HomepageContent["social_cards"]}){
- const order=["facebook","dott_plus","linkedin"];
+export function DesktopPartnerCards({data,premiumLanding=false,programLinks,bottomLinks}:{data:HomepageContent["social_cards"];premiumLanding?:boolean;programLinks?:React.ReactNode;bottomLinks?:React.ReactNode}){
+ const order=premiumLanding?["dott_plus","facebook","linkedin"]:["facebook","linkedin"];
  const cards=data.cards.filter(c=>c.visible!==false&&order.includes(c.key)).sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key));
  if(!cards.length)return null;
- function valid(href:string){try{const u=new URL(href);return u.protocol==="https:"&&u.hostname!=="example.com"&&u.hostname!=="www.example.com"&&!((u.hostname==="www.facebook.com"||u.hostname==="facebook.com"||u.hostname==="www.linkedin.com"||u.hostname==="linkedin.com")&&u.pathname==="/");}catch{return false;}}
- return <section aria-label="Community and partner links" className="fx-partner-strip" style={{gridTemplateColumns:cards.length===3?"1fr 1.15fr 1fr":`repeat(${cards.length},minmax(0,1fr))`}}>{cards.map(c=>{
- const enabled=valid(c.href);const center=c.key==="dott_plus";
- const body=<><SocialIcon k={c.key} image={"image_url" in c?String(c.image_url):undefined}/><span className="fx-partner-copy"><strong>{c.title}</strong><small>{c.description}</small>{!enabled&&<small className="fx-partner-pending">Link coming soon</small>}</span><span className="fx-partner-action" aria-hidden="true">{center?<Download size={18}/>:<ArrowRight size={17}/>}</span></>;
- const cls="fx-partner-card"+(center?" fx-partner-feature":"")+(!enabled?" fx-partner-unavailable":"");
+ return <section aria-label="Community and partner links" className={"fx-partner-strip"+(premiumLanding?" fx-v2-partner-strip":"")} style={{gridTemplateColumns:premiumLanding?"minmax(0,2.8fr) minmax(0,1fr) minmax(0,1fr)":cards.length===3?"1fr 1.15fr 1fr":`repeat(${cards.length},minmax(0,1fr))`}}>{cards.map(c=>{
+ const enabled=safePartnerDestination(c.href);const center=c.key==="dott_plus";
+ const body=<><SocialIcon k={c.key} image={c.image_url}/><span className="fx-partner-copy"><strong>{c.title}</strong><small>{c.description}</small>{!enabled&&<small className="fx-partner-pending">Link coming soon</small>}{enabled&&c.cta_label?.trim()&&<small className="fx-partner-cta">{c.cta_label}</small>}</span><span className="fx-partner-action" aria-hidden="true">{center?<Download size={18}/>:<ArrowRight size={17}/>}</span></>;
+ const cls="fx-partner-card"+(center?" fx-partner-feature":"")+(premiumLanding?" fx-v2-partner-"+c.key:"")+(!enabled?" fx-partner-unavailable":"");
  return enabled?<TrackedLink key={c.key} href={c.href} external={c.external} event={center?"dott_plus_click":c.key==="facebook"?"facebook_click":"linkedin_click"} meta={{placement:"home_partner_strip"}} className={cls}>{body}</TrackedLink>:<div key={c.key} className={cls}>{body}</div>;
- })}</section>;
+ })}{premiumLanding&&programLinks}{premiumLanding&&bottomLinks}</section>;
 }
 
 /* ---------------- Daily free tools ---------------- */
@@ -120,10 +107,10 @@ export function DailyTools({ data }: { data: HomepageContent["daily_tools"] }) {
         <Link key={c.key} href={c.href}
           className="group relative flex min-h-[90px] items-center gap-3 overflow-hidden rounded-[10px] border border-white/60 bg-[linear-gradient(90deg,#fdfdfd_0%,#f2f5fa_60%,#e7edf6_100%)] py-2 pl-2 pr-5 text-navy-900 shadow-[0_10px_24px_-14px_rgb(0_0_0/0.7)] transition hover:shadow-[var(--shadow-gold)]">
           <span aria-hidden className="absolute inset-y-0 left-0 w-[160px] bg-[radial-gradient(ellipse_at_left,rgb(245_197_66/0.35),transparent_70%)]" />
-          <Image src={c.image_url} alt="" width={290} height={168} className="relative h-[60px] w-[86px] shrink-0 object-contain sm:h-[84px] sm:w-[146px]" />
+          <CardArtwork src={c.image_url} fallback={c.key==="banner"?"/images/banner-prompt.png":"/images/video-script.png"} width={290} height={168} className="relative h-[60px] w-[86px] shrink-0 object-contain sm:h-[84px] sm:w-[146px]"><Newspaper className="size-8 shrink-0"/></CardArtwork>
           <span className="relative min-w-0 flex-1">
             <span className="block font-display text-[17px] font-bold leading-[1.08] sm:text-[22px]">{c.title_line1}<br />{c.title_line2}</span>
-            <span className="mt-1 block text-[13px] leading-5 text-navy-800 sm:text-[14px]">{c.description}</span>
+            <span className="mt-1 block text-[13px] leading-5 text-navy-800 sm:text-[14px]">{c.description}</span>{c.cta_label?.trim()&&<span className="block text-xs font-semibold">{c.cta_label}</span>}
           </span>
           <span className="relative grid size-7 shrink-0 place-items-center rounded-full border-[1.5px] border-navy-900 transition group-hover:bg-navy-900 group-hover:text-gold-400">
             <ChevronRight className="size-4" />

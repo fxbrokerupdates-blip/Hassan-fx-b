@@ -1,0 +1,546 @@
+{
+  "date": "2026-12-09",
+  "runId": 48311646981,
+  "commit": "a01b7cef6192100c48a2ddbe033a61e2beb58917",
+  "stats": {
+    "jobs_completed": 10,
+    "jobs_total": 10,
+    "scanned": 92,
+    "unique": 92,
+    "brokers_with_candidates": 42,
+    "candidate_images": 78,
+    "blocked": 36,
+    "no_candidate": 12,
+    "unavailable": 2
+  },
+  "rows": [
+    {
+      "slug": "acy",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "capex",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "equiti",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "fusion-markets",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "gbe-brokers",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "interactive-brokers",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "naga",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "pu-prime",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "tickmill",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "xtrend",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "axi",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "d-prime",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "finpros",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "fxpesa",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "ic-markets",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "lmax-global",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "orbex",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "squaredfinancial",
+      "state": "unavailable",
+      "images": 0
+    },
+    {
+      "slug": "vantage",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "activtrades",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "blueberry",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "eightcap",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "fp-markets",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "fxtrading-com",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "instaforex",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "multibank-group",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "plus500",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "thinkmarkets",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "xm",
+      "state": "unavailable",
+      "images": 0
+    },
+    {
+      "slug": "amana",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "cfi",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "etoro",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "fxcm",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "go-markets",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "jfd",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "octa",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "roboforex",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "trade-nation",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "axiory",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "dukascopy",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "forex-com",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "fxpro",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "ig",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "markets-com",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "pepperstone",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "swissquote",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "vt-markets",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "blackbull",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "easymarkets",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "fortrade",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "fxtm",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "ingot-brokers",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "moneta-markets",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "phillip-nova",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "tastyfx",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "windsor-brokers",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "anzo-capital",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "charles-schwab",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "exness",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "fxgrow",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "hantec-markets",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "libertex",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "oexn",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "scope-markets",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "trading-212",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "admirals",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "capital-com",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "errante",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "fxcc",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "global-prime",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "ironfx",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "oanda",
+      "state": "candidate_pending_review",
+      "images": 3
+    },
+    {
+      "slug": "purple-trading",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "tmgm",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "atfx",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "cmc-markets",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "fbs",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "fxgt",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "hfm",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "lirunex",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "oneroyal",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "skilling",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "trading-com",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "avatrade",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "colmex-pro",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "finansero",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "fxopen",
+      "state": "no_candidate",
+      "images": 0
+    },
+    {
+      "slug": "hycm",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "liteforex",
+      "state": "candidate_pending_review",
+      "images": 2
+    },
+    {
+      "slug": "oqtima",
+      "state": "blocked_or_redirected",
+      "images": 0
+    },
+    {
+      "slug": "spreadex",
+      "state": "candidate_pending_review",
+      "images": 1
+    },
+    {
+      "slug": "trive",
+      "state": "no_candidate",
+      "images": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "logo-review-3",
+      "id": 16291620197,
+      "size": 46971
+    },
+    {
+      "name": "logo-review-4",
+      "id": 16291600240,
+      "size": 25826
+    },
+    {
+      "name": "logo-review-8",
+      "id": 16290995632,
+      "size": 11903
+    },
+    {
+      "name": "logo-review-0",
+      "id": 16290850585,
+      "size": 39379
+    },
+    {
+      "name": "logo-review-6",
+      "id": 16290450554,
+      "size": 31176
+    },
+    {
+      "name": "logo-review-9",
+      "id": 16290305848,
+      "size": 46673
+    },
+    {
+      "name": "logo-review-5",
+      "id": 16289186285,
+      "size": 11245
+    },
+    {
+      "name": "logo-review-7",
+      "id": 16288906657,
+      "size": 26750
+    },
+    {
+      "name": "logo-review-2",
+      "id": 16288806752,
+      "size": 68022
+    },
+    {
+      "name": "logo-review-1",
+      "id": 16288711764,
+      "size": 36435
+    }
+  ],
+  "permissionReview": [
+    {
+      "slug": "cmc-markets",
+      "status": "do_not_publish_without_written_permission",
+      "source": "https://www.cmcmarkets.com/en-sg/important-information",
+      "reason": "Terms restrict reproduction and automated extraction without prior approval; captured candidate must not be published."
+    },
+    {
+      "slug": "exness",
+      "status": "official_media_kit_located_review_required",
+      "source": "https://www.exness.com/exness-in-the-media/",
+      "reason": "Press resources and supplied artwork; review usage and original asset before publication."
+    }
+  ],
+  "approved": 0,
+  "published": 0
+}

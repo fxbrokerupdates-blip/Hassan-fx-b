@@ -1,0 +1,19 @@
+name: OANDA official media logo review
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths: ['scripts/oanda_media_logo_review.py','.github/workflows/oanda-media-logo-review.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/oanda-logo
+          /tmp/oanda-logo/bin/pip install Pillow==11.3.0
+          /tmp/oanda-logo/bin/python -u scripts/oanda_media_logo_review.py

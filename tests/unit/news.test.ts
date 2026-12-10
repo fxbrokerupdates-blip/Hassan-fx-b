@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseFeed, fingerprint, jaccard, titleTokens, normalizeUrl, normalizeDate, stripHtml } from "@/lib/news/parse";
+import { parseFeed, fingerprint, jaccard, titleTokens, normalizeUrl, normalizeDate, stripHtml, similarStory, validArticleUrl, publicationGate } from "@/lib/news/parse";
 import { classify } from "@/lib/news/classify";
 import { parseScriptSections } from "@/lib/jobs/automation";
 
@@ -24,7 +24,7 @@ describe("feed parsing", () => {
   });
   it("normalizes dates and never accepts future timestamps", () => {
     expect(normalizeDate("not a date")).toBeNull();
-    expect(new Date(normalizeDate("2999-01-01T00:00:00Z")!).getTime()).toBeLessThanOrEqual(Date.now());
+    expect(normalizeDate("2999-01-01T00:00:00Z")).toBeNull();
   });
   it("detects similar headlines", () => {
     const a = titleTokens("Gold holds above key level ahead of US inflation data");
@@ -59,4 +59,44 @@ describe("script parsing", () => {
     const s = parseScriptSections("HOOK: Big news.\nMAIN SCRIPT: Body text here.\nCLOSING: Bye.\nCTA: Follow us.");
     expect(s).toEqual({ hook: "Big news.", body: "Body text here.", closing: "Bye.", cta: "Follow us." });
   });
+});
+
+describe("news collection and review safety",()=>{
+ it("rejects malformed, non-feed and entity-bearing documents rather than logging empty success",()=>{
+  for(const x of ["", "<html>Login required</html>", "<rss><channel>", '{"error":"denied"}','<!DOCTYPE rss [<!ENTITY x "bad">]><rss><channel/></rss>'])expect(()=>parseFeed(x)).toThrow();
+  expect(parseFeed("<rss><channel><title>Empty feed</title></channel></rss>")).toEqual([]);
+ });
+ it("ignores malformed JSON items without hiding a valid item",()=>{
+  expect(parseFeed(JSON.stringify({items:[null,{title:4,url:"x"},{title:"Valid headline",url:"https://example.org/a"}]}))).toHaveLength(1);
+ });
+ it("does not deduplicate different release values, directions or short ambiguous headlines",()=>{
+  expect(similarStory("US inflation rises to 2.1% in November","US inflation rises to 2.4% in November",.75)).toBe(false);
+  expect(similarStory("Gold rises as dollar weakens ahead of inflation data","Gold falls as dollar weakens ahead of inflation data",.75)).toBe(false);
+  expect(similarStory("Fed decision","Fed decision",.82)).toBe(false);
+  expect(similarStory("Gold holds above key level ahead of US inflation data","Gold holds above the key level ahead of the US inflation data",.82)).toBe(true);
+ });
+ it("rejects unsafe article URL credentials and non-http protocols",()=>{
+  expect(validArticleUrl("https://user:pass@example.org/a")).toBe(false);expect(validArticleUrl("javascript:alert(1)")).toBe(false);expect(validArticleUrl("https://example.org/a")).toBe(true);
+ });
+ it("never auto-publishes undated, future, historical, risky, regulatory or insecure items",()=>{
+  const now=Date.parse("2026-12-02T12:00:00Z");
+  const base={regulator:false,trusted:true,autoPublish:true,highRisk:false,originalDate:"2026-12-02T10:00:00Z",link:"https://example.org/a"};
+  expect(publicationGate(base,now).publish).toBe(true);
+  for(const patch of [{originalDate:null},{originalDate:"2026-12-03T00:00:00Z"},{originalDate:"2026-11-28T00:00:00Z"},{highRisk:true},{regulator:true},{trusted:false},{autoPublish:false},{link:"http://example.org/a"}])expect(publicationGate({...base,...patch},now).publish).toBe(false);
+ });
+ it("ignores empty keywords and keeps high-risk breaking articles out of HOT",()=>{
+  const base={summary:"",trusted:true,newsType:"trading",brokers:[],hotKeywords:[""," "],riskKeywords:[""," "]};
+  expect(classify({...base,title:"Gold moves sideways"})).toMatchObject({priority:"normal",highRisk:false});
+  expect(classify({...base,title:"Breaking: broker fraud investigation",hotKeywords:["breaking"],riskKeywords:["fraud"]})).toMatchObject({priority:"warm",highRisk:true});
+ });
+});
+
+it("assigns editorial event importance only to trusted non-promotional trading headlines",()=>{
+ const base={summary:"",trusted:true,newsType:"trading",brokers:[],hotKeywords:[],riskKeywords:["fraud"]};
+ expect(classify({...base,title:"US CPI release"}).marketImpact).toBe("high");
+ expect(classify({...base,title:"GDP report released"}).marketImpact).toBe("medium");
+ expect(classify({...base,title:"US CPI release",trusted:false}).marketImpact).toBeNull();
+ expect(classify({...base,title:"CPI bonus offer"}).marketImpact).toBeNull();
+ expect(classify({...base,title:"US CPI fraud investigation"}).marketImpact).toBeNull();
+ expect(classify({...base,title:"Gold rises"}).marketImpact).toBeNull();
 });

@@ -1,0 +1,2086 @@
+{
+  "run": 47477963633,
+  "common": {
+    "current": {
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/?categories=licenced",
+      "httpStatus": 200,
+      "retrievedAt": "2026-12-05T04:18:58.130718+00:00",
+      "responseDate": "Sat, 05 Dec 2026 04:18:57 GMT",
+      "age": null,
+      "sha256": "9bf2e22163137db2152f75022924a1e08281511097b6f44fe219e801aeb43c4d",
+      "fresh": true,
+      "pageTitle": "Cyprus Securities and Exchange Commission | Investment Firms (Cypriot)"
+    },
+    "former": {
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/former-investment-firms-cypriot/",
+      "httpStatus": 200,
+      "retrievedAt": "2026-12-05T04:19:01.234504+00:00",
+      "responseDate": "Sat, 05 Dec 2026 04:19:00 GMT",
+      "age": null,
+      "sha256": "efeedd6913377bf01ba136bc329bcf8c81ec3372c115900e50e499bc94d65379",
+      "fresh": true,
+      "pageTitle": "Cyprus Securities and Exchange Commission | Former Investment Firms (Cypriot)"
+    },
+    "domains": {
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "httpStatus": 200,
+      "retrievedAt": "2026-12-05T04:19:03.534315+00:00",
+      "responseDate": "Sat, 05 Dec 2026 04:19:03 GMT",
+      "age": null,
+      "sha256": "e77a116fb80c095bd7f3db3a73867eeb3241b8901f8747dd2e928f34953f138a",
+      "fresh": true,
+      "pageTitle": "Cyprus Securities and Exchange Commission | List of Approved Domains"
+    }
+  },
+  "reviewed": [
+    {
+      "slug": "atfx",
+      "regulator": "CySEC",
+      "entity": "ATFX Global Markets (Cy) Ltd",
+      "licence": "285/15",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/76537/",
+      "checked": "2026-12-05T04:19:15.460516+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: atfx.eu; atfxgm.eu; www.atfxconnect.com/en-eu/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.atfxconnect.com/en-eu/contact-us"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "atfx.eu",
+        "atfxgm.eu",
+        "www.atfxconnect.com/en-eu/"
+      ],
+      "observation": {
+        "slug": "atfx",
+        "entity": "ATFX Global Markets (Cy) Ltd",
+        "licence": "285/15",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/76537/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:15.460516+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:14 GMT",
+          "age": null,
+          "sha256": "decc783c693c91c93c4b95aea474fca27195f992e08f31eda841bea4aa7ebf67",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | ATFX Global Markets (Cy) Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "ATFX Global Markets (Cy) Ltd Licence Number : 285/15 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "atfxgm.eu; atfx.eu; www.atfxconnect.com/en-eu/",
+        "listedDomains": "atfxgm.eu; atfx.eu; www.atfxconnect.com/en-eu/",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "capex",
+      "regulator": "CySEC",
+      "entity": "Key Way Investments Ltd",
+      "licence": "292/16",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/77479/",
+      "checked": "2026-12-05T04:19:14.674877+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 9. Approved domains: www.capex.com/cz; www.capex.com/de; www.capex.com/el; www.capex.com/es; www.capex.com/eu; www.capex.com/hu; www.capex.com/it; www.capex.com/pl; www.capex.com/ro; www.keywayinvestments.com; www.keywayinvestments.ro. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.capex.com/eu",
+        "https://capex.com/en/invest/stocks"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 9",
+      "domains": [
+        "www.capex.com/cz",
+        "www.capex.com/de",
+        "www.capex.com/el",
+        "www.capex.com/es",
+        "www.capex.com/eu",
+        "www.capex.com/hu",
+        "www.capex.com/it",
+        "www.capex.com/pl",
+        "www.capex.com/ro",
+        "www.keywayinvestments.com",
+        "www.keywayinvestments.ro"
+      ],
+      "observation": {
+        "slug": "capex",
+        "entity": "Key Way Investments Ltd",
+        "licence": "292/16",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/77479/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:14.674877+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:14 GMT",
+          "age": null,
+          "sha256": "662b1205a4fb542fe7d17b2166395b78f8c4c0145f200ed046a6ee401b0ee0b8",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Key Way Investments Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Key Way Investments Ltd Licence Number : 292/16 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 9",
+        "detailDomains": "www.keywayinvestments.ro; www.keywayinvestments.com; www.capex.com/eu; www.capex.com/ro; www.capex.com/es; www.capex.com/it; www.capex.com/de; www.capex.com/hu; www.capex.com/pl; www.capex.com/cz; www.capex.com/el;",
+        "listedDomains": "www.keywayinvestments.ro; www.keywayinvestments.com; www.capex.com/eu; www.capex.com/ro; www.capex.com/es; www.capex.com/it; www.capex.com/de; www.capex.com/hu; www.capex.com/pl; www.capex.com/cz; www.capex.com/el",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "capital-com",
+      "regulator": "CySEC",
+      "entity": "Capital Com SV Investments Ltd",
+      "licence": "319/17",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/42294/",
+      "checked": "2026-12-05T04:19:27.094627+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: capital.com/de-at/; capital.com/de-de/; capital.com/el-gr/; capital.com/en-eu/; capital.com/es-es/; capital.com/fr-fr/; capital.com/hu-hu/; capital.com/it-it/; capital.com/nl-nl/; capital.com/pl-pl/; https://capital.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://capital.com/",
+        "https://capital.com/en-eu/privacy-policy-global-cceu"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "capital.com/de-at/",
+        "capital.com/de-de/",
+        "capital.com/el-gr/",
+        "capital.com/en-eu/",
+        "capital.com/es-es/",
+        "capital.com/fr-fr/",
+        "capital.com/hu-hu/",
+        "capital.com/it-it/",
+        "capital.com/nl-nl/",
+        "capital.com/pl-pl/",
+        "https://capital.com"
+      ],
+      "observation": {
+        "slug": "capital-com",
+        "entity": "Capital Com SV Investments Ltd",
+        "licence": "319/17",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/42294/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:27.094627+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:26 GMT",
+          "age": null,
+          "sha256": "9fca65cd8f0496b2ebb2fd64f9e8cb635458d032ac3a07fb4b32c5a10b103868",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Capital Com SV Investments Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Capital Com SV Investments Ltd Licence Number : 319/17 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "https://capital.com, capital.com/en-eu/, capital.com/de-at/, capital.com/de-de/, capital.com/el-gr/, capital.com/es-es/, capital.com/fr-fr/, capital.com/hu-hu/, capital.com/pl-pl/, capital.com/nl-nl/, capital.com/it-it/,",
+        "listedDomains": "https://capital.com, capital.com/en-eu/, capital.com/de-at/, capital.com/de-de/, capital.com/el-gr/, capital.com/es-es/, capital.com/fr-fr/, capital.com/hu-hu/, capital.com/pl-pl/, capital.com/nl-nl/, capital.com/it-it/",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "cfi",
+      "regulator": "CySEC",
+      "entity": "Credit Financier Invest (CFI) Ltd",
+      "licence": "179/12",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37696/",
+      "checked": "2026-12-05T04:19:27.973301+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.cfi.trade. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://cfi.trade/en/trade/forex",
+        "https://cfi.trade/en/uae/company/regulations",
+        "https://cfi.trade/en/uae/accounts/zero-commission",
+        "https://cfi.trade/en/uae/faqs"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.cfi.trade"
+      ],
+      "observation": {
+        "slug": "cfi",
+        "entity": "Credit Financier Invest (CFI) Ltd",
+        "licence": "179/12",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37696/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:27.973301+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:27 GMT",
+          "age": null,
+          "sha256": "c428c1c889717d1e3298b616ac80a0700d6eeba05ba065f1ac97c50d90fbb7fa",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Credit Financier Invest (CFI) Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Credit Financier Invest (CFI) Ltd Licence Number : 179/12 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.cfi.trade",
+        "listedDomains": "www.cfi.trade",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "easymarkets",
+      "regulator": "CySEC",
+      "entity": "Easy Forex Trading Ltd",
+      "licence": "079/07",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37685/",
+      "checked": "2026-12-05T04:19:38.586748+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 2,4,9 Client order execution: 2,4,9 Own-account dealing: 2,4,9. Approved domains: easy-markets.com/eu; easymarkets.eu; https://www.easy-markets.com/; https://www.emarkets-global.com/eu/; www.easy-forex.com; www.easy-forex.com/eu; www.emarkets-global.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.easy-markets.com/int/en-my/",
+        "https://www.easy-markets.com/int/en-my/platforms/"
+      ],
+      "scope": "Order reception/transmission: 2,4,9 Client order execution: 2,4,9 Own-account dealing: 2,4,9",
+      "domains": [
+        "easy-markets.com/eu",
+        "easymarkets.eu",
+        "https://www.easy-markets.com/",
+        "https://www.emarkets-global.com/eu/",
+        "www.easy-forex.com",
+        "www.easy-forex.com/eu",
+        "www.emarkets-global.com"
+      ],
+      "observation": {
+        "slug": "easymarkets",
+        "entity": "Easy Forex Trading Ltd",
+        "licence": "079/07",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37685/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:38.586748+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:38 GMT",
+          "age": null,
+          "sha256": "887461c11df89971ac71c01d612612b85444cd34ee9a94a73a59a761df35c147",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Easy Forex Trading Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Easy Forex Trading Ltd Licence Number : 079/07 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 2,4,9 Execution of orders on behalf of clients: 2,4,9 Dealing on own account. : 2,4,9",
+        "detailDomains": "easy-markets.com/eu; https://www.emarkets-global.com/eu/; https://www.easy-markets.com/; www.emarkets-global.com; www.easy-forex.com; www.easy-forex.com/eu; easymarkets.eu;",
+        "listedDomains": "easy-markets.com/eu; https://www.emarkets-global.com/eu/; https://www.easy-markets.com/; www.emarkets-global.com; www.easy-forex.com; www.easy-forex.com/eu; easymarkets.eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "eightcap",
+      "regulator": "CySEC",
+      "entity": "Eightcap EU Ltd",
+      "licence": "246/14",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40651/",
+      "checked": "2026-12-05T04:19:39.116212+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: https://www.eightcap.com/en-eu/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.eightcap.com/en/traders/markets/forex/",
+        "https://www.eightcap.com/en/traders/account-options/"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "https://www.eightcap.com/en-eu/"
+      ],
+      "observation": {
+        "slug": "eightcap",
+        "entity": "Eightcap EU Ltd",
+        "licence": "246/14",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40651/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:39.116212+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:38 GMT",
+          "age": null,
+          "sha256": "101dbe5ea8a7011a6b4558baeaba595ad9c231f3fb6091f296269ebc8c585632",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Eightcap EU Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Eightcap EU Ltd Licence Number : 246/14 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Portfolio management. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "https://www.eightcap.com/en-eu/",
+        "listedDomains": "https://www.eightcap.com/en-eu/",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "exness",
+      "regulator": "CySEC",
+      "entity": "Exness (Cy) Ltd",
+      "licence": "178/12",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37681/",
+      "checked": "2026-12-05T04:19:49.409433+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4. Approved domains: www.exness.eu. Permissions are entity-specific; additional eligibility and restrictions may apply. Broker's Cyprus legal disclosure states that this entity does not serve retail clients or individual investors (exness.eu); this is not a retail licence endorsement.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.exness.eu/about-us/"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4",
+      "domains": [
+        "www.exness.eu"
+      ],
+      "observation": {
+        "slug": "exness",
+        "entity": "Exness (Cy) Ltd",
+        "licence": "178/12",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37681/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:49.409433+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:49 GMT",
+          "age": null,
+          "sha256": "3ec868738a85d48d12f58b68cc4761b30a36a0805594fc6518e415da1f5142cd",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Exness (Cy) Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Exness (Cy) Ltd Licence Number : 178/12 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10 Portfolio management. : 1,2,3,4",
+        "detailDomains": "www.exness.eu",
+        "listedDomains": "www.exness.eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "finansero",
+      "regulator": "CySEC",
+      "entity": "Global Trade CIF Ltd",
+      "licence": "190/13",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37572/",
+      "checked": "2026-12-05T04:19:49.149759+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.finansero.com; www.globaltradecif.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.finansero.com",
+        "https://finansero.com/",
+        "https://finansero.com/deposits/"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.finansero.com",
+        "www.globaltradecif.com"
+      ],
+      "observation": {
+        "slug": "finansero",
+        "entity": "Global Trade CIF Ltd",
+        "licence": "190/13",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37572/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:19:49.149759+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:49 GMT",
+          "age": null,
+          "sha256": "5b555440280deb27057aaab3ee349dbeb50e7d934e7642320e7856876b256da9",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Global Trade CIF Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Global Trade CIF Ltd Licence Number : 190/13 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.finansero.com; www.globaltradecif.com",
+        "listedDomains": "www.finansero.com; www.globaltradecif.com",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "fp-markets",
+      "regulator": "CySEC",
+      "entity": "First Prudential Markets Ltd",
+      "licence": "371/18",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/82198/",
+      "checked": "2026-12-05T04:20:00.211086+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9. Approved domains: www.fpmarkets.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://portal.fpmarkets.eu/register/"
+      ],
+      "scope": "Order reception/transmission: 9 Client order execution: 9",
+      "domains": [
+        "www.fpmarkets.eu"
+      ],
+      "observation": {
+        "slug": "fp-markets",
+        "entity": "First Prudential Markets Ltd",
+        "licence": "371/18",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/82198/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:00.211086+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:19:59 GMT",
+          "age": null,
+          "sha256": "365588c8313ad8e0ed5df93855240f82ffb70dabd116b8a8773b69ea926e4539",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | First Prudential Markets Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "First Prudential Markets Ltd Licence Number : 371/18 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 9 Execution of orders on behalf of clients: 9",
+        "detailDomains": "www.fpmarkets.eu;",
+        "listedDomains": "www.fpmarkets.eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "fusion-markets",
+      "regulator": "CySEC",
+      "entity": "Fusion Markets EU Ltd",
+      "licence": "444/24",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/98248/",
+      "checked": "2026-12-05T04:20:05.144111+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9. Approved domains: www.fusionmarkets.com/eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://fusionmarkets.com/Trading/Forex"
+      ],
+      "scope": "Order reception/transmission: 9 Client order execution: 9",
+      "domains": [
+        "www.fusionmarkets.com/eu"
+      ],
+      "observation": {
+        "slug": "fusion-markets",
+        "entity": "Fusion Markets EU Ltd",
+        "licence": "444/24",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/98248/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:05.144111+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:04 GMT",
+          "age": null,
+          "sha256": "e05b8e0f93fa38a318c78cb8eff7480ce03e2f51159e1153554cac6e7ab75efd",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Fusion Markets EU Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Fusion Markets EU Ltd Licence Number : 444/24 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 9 Execution of orders on behalf of clients: 9",
+        "detailDomains": "www.fusionmarkets.com/eu",
+        "listedDomains": "www.fusionmarkets.com/eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "fxcc",
+      "regulator": "CySEC",
+      "entity": "FX Central Clearing Ltd",
+      "licence": "121/10",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37673/",
+      "checked": "2026-12-05T04:20:11.868458+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.fxcc.eu/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.fxcc.eu",
+        "https://www.fxcc.eu/trading-conditions",
+        "https://www.fxcc.eu/account-types",
+        "https://www.fxcc.eu/about"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.fxcc.eu/"
+      ],
+      "observation": {
+        "slug": "fxcc",
+        "entity": "FX Central Clearing Ltd",
+        "licence": "121/10",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37673/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:11.868458+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:11 GMT",
+          "age": null,
+          "sha256": "109dcde94959f41261ddbc8fa808081ef0979cfbb2b568d35836b01bcd593e64",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | FX Central Clearing Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "FX Central Clearing Ltd Licence Number : 121/10 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.fxcc.eu/",
+        "listedDomains": "www.fxcc.eu/",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "fxcm",
+      "regulator": "CySEC",
+      "entity": "Stratos Europe Ltd",
+      "licence": "392/20",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88692/",
+      "checked": "2026-12-05T04:20:17.926802+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,3,4,9 Client order execution: 1,3,4,9 Own-account dealing: 1,3,4,9. Approved domains: http://fxcm.com/espana; http://fxcm.com/eu; http://fxcm.com/fr; http://fxcm.com/gr; http://fxcm.com/it; http://www.fxcm.com/de; https://www.fxcm.com/nl/; https://www.fxcm.com/pl/; https://www.fxcm.com/se/; https://www.tradu.com/eu; www.stratos.support/eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.fxcm.com/markets/",
+        "https://www.fxcm.com/markets/trading-details/spread-costs/"
+      ],
+      "scope": "Order reception/transmission: 1,3,4,9 Client order execution: 1,3,4,9 Own-account dealing: 1,3,4,9",
+      "domains": [
+        "http://fxcm.com/espana",
+        "http://fxcm.com/eu",
+        "http://fxcm.com/fr",
+        "http://fxcm.com/gr",
+        "http://fxcm.com/it",
+        "http://www.fxcm.com/de",
+        "https://www.fxcm.com/nl/",
+        "https://www.fxcm.com/pl/",
+        "https://www.fxcm.com/se/",
+        "https://www.tradu.com/eu",
+        "www.stratos.support/eu"
+      ],
+      "observation": {
+        "slug": "fxcm",
+        "entity": "Stratos Europe Ltd",
+        "licence": "392/20",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88692/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:17.926802+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:17 GMT",
+          "age": null,
+          "sha256": "917b4f29c5308f6b262e675eb5b2cd8b68e872dee52fd014c4cc94a0fa253b76",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Stratos Europe Ltd (ex FXCM EU LTD)"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Stratos Europe Ltd (ex FXCM EU LTD) Licence Number : 392/20 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,3,4,9 Execution of orders on behalf of clients: 1,3,4,9 Dealing on own account. : 1,3,4,9",
+        "detailDomains": "http://fxcm.com/eu; http://fxcm.com/fr; http://fxcm.com/it; http://fxcm.com/gr; http://fxcm.com/espana; http://www.fxcm.com/de; https://www.fxcm.com/pl/; https://www.fxcm.com/nl/; https://www.fxcm.com/se/; https://www.tradu.com/eu; www.stratos.support/eu;",
+        "listedDomains": "http://fxcm.com/eu; http://fxcm.com/fr; http://fxcm.com/it; http://fxcm.com/gr; http://fxcm.com/espana; http://www.fxcm.com/de; https://www.fxcm.com/pl/; https://www.fxcm.com/nl/; https://www.fxcm.com/se/; https://www.tradu.com/eu; www.stratos.support/eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "fxgrow",
+      "regulator": "CySEC",
+      "entity": "Growell Capital Ltd",
+      "licence": "214/13",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37666/",
+      "checked": "2026-12-05T04:20:23.285637+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 9 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.fxgrow.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.fxgrow.eu/about-us/regulations"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 9 Portfolio management: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.fxgrow.eu"
+      ],
+      "observation": {
+        "slug": "fxgrow",
+        "entity": "Growell Capital Ltd",
+        "licence": "214/13",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37666/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:23.285637+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:22 GMT",
+          "age": null,
+          "sha256": "70fd51c908e659ea3a0ec5f0dc42d3a36dfbac3d6d4de86063cebdb05dcdbf1e",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Growell Capital Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Growell Capital Ltd Licence Number : 214/13 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 9 Portfolio management. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.fxgrow.eu;",
+        "listedDomains": "www.fxgrow.eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "fxpro",
+      "regulator": "CySEC",
+      "entity": "FXPRO Financial Services Ltd",
+      "licence": "078/07",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37670/",
+      "checked": "2026-12-05T04:20:33.096983+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,9 Client order execution: 4,5,9 Own-account dealing: 4,5,9 Portfolio management: 1,2,3,4,5,9 Investment advice: 1,2,3,4,5,9. Approved domains: fxpro.com.au; fxpro.org.cn; www.fxpro-thailand.com; www.fxpro-vn.com; www.fxpro.ae; www.fxpro.cn; www.fxpro.co.uk; www.fxpro.com; www.fxpro.com.my; www.fxpro.cz; www.fxpro.de; www.fxpro.dk; www.fxpro.ee; www.fxpro.es; www.fxpro.fr; www.fxpro.hr; www.fxpro.hu; www.fxpro.it; www.fxpro.no; www.fxpro.pl; www.fxpro.ro; www.fxpro.ru; www.fxpro.se; www.fxpro.vn. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.fxpro.com/",
+        "https://www.fxpro.com/help-section/faq/about-the-company"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,9 Client order execution: 4,5,9 Own-account dealing: 4,5,9 Portfolio management: 1,2,3,4,5,9 Investment advice: 1,2,3,4,5,9",
+      "domains": [
+        "fxpro.com.au",
+        "fxpro.org.cn",
+        "www.fxpro-thailand.com",
+        "www.fxpro-vn.com",
+        "www.fxpro.ae",
+        "www.fxpro.cn",
+        "www.fxpro.co.uk",
+        "www.fxpro.com",
+        "www.fxpro.com.my",
+        "www.fxpro.cz",
+        "www.fxpro.de",
+        "www.fxpro.dk",
+        "www.fxpro.ee",
+        "www.fxpro.es",
+        "www.fxpro.fr",
+        "www.fxpro.hr",
+        "www.fxpro.hu",
+        "www.fxpro.it",
+        "www.fxpro.no",
+        "www.fxpro.pl",
+        "www.fxpro.ro",
+        "www.fxpro.ru",
+        "www.fxpro.se",
+        "www.fxpro.vn"
+      ],
+      "observation": {
+        "slug": "fxpro",
+        "entity": "FXPRO Financial Services Ltd",
+        "licence": "078/07",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37670/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:33.096983+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:32 GMT",
+          "age": null,
+          "sha256": "834a870cb75485f49649c297f50702d04031200b805c04ba5c7bb51229b23063",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | FXPRO Financial Services Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "FXPRO Financial Services Ltd Licence Number : 078/07 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,9 Execution of orders on behalf of clients: 4,5,9 Dealing on own account. : 4,5,9 Portfolio management. : 1,2,3,4,5,9 Provision of investment advice: 1,2,3,4,5,9",
+        "detailDomains": "www.fxpro.com; www.fxpro.co.uk; www.fxpro.es; www.fxpro.fr; www.fxpro.ru; www.fxpro.pl; www.fxpro.hu; www.fxpro.de; www.fxpro.it; www.fxpro-vn.com; www.fxpro.vn; www.fxpro.ae; www.fxpro.cn; www.fxpro-thailand.com; www.fxpro.cz; www.fxpro.com.my; fxpro.com.au; fxpro.org.cn; www.fxpro.dk; www.fxpro.no; www.fxpro.ee; www.fxpro.ro; www.fxpro.hr; www.fxpro.se",
+        "listedDomains": "www.fxpro.com; www.fxpro.co.uk; www.fxpro.es; www.fxpro.fr; www.fxpro.ru; www.fxpro.pl; www.fxpro.hu; www.fxpro.de; www.fxpro.it; www.fxpro-vn.com; www.fxpro.vn; www.fxpro.ae; www.fxpro.cn; www.fxpro-thailand.com; www.fxpro.cz; www.fxpro.com.my; fxpro.com.au; fxpro.org.cn; www.fxpro.dk; www.fxpro.no; www.fxpro.ee; www.fxpro.ro; www.fxpro.hr; www.fxpro.se",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "hfm",
+      "regulator": "CySEC",
+      "entity": "HF Markets (Europe) Ltd",
+      "licence": "183/12",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37662/",
+      "checked": "2026-12-05T04:20:33.700260+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10 Investment advice: 1,2,3,4,5,6,7,8,9,10. Approved domains: https://www.hfaffiliates.com/eu/en/index.html; www.hfeu.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://my.hfeu.com/en/login?lang=jp"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10 Investment advice: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "https://www.hfaffiliates.com/eu/en/index.html",
+        "www.hfeu.com"
+      ],
+      "observation": {
+        "slug": "hfm",
+        "entity": "HF Markets (Europe) Ltd",
+        "licence": "183/12",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37662/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:33.700260+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:32 GMT",
+          "age": null,
+          "sha256": "7f2a0d151155e282e3b31076727623ccf2a0896c35c2b4d963335ef2699999bb",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | HF Markets (Europe) Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "HF Markets (Europe) Ltd Licence Number : 183/12 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10 Portfolio management. : 1,2,3,4,5,6,7,8,9,10 Provision of investment advice: 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.hfeu.com; https://www.hfaffiliates.com/eu/en/index.html",
+        "listedDomains": "www.hfeu.com; https://www.hfaffiliates.com/eu/en/index.html",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "ic-markets",
+      "regulator": "CySEC",
+      "entity": "IC Markets (EU) Ltd",
+      "licence": "362/18",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80418/",
+      "checked": "2026-12-05T04:20:43.060785+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,9 Client order execution: 1,9 Own-account dealing: 1,9. Approved domains: https://www.ic.com/eu; www.icmarkets.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.ic.com/en/",
+        "https://www.icmarkets.eu/en/help-resources/faqs",
+        "https://www.icmarkets.eu/en/trading-pricing/trading-costs",
+        "https://www.icmarkets.eu/en/company/regulation",
+        "https://www.icmarkets.eu/en/range-of-markets/",
+        "https://www.icmarkets.eu/en/trading-pricing/trading-hours",
+        "https://www.icmarkets.eu/en/trading-accounts/withdrawal",
+        "https://www.icmarkets.eu/en/company/contact-us"
+      ],
+      "scope": "Order reception/transmission: 1,9 Client order execution: 1,9 Own-account dealing: 1,9",
+      "domains": [
+        "https://www.ic.com/eu",
+        "www.icmarkets.eu"
+      ],
+      "observation": {
+        "slug": "ic-markets",
+        "entity": "IC Markets (EU) Ltd",
+        "licence": "362/18",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80418/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:43.060785+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:42 GMT",
+          "age": null,
+          "sha256": "a1e7d38695896c984741871bba6b823f3867f0949f4f3b57339f56ce149e23fc",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | IC Markets (EU) Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "IC Markets (EU) Ltd Licence Number : 362/18 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,9 Execution of orders on behalf of clients: 1,9 Dealing on own account. : 1,9",
+        "detailDomains": "www.icmarkets.eu; https://www.ic.com/eu;",
+        "listedDomains": "www.icmarkets.eu; https://www.ic.com/eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "instaforex",
+      "regulator": "CySEC",
+      "entity": "Instant Trading EU Ltd",
+      "licence": "266/15",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/71294/",
+      "checked": "2026-12-05T04:20:45.451991+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.forexmart.eu; www.instaforex.eu; www.instatradesolution.hu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.instaforex.eu"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.forexmart.eu",
+        "www.instaforex.eu",
+        "www.instatradesolution.hu"
+      ],
+      "observation": {
+        "slug": "instaforex",
+        "entity": "Instant Trading EU Ltd",
+        "licence": "266/15",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/71294/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:45.451991+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:45 GMT",
+          "age": null,
+          "sha256": "6f06d09e5ecd1f3d037dbe87e2bd007a802738819a14a84b0c65048f9b7e5a0e",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Instant Trading EU Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Instant Trading EU Ltd Licence Number : 266/15 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10 Portfolio management. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.instaforex.eu; www.forexmart.eu; www.instatradesolution.hu;",
+        "listedDomains": "www.instaforex.eu; www.forexmart.eu; www.instatradesolution.hu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "ironfx",
+      "regulator": "CySEC",
+      "entity": "Notesco Financial Services Ltd",
+      "licence": "125/10",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37655/",
+      "checked": "2026-12-05T04:20:53.588538+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.fxlift.eu; www.ironfx.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.ironfx.eu/en/ironfx/legal-documents/"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.fxlift.eu",
+        "www.ironfx.eu"
+      ],
+      "observation": {
+        "slug": "ironfx",
+        "entity": "Notesco Financial Services Ltd",
+        "licence": "125/10",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37655/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:53.588538+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:53 GMT",
+          "age": null,
+          "sha256": "2abf5f99aa4d263a1a9ce2672a758f46c5b741899db9d54868cbde1fe065fc9d",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Notesco Financial Services Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Notesco Financial Services Ltd Licence Number : 125/10 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.fxlift.eu; www.ironfx.eu;",
+        "listedDomains": "www.fxlift.eu; www.ironfx.eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "jfd",
+      "regulator": "CySEC",
+      "entity": "JFD Group Ltd",
+      "licence": "150/11",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37654/",
+      "checked": "2026-12-05T04:20:56.175015+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,9 Portfolio management: 1,2,3,4,5,6,7,8,9,10 Investment advice: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.jfdbrokers.com; www.jfdchange.com; www.jfdeurope.com; www.jfdpartners.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.jfdbrokers.com"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,9 Portfolio management: 1,2,3,4,5,6,7,8,9,10 Investment advice: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.jfdbrokers.com",
+        "www.jfdchange.com",
+        "www.jfdeurope.com",
+        "www.jfdpartners.com"
+      ],
+      "observation": {
+        "slug": "jfd",
+        "entity": "JFD Group Ltd",
+        "licence": "150/11",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37654/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:20:56.175015+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:20:56 GMT",
+          "age": null,
+          "sha256": "b9cfafbd56b93b72775fe344000d941bdbfcacbee2460eb2343e95785fdcd03d",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | JFD Group Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "JFD Group Ltd Licence Number : 150/11 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,9 Portfolio management. : 1,2,3,4,5,6,7,8,9,10 Provision of investment advice: 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.jfdbrokers.com; www.jfdchange.com; www.jfdeurope.com; www.jfdpartners.com;",
+        "listedDomains": "www.jfdbrokers.com; www.jfdchange.com; www.jfdeurope.com; www.jfdpartners.com",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "justmarkets",
+      "regulator": "CySEC",
+      "entity": "JustMarkets Ltd",
+      "licence": "401/21",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/91036/",
+      "checked": "2026-12-05T04:21:04.385460+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9 Portfolio management: 9 Investment advice: 9. Approved domains: justmarkets.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://justmarkets.eu"
+      ],
+      "scope": "Order reception/transmission: 9 Client order execution: 9 Portfolio management: 9 Investment advice: 9",
+      "domains": [
+        "justmarkets.eu"
+      ],
+      "observation": {
+        "slug": "justmarkets",
+        "entity": "JustMarkets Ltd",
+        "licence": "401/21",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/91036/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:04.385460+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:03 GMT",
+          "age": null,
+          "sha256": "aee549b7892c22d10f48f718850acbb350716ece0db5cc3a3f1b7c13207307b9",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | JustMarkets Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "JustMarkets Ltd Licence Number : 401/21 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 9 Execution of orders on behalf of clients: 9 Portfolio management. : 9 Provision of investment advice: 9",
+        "detailDomains": "justmarkets.eu",
+        "listedDomains": "justmarkets.eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "liteforex",
+      "regulator": "CySEC",
+      "entity": "Liteforex (Europe) Ltd",
+      "licence": "093/08",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37642/",
+      "checked": "2026-12-05T04:21:15.542977+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: de.liteforex.eu; es.liteforex.eu; fr.liteforex.eu; it.liteforex.eu; pt.liteforex.eu; ru.liteforex.eu; social.liteforex.eu; www.liteforex.eu; www.liteforex.pl. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.liteforex.eu"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "de.liteforex.eu",
+        "es.liteforex.eu",
+        "fr.liteforex.eu",
+        "it.liteforex.eu",
+        "pt.liteforex.eu",
+        "ru.liteforex.eu",
+        "social.liteforex.eu",
+        "www.liteforex.eu",
+        "www.liteforex.pl"
+      ],
+      "observation": {
+        "slug": "liteforex",
+        "entity": "Liteforex (Europe) Ltd",
+        "licence": "093/08",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37642/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:15.542977+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:15 GMT",
+          "age": null,
+          "sha256": "670724a3d4e90864a4f58fd54ea1d794d6d9de304366043af2b8389d22f7120e",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Liteforex (Europe) Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Liteforex (Europe) Ltd Licence Number : 093/08 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Portfolio management. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.liteforex.eu; www.liteforex.pl; de.liteforex.eu; es.liteforex.eu; fr.liteforex.eu; it.liteforex.eu; pt.liteforex.eu; ru.liteforex.eu; social.liteforex.eu",
+        "listedDomains": "www.liteforex.eu; www.liteforex.pl; de.liteforex.eu; es.liteforex.eu; fr.liteforex.eu; it.liteforex.eu; pt.liteforex.eu; ru.liteforex.eu; social.liteforex.eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "lmax-global",
+      "regulator": "CySEC",
+      "entity": "LMAX Broker Europe Ltd",
+      "licence": "310/16",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/38465/",
+      "checked": "2026-12-05T04:21:17.728015+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.lmax.com/global//eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.lmax.com/global/trading/",
+        "https://www.lmax.com/global/faqs/",
+        "https://www.lmax.com/global/"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.lmax.com/global//eu"
+      ],
+      "observation": {
+        "slug": "lmax-global",
+        "entity": "LMAX Broker Europe Ltd",
+        "licence": "310/16",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/38465/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:17.728015+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:16 GMT",
+          "age": null,
+          "sha256": "34ebfe1352fc01c3ac8a729416429c6efab042830837bef14896559aa8c7df1f",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | LMAX Broker Europe Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "LMAX Broker Europe Ltd Licence Number : 310/16 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.lmax.com/global//eu;",
+        "listedDomains": "www.lmax.com/global//eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "m4markets",
+      "regulator": "CySEC",
+      "entity": "Harindale Ltd",
+      "licence": "301/16",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/79360/",
+      "checked": "2026-12-05T04:21:26.143763+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.m4markets.eu/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.m4markets.eu"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.m4markets.eu/"
+      ],
+      "observation": {
+        "slug": "m4markets",
+        "entity": "Harindale Ltd",
+        "licence": "301/16",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/79360/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:26.143763+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:25 GMT",
+          "age": null,
+          "sha256": "286d44c240bc459e0271c6a4823ec0b48e5e85e763ed0f6774cbac99c26eb4d5",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Harindale Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Harindale Ltd Licence Number : 301/16 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.m4markets.eu/",
+        "listedDomains": "www.m4markets.eu/",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "markets-com",
+      "regulator": "CySEC",
+      "entity": "Safecap Investments Ltd",
+      "licence": "092/08",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37601/",
+      "checked": "2026-12-05T04:21:27.786133+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 9. Approved domains: www.markets.com/en. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.markets.com/en/about/global-offering/"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 9",
+      "domains": [
+        "www.markets.com/en"
+      ],
+      "observation": {
+        "slug": "markets-com",
+        "entity": "Safecap Investments Ltd",
+        "licence": "092/08",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37601/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:27.786133+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:27 GMT",
+          "age": null,
+          "sha256": "c9eccef2452fa804fe552fc39281bb0d97b5ee88f178f07494d59292c1bfb5e5",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Safecap Investments Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Safecap Investments Ltd Licence Number : 092/08 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10 Portfolio management. : 9",
+        "detailDomains": "www.markets.com/en",
+        "listedDomains": "www.markets.com/en",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "mitrade",
+      "regulator": "CySEC",
+      "entity": "MiTrade EU Limited",
+      "licence": "438/23",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/96505/",
+      "checked": "2026-12-05T04:21:36.256331+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,4,5,9 Client order execution: 1,4,5,9 Own-account dealing: 1,4,5,9. Approved domains: http://www.mitrade.eu/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.mitrade.eu"
+      ],
+      "scope": "Order reception/transmission: 1,4,5,9 Client order execution: 1,4,5,9 Own-account dealing: 1,4,5,9",
+      "domains": [
+        "http://www.mitrade.eu/"
+      ],
+      "observation": {
+        "slug": "mitrade",
+        "entity": "MiTrade EU Limited",
+        "licence": "438/23",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/96505/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:36.256331+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:35 GMT",
+          "age": null,
+          "sha256": "b20ddea25a2367540f4fa7f1610d99ddd0052128306b7d2c79935fe19cbdde84",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | MiTrade EU Limited"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "MiTrade EU Limited Licence Number : 438/23 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,4,5,9 Execution of orders on behalf of clients: 1,4,5,9 Dealing on own account. : 1,4,5,9",
+        "detailDomains": "http://www.mitrade.eu/",
+        "listedDomains": "http://www.mitrade.eu/",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "multibank-group",
+      "regulator": "CySEC",
+      "entity": "MEX Europe Ltd",
+      "licence": "430/23",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/94970/",
+      "checked": "2026-12-05T04:21:35.971539+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.mexeurope.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://mexeurope.com/de/about/regulations"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.mexeurope.com"
+      ],
+      "observation": {
+        "slug": "multibank-group",
+        "entity": "MEX Europe Ltd",
+        "licence": "430/23",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/94970/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:35.971539+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:35 GMT",
+          "age": null,
+          "sha256": "ce0d3b0d19cc39e5c808d301167f3eae25f4c7d8d6eddb5a7046a3fa7518eedb",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | MEX Europe Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "MEX Europe Ltd Licence Number : 430/23 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.mexeurope.com",
+        "listedDomains": "www.mexeurope.com",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "octa",
+      "regulator": "CySEC",
+      "entity": "Octa Markets Cyprus Ltd",
+      "licence": "372/18",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/81668/",
+      "checked": "2026-12-05T04:21:46.721913+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,4,9 Client order execution: 1,4,9 Own-account dealing: 1,4,9. Approved domains: www.octa.market; www.octa.markets; www.octa.trade; www.octa.trading; www.octabroker.eu; www.octaeu.com; www.octaeu.net; www.octaeu.org; www.octaeurope.com; www.octamarket.eu; www.octatrade.eu; www.octatrading.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.afm.nl/en/sector/registers/vergunningenregisters/beleggingsondernemingen/details?id=89FADE63-EF60-E911-80EA-005056BB0C82"
+      ],
+      "scope": "Order reception/transmission: 1,4,9 Client order execution: 1,4,9 Own-account dealing: 1,4,9",
+      "domains": [
+        "www.octa.market",
+        "www.octa.markets",
+        "www.octa.trade",
+        "www.octa.trading",
+        "www.octabroker.eu",
+        "www.octaeu.com",
+        "www.octaeu.net",
+        "www.octaeu.org",
+        "www.octaeurope.com",
+        "www.octamarket.eu",
+        "www.octatrade.eu",
+        "www.octatrading.eu"
+      ],
+      "observation": {
+        "slug": "octa",
+        "entity": "Octa Markets Cyprus Ltd",
+        "licence": "372/18",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/81668/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:46.721913+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:46 GMT",
+          "age": null,
+          "sha256": "4e360cb5e0faed8f254d864b8452a71e49475a7c814807173500eb917a8d600d",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Octa Markets Cyprus Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Octa Markets Cyprus Ltd Licence Number : 372/18 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,4,9 Execution of orders on behalf of clients: 1,4,9 Dealing on own account. : 1,4,9",
+        "detailDomains": "www.octabroker.eu, www.octatrade.eu, www.octatrading.eu, www.octamarket.eu, www.octa.trading, www.octa.trade, www.octa.market, www.octa.markets, www.octaeu.net, www.octaeu.org, www.octaeu.com, www.octaeurope.com,",
+        "listedDomains": "www.octabroker.eu, www.octatrade.eu, www.octatrading.eu, www.octamarket.eu, www.octa.trading, www.octa.trade, www.octa.market, www.octa.markets, www.octaeu.net, www.octaeu.org, www.octaeu.com, www.octaeurope.com",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "oneroyal",
+      "regulator": "CySEC",
+      "entity": "Royal Financial Trading (Cy) Ltd",
+      "licence": "312/16",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/38531/",
+      "checked": "2026-12-05T04:21:47.154252+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Investment advice: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.oneroyal.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.oneroyal.eu"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Investment advice: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.oneroyal.eu"
+      ],
+      "observation": {
+        "slug": "oneroyal",
+        "entity": "Royal Financial Trading (Cy) Ltd",
+        "licence": "312/16",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/38531/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:47.154252+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:46 GMT",
+          "age": null,
+          "sha256": "48406e4d0fa2b327499df278086ce85010027b270575c827b401e6151e23320e",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Royal Financial Trading (Cy) Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Royal Financial Trading (Cy) Ltd Licence Number : 312/16 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Provision of investment advice: 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.oneroyal.eu",
+        "listedDomains": "www.oneroyal.eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "oqtima",
+      "regulator": "CySEC",
+      "entity": "Oqtima EU Ltd",
+      "licence": "406/21",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/91839/",
+      "checked": "2026-12-05T04:21:56.435780+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9. Approved domains: www.oqtima.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.oqtima.eu"
+      ],
+      "scope": "Order reception/transmission: 9 Client order execution: 9",
+      "domains": [
+        "www.oqtima.eu"
+      ],
+      "observation": {
+        "slug": "oqtima",
+        "entity": "Oqtima EU Ltd",
+        "licence": "406/21",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/91839/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:56.435780+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:56 GMT",
+          "age": null,
+          "sha256": "76f745b22c714d975a1d24adeadcef5744d6b68dd8e22224f6ac6b9ed75ba152",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Oqtima EU Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Oqtima EU Ltd Licence Number : 406/21 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 9 Execution of orders on behalf of clients: 9",
+        "detailDomains": "www.oqtima.eu",
+        "listedDomains": "www.oqtima.eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "orbex",
+      "regulator": "CySEC",
+      "entity": "ORBEX Ltd",
+      "licence": "124/10",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37624/",
+      "checked": null,
+      "status": "unverified",
+      "disposition": "restricted authorization confirmed",
+      "summary": "Official licence entry is under examination for voluntary renunciation. Not established as active or revoked. Approved domains on reviewed register: www.orbex.com.cy.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.orbex.com.cy"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,9,10 Client order execution: 1,2,3,4,5,9,10 Own-account dealing: 1,2,3,4,5,9,10",
+      "domains": [
+        "www.orbex.com.cy"
+      ],
+      "observation": {
+        "slug": "orbex",
+        "entity": "ORBEX Ltd",
+        "licence": "124/10",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37624/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:21:57.125235+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:21:56 GMT",
+          "age": null,
+          "sha256": "d6fe728b93eec8e11fb14d6e83ae3ecb3ff8a86a94a3cfe3adcfabd6d1d08bc5",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | ORBEX Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "(Under examination for voluntary renunciation of the authorisation) (Under examination for voluntary renunciation of the authorisation)",
+        "currentListRow": "ORBEX Ltd Licence Number : 124/10 (Under examination for voluntary renunciation of the authorisation) (Under examination for voluntary renunciation of the authorisation) ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,9,10 Dealing on own account. : 1,2,3,4,5,9,10",
+        "detailDomains": "www.orbex.com.cy",
+        "listedDomains": "www.orbex.com.cy",
+        "result": "restriction_observed_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "pepperstone",
+      "regulator": "CySEC",
+      "entity": "Pepperstone EU Limited",
+      "licence": "388/20",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88151/",
+      "checked": "2026-12-05T04:22:06.282759+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,4,5,9 Client order execution: 1,4,5,9 Own-account dealing: 1,4,5,9. Approved domains: https://pepperstone.com/. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://pepperstone.com/",
+        "https://pepperstone.com/en-eu/",
+        "https://pepperstone.com/en-eu/go/evergreen-ways-to-trade-gold/",
+        "https://pepperstone.com/en-au/trading/trading-accounts",
+        "https://pepperstone.com/en-au/trading/funding-methods",
+        "https://pepperstone.com/en-au/trading/costs-and-fees",
+        "https://pepperstone.com/en-au/markets/forex/pairs-and-spreads"
+      ],
+      "scope": "Order reception/transmission: 1,4,5,9 Client order execution: 1,4,5,9 Own-account dealing: 1,4,5,9",
+      "domains": [
+        "https://pepperstone.com/"
+      ],
+      "observation": {
+        "slug": "pepperstone",
+        "entity": "Pepperstone EU Limited",
+        "licence": "388/20",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/88151/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:22:06.282759+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:22:05 GMT",
+          "age": null,
+          "sha256": "ed46db29ff9fdc1f3a0ab80c0321949da62a377031bc7283dd64ab46174bbf4c",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Pepperstone EU Limited"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Pepperstone EU Limited Licence Number : 388/20 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,4,5,9 Execution of orders on behalf of clients: 1,4,5,9 Dealing on own account. : 1,4,5,9",
+        "detailDomains": "https://pepperstone.com/",
+        "listedDomains": "https://pepperstone.com/",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "purple-trading",
+      "regulator": "CySEC",
+      "entity": "L.F. Investment Ltd",
+      "licence": "271/15",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/72454/",
+      "checked": "2026-12-05T04:22:17.379231+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,9 Client order execution: 1,2,3,4,5,9 Portfolio management: 1,2,3,4,5,9. Approved domains: www.purple-trading.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.purple-trading.com"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,9 Client order execution: 1,2,3,4,5,9 Portfolio management: 1,2,3,4,5,9",
+      "domains": [
+        "www.purple-trading.com"
+      ],
+      "observation": {
+        "slug": "purple-trading",
+        "entity": "L.F. Investment Ltd",
+        "licence": "271/15",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/72454/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:22:17.379231+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:22:16 GMT",
+          "age": null,
+          "sha256": "e5f3f8c983ddefc73971f668f63a847c7c007e68812ba6c8ae221fc4e84ed8c4",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | L.F. Investment Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "L.F. Investment Ltd Licence Number : 271/15 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,9 Execution of orders on behalf of clients: 1,2,3,4,5,9 Portfolio management. : 1,2,3,4,5,9",
+        "detailDomains": "www.purple-trading.com",
+        "listedDomains": "www.purple-trading.com",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "scope-markets",
+      "regulator": "CySEC",
+      "entity": "SM Capital Markets Ltd",
+      "licence": "339/17",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/45918/",
+      "checked": "2026-12-05T04:22:17.422469+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.scopemarkets.eu; www.scopeprime.eu; www.smcapitalmarkets.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.scopemarkets.eu",
+        "https://www.scopeprime.eu"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.scopemarkets.eu",
+        "www.scopeprime.eu",
+        "www.smcapitalmarkets.com"
+      ],
+      "observation": {
+        "slug": "scope-markets",
+        "entity": "SM Capital Markets Ltd",
+        "licence": "339/17",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/45918/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:22:17.422469+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:22:16 GMT",
+          "age": null,
+          "sha256": "508011be367eaa89286e4eb84f651c7cba7fe976d0209a600af27229ca0fc0b7",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | SM Capital Markets Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "SM Capital Markets Ltd Licence Number : 339/17 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.smcapitalmarkets.com; www.scopemarkets.eu; www.scopeprime.eu;",
+        "listedDomains": "www.smcapitalmarkets.com; www.scopemarkets.eu; www.scopeprime.eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "skilling",
+      "regulator": "CySEC",
+      "entity": "Skilling Ltd",
+      "licence": "357/18",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/79572/",
+      "checked": "2026-12-05T04:22:27.100510+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 9 Client order execution: 9 Own-account dealing: 9 Portfolio management: 9. Approved domains: www.skilling.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.skilling.com"
+      ],
+      "scope": "Order reception/transmission: 9 Client order execution: 9 Own-account dealing: 9 Portfolio management: 9",
+      "domains": [
+        "www.skilling.com"
+      ],
+      "observation": {
+        "slug": "skilling",
+        "entity": "Skilling Ltd",
+        "licence": "357/18",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/79572/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:22:27.100510+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:22:26 GMT",
+          "age": null,
+          "sha256": "e003a67c062bb548967c2e87aa833c21d8c1c208cf077f00bc315ae4eb8fd222",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Skilling Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Skilling Ltd Licence Number : 357/18 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 9 Execution of orders on behalf of clients: 9 Dealing on own account. : 9 Portfolio management. : 9",
+        "detailDomains": "www.skilling.com",
+        "listedDomains": "www.skilling.com",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "swissquote",
+      "regulator": "CySEC",
+      "entity": "Swissquote Capital Markets Limited",
+      "licence": "422/22",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/93739/",
+      "checked": "2026-12-05T04:22:28.133076+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.swissquote.com/en-eu; www.swissquote.cy; www.swissquote.eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.swissquote.com/en-ch/private/trade/products/forex"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.swissquote.com/en-eu",
+        "www.swissquote.cy",
+        "www.swissquote.eu"
+      ],
+      "observation": {
+        "slug": "swissquote",
+        "entity": "Swissquote Capital Markets Limited",
+        "licence": "422/22",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/93739/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:22:28.133076+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:22:27 GMT",
+          "age": null,
+          "sha256": "c935af3ff49254fb746ec503b29fb9bd157eaea390963180d68ace0cf446fa0d",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Swissquote Capital Markets Limited"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Swissquote Capital Markets Limited Licence Number : 422/22 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.swissquote.eu; www.swissquote.cy; www.swissquote.com/en-eu;",
+        "listedDomains": "www.swissquote.eu; www.swissquote.cy; www.swissquote.com/en-eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "tickmill",
+      "regulator": "CySEC",
+      "entity": "Tickmill Europe Ltd",
+      "licence": "278/15",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/74706/",
+      "checked": "2026-12-05T04:22:38.533081+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.tickmill.com/eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.tickmill.com/"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.tickmill.com/eu"
+      ],
+      "observation": {
+        "slug": "tickmill",
+        "entity": "Tickmill Europe Ltd",
+        "licence": "278/15",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/74706/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:22:38.533081+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:22:38 GMT",
+          "age": null,
+          "sha256": "2fe8d51ee1663cf0fa2acd3448dbb106645c5afe70f04b491aeef37443e02cc6",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Tickmill Europe Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Tickmill Europe Ltd Licence Number : 278/15 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10 Portfolio management. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.tickmill.com/eu",
+        "listedDomains": "www.tickmill.com/eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "trading-212",
+      "regulator": "CySEC",
+      "entity": "Trading 212 Markets Ltd",
+      "licence": "398/21",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/89835/",
+      "checked": "2026-12-05T04:22:49.023403+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,3,9 Client order execution: 1,3,9 Own-account dealing: 1,3,9. Approved domains: www.trading212.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.trading212.com/trading-instruments/cfd"
+      ],
+      "scope": "Order reception/transmission: 1,3,9 Client order execution: 1,3,9 Own-account dealing: 1,3,9",
+      "domains": [
+        "www.trading212.com"
+      ],
+      "observation": {
+        "slug": "trading-212",
+        "entity": "Trading 212 Markets Ltd",
+        "licence": "398/21",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/89835/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:22:49.023403+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:22:48 GMT",
+          "age": null,
+          "sha256": "2dc8d99a5430699c011b4d454abb88b221485b7388159d1a41051c4363dbb6f4",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Trading 212 Markets Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Trading 212 Markets Ltd Licence Number : 398/21 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,3,9 Execution of orders on behalf of clients: 1,3,9 Dealing on own account. : 1,3,9",
+        "detailDomains": "www.trading212.com",
+        "listedDomains": "www.trading212.com",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "trading-com",
+      "regulator": "CySEC",
+      "entity": "Trading.Com Markets EU Limited",
+      "licence": "256/14",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/70555/",
+      "checked": "2026-12-05T04:22:50.499881+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.trading.com/eu. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.trading.com/",
+        "https://www.trading.com/us/"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.trading.com/eu"
+      ],
+      "observation": {
+        "slug": "trading-com",
+        "entity": "Trading.Com Markets EU Limited",
+        "licence": "256/14",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/70555/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:22:50.499881+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:22:49 GMT",
+          "age": null,
+          "sha256": "1460827fd8e6e0c1c8668bf2afed4c8e2b370363257e972138a3728d782d7f2a",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Trading.Com Markets EU Limited (ex Trading Point Asset Management Limited)"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Trading.Com Markets EU Limited (ex Trading Point Asset Management Limited) Licence Number : 256/14 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10 Portfolio management. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.trading.com/eu",
+        "listedDomains": "www.trading.com/eu",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "xm",
+      "regulator": "CySEC",
+      "entity": "Trading Point of Financial Instruments Ltd",
+      "licence": "120/10",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37582/",
+      "checked": "2026-12-05T04:22:59.501434+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.pipaffiliates.com; www.trading-point.com; www.xm.com. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.xm.com/"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.pipaffiliates.com",
+        "www.trading-point.com",
+        "www.xm.com"
+      ],
+      "observation": {
+        "slug": "xm",
+        "entity": "Trading Point of Financial Instruments Ltd",
+        "licence": "120/10",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37582/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:22:59.501434+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:22:59 GMT",
+          "age": null,
+          "sha256": "c35a357a21254454bae021a652d2c8ed0f7469babd366b8c492ec511ee96ad77",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | Trading Point Of Financial Instruments Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "Trading Point Of Financial Instruments Ltd Licence Number : 120/10 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.trading-point.com; www.xm.com; www.pipaffiliates.com",
+        "listedDomains": "www.trading-point.com; www.xm.com; www.pipaffiliates.com",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    },
+    {
+      "slug": "xtb",
+      "regulator": "CySEC",
+      "entity": "XTB Ltd",
+      "licence": "169/12",
+      "jurisdiction": "Cyprus",
+      "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37686/",
+      "checked": "2026-12-05T04:23:02.532979+00:00",
+      "status": "verified",
+      "disposition": "current authorization confirmed",
+      "summary": "Licensed-list entry matched; no status flag on the reviewed entry and no former-licence match in reviewed list. Services (official instrument codes): Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10. Approved domains: www.xtb.com/cy. Permissions are entity-specific; additional eligibility and restrictions may apply.",
+      "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+      "label": "Official approved-domain list",
+      "mappingSources": [
+        "https://www.xtb.com/en/account-and-fees",
+        "https://www.xtb.com/en/help-center/trading-account/opening-an-additional-account"
+      ],
+      "scope": "Order reception/transmission: 1,2,3,4,5,6,7,8,9,10 Client order execution: 1,2,3,4,5,6,7,8,9,10 Own-account dealing: 1,2,3,4,5,6,7,8,9,10 Portfolio management: 1,2,3,4,5,6,7,8,9,10",
+      "domains": [
+        "www.xtb.com/cy"
+      ],
+      "observation": {
+        "slug": "xtb",
+        "entity": "XTB Ltd",
+        "licence": "169/12",
+        "detail": {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37686/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T04:23:02.532979+00:00",
+          "responseDate": "Sat, 05 Dec 2026 04:23:02 GMT",
+          "age": null,
+          "sha256": "18549c94ffe7bdd7f6139bc98891971f8acdce8bd038fe88cc8f3c73d61b1039",
+          "fresh": true,
+          "pageTitle": "Cyprus Securities and Exchange Commission | XTB Ltd"
+        },
+        "identityMatched": true,
+        "detailFlag": "",
+        "currentListRow": "XTB Ltd Licence Number : 169/12 ",
+        "formerLicenceMatch": false,
+        "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10 Portfolio management. : 1,2,3,4,5,6,7,8,9,10",
+        "detailDomains": "www.xtb.com/cy",
+        "listedDomains": "www.xtb.com/cy",
+        "result": "listed_unflagged_review_required",
+        "formerListRow": null
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "slug": "forex-com",
+      "entity": "StoneX Europe Ltd",
+      "licence": "400/21",
+      "detail": {
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/90368/",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:19:59.467824+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:19:59 GMT",
+        "age": null,
+        "sha256": "c49472534ca28b3dcd38a1bfb5fb236135a2fa805627b2c50dec48a453b7a0e8",
+        "fresh": true,
+        "pageTitle": "Cyprus Securities and Exchange Commission | StoneX Europe Ltd"
+      },
+      "identityMatched": true,
+      "detailFlag": "",
+      "currentListRow": "StoneX Europe Ltd Licence Number : 400/21 ",
+      "formerLicenceMatch": false,
+      "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+      "detailDomains": "www.forex.com/ie https://www.forex.com/de-de/ https://www.forex.com/pl-pl/",
+      "listedDomains": "www.forex.com/ie",
+      "result": "listed_unflagged_review_required",
+      "formerListRow": null
+    },
+    {
+      "slug": "fxgt",
+      "entity": "GT Investment Services Ltd",
+      "licence": "382/20",
+      "detail": {
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/86307/",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:20:22.355327+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:20:22 GMT",
+        "age": null,
+        "sha256": "09e2ac5baad1c66e4b905e0c7e6cd4f2b850cffe81f8358557a6591ee68a9635",
+        "fresh": true,
+        "pageTitle": "Cyprus Securities and Exchange Commission | GT Investment Services Ltd"
+      },
+      "identityMatched": true,
+      "detailFlag": "",
+      "currentListRow": "GT Investment Services Ltd Licence Number : 382/20 ",
+      "formerLicenceMatch": false,
+      "activityScope": "Ltd Regulated Entities / Investment Firms / Investment Firms (Cypriot) / GT Investment Services Ltd The Commission Public Information Regulated Entities Investment Firms Investment Firms (Cypriot) Former Investment Firms (Cypriot) List of Approved Domains Investment Firms (Member States) Investment Firm (Third Country) Tied Agents Public Register AIF Management Companies PEPPs Regulated Markets ASP AIF UCITS & Management Companies Issuers Risk Based Supervision Framework Multilateral Trading Facilities ( MTF) AIFM & MANCO Crowdfunding Service Providers (CSP) Crypto-Assets Entities (MiCAR) Regulatory Sandbox Payable Fees Regulatory Framework Investor Protection Registries & Portals all a b c d e f g h i j k l m n o p q r s t u v w x y z Address: Iapetou 17, 4101 Agios Athanasios, Limassol, Cyprus Licence Number : 382/20 Licence Date : 27/01/2020 Company Registration Number : 389575 ( Registration Date : ) Telephone : +357 26 653 106 Country : Cyprus E-Mail : info@fxgt.eu Approved Trade Names : FXGT Other Information: Prenious Names: TEC International (Cyprus) Ltd Approved Domains www.fxgt.eu Investment Services 1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+      "detailDomains": "Investment Firms (Member States) Investment Firm (Third Country) Tied Agents Public Register AIF Management Companies PEPPs Regulated Markets ASP AIF UCITS & Management Companies Issuers Risk Based Supervision Framework Multilateral Trading Facilities ( MTF) AIFM & MANCO Crowdfunding Service Providers (CSP) Crypto-Assets Entities (MiCAR) Regulatory Sandbox Payable Fees Regulatory Framework Investor Protection Registries & Portals GT",
+      "listedDomains": "www.fxgt.eu",
+      "result": "listed_unflagged_review_required",
+      "formerListRow": null
+    },
+    {
+      "slug": "libertex",
+      "entity": "Indication Investments Ltd",
+      "licence": "164/12",
+      "detail": {
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37658/",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:21:06.995002+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:21:05 GMT",
+        "age": null,
+        "sha256": "180fe76f659b6c932bad93c7b8ffcf4679824ccc1343a62ea96edc2396bf4aa6",
+        "fresh": true,
+        "pageTitle": "Cyprus Securities and Exchange Commission | Indication Investments Ltd"
+      },
+      "identityMatched": true,
+      "detailFlag": "",
+      "currentListRow": "Indication Investments Ltd Licence Number : 164/12 ",
+      "formerLicenceMatch": false,
+      "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+      "detailDomains": "https://libertex.com www.libertex.de",
+      "listedDomains": "https://libertex.com",
+      "result": "listed_unflagged_review_required",
+      "formerListRow": null
+    },
+    {
+      "slug": "plus500",
+      "entity": "Plus500CY Ltd",
+      "licence": "250/14",
+      "detail": {
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/40631/",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:22:08.346287+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:22:08 GMT",
+        "age": null,
+        "sha256": "9b08538882a1b9adb9af5b5f82018def3312089c75bc46b8eb6213772604f586",
+        "fresh": true,
+        "pageTitle": "Cyprus Securities and Exchange Commission | Plus500CY Ltd"
+      },
+      "identityMatched": true,
+      "detailFlag": "",
+      "currentListRow": "Plus500CY Ltd Licence Number : 250/14 ",
+      "formerLicenceMatch": false,
+      "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,5,6,7,8,9,10 Execution of orders on behalf of clients: 1,2,3,4,5,6,7,8,9,10 Dealing on own account. : 1,2,3,4,5,6,7,8,9,10",
+      "detailDomains": "",
+      "listedDomains": "www.plus500.com.cy; www.plus500.com; www.plus500.nl; www.plus500.pl; www.plus500.at; www.plus500.be; www.plus500.ch; www.plus500.ee; www.plus500.li; www.plus500.ro; www.plus500.lv; www.plus500.lt; www.plus500.dk; www.plus500.ru; www.plus500.it; www.plus500.ae; www.plus500.cz; www.plus500.gr; www.plus500.fr; www.plus500.se; www.plus500.hu; www.plus500.no;www.plus500.es; www.plus500.pt; www.plus500.si; www.plus500.ie; www.plus500.fi; www.plus500.bg; www.plus500.lu; www.plus500.com.hr; www.plus500.com.mt; www.plus500.com.uy; www.plus500.is; www.plus500.eu; www.plus500.rs; www.plus500.de; www.plus500.sk; www.plus500.com.my; www.plus500.hr; www.plus500.com.mx; www.plus500.co",
+      "result": "unresolved",
+      "formerListRow": null
+    },
+    {
+      "slug": "thinkmarkets",
+      "entity": "TF Global Markets (Europe) Ltd",
+      "licence": "215/13",
+      "detail": {
+        "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/37717/",
+        "httpStatus": 200,
+        "retrievedAt": "2026-12-05T04:22:37.159944+00:00",
+        "responseDate": "Sat, 05 Dec 2026 04:22:37 GMT",
+        "age": null,
+        "sha256": "9f59ab14451b425ce84d0c019ae8080af27094f5939f97d5341c07e0c77fb8f7",
+        "fresh": true,
+        "pageTitle": "Cyprus Securities and Exchange Commission | TF Global Markets (Europe) Ltd (ex A-Conversio Capital Ltd)."
+      },
+      "identityMatched": false,
+      "detailFlag": "",
+      "currentListRow": null,
+      "formerLicenceMatch": false,
+      "activityScope": "1 2 3 4 5 6 7 8 9 10 11 Reception and transmission of orders in relation to one or more financial instruments: 1,2,3,4,9 Execution of orders on behalf of clients: 1,2,3,4,9 Portfolio management. : 1,2,3,4,9",
+      "detailDomains": "www.thinkmarkets.com/europe; www.thinkmarkets.com; www.thinkmarkets.com/eu; https://www.thinkmarkets.com/es/; https://www.thinkmarkets.com/pl/; https://www.thinkmarkets.com/de/; https://www.thinkmarkets.com/it/; https://www.thinkmarkets.com/cz/; https://www.thinkmarkets.com/gr/;",
+      "listedDomains": null,
+      "result": "unresolved",
+      "formerListRow": null
+    }
+  ]
+}

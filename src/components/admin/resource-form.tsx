@@ -31,7 +31,7 @@ export function ResourceForm({ action, fields, extra, notifyOption, submitLabel 
                 ) : f.type === "readonly" ? (
                   <div className="whitespace-pre-wrap rounded-lg bg-white/5 px-3 py-2 text-sm text-white/85">{f.value || "—"}</div>
                 ) : f.type === "select" || f.type === "relation" ? (
-                  <select id={id} name={f.name} defaultValue={f.value} className="input" aria-invalid={Boolean(err) || undefined}>
+                  <select id={id} name={f.name} defaultValue={f.value} required={f.required} className="input" aria-invalid={Boolean(err) || undefined}>
                     <option value="">{f.required ? "Select…" : "— none —"}</option>
                     {(f.type === "relation" ? f.relOptions ?? [] : f.options ?? []).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>
@@ -53,7 +53,7 @@ export function ResourceForm({ action, fields, extra, notifyOption, submitLabel 
         </fieldset>
       ))}
       {extra}
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-4 border-t border-white/10 bg-navy-950/95 px-4 py-3 backdrop-blur lg:-mx-8 lg:px-8">
+      <div className="fx-admin-form-actions sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-4 border-t border-white/10 bg-navy-950/95 px-4 py-3 backdrop-blur lg:-mx-8 lg:px-8">
         <button disabled={pending} className="btn-gold h-11 px-6">{pending ? "Saving…" : submitLabel}</button>
         {notifyOption && (
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="_notify" className="accent-[var(--primary-gold)]" />Send in-app notification when this is first published</label>

@@ -1,0 +1,27 @@
+name: Official press assets and full ECB source retrieval
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths: ['scripts/official_press_asset_review.py','scripts/official_ecb_reference_retrieval.py','.github/workflows/official-source-review.yml']
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/press-assets
+          /tmp/press-assets/bin/pip install Pillow==11.3.0
+          /tmp/press-assets/bin/python -u scripts/official_press_asset_review.py
+  ecb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -u scripts/official_ecb_reference_retrieval.py

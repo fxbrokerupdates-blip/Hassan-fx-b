@@ -1,0 +1,57 @@
+name: Focused actual broker profile evidence acceptance
+on:
+  push:
+    branches: [phase-1-desktop-completion, phase-3-4-acceptance-candidate]
+    paths: ['research/broker-profile-inventory-2026-12-04.json','research/broker-regulator-batch-*.sql','tests/e2e/broker_profile_inventory_acceptance.py','src/lib/data/broker-field-states.ts','src/components/brokers/profile-facts.tsx','src/components/brokers/directory.tsx','src/components/brokers/premium-directory.tsx','src/components/brokers/premium-directory.module.css','src/components/brokers/selection-form.tsx','src/components/dashboard/shell.tsx','src/lib/member-navigation.ts','tests/unit/broker-field-states.test.ts','.github/workflows/broker-profile-evidence-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  profiles:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      FX_ISOLATED_STACK: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Set runner-local paths
+        run: |
+          echo "FX_TEST_SESSION_DIR=$RUNNER_TEMP/fx-sessions" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_MEMBER_STATE=$RUNNER_TEMP/fx-sessions/member.json" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_ADMIN_STATE=$RUNNER_TEMP/fx-sessions/admin.json" >> "$GITHUB_ENV"
+          echo "FX_DESKTOP_ARTIFACTS=$RUNNER_TEMP/fx-profile-evidence" >> "$GITHUB_ENV"
+      - name: Python syntax preflight
+        run: python3 -m py_compile tests/e2e/broker_profile_inventory_acceptance.py
+      - name: Install dependencies and browser
+        run: |
+          npm ci
+          python3 -m venv "$RUNNER_TEMP/fx-venv"
+          "$RUNNER_TEMP/fx-venv/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/fx-venv/bin/python" -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+      - name: Isolated stack, lint, typecheck and build
+        run: |
+          npm run lint
+          npm run typecheck
+          npx vitest run tests/unit/broker-field-states.test.ts tests/unit/broker-profile-facts.test.ts tests/unit/broker-license-rules.test.ts
+          bash tests/e2e/local-stack/start.sh
+          source .stack/app.env
+          mv pages "$RUNNER_TEMP/fx-static-pages"
+          npm run build
+          nohup node_modules/.bin/next start -p 3100 > "$RUNNER_TEMP/fx-next.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3100/login >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Actual 100 broker profiles and editor boundary
+        run: |
+          source .stack/app.env
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/prepare_desktop_sessions.py
+          "$RUNNER_TEMP/fx-venv/bin/python" -u tests/e2e/broker_profile_inventory_acceptance.py

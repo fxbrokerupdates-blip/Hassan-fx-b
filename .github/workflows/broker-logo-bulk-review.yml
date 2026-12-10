@@ -1,0 +1,38 @@
+name: Bulk broker logo evidence review
+on:
+  push:
+    branches: [phase-1-desktop-completion]
+    paths:
+      - '.github/workflows/broker-logo-bulk-review.yml'
+      - 'scripts/broker_logo_bulk_review.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate frozen queue
+        run: python3 scripts/broker_logo_bulk_review.py --validate-queue
+      - name: Install isolated browser
+        run: |
+          python3 -m venv /tmp/broker-logo-venv
+          /tmp/broker-logo-venv/bin/pip install playwright==1.51.0
+          /tmp/broker-logo-venv/bin/python -m playwright install chromium
+      - name: Collect unapproved official-header candidates
+        run: /tmp/broker-logo-venv/bin/python -u scripts/broker_logo_bulk_review.py --shard ${{ matrix.shard }} --shards 10 --output logo-review
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: logo-review-${{ matrix.shard }}
+          path: logo-review/
+          if-no-files-found: error
+          retention-days: 7

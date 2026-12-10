@@ -1,0 +1,25 @@
+name: Web Push dependency resolution
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths: ['.github/workflows/web-push-lock.yml']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Resolve pinned open-source push dependency (no credentials or provider calls)
+        run: |
+          cp package-lock.json /tmp/original-lock.json
+          npm install --package-lock-only --ignore-scripts --save-exact web-push@3.6.7
+          node -e 'const fs=require("fs"),a=require("/tmp/original-lock.json"),b=require("./package-lock.json");const changed=Object.fromEntries(Object.entries(b.packages).filter(([k,v])=>JSON.stringify(a.packages[k])!==JSON.stringify(v)));const removed=Object.keys(a.packages).filter(k=>!(k in b.packages));console.log("FX_LOCK_PATCH:"+JSON.stringify({changed,removed}));'
+          npm audit --omit=dev --audit-level=high

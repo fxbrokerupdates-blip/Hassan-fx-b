@@ -1,0 +1,268 @@
+{
+  "reviewedOn": "2026-12-10",
+  "run": 48311646981,
+  "artifactIds": [
+    16290850585,
+    16288711764,
+    16288806752,
+    16291620197,
+    16291600240,
+    16289186285,
+    16290450554,
+    16288906657,
+    16290995632,
+    16290305848
+  ],
+  "verification": {
+    "downloadedArchives": 10,
+    "uniqueBrokers": 92,
+    "brokerCandidates": 42,
+    "decodedPngs": 78,
+    "sha256Matches": 78,
+    "byteLengthMatches": 78,
+    "visualReview": "All 78 contact-sheet images inspected individually by filename",
+    "preferredCandidates": 22,
+    "heldBrokers": 20,
+    "noCandidates": 50,
+    "published": 0
+  },
+  "preferred": [
+    {
+      "slug": "amana",
+      "file": "amana-1.png",
+      "sha256": "047750e2974a838093f4fcd9f73e1efce94ab0b583b73a0f40d938d74481e3f6",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "colmex-pro",
+      "file": "colmex-pro-1.png",
+      "sha256": "590a85ac3b929d3b7695d3fae02467b4747270025d732011c28e7e08bfa17497",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "eightcap",
+      "file": "eightcap-1.png",
+      "sha256": "7d2a12247fb615a2a465f07508c048542f6a37079aeb59188625b54cd2855263",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "errante",
+      "file": "errante-1.png",
+      "sha256": "7570679f50fab7d689e277d66b937f6af6fae171f50042be71fa5d637e5ec62b",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "finansero",
+      "file": "finansero-1.png",
+      "sha256": "61906852cb36c0cde19ff7c0a33f27dbec203a2a6479a65b08e690563fe0c3a0",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "finpros",
+      "file": "finpros-1.png",
+      "sha256": "d8977e4242507419e04cc0afc9bf221db24547bf6b190c2530b5e1325f9ae085",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "fusion-markets",
+      "file": "fusion-markets-1.png",
+      "sha256": "26483f42c8d7692f294fa6a69bfc91b34171402db5252abc42a0142dfd63b252",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "fxtm",
+      "file": "fxtm-1.png",
+      "sha256": "8ea8e1e6ab669ab204ce56557bf3d97fc4fdd52789beace4031eb253f8c33e6c",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "global-prime",
+      "file": "global-prime-1.png",
+      "sha256": "8555b22d89c529757866dfa3c43b31820fe3aa1f1a4d5ef76eb4ab6910f7cb42",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "ingot-brokers",
+      "file": "ingot-brokers-2.png",
+      "sha256": "31bca4abc47de4171ae7cdca6b69c8e7c9a884c29d9e06fe9196bd59d638c60e",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "lirunex",
+      "file": "lirunex-1.png",
+      "sha256": "998fbc542f8391d86fb7002aad419367806b55f9e93df70459ab822ec24ac127",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "moneta-markets",
+      "file": "moneta-markets-2.png",
+      "sha256": "3ab66c40e9374dbbb0bed82b4da8026c25af2255e2c75cf46b9214f431a94d93",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "oanda",
+      "file": "oanda-1.png",
+      "sha256": "edf3305a0f48044c0b496826e54f4975767341ee7bc365af6b072bb217f1eabb",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "octa",
+      "file": "octa-1.png",
+      "sha256": "9e45210769f8508d043f78f170868755ae6e4e3ec370765c8156d378b6f4a9f1",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "oexn",
+      "file": "oexn-1.png",
+      "sha256": "35ec7d44e157b390fec60f1f1e2d70abfd059ab4fc81a8371f9c49b9937fc02e",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "purple-trading",
+      "file": "purple-trading-1.png",
+      "sha256": "63ff4b291fdc9981422653e667163d7b15beb4e413a7fd9ef5ee6574d7a850d9",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "roboforex",
+      "file": "roboforex-1.png",
+      "sha256": "5cbb58d6bcdf783277580f9387ea2b18699a1332a94a4fa7dfa6074b97e53f71",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "spreadex",
+      "file": "spreadex-1.png",
+      "sha256": "1e5426115336836395f9cd8e996b27cd827a42b43bc4733e1fbc92aef39bb8f5",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "tastyfx",
+      "file": "tastyfx-1.png",
+      "sha256": "3a6cab90b9e4d2ad337cef3efa963440f68f0f27d487776d9ff65d80ec6d5fc5",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "tickmill",
+      "file": "tickmill-1.png",
+      "sha256": "8520f87c6ed1601bb3d2956c3baa5e3ca50825b9ee4aa864baa05ecd4136e487",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "tmgm",
+      "file": "tmgm-1.png",
+      "sha256": "62e1ef51b170f1753e2e98b6b8fbd0de9b9f488218746566dcae36ecd8d2faf4",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    },
+    {
+      "slug": "trade-nation",
+      "file": "trade-nation-1.png",
+      "sha256": "25898da6e255736d34488b5a98221ddbe46306e600695961aa18442f16b3b667",
+      "decision": "visually_usable_pending_original_asset_and_usage_permission"
+    }
+  ],
+  "held": [
+    {
+      "slug": "anzo-capital",
+      "reason": "blank or sponsor-combined",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "atfx",
+      "reason": "sponsor crest combined",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "axi",
+      "reason": "blank",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "axiory",
+      "reason": "anniversary-stylized brand version requires source artwork review",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "blackbull",
+      "reason": "dim overlay",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "blueberry",
+      "reason": "dim overlay",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "capital-com",
+      "reason": "dim overlay",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "charles-schwab",
+      "reason": "broken image",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "cmc-markets",
+      "reason": "dim overlay and permission restriction",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "d-prime",
+      "reason": "anniversary combination and blank images",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "easymarkets",
+      "reason": "blank",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "exness",
+      "reason": "dim overlay; use supplied media artwork, not header captures",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "fxcc",
+      "reason": "dim overlay",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "gbe-brokers",
+      "reason": "football co-brand",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "go-markets",
+      "reason": "anniversary lockup or icons",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "ic-markets",
+      "reason": "abbreviated identity and blank variants; confirm approved brand version",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "instaforex",
+      "reason": "dim overlay and consent/sponsor overlap",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "liteforex",
+      "reason": "consent banner or blank",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "markets-com",
+      "reason": "dim overlay",
+      "decision": "do_not_publish_capture"
+    },
+    {
+      "slug": "vantage",
+      "reason": "dim overlay",
+      "decision": "do_not_publish_capture"
+    }
+  ],
+  "otherImages": "Not selected; includes duplicates, dim captures, payment brands Mastercard/Skrill/Neteller, regulator NFA, cookie overlays, unrelated Moneta Funded and MobileTrader variants and sponsor imagery. None approved for publication.",
+  "permissionNote": "No additional public logo approval. Preserve eight existing mappings. Original publisher asset and usage permission must be established before publication. Exness supplied artwork guidelines: https://www.exness.com/cdn/media/mediakit/exness-media-kit-ebrochure.pdf (indexed text only; screenshot not retrieved; no use permission asserted).",
+  "noThirdPartyImageBytesCommitted": true
+}

@@ -100,9 +100,11 @@ export function Heatmap({ cells }: { cells: { dow: number; hour: number; session
 }
 
 export function Funnel({ steps }: { steps: { step: string; count: number }[] }) {
-  const top = Math.max(1, steps[0]?.count ?? 1);
+  // Homepage sessions and registered member counts are different populations.
+  // Scale to the largest observed count; do not let later bars overflow.
+  const top = Math.max(1, ...steps.map((s) => s.count));
   return (
-    <ol className="space-y-2">
+    <ol className="fx-admin-funnel space-y-2">
       {steps.map((s, i) => {
         const prev = i > 0 ? steps[i - 1].count : null;
         const conv = prev ? (prev > 0 ? Math.round((s.count / prev) * 1000) / 10 : 0) : null;

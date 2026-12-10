@@ -1,0 +1,21 @@
+-- Full synthetic legacy identity and business-data fingerprint, excluding only new columns.
+select 'auth.users|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from auth.users t;
+select 'profiles|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.profiles t;
+select 'user_roles|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by user_id,role_key),'')) from public.user_roles t;
+select 'user_preferences|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by user_id),'')) from public.user_preferences t;
+select 'user_consents|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.user_consents t;
+select 'brokers|'||md5(coalesce(string_agg((to_jsonb(t)-'profile_facts')::text,E'\n' order by id),'')) from public.brokers t;
+select 'regulations|'||md5(coalesce(string_agg((to_jsonb(t)-ARRAY['legal_entity','observed_disposition','disposition_observed_on','disposition_effective_on','disposition_evidence_kind','disposition_source','disposition_summary'])::text,E'\n' order by id),'')) from public.broker_regulations t;
+select 'news|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.news_articles t;
+select 'saved|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.saved_content t;
+select 'watchlist|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by user_id,symbol),'')) from public.personal_watchlist t;
+select 'journal|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.personal_trade_journal t;
+select 'plan|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by user_id),'')) from public.personal_trading_plan t;
+select 'alerts|'||md5(coalesce(string_agg((to_jsonb(t)-'rule_revision')::text,E'\n' order by id),'')) from public.personal_alert_rules t;
+select 'ib_profiles|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by user_id),'')) from public.ib_directory_profiles t;
+select 'ib_programs|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.ib_programs t;
+select 'ib_requests|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.ib_partnership_requests t;
+select 'settings|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by key),'')) from public.website_settings t;
+select 'ai_usage_history|'||md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' order by id),'')) from public.ai_usage_logs t;
+select 'existing_news_sources|'||md5(coalesce(string_agg((to_jsonb(t)-'ai_derivatives_permitted')::text,E'\n' order by id),'')) from public.news_sources t where feed_url is distinct from 'https://www.fca.org.uk/news/warnings/rss.xml' and feed_url is distinct from 'https://data.sec.gov/submissions/CIK0001381197.json';
+select count(*) from public.brokers where slug='legacy-recovery-fixture' and is_sample;
