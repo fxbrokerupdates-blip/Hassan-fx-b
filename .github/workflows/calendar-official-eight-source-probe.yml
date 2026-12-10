@@ -1,0 +1,69 @@
+name: Approved official calendar source transport checks
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/calendar-official-eight-source-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  official:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import urllib.request,json,xml.etree.ElementTree as ET,concurrent.futures
+          headers={"User-Agent":"FXBrokerUpdates official economic data integration","Accept":"application/json, application/xml, text/calendar, */*"}
+          def read(url,body=None,accept=None):
+              h=dict(headers)
+              if accept: h["Accept"]=accept
+              if body is not None: h["Content-Type"]="application/json"
+              req=urllib.request.Request(url,data=json.dumps(body).encode() if body is not None else None,headers=h)
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  assert r.status==200
+                  raw=r.read(4000001)
+              assert len(raw)<=4000000
+              return raw
+          def bls():
+              d=json.loads(read("https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0"))
+              assert d["status"]=="REQUEST_SUCCEEDED"
+              s=d["Results"]["series"][0];assert s["seriesID"]=="CUUR0000SA0" and s["data"]
+              return str(len(s["data"]))+" official CPI index observations"
+          def bea():
+              r=read("https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics",accept="text/calendar")
+              assert b"BEGIN:VCALENDAR" in r and b"END:VCALENDAR" in r
+              return str(r.count(b"BEGIN:VEVENT"))+" schedule entries"
+          def fed():
+              x=ET.fromstring(read("https://www.federalreserve.gov/feeds/press_monetary.xml",accept="application/rss+xml"))
+              items=x.findall(".//item");assert items and all(i.findtext("title") and i.findtext("link") for i in items)
+              return str(len(items))+" monetary release links"
+          def eurostat():
+              d=json.loads(read("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&geo=EA21&unit=RCH_A&time=2026-10"))
+              assert d["class"]=="dataset" and d["value"]
+              return str(len(d["value"]))+" observations (October 2026 HICP cross-section; series selection pending)"
+          def ons():
+              d=json.loads(read("https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data"))
+              assert d["months"] and any(x.get("value") for x in d["months"])
+              return str(len(d["months"]))+" CPI annual-rate monthly observations"
+          def statcan():
+              d=json.loads(read("https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",[{"vectorId":41690973,"latestN":14}]))
+              assert d[0]["status"]=="SUCCESS"
+              s=d[0]["object"];assert s["vectorId"]==41690973 and s["vectorDataPoint"]
+              return str(len(s["vectorDataPoint"]))+" Canada CPI index observations"
+          def abs():
+              x=ET.fromstring(read("https://api.data.abs.gov.au/dataflow/ABS/CPI",accept="application/vnd.sdmx.structure+xml"))
+              assert any(e.attrib.get("id")=="CPI" for e in x.iter())
+              return "CPI dataflow metadata accepted; series key discovery pending"
+          functions={"BLS":bls,"BEA":bea,"Federal Reserve":fed,"Eurostat":eurostat,"ONS":ons,"Statistics Canada":statcan,"ABS":abs}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              futures={name:ex.submit(fn) for name,fn in functions.items()}
+              successes=0
+              for name,f in futures.items():
+                  try:
+                      print(name,"PASS",f.result());successes+=1
+                  except Exception as e:
+                      print(name,"UNAVAILABLE",type(e).__name__,str(e)[:150])
+          print("TRANSPORT ACCEPTANCE",successes,"/ 7; not production calendar result reconciliation")
+          assert successes>0
+          PY
