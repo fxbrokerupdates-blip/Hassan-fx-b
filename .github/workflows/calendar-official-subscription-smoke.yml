@@ -1,0 +1,46 @@
+name: Official calendar subscription candidate smoke
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/calendar-official-subscription-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          node --check backend/calendar-api/official-calendar.mjs
+          node --check backend/calendar-api/api/calendar/public.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {parseBlsCalendar,parseBeaCalendar} from './backend/calendar-api/official-calendar.mjs';
+          const wrap=lines=>['BEGIN:VCALENDAR','BEGIN:VEVENT','UID:fixture-only',...lines,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+          const a=parseBlsCalendar(wrap(['SUMMARY:Consumer Price Index November 2026','DTSTART;TZID=America/New_York:20261210T083000']));
+          assert.equal(a[0].utc,'2026-12-10T13:30:00.000Z');
+          const b=parseBeaCalendar(wrap(['SUMMARY:Personal Income and Outlays\\, November 2026','DTSTART:20261223T133000Z','STATUS:TENTATIVE']));
+          assert.equal(b[0].utc,null);
+          console.log('PASS exact UTC, tentative timing and source parsing fixtures');
+          JS
+      - run: |
+          python3 - <<'PY'
+          import json,urllib.request
+          url="https://fx-broker-calendar-kao9nv46q-hassanbinaforever-7811s-projects.vercel.app/api/calendar/public"
+          origin="https://www.forexbrokerupdates.com"
+          with urllib.request.urlopen(urllib.request.Request(url,headers={"Origin":origin}),timeout=60) as r:
+              assert r.status==200 and r.headers.get("Access-Control-Allow-Origin")==origin
+              data=json.load(r)
+          assert data["schema"]==1 and 0<len(data["events"])<=1000
+          for p,h in data["sourceHealth"].items():
+              print(p,h)
+          print("MODE",data["mode"],"EVENTS",len(data["events"]))
+          for p,h in data["sourceHealth"].items():
+              if h["status"]=="success": assert h["events"]>0 and h["lastSuccess"]
+          assert all("uid" not in e for e in data["events"])
+          assert data["mode"]=="official-schedule", "Neither upstream subscription succeeded; do not promote as live"
+          PY
