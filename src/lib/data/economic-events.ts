@@ -64,7 +64,7 @@ export function selectEconomicEvents(rows:EconomicEvent[],filters:{currency?:str
 export function upcomingEconomicReminders(rows:readonly EconomicEvent[],checked:string,now:Date){
  const verified=Date.parse(checked+"T00:00:00Z"),age=now.getTime()-verified;
  if(!Number.isFinite(age)||age<0||age>7*86400000)return [];
- return rows.filter(e=>{if(e.cancelled||e.impact!=="High"||!e.utc)return false;const remaining=Date.parse(e.utc)-now.getTime();return remaining>0&&remaining<=30*60000;}).map(e=>({
+ return rows.filter(e=>{if(e.cancelled||e.secondary||e.scheduleUnconfirmed||e.impact!=="High"||!e.utc)return false;const remaining=Date.parse(e.utc)-now.getTime();return remaining>0&&remaining<=30*60000;}).map(e=>({
   dedupe_key:"economic-reminder:"+e.provider+":"+e.currency+":"+e.name+":"+e.utc,
   title:(e.currency+" scheduled: "+e.name).slice(0,160),
   body:"High-impact schedule reminder: "+e.utc+" (UTC). Official source: "+e.provider+". Snapshot checked "+checked+". Release times may change; no actual result or price signal is implied.",
@@ -77,7 +77,7 @@ export function economicEventKey(e:EconomicEvent){return "economic-reminder:"+e.
 export function personalEconomicCandidates(rows:readonly EconomicEvent[],checked:string,now:Date){
  const day=now.toISOString().slice(0,10),age=Date.parse(day)-Date.parse(checked);
  if(!Number.isFinite(age)||age<0||age>6*86400000)return [];
- return rows.filter(e=>!e.cancelled&&e.utc&&Date.parse(e.utc)>now.getTime()&&Date.parse(e.utc)<=now.getTime()+60*60000);
+ return rows.filter(e=>!e.cancelled&&!e.secondary&&!e.scheduleUnconfirmed&&e.impact!=="Low"&&e.utc&&Date.parse(e.utc)>now.getTime()&&Date.parse(e.utc)<=now.getTime()+60*60000);
 }
 
 export type CalendarWindow="all"|"yesterday"|"today"|"tomorrow"|"last_week"|"week"|"next_week"|"month"|"next_month"|"custom";
