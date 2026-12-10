@@ -754,8 +754,8 @@
     },
     {
       "slug": "eightcap",
-      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
-      "editorialScope": "Australian retail Standard and Raw accounts, current regulator status pending",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Eightcap Pty Ltd Australian retail Standard and Raw forex account terms; official ASIC December 10 register snapshot",
       "productionRelease": "held",
       "country": {
         "PK": {
@@ -778,13 +778,13 @@
         "authorization": "not_established",
         "ctaAllowed": false
       },
-      "presentationStatus": "prepared_with_disclosures",
+      "presentationStatus": "existing_scoped_approval",
       "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "go-markets",
-      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
-      "editorialScope": "Australian retail Standard and GO Plus+ accounts, current regulator status pending",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "GO Markets Pty Ltd Australian retail Standard and GO Plus+ forex account terms; official ASIC December 10 register snapshot",
       "productionRelease": "held",
       "country": {
         "PK": {
@@ -807,7 +807,7 @@
         "authorization": "not_established",
         "ctaAllowed": false
       },
-      "presentationStatus": "prepared_with_disclosures",
+      "presentationStatus": "existing_scoped_approval",
       "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
