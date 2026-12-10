@@ -66,7 +66,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "xtb",
@@ -93,7 +95,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "saxo",
@@ -120,7 +124,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "exness",
@@ -150,7 +156,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "xm",
@@ -180,7 +188,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "oanda",
@@ -207,7 +217,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "fxtm",
@@ -237,7 +249,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "blackbull",
@@ -264,7 +278,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "cmc-markets",
@@ -291,7 +307,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "admirals",
@@ -318,7 +336,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "ic-markets",
@@ -345,7 +365,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "plus500",
@@ -372,7 +394,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "forex-com",
@@ -399,7 +423,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "tickmill",
@@ -426,7 +452,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "etoro",
@@ -453,7 +481,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "ig",
@@ -480,7 +510,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "avatrade",
@@ -510,7 +542,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "interactive-brokers",
@@ -540,7 +574,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "swissquote",
@@ -567,7 +603,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "axi",
@@ -594,7 +632,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "fp-markets",
@@ -621,7 +661,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "fusion-markets",
@@ -648,7 +690,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "vantage",
@@ -675,7 +719,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "fxcm",
@@ -702,7 +748,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "eightcap",
@@ -729,7 +777,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "go-markets",
@@ -756,7 +806,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "fbs",
@@ -783,7 +835,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "fxpro",
@@ -810,7 +864,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "hfm",
@@ -837,7 +893,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "pepperstone",
@@ -864,7 +922,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "d-prime",
@@ -892,7 +952,9 @@
         "authorization": "not_established",
         "ctaAllowed": false
       },
-      "marketingEvidence": "dprime"
+      "marketingEvidence": "dprime",
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "octa",
@@ -926,7 +988,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "roboforex",
@@ -953,7 +1017,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "instaforex",
@@ -980,7 +1046,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "liteforex",
@@ -1007,7 +1075,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "vt-markets",
@@ -1034,7 +1104,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "tmgm",
@@ -1061,7 +1133,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "pu-prime",
@@ -1091,7 +1165,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "atfx",
@@ -1118,7 +1194,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "multibank-group",
@@ -1145,7 +1223,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "thinkmarkets",
@@ -1172,7 +1252,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "fxopen",
@@ -1199,7 +1281,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "easymarkets",
@@ -1227,7 +1311,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "windsor-brokers",
@@ -1254,7 +1340,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "lirunex",
@@ -1284,7 +1372,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "mitrade",
@@ -1311,7 +1401,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "phillip-nova",
@@ -1338,7 +1430,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "capital-com",
@@ -1365,7 +1459,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "dukascopy",
@@ -1392,7 +1488,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "existing_scoped_approval",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     },
     {
       "slug": "moneta-markets",
@@ -1419,7 +1517,9 @@
       "otherCountryDefault": {
         "authorization": "not_established",
         "ctaAllowed": false
-      }
+      },
+      "presentationStatus": "prepared_with_disclosures",
+      "presentationDataSource": "research/launch50-presentation-data-2026-12-10.json"
     }
   ]
 }
