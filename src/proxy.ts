@@ -36,7 +36,7 @@ export async function proxy(request: NextRequest) {
   // Preserve the original no-session-refresh behavior for machine endpoints,
   // but never exempt them from the environment boundary above.
   const machinePath = request.nextUrl.pathname;
-  if (["/api/track", "/api/heartbeat", "/api/cron"].some(p => machinePath === p || machinePath.startsWith(p + "/"))) return NextResponse.next();
+  if (machinePath === "/api/calendar/public" || ["/api/track", "/api/heartbeat", "/api/cron"].some(p => machinePath === p || machinePath.startsWith(p + "/"))) return NextResponse.next();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const path = request.nextUrl.pathname;
