@@ -957,8 +957,8 @@
     },
     {
       "slug": "instaforex",
-      "editorialDecision": "editorial_reviewed_scope_pending_final_approval",
-      "editorialScope": "EU retail ECN accounts, current commercial schedule unresolved",
+      "editorialDecision": "editorial_approved",
+      "editorialScope": "Instant Trading EU Ltd, Cyprus retail MT4 floating-spread ECN, ECN PRO and ECN VIP accounts only; MT5 excluded",
       "productionRelease": "held",
       "country": {
         "PK": {
