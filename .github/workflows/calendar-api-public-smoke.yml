@@ -1,0 +1,42 @@
+name: Public calendar API smoke
+on:
+  push:
+    branches: [github-pages-calendar-api-integration]
+    paths: ['backend/calendar-api/**','.github/workflows/calendar-api-public-smoke.yml','pages/calendar-api.js']
+permissions:
+  contents: read
+jobs:
+  api-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify public API transport, provenance and CORS
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error, datetime
+          url="https://fx-broker-calendar-api.vercel.app/api/calendar/public"
+          origin="https://www.forexbrokerupdates.com"
+          with urllib.request.urlopen(urllib.request.Request(url,headers={"Origin":origin}),timeout=30) as res:
+              assert res.status==200
+              assert res.headers.get("Access-Control-Allow-Origin")==origin
+              assert res.headers.get("Vary") and "Origin" in res.headers.get("Vary")
+              obj=json.load(res)
+          assert obj["schema"]==1 and obj["mode"]=="curated-only"
+          assert obj["scheduleChecked"]=="2026-12-02"
+          rows=obj["events"]
+          assert 0<len(rows)<=33
+          assert all(x["url"].startswith("https://") for x in rows)
+          now=datetime.datetime.now(datetime.timezone.utc)
+          for x in rows:
+              if x["utc"] and datetime.datetime.fromisoformat(x["utc"].replace("Z","+00:00"))>now:
+                  assert not x.get("actual")
+                  assert x["scheduleUnconfirmed"]
+          with urllib.request.urlopen(urllib.request.Request(url,method="OPTIONS",headers={"Origin":origin,"Access-Control-Request-Method":"GET"}),timeout=30) as res:
+              assert res.status==204 and res.headers.get("Access-Control-Allow-Origin")==origin
+          try:
+              urllib.request.urlopen(urllib.request.Request(url,headers={"Origin":"https://example.invalid"}),timeout=30)
+              raise AssertionError("Disallowed origin accepted")
+          except urllib.error.HTTPError as e:
+              assert e.code==403
+          print("PASS public API response, origin allowlist, preflight, stale countdown suppression, source attribution; rows:",len(rows))
+          PY

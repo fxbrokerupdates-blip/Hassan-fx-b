@@ -1,0 +1,30 @@
+name: GitHub Pages calendar bridge check
+on:
+  push:
+    branches: [github-pages-calendar-api-integration]
+    paths: ['pages/calendar-api.js','pages/markets.js','pages/index.html','.github/workflows/github-pages-calendar-bridge-check.yml']
+permissions:
+  contents: read
+jobs:
+  static-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check pages/calendar-api.js && node --check pages/markets.js
+      - run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const code=fs.readFileSync('pages/markets.js','utf8');
+          const section=code.slice(code.indexOf('function calendar(){'),code.indexOf('function heatmap(){'));
+          assert(section.includes('FXCalendar.mount'));
+          assert(!section.includes("embed('fx-calendar'"));
+          const client=fs.readFileSync('pages/calendar-api.js','utf8');
+          assert(client.includes("credentials:'omit'"));
+          assert(client.includes('https://fx-broker-calendar-api.vercel.app/api/calendar/public'));
+          assert(client.includes('Date.now()-s.lastAttempt>=60000'));
+          const html=fs.readFileSync('pages/index.html','utf8');
+          assert(html.indexOf('calendar-api.js?')<html.indexOf('markets.js?'));
+          JS
