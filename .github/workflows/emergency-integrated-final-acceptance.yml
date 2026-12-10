@@ -1,7 +1,7 @@
 name: Emergency integrated candidate final acceptance
 on:
   push:
-    branches: [emergency-pr5-merged-candidate-20261210]
+    branches: [emergency-pr5-merged-candidate-20261210, release-reconciliation-20261210]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/check-static.mjs
-      - run: node --test backend/calendar-api/history/collection.test.mjs backend/calendar-api/macro-actuals.test.mjs
+      - run: node --test backend/calendar-api/*.test.mjs backend/calendar-api/history/*.test.mjs
       - run: node --test scripts/check-release-isolation.test.mjs scripts/check-release-readiness.test.mjs
   unit-typecheck:
     runs-on: ubuntu-24.04
