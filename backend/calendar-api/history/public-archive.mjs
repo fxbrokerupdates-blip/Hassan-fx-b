@@ -33,6 +33,7 @@ function identity(e,key,metric){
  const month=months.indexOf(m[1])+1,y=month>releaseMonth?year-1:year,lag=(year-y)*12+releaseMonth-month;
  if(lag<0||lag>3)return null;
  if(e.provider==='BEA'&&!e.actual.source.includes('-'+m[1]+'-'+y))return null;
+ if(e.provider==='Australian Bureau of Statistics'&&!e.actual.source.replace(/\/$/,'').endsWith('/'+m[1].slice(0,3)+'-'+y))return null;
  if(e.provider==='ONS'&&!e.actual.source.endsWith('/'+m[1]+y)&&!e.actual.source.endsWith('/'+m[1]+y+'/'))return null;
  return {reference_period:y+'-'+String(month).padStart(2,'0'),release_stage:m[2]==='flash'?'advance':m[2]==='final'?'final':'initial'};
 }
@@ -81,10 +82,28 @@ async function fetchOfficial(){
  const r=await fetch(API,{redirect:'error',signal:AbortSignal.timeout(25000),headers:{Accept:'application/json'}});
  if(!r.ok)throw Error('Calendar HTTP '+r.status);const raw=await r.text();if(raw.length>2000000)throw Error('Response exceeds bound');return JSON.parse(raw);
 }
+// Validate the retained archive before allowing any independent source to append.
+export async function collectArchive(seed,{official=fetchOfficial,bls=fetchBlsMirrorRows,boc=fetchBocMirrorRows,now=()=>new Date()}={}){
+ const results=await Promise.allSettled([Promise.resolve().then(()=>official()),Promise.resolve().then(()=>bls()),Promise.resolve().then(()=>boc())]);
+ const stamp=now();
+ let archive=appendArchive(seed,{schema:1,generatedAt:stamp.toISOString(),events:[]},stamp).archive,added=0;
+ const health={},names=['official','BLS','BOC'];let sourceHealth={};
+ for(const [i,result] of results.entries()){
+  const source=names[i];
+  if(result.status!=='fulfilled'||(i>0&&(!Array.isArray(result.value)||!result.value.length))){health[source]='unavailable';continue;}
+  try{
+   const next=i===0?appendArchive(archive,result.value,stamp):appendBlsArchive(archive,result.value,stamp);
+   archive=next.archive;added+=next.added;health[source]='success';
+   if(i===0)sourceHealth=Object.fromEntries(Object.entries(result.value.sourceHealth||{}).map(([k,v])=>[k,v.status]));
+  }catch(error){if(error.message==='Archive capacity gate reached')throw error;health[source]='rejected';}
+ }
+ if(!Object.values(health).includes('success'))throw Error('All official archive sources unavailable or rejected; retained data unchanged');
+ return {archive,added,health,sourceHealth};
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const path=process.argv[2];if(!path)throw Error('Archive path required');
- const seed=JSON.parse(await readFile(path,'utf8')),feed=await fetchOfficial(),official=appendArchive(seed,feed);
- const mirrors=await Promise.allSettled([fetchBlsMirrorRows(),fetchBocMirrorRows()]);let archive=official.archive,added=official.added;for(const [i,result] of mirrors.entries()){if(result.status!=='fulfilled'||!result.value.length){console.warn('Official mirror unavailable: '+['BLS','BOC'][i]);continue;}const next=appendBlsArchive(archive,result.value);archive=next.archive;added+=next.added;}
+ const seed=JSON.parse(await readFile(path,'utf8'));
+ const {archive,added,health,sourceHealth}=await collectArchive(seed);
  if(added)await writeFile(path,JSON.stringify(archive)+'\n');
- console.log(JSON.stringify({officialRows:archive.rows.length,added,series:new Set(archive.rows.map(r=>r.provider+'|'+r.series_key)).size,sourceHealth:Object.fromEntries(Object.entries(feed.sourceHealth||{}).map(([k,v])=>[k,v.status]))}));
+ console.log(JSON.stringify({officialRows:archive.rows.length,added,series:new Set(archive.rows.map(r=>r.provider+'|'+r.series_key)).size,health,sourceHealth}));
 }

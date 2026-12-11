@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
       - run: node --test backend/calendar-api/history/public-archive.test.mjs
       - name: Live read-only official archive probe
+        if: github.event_name == 'pull_request'
         run: |
           cp pages/calendar-history.json "$RUNNER_TEMP/archive-test.json"
           node backend/calendar-api/history/public-archive.mjs "$RUNNER_TEMP/archive-test.json"
