@@ -42,8 +42,8 @@ with sync_playwright() as p:
     root=Path(__file__).resolve().parents[1]
     for width in [1440,390]:
         detail=browser.new_page(viewport={'width':width,'height':900},timezone_id='UTC')
-        detail.route('https://calendar-test.example/',lambda r:r.fulfill(content_type='text/html',body='<div id="calendar"></div><script src="calendar-api.js"></script>'))
-        detail.route('https://calendar-test.example/calendar-api.js',lambda r:r.fulfill(content_type='application/javascript',body=(root/'pages/calendar-api.js').read_text()))
+        detail.route('https://calendar-test.example/',lambda r:r.fulfill(content_type='text/html; charset=utf-8',body='<meta charset="utf-8"><div id="calendar"></div><script src="calendar-api.js"></script>'))
+        detail.route('https://calendar-test.example/calendar-api.js',lambda r:r.fulfill(content_type='application/javascript; charset=utf-8',body=(root/'pages/calendar-api.js').read_text(encoding='utf-8')))
         detail.route('https://calendar-test.example/calendar-history.json',lambda r:r.fulfill(content_type='application/json',body=(root/'pages/calendar-history.json').read_text()))
         # The UI test event is synthetic; the chart rows are the source-linked official snapshot.
         fixture_time=now.replace(hour=0,minute=0,second=0)
