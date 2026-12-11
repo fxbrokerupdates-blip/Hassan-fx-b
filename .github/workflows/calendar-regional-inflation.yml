@@ -1,0 +1,31 @@
+name: Official regional inflation acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/asia-cpi*','backend/calendar-api/api/calendar/public.mjs','.github/workflows/calendar-regional-inflation.yml']
+  push:
+    branches: [main]
+    paths: ['backend/calendar-api/asia-cpi*','.github/workflows/calendar-regional-inflation.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test backend/calendar-api/asia-cpi.test.mjs
+      - name: Verify actual official ABS original release
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {ABS_CPI,parseAbsCpi} from './backend/calendar-api/asia-cpi.mjs';
+          const r=await fetch(ABS_CPI+'oct-2026',{redirect:'error',signal:AbortSignal.timeout(20000),headers:{Accept:'text/html','User-Agent':'FXBrokerUpdates official data acceptance'}});
+          assert.ok(r.ok,'ABS HTTP '+r.status);
+          const rows=parseAbsCpi(await r.text());
+          assert.equal(rows.length,4);
+          assert.deepEqual(rows.map(x=>x.actual.value),['4.9%','3.8%','0.5%','0.7%']);
+          console.log('ABS_LIVE '+JSON.stringify(rows.map(x=>({name:x.name,actual:x.actual.value,previous:x.previous?.value,utc:x.utc}))));
+          JS
