@@ -47,20 +47,19 @@ export default async function handler(req,res){
   }
   return [...rows.values()];
  }),collect('BEA-GDP',null,x=>x,now,async()=>{const url=findGdpRelease(await download(BEA_CURRENT,'text/html'));return [parseGdpRelease(await download(url,'text/html'),url)];}),collect('BOC-Policy',BOC_POLICY,parseBocPolicy,now,u=>download(u,'text/html')),collect('ECB',ECB_CALENDAR,parseEcbSchedule,now,u=>download(u,'text/html')),collect('RBA',RBA_SCHEDULE,parseRbaSchedule,now,u=>download(u,'text/html')),collect('Japan-Labour',JP_LABOUR,parseJapanLabour,now,u=>download(u,'text/html')),collect('BEA-PCE',null,x=>x,now,async()=>{const links=findPceLinks(await download(PCE_INDEX,'text/html'));if(links.length!==1)throw Error('Ambiguous current PCE release');const latest=parsePce(await download(links[0],'text/html'),links[0],now);try{const prior=priorPceLink(latest,findPceLinks(await download('https://www.bea.gov/news/schedule/full','text/html')));if(prior)return comparePceVintages(latest,parsePce(await download(prior,'text/html'),prior,now));}catch{}return latest;})]);
- const cpi=await collect('ONS-CPI',null,x=>x,now,async()=>{
-  if(ons.status!=='success')throw Error('ONS schedule unavailable');
-  const candidates=ons.rows.filter(e=>cpiReference(e.name)&&!e.cancelled&&e.utc&&Date.parse(e.utc)<=now.getTime()).sort((a,b)=>Date.parse(b.utc)-Date.parse(a.utc));
-  if(!candidates.length)throw Error('No released CPI bulletin');
-  const release=candidates[0],url=bulletinLink(await download(release.url,'text/html'),release);
-  return parseCpiBulletin(await download(url,'text/html'),url,release,now);
- });
- const macro=await Promise.all(['monthly','retail','quarterly'].map(kind=>collect('ONS-'+kind,null,x=>x,now,async()=>{
-  if(ons.status!=='success')throw Error('ONS schedule unavailable');
-  const candidates=ons.rows.filter(e=>onsMacroIdentity(e)?.kind===kind&&!e.cancelled&&e.utc&&Date.parse(e.utc)<=now.getTime()).sort((a,b)=>Date.parse(b.utc)-Date.parse(a.utc));
-  if(!candidates.length)throw Error('No released bulletin');
-  const release=candidates[0],url=macroBulletinLink(await download(release.url,'text/html'),release);
-  return parseOnsMacro(await download(url,'text/html'),url,release,now);
- })));
+ // Recover all supported releases in the public 31-day window, not only the latest.
+ // Bound the load to two publications per series, using independent failure handling.
+ const recoverOns=async(candidates,loader)=>{
+  const rows=[],errors=[];
+  for(const release of candidates.slice(0,2)){try{rows.push(...await loader(release))}catch(error){errors.push(String(error.message||error));}}
+  if(!rows.length||errors.length===Math.min(candidates.length,2))throw Error('No verified ONS results');
+  return rows;
+ };
+ const published=ons.rows.filter(e=>!e.cancelled&&e.utc&&Date.parse(e.utc)<=now.getTime()&&Date.parse(e.date)>=now.getTime()-31*86400000).sort((a,b)=>Date.parse(b.utc)-Date.parse(a.utc));
+ const [cpi,...macro]=await Promise.all([
+  collect('ONS-CPI',null,x=>x,now,async()=>{if(ons.status!=='success')throw Error('ONS schedule unavailable');return recoverOns(published.filter(e=>cpiReference(e.name)),async release=>{const url=bulletinLink(await download(release.url,'text/html'),release);return parseCpiBulletin(await download(url,'text/html'),url,release,now);});}),
+  ...['monthly','retail','quarterly'].map(kind=>collect('ONS-'+kind,null,x=>x,now,async()=>{if(ons.status!=='success')throw Error('ONS schedule unavailable');return recoverOns(published.filter(e=>onsMacroIdentity(e)?.kind===kind),async release=>{const url=macroBulletinLink(await download(release.url,'text/html'),release);return parseOnsMacro(await download(url,'text/html'),url,release,now);});}))
+ ]);
  const rbaActual=await collect('RBA-Actual',null,x=>x,now,async()=>{
   const year=Number(new Intl.DateTimeFormat('en',{timeZone:'Australia/Sydney',year:'numeric'}).format(now));
   const [rates,current]=await Promise.all([download(RBA_RATES,'text/html'),download(RBA_DECISIONS,'text/html')]);

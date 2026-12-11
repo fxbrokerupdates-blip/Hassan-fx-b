@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/calendar-production-browser-data.yml']
   push:
     branches: [main]
-    paths: ['pages/calendar-api.js','backend/calendar-api/narwhal-display.mjs','backend/calendar-api/api/calendar/forecasts.mjs']
+    paths: ['pages/calendar-api.js','backend/calendar-api/narwhal-display.mjs','backend/calendar-api/api/calendar/forecasts.mjs','.github/workflows/calendar-production-browser-data.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           API='https://fx-broker-calendar-api.vercel.app/api/calendar/public'
           FEED='https://showmytrades.com/api/public/calendar/v1'
           NARWHAL='https://fx-broker-calendar-api.vercel.app/api/calendar/forecasts'
-          EXPECT_NARWHAL='${{ github.event_name }}'=='push'
+          EXPECT_NARWHAL=True
           results=[]
           with sync_playwright() as p:
               browser=p.chromium.launch()
@@ -82,6 +82,23 @@ jobs:
                     const wrap=document.querySelector('#fx-calendar .fx-native-calendar-scroll');
                     return {rendered:rows.length,uniqueDisplayKeys:new Set(rows.map(r=>r.key)).size,withForecast:rows.filter(r=>r.forecast).length,narwhalForecasts:rows.filter(r=>r.narwhal).length,byCurrency:Object.fromEntries(['USD','EUR','GBP','JPY','CAD','AUD','NZD','CHF','CNY'].map(c=>[c,rows.filter(r=>r.currency===c&&r.forecast).length])),withActual:rows.filter(r=>r.actual).length,withPrevious:rows.filter(r=>r.previous).length,calendarEmbeds:document.querySelectorAll('#fx-calendar iframe').length,tableWidth:wrap?.scrollWidth,tableViewport:wrap?.clientWidth,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};
                   }""")
+                  historical=page.evaluate("""() => {
+                    const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+                    const dates={};
+                    let day='';
+                    for(const tr of document.querySelectorAll('#fx-calendar tbody tr')){
+                      if(tr.classList.contains('fx-ec-day')){day=tr.textContent.trim();continue}
+                      if(!tr.classList.contains('fx-ec-release'))continue;
+                      const c=[...tr.cells],d=new Date(day.split(' · ')[0].replace(',','')+' UTC');
+                      if(!Number.isFinite(d.getTime()))continue;
+                      const key=d.toISOString().slice(0,10);
+                      const s=dates[key]??={total:0,actual:0,forecast:0,previous:0,allThree:0,awaiting:0};
+                      s.total++;const a=!!c[4].querySelector('a'),f=!!c[5].querySelector('a'),p=!!c[6].querySelector('a');
+                      s.actual+=+a;s.forecast+=+f;s.previous+=+p;s.allThree+=+(a&&f&&p);s.awaiting+=+(c[0].textContent.includes('Awaiting result'));
+                    }
+                    return {today,dates};
+                  }""")
+                  print('DATE_COVERAGE '+json.dumps(historical),flush=True)
                   result.update({'viewport':name,'network':network})
                   print('LIVE_BROWSER '+json.dumps(result),flush=True)
                   assert network.get('official')==200 and network.get('consensus')==200,network
