@@ -1,0 +1,19 @@
+{
+  "slug": "xtb",
+  "publisherMediaPage": "https://www.xtb.com/en/lp/press-office-images",
+  "source": "https://logos.xtb.com/press/Logo_Color.zip",
+  "member": "Logo_Color/XTB logo color_RGB.png",
+  "sourceSha256": "dfc21913af5d60daabd5546e07d44d81843976bbc7e32e9ba24c83982e74a0a7",
+  "sha256": "74f17e6efcab2b09216277edf0b1633d1bd8bf537a5be1590f89c3276770b005",
+  "width": 400,
+  "height": 160,
+  "format": "PNG",
+  "path": "/images/brokers/xtb.png",
+  "reviewedOn": "2026-12-07",
+  "sourceRun": 47773852777,
+  "sourceJob": 146476326561,
+  "permissionScope": "Press office explicitly offers downloadable logos under media resources. Editorial identification only, no affiliation or endorsement.",
+  "conversion": "Original publisher PNG decoded, preserved transparent background and aspect ratio, bounded raster resize to 400 pixels.",
+  "visualReview": "Red square and white symbol with black xtb wordmark; correct non-inverted color variant.",
+  "fullProfileApproval": false
+}

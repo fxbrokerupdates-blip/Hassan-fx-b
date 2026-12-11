@@ -1,0 +1,30 @@
+name: Release migration reconciliation rehearsal
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate, economic-calendar-free-engine-batch01]
+    paths: ['tests/e2e/local-stack/start.sh','tests/db/legacy-release-*.sql','tests/e2e/local-stack/apply-release-candidate.sh','tests/e2e/local-stack/rehearse-legacy-upgrade.sh','supabase/migrations/**','supabase/*candidate.sql','supabase/isolated-*-reconciliation.sql','.github/workflows/release-migration-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      FX_ISOLATED_STACK: '1'
+      FX_REHEARSE_LEGACY: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Actual representative legacy snapshot and candidate stack
+        run: |
+          for script in start.sh apply-release-candidate.sh rehearse-legacy-upgrade.sh; do bash -n "tests/e2e/local-stack/$script"; done
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql postgresql-client
+          bash tests/e2e/local-stack/start.sh
+          source .stack/app.env
+          bash tests/e2e/local-stack/rehearse-legacy-upgrade.sh

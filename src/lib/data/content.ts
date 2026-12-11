@@ -21,12 +21,13 @@ export async function listPrompts(q: LibraryQuery, db?: SupabaseClient | null): 
   if (!client) {
     let items = isDevelopmentMode ? SAMPLE_PROMPTS : [];
     if (q.category) items = items.filter((p) => p.category === q.category);
-    return { items, total: items.length, page, pageSize, full: false, isSample: true };
+    return { items, total: items.length, page, pageSize, full: false, isSample: isDevelopmentMode };
   }
   const full = Boolean(db);
   let query = full
     ? client.from("banner_prompts").select("*", { count: "exact" }).eq("status", "published")
     : client.from("banner_prompts_preview").select("*", { count: "exact" });
+  if (!isDevelopmentMode) query=query.eq("is_sample",false);
   if (q.q) query = query.ilike("title", `%${q.q.replace(/[%_]/g, "")}%`);
   if (q.category) query = query.eq("category", q.category);
   if (q.language) query = query.eq("language", q.language);
@@ -44,12 +45,13 @@ export async function listScripts(q: LibraryQuery, db?: SupabaseClient | null): 
   if (!client) {
     let items = isDevelopmentMode ? SAMPLE_SCRIPTS : [];
     if (q.duration) items = items.filter((p) => p.duration_seconds === q.duration);
-    return { items, total: items.length, page, pageSize, full: false, isSample: true };
+    return { items, total: items.length, page, pageSize, full: false, isSample: isDevelopmentMode };
   }
   const full = Boolean(db);
   let query = full
     ? client.from("video_scripts").select("*", { count: "exact" }).eq("status", "published")
     : client.from("video_scripts_preview").select("*", { count: "exact" });
+  if (!isDevelopmentMode) query=query.eq("is_sample",false);
   if (q.q) query = query.ilike("title", `%${q.q.replace(/[%_]/g, "")}%`);
   if (q.language) query = query.eq("language", q.language);
   if (q.duration) query = query.eq("duration_seconds", q.duration);

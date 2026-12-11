@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "fxglobe",
+    "page": "https://www.fxglobe.eu/",
+    "element": {
+      "tag": "IMG",
+      "src": "https://www.fxglobe.eu/wp-content/uploads/2022/09/FX-globe-eu-logo.svg",
+      "alt": "",
+      "cls": "attachment-full size-full wp-image-4304",
+      "label": null,
+      "outer": "<img fetchpriority=\"high\" width=\"594\" height=\"97\" src=\"https://www.fxglobe.eu/wp-content/uploads/2022/09/FX-globe-eu-logo.svg\" class=\"attachment-full size-full wp-image-4304\" alt=\"\">",
+      "parent": "<a href=\"https://www.fxglobe.eu\">\n\t\t\t<img fetchpriority=\"high\" width=\"594\" height=\"97\" src=\"https://www.fxglobe.eu/wp-content/uploads/2022/09/FX-globe-eu-logo.svg\" class=\"attachment-full size-full wp-image-4304\" alt=\"\">\t\t\t\t</a>",
+      "rect": {
+        "w": 146.59375,
+        "h": 23.9375
+      }
+    },
+    "bytes": 3297,
+    "sha256": "fd49ae80b1e3cccadf639edc5e994d588d03130215674cdd9010445827911682",
+    "jobId": 145664908061,
+    "review": "Exact official header asset rendered in Chromium; full profile remains incomplete."
+  },
+  {
+    "slug": "mitrade",
+    "page": "https://www.mitrade.eu/en",
+    "element": {
+      "tag": "IMG",
+      "src": "https://www.mitrade.eu/_next/static/media/logo_desktop_white.8a223921.svg",
+      "alt": "Mitrade",
+      "cls": "Logo_logo-box-img__L__s4",
+      "label": null,
+      "outer": "<img alt=\"Mitrade\" fetchpriority=\"high\" width=\"139\" height=\"28\" decoding=\"async\" data-nimg=\"1\" class=\"Logo_logo-box-img__L__s4\" style=\"color:transparent\" src=\"/_next/static/media/logo_desktop_white.8a223921.svg\">",
+      "parent": "<a class=\"Logo_logo-box-link__XLPpu\" href=\"/en\"><img alt=\"Mitrade\" fetchpriority=\"high\" width=\"139\" height=\"28\" decoding=\"async\" data-nimg=\"1\" class=\"Logo_logo-box-img__L__s4\" style=\"color:transparent\" src=\"/_next/static/media/logo_desktop_white.8a223921.svg\"></a>",
+      "rect": {
+        "w": 139,
+        "h": 28
+      }
+    },
+    "bytes": 3577,
+    "sha256": "b52bd832a610f2617b5397bc9f950c62929b12df8312a32fb98914c483d03bc0",
+    "jobId": 145653424788,
+    "review": "Exact official header asset rendered in Chromium; full profile remains incomplete."
+  },
+  {
+    "slug": "iforex",
+    "page": "https://www.iforex.eu/",
+    "element": {
+      "tag": "IMG",
+      "src": "https://www.iforex.eu/wp-content/uploads/2026/07/logoEU-ipo3.svg",
+      "alt": "",
+      "cls": "logo-image",
+      "label": null,
+      "outer": "<img src=\"https://www.iforex.eu/wp-content/uploads/2026/07/logoEU-ipo3.svg\" width=\"269\" height=\"39\" alt=\"\" class=\"logo-image\" loading=\"lazy\">",
+      "parent": "<a href=\"https://www.iforex.eu/\" class=\"logo-link\" aria-label=\"iforex.eu\">\n                            <img src=\"https://www.iforex.eu/wp-content/uploads/2026/07/logoEU-ipo3.svg\" width=\"269\" height=\"39\" alt=\"\" class=\"logo-image\" loading=\"lazy\">\n                        </a>",
+      "rect": {
+        "w": 260,
+        "h": 37.6875
+      }
+    },
+    "bytes": 12057,
+    "sha256": "364adc87424ec1e2f9dd3ddc234e3798747a19b17ee46eec0ea152ee86d301b1",
+    "jobId": 145664908061,
+    "review": "Exact official header asset rendered in Chromium; full profile remains incomplete."
+  }
+]

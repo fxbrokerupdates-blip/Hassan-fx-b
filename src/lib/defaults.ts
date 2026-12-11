@@ -59,6 +59,9 @@ export const DEFAULT_SETTINGS = {
 
 export type SettingsMap = typeof DEFAULT_SETTINGS;
 
+export type PartnerCard = {key:string; title:string; description:string; href:string; visible?:boolean; external?:boolean; image_url?:string; cta_label?:string};
+export type CreatorCard = {key:string; title_line1:string; title_line2:string; description:string; href:string; image_url:string; visible?:boolean; cta_label?:string};
+
 export const DEFAULT_HOMEPAGE = {
   hero: {
     badge: "Global Broker News & Market Updates",
@@ -82,13 +85,13 @@ export const DEFAULT_HOMEPAGE = {
       { key: "facebook", title: "Facebook", description: "Join our Facebook Community for latest updates.", href: "https://www.facebook.com/", visible: true, external: true },
       { key: "dott_plus", title: "Download Dott Plus", description: "Get Free Courses & Signals for Smarter Trading.", href: "https://example.com/dott-plus", visible: true, external: true, image_url: "/images/dott-plus.png" },
       { key: "linkedin", title: "LinkedIn", description: "Follow us on LinkedIn for professional updates.", href: "https://www.linkedin.com/", visible: true, external: true },
-    ],
+    ] as PartnerCard[],
   },
   daily_tools: {
     cards: [
       { key: "banner", title_line1: "Get Your Daily Free", title_line2: "Banner Prompt", description: "AI prompts for professional trading banners.", href: "/free-tools/banner-prompts", image_url: "/images/banner-prompt.png" },
       { key: "video", title_line1: "Get Your Daily", title_line2: "Video Script", description: "Ready-to-use video scripts for trading & broker news.", href: "/free-tools/video-scripts", image_url: "/images/video-script.png" },
-    ],
+    ] as CreatorCard[],
   },
   news_bar: { label: "Click Here to Get All News Updates", href: "/news" },
   todays_updates: {
@@ -198,7 +201,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
 
 export const DEFAULT_FLAGS: Record<string, boolean> = {
   banner_prompts: true, video_scripts: true, ai_studio: true, broker_directory: true, user_reviews: false,
-  newsletter: true, notifications: true, advertisements: true, tools_templates: false, pwa: true, registration: true,
+  newsletter: true, notifications: true, saved_content:true, advertisements: true, tools_templates: false, pwa: true, registration: true,
 };
 
 export const MARKETS = [

@@ -1,0 +1,28 @@
+name: Real BLS public series acceptance
+on:
+  push:
+    branches: [economic-calendar-free-engine-batch01]
+    paths: ['.github/workflows/bls-public-series-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bls-public-series-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Bounded official series validation
+        env:
+          FX_LIVE_BLS_SERIES: '1'
+        run: npx vitest run tests/unit/bls-public-series.test.ts tests/unit/live-bls-public-series.test.ts

@@ -5,8 +5,8 @@ import { NotificationForm } from "@/components/admin/notification-form";
 import { MARKETS } from "@/lib/defaults";
 import { str, type RawParams } from "@/lib/params";
 import { formatDate } from "@/lib/utils";
-import { emailConfigured } from "@/lib/email";
-import { serverEnv } from "@/lib/server-env";
+import { notificationEmailConfigured } from "@/lib/jobs/notification-email";
+import { pushConfig } from "@/lib/push/config";
 
 export const metadata = { title: "Notifications" };
 export const dynamic = "force-dynamic";
@@ -23,7 +23,7 @@ export default async function NotificationsAdmin({ searchParams }: { searchParam
   const stats = await Promise.all((list ?? []).map((n) => supabase.rpc("notification_stats", { p_notification: n.id })));
   return (
     <div className="max-w-6xl space-y-6">
-      <AdminHeader title="Notification" gold="Center" description={`In-app delivery is active. Email: ${emailConfigured() ? "configured" : "not configured"} · Web push (OneSignal): ${serverEnv.oneSignalKey ? "configured" : "not configured"}.`} />
+      <AdminHeader title="Notification" gold="Center" description={`In-app delivery is active. Email: ${notificationEmailConfigured() ? "configured" : "not configured"} · Web push: ${pushConfig() ? "configured" : "not configured"}.`} />
       <Card title="Create notification"><NotificationForm segments={segments ?? []} brokers={brokers ?? []} markets={[...MARKETS]} defaultSegment={seg} /></Card>
       <Card title="Recent notifications">
         <div className="overflow-x-auto"><table className="table-clean"><thead><tr><th>Title</th><th>Category</th><th>Audience</th><th>Status</th><th>Delivered</th><th>Read</th><th>Opened</th><th>When</th></tr></thead>

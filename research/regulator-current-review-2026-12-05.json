@@ -1,0 +1,75 @@
+{
+  "run": 47473085866,
+  "reviewed": [
+    {
+      "slug": "ig",
+      "regulator": "DFSA",
+      "entity": "IG Limited",
+      "licence": "F001780",
+      "observations": [
+        {
+          "url": "https://www.dfsa.ae/public-register/firms/ig-limited",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:25:10.434319+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:25:10 GMT",
+          "age": null,
+          "sha256": "fb7ae1398a33b846fe7e1ac33ecd860d7620c099d4f42cf420658c9e8c11cfb8",
+          "fresh": true
+        },
+        {
+          "url": "https://www.dfsa.ae/public-register/firms?keywords=F001780",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:25:11.892230+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:25:11 GMT",
+          "age": null,
+          "sha256": "17b9913c5e9e147d161846d5e5d0327dd16627b928f1bf300102b29c74842286",
+          "fresh": true
+        },
+        {
+          "url": "https://www.dfsa.ae/public-register/firms?keywords=IG+Limited",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:25:12.934529+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:25:12 GMT",
+          "age": null,
+          "sha256": "09cff6e25f4e7f0ca68efb950324566bda2eda9166aaa52ebd893611343d39af",
+          "fresh": true
+        }
+      ],
+      "identityMatched": true,
+      "activeListMatched": true,
+      "scope": "Carrying on authorised Financial Services with or for Retail Clients Holding or Controlling Client Assets Financial Service Investments Arranging Deals in Investments Certificates, Debentures, Futures, Options, Shares, Structured Products, Warrants, Units, Crypto Tokens Dealing in Investments as Principal Certificates, Debentures, Futures, Options, Shares, Structured Products, Warrants, Units, Crypto Tokens Providing Custody Certificates, Debentures, Shares, Units Restrictions Dealing in Investments as Principal is limited to deals undertaken on a Matched Principal basis only.",
+      "approvedDomains": "Not displayed on reviewed firm register",
+      "result": "current_observation_review_required"
+    },
+    {
+      "slug": "squaredfinancial",
+      "regulator": "CySEC",
+      "entity": "Squared Financial (CY) Ltd",
+      "licence": "329/17",
+      "observations": [
+        {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/43653/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:25:22.344390+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:25:22 GMT",
+          "age": null,
+          "sha256": "354ea6697d077c01c2decb6a767e6b372c98406c9533c127ecffdaebe8f20414",
+          "fresh": true
+        },
+        {
+          "url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/",
+          "httpStatus": 200,
+          "retrievedAt": "2026-12-05T03:25:24.303081+00:00",
+          "responseDate": "Sat, 05 Dec 2026 03:25:24 GMT",
+          "age": null,
+          "sha256": "3283aa10a6cb31dbe7ee186f8345c19396d551199e9a6295da8038996735d266",
+          "fresh": true
+        }
+      ],
+      "identityMatched": true,
+      "renunciationUnderExamination": true,
+      "approvedDomainListMatched": true,
+      "result": "restriction_observed_review_required"
+    }
+  ]
+}

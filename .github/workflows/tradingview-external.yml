@@ -1,0 +1,34 @@
+name: External TradingView chart acceptance
+on:
+  push:
+    branches: [phase-3-4-acceptance-candidate]
+    paths: ['public/widgets/advanced-chart.*','tests/e2e/tradingview_external.py','.github/workflows/tradingview-external.yml']
+permissions:
+  contents: read
+jobs:
+  external-chart:
+    if: github.repository == 'fxbrokerupdates-blip/Hassan-fx-b' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser
+        run: |
+          python3 -m venv /tmp/fx-chart-venv
+          /tmp/fx-chart-venv/bin/pip install playwright==1.51.0 pillow==12.2.0
+          /tmp/fx-chart-venv/bin/python -m playwright install --with-deps chromium
+      - name: Actual external provider rendering
+        env:
+          FX_CHART_ARTIFACTS: ${{ runner.temp }}/fx-charts
+        run: |
+          python3 -m http.server 3100 --bind 127.0.0.1 --directory public >/tmp/fx-chart-server.log 2>&1 &
+          /tmp/fx-chart-venv/bin/python -u tests/e2e/tradingview_external.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-provider-chart-evidence
+          path: ${{ runner.temp }}/fx-charts/*.png
+          retention-days: 1
+          if-no-files-found: warn

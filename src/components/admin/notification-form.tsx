@@ -25,6 +25,7 @@ export function NotificationForm({ segments, brokers, markets, defaultSegment }:
       {aud === "broker_followers" && <div><label className="label" htmlFor="broker_id">Broker</label><select id="broker_id" name="broker_id" className="input">{brokers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>}
       {aud === "market" && <div><label className="label" htmlFor="market">Market</label><select id="market" name="market" className="input">{markets.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div>}
       <div><label className="label" htmlFor="scheduled_at">Schedule (UTC, optional)</label><input id="scheduled_at" name="scheduled_at" type="datetime-local" className="input" /></div>
+      <label className="flex gap-2 items-center text-sm md:col-span-2"><input type="checkbox" name="email"/> Also email eligible opted-in members (when configured)</label>
       <div className="flex items-center gap-3 md:col-span-2">
         <button disabled={pending} className="btn-gold h-10 px-5">{pending ? "Sending…" : "Send / schedule"}</button>
         {state.error && <p role="alert" className="text-sm text-red-300">{state.error}</p>}

@@ -20,7 +20,7 @@ type Item = { href: string; label: string; icon: string; group: string };
 function active(pathname: string, sp: URLSearchParams, href: string) {
   const [p, q] = href.split("?");
   if (p === "/admin") return pathname === "/admin";
-  if (!pathname.startsWith(p)) return false;
+  if (pathname !== p && !pathname.startsWith(p + "/")) return false;
   if (!q) return true;
   return [...new URLSearchParams(q).entries()].every(([k, v]) => sp.get(k) === v);
 }

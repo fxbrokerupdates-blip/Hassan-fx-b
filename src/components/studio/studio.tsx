@@ -45,11 +45,11 @@ export function Studio({ adminStudio = false, providerReady, initial, remaining 
     const ctl = new AbortController();
     const apiKind = kind === "broker" || kind === "trading" ? "article" : kind;
     const t = setTimeout(() => {
-      fetch(`/api/ai/sources?kind=${apiKind}&news_type=${kind}&q=${encodeURIComponent(query)}`, { signal: ctl.signal })
+      fetch(`/api/ai/sources?kind=${apiKind}&news_type=${kind}&q=${encodeURIComponent(query)}&admin_studio=${adminStudio?"1":"0"}`, { signal: ctl.signal })
         .then((r) => (r.ok ? r.json() : { items: [] })).then((d) => setItems(d.items ?? [])).catch(() => undefined);
     }, 250);
     return () => { clearTimeout(t); ctl.abort(); };
-  }, [kind, query, needsPicker]);
+  }, [kind, query, needsPicker, adminStudio]);
 
   const isVideo = contentType.includes("video_script");
   const isBanner = contentType === "banner_prompt";

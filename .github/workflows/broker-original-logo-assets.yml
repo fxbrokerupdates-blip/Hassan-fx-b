@@ -1,0 +1,106 @@
+name: Original broker media asset collection
+on:
+  push:
+    branches: [phase-1-desktop-completion]
+    paths:
+      - '.github/workflows/broker-original-logo-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Retrieve publisher-supplied original image candidates
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, urllib.request, urllib.error, xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+          from io import BytesIO
+          output = pathlib.Path("original-logo-review")
+          output.mkdir()
+          targets = [
+            ("amana", "https://amana-web.ams3.cdn.digitaloceanspaces.com/cms-media-prod/7dcab42db0db94dd490af51b927fb157.svg", "https://amana.app/legal-documents", "svg"),
+            ("roboforex", "https://roboforex.com/bundles/appfront/img/brand/logo-bz.svg?v=1796731865", "https://roboforex.com/forex-trading/assets/forex/", "svg"),
+            ("trade-nation", "https://images.prismic.io/tnfev2/tpFAtDdHD21alg4K_Trade_Nation_Primary_Webiste_Logo_2026.png", "https://tradenation.com/forex/", "png"),
+            ("colmex-pro", "https://colmexpro.com/wp-content/uploads/2022/08/logow-v.png", "https://www.colmexpro.com/", "png"),
+            ("finansero", "https://finansero.com/_astro/logo.Gr7SrTV5_Z2dzCao.webp", "https://www.finansero.com", "webp"),
+            ("spreadex", "https://www.spreadex.com/extra/images/spreadex/spreadex-trading-primary-logo-wo.svg", "https://www.spreadex.com/financials/markets/forex/", "svg"),
+            ("oexn", "https://oexn.com/wp-content/uploads/2023/06/cropped-47-370-W-2@4x.png", "https://www.oexn.com", "png"),
+            ("errante", "https://errante.eu/wp-content/uploads/2024/10/Errante-LOGO-White.svg", "https://www.errante.eu", "svg"),
+            ("global-prime", "https://cdn.prod.website-files.com/6a681e0246ba76c910e45052/6a681e0246ba76c910e4508d_M2%20Studio_POS.svg", "https://globalprime.com/trading/forex", "svg"),
+            ("oanda-header", "https://www.oanda.com/assets/images/oanda-logo-flat-nav.7085827b9b7e.svg", "https://www.oanda.com/", "svg"),
+            ("tmgm", "https://tmgm-cdn2.com/image/trading/top-logo.webp", "https://www.tmgm.com/en/trading/forex", "webp"),
+            ("fusion-markets", "https://fusionmarkets.com/static_images/Logo_ab44812e71.svg", "https://fusionmarkets.com/Trading/Forex", "svg"),
+            ("tickmill", "https://www.tickmill.com/images/logos/tickmill-logo-dark-animated.gif", "https://www.tickmill.com/", "gif"),
+            ("eightcap", "https://au-images.contentstack.com/v3/assets/blt4d1a225173fe15f3/bltb485d283802910f9/698bee8284c7454e765aebd1/Eightcap_Logos_WEB.svg?branch=main", "https://www.eightcap.com/en/traders/markets/forex/", "svg"),
+            ("finpros", "https://finpros.eu/wp-content/uploads/2021/05/FinPros-Solid.svg", "https://www.finpros.eu", "svg"),
+            ("fxtm", "https://cdn.builder.io/api/v1/image/assets%2Fd1ea04c96fbd47f48af9be8e44606865%2F8532a1a0a28f43df81aff8b0ca59c771?width=256&quality=100", "https://www.fxtm.com/trading-instruments/forex", "auto"),
+            ("ingot-brokers", "https://wh-cdn.ingot.link/logo_44b825ce96.svg", "https://ingotbrokers.eu", "svg"),
+            ("moneta-markets", "https://d1yjbo6kbyfpcz.cloudfront.net/Moneta/images/header-logo.svg", "https://www.monetamarkets.com/trading/products/forex/", "svg"),
+            ("lirunex", "https://lirunex.eu/media/2024/01/Default-Logo.png", "https://www.lirunex.eu", "png"),
+            ("exness-release-2024", "https://mma.prnewswire.com/media/2328294/Exness_Logo.jpg", "https://www.prnewswire.com/news-releases/exness-takes-its-brand-to-the-next-level-as-it-marks-15-years-of-unprecedented-growth-302046278.html", "jpg"),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          results = []
+          for slug,url,source,ext in targets:
+              row = dict(slug=slug, source=source, url=url, state="unavailable", publication_approved=False)
+              try:
+                  request = urllib.request.Request(url, headers={"User-Agent": "FXBrokerUpdates-MediaAssetReview/1.0", "Accept": "image/*"})
+                  with opener.open(request, timeout=20) as response:
+                      row["http_status"] = response.status
+                      row["content_type"] = response.headers.get_content_type()
+                      data = response.read(2_000_001)
+                  if not 32 <= len(data) <= 2_000_000:
+                      raise ValueError("invalid size")
+                  if ext == "auto":
+                      ext = {"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/svg+xml":"svg","image/gif":"gif"}.get(row["content_type"], "unsupported")
+                  if ext not in {"svg","png","jpg","webp","gif"}:
+                      raise ValueError("unsupported image type")
+                  if ext == "png":
+                      if row["content_type"] != "image/png" or not data.startswith(bytes.fromhex("89504e470d0a1a0a")):
+                          raise ValueError("invalid PNG")
+                  elif ext == "gif":
+                      if row["content_type"] != "image/gif" or data[:6] not in (b"GIF87a", b"GIF89a"):
+                          raise ValueError("invalid GIF")
+                  elif ext == "svg":
+                      if row["content_type"] != "image/svg+xml":
+                          raise ValueError("unexpected SVG content type")
+                      lower = data.lower()
+                      if b"<!doctype" in lower or b"<!entity" in lower:
+                          raise ValueError("unsafe XML")
+                      root = ET.fromstring(data)
+                      if root.tag.split("}")[-1] != "svg":
+                          raise ValueError("not SVG")
+                      for node in root.iter():
+                          if node.tag.split("}")[-1].lower() in {"script","foreignobject","iframe","image","style","animate","set"}:
+                              raise ValueError("active or external SVG content")
+                          for k,v in node.attrib.items():
+                              if k.split("}")[-1].lower().startswith("on") or (k.split("}")[-1].lower()=="href" and not v.startswith("#")) or "url(" in v.lower():
+                                  raise ValueError("external reference or active SVG attribute")
+                  elif ext == "jpg":
+                      if row["content_type"] != "image/jpeg" or not data.startswith(b"\xff\xd8\xff") or not data.endswith(b"\xff\xd9"):
+                          raise ValueError("invalid JPEG")
+                  elif ext == "webp":
+                      if row["content_type"] != "image/webp" or data[:4]!=b"RIFF" or data[8:12]!=b"WEBP" or int.from_bytes(data[4:8],"little")+8!=len(data):
+                          raise ValueError("invalid WebP")
+                  filename = slug+"."+ext
+                  (output/filename).write_bytes(data)
+                  row.update(state="candidate_pending_visual_and_rights_review",file=filename,sha256=hashlib.sha256(data).hexdigest(),bytes=len(data))
+              except Exception as exc:
+                  row.update(error=type(exc).__name__,detail=str(exc)[:300])
+              results.append(row)
+              print(slug, row["state"], flush=True)
+          (output/"manifest.json").write_text(json.dumps(results,indent=2)+"\n")
+          print(json.dumps({"targets":len(targets),"retrieved":sum("file" in r for r in results),"approved":0,"published":0}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-logo-review
+          path: original-logo-review/
+          if-no-files-found: error
+          retention-days: 7

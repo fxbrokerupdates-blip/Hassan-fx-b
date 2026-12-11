@@ -1,0 +1,23 @@
+{
+  "slug": "justmarkets",
+  "page": "https://justmarkets.eu/",
+  "element": {
+    "tag": "svg",
+    "src": null,
+    "alt": null,
+    "cls": null,
+    "label": null,
+    "outer": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"182\" height=\"26\" viewBox=\"0 0 182 26\" fill=\"none\">\n    <path d=\"M10.4373 17.2519C10.4373 19.0696 10.106 20.333 9.43892 21.0737C8.77186 21.8144 7.71452 22.1871 6.23969 22.1871C5.35622 22.1832 4.48262 22.0008 3.6712 21.6508C2.9322 21.3473 2.22279 20.9761 1.55198 20.542L0 23.9593C0.781231 24.5431 1.64754 ",
+    "parent": "<div class=\"header__logo--desktop\">\n                    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"182\" height=\"26\" viewBox=\"0 0 182 26\" fill=\"none\">\n    <path d=\"M10.4373 17.2519C10.4373 19.0696 10.106 20.333 9.43892 21.0737C8.77186 21.8144 7.71452 22.1871 6.23969 22.1871C5.35622 22.1832 4.4826",
+    "rect": {
+      "w": 182,
+      "h": 26
+    }
+  },
+  "bytes": 3311,
+  "sha256": "533c8ceafa04b7c707e3881ddb04d011ebefba4b9db93e521113ddad2454b159",
+  "runId": 47513369965,
+  "jobId": 145653424788,
+  "source": "https://justmarkets.eu/",
+  "review": "Visually inspected exact rendered header logo in job log; inline SVG rasterized by Chromium. No synthetic brand artwork."
+}

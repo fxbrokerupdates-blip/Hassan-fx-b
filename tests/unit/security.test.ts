@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { previewIsolationAllowed, emailAuthOrigin } from "@/lib/security/preview-isolation";
 import { safeCell, toCsv } from "@/lib/admin/csv";
-import { isPrivateAddress, assertPublicUrl } from "@/lib/news/ssrf";
+import { isPrivateAddress, assertPublicUrl, resolvePublicUrl } from "@/lib/news/ssrf";
 import { sanitizeUntrusted, buildUserPrompt, buildSystemPrompt } from "@/lib/ai/prompt-builder";
 import { sanitizeMetadata, parseUserAgent, trafficSource, referrerHost } from "@/lib/analytics/server";
 import { sanitizePath, featureFromPath, EVENT_SET } from "@/lib/analytics/events";
@@ -27,6 +28,11 @@ describe("SSRF protection", () => {
     }
     expect(isPrivateAddress("8.8.8.8")).toBe(false);
     expect(isPrivateAddress("2606:4700::1111")).toBe(false);
+  });
+  it("rejects mapped hex, special use, documentation and mixed public/private DNS",async()=>{
+    for(const ip of ["::ffff:7f00:1","::ffff:0808:0808","fe90::1","2001:db8::1","2002:7f00:1::","192.0.2.1","198.51.100.1","203.0.113.1","not-an-ip"])expect(isPrivateAddress(ip),ip).toBe(true);
+    await expect(resolvePublicUrl("https://feed.example.org",async()=>[{address:"8.8.8.8",family:4},{address:"127.0.0.1",family:4}])).rejects.toThrow();
+    const target=await resolvePublicUrl("https://feed.example.org",async()=>[{address:"8.8.8.8",family:4}]);expect(target.address).toEqual({address:"8.8.8.8",family:4});expect(target.url.hostname).toBe("feed.example.org");
   });
   it("rejects non-https, credentials, ports and internal hosts", async () => {
     await expect(assertPublicUrl("http://example.com/feed")).rejects.toThrow();
@@ -75,5 +81,41 @@ describe("analytics privacy", () => {
     expect(trafficSource(referrerHost("https://m.facebook.com/"), "fxbrokerupdates.com")).toBe("social");
     expect(trafficSource(null, "x.com")).toBe("direct");
     expect(trafficSource("example.org", "x.com", "cpc")).toBe("paid");
+  });
+});
+
+
+describe("Vercel preview database boundary", () => {
+  const productionUrl = "https://aaaaaaaaaaaaaaaaaaaa.supabase.co";
+  const previewUrl = "https://bbbbbbbbbbbbbbbbbbbb.supabase.co";
+  const approvedPreviewRef = "bbbbbbbbbbbbbbbbbbbb";
+  it("fails closed on absent, shared, malformed, or unapproved preview configuration", () => {
+    expect(previewIsolationAllowed({vercelEnv:"preview"})).toBe(false);
+    expect(previewIsolationAllowed({vercelEnv:"preview", productionUrl, previewUrl:productionUrl, approvedPreviewRef:"aaaaaaaaaaaaaaaaaaaa"})).toBe(false);
+    expect(previewIsolationAllowed({vercelEnv:"preview", productionUrl, previewUrl})).toBe(false);
+    expect(previewIsolationAllowed({vercelEnv:"preview", productionUrl, previewUrl, approvedPreviewRef:"aaaaaaaaaaaaaaaaaaaa"})).toBe(false);
+    for (const bad of ["http://localhost:54321", previewUrl + "/rest/v1", previewUrl + "?token=private", "https://user@bbbbbbbbbbbbbbbbbbbb.supabase.co"]) {
+      expect(previewIsolationAllowed({vercelEnv:"preview",productionUrl,previewUrl:bad,approvedPreviewRef})).toBe(false);
+    }
+  });
+  it("permits only a distinctly configured and reviewed preview without changing production or isolated local behavior", () => {
+    expect(previewIsolationAllowed({vercelEnv:"preview",productionUrl,previewUrl,approvedPreviewRef})).toBe(true);
+    expect(previewIsolationAllowed({vercelEnv:"production",productionUrl,previewUrl:productionUrl})).toBe(true);
+    expect(previewIsolationAllowed({})).toBe(true);
+  });
+});
+
+describe("Preview authentication callback boundary",()=>{
+  const siteUrl="https://forexbrokerupdates.com";
+  it("uses app-level preview flag even if platform environment is absent",()=>{
+    expect(previewIsolationAllowed({appEnv:"preview"})).toBe(false);
+    expect(previewIsolationAllowed({appEnv:"preview",productionUrl:"https://aaaaaaaaaaaaaaaaaaaa.supabase.co",previewUrl:"https://bbbbbbbbbbbbbbbbbbbb.supabase.co",approvedPreviewRef:"bbbbbbbbbbbbbbbbbbbb"})).toBe(true);
+  });
+  it("refuses preview email until approved and never falls back to production",()=>{
+    expect(emailAuthOrigin({siteUrl,appEnv:"preview",deploymentHost:"test.vercel.app"})).toBeNull();
+    expect(emailAuthOrigin({siteUrl,vercelEnv:"preview",deploymentHost:"forexbrokerupdates.com",emailReady:"1"})).toBeNull();
+    expect(emailAuthOrigin({siteUrl,vercelEnv:"preview",deploymentHost:"test.vercel.app/path",emailReady:"1"})).toBeNull();
+    expect(emailAuthOrigin({siteUrl,appEnv:"preview",deploymentHost:"test.vercel.app",emailReady:"1"})).toBe("https://test.vercel.app");
+    expect(emailAuthOrigin({siteUrl,appEnv:"production"})).toBe(siteUrl);
   });
 });

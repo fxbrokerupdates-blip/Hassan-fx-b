@@ -1,0 +1,21 @@
+{
+  "slug": "saxo",
+  "publisher": "Saxo",
+  "publisherMediaPage": "https://www.home.saxo/about-us/media-center",
+  "source": "https://cdn-storage.saxobank.com/en/logo/Logo.zip",
+  "member": "Logo/Logo/Digital use/Cropped/SAXO_be_invested__saxo_blue_logo_rgb.svg",
+  "archiveSha256": "4dbfebcd813dfd75c6c54eb436ce6956ddc937606e81a15d62574e92d21f7c98",
+  "sourceSha256": "9c5c1f4fe4395dc773b53fa935c001649efccf57a8aeca438b4d30f2dd8c33d1",
+  "sha256": "15b045d5fbbae918252250063c1721a72fba0d8c6a3bf54557df1db2db1faf8e",
+  "width": 360,
+  "height": 161,
+  "format": "PNG",
+  "path": "/images/brokers/saxo.png",
+  "reviewedOn": "2026-12-07",
+  "sourceRun": 47773385324,
+  "sourceJob": 146474827747,
+  "permissionScope": "Official press media page supplies online artwork and explicitly invites use of suitable version for projects. Editorial identification only; no endorsement or affiliation.",
+  "conversion": "Rasterized supplied digital-use blue SVG at width 360 without altering artwork; SVG security allowlist and PNG integrity validated.",
+  "visualReview": "Blue SAXO BE INVESTED wordmark on transparent background; exact selected official mark.",
+  "fullProfileApproval": false
+}

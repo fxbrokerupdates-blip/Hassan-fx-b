@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-10",
+  "scope": "Retain 100 brokers; incremental evidence without approval changes",
+  "development": {
+    "before": 1232,
+    "added": 88,
+    "after": 1320,
+    "validProfiles": 100,
+    "perBroker": {
+      "exness": 40,
+      "justmarkets": 40,
+      "octa": 3,
+      "blueberry": 1,
+      "d-prime": 1,
+      "hantec-markets": 1,
+      "multibank-group": 1,
+      "vantage": 1
+    },
+    "classification": "historical cached/indexed disclosures, not current entity-approved account pricing",
+    "sources": [
+      "https://www.exness.com/standard-accounts/",
+      "https://www.exness.com/pro-accounts/",
+      "https://justmarkets.com/trading/standard-accounts",
+      "https://justmarkets.com/trading/professional-accounts",
+      "https://en.octabroker.com/accounts-comparison/",
+      "https://www.vfsc.vu/financial-dealers-licensee-list/"
+    ]
+  },
+  "production": {
+    "newSourceRows": 5,
+    "totalSourceRows": 872,
+    "coveredBrokers": 100,
+    "profileFactsMigrationApplied": false,
+    "regulatoryBadgesChanged": false,
+    "logoMappingsChanged": false
+  },
+  "limitations": [
+    "International account table exact contracting entity unresolved; no local eligibility inference.",
+    "Octa direct page unavailable; indexed extract only.",
+    "VFSC list retrieved as cached page; company numbers not relabelled as licence numbers.",
+    "Existing country warnings remain intact.",
+    "No website deployment performed."
+  ],
+  "next": [
+    "Resolve current regulator records and entity-specific trading disclosures",
+    "Complete logo permissions and original asset pipeline",
+    "Preserve mandatory production backup/restore gate"
+  ]
+}

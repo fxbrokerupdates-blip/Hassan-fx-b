@@ -1,0 +1,61 @@
+{
+  "ownerDirective": "2026-12-10 initial public launch 30; preserve 70 archived",
+  "approvedSlugs": [
+    "exness",
+    "xm",
+    "octa",
+    "hfm",
+    "d-prime",
+    "fbs",
+    "justmarkets",
+    "ic-markets",
+    "vantage",
+    "fxpro",
+    "fxtm",
+    "roboforex",
+    "instaforex",
+    "liteforex",
+    "fp-markets",
+    "pepperstone",
+    "tickmill",
+    "pu-prime",
+    "vt-markets",
+    "tmgm",
+    "multibank-group",
+    "eightcap",
+    "avatrade",
+    "axi",
+    "ironfx",
+    "blackbull",
+    "hantec-markets",
+    "equiti",
+    "fxgt",
+    "atfx"
+  ],
+  "production": {
+    "retained": 100,
+    "active": 30,
+    "archived": 70,
+    "activeLogoMappings": 1,
+    "approvedActiveProfiles": 0,
+    "anonymous": {
+      "brokers": 30,
+      "regulations": 100,
+      "sources": 289,
+      "ibPrograms": 31
+    }
+  },
+  "releaseGate": {
+    "status": "blocked",
+    "reason": "broker_regulations_read allows unrestricted selection; static frontend and service-role routes require independent verification. Backup and restore gate remains mandatory before policy/schema change.",
+    "visibilityMeaning": "Active is shortlist eligibility, not profile verification or launch approval.",
+    "entityCaution": "liteforex refers to LiteForex Europe, not verified as LiteFinance International"
+  },
+  "automation": "6b195b679aa08191a31f6a10eea58548",
+  "next": [
+    "Stage and test restrictive child-table read policies in development",
+    "Audit static frontend data and API/service-role paths",
+    "Complete official logo permissions and review all 30 profiles",
+    "Test and deploy only after mandatory gates"
+  ]
+}

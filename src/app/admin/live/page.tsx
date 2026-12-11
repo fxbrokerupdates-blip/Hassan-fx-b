@@ -17,7 +17,7 @@ export default async function LivePage() {
     <div>
       <AdminHeader title="Live" gold="Visitors" description={`People with a heartbeat in the last ${offline} seconds. One row per person — multiple tabs are never double-counted. Idle = no interaction for ${settings["analytics.tracking"].idle_seconds}s.`} />
       {error && <p role="alert" className="mb-4 rounded-lg bg-red-500/10 p-3 text-sm text-red-300">{error.message}</p>}
-      <LiveVisitors initial={(data ?? []) as LiveRow[]} offlineSeconds={offline} />
+      <LiveVisitors initialNow={Date.now()} initial={(data ?? []) as LiveRow[]} offlineSeconds={offline} />
       <div className="mt-4"><EstimateNote /></div>
     </div>
   );
