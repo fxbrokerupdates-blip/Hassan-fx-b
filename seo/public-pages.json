@@ -214,10 +214,10 @@
     },
     {
       "route": "/trading-tools/currency-converter",
-      "title": "Currency Converter — FX Broker Updates",
-      "description": "Convert currency amounts using the available reference inputs.",
-      "heading": "Currency Converter",
-      "body": "Estimate currency conversions using the available inputs and reference rates. Actual conversion rates and fees may differ."
+      "title": "Manual Currency Converter — FX Broker Updates",
+      "description": "Convert amounts using a manually entered exchange rate.",
+      "heading": "Manual Currency Converter",
+      "body": "Enter the amount and exchange rate to calculate an illustrative conversion. Actual rates and fees may differ."
     },
     {
       "route": "/trading-tools/risk-reward",
@@ -225,6 +225,311 @@
       "description": "Estimate the relationship between potential risk and reward using price inputs.",
       "heading": "Risk / Reward Calculator",
       "body": "Compare illustrative risk and reward distances. Calculated ratios do not guarantee a trade outcome."
+    },
+    {
+      "route": "/markets/gbpusd",
+      "title": "GBP/USD Market Research — FX Broker Updates",
+      "description": "Explore available GBP/USD charts, instrument research and provider observations.",
+      "heading": "GBP/USD",
+      "body": "Review GBP/USD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/usdjpy",
+      "title": "USD/JPY Market Research — FX Broker Updates",
+      "description": "Explore available USD/JPY charts, instrument research and provider observations.",
+      "heading": "USD/JPY",
+      "body": "Review USD/JPY market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/audusd",
+      "title": "AUD/USD Market Research — FX Broker Updates",
+      "description": "Explore available AUD/USD charts, instrument research and provider observations.",
+      "heading": "AUD/USD",
+      "body": "Review AUD/USD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/usdcad",
+      "title": "USD/CAD Market Research — FX Broker Updates",
+      "description": "Explore available USD/CAD charts, instrument research and provider observations.",
+      "heading": "USD/CAD",
+      "body": "Review USD/CAD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/usdchf",
+      "title": "USD/CHF Market Research — FX Broker Updates",
+      "description": "Explore available USD/CHF charts, instrument research and provider observations.",
+      "heading": "USD/CHF",
+      "body": "Review USD/CHF market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/nzdusd",
+      "title": "NZD/USD Market Research — FX Broker Updates",
+      "description": "Explore available NZD/USD charts, instrument research and provider observations.",
+      "heading": "NZD/USD",
+      "body": "Review NZD/USD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/gbpjpy",
+      "title": "GBP/JPY Market Research — FX Broker Updates",
+      "description": "Explore available GBP/JPY charts, instrument research and provider observations.",
+      "heading": "GBP/JPY",
+      "body": "Review GBP/JPY market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/xagusd",
+      "title": "Silver / USD Market Research — FX Broker Updates",
+      "description": "Explore available Silver / USD charts, instrument research and provider observations.",
+      "heading": "Silver / USD",
+      "body": "Review Silver / USD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/wti",
+      "title": "WTI Crude Oil Market Research — FX Broker Updates",
+      "description": "Explore available WTI Crude Oil charts, instrument research and provider observations.",
+      "heading": "WTI Crude Oil",
+      "body": "Review WTI Crude Oil market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/brent",
+      "title": "Brent Crude Oil Market Research — FX Broker Updates",
+      "description": "Explore available Brent Crude Oil charts, instrument research and provider observations.",
+      "heading": "Brent Crude Oil",
+      "body": "Review Brent Crude Oil market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/ethusd",
+      "title": "Ethereum / USD Market Research — FX Broker Updates",
+      "description": "Explore available Ethereum / USD charts, instrument research and provider observations.",
+      "heading": "Ethereum / USD",
+      "body": "Review Ethereum / USD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/solusd",
+      "title": "Solana / USD Market Research — FX Broker Updates",
+      "description": "Explore available Solana / USD charts, instrument research and provider observations.",
+      "heading": "Solana / USD",
+      "body": "Review Solana / USD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/sp500",
+      "title": "S&P 500 CFD Market Research — FX Broker Updates",
+      "description": "Explore available S&P 500 CFD charts, instrument research and provider observations.",
+      "heading": "S&P 500 CFD",
+      "body": "Review S&P 500 CFD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/nasdaq",
+      "title": "US 100 CFD Market Research — FX Broker Updates",
+      "description": "Explore available US 100 CFD charts, instrument research and provider observations.",
+      "heading": "US 100 CFD",
+      "body": "Review US 100 CFD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/aapl",
+      "title": "Apple Market Research — FX Broker Updates",
+      "description": "Explore available Apple charts, instrument research and provider observations.",
+      "heading": "Apple",
+      "body": "Review Apple market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/nvda",
+      "title": "NVIDIA Market Research — FX Broker Updates",
+      "description": "Explore available NVIDIA charts, instrument research and provider observations.",
+      "heading": "NVIDIA",
+      "body": "Review NVIDIA market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/us30",
+      "title": "US30 / Dow CFD Market Research — FX Broker Updates",
+      "description": "Explore available US30 / Dow CFD charts, instrument research and provider observations.",
+      "heading": "US30 / Dow CFD",
+      "body": "Review US30 / Dow CFD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/dax",
+      "title": "DAX Index Market Research — FX Broker Updates",
+      "description": "Explore available DAX Index charts, instrument research and provider observations.",
+      "heading": "DAX Index",
+      "body": "Review DAX Index market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/natgas",
+      "title": "Natural Gas Market Research — FX Broker Updates",
+      "description": "Explore available Natural Gas charts, instrument research and provider observations.",
+      "heading": "Natural Gas",
+      "body": "Review Natural Gas market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/markets/bnbusd",
+      "title": "BNB / USD Market Research — FX Broker Updates",
+      "description": "Explore available BNB / USD charts, instrument research and provider observations.",
+      "heading": "BNB / USD",
+      "body": "Review BNB / USD market information and available chart observations. Provider data may be delayed, indicative or unavailable; quotes are not executable prices."
+    },
+    {
+      "route": "/trading-tools/compounding",
+      "title": "Compounding Calculator — FX Broker Updates",
+      "description": "Use the compounding calculator with manually entered trade or account inputs.",
+      "heading": "Compounding Calculator",
+      "body": "Formula: Balance × (1 + rate/100)^periods. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/ib-commission",
+      "title": "IB Commission Calculator — FX Broker Updates",
+      "description": "Use the ib commission calculator with manually entered trade or account inputs.",
+      "heading": "IB Commission Calculator",
+      "body": "Formula: Eligible lots × commission per lot. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/cashback",
+      "title": "Cashback / Rebate Calculator — FX Broker Updates",
+      "description": "Use the cashback / rebate calculator with manually entered trade or account inputs.",
+      "heading": "Cashback / Rebate Calculator",
+      "body": "Formula: Eligible lots × rebate per lot. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/swap",
+      "title": "Swap Calculator — FX Broker Updates",
+      "description": "Use the swap calculator with manually entered trade or account inputs.",
+      "heading": "Swap Calculator",
+      "body": "Formula: Lots × signed swap per lot per night × weighted nights. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/spread",
+      "title": "Spread Cost Calculator — FX Broker Updates",
+      "description": "Use the spread cost calculator with manually entered trade or account inputs.",
+      "heading": "Spread Cost Calculator",
+      "body": "Formula: Spread pips × lots × pip value per lot. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/drawdown",
+      "title": "Drawdown Calculator — FX Broker Updates",
+      "description": "Use the drawdown calculator with manually entered trade or account inputs.",
+      "heading": "Drawdown Calculator",
+      "body": "Formula: max(0, peak − current) ÷ peak × 100. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/fibonacci",
+      "title": "Fibonacci Retracement Calculator — FX Broker Updates",
+      "description": "Use the fibonacci retracement calculator with manually entered trade or account inputs.",
+      "heading": "Fibonacci Retracement Calculator",
+      "body": "Formula: End − (end − start) × ratio. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/pivot",
+      "title": "Classic Pivot Points Calculator — FX Broker Updates",
+      "description": "Use the classic pivot points calculator with manually entered trade or account inputs.",
+      "heading": "Classic Pivot Points Calculator",
+      "body": "Formula: P = (H + L + C)/3; R1 = 2P − L; S1 = 2P − H; R2/S2 = P ± range. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/leverage",
+      "title": "Effective Leverage Calculator — FX Broker Updates",
+      "description": "Use the effective leverage calculator with manually entered trade or account inputs.",
+      "heading": "Effective Leverage Calculator",
+      "body": "Formula: Absolute notional ÷ equity. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/trading-cost",
+      "title": "Trading Cost Calculator — FX Broker Updates",
+      "description": "Use the trading cost calculator with manually entered trade or account inputs.",
+      "heading": "Trading Cost Calculator",
+      "body": "Formula: Spread cost + commission × lots + other. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/break-even",
+      "title": "Break-Even Price Calculator — FX Broker Updates",
+      "description": "Use the break-even price calculator with manually entered trade or account inputs.",
+      "heading": "Break-Even Price Calculator",
+      "body": "Formula: Entry + direction × total costs ÷ (lots × contract × conversion). Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/recovery",
+      "title": "Equity Recovery Calculator — FX Broker Updates",
+      "description": "Use the equity recovery calculator with manually entered trade or account inputs.",
+      "heading": "Equity Recovery Calculator",
+      "body": "Formula: Loss% ÷ (100 − loss%) × 100. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/partial-close",
+      "title": "Partial Close Calculator — FX Broker Updates",
+      "description": "Use the partial close calculator with manually entered trade or account inputs.",
+      "heading": "Partial Close Calculator",
+      "body": "Formula: Closed lots = lots × percentage; gross P/L = direction × price change × closed lots × contract × conversion. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/portfolio-risk",
+      "title": "Portfolio Risk Calculator — FX Broker Updates",
+      "description": "Use the portfolio risk calculator with manually entered trade or account inputs.",
+      "heading": "Portfolio Risk Calculator",
+      "body": "Formula: Sum of stop risks ÷ balance × 100. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/trading-tools/position-management",
+      "title": "Position Management Calculator — FX Broker Updates",
+      "description": "Use the position management calculator with manually entered trade or account inputs.",
+      "heading": "Position Management Calculator",
+      "body": "Formula: Entry ± direction × pip distance × pip size. Results are illustrative; use actual broker specifications and applicable costs."
+    },
+    {
+      "route": "/news/official-3c79f0689f19d0c3a6688359c648a16e",
+      "title": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets — FX Broker Updates",
+      "description": "The SEC proposed updates to broker-dealer financial responsibility rules on December 8, 2026, covering tokenized securities and non-security crypto assets. The proposal addresses capital, custody and customer protection requirements; it is not a final rule.",
+      "heading": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
+      "body": "The SEC proposed updates to broker-dealer financial responsibility rules on December 8, 2026, covering tokenized securities and non-security crypto assets. The proposal addresses capital, custody and customer protection requirements; it is not a final rule.",
+      "article": {
+        "source": "SEC — Press Releases",
+        "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+        "publishedDate": "2026-12-09"
+      }
+    },
+    {
+      "route": "/news/official-537d1229e28dcb2912c5d36b882d3c93",
+      "title": "Agencies extend comment period for proposed third-party risk management guidance — FX Broker Updates",
+      "description": "Four US federal financial regulators extended the consultation on proposed third-party risk management guidance to December 16.",
+      "heading": "Agencies extend comment period for proposed third-party risk management guidance",
+      "body": "Four US federal financial regulators extended the consultation on proposed third-party risk management guidance to December 16.",
+      "article": {
+        "source": "Federal Reserve — Regulatory Policy",
+        "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm",
+        "publishedDate": "2026-11-25"
+      }
+    },
+    {
+      "route": "/news/official-c0c4ef66e0d9307c0568eff5e9abce78",
+      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026 — FX Broker Updates",
+      "description": "The Fed released the minutes of its October 27–28 policy meeting on November 18, providing a record of discussions based on information available at the meeting.",
+      "heading": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+      "body": "The Fed released the minutes of its October 27–28 policy meeting on November 18, providing a record of discussions based on information available at the meeting.",
+      "article": {
+        "source": "Federal Reserve — Monetary Policy",
+        "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+        "publishedDate": "2026-11-25"
+      }
+    },
+    {
+      "route": "/news/official-87a784bdd6110f05671301f1fadf4567",
+      "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027 — FX Broker Updates",
+      "description": "The Federal Reserve published a revised tentative calendar for its 2027 FOMC meetings on November 12.",
+      "heading": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+      "body": "The Federal Reserve published a revised tentative calendar for its 2027 FOMC meetings on November 12.",
+      "article": {
+        "source": "Federal Reserve — Monetary Policy",
+        "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+        "publishedDate": "2026-11-25"
+      }
+    },
+    {
+      "route": "/news/official-ee53adbaa022cb629b983f02768ca260",
+      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026 — FX Broker Updates",
+      "description": "The Federal Reserve Board released records of its October 19 and 28 discount-window rate discussions on November 24. The discount-rate process is separate from FOMC decisions on the federal funds target range.",
+      "heading": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+      "body": "The Federal Reserve Board released records of its October 19 and 28 discount-window rate discussions on November 24. The discount-rate process is separate from FOMC decisions on the federal funds target range.",
+      "article": {
+        "source": "Federal Reserve — Monetary Policy",
+        "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+        "publishedDate": "2026-11-25"
+      }
     }
   ],
   "profiles": [
