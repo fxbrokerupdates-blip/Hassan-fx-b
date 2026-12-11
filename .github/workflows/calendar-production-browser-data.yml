@@ -28,7 +28,9 @@ jobs:
           API='https://fx-broker-calendar-api.vercel.app/api/calendar/public'
           FEED='https://showmytrades.com/api/public/calendar/v1'
           NARWHAL='https://fx-broker-calendar-api.vercel.app/api/calendar/forecasts'
+          import os
           EXPECT_NARWHAL=True
+          REQUIRE_ARCHIVE_STATUS=os.environ.get('GITHUB_EVENT_NAME')=='push'
           results=[]
           with sync_playwright() as p:
               browser=p.chromium.launch()
@@ -74,6 +76,10 @@ jobs:
                     const rows=[...document.querySelectorAll('#fx-calendar .fx-ec-release')];
                     return status.includes('ShowMyTrades: available')&&status.includes('Narwhal: available')&&rows.length>30&&rows.some(r=>r.cells[5]?.querySelector('a[href^="https://narwhalapi.com/"]'));
                   }""",timeout=45000)
+                  if REQUIRE_ARCHIVE_STATUS:
+                      page.wait_for_function("() => document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.archiveStatus==='ready'",timeout=30000)
+                  else:
+                      page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.textContent.includes('Official archive'))",timeout=30000)
                   result=page.evaluate("""() => {
                     let day='';
                     const rows=[];
