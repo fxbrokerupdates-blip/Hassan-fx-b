@@ -75,5 +75,18 @@ export function parseOnsMacro(raw,url,release,now=new Date()){
  }
  return rows;
 }
-export function mergeOnsMacro(events,rows){const out=[...events];for(const row of rows){const pub={...row};const matches=out.map((e,i)=>({e,i})).filter(({e})=>e.provider==='ONS'&&e.currency==='GBP'&&e.name===row.name&&Date.parse(e.utc)===Date.parse(row.utc));if(matches.length===1&&!matches[0].e.cancelled)out[matches[0].i]={...matches[0].e,...pub,scheduleUnconfirmed:false};else if(!matches.length)out.push({...pub,cancelled:false,scheduleUnconfirmed:false});}return out;}
-export function archiveOnsMacro(rows,now=new Date()){return rows.flatMap(r=>[['actual','actual'],['previous','previous'],['revisedPrevious','revised_previous']].filter(([k])=>r[k]).map(([k,value_kind])=>({provider:'ONS',currency:'GBP',series_key:r.series_key,reference_period:r.reference,release_stage:r.release_stage,released_at:r.utc,observed_at:now.toISOString(),value_kind,metric:r[k].metric,value_text:r[k].value,source_url:r.url,source_policy:'official_storage_authorized'})));}
+// Compare original and revised prior values only for an exact consecutive monthly series.
+export function reconcileOnsVintages(rows){
+ const previousPeriod=period=>{const m=/^(\d{4})-(0[1-9]|1[0-2])$/.exec(period||'');if(!m)return null;const month=Number(m[2]);return (Number(m[1])-(month===1?1:0))+'-'+String(month===1?12:month-1).padStart(2,'0');};
+ return rows.map(row=>{
+  if(row.revisedPrevious||!row.previous||!row.actual||row.release_stage!=='initial')return row;
+  const period=previousPeriod(row.reference);if(!period)return row;
+  const matches=rows.filter(p=>p!==row&&p.provider===row.provider&&p.currency===row.currency&&p.series_key===row.series_key&&p.reference===period&&p.release_stage===row.release_stage&&p.actual?.metric===row.previous.metric&&p.actual?.value&&p.actual.source&&Date.parse(p.utc)<Date.parse(row.utc));
+  if(matches.length!==1)return row;
+  const original=matches[0].actual;
+  if(original.value===row.previous.value)return {...row,previous:{...original,note:'Original prior-period release; unchanged in current bulletin'}};
+  return {...row,previous:{...original,note:'Original prior-period release'},revisedPrevious:{...row.previous,note:'Prior-period value as reported in current bulletin'}};
+ });
+}
+export function mergeOnsMacro(events,rows){rows=reconcileOnsVintages(rows);const out=[...events];for(const row of rows){const pub={...row};const matches=out.map((e,i)=>({e,i})).filter(({e})=>e.provider==='ONS'&&e.currency==='GBP'&&e.name===row.name&&Date.parse(e.utc)===Date.parse(row.utc));if(matches.length===1&&!matches[0].e.cancelled)out[matches[0].i]={...matches[0].e,...pub,scheduleUnconfirmed:false};else if(!matches.length)out.push({...pub,cancelled:false,scheduleUnconfirmed:false});}return out;}
+export function archiveOnsMacro(rows,now=new Date()){return reconcileOnsVintages(rows).flatMap(r=>[['actual','actual'],['previous','previous'],['revisedPrevious','revised_previous']].filter(([k])=>r[k]).map(([k,value_kind])=>({provider:'ONS',currency:'GBP',series_key:r.series_key,reference_period:r.reference,release_stage:r.release_stage,released_at:r.utc,observed_at:now.toISOString(),value_kind,metric:r[k].metric,value_text:r[k].value,source_url:r.url,source_policy:'official_storage_authorized'})));}
