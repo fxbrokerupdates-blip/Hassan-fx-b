@@ -74,11 +74,13 @@
       "impact": "High",
       "actual": {
         "value": "0.6%",
-        "source": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html"
+        "source": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+        "metric": "China CPI, year on year"
       },
       "previous": {
         "value": "0.7%",
-        "source": "https://www.stats.gov.cn/sj/zxfb/202611/t20261109_1965795.html"
+        "source": "https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965808.html",
+        "metric": "China CPI, year on year"
       }
     },
     {
@@ -563,6 +565,126 @@
         "source": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
         "metric": "CPI-U all items, seasonally adjusted monthly change"
       }
+    },
+    {
+      "date": "2026-12-09",
+      "utc": "2026-12-09T01:30:00Z",
+      "currency": "CNY",
+      "name": "CPI — November (month on month)",
+      "provider": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+      "impact": "High",
+      "actual": {
+        "value": "-0.2%",
+        "source": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+        "metric": "China CPI, month on month"
+      },
+      "previous": {
+        "value": "0.0%",
+        "source": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+        "metric": "China CPI, month on month"
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "utc": "2026-12-09T01:30:00Z",
+      "currency": "CNY",
+      "name": "Core CPI — November (year on year)",
+      "provider": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+      "impact": "High",
+      "actual": {
+        "value": "0.8%",
+        "source": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+        "metric": "China core CPI, year on year"
+      },
+      "previous": {
+        "value": "0.8%",
+        "source": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+        "metric": "China core CPI, year on year"
+      }
+    },
+    {
+      "provider": "Australian Bureau of Statistics",
+      "currency": "AUD",
+      "name": "CPI — October (year on year)",
+      "date": "2026-11-25",
+      "utc": "2026-11-25T00:30:00Z",
+      "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+      "reference": "2026-10",
+      "impact": "High",
+      "attribution": "Source: Australian Bureau of Statistics (adapted; CC BY 4.0)",
+      "actual": {
+        "value": "4.9%",
+        "source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+        "metric": "Australian CPI, annual change"
+      },
+      "previous": {
+        "value": "4.3%",
+        "source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+        "metric": "Australian CPI, annual change"
+      },
+      "cancelled": false,
+      "scheduleUnconfirmed": false
+    },
+    {
+      "provider": "Australian Bureau of Statistics",
+      "currency": "AUD",
+      "name": "Trimmed mean CPI — October (year on year)",
+      "date": "2026-11-25",
+      "utc": "2026-11-25T00:30:00Z",
+      "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+      "reference": "2026-10",
+      "impact": "High",
+      "attribution": "Source: Australian Bureau of Statistics (adapted; CC BY 4.0)",
+      "actual": {
+        "value": "3.8%",
+        "source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+        "metric": "Australian trimmed mean CPI, annual change"
+      },
+      "previous": {
+        "value": "3.6%",
+        "source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+        "metric": "Australian trimmed mean CPI, annual change"
+      },
+      "cancelled": false,
+      "scheduleUnconfirmed": false
+    },
+    {
+      "provider": "Australian Bureau of Statistics",
+      "currency": "AUD",
+      "name": "CPI — October (month on month, original)",
+      "date": "2026-11-25",
+      "utc": "2026-11-25T00:30:00Z",
+      "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+      "reference": "2026-10",
+      "impact": "High",
+      "attribution": "Source: Australian Bureau of Statistics (adapted; CC BY 4.0)",
+      "actual": {
+        "value": "0.5%",
+        "source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+        "metric": "Australian CPI, original monthly change"
+      },
+      "cancelled": false,
+      "scheduleUnconfirmed": false
+    },
+    {
+      "provider": "Australian Bureau of Statistics",
+      "currency": "AUD",
+      "name": "CPI — October (month on month, seasonally adjusted)",
+      "date": "2026-11-25",
+      "utc": "2026-11-25T00:30:00Z",
+      "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+      "reference": "2026-10",
+      "impact": "High",
+      "attribution": "Source: Australian Bureau of Statistics (adapted; CC BY 4.0)",
+      "actual": {
+        "value": "0.7%",
+        "source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+        "metric": "Australian CPI, seasonally adjusted monthly change"
+      },
+      "cancelled": false,
+      "scheduleUnconfirmed": false
     }
   ]
 }
