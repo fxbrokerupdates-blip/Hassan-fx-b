@@ -172,9 +172,28 @@ function retainedCalendarRows(data,live,now){
   if(row[field]&&row[field].value!==r.value_text){row.conflicts.add(field);delete row[field];}
   if(!row.conflicts.has(field)&&!row[field])row[field]={value:r.value_text,source:r.source_url,metric:r.metric};
  }
- const out=[...live],liveKeys=new Set(live.map(e=>[e.provider,e.currency,Date.parse(e.utc),e.actual?.metric||e.previous?.metric].join('|')));
+ const out=live.map(e=>({...e})),liveIndex=new Map();
+ const keyFor=(e,metric)=>[e.provider,e.currency,Date.parse(e.utc),metric].join('|');
+ for(const e of out){
+  if(e.secondary||e.cancelled||e.scheduleUnconfirmed)continue;
+  const metric=e.actual?.metric||e.previous?.metric;if(!metric)continue;
+  const k=keyFor(e,metric);if(!liveIndex.has(k))liveIndex.set(k,[]);liveIndex.get(k).push(e);
+ }
  for(const row of groups.values()){
-  if(!row.actual||liveKeys.has([row.provider,row.currency,Date.parse(row.utc),row.metric].join('|')))continue;
+  if(!row.actual)continue;
+  const matches=(liveIndex.get(keyFor(row,row.metric))||[]).filter(e=>!(e.reference||e.period)||(e.reference||e.period)===row.reference);
+  const exact=matches.filter(e=>(e.reference||e.period)===row.reference);
+  if(exact.length===1&&matches.length===1){
+   const target=exact[0];
+   // Restore only missing values from the same publisher, timestamp, metric and reference.
+   // Never replace a live release value or an explicitly conflicting observation.
+   if(!target.actual)target.actual=row.actual;
+   if(!target.previous&&row.previous)target.previous=row.previous;
+   if(!target.revisedPrevious&&row.revisedPrevious)target.revisedPrevious=row.revisedPrevious;
+   continue;
+  }
+  if(matches.some(e=>e.actual))continue;
+  // Ambiguous or incomplete live identity: retain the independently dated archival row.
   const {conflicts,metric,...pub}=row;out.push(pub);
  }
  return out;
