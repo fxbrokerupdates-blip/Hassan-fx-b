@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 const code=fs.readFileSync(new URL('../pages/calendar-api.js',import.meta.url),'utf8');
-const marker='window.FXCalendar=Object.freeze({mount,reset});';
+const marker='window.FXCalendar=Object.freeze({mount});';
 assert.equal(code.split(marker).length,2);
 const context={window:{}};
 vm.runInNewContext(code.replace(marker,'window.FXCalendar={forecastRows,mergeForecast,range,forecastResponse};'),context);
