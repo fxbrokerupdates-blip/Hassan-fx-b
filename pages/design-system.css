@@ -1929,3 +1929,6 @@ body.reference-public:has(.ec-enterprise)>header #nav,body.reference-public:has(
 body.reference-public:has(.ec-enterprise) .hp-foot-grid>*{min-width:0;overflow-wrap:anywhere}
 body.reference-public:has(.ec-enterprise) .hp-subscribe{max-width:100%;min-width:0;box-sizing:border-box}
 body.reference-public:has(.ec-enterprise) .hp-subscribe input{min-width:0;max-width:100%}
+
+/* Prevent body overflow-x:clip from propagating to the viewport (Chromium reports the unclipped scroll extent when body supplies viewport overflow). Explicit root clip preserves the calendar's own scrolling region. */
+html:has(body.reference-public .ec-enterprise){overflow-x:clip}
