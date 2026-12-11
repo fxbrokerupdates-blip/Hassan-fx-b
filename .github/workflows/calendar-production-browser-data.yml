@@ -62,9 +62,13 @@ jobs:
                   if REQUIRE_ARCHIVE_STATUS:
                       page.clock.install()
                   network={}
+                  responses={}
                   def record(response):
                       for key,prefix in [('official',API),('consensus',FEED),('narwhal',NARWHAL),('archiveDatabase',DB)]:
-                          if response.url.startswith(prefix): network[key]=response.status
+                          if response.url.startswith(prefix):
+                              network[key]=response.status
+                              responses[key]=response
+                      if response.url.startswith('https://raw.githubusercontent.com/') and response.url.endswith('/pages/calendar-history.json'): network['archiveFallback']=response.status
                   page.on('response',record)
                   for attempt in range(6):
                       page.goto(URL,wait_until='domcontentloaded',timeout=45000)
@@ -72,13 +76,19 @@ jobs:
                       try:
                           if REQUIRE_ARCHIVE_STATUS:
                               page.wait_for_function("() => Array.from(document.styleSheets).some(s=>s.href?.includes('design-system.css?v=20261212-v4-seo-v1')) && getComputedStyle(document.documentElement).overflowX==='clip'",timeout=12000)
-                          page.wait_for_function("() => (document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics||document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'').includes('Narwhal: available') && !!document.querySelector('[data-range=forward]')",timeout=30000)
+                          page.wait_for_function("() => !!document.querySelector('[data-range=forward]') && [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.cells[5]?.querySelector('span,a')?.textContent.trim()!=='—')",timeout=30000)
+                          assert network.get('narwhal')==200,network
+                          narwhal=responses['narwhal'].json()
+                          assert narwhal['status'] in ('success','partial') and any(e.get('forecast',{}).get('value') for e in narwhal['events'])
                           break
                       except Exception:
                           if attempt==5: raise
                           time.sleep(10)
                   page.locator('#fx-calendar .fx-ec-controlbar').wait_for(timeout=30000)
-                  page.wait_for_function("""() => (document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics||document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'').includes('ShowMyTrades: available')""",timeout=45000)
+                  page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.cells[5]?.querySelector('span,a')?.textContent.trim()!=='—')",timeout=45000)
+                  assert network.get('consensus')==200,network
+                  consensus=responses['consensus'].json()
+                  assert any(e.get('forecast') for e in consensus['events'])
                   if EXPECT_NARWHAL:
                       page.get_by_role('button',name='Today onward',exact=True).wait_for(timeout=60000)
                       assert page.get_by_role('button',name='Today onward',exact=True).get_attribute('aria-pressed')=='true'
@@ -99,14 +109,13 @@ jobs:
                   page.locator('#fx-calendar .fx-ec-more summary').click()
                   assert not page.locator('#fx-calendar .fx-ec-more').evaluate('(e)=>e.open')
                   page.wait_for_function("""() => {
-                    const status=document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics||document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'';
                     const rows=[...document.querySelectorAll('#fx-calendar .fx-ec-release')];
-                    return status.includes('ShowMyTrades: available')&&status.includes('Narwhal: available')&&rows.length>30&&rows.some(r=>r.cells[5]?.querySelector('a[href^="https://narwhalapi.com/"]'));
+                    return rows.length>30&&rows.some(r=>{const v=r.cells[5]?.querySelector('a,span')?.textContent;return v&&v.trim()!=='—'});
                   }""",timeout=45000)
                   if REQUIRE_ARCHIVE_STATUS:
-                      page.wait_for_function("() => document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.archiveStatus==='ready'",timeout=30000)
-                      page.wait_for_function("() => document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.archiveSource==='database'",timeout=30000)
+                      page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.textContent.includes('Official archive'))",timeout=30000)
                       assert network.get('archiveDatabase')==200,network
+                      assert 'archiveFallback' not in network,network
                   else:
                       page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.textContent.includes('Official archive'))",timeout=30000)
                   result=page.evaluate("""() => {
@@ -116,10 +125,11 @@ jobs:
                       if(tr.classList.contains('fx-ec-day')){day=tr.textContent.trim();continue;}
                       if(!tr.classList.contains('fx-ec-release'))continue;
                       const c=[...tr.cells];
-                      rows.push({key:[day,c[0].querySelector('strong')?.textContent,c[1].querySelector('strong')?.textContent,c[3].querySelector('button')?.textContent].join('|'),forecast:!!c[5].querySelector('a'),narwhal:c[5].querySelector('a')?.href?.startsWith('https://narwhalapi.com/')||false,currency:c[1].querySelector('strong')?.textContent,actual:!!c[4].querySelector('a'),previous:!!c[6].querySelector('a')});
+                      const value=i=>{const v=c[i].querySelector('a,span')?.textContent.trim();return v&&v!=='—'?v:null};
+                      rows.push({key:[day,c[0].querySelector('strong')?.textContent,c[1].querySelector('strong')?.textContent,c[3].querySelector('button')?.textContent].join('|'),day,time:c[0].querySelector('strong')?.textContent,name:c[3].querySelector('button')?.textContent,forecast:value(5),currency:c[1].querySelector('strong')?.textContent,actual:value(4),previous:value(6)});
                     }
                     const wrap=document.querySelector('#fx-calendar .fx-native-calendar-scroll');
-                    return {rendered:rows.length,uniqueDisplayKeys:new Set(rows.map(r=>r.key)).size,withForecast:rows.filter(r=>r.forecast).length,narwhalForecasts:rows.filter(r=>r.narwhal).length,byCurrency:Object.fromEntries(['USD','EUR','GBP','JPY','CAD','AUD','NZD','CHF','CNY'].map(c=>[c,rows.filter(r=>r.currency===c&&r.forecast).length])),withActual:rows.filter(r=>r.actual).length,withPrevious:rows.filter(r=>r.previous).length,calendarEmbeds:document.querySelectorAll('#fx-calendar iframe').length,tableWidth:wrap?.scrollWidth,tableViewport:wrap?.clientWidth,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};
+                    return {rendered:rows.length,uniqueDisplayKeys:new Set(rows.map(r=>r.key)).size,withForecast:rows.filter(r=>r.forecast).length,rows,byCurrency:Object.fromEntries(['USD','EUR','GBP','JPY','CAD','AUD','NZD','CHF','CNY'].map(c=>[c,rows.filter(r=>r.currency===c&&r.forecast).length])),withActual:rows.filter(r=>r.actual).length,withPrevious:rows.filter(r=>r.previous).length,calendarEmbeds:document.querySelectorAll('#fx-calendar iframe').length,tableWidth:wrap?.scrollWidth,tableViewport:wrap?.clientWidth,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};
                   }""")
                   historical=page.evaluate("""() => {
                     const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -132,12 +142,23 @@ jobs:
                       if(!Number.isFinite(d.getTime()))continue;
                       const key=d.toISOString().slice(0,10);
                       const s=dates[key]??={total:0,actual:0,forecast:0,previous:0,allThree:0,awaiting:0};
-                      s.total++;const a=!!c[4].querySelector('a'),f=!!c[5].querySelector('a'),p=!!c[6].querySelector('a');
+                      s.total++;const has=i=>{const v=c[i].querySelector('a,span')?.textContent.trim();return !!v&&v!=='—'};const a=has(4),f=has(5),p=has(6);
                       s.actual+=+a;s.forecast+=+f;s.previous+=+p;s.allThree+=+(a&&f&&p);s.awaiting+=+(c[0].textContent.includes('Awaiting result'));
                     }
                     return {today,dates};
                   }""")
                   print('DATE_COVERAGE '+json.dumps(historical),flush=True)
+                  rendered_rows=result.pop('rows')
+                  def rendered_key(e):
+                      stamp=datetime.fromisoformat(e['utc'].replace('Z','+00:00')).astimezone(timezone(timedelta(hours=8)))
+                      label=e['name']
+                      return (stamp.date(),stamp.strftime('%H:%M'),e['currency'],label,e['forecast']['value'])
+                  source_keys={rendered_key(e) for e in responses['narwhal'].json()['events'] if e.get('utc') and e.get('forecast',{}).get('value')}
+                  matched=0
+                  for row in rendered_rows:
+                      date=datetime.strptime(row['day'].split(' · ')[0].replace(',',''),'%A %d %B %Y').date()
+                      if (date,row['time'],row['currency'],row['name'],row['forecast']) in source_keys: matched+=1
+                  result['narwhalForecasts']=matched
                   result.update({'viewport':name,'network':network})
                   print('LIVE_BROWSER '+json.dumps(result),flush=True)
                   assert network.get('official')==200 and network.get('consensus')==200,network
@@ -157,36 +178,15 @@ jobs:
                   page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
                   assert result['rendered']==result['uniqueDisplayKeys'],result
                   if REQUIRE_ARCHIVE_STATUS:
-                      from pathlib import Path
-                      disclosure=page.locator('#fx-calendar .fx-ec-data-status')
-                      assert not disclosure.get_attribute('open')
-                      assert not page.get_by_role('button',name='Export authorized ONS CSV',exact=True).is_visible()
+                      assert page.locator('#fx-calendar .fx-ec-data-status').count()==0
+                      assert page.locator('#fx-calendar [data-source-diagnostics], #fx-calendar [data-archive-source], #fx-calendar [data-observed-release-latency]').count()==0
+                      for fmt in ('CSV','JSON','ICS'):
+                          assert page.get_by_role('button',name='Export authorized ONS '+fmt,exact=True).count()==0
                       assert page.get_by_text('Data by Narwhal API',exact=True).is_visible()
                       assert page.get_by_text('Data may be delayed. Forecasts are estimates.',exact=False).is_visible()
                       assert page.get_by_text('ShowMyTrades',exact=True).count()==0
-                      disclosure.locator('summary').click()
-                      for fmt in ('CSV','JSON','ICS'):
-                          btn=page.get_by_role('button',name='Export authorized ONS '+fmt,exact=True)
-                          assert btn.is_enabled(),(name,fmt)
-                          with page.expect_download(timeout=15000) as info:
-                              btn.click()
-                          downloaded=info.value
-                          content=Path(downloaded.path()).read_text(encoding='utf-8')
-                          assert downloaded.suggested_filename.endswith('.'+fmt.lower())
-                          assert 'narwhalapi.com' not in content and 'showmytrades.com' not in content
-                          if fmt=='JSON':
-                              payload=json.loads(content)
-                              assert payload['events'] and all(x['currency']=='GBP' and 'forecast' not in x for x in payload['events'])
-                          elif fmt=='CSV':
-                              import csv,io
-                              records=list(csv.DictReader(io.StringIO(content)))
-                              assert records and all(x['currency']=='GBP' for x in records)
-                          else:
-                              assert 'BEGIN:VCALENDAR' in content and 'BEGIN:VEVENT' in content and 'DTSTART:' in content
-                          print('LIVE_EXPORT '+json.dumps({'viewport':name,'format':fmt,'bytes':len(content.encode()),'restrictedExcluded':True}),flush=True)
-                      disclosure.locator('summary').click()
-                      assert not page.get_by_role('button',name='Export authorized ONS CSV',exact=True).is_visible()
-                      print('CLEAN_BRANDING '+json.dumps({'viewport':name,'mandatoryCredit':True,'delayDisclosure':True,'downloadsCollapsed':True}),flush=True)
+                      assert page.locator('#fx-calendar a[href*="showmytrades.com"]').count()==0
+                      print('CLEAN_BRANDING '+json.dumps({'viewport':name,'mandatoryCredit':True,'delayDisclosure':True,'downloadsAbsent':True}),flush=True)
                   # A real retained release from 2024 must be accessible after the 48-hour provider window.
                   page.locator('#fx-calendar .fx-ec-more summary').click()
                   page.get_by_label('Calendar date range').select_option('custom')
