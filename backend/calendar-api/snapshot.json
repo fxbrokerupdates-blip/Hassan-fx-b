@@ -809,6 +809,146 @@
         "metric": "Seasonally adjusted initial claims, four-week moving average, thousands",
         "note": "Revised prior-week reading explicitly reported"
       }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T07:00:00Z",
+      "country": "DEU",
+      "currency": "EUR",
+      "name": "DEU CPI MoM",
+      "series_key": "de-cpi-mom",
+      "provider": "Federal Statistical Office of Germany",
+      "url": "https://www.destatis.de/EN/Press/2026/12/PE26_429_611.html",
+      "impact": "Medium",
+      "reference": "2026-11",
+      "release_stage": "final",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.destatis.de/EN/Press/Dates/Weekly-Preview/_node.html",
+      "attribution": "Source: Destatis, Data Licence Germany – Attribution – Version 2.0",
+      "license": "https://www.govdata.de/dl-de/by-2-0",
+      "actual": {
+        "value": "-0.5%",
+        "source": "https://www.destatis.de/EN/Press/2026/12/PE26_429_611.html",
+        "metric": "Germany CPI, month on month"
+      },
+      "previous": {
+        "value": "-0.1%",
+        "source": "https://www.destatis.de/EN/Press/2026/11/PE26_392_611.html",
+        "metric": "Germany CPI, month on month",
+        "note": "Corrected October final publication; original vintage not established"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T07:00:00Z",
+      "country": "DEU",
+      "currency": "EUR",
+      "name": "DEU CPI YoY",
+      "series_key": "de-cpi-yoy",
+      "provider": "Federal Statistical Office of Germany",
+      "url": "https://www.destatis.de/EN/Press/2026/12/PE26_429_611.html",
+      "impact": "Medium",
+      "reference": "2026-11",
+      "release_stage": "final",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.destatis.de/EN/Press/Dates/Weekly-Preview/_node.html",
+      "attribution": "Source: Destatis, Data Licence Germany – Attribution – Version 2.0",
+      "license": "https://www.govdata.de/dl-de/by-2-0",
+      "actual": {
+        "value": "2.6%",
+        "source": "https://www.destatis.de/EN/Press/2026/12/PE26_429_611.html",
+        "metric": "Germany CPI, year on year"
+      },
+      "previous": {
+        "value": "2.8%",
+        "source": "https://www.destatis.de/EN/Press/2026/11/PE26_392_611.html",
+        "metric": "Germany CPI, year on year",
+        "note": "October final publication as corrected"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T11:00:00Z",
+      "country": "IRL",
+      "currency": "EUR",
+      "name": "IRL CPI MoM NSA",
+      "series_key": "ie-cpi-mom-nsa",
+      "provider": "Central Statistics Office Ireland",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+      "impact": "Low",
+      "reference": "2026-11",
+      "release_stage": "final",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+      "attribution": "Source: Central Statistics Office Ireland (CC BY 4.0)",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "actual": {
+        "value": "-0.3%",
+        "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+        "metric": "Ireland CPI, unadjusted month on month"
+      },
+      "previous": {
+        "value": "0.7%",
+        "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexoctober2026/",
+        "metric": "Ireland CPI, unadjusted month on month",
+        "note": "Prior-period final publication"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T11:00:00Z",
+      "country": "IRL",
+      "currency": "EUR",
+      "name": "IRL CPI YoY NSA",
+      "series_key": "ie-cpi-yoy-nsa",
+      "provider": "Central Statistics Office Ireland",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+      "impact": "Low",
+      "reference": "2026-11",
+      "release_stage": "final",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+      "attribution": "Source: Central Statistics Office Ireland (CC BY 4.0)",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "actual": {
+        "value": "4.2%",
+        "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+        "metric": "Ireland CPI, unadjusted year on year"
+      },
+      "previous": {
+        "value": "4.3%",
+        "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexoctober2026/",
+        "metric": "Ireland CPI, unadjusted year on year",
+        "note": "Prior-period final publication"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T11:00:00Z",
+      "country": "IRL",
+      "currency": "EUR",
+      "name": "IRL Hicp MoM",
+      "series_key": "ie-hicp-mom",
+      "provider": "Central Statistics Office Ireland",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+      "impact": "Low",
+      "reference": "2026-11",
+      "release_stage": "final",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+      "attribution": "Source: Central Statistics Office Ireland (CC BY 4.0)",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "actual": {
+        "value": "-0.3%",
+        "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+        "metric": "Ireland HICP, month on month"
+      },
+      "previous": {
+        "value": "0.7%",
+        "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexoctober2026/",
+        "metric": "Ireland HICP, month on month",
+        "note": "Prior-period final publication"
+      }
     }
   ]
 }
