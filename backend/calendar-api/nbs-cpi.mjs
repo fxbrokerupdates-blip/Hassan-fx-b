@@ -29,7 +29,9 @@ export function parseNbsCpi(html,release,now=new Date()){
  const utc=date+'T01:30:00Z',lag=(Number(stamp[1])-y)*12+Number(stamp[2])-m;
  if(lag<0||lag>2||Date.parse(utc)>now.getTime())throw Error('Invalid release date');
  if(/不得转载|未经许可不得转载/.test(s))throw Error('Restricted publication');
- const summary=s.slice(s.indexOf(prefix+'，全国居民消费价格'),s.indexOf(prefix+'，全国居民消费价格')+1800);
+ const compact=s.replace(/\s+/g,'');
+ const start=compact.indexOf(prefix+'，全国居民消费价格');
+ const summary=start<0?'':compact.slice(start,start+1800);
  if(!summary.startsWith(prefix+'，全国居民消费价格'))throw Error('Missing original headline');
  const rows=[];
  const add=(basis,metric,match)=>{if(!match)return;const n=match[1]==='持平'?0:Number(match[2])*(match[1]==='下降'?-1:1);if(!Number.isFinite(n)||Math.abs(n)>100)throw Error('Invalid CPI reading');rows.push({provider,currency:'CNY',name:'CPI — '+months[m-1]+' ('+basis+')',reference:release.reference,date,utc,url:u.href,impact:'High',attribution:credit,actual:{value:n.toFixed(1)+'%',source:u.href,metric},cancelled:false,scheduleUnconfirmed:false});};
