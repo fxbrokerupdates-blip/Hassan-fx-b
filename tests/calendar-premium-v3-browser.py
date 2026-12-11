@@ -35,7 +35,7 @@ def mount_page(browser,baseline):
         page.route(re.compile(r'https://(?:www\.)?forexbrokerupdates\.com/pages/(?:\?.*|calendar-api\.js(?:\?.*)?|calendar-premium-v3\.css(?:\?.*)?)?$'),asset)
     page.goto(URL,wait_until='domcontentloaded',timeout=45000)
     page.locator('#fx-calendar .fx-ec-release').first.wait_for(timeout=45000)
-    page.wait_for_function("() => document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent.includes('Narwhal: available')",timeout=45000)
+    page.wait_for_function("() => (document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics||document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'').includes('Narwhal: available')",timeout=45000)
     return page
 
 with sync_playwright() as p:
