@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../../pages/calendar-api.js',import.meta.url),'utf8');
 const context={window:{},Intl,Date,URL};
-vm.runInNewContext(source.replace('Object.freeze({mount,reset})','Object.freeze({mount,reset,forecastResponse,mergeForecast,coverage,range,releaseState,surprise})'),context);
+vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise})'),context);
 const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise}=context.window.FXCalendar;
 const now=Date.parse('2026-12-10T12:00:00Z'),utc='2026-12-10T13:30:00Z';
 const event=(name,currency='USD',extra={})=>({name,currency,utc,date:utc.slice(0,10),impact:'High',provider:'Official',...extra});
