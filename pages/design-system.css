@@ -1921,3 +1921,11 @@ body.reference-public:has(.ec-enterprise)>main, .ec-enterprise, .ec-enterprise .
 .ec-enterprise .fx-ec-controlbar>*,.ec-enterprise .ec-actions,.ec-enterprise .ec-country{min-width:0;max-width:100%;box-sizing:border-box;flex-wrap:wrap}
 .ec-enterprise .fx-ec-data-status,.ec-enterprise .fx-ec-forecast-credit{overflow-wrap:anywhere}
 .ec-enterprise .fx-ec-more-content{box-sizing:border-box;max-width:calc(100vw - 32px)}
+
+/* Calendar shell: constrain header/footer and preserve scroll within wide content. */
+body.reference-public:has(.ec-enterprise){min-width:0;max-width:100%;width:100%;box-sizing:border-box;overflow-x:clip}
+body.reference-public:has(.ec-enterprise)>:is(header,main,footer),body.reference-public:has(.ec-enterprise)>header .wrap,body.reference-public:has(.ec-enterprise) .hp-footer{box-sizing:border-box;min-width:0;width:100%;max-width:100%}
+body.reference-public:has(.ec-enterprise)>header #nav,body.reference-public:has(.ec-enterprise)>header .fx-master-ticker{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:auto}
+body.reference-public:has(.ec-enterprise) .hp-foot-grid>*{min-width:0;overflow-wrap:anywhere}
+body.reference-public:has(.ec-enterprise) .hp-subscribe{max-width:100%;min-width:0;box-sizing:border-box}
+body.reference-public:has(.ec-enterprise) .hp-subscribe input{min-width:0;max-width:100%}
