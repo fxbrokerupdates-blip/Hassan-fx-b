@@ -1,0 +1,88 @@
+name: White-label confidentiality audit
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/white-label-confidentiality-audit.yml','backend/calendar-api/api/calendar/public.mjs','backend/calendar-api/api/calendar/forecasts.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read-only-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Public response schema regression
+        run: node --test backend/calendar-api/schedule-status.test.mjs backend/calendar-api/narwhal-display.test.mjs
+      - name: Scan reachable Git objects for credential signatures without logging values
+        run: |
+          python3 - <<'PY'
+          import base64, collections, json, re, subprocess
+          refs=subprocess.check_output(['git','rev-list','--objects','--all'],text=True).splitlines()
+          objects=[line.split(' ',1)[0] for line in refs]
+          meta=subprocess.run(['git','cat-file','--batch-check=%(objectname) %(objecttype) %(objectsize)'],input='\n'.join(objects)+'\n',text=True,capture_output=True,check=True).stdout.splitlines()
+          rules={
+            'private_key':rb'-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----',
+            'github_token':rb'\b(?:gh[pousr]_[A-Za-z0-9]{35,}|github_pat_[A-Za-z0-9_]{50,})\b',
+            'supabase_secret':rb'\bsb_secret_[A-Za-z0-9_-]{20,}\b',
+            'openai_key':rb'\bsk-(?:proj-|svcacct-)[A-Za-z0-9_-]{30,}\b',
+            'aws_access_key':rb'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b',
+            'literal_secret_assignment':rb"""(?im)^\s*(?:export\s+)?(?:NARWHAL_API_KEY|SUPABASE_SERVICE_ROLE_KEY|DATABASE_URL|POSTGRES_PASSWORD|VERCEL_TOKEN|CLOUDFLARE_API_TOKEN|GITHUB_TOKEN|OPENAI_API_KEY)\s*=\s*['"]?[A-Za-z0-9_:+/.@%-]{20,}"""
+          }
+          rules={k:re.compile(v) for k,v in rules.items()}
+          jwt=re.compile(rb'\beyJ[A-Za-z0-9_-]{10,}\.([A-Za-z0-9_-]{10,})\.[A-Za-z0-9_-]{15,}\b')
+          counts=collections.Counter()
+          skipped=collections.Counter()
+          blobs=0
+          process=subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+          for line in meta:
+              parts=line.split()
+              if len(parts)!=3 or parts[1]!='blob': continue
+              oid,_,size=parts
+              size=int(size)
+              if size>10_000_000:
+                  skipped['large']+=1
+                  continue
+              process.stdin.write(oid.encode()+b'\n');process.stdin.flush()
+              header=process.stdout.readline().split()
+              if len(header)!=3 or int(header[2])!=size: raise RuntimeError('Git object size mismatch')
+              data=process.stdout.read(size)
+              if process.stdout.read(1)!=b'\n': raise RuntimeError('Git object delimiter mismatch')
+              if b'\x00' in data[:8192]:
+                  skipped['binary']+=1
+                  continue
+              blobs+=1
+              for name,rule in rules.items():
+                  if rule.search(data): counts[name]+=1
+              for match in jwt.finditer(data):
+                  try:
+                      payload=match.group(1)
+                      claims=json.loads(base64.urlsafe_b64decode(payload+b'='*(-len(payload)%4)))
+                      if claims.get('role')=='service_role':
+                          counts['supabase_service_role_jwt']+=1
+                          break
+                  except (ValueError,TypeError,UnicodeError):
+                      pass
+          process.stdin.close()
+          if process.wait()!=0: raise RuntimeError('Git object scan failed')
+          print('HISTORY_SCAN '+json.dumps({'reachableObjects':len(objects),'textBlobsScanned':blobs,'skipped':dict(skipped),'potentialSignatureMatches':dict(counts)}))
+          # A signature is not a validated live credential. Require review before closure.
+          if counts: raise SystemExit('Potential credential signatures require authorized review; no values printed.')
+          PY
+      - name: Inventory existing workflow artifacts without exposing contents
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" > "$RUNNER_TEMP/artifact-inventory.json"
+          python3 - "$RUNNER_TEMP/artifact-inventory.json" <<'PY'
+          import json,sys
+          data=json.load(open(sys.argv[1]))
+          artifacts=[a for page in data for a in page.get('artifacts',[])]
+          active=[a for a in artifacts if not a.get('expired')]
+          print('ARTIFACT_INVENTORY '+json.dumps({'count':len(artifacts),'active':len(active),'activeBytes':sum(a.get('size_in_bytes',0) for a in active),'contentAuditComplete':False}))
+          PY
