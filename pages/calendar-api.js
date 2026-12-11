@@ -30,7 +30,7 @@ function identity(e){
  if(e.currency!=='EUR'&&rateNames[e.currency]?.includes(n))return 'policy-rate';
  // Match only explicit measure and basis, at the same official release instant.
  const aliases={
-  USD:{'pce price index mom':'pce-mom','pce price index month on month':'pce-mom','personal consumption expenditures price index mom':'pce-mom','pce price index yoy':'pce-yoy','pce price index year on year':'pce-yoy','core pce price index mom':'core-pce-mom','core pce price index month on month':'core-pce-mom','core pce price index yoy':'core-pce-yoy','core pce price index year on year':'core-pce-yoy','personal income mom':'income-mom','personal spending mom':'spending-mom'},
+  USD:{'cpi mom':'cpi-mom','consumer price index mom':'cpi-mom','cpi yoy':'cpi-yoy','consumer price index yoy':'cpi-yoy','core cpi mom':'core-cpi-mom','core consumer price index mom':'core-cpi-mom','core cpi yoy':'core-cpi-yoy','core consumer price index yoy':'core-cpi-yoy','pce price index mom':'pce-mom','pce price index month on month':'pce-mom','personal consumption expenditures price index mom':'pce-mom','pce price index yoy':'pce-yoy','pce price index year on year':'pce-yoy','core pce price index mom':'core-pce-mom','core pce price index month on month':'core-pce-mom','core pce price index yoy':'core-pce-yoy','core pce price index year on year':'core-pce-yoy','personal income mom':'income-mom','personal spending mom':'spending-mom'},
   GBP:{'consumer price index yoy':'cpi-yoy','cpi yoy':'cpi-yoy','consumer price index mom':'cpi-mom','cpi mom':'cpi-mom','core consumer price index yoy':'core-cpi-yoy','core cpi yoy':'core-cpi-yoy'}
  };
  const normalizedBasis=n.replace(/\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\b/g,'').replace(/\s+/g,' ').trim().replace(/ month on month$/,' mom').replace(/ year on year$/,' yoy');
@@ -43,10 +43,32 @@ function identity(e){
 }
 function explicitMonth(e){return normalizedName(e.name).match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/)?.[1]??null;}
 function sameEvent(a,b){const am=explicitMonth(a),bm=explicitMonth(b);if(am&&bm&&am!==bm)return false;const ap=a.reference||a.period,bp=b.reference||b.period;if(ap&&bp&&ap!==bp)return false;return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&identity(a)===identity(b)&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
+// Coverage is measured only for known numeric releases; uncertain and qualitative events are separate.
+function releaseApplicability(e){
+ const n=normalizedName(e.name);
+ if(/\b(?:holiday|speech|speaks|testimony|press conference|minutes|statement|panel discussion|remarks|hearing|forum|summit|report presentation)\b/.test(n)&&!(e.currency!=='EUR'&&rateNames[e.currency]?.includes(n)))return 'not_applicable';
+ if(['actual','forecast','previous','revisedPrevious'].some(k=>numericValue(e[k])))return 'numeric';
+ const id=identity(e);
+ if(id==='policy-rate'||['nfp','unemployment-rate','cpi-mom','cpi-yoy','core-cpi-yoy','pce-mom','pce-yoy','core-pce-mom','core-pce-yoy','income-mom','spending-mom'].includes(id))return 'numeric';
+ if(/\b(?:interest rate decision|deposit facility rate|cash rate target|overnight rate target|unemployment rate|jobless claims|nonfarm payrolls|non farm payrolls|manufacturing pmi|services pmi|composite pmi|consumer confidence index|retail sales volume|trade balance|average hourly earnings)\b/.test(n)||/\b(?:mom|yoy|qoq|month on month|year on year|quarter on quarter|annualized)\b/.test(n))return 'numeric';
+ return 'unknown';
+}
 function coverage(rows,now){
- const past=rows.filter(e=>e.utc&&!e.cancelled&&!e.scheduleUnconfirmed&&Date.parse(e.utc)<=now);
- const upcoming=rows.filter(e=>e.utc&&!e.cancelled&&Date.parse(e.utc)>now);
- return {total:rows.length,withForecast:rows.filter(e=>!e.cancelled&&!!e.forecast).length,upcoming:upcoming.length,upcomingForecast:upcoming.filter(e=>!!e.forecast).length,released:past.length,actual:past.filter(e=>!!e.actual).length,missing:upcoming.filter(e=>!e.forecast).map(e=>({currency:e.currency,name:e.name,utc:e.utc}))};
+ const out={total:rows.length,eligible:0,withForecast:0,upcoming:0,upcomingForecast:0,released:0,actual:0,previous:0,missing:[],excluded:{cancelled:0,unconfirmed:0,not_applicable:0,unknown:0},reasons:{actual:{},forecast:{},previous:{}}};
+ const add=(field,reason)=>{const o=out.reasons[field];o[reason]=(o[reason]||0)+1;};
+ for(const e of rows){
+  const stamp=Date.parse(e.utc||'');let reason=e.cancelled?'cancelled':e.scheduleUnconfirmed||!Number.isFinite(stamp)?'unconfirmed':null;
+  if(!reason){const kind=releaseApplicability(e);if(kind!=='numeric')reason=kind;}
+  if(reason){out.excluded[reason]++;for(const field of ['actual','forecast','previous'])add(field,reason);continue;}
+  out.eligible++;
+  const upcoming=stamp>now,actual=!!numericValue(e.actual),forecast=!!numericValue(e.forecast)&&!e.forecastConflict,previous=!!numericValue(e.previous);
+  if(forecast)out.withForecast++;if(previous)out.previous++;
+  add('forecast',e.forecastConflict?'conflicting_sources':forecast?'present':'provider_missing');
+  add('previous',previous?'present':'source_missing');
+  if(upcoming){out.upcoming++;if(forecast)out.upcomingForecast++;else out.missing.push({currency:e.currency,name:e.name,utc:e.utc});add('actual','upcoming');}
+  else{out.released++;if(actual)out.actual++;add('actual',actual?'present':'awaiting_result');}
+ }
+ return out;
 }
 function forecastRows(data,now){
  if(!data||!Array.isArray(data.events)||data.events.length>5000)throw Error('Invalid forecast response');
@@ -191,7 +213,7 @@ function mount(host,filters,force=false){
   const paint=()=>{if(!host.isConnected)return;const now=new Date(),rows=range(s.rows,s.dates.value,s.zone.value,now,s.from.value,s.to.value).filter(e=>(!s.search.value.trim()||normalizedName(e.name+' '+e.currency+' '+(countries[e.currency]||'')).includes(normalizedName(s.search.value)))&&(s.impactChoice.value==='all'||e.impact.toLowerCase()===s.impactChoice.value)&&(s.filters.country==='all'||e.currency===countryMap[s.filters.country])&&(s.impactChoice.value!=='all'||s.filters.impact==='all'||s.filters.impact==='high'&&e.impact==='High'||s.filters.impact==='medium-high'&&e.impact!=='Low')).sort((a,b)=>(a.utc?dateKey(new Date(a.utc),s.zone.value):a.date).localeCompare(b.utc?dateKey(new Date(b.utc),s.zone.value):b.date)||(a.utc||a.date).localeCompare(b.utc||b.date));
    const next=rows.find(e=>releaseState(e,now.getTime())==='Upcoming');s.day=dateKey(now,s.zone.value);s.nextDue=next?Date.parse(next.utc):null;
    const signature=JSON.stringify([s.day,s.zone.value,s.loaded,s.failed,rows,next?.utc,rows.map(e=>releaseState(e,now.getTime()))]);
-   const m=coverage(rows,now.getTime());s.metrics.textContent='Selected view: '+m.withForecast+'/'+m.total+' events with forecast · '+m.upcomingForecast+'/'+m.upcoming+' timed upcoming events with forecast · '+m.actual+'/'+m.released+' timed confirmed past events with actual.';
+   const m=coverage(rows,now.getTime());s.metrics.textContent='Numeric releases: '+m.eligible+' · Actual '+m.actual+'/'+m.released+' due · Upcoming forecast '+m.upcomingForecast+'/'+m.upcoming+' · Previous '+m.previous+'/'+m.eligible+' · Excluded '+(m.total-m.eligible)+' (qualitative '+m.excluded.not_applicable+', unknown '+m.excluded.unknown+', unconfirmed '+m.excluded.unconfirmed+', cancelled '+m.excluded.cancelled+').';
    const available=[forecastCache,narwhalCache].some((x,i)=>x.status==='available'&&Date.now()-x.success<=(i?3660000:1800000));s.statusLabel.textContent=(s.failed?'Update unavailable · Last received data':s.loaded?(available?'Calendar + consensus estimates':'Official schedule · Limited data'):'Loading calendar…')+' · '+rows.length+' events shown';
    if(s.signature===signature)return;s.signature=signature;const scrollLeft=s.tableWrap.scrollLeft,scrollTop=s.tableWrap.scrollTop;
    const table=make('table'),thead=make('thead'),hr=make('tr');table.className='fx-native-calendar-table';const cols=make('colgroup');for(const key of ['time','currency','impact','event','actual','forecast','previous']){const col=make('col');col.className='fx-ec-col-'+key;cols.append(col)}table.append(cols);for(const label of ['Time','Currency','Impact','Event','Actual','Forecast','Previous']){const th=make('th',label);th.scope='col';hr.append(th)}thead.append(hr);table.append(thead);const body=make('tbody');
