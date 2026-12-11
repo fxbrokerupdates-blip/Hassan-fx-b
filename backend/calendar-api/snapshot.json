@@ -335,7 +335,7 @@
     },
     {
       "date": "2026-12-09",
-      "utc": null,
+      "utc": "2026-12-09T19:00:00Z",
       "currency": "USD",
       "name": "FOMC policy meeting — final day",
       "provider": "Federal Reserve",
@@ -343,12 +343,17 @@
       "impact": "High",
       "actual": {
         "value": "4.00–4.25%",
-        "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "metric": "Federal funds target range"
       },
       "previous": {
         "value": "3.75–4.00%",
-        "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
-      }
+        "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+        "metric": "Federal funds target range"
+      },
+      "scheduleStatus": "scheduled",
+      "publishedAt": "2026-12-09T19:00:00Z",
+      "publicationTimeSource": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm"
     },
     {
       "date": "2026-12-10",
