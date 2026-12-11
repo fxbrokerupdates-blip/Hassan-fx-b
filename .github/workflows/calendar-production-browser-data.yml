@@ -177,44 +177,6 @@ jobs:
                           else:
                               assert 'BEGIN:VCALENDAR' in content and 'BEGIN:VEVENT' in content and 'DTSTART:' in content
                           print('LIVE_EXPORT '+json.dumps({'viewport':name,'format':fmt,'bytes':len(content.encode()),'restrictedExcluded':True}),flush=True)
-                      official_payload=page.request.get(API,timeout=20000)
-                      assert official_payload.ok
-                      official_events=official_payload.json()['events']
-                      now_utc=datetime.now(timezone.utc)
-                      candidates=[e for e in official_events if e.get('provider')=='ONS' and e.get('utc') and not e.get('cancelled') and not e.get('scheduleUnconfirmed') and e.get('scheduleStatus')=='scheduled' and datetime.fromisoformat(e['utc'].replace('Z','+00:00'))>now_utc]
-                      assert candidates,'No confirmed upcoming ONS event in official API'
-                      armed=False
-                      for candidate in candidates:
-                          buttons=page.locator('#fx-calendar .fx-ec-release').get_by_role('button',name=candidate['name'],exact=True)
-                          if buttons.count()!=1: continue
-                          b=buttons.first
-                          b.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
-                          b.click()
-                          dialog=page.locator('#fx-calendar dialog[open]')
-                          dialog.wait_for()
-                          remind=dialog.get_by_role('button',name='Remind me in this tab',exact=True)
-                          if remind.count():
-                              remind.click()
-                              cancel=dialog.get_by_role('button',name='Cancel reminder',exact=True)
-                              assert cancel.get_attribute('aria-pressed')=='true'
-                              cancel.click()
-                              assert remind.get_attribute('aria-pressed')=='false'
-                              # Use the real official event and production client. Only the browser clock is advanced.
-                              remind.click()
-                              assert cancel.get_attribute('aria-pressed')=='true'
-                              due=datetime.fromisoformat(candidate['utc'].replace('Z','+00:00'))
-                              page.clock.set_system_time(due-timedelta(milliseconds=1500))
-                              page.clock.run_for(2500)
-                              notice=page.locator('#fx-calendar [aria-live="polite"]').get_by_text('scheduled release time reached',exact=False)
-                              assert notice.count()==1,(name,candidate['name'])
-                              print('LIVE_REMINDER_DELIVERY '+json.dumps({'viewport':name,'event':candidate['name'],'clockControlled':True,'delivered':True}),flush=True)
-                              page.clock.set_system_time(datetime.now(timezone.utc))
-                              # Restore the real clock before subsequent historical checks.
-                              armed=True
-                          dialog.get_by_role('button',name='Close',exact=True).click()
-                          if armed: break
-                      assert armed,'No confirmed future official release available for reminder interaction'
-                      print('LIVE_REMINDER '+json.dumps({'viewport':name,'armed':True,'cancelled':True}),flush=True)
                   # A real retained release from 2024 must be accessible after the 48-hour provider window.
                   page.locator('#fx-calendar .fx-ec-more summary').click()
                   page.get_by_label('Calendar date range').select_option('custom')
@@ -247,6 +209,47 @@ jobs:
                       assert value in text,(name,value,text)
                   page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
                   print('LIVE_CNY_ARCHIVE '+json.dumps({'viewport':name,'retainedDate':'2026-09-09','actual':'0.8%','fourPeriods':True,'chart':True}),flush=True)
+                  # Run clock-controlled delivery last: avoid contaminating historical cache validation.
+                  if REQUIRE_ARCHIVE_STATUS:
+                      page.locator('#fx-calendar .fx-ec-more summary').click()
+                      page.get_by_label('Calendar date range').select_option('all')
+                      page.locator('#fx-calendar .fx-ec-more summary').click()
+                      official_payload=page.request.get(API,timeout=20000)
+                      assert official_payload.ok
+                      official_events=official_payload.json()['events']
+                      now_utc=datetime.now(timezone.utc)
+                      candidates=[e for e in official_events if e.get('provider')=='ONS' and e.get('utc') and not e.get('cancelled') and not e.get('scheduleUnconfirmed') and e.get('scheduleStatus')=='scheduled' and datetime.fromisoformat(e['utc'].replace('Z','+00:00'))>now_utc]
+                      assert candidates,'No confirmed upcoming ONS event in official API'
+                      armed=False
+                      for candidate in candidates:
+                          buttons=page.locator('#fx-calendar .fx-ec-release').get_by_role('button',name=candidate['name'],exact=True)
+                          if buttons.count()!=1: continue
+                          b=buttons.first
+                          b.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
+                          b.click()
+                          dialog=page.locator('#fx-calendar dialog[open]')
+                          dialog.wait_for()
+                          remind=dialog.get_by_role('button',name='Remind me in this tab',exact=True)
+                          if remind.count():
+                              remind.click()
+                              cancel=dialog.get_by_role('button',name='Cancel reminder',exact=True)
+                              assert cancel.get_attribute('aria-pressed')=='true'
+                              cancel.click()
+                              assert remind.get_attribute('aria-pressed')=='false'
+                              # Use the real official event and production client. Only the browser clock is advanced.
+                              remind.click()
+                              assert cancel.get_attribute('aria-pressed')=='true'
+                              due=datetime.fromisoformat(candidate['utc'].replace('Z','+00:00'))
+                              page.clock.set_system_time(due-timedelta(milliseconds=1500))
+                              page.clock.run_for(2500)
+                              notice=page.locator('#fx-calendar [aria-live="polite"]').get_by_text('scheduled release time reached',exact=False)
+                              assert notice.count()==1,(name,candidate['name'])
+                              print('LIVE_REMINDER_DELIVERY '+json.dumps({'viewport':name,'event':candidate['name'],'clockControlled':True,'delivered':True}),flush=True)
+                              armed=True
+                          dialog.get_by_role('button',name='Close',exact=True).click()
+                          if armed: break
+                      assert armed,'No confirmed future official release available for reminder interaction'
+                      print('LIVE_REMINDER '+json.dumps({'viewport':name,'armed':True,'cancelled':True}),flush=True)
                   results.append(result)
                   page.close()
               browser.close()
