@@ -22,16 +22,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for id in 16290305848 16291620197 16288711764; do
+          for id in 16521287857 16288906657; do
             gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$id.zip"
           done
           python3 - <<'PY'
           import hashlib,json,pathlib,zipfile,re,struct
           from os import environ
           targets=[
-          ("fxtm",16290305848,"8ea8e1e6ab669ab204ce56557bf3d97fc4fdd52789beace4031eb253f8c33e6c","https://www.fxtm.com/trading-instruments/forex",188,59),
-          ("octa",16291620197,"9e45210769f8508d043f78f170868755ae6e4e3ec370765c8156d378b6f4a9f1","https://www.octabroker.com/",88,33),
-          ("tickmill",16288711764,"8520f87c6ed1601bb3d2956c3baa5e3ca50825b9ee4aa864baa05ecd4136e487","https://www.tickmill.com/",160,48),
+          ("swissquote",16521287857,"ae0acfeadd4cbabc619c32fcdc0c0a613cf34dddbc6245a691afbbfa4300c1fd","https://www.swissquote.com/en-mea/partners/introducing-brokers",212,41),
+          ("ic-markets",16288906657,"af34ef05296b5ef985598fa679e0454ced4a449783951e1b015c7f11489071b1","https://www.ic.com/en/",193,38),
           ]
           p=pathlib.Path("pages/app.js")
           text=p.read_text()
@@ -39,7 +38,7 @@ jobs:
           assert match
           logos=json.loads(match[1])
           for slug,aid,expected,source,w,h in targets:
-              name=slug+"-1.png"
+              name=slug+("-2.png" if slug=="swissquote" else "-1.png")
               with zipfile.ZipFile(pathlib.Path(environ["RUNNER_TEMP"])/f"{aid}.zip") as z:
                   row=next(x for x in json.loads(z.read("manifest.json")) if x["slug"]==slug)
                   item=next(x for x in row["candidates"] if x["file"]==name)
@@ -58,9 +57,9 @@ jobs:
           p.write_text(text[:match.start(1)]+json.dumps(logos,separators=(",",":"))+text[match.end(1):])
           PY
           node --check pages/app.js
-          git add pages/images/brokers/{fxtm,octa,tickmill}.png public/images/brokers/{fxtm,octa,tickmill}.png pages/app.js
+          git add pages/images/brokers/{swissquote,ic-markets}.png public/images/brokers/{swissquote,ic-markets}.png pages/app.js
           if git diff --cached --quiet; then echo 'Already imported'; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Add three reviewed broker header logo assets for editorial identification"
+          git commit -m "Add Swissquote and current IC brand logo assets for editorial identification"
           git push origin HEAD:refs/heads/release-reconciliation-20261210
