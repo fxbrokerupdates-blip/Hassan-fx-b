@@ -63,3 +63,12 @@
  .ec-enterprise .fx-native-calendar-table .fx-ec-event-button{min-height:26px;text-align:left}
  .ec-enterprise .fx-ec-controlbar .fx-ec-primary-tools button{min-height:36px}
 }
+
+/* Desktop only: opened controls participate in normal flow, never cover filter chips.
+   The existing restricted mobile More panel remains untouched. */
+@media(min-width:768px){
+ .ec-enterprise .fx-ec-controlbar .fx-ec-more[open]{flex:1 0 100%;min-width:0}
+ .ec-enterprise .fx-ec-controlbar .fx-ec-more[open]>summary{width:max-content}
+ .ec-enterprise .fx-ec-controlbar .fx-ec-more[open]>.fx-ec-more-content{position:static;width:100%;max-width:100%;margin-top:5px;box-shadow:none;box-sizing:border-box}
+ .ec-enterprise .fx-ec-controlbar .fx-ec-more-content input[type=search]{flex:1 1 200px;min-width:120px;max-width:100%;box-sizing:border-box}
+}
