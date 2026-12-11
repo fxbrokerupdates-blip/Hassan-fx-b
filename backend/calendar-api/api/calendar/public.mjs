@@ -58,26 +58,27 @@ export default async function handler(req,res){
   return rows;
  };
  const published=ons.rows.filter(e=>!e.cancelled&&e.utc&&Date.parse(e.utc)<=now.getTime()&&Date.parse(e.date)>=now.getTime()-31*86400000).sort((a,b)=>Date.parse(b.utc)-Date.parse(a.utc));
- const [cpi,...macro]=await Promise.all([
+ const onsTask=Promise.all([
   collect('ONS-CPI',null,x=>x,now,async()=>{if(ons.status!=='success')throw Error('ONS schedule unavailable');return recoverOns(published.filter(e=>cpiReference(e.name)),async release=>{const url=bulletinLink(await download(release.url,'text/html'),release);return parseCpiBulletin(await download(url,'text/html'),url,release,now);});}),
   ...['monthly','retail','quarterly'].map(kind=>collect('ONS-'+kind,null,x=>x,now,async()=>{if(ons.status!=='success')throw Error('ONS schedule unavailable');return recoverOns(published.filter(e=>onsMacroIdentity(e)?.kind===kind),async release=>{const url=macroBulletinLink(await download(release.url,'text/html'),release);return parseOnsMacro(await download(url,'text/html'),url,release,now);});}))
  ]);
- const rbaActual=await collect('RBA-Actual',null,x=>x,now,async()=>{
+ const rbaActualTask=collect('RBA-Actual',null,x=>x,now,async()=>{
   const year=Number(new Intl.DateTimeFormat('en',{timeZone:'Australia/Sydney',year:'numeric'}).format(now));
   const [rates,current]=await Promise.all([download(RBA_RATES,'text/html'),download(RBA_DECISIONS,'text/html')]);
   return cashRateDecisions(rates,decisionDates(current,year),now);
  });
- const eurostat=await collect('Eurostat-Published',EUROSTAT_NEWS,x=>parseEurostatNews(x,now),now,u=>download(u,'text/html'));
- const blsCpi=await collect('BLS-CPI',null,x=>x,now,async()=>{
+ const eurostatTask=collect('Eurostat-Published',EUROSTAT_NEWS,x=>parseEurostatNews(x,now),now,u=>download(u,'text/html'));
+ const blsCpiTask=collect('BLS-CPI',null,x=>x,now,async()=>{
   const unique=new Map();
   for(const e of [...snapshot.events,...bls.rows])if(e.provider==='BLS'&&/^CPI — [A-Za-z]+$/.test(e.name)&&e.utc&&!e.cancelled&&Date.parse(e.utc)<=now.getTime()&&Date.parse(e.date)>=now.getTime()-31*86400000)unique.set(e.date,e);
   const releases=[...unique.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2);
   const result=await Promise.allSettled(releases.map(async e=>parseBlsCpi(await download(blsCpiArchive(e.date),'text/html'),e,now)));
   const rows=result.filter(r=>r.status==='fulfilled').map(r=>r.value);if(!rows.length)throw Error('Official CPI archive unavailable');return rows;
  });
- const blsMirror=await collect('BLS-CPI-Mirror',null,x=>x,now,async()=>{const rows=blsMirrorEvents(await fetchBlsMirrorRows(now));if(!rows.length)throw Error('Empty official mirror');return rows;});
- const bocMirror=await collect('BOC-Policy-Mirror',null,x=>x,now,async()=>{const rows=bocMirrorEvents(await fetchBocMirrorRows(now));if(!rows.length)throw Error('Empty official BOC mirror');return rows;});
- const abs=await collect('ABS-CPI',null,x=>x,now,async()=>parseAbsCpi(await download(ABS_CPI+'latest-release','text/html'),now));
+ const blsMirrorTask=collect('BLS-CPI-Mirror',null,x=>x,now,async()=>{const rows=blsMirrorEvents(await fetchBlsMirrorRows(now));if(!rows.length)throw Error('Empty official mirror');return rows;});
+ const bocMirrorTask=collect('BOC-Policy-Mirror',null,x=>x,now,async()=>{const rows=bocMirrorEvents(await fetchBocMirrorRows(now));if(!rows.length)throw Error('Empty official BOC mirror');return rows;});
+ const absTask=collect('ABS-CPI',null,x=>x,now,async()=>parseAbsCpi(await download(ABS_CPI+'latest-release','text/html'),now));
+ const [[cpi,...macro],rbaActual,eurostat,blsCpi,blsMirror,bocMirror,abs]=await Promise.all([onsTask,rbaActualTask,eurostatTask,blsCpiTask,blsMirrorTask,bocMirrorTask,absTask]);
  const records={BLS:bls,BEA:bea,ONS:ons,ECB:ecb,'Reserve Bank of Australia':rba,'Statistics Bureau of Japan':jp},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
  const rows=mergeBlsCpi(mergeEurostatNews(mergeRbaActuals(mergeOnsMacro(mergeOnsCpi(enrichPce(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCadSchedule(mergeCollectedEvents(snapshot.events,collected)),gdp.rows,[...policy.rows,...bocMirror.rows],now),ecb.rows),rba.rows),jp.rows),pce.rows,now),cpi.rows),macro.flatMap(r=>r.rows)),rbaActual.rows),eurostat.rows),[...snapshot.events.filter(e=>e.provider==='BLS'&&/^CPI — [A-Za-z]+ \(month on month\)$/.test(e.name)&&e.actual&&e.utc&&Date.parse(e.utc)<=now.getTime()),...blsMirror.rows,...blsCpi.rows]);
  const events=mergeRegionalCpi(rows,abs.rows).filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
