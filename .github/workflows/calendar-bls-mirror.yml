@@ -1,4 +1,4 @@
-name: Official BLS archive mirror acceptance
+name: Official BLS and BOC archive mirror acceptance
 on:
   pull_request:
     branches: [main]
@@ -21,7 +21,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
-          import {fetchBlsMirrorRows,blsMirrorEvents} from './backend/calendar-api/bls-mirror.mjs';
+          import {fetchBlsMirrorRows,blsMirrorEvents,fetchBocMirrorRows,bocMirrorEvents} from './backend/calendar-api/bls-mirror.mjs';
           const rows=await fetchBlsMirrorRows(),events=blsMirrorEvents(rows);
           assert.ok(rows.length>=26);
           const latest=events.filter(x=>x.date==='2026-12-10');
@@ -29,4 +29,7 @@ jobs:
           assert.deepEqual(Object.fromEntries(latest.map(e=>[e.name,e.actual.value])),{'CPI — November (month on month)':'-0.1%','CPI — November (year on year)':'3.7%','Core CPI — November (month on month)':'0.2%','Core CPI — November (year on year)':'2.9%'});
           assert.ok(latest.every(e=>!e.forecast));
           console.log('BLS_MIRROR '+JSON.stringify({observations:rows.length,releases:events.length,series:new Set(rows.map(r=>r.series_key)).size}));
+          const cad=await fetchBocMirrorRows(),decisions=bocMirrorEvents(cad),latestCad=decisions.find(x=>x.date==='2026-12-09');
+          assert.ok(cad.length>=22&&decisions.length>=11);assert.equal(latestCad.actual.value,'2.75%');assert.equal(latestCad.previous.value,'2.50%');
+          console.log('BOC_MIRROR '+JSON.stringify({observations:cad.length,decisions:decisions.length}));
           JS
