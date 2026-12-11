@@ -1,7 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {BLS_FEED,BEA_FEED,parseBlsCalendar,parseBeaCalendar,mergeCollectedEvents} from '../../official-calendar.mjs';
 import {onsFeed,parseOnsCalendar} from '../../ons-calendar.mjs';
-import {BEA_CURRENT,BOC_POLICY,findGdpRelease,parseGdpRelease,parseBocPolicy,enrichOfficialMacro,blsCpiArchive,parseBlsCpi,mergeBlsCpi,bocPressUrl,parseBocPress} from '../../macro-actuals.mjs';
+import {BEA_CURRENT,BOC_POLICY,findGdpRelease,parseGdpRelease,parseBocPolicy,enrichOfficialMacro,blsCpiArchive,parseBlsCpiAll,mergeBlsCpi,bocPressUrl,parseBocPress} from '../../macro-actuals.mjs';
 import {ECB_CALENDAR,parseEcbSchedule,mergeEcbSchedule} from '../../ecb-calendar.mjs';
 import {RBA_SCHEDULE,parseRbaSchedule,mergeRbaSchedule} from '../../rba-calendar.mjs';
 import {JP_LABOUR,parseJapanLabour,mergeJapanSchedule} from '../../japan-calendar.mjs';
@@ -68,13 +68,13 @@ export default async function handler(req,res){
  const eurostat=await collect('Eurostat-Published',EUROSTAT_NEWS,x=>parseEurostatNews(x,now),now,u=>download(u,'text/html'));
  const blsCpi=await collect('BLS-CPI',null,x=>x,now,async()=>{
   const unique=new Map();
-  for(const e of [...snapshot.events,...bls.rows])if(e.provider==='BLS'&&/^CPI — [A-Za-z]+$/.test(e.name)&&e.utc&&!e.cancelled&&Date.parse(e.utc)<=now.getTime()&&Date.parse(e.date)>=now.getTime()-31*86400000)unique.set(e.date,e);
+  for(const e of [...snapshot.events,...bls.rows])if(e.provider==='BLS'&&/^(?:CPI|CPI — [A-Za-z]+)$/.test(e.name)&&e.utc&&!e.cancelled&&Date.parse(e.utc)<=now.getTime()&&Date.parse(e.date)>=now.getTime()-31*86400000)unique.set(e.date,e);
   const releases=[...unique.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2);
-  const result=await Promise.allSettled(releases.map(async e=>parseBlsCpi(await download(blsCpiArchive(e.date),'text/html'),e,now)));
-  const rows=result.filter(r=>r.status==='fulfilled').map(r=>r.value);if(!rows.length)throw Error('Official CPI archive unavailable');return rows;
+  const result=await Promise.allSettled(releases.map(async e=>parseBlsCpiAll(await download(blsCpiArchive(e.date),'text/html'),e,now)));
+  const rows=result.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);if(!rows.length)throw Error('Official CPI archive unavailable');return rows.map(r=>{if(r.previous)return r;const [y,m]=r.reference.split('-').map(Number),prior=(m===1?y-1:y)+'-'+String(m===1?12:m-1).padStart(2,'0');const candidates=rows.filter(x=>x.reference===prior&&x.actual?.metric===r.actual?.metric&&Date.parse(x.utc)<Date.parse(r.utc));return candidates.length===1?{...r,previous:candidates[0].actual}:r;});
  });
  const records={BLS:bls,BEA:bea,ONS:ons,ECB:ecb,'Reserve Bank of Australia':rba,'Statistics Bureau of Japan':jp},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
- const rows=mergeBlsCpi(mergeEurostatNews(mergeRbaActuals(mergeOnsMacro(mergeOnsCpi(enrichPce(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCadSchedule(mergeCollectedEvents(snapshot.events,collected)),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows),pce.rows,now),cpi.rows),macro.flatMap(r=>r.rows)),rbaActual.rows),eurostat.rows),[...snapshot.events.filter(e=>e.provider==='BLS'&&/^CPI — [A-Za-z]+ \(month on month\)$/.test(e.name)&&e.actual&&e.utc&&Date.parse(e.utc)<=now.getTime()),...blsCpi.rows]);
+ const rows=mergeBlsCpi(mergeEurostatNews(mergeRbaActuals(mergeOnsMacro(mergeOnsCpi(enrichPce(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCadSchedule(mergeCollectedEvents(snapshot.events,collected)),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows),pce.rows,now),cpi.rows),macro.flatMap(r=>r.rows)),rbaActual.rows),eurostat.rows),[...snapshot.events.filter(e=>e.provider==='BLS'&&/^(?:Core )?CPI — [A-Za-z]+ \((?:month|year) on (?:month|year)\)$/.test(e.name)&&e.actual&&e.utc&&Date.parse(e.utc)<=now.getTime()),...blsCpi.rows]);
  const events=rows.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
  const upcoming=!e.utc?e.date>=now.toISOString().slice(0,10):Date.parse(e.utc)>now.getTime();
  const confirmed=!!e.uid&&!!e.utc&&fresh.has(e.provider);

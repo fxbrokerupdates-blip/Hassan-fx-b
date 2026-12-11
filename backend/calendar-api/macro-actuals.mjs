@@ -15,9 +15,16 @@ export function blsCpiArchive(date){
  return 'https://www.bls.gov/news.release/archives/cpi_'+date.slice(5,7)+date.slice(8,10)+date.slice(0,4)+'.htm';
 }
 export function parseBlsCpi(raw,release,now=new Date()){
+ if(release.name==='CPI'){
+  const heading=new RegExp('CONSUMER PRICE INDEX\\s*-\\s*('+months.join('|')+') (\\d{4})\\b','i').exec(clean(raw));
+  if(!heading)throw Error('Missing official CPI reference');
+  const month=months.find(x=>x.toLowerCase()===heading[1].toLowerCase()),y=Number(heading[2]),lag=(Number(release.date.slice(0,4))-y)*12+Number(release.date.slice(5,7))-(months.indexOf(month)+1);
+  if(lag<0||lag>3)throw Error('Implausible CPI reference');
+  release={...release,name:'CPI — '+month,reference:y+'-'+String(months.indexOf(month)+1).padStart(2,'0')};
+ }
  const ref=/^CPI — ([A-Za-z]+)$/.exec(release.name),month=ref&&months.indexOf(ref[1]);
  if(!ref||month<0||release.provider!=='BLS'||release.currency!=='USD'||release.cancelled||!release.utc||!Number.isFinite(Date.parse(release.utc))||Date.parse(release.utc)>now.getTime())throw Error('Wrong CPI identity');
- const year=Number(release.date.slice(0,4))-(month===11&&release.date.slice(5,7)==='01'?1:0);
+ const year=Number(release.date.slice(0,4))-(month+1>Number(release.date.slice(5,7))?1:0);if(release.reference&&release.reference!==year+'-'+String(month+1).padStart(2,'0'))throw Error('CPI reference mismatch');
  const prior=months[(month+11)%12],source=blsCpiArchive(release.date),txt=clean(raw);
  const stamp=new RegExp('(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), '+months[Number(release.date.slice(5,7))-1]+' '+Number(release.date.slice(8,10))+', '+release.date.slice(0,4)+'\\s+USDL-','i');
  const h=new RegExp('CONSUMER PRICE INDEX\\s*-\\s*'+ref[1]+' '+year,'i');
@@ -29,12 +36,26 @@ export function parseBlsCpi(raw,release,now=new Date()){
  const metric='CPI-U all items, seasonally adjusted monthly change',value=v=>({value:v,source,metric});
  return {...release,name:release.name+' (month on month)',reference:year+'-'+String(month+1).padStart(2,'0'),url:source,actual:value(number(m[1],m[2])),...(m[3]?{previous:value(number(m[3],m[4]))}:{}),scheduleUnconfirmed:false};
 }
+export function parseBlsCpiAll(raw,release,now=new Date()){
+ const base=parseBlsCpi(raw,release,now),txt=clean(raw),month=months[Number(base.reference.slice(5))-1],year=base.reference.slice(0,4);
+ const h=new RegExp('CONSUMER PRICE INDEX\\s*-\\s*'+month+' '+year,'i'),start=txt.search(h);
+ const summary=txt.slice(start,start+2400).split(/Table A\./i)[0];
+ const dir=(w,v)=>(/decreas|fell|fall|declin/i.test(w)?-Number(v):Number(v)).toFixed(1)+'%';
+ const rows=[base],num='(increased|decreased|rose|fell|declined) (\\d+(?:\\.\\d+)?) percent';
+ const add=(label,basis,metric,pattern)=>{const m=pattern.exec(summary);if(!m||Number(m[2])>100)return;const value={value:dir(m[1],m[2]),source:base.url,metric};rows.push({...base,name:label+' — '+month+' ('+basis+')',actual:value,previous:undefined});};
+ add('CPI','year on year','CPI-U all items, unadjusted annual change',new RegExp('Over the last 12 months, the all items index '+num+' before seasonal adjustment','i'));
+ add('Core CPI','month on month','CPI-U less food and energy, seasonally adjusted monthly change',new RegExp('The index for all items less food and energy '+num+' in '+month+'\\b','i'));
+ add('Core CPI','year on year','CPI-U less food and energy, unadjusted annual change',new RegExp('The all items less food and energy index '+num+' over the year','i'));
+ return rows;
+}
 export function mergeBlsCpi(events,rows){
  const out=[...events];
- for(const r of rows){const matches=out.filter(e=>e.provider==='BLS'&&e.currency==='USD'&&e.date===r.date&&Date.parse(e.utc)===Date.parse(r.utc)&&[r.name,r.name.replace(' (month on month)','')].includes(e.name));
+ for(const r of rows){const names=[r.name];if(/^CPI — [A-Za-z]+ \(month on month\)$/.test(r.name))names.push('CPI',r.name.replace(' (month on month)',''));
+  const matches=out.filter(e=>e.provider==='BLS'&&e.currency==='USD'&&e.date===r.date&&Date.parse(e.utc)===Date.parse(r.utc)&&names.includes(e.name));
   if(matches.some(e=>e.cancelled))continue;
+  const prior=matches.find(e=>e.name===r.name);
   for(let i=out.length-1;i>=0;i--)if(matches.includes(out[i]))out.splice(i,1);
-  out.push(r);
+  out.push({...r,previous:r.previous??prior?.previous});
  }
  return out;
 }

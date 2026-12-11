@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {findGdpRelease,parseGdpRelease,parseBocPolicy,enrichOfficialMacro,BOC_POLICY,blsCpiArchive,parseBlsCpi,mergeBlsCpi,bocPressUrl,parseBocPress} from './macro-actuals.mjs';
+import {findGdpRelease,parseGdpRelease,parseBocPolicy,enrichOfficialMacro,BOC_POLICY,blsCpiArchive,parseBlsCpi,parseBlsCpiAll,mergeBlsCpi,bocPressUrl,parseBocPress} from './macro-actuals.mjs';
 const path='/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026';
 const url='https://www.bea.gov'+path;
 const headline='GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026';
@@ -25,4 +25,18 @@ test('December BLS exact CPI release monthly basis, prior period and cancellatio
 test('Canada original press release: rate and prior computed from announced change, exact date required',()=>{
  const html='<h1>Bank of Canada raises the policy rate</h1><p>December 9, 2026</p><p>The Bank of Canada today increased its target for the overnight rate by 25 basis points to 2.75%, with the Bank Rate at 3% and the deposit rate at 2.70%.</p>';
  const r=parseBocPress(html,'2026-12-09');assert.equal(r.actual.value,'2.75%');assert.equal(r.previous.value,'2.50%');assert.equal(r.actual.source,bocPressUrl('2026-12-09'));assert.throws(()=>parseBocPress(html,'2026-12-10'));
+});
+
+test('official BLS generic schedule, timezone and distinct CPI measures',async()=>{
+ const {parseBlsCalendar,mergeCollectedEvents}=await import('./official-calendar.mjs');
+ const wrap=(d,uid)=>['BEGIN:VEVENT','UID:'+uid,'DTSTART;TZID=US-Eastern:'+d,'SUMMARY:Consumer Price Index','END:VEVENT'].join('\r\n');
+ const rows=parseBlsCalendar(['BEGIN:VCALENDAR',wrap('20261110T083000','a'),wrap('20261210T083000','b'),'END:VCALENDAR'].join('\r\n'));
+ assert.equal(rows.length,2);assert.equal(rows[1].name,'CPI');assert.equal(rows[1].reference,undefined);assert.equal(rows[1].utc,'2026-12-10T13:30:00.000Z');
+ const release=rows[1],now=new Date('2026-12-11T08:00:00Z');
+ const html='<p>Thursday, December 10, 2026 USDL-26-1764</p><h1>CONSUMER PRICE INDEX - NOVEMBER 2026</h1><p>The Consumer Price Index for All Urban Consumers (CPI-U) decreased 0.1 percent on a seasonally adjusted basis in November after rising 0.4 percent in October. Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment. The index for all items less food and energy rose 0.2 percent in November. The all items less food and energy index rose 2.9 percent over the year.</p>';
+ const m=parseBlsCpiAll(html,release,now);assert.equal(m.length,4);assert.deepEqual(m.map(x=>x.actual.value),['-0.1%','3.7%','0.2%','2.9%']);assert.equal(m[1].previous,undefined);
+ assert.equal(mergeBlsCpi([release],m).length,4);
+ const curated={...release,genericSchedule:false,name:'CPI — November',reference:'2026-11'};
+ const exact=mergeCollectedEvents([curated],[release]);assert.equal(exact.length,1);assert.equal(exact[0].reference,'2026-11');
+ assert.throws(()=>parseBlsCpiAll(html.replace('NOVEMBER 2026','NOVEMBER 2025'),release,now));
 });
