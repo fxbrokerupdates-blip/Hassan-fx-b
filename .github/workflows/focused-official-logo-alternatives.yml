@@ -1,0 +1,57 @@
+name: Focused official logo alternatives
+on:
+  push:
+    branches: [release-reconciliation-20261210]
+    paths: ['.github/workflows/focused-official-logo-alternatives.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: swissquote
+            url: https://www.swissquote.com/en-mea/partners/introducing-brokers
+          - slug: fxpro
+            url: https://www.fxpro.com/playbook
+          - slug: fbs
+            url: https://fbs.com/landings/brand
+          - slug: pepperstone
+            url: https://pepperstone.com/en/about-us/press
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Inspect alternate publisher pages
+        env:
+          SLUG: ${{ matrix.slug }}
+          SOURCE: ${{ matrix.url }}
+        run: |
+          python3 -m venv /tmp/logo-venv
+          /tmp/logo-venv/bin/pip install playwright==1.51.0
+          /tmp/logo-venv/bin/python -m playwright install chromium
+          /tmp/logo-venv/bin/python - <<'PY'
+          import pathlib,os,json
+          from playwright.sync_api import sync_playwright
+          from scripts.broker_logo_bulk_review import inspect
+          output=pathlib.Path("logo-review")
+          output.mkdir()
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              context=browser.new_context(viewport={"width":1440,"height":900},accept_downloads=False,service_workers="block")
+              row=inspect(context.new_page(),{"slug":os.environ["SLUG"],"website_url":os.environ["SOURCE"]},output)
+              context.close()
+              browser.close()
+          (output/"manifest.json").write_text(json.dumps([row],indent=2)+"\n")
+          print(json.dumps({"slug":row["slug"],"state":row["state"],"candidates":len(row["candidates"])}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alternate-logo-${{ matrix.slug }}
+          path: logo-review/
+          retention-days: 7
+          if-no-files-found: error
