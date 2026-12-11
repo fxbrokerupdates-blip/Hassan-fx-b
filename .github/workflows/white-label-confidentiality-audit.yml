@@ -2,7 +2,7 @@ name: White-label confidentiality audit
 on:
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/white-label-confidentiality-audit.yml','backend/calendar-api/api/calendar/public.mjs','backend/calendar-api/api/calendar/forecasts.mjs']
+    paths: ['.github/workflows/white-label-confidentiality-audit.yml','backend/calendar-api/api/calendar/public.mjs','backend/calendar-api/api/calendar/forecasts.mjs','_config.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -85,4 +85,50 @@ jobs:
           artifacts=[a for page in data for a in page.get('artifacts',[])]
           active=[a for a in artifacts if not a.get('expired')]
           print('ARTIFACT_INVENTORY '+json.dumps({'count':len(artifacts),'active':len(active),'activeBytes':sum(a.get('size_in_bytes',0) for a in active),'contentAuditComplete':False}))
+          PY
+  pages-publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build using the same Jekyll action as production Pages
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
+        with:
+          source: ./
+          destination: ./_site
+      - name: Assert publication boundary and preserve all 102 SEO entries
+        run: |
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          from urllib.parse import urlparse
+          import xml.etree.ElementTree as ET
+          site=Path('_site')
+          sitemap=ET.parse(site/'sitemap.xml')
+          urls=[n.text for n in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+          assert len(urls)==102 and len(set(urls))==102, len(urls)
+          allowed={'pages','public','assets','index.html','sitemap.xml','robots.txt','CNAME','404.html'}
+          for url in urls:
+              u=urlparse(url)
+              assert u.scheme=='https' and u.hostname=='www.forexbrokerupdates.com'
+              relative=u.path.strip('/')
+              route=Path(relative)/'index.html' if relative else Path('index.html')
+              assert (site/route).is_file(),str(route)
+              assert (site/route).read_bytes()==route.read_bytes(),str(route)
+              allowed.add(route.parts[0])
+          assert (site/'pages/index.html').read_bytes()==Path('pages/index.html').read_bytes()
+          assets=['app.js','calendar-api.js','markets.js','config.js','member.js','calculators.js','styles.css','calendar-history.json']
+          for name in assets:
+              p=Path('pages')/name
+              assert (site/p).is_file() and (site/p).read_bytes()==p.read_bytes(),name
+          prohibited=[]
+          for p in site.rglob('*'):
+              if not p.is_file():continue
+              rel=p.relative_to(site)
+              if rel.parts[0] not in allowed or p.suffix=='.map' or '.test.' in p.name or p.name in ('vercel.json','README.md') or p.name.startswith('.env'):
+                  prohibited.append(str(rel))
+          assert not prohibited, 'Unexpected published implementation/configuration paths: '+str(prohibited[:20])
+          print('PUBLICATION_BOUNDARY '+json.dumps({'seoEntries':len(urls),'publishedFiles':sum(p.is_file() for p in site.rglob('*')),'privateImplementationFiles':0,'sourceMaps':0,'staticAssetsPreserved':True}))
           PY
