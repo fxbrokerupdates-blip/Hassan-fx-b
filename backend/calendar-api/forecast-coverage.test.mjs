@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../../pages/calendar-api.js',import.meta.url),'utf8');
 const context={window:{},Intl,Date,URL};
-vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range})'),context);
-const {forecastResponse,mergeForecast,coverage,range}=context.window.FXCalendar;
+vm.runInNewContext(source.replace('Object.freeze({mount,reset})','Object.freeze({mount,reset,forecastResponse,mergeForecast,coverage,range,releaseState,surprise})'),context);
+const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise}=context.window.FXCalendar;
 const now=Date.parse('2026-12-10T12:00:00Z'),utc='2026-12-10T13:30:00Z';
 const event=(name,currency='USD',extra={})=>({name,currency,utc,date:utc.slice(0,10),impact:'High',provider:'Official',...extra});
 const cache=(rows,success=now)=>({rows,success,status:'available'});
@@ -52,3 +52,6 @@ test('UK CPI and US PCE exact-basis semantic matching preserves separate measure
 });
 
 test('recover consensus from a single-source schedule confirmed by exact official time and identity',()=>{const a=event('Nonfarm Payrolls','USD',{reference:'2026-11'});const b=event('Nonfarm Payrolls','USD',{id:'single',secondary:true,period:'2026-11',scheduleUnconfirmed:true,confidence:'single_source',providerStatus:'scheduled',forecast:forecast('85K'),previous:forecast('90K'),actual:forecast('99K')});const m=mergeForecast([a],cache([b]),now);assert.equal(m.length,1);assert.equal(m[0].forecast.value,'85K');assert.equal(m[0].previous,undefined);assert.equal(m[0].actual,undefined);for(const patch of [{confidence:'sources_disagree'},{providerStatus:'tentative'}])assert.equal(mergeForecast([a],cache([{...b,...patch}]),now)[0].forecast,undefined);assert.equal(mergeForecast([{...a,scheduleUnconfirmed:true}],cache([b]),now)[0].forecast,undefined);assert.equal(mergeForecast([a],cache([{...b,period:'2026-10'}]),now)[0].forecast,undefined);});
+
+test('forward excludes earlier local dates and rolls over across year/week boundaries',()=>{const dates=['2026-12-30T15:59:00Z','2026-12-30T16:00:00Z','2026-12-31T16:00:00Z','2027-01-03T16:00:00Z'].map((utc,i)=>event('event '+i,'USD',{utc,date:utc.slice(0,10)}));const tz='Asia/Kuala_Lumpur';assert.equal(range(dates,'forward',tz,new Date('2026-12-31T15:59:59Z')).length,3);assert.equal(range(dates,'forward',tz,new Date('2026-12-31T16:00:00Z')).length,2);assert.equal(range(dates,'today',tz,new Date('2026-12-31T16:00:00Z')).length,1);assert.equal(range(dates,'next-week',tz,new Date('2026-12-31T16:00:00Z')).length,1);assert.equal(range(dates,'yesterday',tz,new Date('2026-12-31T16:00:00Z')).length,1);});
+test('release lifecycle and numerical surprises do not imply currency direction',()=>{const e=event('CPI YoY');assert.equal(releaseState(e,now),'Upcoming');assert.equal(releaseState(e,Date.parse(utc)),'Awaiting result');assert.equal(releaseState({...e,actual:forecast('2.1%')},Date.parse(utc)),'Released');assert.equal(releaseState({...e,cancelled:true},now),'Cancelled');assert.equal(surprise({...e,actual:forecast('2.1%'),forecast:forecast('2.0%')}),'above');assert.equal(surprise({...e,actual:forecast('2K'),forecast:forecast('2%')}),null);assert.equal(surprise({...e,actual:forecast('2%'),forecast:forecast('1%'),forecastConflict:true}),null);});
