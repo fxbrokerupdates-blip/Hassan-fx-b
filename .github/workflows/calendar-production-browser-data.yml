@@ -76,7 +76,9 @@ jobs:
                       try:
                           if REQUIRE_ARCHIVE_STATUS:
                               page.wait_for_function("() => Array.from(document.styleSheets).some(s=>s.href?.includes('design-system.css?v=20261212-v4-seo-v1')) && getComputedStyle(document.documentElement).overflowX==='clip'",timeout=12000)
-                          page.wait_for_function("() => !!document.querySelector('[data-range=forward]') && [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.cells[5]?.querySelector('span,a')?.textContent.trim()!=='—')",timeout=30000)
+                          page.wait_for_function("() => !!document.querySelector('[data-range=forward]') && [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>{const v=r.cells[5]?.querySelector('span,a')?.textContent.trim();return !!v&&v!=='—'})",timeout=30000)
+                          if network.get('narwhal')!=200:
+                              page.wait_for_event('response',predicate=lambda r:r.url.startswith(NARWHAL) and r.status==200,timeout=30000)
                           assert network.get('narwhal')==200,network
                           narwhal=responses['narwhal'].json()
                           assert narwhal['status'] in ('success','partial') and any(e.get('forecast',{}).get('value') for e in narwhal['events'])
@@ -85,7 +87,9 @@ jobs:
                           if attempt==5: raise
                           time.sleep(10)
                   page.locator('#fx-calendar .fx-ec-controlbar').wait_for(timeout=30000)
-                  page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.cells[5]?.querySelector('span,a')?.textContent.trim()!=='—')",timeout=45000)
+                  page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>{const v=r.cells[5]?.querySelector('span,a')?.textContent.trim();return !!v&&v!=='—'})",timeout=45000)
+                  if network.get('consensus')!=200:
+                      page.wait_for_event('response',predicate=lambda r:r.url.startswith(FEED) and r.status==200,timeout=30000)
                   assert network.get('consensus')==200,network
                   consensus=responses['consensus'].json()
                   assert any(e.get('forecast') for e in consensus['events'])
