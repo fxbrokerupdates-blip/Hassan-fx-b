@@ -1,0 +1,131 @@
+name: Eurostat official subscription discovery
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/calendar-eurostat-discovery.yml']
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Inspect publisher's rendered subscription control
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install chromium --with-deps
+          python - <<'PY'
+          import re, urllib.parse, urllib.request
+          from playwright.sync_api import sync_playwright
+          url='https://ec.europa.eu/eurostat/subscribe/ics.format'
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              context=browser.new_context(permissions=['clipboard-read','clipboard-write'])
+              page=context.new_page()
+              page.goto(url,wait_until='domcontentloaded',timeout=45000)
+              for name in ['Copy URL','Copy link','Copy','Subscribe']:
+                  button=page.get_by_role('button',name=re.compile('^'+name+'
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request, urllib.parse, html
+          from html.parser import HTMLParser
+          root='https://ec.europa.eu/eurostat/subscribe/ics.format'
+          def get(url,limit=2000000):
+              request=urllib.request.Request(url,headers={'User-Agent':'FXBrokerUpdates official subscription verification','Accept':'text/html, text/calendar, application/javascript, */*'})
+              with urllib.request.urlopen(request,timeout=15) as response:
+                  if urllib.parse.urlsplit(response.geturl()).hostname!='ec.europa.eu': raise ValueError('Unexpected origin')
+                  data=response.read(limit+1)
+                  if len(data)>limit: raise ValueError('Response exceeds limit')
+                  return data.decode('utf-8','replace')
+          source=get(root)
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  for key,value in attrs:
+                      if value and ('ics' in value.lower() or 'calendar' in value.lower()):
+                          if key in ('src','href','data-url','data-href','data-clipboard-text','value'): self.urls.append(value)
+          parser=Links();parser.feed(source)
+          candidates=set()
+          for value in parser.urls+re.findall(r'https?://[^\s"\x27<>]+',html.unescape(source)):
+              u=urllib.parse.urljoin(root,html.unescape(value))
+              p=urllib.parse.urlsplit(u)
+              if p.scheme=='https' and p.hostname=='ec.europa.eu' and p.path.startswith('/eurostat/') and not p.username and not p.password and not p.fragment and re.search(r'\.ics(?:$|/)',p.path,re.I):
+                  candidates.add(u)
+          print('Publisher-provided calendar links:',len(candidates))
+          for u in sorted(candidates)[:10]:
+              try:
+                  body=get(u)
+                  if body.lstrip().startswith('BEGIN:VCALENDAR') and 'BEGIN:VEVENT' in body and 'END:VCALENDAR' in body:
+                      print('VERIFIED_PUBLIC_ICS',u)
+                      print('VEVENT count:',body.count('BEGIN:VEVENT'))
+                      break
+              except Exception as error:
+                  print('Candidate unavailable:',type(error).__name__)
+          else:
+              raise RuntimeError('No directly exposed iCalendar subscription URL; publisher copy button must be inspected in browser')
+          PY
+,re.I))
+                  if button.count()==1 and button.is_visible():
+                      button.click(timeout=5000)
+                      candidate=page.evaluate('navigator.clipboard.readText()')
+                      parts=urllib.parse.urlsplit(candidate)
+                      if parts.scheme=='webcal':
+                          candidate='https:'+candidate.split(':',1)[1]
+                          parts=urllib.parse.urlsplit(candidate)
+                      if parts.scheme!='https' or parts.hostname!='ec.europa.eu' or not parts.path.startswith('/eurostat/') or parts.username or parts.password or parts.fragment:
+                          continue
+                      with urllib.request.urlopen(candidate,timeout=20) as r:
+                          assert urllib.parse.urlsplit(r.geturl()).hostname=='ec.europa.eu'
+                          data=r.read(2000001)
+                      assert len(data)<=2000000 and data.lstrip().startswith(b'BEGIN:VCALENDAR') and b'BEGIN:VEVENT' in data
+                      print('VERIFIED_PUBLIC_ICS',candidate)
+                      print('VEVENT count:',data.count(b'BEGIN:VEVENT'))
+                      break
+              else:
+                  print('Visible button labels:',[x[:100] for x in page.get_by_role('button').all_text_contents()][:30])
+                  raise RuntimeError('Official subscription control not resolved')
+              browser.close()
+          PY
+      - name: Discover publisher-provided public subscription URL
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request, urllib.parse, html
+          from html.parser import HTMLParser
+          root='https://ec.europa.eu/eurostat/subscribe/ics.format'
+          def get(url,limit=2000000):
+              request=urllib.request.Request(url,headers={'User-Agent':'FXBrokerUpdates official subscription verification','Accept':'text/html, text/calendar, application/javascript, */*'})
+              with urllib.request.urlopen(request,timeout=15) as response:
+                  if urllib.parse.urlsplit(response.geturl()).hostname!='ec.europa.eu': raise ValueError('Unexpected origin')
+                  data=response.read(limit+1)
+                  if len(data)>limit: raise ValueError('Response exceeds limit')
+                  return data.decode('utf-8','replace')
+          source=get(root)
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  for key,value in attrs:
+                      if value and ('ics' in value.lower() or 'calendar' in value.lower()):
+                          if key in ('src','href','data-url','data-href','data-clipboard-text','value'): self.urls.append(value)
+          parser=Links();parser.feed(source)
+          candidates=set()
+          for value in parser.urls+re.findall(r'https?://[^\s"\x27<>]+',html.unescape(source)):
+              u=urllib.parse.urljoin(root,html.unescape(value))
+              p=urllib.parse.urlsplit(u)
+              if p.scheme=='https' and p.hostname=='ec.europa.eu' and p.path.startswith('/eurostat/') and not p.username and not p.password and not p.fragment and re.search(r'\.ics(?:$|/)',p.path,re.I):
+                  candidates.add(u)
+          print('Publisher-provided calendar links:',len(candidates))
+          for u in sorted(candidates)[:10]:
+              try:
+                  body=get(u)
+                  if body.lstrip().startswith('BEGIN:VCALENDAR') and 'BEGIN:VEVENT' in body and 'END:VCALENDAR' in body:
+                      print('VERIFIED_PUBLIC_ICS',u)
+                      print('VEVENT count:',body.count('BEGIN:VEVENT'))
+                      break
+              except Exception as error:
+                  print('Candidate unavailable:',type(error).__name__)
+          else:
+              raise RuntimeError('No directly exposed iCalendar subscription URL; publisher copy button must be inspected in browser')
+          PY
