@@ -277,7 +277,7 @@ async function renderHistory(section,e,zone){
 
 function showDetails(host,e,zone){
  const dialog=make('dialog');dialog.className='fx-ec-detail';const title=make('h2',shortName(e)),close=make('button','Close');close.type='button';close.className='btn outline';close.onclick=()=>dialog.close();dialog.append(title,make('p',e.currency+' · '+e.impact+' impact · '+e.provider));if(shortName(e)!==e.name)dialog.append(make('p','Official event: '+e.name));
- const d=e.utc?new Date(e.utc):null;const state=releaseState(e,Date.now());dialog.append(make('p',(d?new Intl.DateTimeFormat('en-GB',{timeZone:zone,dateStyle:'medium',timeStyle:'short'}).format(d):e.date)+' · '+state));
+ const d=e.utc?new Date(e.utc):null;const state=releaseState(e,Date.now());dialog.append(make('p',(d&&!['Tentative','Delayed'].includes(state)?new Intl.DateTimeFormat('en-GB',{timeZone:zone,dateStyle:'medium',timeStyle:'short'}).format(d):e.date)+' · '+state));
  const dl=make('dl');for(const [label,v] of [['Actual',e.actual],['Forecast',e.forecast],['Previous',e.previous],['Revised',e.revisedPrevious]]){dl.append(make('dt',label));const dd=make('dd');dd.append(v?valueLink(v):make('span','Not available'));if(v?.updatedAt)dd.append(make('small',' · Provider recorded update: '+v.updatedAt));dl.append(dd)}dialog.append(dl,link(e.url,e.secondary?'Calendar provider ↗':'Official publisher ↗'),close);const history=make('section','Loading official release history…');history.className='fx-ec-history';dialog.insertBefore(history,close);host.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();void renderHistory(history,e,zone);
 }
 function mount(host,filters,force=false){
