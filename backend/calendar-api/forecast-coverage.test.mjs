@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../../pages/calendar-api.js',import.meta.url),'utf8');
 const context={window:{},Intl,Date,URL,AbortSignal,TextEncoder};
-vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive,exportRows,calendarExport,canRemind,reminderKey,reminderMessages})'),context);
+vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive,exportRows,calendarExport,canRemind,reminderKey,reminderMessages,observeActualTransitions})'),context);
 const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive}=context.window.FXCalendar;
 const now=Date.parse('2026-12-10T12:00:00Z'),utc='2026-12-10T13:30:00Z';
 const event=(name,currency='USD',extra={})=>({name,currency,utc,date:utc.slice(0,10),impact:'High',provider:'Official',...extra});
@@ -185,4 +185,22 @@ test('opt-in tab reminders fire only at the scheduled time and cancel on explici
  const reminders=make();assert.match(reminderMessages(reminders,[e],due)[0],/scheduled release time reached/);assert.equal(reminders.size,0);
  assert.match(reminderMessages(make(),[{...e,cancelled:true}],due)[0],/cancelled/);
  assert.match(reminderMessages(make(),[{...e,utc:'2026-12-10T14:30:00Z'}],due)[0],/cancelled/);
+});
+
+test('Fed target ranges count as official released observations but never scalar surprises',()=>{
+ const e=event('FOMC policy meeting — final day','USD',{provider:'Federal Reserve',utc:'2026-12-09T19:00:00Z',actual:{value:'4.00–4.25%',metric:'Federal funds target range'},previous:{value:'3.75–4.00%',metric:'Federal funds target range'},forecast:forecast('4.25%')});
+ const m=coverage([e],now);assert.equal(m.actual,1);assert.equal(m.previous,1);assert.equal(surprise(e),null);
+ assert.equal(coverage([{...e,actual:{...e.actual,value:'5–4%'}}],now).actual,0);
+});
+test('observed publication latency is only recorded for newly visible official actual with exact evidence',()=>{
+ const observe=context.window.FXCalendar.observeActualTransitions,source='https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm';
+ const before=event('Fed','USD',{provider:'Federal Reserve',utc:'2026-12-09T19:00:00Z'});
+ const after={...before,publishedAt:before.utc,publicationTimeSource:source,actual:{value:'4%',source}};
+ const api='2026-12-09T19:00:05Z',render='2026-12-09T19:00:06Z';
+ assert.equal(observe([before],[after],api,render)[0].publicationToBrowserObservedMs,6000);
+ assert.equal(observe([before],[after],api,render)[0].publicationToApiObservedMs,5000);
+ assert.equal(observe([],[after],api,render).length,0);
+ assert.equal(observe([after],[after],api,render).length,0);
+ assert.equal(observe([before],[{...after,publicationTimeSource:'https://example.org'}],api,render).length,0);
+ assert.equal(observe([before],[after],api,'2026-12-09T18:59:00Z').length,0);
 });

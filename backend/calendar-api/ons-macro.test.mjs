@@ -30,3 +30,11 @@ test('original previous values and revised values retain separate sources in exa
  const archived=archiveOnsMacro([a,b],new Date('2026-12-12'));assert.equal(archived.find(x=>x.reference_period==='2026-10'&&x.value_kind==='previous').source_url,a.url);
  assert.equal(reconcileOnsVintages([{...a,reference:'2026-08'},b])[1].revisedPrevious,undefined);
 });
+
+test('monthly GDP year-on-year is recovered only from exact same-month annual comparison',()=>{
+ const r=release('GDP monthly estimate, UK: October 2026','2026-12-11'),u=gdpUrl.replace('september','october'),t=new Date('2026-12-11T08:00:00Z');
+ const h=wrap('11 December 2026','Monthly GDP saw no growth in October 2026; this follows a 0.2% growth in September 2026.','Compared with the same month a year ago, GDP in October 2026 is estimated to be 2.2% higher than October 2025.');
+ const get=raw=>parseOnsMacro(raw,u,r,t).find(e=>e.series_key==='uk-gdp-monthly-yoy');
+ assert.equal(get(h).actual.value,'2.2%');assert.equal(get(h.replace('higher','lower')).actual.value,'-2.2%');
+ assert.equal(get(h.replace('than October 2025','than October 2024')),undefined);
+});

@@ -154,6 +154,47 @@ jobs:
                   assert page.locator('#fx-calendar dialog dl').get_by_text('Forecast',exact=True).count()==1
                   page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
                   assert result['rendered']==result['uniqueDisplayKeys'],result
+                  if REQUIRE_ARCHIVE_STATUS:
+                      from pathlib import Path
+                      for fmt in ('CSV','JSON','ICS'):
+                          btn=page.get_by_role('button',name='Export authorized ONS '+fmt,exact=True)
+                          assert btn.is_enabled(),(name,fmt)
+                          with page.expect_download(timeout=15000) as info:
+                              btn.click()
+                          downloaded=info.value
+                          content=Path(downloaded.path()).read_text(encoding='utf-8')
+                          assert downloaded.suggested_filename.endswith('.'+fmt.lower())
+                          assert 'narwhalapi.com' not in content and 'showmytrades.com' not in content
+                          if fmt=='JSON':
+                              payload=json.loads(content)
+                              assert payload['events'] and all(x['currency']=='GBP' and 'forecast' not in x for x in payload['events'])
+                          elif fmt=='CSV':
+                              import csv,io
+                              records=list(csv.DictReader(io.StringIO(content)))
+                              assert records and all(x['currency']=='GBP' for x in records)
+                          else:
+                              assert 'BEGIN:VCALENDAR' in content and 'BEGIN:VEVENT' in content and 'DTSTART:' in content
+                          print('LIVE_EXPORT '+json.dumps({'viewport':name,'format':fmt,'bytes':len(content.encode()),'restrictedExcluded':True}),flush=True)
+                      upcoming=page.locator('#fx-calendar .fx-ec-release').filter(has=page.locator('[data-calendar-due]'))
+                      armed=False
+                      for ix in range(min(upcoming.count(),80)):
+                          b=upcoming.nth(ix).locator('.fx-ec-event-button')
+                          b.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
+                          b.click()
+                          dialog=page.locator('#fx-calendar dialog[open]')
+                          dialog.wait_for()
+                          remind=dialog.get_by_role('button',name='Remind me in this tab',exact=True)
+                          if remind.count():
+                              remind.click()
+                              cancel=dialog.get_by_role('button',name='Cancel reminder',exact=True)
+                              assert cancel.get_attribute('aria-pressed')=='true'
+                              cancel.click()
+                              assert remind.get_attribute('aria-pressed')=='false'
+                              armed=True
+                          dialog.get_by_role('button',name='Close',exact=True).click()
+                          if armed: break
+                      assert armed,'No confirmed future official release available for reminder interaction'
+                      print('LIVE_REMINDER '+json.dumps({'viewport':name,'armed':True,'cancelled':True}),flush=True)
                   # A real retained release from 2024 must be accessible after the 48-hour provider window.
                   page.locator('#fx-calendar .fx-ec-more summary').click()
                   page.get_by_label('Calendar date range').select_option('custom')

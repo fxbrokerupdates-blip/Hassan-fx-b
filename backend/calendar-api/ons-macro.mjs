@@ -47,6 +47,9 @@ export function parseOnsMacro(raw,url,release,now=new Date()){
   if(prior){const current=prior[1]===undefined?'0.0%':sign(prior[0].split(' in ')[0],prior[1]);if(prior[2]!==undefined){p=sign(prior[3],prior[2]);r=current;}else p=current;}
   if(!prior){const follow=new RegExp('(?:this follows|following) (?:a )?'+n+'% (growth|fall|rise|increase|decline) in '+x.priorMonth+' '+x.priorYear+'(?=[,;.]| and |$)','i').exec(tail);const zero=new RegExp('(?:this follows|following) (?:no growth|zero growth) in '+x.priorMonth+' '+x.priorYear+'(?=[,;.]| and |$)','i').exec(tail);if(follow)p=sign(follow[2],follow[1]);else if(zero)p='0.0%';}
   add('uk-gdp-mom','GDP','month on month',m[2]===undefined?'0.0%':sign(m[1],m[2]),p,r);
+  const annual=new RegExp('Compared with the same month a year ago, GDP (?:in '+x.month+' '+x.year+' is estimated to be '+n+'% (higher|lower) than '+x.month+' '+(Number(x.year)-1)+'|is estimated to be '+n+'% (higher|lower) in '+x.month+' '+x.year+')[.\\s]','i').exec(txt);
+  if(annual)add('uk-gdp-monthly-yoy','GDP','year on year',sign((annual[2]||annual[4])==='lower'?'fall':'rise',annual[1]||annual[3]));
+
   // Additional measures require explicit matching reference windows, not inferred values.
   const fig=new RegExp('Real GDP (grew|fell|increased|decreased) by '+n+'% in the three months to '+x.month+' '+x.year+'(?:, following (?:a )?(growth|fall|increase|decline) of '+n+'% in the three months to '+x.priorMonth+' '+x.priorYear+')?','i').exec(txt);
   if(fig)add('uk-gdp-3m3m','GDP','three months on three months',sign(fig[1],fig[2]),fig[4]!==undefined?sign(fig[3],fig[4]):undefined);
