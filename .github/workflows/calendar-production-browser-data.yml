@@ -125,7 +125,10 @@ jobs:
                   page.get_by_label('To date').fill('2024-02-06')
                   page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.cells[4]?.textContent.includes('4.35%'))",timeout=20000)
                   archive_row=page.locator('#fx-calendar .fx-ec-release').filter(has_text='Cash rate target').first
-                  archive_row.locator('.fx-ec-event-button').click()
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  archive_button=archive_row.locator('.fx-ec-event-button')
+                  archive_button.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
+                  archive_button.click()
                   page.locator('#fx-calendar dialog .fx-ec-history-chart').wait_for(timeout=20000)
                   assert page.locator('#fx-calendar dialog .fx-ec-history-scroll tbody tr').count()>=24
                   page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
