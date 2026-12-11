@@ -1,0 +1,32 @@
+name: Official China CPI acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/nbs-cpi*','backend/calendar-api/api/calendar/public.mjs','.github/workflows/calendar-nbs-cpi.yml']
+  push:
+    branches: [main]
+    paths: ['backend/calendar-api/nbs-cpi*','.github/workflows/calendar-nbs-cpi.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test backend/calendar-api/nbs-cpi.test.mjs
+      - name: Official NBS release discovery and numeric verification
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {NBS_RELEASES,nbsCpiLinks,parseNbsCpi,linkNbsPrevious} from './backend/calendar-api/nbs-cpi.mjs';
+          async function get(url){const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{Accept:'text/html','User-Agent':'FXBrokerUpdates official data acceptance'}});assert.ok(r.ok,'HTTP '+r.status);return r.text();}
+          const links=nbsCpiLinks(await get(NBS_RELEASES));assert.ok(links.some(x=>x.reference==='2026-11'));
+          const rows=linkNbsPrevious((await Promise.all(links.map(async x=>parseNbsCpi(await get(x.url),x)))).flat());
+          const latest=rows.filter(x=>x.reference==='2026-11');assert.equal(latest.length,2);
+          assert.deepEqual(latest.map(x=>x.actual.value),['0.6%','-0.2%']);
+          assert.deepEqual(latest.map(x=>x.previous?.value),['0.7%','0.0%']);
+          console.log('NBS_LIVE '+JSON.stringify({rows:rows.length,actual:latest.map(x=>x.actual.value)}));
+          JS
