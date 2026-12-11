@@ -59,6 +59,8 @@ jobs:
               browser=p.chromium.launch()
               for name,width,height in [('desktop',1440,900),('mobile',390,844)]:
                   page=browser.new_page(viewport={'width':width,'height':height},is_mobile=(name=='mobile'),has_touch=(name=='mobile'),timezone_id='Asia/Kuala_Lumpur')
+                  if REQUIRE_ARCHIVE_STATUS:
+                      page.clock.install()
                   network={}
                   def record(response):
                       for key,prefix in [('official',API),('consensus',FEED),('narwhal',NARWHAL),('archiveDatabase',DB)]:
@@ -197,6 +199,17 @@ jobs:
                               assert cancel.get_attribute('aria-pressed')=='true'
                               cancel.click()
                               assert remind.get_attribute('aria-pressed')=='false'
+                              # Use the real official event and production client. Only the browser clock is advanced.
+                              remind.click()
+                              assert cancel.get_attribute('aria-pressed')=='true'
+                              due=datetime.fromisoformat(candidate['utc'].replace('Z','+00:00'))
+                              page.clock.set_system_time(due-timedelta(milliseconds=1500))
+                              page.clock.run_for(2500)
+                              notice=page.locator('#fx-calendar [aria-live="polite"]').get_by_text('scheduled release time reached',exact=False)
+                              assert notice.count()==1,(name,candidate['name'])
+                              print('LIVE_REMINDER_DELIVERY '+json.dumps({'viewport':name,'event':candidate['name'],'clockControlled':True,'delivered':True}),flush=True)
+                              page.clock.set_system_time(datetime.now(timezone.utc))
+                              # Restore the real clock before subsequent historical checks.
                               armed=True
                           dialog.get_by_role('button',name='Close',exact=True).click()
                           if armed: break
