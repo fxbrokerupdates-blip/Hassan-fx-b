@@ -11,6 +11,7 @@ import {cpiReference,bulletinLink,parseCpiBulletin,mergeOnsCpi} from '../../ons-
 import {onsMacroIdentity,macroBulletinLink,parseOnsMacro,mergeOnsMacro} from '../../ons-macro.mjs';
 import {RBA_RATES,RBA_DECISIONS,decisionDates,cashRateDecisions,mergeRbaActuals} from '../../rba-actuals.mjs';
 import {EUROSTAT_NEWS,parseEurostatNews,mergeEurostatNews} from '../../eurostat-news.mjs';
+import {fetchBlsMirrorRows,blsMirrorEvents} from '../../bls-mirror.mjs';
 const allowed=new Set(['https://forexbrokerupdates.com','https://www.forexbrokerupdates.com']);
 const snapshot=JSON.parse(await readFile(new URL('../../snapshot.json',import.meta.url),'utf8'));
 const cache=new Map(),pending=new Map();
@@ -73,8 +74,9 @@ export default async function handler(req,res){
   const result=await Promise.allSettled(releases.map(async e=>parseBlsCpi(await download(blsCpiArchive(e.date),'text/html'),e,now)));
   const rows=result.filter(r=>r.status==='fulfilled').map(r=>r.value);if(!rows.length)throw Error('Official CPI archive unavailable');return rows;
  });
+ const blsMirror=await collect('BLS-CPI-Mirror',null,x=>x,now,async()=>{const rows=blsMirrorEvents(await fetchBlsMirrorRows(now));if(!rows.length)throw Error('Empty official mirror');return rows;});
  const records={BLS:bls,BEA:bea,ONS:ons,ECB:ecb,'Reserve Bank of Australia':rba,'Statistics Bureau of Japan':jp},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
- const rows=mergeBlsCpi(mergeEurostatNews(mergeRbaActuals(mergeOnsMacro(mergeOnsCpi(enrichPce(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCadSchedule(mergeCollectedEvents(snapshot.events,collected)),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows),pce.rows,now),cpi.rows),macro.flatMap(r=>r.rows)),rbaActual.rows),eurostat.rows),[...snapshot.events.filter(e=>e.provider==='BLS'&&/^CPI — [A-Za-z]+ \(month on month\)$/.test(e.name)&&e.actual&&e.utc&&Date.parse(e.utc)<=now.getTime()),...blsCpi.rows]);
+ const rows=mergeBlsCpi(mergeEurostatNews(mergeRbaActuals(mergeOnsMacro(mergeOnsCpi(enrichPce(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCadSchedule(mergeCollectedEvents(snapshot.events,collected)),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows),pce.rows,now),cpi.rows),macro.flatMap(r=>r.rows)),rbaActual.rows),eurostat.rows),[...snapshot.events.filter(e=>e.provider==='BLS'&&/^CPI — [A-Za-z]+ \(month on month\)$/.test(e.name)&&e.actual&&e.utc&&Date.parse(e.utc)<=now.getTime()),...blsMirror.rows,...blsCpi.rows]);
  const events=rows.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
  const upcoming=!e.utc?e.date>=now.toISOString().slice(0,10):Date.parse(e.utc)>now.getTime();
  const confirmed=!!e.uid&&!!e.utc&&fresh.has(e.provider);
@@ -83,5 +85,5 @@ export default async function handler(req,res){
  }).sort((a,b)=>(a.utc||a.date).localeCompare(b.utc||b.date)).slice(0,1000);
  // Shared CDN caching is intentional; upstream official subscription is not fetched on every browser refresh.
  res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=60');
- return res.status(200).json({schema:1,generatedAt:now.toISOString(),scheduleChecked:snapshot.scheduleChecked,sourceHealth:Object.fromEntries(Object.entries({...records,'BLS-CPI':blsCpi,'BEA-GDP':gdp,'BOC-Policy':policy,'BEA-PCE':pce,'ONS-CPI':cpi,'ONS-GDP-Monthly':macro[0],'ONS-Retail':macro[1],'ONS-GDP-Quarterly':macro[2],'RBA-Actual':rbaActual,'Eurostat-Published':eurostat}).map(([p,r])=>[p,{status:r.status,lastSuccess:r.lastSuccess,events:r.rows.length}])),mode:fresh.size?'official-schedule':'curated-only',events});
+ return res.status(200).json({schema:1,generatedAt:now.toISOString(),scheduleChecked:snapshot.scheduleChecked,sourceHealth:Object.fromEntries(Object.entries({...records,'BLS-CPI':blsCpi,'BLS-CPI-Mirror':blsMirror,'BEA-GDP':gdp,'BOC-Policy':policy,'BEA-PCE':pce,'ONS-CPI':cpi,'ONS-GDP-Monthly':macro[0],'ONS-Retail':macro[1],'ONS-GDP-Quarterly':macro[2],'RBA-Actual':rbaActual,'Eurostat-Published':eurostat}).map(([p,r])=>[p,{status:r.status,lastSuccess:r.lastSuccess,events:r.rows.length}])),mode:fresh.size?'official-schedule':'curated-only',events});
 }
