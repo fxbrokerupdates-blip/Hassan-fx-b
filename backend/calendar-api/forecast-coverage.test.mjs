@@ -106,12 +106,17 @@ test('conflicting historical values never become a displayed actual',()=>{
 
 test('read-only isolated archive database validates provenance, cursor and complete bounded pages',async()=>{
  const source=JSON.parse(readFileSync(new URL('../../pages/calendar-history.json',import.meta.url),'utf8')).rows;
- const batch=source.slice(0,275).map((row,i)=>({...row,archive_id:i+1,observed_at:row.observed_at||'2026-12-10T11:00:00Z'}));
+ // The dated seed includes December 11 releases; use a deterministic import clock after every seed release.
+ const archiveNow=Date.parse('2026-12-11T13:30:00Z');
+ const batch=source.slice(0,275).map((row,i)=>({...row,archive_id:i+1,observed_at:row.observed_at||new Date(archiveNow-1000).toISOString()}));
+ assert.ok(batch.every(row=>Date.parse(row.released_at)<=Date.parse(row.observed_at)&&Date.parse(row.observed_at)<=archiveNow));
  const fake=rows=>async(url,opts)=>{assert.match(url,/fx_calendar_official_archive/);assert.equal(opts.credentials,'omit');assert.equal(opts.redirect,'error');return {ok:true,text:async()=>JSON.stringify(rows)}};
- const result=await readDatabaseArchive(fake(batch),now);
+ const result=await readDatabaseArchive(fake(batch),archiveNow);
  assert.equal(result.source,'database');assert.equal(result.rows.length,275);assert.equal(result.rows[0].archive_id,undefined);
- await assert.rejects(()=>readDatabaseArchive(fake(batch.slice(0,274)),now),/Incomplete/);
- await assert.rejects(()=>readDatabaseArchive(fake([{...batch[0],source_url:'https://example.com/private'},...batch.slice(1)]),now),/Invalid archive observation/);
- await assert.rejects(()=>readDatabaseArchive(fake([{...batch[0],released_at:'2027-01-01T00:00:00Z'},...batch.slice(1)]),now),/Invalid archive observation/);
- await assert.rejects(()=>readDatabaseArchive(fake([batch[0],batch[0],...batch.slice(2)]),now),/Invalid archive observation/);
+ await assert.rejects(()=>readDatabaseArchive(fake(batch.slice(0,274)),archiveNow),/Incomplete/);
+ await assert.rejects(()=>readDatabaseArchive(fake([{...batch[0],source_url:'https://example.com/private'},...batch.slice(1)]),archiveNow),/Invalid archive observation/);
+ await assert.rejects(()=>readDatabaseArchive(fake([{...batch[0],released_at:'2027-01-01T00:00:00Z'},...batch.slice(1)]),archiveNow),/Invalid archive observation/);
+ await assert.rejects(()=>readDatabaseArchive(fake([batch[0],batch[0],...batch.slice(2)]),archiveNow),/Invalid archive observation/);
+ await assert.rejects(()=>readDatabaseArchive(fake([{...batch[0],observed_at:new Date(Date.parse(batch[0].released_at)-1000).toISOString()},...batch.slice(1)]),archiveNow),/Invalid archive observation/);
+ await assert.rejects(()=>readDatabaseArchive(fake([{...batch[0],observed_at:new Date(archiveNow+61000).toISOString()},...batch.slice(1)]),archiveNow),/Invalid archive observation/);
 });
