@@ -1,0 +1,51 @@
+name: Trading session time and DST acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'pages/calculators.js'
+      - '.github/workflows/trading-session-time-acceptance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'pages/calculators.js'
+      - '.github/workflows/trading-session-time-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  sessions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test the actual session engine
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const ctx={window:{}};
+          vm.runInNewContext(fs.readFileSync('pages/calculators.js','utf8'),ctx);
+          const {sessionSnapshot,calculate}=ctx.window.FXCalculators;
+          const at=(iso,name)=>sessionSnapshot(Date.parse(iso)).find(s=>s.name===name);
+          const check=(iso,name,open,next)=>{
+            const s=at(iso,name);
+            assert.equal(s.open,open,name+' '+iso);
+            assert.equal(new Date(s.next).toISOString(),next);
+          };
+          check('2026-12-11T16:30:00Z','London',true,'2026-12-11T17:00:00.000Z');
+          check('2026-12-11T17:00:00Z','London',false,'2026-12-14T08:00:00.000Z');
+          check('2026-07-06T06:59:00Z','London',false,'2026-07-06T07:00:00.000Z');
+          check('2026-07-06T11:59:00Z','New York',false,'2026-07-06T12:00:00.000Z');
+          check('2026-12-14T12:59:00Z','New York',false,'2026-12-14T13:00:00.000Z');
+          check('2026-12-13T20:59:00Z','Sydney',false,'2026-12-13T21:00:00.000Z');
+          check('2026-07-05T21:59:00Z','Sydney',false,'2026-07-05T22:00:00.000Z');
+          check('2026-12-13T23:59:00Z','Tokyo',false,'2026-12-14T00:00:00.000Z');
+          const overlap=sessionSnapshot(Date.parse('2026-12-14T14:00:00Z')).filter(s=>s.open).map(s=>s.name).join(',');
+          assert.equal(overlap,'London,New York');
+          assert.equal(calculate('pip',{lots:1,contract:100000,pip:0.0001,fx:1})[0][1],10);
+          assert.throws(()=>sessionSnapshot(NaN));
+          console.log('PASS: 8 transition checks, active overlap, existing pip calculator, invalid timestamp');
+          JS
