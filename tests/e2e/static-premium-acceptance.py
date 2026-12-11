@@ -236,7 +236,10 @@ with sync_playwright() as p:
                     page.locator("#ec-reset").click()
                     check(f"{w} calendar reset",page.locator("#ec-country").input_value()=="all" and page.locator('[data-ec-impact="medium-high"]').get_attribute("aria-pressed")=="true")
                     check(f"{w} calendar full width",page.locator("#fx-calendar").evaluate("(e)=>e.getBoundingClientRect().right<=innerWidth+1"))
-                    check(f"{w} calendar source fallback",page.locator("#fx-calendar .fx-ec-data-status summary").inner_text()=="Data information & downloads")
+                    check(f"{w} no optional calendar source menu",page.locator("#fx-calendar .fx-ec-data-status, #fx-calendar [data-source-diagnostics], #fx-calendar [data-archive-source]").count()==0)
+                    check(f"{w} calendar retains generic accuracy disclosure",page.locator("#fx-calendar").get_by_text("Data may be delayed. Forecasts are estimates.",exact=False).is_visible())
+                    check(f"{w} calendar retains mandatory attribution",page.locator("#fx-calendar").get_by_text("Data by Narwhal API",exact=True).is_visible())
+                    check(f"{w} no optional calendar downloads",all(page.get_by_role("button",name="Export authorized ONS "+fmt,exact=True).count()==0 for fmt in ("CSV","JSON","ICS")))
                 if name=="markets":
                     check(f"{w} markets shared shell",page.locator(".mv-enterprise.bd-enterprise").count()==1)
                     check(f"{w} markets shared navigation",page.locator("#nav .fx-nav-primary").count()==7)

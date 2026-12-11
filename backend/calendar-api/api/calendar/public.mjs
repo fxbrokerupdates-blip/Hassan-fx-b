@@ -34,6 +34,19 @@ async function collect(provider,url,parse,now,loader=download){
   cache.set(provider,record);return record;
  })();pending.set(provider,task);try{return await task}finally{pending.delete(provider)}
 }
+// Explicitly project the calendar display contract. Do not spread arbitrary collector metadata.
+export function publicOfficialEvent(event){
+ const result={};
+ for(const key of ['id','date','utc','currency','country','name','provider','url','impact','reference','period','series_key','release_stage','scheduleStatus','scheduleUnconfirmed','cancelled','publishedAt','publicationTimeSource','attribution','license','forecastConflict','secondary','confidence','providerStatus'])if(Object.hasOwn(event,key))result[key]=event[key];
+ for(const field of ['actual','forecast','previous','revisedPrevious']){
+  const value=event[field];
+  if(!value||typeof value!=='object')continue;
+  const projected={};
+  for(const key of ['value','source','metric','note','updatedAt'])if(Object.hasOwn(value,key))projected[key]=value[key];
+  result[field]=projected;
+ }
+ return result;
+}
 export default async function handler(req,res){
  const origin=req.headers.origin;
  res.setHeader('Vary','Origin');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','no-store');
@@ -86,7 +99,7 @@ export default async function handler(req,res){
  const confirmed=!!e.uid&&!!e.utc&&fresh.has(e.provider);
  const {uid,sequence,reference,...publicRow}=e;
  const verifiedReference=typeof reference==='string'&&/^(?:\d{4}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?|\d{4}-Q[1-4]|\d{4})$/.test(reference)?reference:undefined;
- return {...publicRow,reference:verifiedReference,scheduleUnconfirmed:!!e.scheduleUnconfirmed||upcoming&&!confirmed,cancelled:!!e.cancelled,actual:upcoming?undefined:e.actual,revisedPrevious:upcoming?undefined:e.revisedPrevious};
+ return publicOfficialEvent({...publicRow,reference:verifiedReference,scheduleUnconfirmed:!!e.scheduleUnconfirmed||upcoming&&!confirmed,cancelled:!!e.cancelled,actual:upcoming?undefined:e.actual,revisedPrevious:upcoming?undefined:e.revisedPrevious});
  }).sort((a,b)=>(a.utc||a.date).localeCompare(b.utc||b.date)).slice(0,1000);
  // Shared CDN caching is intentional; upstream official subscription is not fetched on every browser refresh.
  res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=60');

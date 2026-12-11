@@ -8,8 +8,8 @@ test('skip separately marked terms, indicative dates, and duplicate values',()=>
 test('preserve distinct reference periods and currency units',()=>{const rows=displayRows([{...r,values:[{...r.values[0],period:'2026-10'},r.values[0],{measure:'trade_balance',unit:'currency',currency:'USD',scale:'billions',consensus:'-1.5'}]}],now);assert.equal(rows.length,3);assert.equal(rows[2].forecast.value,'-1.5 USD billions');assert.notEqual(rows[0].id,rows[1].id);});
 test('authenticated bounded query, no calls without key and no paid fallback',async()=>{assert.equal((await acquire({key:'',now})).calls,0);let n=0;const p=await acquire({key:'fixture',now,fetcher:async(u,o)=>{assert.equal(o.headers.Authorization,'Bearer fixture');assert.equal(u.hostname,'api.narwhalapi.com');n++;return {ok:false,status:402}}});assert.equal(n,1);assert.equal(p.rows.length,0);assert.equal(p.status,'http_402');});
 
-import forecastHandler,{createForecastCache} from './api/calendar/forecasts.mjs';
-test('bare request tolerates platform routing metadata; caller query cannot override fixed acquisition',async()=>{const saved=process.env.NARWHAL_API_KEY;delete process.env.NARWHAL_API_KEY;const response=()=>({headers:{},setHeader(k,v){this.headers[k]=v},status(n){this.code=n;return this},json(b){this.body=b;return this}});try{let res=response();await forecastHandler({method:'GET',url:'/api/calendar/forecasts',query:{__vercel_route:'forecasts'},headers:{}},res);assert.equal(res.code,200);assert.equal(res.body.status,'missing_credentials');res=response();await forecastHandler({method:'GET',url:'/api/calendar/forecasts?start_date=2020-01-01',query:{start_date:'2020-01-01'},headers:{}},res);assert.equal(res.code,200);assert.equal(res.body.status,'missing_credentials');}finally{if(saved!==undefined)process.env.NARWHAL_API_KEY=saved;}});
+import forecastHandler,{createForecastCache,publicForecastSnapshot} from './api/calendar/forecasts.mjs';
+test('bare request tolerates platform routing metadata; caller query cannot override fixed acquisition',async()=>{const saved=process.env.NARWHAL_API_KEY;delete process.env.NARWHAL_API_KEY;const response=()=>({headers:{},setHeader(k,v){this.headers[k]=v},status(n){this.code=n;return this},json(b){this.body=b;return this}});try{let res=response();await forecastHandler({method:'GET',url:'/api/calendar/forecasts',query:{__vercel_route:'forecasts'},headers:{}},res);assert.equal(res.code,200);assert.equal(res.body.status,'unavailable');assert.equal('diagnostics' in res.body,false);assert.equal('refreshStatus' in res.body,false);res=response();await forecastHandler({method:'GET',url:'/api/calendar/forecasts?start_date=2020-01-01',query:{start_date:'2020-01-01'},headers:{}},res);assert.equal(res.code,200);assert.equal(res.body.status,'unavailable');assert.equal('diagnostics' in res.body,false);assert.equal('refreshStatus' in res.body,false);}finally{if(saved!==undefined)process.env.NARWHAL_API_KEY=saved;}});
 
 test('concurrent refreshes share one provider acquisition and hourly budget',async()=>{
  let t=now,calls=0;
@@ -36,4 +36,17 @@ test('cross-page conflicts are withheld, identical values deduplicated, currenci
 test('four-page cap remains unchanged with explicit coverage diagnostics',async()=>{
  let calls=0;const result=await acquire({key:'fixture',now,fetcher:async()=>{calls++;return {ok:true,text:async()=>JSON.stringify({releases:[r],next_cursor:'cursor-'+calls})};}});
  assert.equal(calls,4);assert.equal(result.status,'partial');assert.equal(result.rows.length,1);assert.equal(result.diagnostics.pageLimitReached,true);assert.equal(result.diagnostics.byCurrency.USD,1);
+});
+
+test('public forecast envelope excludes operational diagnostics and preserves valid data and freshness',()=>{
+ const events=[{id:'fixture'}],generatedAt='2026-12-12T00:00:00Z';
+ assert.deepEqual(publicForecastSnapshot({schema:1,status:'partial',generatedAt,events,retained:true,diagnostics:{calls:4},refreshStatus:'http_429'}),{schema:1,status:'partial',generatedAt,events,retained:true});
+ assert.deepEqual(publicForecastSnapshot({status:'missing_credentials',generatedAt,events,diagnostics:{secret:'fixture'}}),{schema:1,status:'unavailable',generatedAt,events:[]});
+});
+
+test('public forecast rows exclude unrecognized and nested operational fields',()=>{
+ const event={id:'fixture',currency:'USD',name:'Test',provider:'Narwhal',secret:'fixture-only',diagnostics:{internal:true},forecast:{value:'2.4%',source:'https://example.test',internal:'fixture-only'}};
+ const output=publicForecastSnapshot({status:'success',generatedAt:'2026-12-12T00:00:00Z',events:[event]});
+ assert.deepEqual(output.events,[{id:'fixture',currency:'USD',name:'Test',provider:'Narwhal',forecast:{value:'2.4%',source:'https://example.test'}}]);
+ assert.equal(event.forecast.internal,'fixture-only');
 });
