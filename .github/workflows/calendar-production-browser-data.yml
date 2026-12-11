@@ -143,6 +143,7 @@ jobs:
                   assert result['calendarEmbeds']==0,result
                   assert result['tableViewport']<=width+1,result
                   if REQUIRE_ARCHIVE_STATUS:
+                      print('OVERFLOW_DIAGNOSTICS '+json.dumps(page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1&&!e.closest('.fx-native-calendar-scroll,#nav,.fx-master-ticker')}).slice(0,20).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right)}))""")),flush=True)
                       assert result['documentWidth']<=width+1,result
                   event=page.locator('#fx-calendar .fx-ec-release .fx-ec-event-button').first
                   event.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
