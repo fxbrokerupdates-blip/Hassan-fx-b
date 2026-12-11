@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../../pages/calendar-api.js',import.meta.url),'utf8');
-const context={window:{},Intl,Date,URL,AbortSignal};
-vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive})'),context);
+const context={window:{},Intl,Date,URL,AbortSignal,TextEncoder};
+vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive,exportRows,calendarExport,canRemind,reminderKey,reminderMessages})'),context);
 const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive}=context.window.FXCalendar;
 const now=Date.parse('2026-12-10T12:00:00Z'),utc='2026-12-10T13:30:00Z';
 const event=(name,currency='USD',extra={})=>({name,currency,utc,date:utc.slice(0,10),impact:'High',provider:'Official',...extra});
@@ -165,4 +165,24 @@ test('ONS rolling GDP and output measures require same canonical period and coun
   assert.equal(mergeForecast([a],cache([{...b,period:'2026-09'}]),now).length,2);
   assert.equal(mergeForecast([a],cache([{...b,country:'USA'}]),now).length,2);
  }
+});
+
+test('authorized exports include only attributed first-party ONS fields and no consensus or restricted rows',()=>{
+ const {exportRows,calendarExport}=context.window.FXCalendar;
+ const url='https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026';
+ const e=event('GDP, UK','GBP',{provider:'ONS',url,attribution:'ONS: Adapted from data from the Office for National Statistics licensed under the Open Government Licence v.3.0',actual:{value:'0.0%',source:url},forecast:{value:'0.1%',source:'https://narwhalapi.com/api/economic-calendar'},previous:{value:'0.2%',source:'https://showmytrades.com/tools/economic-calendar'}});
+ const rows=[e,{...e,provider:'Narwhal'},{...e,secondary:true},{...e,attribution:undefined},{...e,url:'https://invalid.example/'},{...e,cancelled:true}];
+ assert.equal(exportRows(rows).length,1);assert.equal(exportRows(rows)[0].actual,'0.0%');assert.equal(exportRows(rows)[0].previous,undefined);
+ for(const format of ['csv','json','ics']){const payload=calendarExport(rows,format,now);assert.ok(!payload.includes('narwhalapi'));assert.ok(!payload.includes('showmytrades'));assert.ok(!payload.includes('invalid.example'));}
+ assert.match(calendarExport(rows,'ics',now),/DTSTART:20261210T133000Z/);
+ assert.ok(calendarExport([{...e,name:'=1+1'}],'csv',now).includes("\"'=1+1\""));
+});
+test('opt-in tab reminders fire only at the scheduled time and cancel on explicit schedule change',()=>{
+ const {canRemind,reminderKey,reminderMessages}=context.window.FXCalendar;
+ const e=event('GDP','GBP',{provider:'ONS'}),key=reminderKey(e),due=Date.parse(utc),make=()=>new Map([[key,{name:'GDP',due}]]);
+ assert.equal(canRemind(e,now),true);assert.equal(canRemind({...e,secondary:true},now),false);assert.equal(canRemind({...e,scheduleUnconfirmed:true},now),false);
+ assert.equal(reminderMessages(make(),[e],now).length,0);
+ const reminders=make();assert.match(reminderMessages(reminders,[e],due)[0],/scheduled release time reached/);assert.equal(reminders.size,0);
+ assert.match(reminderMessages(make(),[{...e,cancelled:true}],due)[0],/cancelled/);
+ assert.match(reminderMessages(make(),[{...e,utc:'2026-12-10T14:30:00Z'}],due)[0],/cancelled/);
 });
