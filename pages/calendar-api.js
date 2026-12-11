@@ -43,7 +43,14 @@ function identity(e){
  return n;
 }
 function explicitMonth(e){return normalizedName(e.name).match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/)?.[1]??null;}
-function sameEvent(a,b){const am=explicitMonth(a),bm=explicitMonth(b);if(am&&bm&&am!==bm)return false;const ap=a.reference||a.period,bp=b.reference||b.period;if(ap&&bp&&ap!==bp)return false;return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&(identity(a)===identity(b)||matchBlsUnadjusted(a,b)||matchBlsUnadjusted(b,a))&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
+function sameEvent(a,b){const am=explicitMonth(a),bm=explicitMonth(b);if(am&&bm&&am!==bm)return false;const ap=a.reference||a.period,bp=b.reference||b.period;if(ap&&bp&&ap!==bp)return false;return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&(identity(a)===identity(b)||matchBlsUnadjusted(a,b)||matchBlsUnadjusted(b,a)||matchOnsMeasures(a,b)||matchOnsMeasures(b,a))&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
+function matchOnsMeasures(official,secondary){
+ if(official.currency!=='GBP'||official.provider!=='ONS'||secondary.provider!=='Narwhal'||secondary.country!=='GBR')return false;
+ const period=official.reference||official.period,other=secondary.reference||secondary.period;
+ if(!period||period!==other)return false;
+ const aliases={'uk-gdp-3m3m':'gdp 3m 3m 3m','uk-industrial-production-mom':'industrial production mom','uk-construction-output-mom':'construction output mom'};
+ return !!aliases[official.series_key]&&normalizedName(secondary.name)===aliases[official.series_key];
+}
 function matchBlsUnadjusted(official,secondary){
  if(official.currency!=='USD'||official.provider!=='BLS'||secondary.provider!=='Narwhal'||secondary.country!=='USA')return false;
  const period=official.reference||official.period,other=secondary.reference||secondary.period;
