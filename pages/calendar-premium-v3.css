@@ -72,3 +72,9 @@
  .ec-enterprise .fx-ec-controlbar .fx-ec-more[open]>.fx-ec-more-content{position:static;width:100%;max-width:100%;margin-top:5px;box-shadow:none;box-sizing:border-box}
  .ec-enterprise .fx-ec-controlbar .fx-ec-more-content input[type=search]{flex:1 1 200px;min-width:120px;max-width:100%;box-sizing:border-box}
 }
+
+/* Compact public footer; licensed credit remains visible. */
+.ec-enterprise .fx-ec-forecast-credit{font-size:11px;line-height:1.5;margin:4px 0 0;overflow-wrap:anywhere}
+.ec-enterprise .fx-ec-data-status{margin:2px 0 0;font-size:11px}
+.ec-enterprise .fx-ec-data-status .fx-ec-forecast-credit{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+.ec-enterprise .fx-ec-data-status:not([open])> :not(summary){display:none}
