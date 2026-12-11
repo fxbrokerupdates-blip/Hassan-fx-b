@@ -1,5 +1,8 @@
 name: Premium enterprise static acceptance
 on:
+  pull_request:
+    branches: [main]
+    paths: ['pages/**','scripts/check-static.mjs','tests/e2e/static-premium-acceptance.py','.github/workflows/premium-enterprise-static.yml']
   push:
     branches: [main, premium-enterprise-quality]
     paths: ['pages/**','scripts/check-static.mjs','tests/e2e/static-premium-acceptance.py','.github/workflows/premium-enterprise-static.yml']
@@ -31,7 +34,7 @@ jobs:
           PID=$!
           trap 'kill "$PID" || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/pages/ >/dev/null && break; sleep 1; done
-          QA_OUTPUT=ui-evidence/before python tests/e2e/static-premium-acceptance.py || echo 'Baseline findings recorded. Candidate must pass.'
+          QA_INVENTORY_ONLY=1 QA_OUTPUT=ui-evidence/before python tests/e2e/static-premium-acceptance.py || echo 'Baseline findings recorded. Candidate must pass.'
       - name: Strict candidate browser acceptance
         run: |
           python -m http.server 8766 --bind 127.0.0.1 >/tmp/fx-after.log 2>&1 &

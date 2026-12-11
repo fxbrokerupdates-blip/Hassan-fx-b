@@ -7,6 +7,7 @@ BASE=os.environ.get("QA_BASE","http://127.0.0.1:8765")
 assert urlsplit(BASE).hostname in ("127.0.0.1","localhost")
 OUT=pathlib.Path(os.environ.get("QA_OUTPUT","ui-evidence/after")); OUT.mkdir(parents=True,exist_ok=True)
 WIDTHS=[320,390,768,1024,1366,1440,1920,2560]
+INVENTORY=os.environ.get("QA_INVENTORY_ONLY")=="1"
 BROKERS=[dict(id="qa-"+str(i),slug="qa-broker-"+str(i).zfill(2),name="QA Broker "+str(i).zfill(2),website_url="https://example.com",short_description="Isolated browser fixture, not a real broker.",headquarters="QA Region",is_sponsored=False,affiliate_disclosure="",last_verified_at="2026-12-01",founded_year=2005,platforms=["MT4","MT5","WebTrader"],account_types=["Standard"],min_deposit="USD 100",instruments=["Forex"],payment_methods=["Bank transfer"],editorial_review="",countries_served=["QA Region"]) for i in range(1,13)]
 REGS=[dict(broker_id=b["id"],regulator="FCA — QA fixture",jurisdiction="UK",status="recorded",license_number="QA-ONLY",verification_url="https://example.com",verified_at="2026-12-01") for b in BROKERS]
 RATES=[dict(currency=c,period=d,units_per_eur=v+o) for c,v in [("USD",1.1),("GBP",.85),("JPY",160),("AUD",1.65),("NZD",1.8),("CAD",1.45),("CHF",.95)] for d,o in [("2026-12-01",0),("2026-12-02",.001)]]
@@ -18,7 +19,7 @@ def intercept(route):
     if u.hostname=="showmytrades.com" and u.path=="/api/public/calendar/v1":
         ts=int(datetime.now(timezone.utc).timestamp())+3600
         rows=[dict(id="qa-forecast-only",title="QA forecast release",currency="GBP",impact="high",ts=ts,time=datetime.fromtimestamp(ts,timezone.utc).isoformat(),status="scheduled",confidence="official",forecast="1.2%",previous="1.1%",actual="9.9%")]
-        route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps(dict(events=rows)));return
+        route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps(dict(events=rows,generated_at=datetime.now(timezone.utc).isoformat(),server_time=int(datetime.now(timezone.utc).timestamp()))));return
     if u.hostname=="fx-broker-calendar-api.vercel.app" and u.path=="/api/calendar/public" and route.request.method=="GET":
         now=datetime.now(timezone.utc)
         today=now.date().isoformat()
@@ -40,38 +41,48 @@ with sync_playwright() as p:
     for w in WIDTHS:
         ctx=browser.new_context(viewport={"width":w,"height":900},reduced_motion="reduce")
         ctx.route("**/*",intercept)
-        page=ctx.new_page(); errors=[]
+        page=ctx.new_page(); page.set_default_timeout(8000); errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row"),("regulation","/broker-safety",".rs-regulator"),("promotions","/category/promotions-bonuses",".pm-empty"),("news","/news",".nd-enterprise .nd-empty"),("markets","/markets",".mv-enterprise #mv-chart"),("calendar","/economic-calendar",".ec-enterprise #fx-calendar")]:
             try:
                 page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
-                page.locator(selector).first.wait_for(state="visible",timeout=25000)
+                if INVENTORY:
+                    page.locator("main h1, main h2").first.wait_for(state="visible",timeout=6000)
+                else:
+                    page.locator(selector).first.wait_for(state="visible",timeout=25000)
                 page.screenshot(path=str(OUT/f"{w}-{name}.png"),full_page=True,animations="disabled")
+                if INVENTORY:continue
                 dims=page.evaluate("({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,overflow:[...document.querySelectorAll(\'body *\')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&!e.closest(\'.bd-table-scroll,.bp-table-scroll,.bp-tabs,#nav,.fx-master-ticker\')}).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,90),right:Math.round(e.getBoundingClientRect().right)}))})")
                 check(f"{w} {name} containment",dims["scroll"]<=dims["viewport"]+1,dims)
                 check(f"{w} {name} route",page.locator("text=Unable to open page").count()==0)
                 if name=="home":
-                    check(f"{w} brand yellow token",page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--fx-brand-gold').trim()")=="#f6c20c")
-                    check(f"{w} brand signup background",page.locator("#member-signup-link").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(246, 194, 12)")
+                    check(f"{w} approved navy header",page.locator("#fx-public-header").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(11, 21, 38)")
+                    check(f"{w} approved metallic signup background",page.locator("#member-signup-link").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(214, 191, 146)")
                     if page.locator(".hp-calendar-empty").count():
-                        check(f"{w} honest calendar empty state",page.locator(".hp-calendar-empty strong").inner_text()=="Upcoming events unavailable")
+                        check(f"{w} honest calendar empty state",page.locator(".hp-calendar-empty strong").inner_text()=="Upcoming high-impact events unavailable")
                         check(f"{w} calendar destination",page.locator(".hp-calendar .hp-panel-action").get_attribute("href")=="#/economic-calendar")
-                    check(f"{w} decorative financial artwork",page.locator('.hp-financial-art[aria-hidden="true"] svg').count()==1)
+                    check(f"{w} approved compact broker finder",page.locator("#hp-broker-finder").is_visible() and page.locator(".hp-enterprise-hero .hp-financial-art").count()==0)
                     check(f"{w} program artwork",page.locator('.hp-program-art[aria-hidden="true"] svg').count()==2)
                     check(f"{w} actual FX sparklines",page.locator('.hp-real-spark polyline').count()==5)
                     if page.locator("#v2-dott").count():
                         check(f"{w} crown artwork",page.locator('.hp-crown-art[aria-hidden="true"] svg').count()==1)
-                    check(f"{w} reduced motion",page.locator(".hp-financial-art").evaluate("(e)=>getComputedStyle(e).animationName")=="none")
+                    check(f"{w} reduced motion",page.locator(".hp-enterprise-hero .v2-hero-copy").evaluate("(e)=>getComputedStyle(e).animationName")=="none")
                     page.locator('[data-hp-strength="7"]').click()
                     check(f"{w} strength period selected",page.locator('[data-hp-strength="7"]').get_attribute("aria-pressed")=="true")
                     page.locator('[data-hp-strength="1"]').click()
                     check(f"{w} daily strength restored",page.locator("#hp-strength-values .v2-strength").count()==8)
+                    if w<1024:page.get_by_role("button",name="Open global search",exact=True).click()
                     page.locator(".hp-search-scope").select_option("markets")
                     check(f"{w} scoped search label",page.locator("#header-search input").get_attribute("placeholder")=="Search markets…")
-                    page.locator(".hp-nav-toggle").first.click()
-                    check(f"{w} navigation popup",page.locator(".hp-nav-popup:popover-open").count()==1)
+                    if w<1024:
+                        page.keyboard.press("Escape")
+                        page.get_by_role("button",name="Open navigation",exact=True).click()
+                    nav=page.locator('#nav .fx-nav-item[data-nav-key="brokers"]')
+                    nav.locator("button.fx-nav-primary").click()
+                    check(f"{w} navigation popup",nav.locator(".fx-nav-menu").is_visible() and nav.locator(".fx-nav-primary").get_attribute("aria-expanded")=="true")
                     page.keyboard.press("Escape")
-                    check(f"{w} navigation escape",page.locator(".hp-nav-popup:popover-open").count()==0)
+                    check(f"{w} navigation escape",not nav.locator(".fx-nav-menu").is_visible())
+                    if w<1024:page.keyboard.press("Escape")
                     page.locator('[data-hp-market="metals"]').click()
                     check(f"{w} commodities provider host",page.locator("#hp-provider-quotes").count()==1)
                     page.locator('[data-hp-market="fx"]').click()
@@ -79,7 +90,7 @@ with sync_playwright() as p:
                 if name=="directory":
                     check(f"{w} table rows",page.locator(".bd-table tbody tr").count()==12)
                     check(f"{w} directory art",page.locator(".bd-hero-emblem svg").count()==1)
-                    check(f"{w} directory shared navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} directory shared navigation",page.locator("#nav .fx-nav-primary").count()==7)
                     check(f"{w} comparison slots",page.locator("#bd-selected .bd-slot").count()==4)
                     check(f"{w} inventory statistics",page.locator(".bd-stat").count()==3)
                     check(f"{w} no nested vertical scrollbar",page.locator(".bd-table-scroll").evaluate("(e)=>e.scrollHeight<=e.clientHeight+1"))
@@ -130,6 +141,7 @@ with sync_playwright() as p:
                     check(f"{w} search",page.locator(".bd-table tbody tr").count()==1)
                     check(f"{w} search chip",page.locator('[data-bd-chip="search"]').count()==1)
                     page.locator('[data-bd-chip="search"]').click()
+                    check(f"{w} clear chip clears search",page.locator("#fx-broker-search").input_value()=="" and page.locator('[data-bd-chip="search"]').count()==0)
                     check(f"{w} clear chip restores results",page.locator(".bd-table tbody tr").count()==12)
                     page.locator("#fx-broker-search").fill("")
                     page.locator("[data-select-broker]").nth(0).check()
@@ -151,7 +163,7 @@ with sync_playwright() as p:
                     focus=page.evaluate("(()=>{const s=getComputedStyle(document.activeElement);return {width:parseFloat(s.outlineWidth),style:s.outlineStyle}})()")
                     check(f"{w} keyboard focus",focus["width"]>=2 and focus["style"]!="none",focus)
                 if name=="comparison":
-                    check(f"{w} comparison navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} comparison navigation",page.locator("#nav .fx-nav-primary").count()==7)
                     check(f"{w} preselected brokers",page.locator(".bc-slot-selected").count()==2)
                     check(f"{w} collapsed picker controls",page.locator(".bc-picker[open]").count()==0 and not page.locator("[data-bc-search]").first.is_visible())
                     check(f"{w} differences switch",page.locator("#bc-differences").get_attribute("role")=="switch")
@@ -196,7 +208,7 @@ with sync_playwright() as p:
                     check(f"{w} clear comparison",page.locator(".bc-empty").count()==1)
                     check(f"{w} empty difference disabled",page.locator("#bc-differences").is_disabled())
                 if name=="calendar":
-                    check(f"{w} calendar shared navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} calendar shared navigation",page.locator("#nav .fx-nav-primary").count()==7)
                     check(f"{w} calendar shared shell",page.locator(".ec-enterprise.bd-enterprise").count()==1)
                     check(f"{w} calendar default importance",page.locator('[data-ec-impact="medium-high"]').get_attribute("aria-pressed")=="true")
                     page.locator('[data-ec-impact="high"]').click()
@@ -213,19 +225,21 @@ with sync_playwright() as p:
                     page.locator("#fx-calendar .fx-ec-event-button").first.click()
                     check(f"{w} calendar detail dialog",page.locator(".fx-ec-detail[open]").count()==1)
                     page.locator(".fx-ec-detail button").click()
-                    geometry=page.locator("#fx-calendar table").evaluate("""t=>{const cells=[...t.tHead.rows[0].cells].map(c=>c.getBoundingClientRect());return {ordered:cells.every((c,i)=>c.width>=55&&(!i||c.left>=cells[i-1].right-1)),eventWidth:cells[3].width,rowHeight:t.querySelector('tr.fx-ec-release').getBoundingClientRect().height,legacy:t.closest('.nd-calendar-table')!==null}}""")
-                    check(f"{w} calendar seven non-overlapping columns",geometry["ordered"] and geometry["eventWidth"]>=240 and not geometry["legacy"],geometry)
-                    check(f"{w} compact calendar row",geometry["rowHeight"]<=76,geometry)
+                    geometry=page.locator("#fx-calendar table").evaluate("""t=>{const wrap=t.closest('.fx-native-calendar-scroll'),row=t.querySelector('tr.fx-ec-release'),bounds=wrap.getBoundingClientRect(),cells=[...t.tHead.rows[0].cells].map(c=>c.getBoundingClientRect()),values=[...row.cells].slice(4).map(c=>{const b=c.getBoundingClientRect();return b.width>0&&b.left>=bounds.left-1&&b.right<=bounds.right+1});return {ordered:cells.every((c,i)=>c.width>0&&(!i||c.left>=cells[i-1].right-1)),values:values,scroll:wrap.scrollWidth,viewport:wrap.clientWidth,header:getComputedStyle(t.tHead.rows[0].cells[0]).position,rowHeight:row.getBoundingClientRect().height,legacy:t.closest('.nd-calendar-table')!==null}}""")
+                    check(f"{w} all release values visible without horizontal scroll",all(geometry["values"]) and geometry["scroll"]<=geometry["viewport"]+1 and not geometry["legacy"],geometry)
+                    if w>=768:
+                        check(f"{w} desktop seven non-overlapping columns",geometry["ordered"] and geometry["header"]=="sticky",geometry)
+                        check(f"{w} compact desktop calendar row",geometry["rowHeight"]<=76,geometry)
                     page.locator("#ec-country").select_option("gb")
                     page.locator("#fx-calendar .fx-ec-release").first.wait_for(state="visible",timeout=10000)
                     check(f"{w} forecast data displayed", "1.2%" in page.locator("#fx-calendar tbody").inner_text() and "9.9%" not in page.locator("#fx-calendar tbody").inner_text())
                     page.locator("#ec-reset").click()
                     check(f"{w} calendar reset",page.locator("#ec-country").input_value()=="all" and page.locator('[data-ec-impact="medium-high"]').get_attribute("aria-pressed")=="true")
                     check(f"{w} calendar full width",page.locator("#fx-calendar").evaluate("(e)=>e.getBoundingClientRect().right<=innerWidth+1"))
-                    check(f"{w} calendar source fallback",page.locator(".ec-official summary").count()==1)
+                    check(f"{w} calendar source fallback",page.locator("#fx-calendar .fx-ec-data-status summary").inner_text()=="Data information & downloads")
                 if name=="markets":
                     check(f"{w} markets shared shell",page.locator(".mv-enterprise.bd-enterprise").count()==1)
-                    check(f"{w} markets shared navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} markets shared navigation",page.locator("#nav .fx-nav-primary").count()==7)
                     check(f"{w} markets native chart toolbar only",page.locator(".mv-timeframes").count()==0)
                     check(f"{w} single shared reference ticker",page.locator("#fx-master-ticker").count()==1 and page.locator("#mv-ticker").count()==0)
                     check(f"{w} chart controls visible",page.locator("#mv-fullscreen").is_visible() and page.locator("#mv-favourite").is_visible())
@@ -246,7 +260,7 @@ with sync_playwright() as p:
                     check(f"{w} market category chart",page.locator("#mv-symbol-name").inner_text()=="EURUSD")
                     check(f"{w} market watch category",page.locator("#mv-watch-filter").input_value()=="forex")
                 if name=="news":
-                    check(f"{w} news shared navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} news shared navigation",page.locator("#nav .fx-nav-primary").count()==7)
                     check(f"{w} news shared shell",page.locator(".nd-enterprise.bd-enterprise").count()==1)
                     check(f"{w} news light theme",page.locator(".nd-enterprise .nd-latest").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)")
                     check(f"{w} no fabricated breaking news",not page.locator("#nd-breaking").is_visible())
@@ -270,7 +284,7 @@ with sync_playwright() as p:
                         check(f"{w} public boot removed after route",page.locator(".fx-public-boot").count()==0)
                         check(f"{w} news search placeholder contrast",page.locator(".nd-search input").evaluate("(e)=>getComputedStyle(e,'::placeholder').color")=="rgb(82, 97, 117)")
                 if name=="promotions":
-                    check(f"{w} promotions shared navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} promotions shared navigation",page.locator("#nav .fx-nav-primary").count()==7)
                     check(f"{w} promotions shared shell",page.locator(".pm-enterprise.bd-enterprise").count()==1)
                     check(f"{w} promotions no market widgets",page.locator("#nd-market,#nd-calendar").count()==0)
                     check(f"{w} promotions honest empty state",page.locator(".pm-empty h3").inner_text()=="No current offers recorded")
@@ -287,7 +301,7 @@ with sync_playwright() as p:
                 if name=="regulation":
                     check(f"{w} regulator organizations",page.locator(".rs-regulator").count()==21)
                     check(f"{w} official links",page.locator(".rs-reg-link a").count()==29)
-                    check(f"{w} shared regulation navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} shared regulation navigation",page.locator("#nav .fx-nav-primary").count()==7)
                     page.locator('[data-rs-type="warning"]').click()
                     check(f"{w} warning filter",page.locator(".rs-reg-link a").count()==10)
                     page.locator("#rs-search").fill("Malaysia")
@@ -320,7 +334,7 @@ with sync_playwright() as p:
                         page.unroute("**/rest/v1/brokers?*",inspect_pending)
                         check(f"{w} refresh loading shell reserves viewport",any(x["shell"] and x["footer"]>=x["viewport"] for x in pending),pending)
                         check(f"{w} refresh skeleton removed after load",page.locator(".bp-loading-shell").count()==0)
-                    check(f"{w} profile shared navigation",page.locator(".hp-nav-toggle").count()==5)
+                    check(f"{w} profile shared navigation",page.locator("#nav .fx-nav-primary").count()==7)
                     check(f"{w} profile premium shell",page.locator(".bp-enterprise").count()==1)
                     check(f"{w} profile no news artwork", "news-screen" not in page.locator(".bp-hero").evaluate("(e)=>getComputedStyle(e).backgroundImage"))
                     check(f"{w} profile icon tabs",page.locator(".bp-tabs button svg").count()==10)
@@ -376,12 +390,14 @@ with sync_playwright() as p:
                 check(f"{w} {name} render",False,str(e))
                 try: page.screenshot(path=str(OUT/f"{w}-{name}-failure.png"),full_page=True)
                 except Exception: pass
+        if INVENTORY:
+            ctx.close();continue
         migrated=["/market-intelligence","/market-briefing","/currency-strength","/currency-correlation","/market-volatility","/cot-reports","/market-sentiment","/central-banks","/economic-data","/forex-heatmap","/why-market-moving","/smart-market-radar","/before-you-trade","/trading-tools","/trading-sessions","/partnerships","/ib-directory","/partnership-compare","/academy","/glossary","/community","/free-tools","/free-tools/banner-prompts","/free-tools/video-scripts","/about","/privacy","/terms","/disclaimer","/advertise","/contact","/newsletter","/markets/eurusd","/markets/gbpusd","/markets/usdjpy","/markets/audusd","/markets/usdcad","/markets/usdchf","/markets/nzdusd","/markets/gbpjpy","/markets/xauusd","/markets/xagusd","/markets/wti","/markets/brent","/markets/natgas","/markets/btcusd","/markets/ethusd","/markets/solusd","/markets/bnbusd","/markets/dxy","/markets/sp500","/markets/nasdaq","/markets/aapl","/markets/nvda","/markets/us30","/markets/dax","/trading-tools/pip","/trading-tools/position-size","/trading-tools/margin","/trading-tools/profit","/trading-tools/risk-reward","/trading-tools/compounding","/trading-tools/ib-commission","/trading-tools/cashback","/trading-tools/swap","/trading-tools/spread","/trading-tools/drawdown","/trading-tools/fibonacci","/trading-tools/pivot","/trading-tools/currency-converter","/trading-tools/leverage","/trading-tools/trading-cost","/trading-tools/break-even","/trading-tools/recovery","/trading-tools/partial-close","/trading-tools/portfolio-risk","/trading-tools/position-management"] if w==1440 else ["/market-intelligence","/currency-correlation","/central-banks","/markets/xauusd","/trading-tools","/trading-tools/position-size","/partnerships","/academy","/free-tools","/privacy"]
         for path in migrated:
             try:
                 page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
                 page.locator(".fx-enterprise-page .fx-page-banner h1").wait_for(state="visible",timeout=20000)
-                check(f"{w} {path} shared shell",page.locator(".hp-nav-toggle").count()==5 and page.locator(".hp-footer").count()==1)
+                check(f"{w} {path} shared shell",page.locator("#nav .fx-nav-primary").count()==7 and page.locator(".hp-footer").count()==1)
                 check(f"{w} {path} migrated page",page.locator(".fx-enterprise-page").count()==1 and page.locator(".fx-page-banner h1").inner_text() not in ["Page not found","Unable to open page","Account service unavailable"])
                 check(f"{w} {path} containment",page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"))
                 if path=="/trading-tools/position-size":

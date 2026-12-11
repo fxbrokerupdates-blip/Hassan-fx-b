@@ -71,7 +71,7 @@ jobs:
                       if not EXPECT_NARWHAL: break
                       try:
                           if REQUIRE_ARCHIVE_STATUS:
-                              page.wait_for_function("() => Array.from(document.styleSheets).some(s=>s.href?.includes('design-system.css?v=20261212-premium-v4')) && getComputedStyle(document.documentElement).overflowX==='clip'",timeout=12000)
+                              page.wait_for_function("() => Array.from(document.styleSheets).some(s=>s.href?.includes('design-system.css?v=20261212-v4-seo-v1')) && getComputedStyle(document.documentElement).overflowX==='clip'",timeout=12000)
                           page.wait_for_function("() => (document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics||document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'').includes('Narwhal: available') && !!document.querySelector('[data-range=forward]')",timeout=30000)
                           break
                       except Exception:
