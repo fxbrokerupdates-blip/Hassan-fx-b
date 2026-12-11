@@ -20,7 +20,8 @@ with sync_playwright() as p:
     row=page.get_by_role('row').filter(has_text='Fixture CPI')
     expect(row).to_be_visible(timeout=15000)
     # Secondary forecast values are text, not provider links.
-    expect(row.get_by_role('cell').nth(4)).to_have_text('2.5%')
+    expect(row.get_by_role('cell').nth(4).locator('span').first).to_have_text('2.5%')
+    expect(row.get_by_role('cell').nth(4).get_by_text('Above forecast',exact=True)).to_be_visible()
     expect(row.get_by_role('cell').nth(5).locator('span').first).to_have_text('2.4%')
     expect(row.get_by_role('cell').nth(6)).to_have_text('2.3%')
     expect(row.locator('a[href*="showmytrades.com"]')).to_have_count(0)
