@@ -55,3 +55,24 @@ test('recover consensus from a single-source schedule confirmed by exact officia
 
 test('forward excludes earlier local dates and rolls over across year/week boundaries',()=>{const dates=['2026-12-30T15:59:00Z','2026-12-30T16:00:00Z','2026-12-31T16:00:00Z','2027-01-03T16:00:00Z'].map((utc,i)=>event('event '+i,'USD',{utc,date:utc.slice(0,10)}));const tz='Asia/Kuala_Lumpur';assert.equal(range(dates,'forward',tz,new Date('2026-12-31T15:59:59Z')).length,3);assert.equal(range(dates,'forward',tz,new Date('2026-12-31T16:00:00Z')).length,2);assert.equal(range(dates,'today',tz,new Date('2026-12-31T16:00:00Z')).length,1);assert.equal(range(dates,'next-week',tz,new Date('2026-12-31T16:00:00Z')).length,1);assert.equal(range(dates,'yesterday',tz,new Date('2026-12-31T16:00:00Z')).length,1);});
 test('release lifecycle and numerical surprises do not imply currency direction',()=>{const e=event('CPI YoY');assert.equal(releaseState(e,now),'Upcoming');assert.equal(releaseState(e,Date.parse(utc)),'Awaiting result');assert.equal(releaseState({...e,actual:forecast('2.1%')},Date.parse(utc)),'Released');assert.equal(releaseState({...e,cancelled:true},now),'Cancelled');assert.equal(surprise({...e,actual:forecast('2.1%'),forecast:forecast('2.0%')}),'above');assert.equal(surprise({...e,actual:forecast('2K'),forecast:forecast('2%')}),null);assert.equal(surprise({...e,actual:forecast('2%'),forecast:forecast('1%'),forecastConflict:true}),null);});
+
+test('numeric coverage separates speeches, holidays, unknown schedules, cancellations and missing results',()=>{
+ const due={utc:'2026-12-10T11:30:00Z'};
+ const rows=[event('CPI MoM','USD',{...due,actual:forecast('0.1%'),previous:forecast('0.2%')}),event('CPI YoY','USD',due),event('Core CPI MoM','USD',{forecast:forecast('0.2%')}),event('Fed Chair Speaks','USD',due),event('Bank Holiday','USD',due),event('Unclassified release','USD',due),event('CPI YoY','USD',{...due,cancelled:true}),event('CPI MoM','USD',{scheduleUnconfirmed:true}),event('Trade Balance','USD',{forecast:forecast('20B'),forecastConflict:true})];
+ const c=coverage(rows,now);
+ assert.equal(c.total,9);assert.equal(c.eligible,4);assert.equal(c.released,2);assert.equal(c.actual,1);assert.equal(c.upcoming,2);assert.equal(c.upcomingForecast,1);assert.equal(c.previous,1);
+ assert.equal(c.excluded.not_applicable,2);assert.equal(c.excluded.unknown,1);assert.equal(c.excluded.cancelled,1);assert.equal(c.excluded.unconfirmed,1);assert.equal(c.reasons.actual.upcoming,2);assert.equal(c.reasons.actual.awaiting_result,1);assert.equal(c.reasons.forecast.conflicting_sources,1);
+});
+test('US CPI headline and core aliases never mix monthly and annual measures',()=>{
+ const a=event('CPI — November (month on month)','USD',{reference:'2026-11'});
+ const vendor=event('Consumer Price Index MoM','USD',{id:'us-cpi',period:'2026-11',secondary:true,forecast:forecast('0.2%')});
+ assert.equal(mergeForecast([a],cache([vendor]),now).length,1);
+ for(const name of ['Consumer Price Index YoY','Core Consumer Price Index MoM'])assert.equal(mergeForecast([a],cache([{...vendor,name}]),now).length,2);
+ assert.equal(mergeForecast([a],cache([{...vendor,period:'2026-10'}]),now).length,2);
+});
+test('New York and London local dates handle daylight saving and midnight boundaries',()=>{
+ const rows=['2026-03-08T04:59:00Z','2026-03-08T05:00:00Z','2026-03-09T03:59:00Z','2026-03-09T04:00:00Z'].map((utc,i)=>event('CPI MoM '+i,'USD',{utc,date:utc.slice(0,10)}));
+ assert.equal(range(rows,'today','America/New_York',new Date('2026-03-08T20:00:00Z')).length,2);
+ const uk=['2026-03-29T00:00:00Z','2026-03-29T22:59:00Z','2026-03-29T23:00:00Z'].map(utc=>event('UK CPI','GBP',{utc,date:utc.slice(0,10)}));
+ assert.equal(range(uk,'today','Europe/London',new Date('2026-03-29T20:00:00Z')).length,2);
+});
