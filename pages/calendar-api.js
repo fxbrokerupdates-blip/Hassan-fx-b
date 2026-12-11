@@ -290,6 +290,54 @@ async function renderHistory(section,e,zone){
  }catch{if(section.isConnected)section.textContent='Official history could not be loaded. Please reopen this event.';}
 }
 
+
+// ONS first-party economic releases are an explicitly reusable, attributed subset.
+// Never export consensus values, merged third-party fields, or unknown licensing.
+const exportCredit='ONS: Adapted from data from the Office for National Statistics licensed under the Open Government Licence v.3.0';
+const exportLicense='https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/';
+function officialExportUrl(url){
+ try{const u=new URL(url);return u.origin==='https://www.ons.gov.uk'&&!u.search&&!u.hash&&!u.username&&!u.password&&(/^\/releases\/[a-z0-9-]+$/i.test(u.pathname)||/^\/(?:economy|businessindustryandtrade)\/[a-z0-9/]+\/bulletins\/[a-z0-9/]+$/i.test(u.pathname))?u.href:null;}catch{return null;}
+}
+function exportRows(rows){
+ const out=[],seen=new Set();
+ for(const e of rows){
+  const source=officialExportUrl(e.url);
+  if(e.provider!=='ONS'||e.currency!=='GBP'||e.secondary||e.cancelled||e.scheduleUnconfirmed||!source||typeof e.name!=='string'||!Number.isFinite(Date.parse(e.utc)))continue;
+  if(e.attribution!==exportCredit&&!(e.scheduleStatus==='scheduled'&&source.includes('/releases/')))continue;
+  const row={event:e.name,currency:'GBP',utc:new Date(e.utc).toISOString(),reference:e.reference||e.period||'',series:e.series_key||'',stage:e.release_stage||'',source,attribution:exportCredit,license:exportLicense};
+  // Only individually source-linked ONS data from explicitly attributed bulletin rows.
+  if(e.attribution===exportCredit)for(const key of ['actual','previous','revisedPrevious']){
+   const v=e[key],url=officialExportUrl(v?.source);
+   if(url&&url.includes('/bulletins/')&&numericValue(v)){row[key]=v.value;row[key+'Source']=url;}
+  }
+  const id=JSON.stringify([row.utc,row.series||row.event,row.reference,row.stage]);
+  if(!seen.has(id)){seen.add(id);out.push(row);}
+ }
+ return out;
+}
+function calendarExport(rows,format,now){
+ const data=exportRows(rows);
+ if(format==='json')return JSON.stringify({schema:1,scope:'ONS first-party economic releases only; consensus excluded',attribution:exportCredit,license:exportLicense,events:data},null,2);
+ if(format==='csv'){
+  const fields=['event','currency','utc','reference','series','stage','actual','actualSource','previous','previousSource','revisedPrevious','revisedPreviousSource','source','attribution','license'];
+  const csv=v=>{let s=String(v??'');if(/^\s*[=+@\-\t\r]/.test(s)&&!numericValue({value:s}))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+  return [fields.join(','),...data.map(row=>fields.map(k=>csv(row[k])).join(','))].join('\r\n')+'\r\n';
+ }
+ if(format==='ics'){
+  const esc=v=>String(v).replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+  const stamp=v=>new Date(v).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const fold=line=>{const chunks=[];let chunk='',size=0;for(const char of line){const n=new TextEncoder().encode(char).length;if(size+n>75){chunks.push(chunk);chunk=' ';size=1;}chunk+=char;size+=n;}chunks.push(chunk);return chunks.join('\r\n');};
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FX Broker Updates//Official ONS releases//EN','CALSCALE:GREGORIAN'];
+  for(const row of data){const uid=encodeURIComponent([row.utc,row.series||row.event,row.reference,row.stage].join('|'))+'@forexbrokerupdates.com';lines.push('BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stamp(now),'DTSTART:'+stamp(row.utc),'SUMMARY:'+esc(row.event+' (GBP)'),'DESCRIPTION:'+esc(row.attribution+' | '+row.license),'URL:'+row.source,'END:VEVENT');}
+  lines.push('END:VCALENDAR');return lines.map(fold).join('\r\n')+'\r\n';
+ }
+ throw Error('Unsupported export');
+}
+function downloadOfficialExport(rows,format){
+ const data=calendarExport(rows,format,Date.now()),mime={csv:'text/csv',json:'application/json',ics:'text/calendar'}[format],url=URL.createObjectURL(new Blob([data],{type:mime+';charset=utf-8'})),a=make('a');
+ a.href=url;a.download='fxbu-official-ons-calendar.'+format;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
 function showDetails(host,e,zone){
  const dialog=make('dialog');dialog.className='fx-ec-detail';const title=make('h2',shortName(e)),close=make('button','Close');close.type='button';close.className='btn outline';close.onclick=()=>dialog.close();dialog.append(title,make('p',e.currency+' · '+e.impact+' impact · '+e.provider));if(shortName(e)!==e.name)dialog.append(make('p','Official event: '+e.name));
  const d=e.utc?new Date(e.utc):null;const state=releaseState(e,Date.now());dialog.append(make('p',(d&&!['Tentative','Delayed'].includes(state)?new Intl.DateTimeFormat('en-GB',{timeZone:zone,dateStyle:'medium',timeStyle:'short'}).format(d):e.date)+' · '+state));
@@ -310,9 +358,10 @@ function mount(host,filters,force=false){
   const custom=make('div');custom.className='fx-ec-custom';const from=make('input'),to=make('input');from.type=to.type='date';from.setAttribute('aria-label','From date');to.setAttribute('aria-label','To date');from.value=dateKey(new Date(),zone.value);to.value=from.value;custom.append(make('span','From'),from,make('span','To'),to);
   toolbar.classList.add('fx-ec-controlbar');toolbar.setAttribute('aria-label','Calendar controls');const advanced=make('details');advanced.className='fx-ec-more';advanced.append(make('summary','More options'));const options=make('div');options.className='fx-ec-more-content';options.append(make('span','Date range'),dates,custom);advanced.append(options);toolbar.append(dateButtons);const old=host.closest('.ec-enterprise')?.querySelector('section.ec-toolbar[aria-label="Calendar filters"]');if(old){for(const child of [...old.children])toolbar.append(child);old.remove()}toolbar.append(zone,advanced);const credit=make('p');credit.className='fx-ec-forecast-credit';credit.append(make('span','Consensus data: '),link(forecastSource,'ShowMyTrades'),make('span',' · '),link(narwhalSource,'Data by Narwhal API'),make('span',' · Updates may be delayed.'));const statusWrap=make('details');statusWrap.className='fx-ec-data-status';const statusLabel=make('summary','Loading calendar…');const status=make('p','Connecting to official sources.');const metrics=make('p');metrics.className='fx-ec-coverage';status.setAttribute('role','status');statusWrap.append(statusLabel,status,metrics);
   const search=make('input');search.type='search';search.placeholder='Search economic events';search.setAttribute('aria-label','Search economic events');const impactChoice=make('select');impactChoice.setAttribute('aria-label','Exact impact filter');for(const [v,t] of [['all','All impact'],['high','High only'],['medium','Medium only'],['low','Low only']]){const o=make('option',t);o.value=v;impactChoice.append(o)}options.append(search,impactChoice);
-  const tableWrap=make('div');tableWrap.className='fx-native-calendar-scroll';tableWrap.tabIndex=0;tableWrap.setAttribute('role','region');tableWrap.setAttribute('aria-label','Economic releases table, scroll horizontally if needed');host.replaceChildren(toolbar,statusWrap,tableWrap,credit);
+  const tableWrap=make('div');tableWrap.className='fx-native-calendar-scroll';tableWrap.tabIndex=0;tableWrap.setAttribute('role','region');tableWrap.setAttribute('aria-label','Economic releases table, scroll horizontally if needed');const exportPanel=make('div');exportPanel.className='fx-ec-forecast-credit';const exportHint=make('span','Official ONS export only (excludes consensus): ');exportPanel.append(exportHint);const exportButtons=[];for(const format of ['csv','json','ics']){const btn=make('button',format.toUpperCase());btn.type='button';btn.className='btn outline';btn.disabled=true;btn.setAttribute('aria-label','Export authorized ONS '+format.toUpperCase());btn.onclick=()=>downloadOfficialExport(s.visibleRows||[],format);exportPanel.append(btn);exportButtons.push(btn);}host.replaceChildren(toolbar,statusWrap,tableWrap,credit,exportPanel);
   s={dates,zone,from,to,status,statusLabel,metrics,search,impactChoice,tableWrap,rows:[],official:[],filters,loading:false,loaded:false,lastSuccess:null,lastAttempt:0,meta:null,signature:null,day:null,nextDue:null,failed:false,archive:null,archiveStatus:'not checked'};states.set(host,s);
   const paint=()=>{if(!host.isConnected)return;const now=new Date(),rows=range(['all','last-week','custom','week','yesterday'].includes(s.dates.value)?retainedCalendarRows(s.archive,s.rows,now.getTime()):s.rows,s.dates.value,s.zone.value,now,s.from.value,s.to.value).filter(e=>(!s.search.value.trim()||normalizedName(e.name+' '+e.currency+' '+(countries[e.currency]||'')).includes(normalizedName(s.search.value)))&&(s.impactChoice.value==='all'||e.impact.toLowerCase()===s.impactChoice.value)&&(s.filters.country==='all'||e.currency===countryMap[s.filters.country])&&(s.impactChoice.value!=='all'||s.filters.impact==='all'||s.filters.impact==='high'&&e.impact==='High'||s.filters.impact==='medium-high'&&e.impact!=='Low')).sort((a,b)=>(a.utc?dateKey(new Date(a.utc),s.zone.value):a.date).localeCompare(b.utc?dateKey(new Date(b.utc),s.zone.value):b.date)||(a.utc||a.date).localeCompare(b.utc||b.date));
+   s.visibleRows=rows;const exportCount=exportRows(rows).length;exportHint.textContent='Official ONS export only ('+exportCount+' eligible; consensus excluded): ';for(const btn of exportButtons)btn.disabled=!exportCount;
    const next=rows.find(e=>releaseState(e,now.getTime())==='Upcoming');s.day=dateKey(now,s.zone.value);s.nextDue=next?Date.parse(next.utc):null;
    const signature=JSON.stringify([s.day,s.zone.value,s.loaded,s.failed,rows,next?.utc,rows.map(e=>releaseState(e,now.getTime()))]);
    const m=coverage(rows,now.getTime());s.metrics.textContent='Numeric releases: '+m.eligible+' · Actual '+m.actual+'/'+m.released+' due · Upcoming forecast '+m.upcomingForecast+'/'+m.upcoming+' · Previous '+m.previous+'/'+m.eligible+' · Excluded '+(m.total-m.eligible)+' (qualitative '+m.excluded.not_applicable+', unknown '+m.excluded.unknown+', unconfirmed '+m.excluded.unconfirmed+', cancelled '+m.excluded.cancelled+').';
