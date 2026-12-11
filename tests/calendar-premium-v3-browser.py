@@ -33,9 +33,18 @@ def mount_page(browser,baseline):
             body=old(file) if baseline else (ROOT/file).read_text(encoding='utf-8')
             route.fulfill(content_type=kind+'; charset=utf-8',body=body)
         page.route(re.compile(r'https://(?:www\.)?forexbrokerupdates\.com/pages/(?:\?.*|calendar-api\.js(?:\?.*)?|calendar-premium-v3\.css(?:\?.*)?)?$'),asset)
-    page.goto(URL,wait_until='domcontentloaded',timeout=45000)
+    if baseline:
+        page.goto(URL,wait_until='domcontentloaded',timeout=45000)
+    else:
+        with page.expect_response(lambda response: '/api/calendar/forecasts' in response.url and response.request.method=='GET',timeout=45000) as forecast_response:
+            page.goto(URL,wait_until='domcontentloaded',timeout=45000)
+        forecast=forecast_response.value
+        assert forecast.ok
+        payload=forecast.json()
+        assert payload['status'] in ('success','partial') and len(payload['events'])>0
     page.locator('#fx-calendar .fx-ec-release').first.wait_for(timeout=45000)
-    page.wait_for_function("() => (document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics||document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'').includes('Narwhal: available')",timeout=45000)
+    if not baseline:
+        page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(row => row.cells[5]?.textContent.trim() && row.cells[5]?.textContent.trim() !== '—')",timeout=45000)
     return page
 
 with sync_playwright() as p:
@@ -48,19 +57,15 @@ with sync_playwright() as p:
         baseline.screenshot(path=str(ART/f'before-{width}.png'),animations='disabled')
     baseline.close()
     page=mount_page(browser,False)
-    info=page.locator('#fx-calendar .fx-ec-data-status')
-    expect(info.locator('summary')).to_have_text('Data information & downloads')
-    assert info.get_attribute('open') is None
+    assert page.locator('#fx-calendar .fx-ec-data-status').count()==0
+    assert page.get_by_text('Data information & downloads',exact=True).count()==0
+    assert page.locator('#fx-calendar [data-source-diagnostics], #fx-calendar [data-archive-source], #fx-calendar [data-observed-release-latency]').count()==0
     assert page.get_by_text('ShowMyTrades',exact=True).count()==0
     expect(page.get_by_text('Data by Narwhal API',exact=True)).to_be_visible()
     expect(page.get_by_text('Data may be delayed. Forecasts are estimates.',exact=False)).to_be_visible()
-    assert not page.get_by_role('button',name='Export authorized ONS CSV',exact=True).is_visible()
-    info.locator('summary').click()
-    expect(page.get_by_role('button',name='Export authorized ONS CSV',exact=True)).to_be_visible()
-    expect(page.get_by_role('button',name='Export authorized ONS JSON',exact=True)).to_be_visible()
-    expect(page.get_by_role('button',name='Export authorized ONS ICS',exact=True)).to_be_visible()
-    info.locator('summary').click()
-    assert not page.get_by_role('button',name='Export authorized ONS CSV',exact=True).is_visible()
+    for name in ('CSV','JSON','ICS'):
+        assert page.get_by_role('button',name='Export authorized ONS '+name,exact=True).count()==0
+    assert page.locator('#fx-calendar a[href*="showmytrades.com"]').count()==0
     print('CLEAN_BRANDING candidate and live layout verified',flush=True)
 
     page.get_by_role('button',name='All events',exact=True).click()
