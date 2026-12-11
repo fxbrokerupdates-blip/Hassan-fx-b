@@ -140,3 +140,29 @@ test('archive connection failure selects fallback and retries to recover automat
  available=false;clock+=15*60000+1;assert.equal((await load()).source,'github');
  available=true;clock+=61000;assert.equal((await load()).source,'database');assert.equal(attempts,4);
 });
+
+test('grouped official Actual and Previous values count; malformed groups and ranges do not become scalar surprises',()=>{
+ const e=event('Nonfarm Payrolls','USD',{utc:'2026-12-10T11:30:00Z',actual:forecast('-6,000'),previous:forecast('+165,000'),forecast:forecast('90,000')});
+ const m=coverage([e],now);assert.equal(m.actual,1);assert.equal(m.previous,1);assert.equal(surprise(e),'below');
+ assert.equal(surprise({...e,actual:forecast('12,34')}),null);
+ assert.equal(surprise({...e,actual:forecast('4.00–4.25%'),forecast:forecast('4.25%')}),null);
+});
+test('official Swiss policy and BLS unadjusted annual CPI match only precise authorized counterparts',()=>{
+ const a=event('SNB monetary policy assessment','CHF',{provider:'Swiss National Bank',actual:forecast('0.0%')});
+ const b=event('Policy Rate','CHF',{provider:'Narwhal',country:'CHE',id:'ch-rate',secondary:true,forecast:forecast('0%','https://narwhalapi.com/api/economic-calendar')});
+ assert.equal(mergeForecast([a],cache([b]),now).length,1);
+ assert.equal(mergeForecast([a],cache([{...b,country:'USA'}]),now).length,2);
+ const c=event('CPI — November (year on year)','USD',{provider:'BLS',reference:'2026-11',actual:{...forecast('3.7%'),metric:'CPI-U all items, unadjusted annual change'}});
+ const d=event('CPI YoY NSA','USD',{provider:'Narwhal',country:'USA',period:'2026-11',id:'cpi-nsa',secondary:true,forecast:b.forecast});
+ assert.equal(mergeForecast([c],cache([d]),now).length,1);
+ for(const patch of [{period:'2026-10'},{name:'Core CPI YoY NSA'},{country:'CAN'}])assert.equal(mergeForecast([c],cache([{...d,...patch}]),now).length,2);
+});
+test('ONS rolling GDP and output measures require same canonical period and country',()=>{
+ for(const [series,name,label] of [['uk-gdp-3m3m','GDP — October (three months on three months)','GDP 3m 3m/3m'],['uk-industrial-production-mom','Industrial production — October (month on month)','Industrial Production MoM'],['uk-construction-output-mom','Construction output — October (month on month)','Construction Output MoM']]){
+  const a=event(name,'GBP',{provider:'ONS',reference:'2026-10',series_key:series});
+  const b=event(label,'GBP',{provider:'Narwhal',country:'GBR',id:series,period:'2026-10',secondary:true,forecast:forecast('0.3%','https://narwhalapi.com/api/economic-calendar')});
+  assert.equal(mergeForecast([a],cache([b]),now).length,1);
+  assert.equal(mergeForecast([a],cache([{...b,period:'2026-09'}]),now).length,2);
+  assert.equal(mergeForecast([a],cache([{...b,country:'USA'}]),now).length,2);
+ }
+});
