@@ -21,8 +21,10 @@ jobs:
           output = pathlib.Path("original-logo-review")
           output.mkdir()
           targets = [
-            ("exness-media-logotype", "https://d33vw3iu5hs0zi.cloudfront.net/media/exness_logo_76096879aa.svg", "https://www.exness.com/exness-in-the-media/", "svg"),
-            ("oanda-media", "https://storage.googleapis.com/web-content.oanda.com/images/Logo_on_Dark.format-webp.width-228.webp", "https://www.oanda.com/group/media-resource-centre/", "webp"),
+            ("xm-2024", "https://upload.wikimedia.org/wikipedia/commons/1/15/XM-logo-2024.jpg", "https://commons.wikimedia.org/wiki/File:XM-logo-2024.jpg", "jpg"),
+            ("swissquote", "https://upload.wikimedia.org/wikipedia/commons/3/36/Logo-Swissquote.svg", "https://commons.wikimedia.org/wiki/File:Logo-Swissquote.svg", "svg"),
+            ("fxpro", "https://upload.wikimedia.org/wikipedia/commons/8/89/FxPro_General_Logo.png", "https://commons.wikimedia.org/wiki/File:FxPro_General_Logo.png", "png"),
+            ("interactive-brokers", "https://upload.wikimedia.org/wikipedia/commons/c/ca/Interactive_Brokers_Logo_%282014%29.svg", "https://commons.wikimedia.org/wiki/File:Interactive_Brokers_Logo_(2014).svg", "svg"),
           ]
           # Preserve the prior full-batch collector for its original branch.
           import os
