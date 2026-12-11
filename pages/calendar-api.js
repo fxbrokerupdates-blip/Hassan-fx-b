@@ -175,7 +175,7 @@ async function readDatabaseArchive(fetcher=fetch,now=Date.now()){
 }
 function loadArchive(){
  if(historyPending)return historyPending;
- if(historyAttempt&&Date.now()-historyAttempt<(historyCache?15*60000:60000))return Promise.resolve(historyCache);
+ if(historyAttempt&&Date.now()-historyAttempt<(historyCache?.source==='database'?15*60000:60000))return Promise.resolve(historyCache);
  historyAttempt=Date.now();
  historyPending=(async()=>{let d;const production=typeof location!=='undefined'&&['forexbrokerupdates.com','www.forexbrokerupdates.com'].includes(location.hostname);
  if(production){try{d=await readDatabaseArchive()}catch{}}
@@ -185,7 +185,8 @@ function loadArchive(){
   const [latest,fallback]=await Promise.all([remote,local]);
   d=latest&&(!fallback||latest.rows.length>=fallback.rows.length)?latest:fallback;
  }
- if(d&&(!historyCache||d.rows.length>=historyCache.rows.length))historyCache=d;
+ // Prefer a validated recovered database over fallback even when its row count differs.
+ if(d&&(d.source==='database'||!historyCache||historyCache.source==='database'||d.rows.length>=historyCache.rows.length))historyCache=d;
  return historyCache;
  })().finally(()=>{historyPending=null;});return historyPending;
 }
