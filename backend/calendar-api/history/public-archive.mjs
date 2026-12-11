@@ -12,7 +12,7 @@ function sourceAllowed(provider,raw){try{const u=new URL(raw);if(u.protocol!=='h
  if(provider==='Eurostat')return u.pathname==='/eurostat/product'&&/^\?code=\d+-\d{8}-ap$/.test(u.search);
  if(u.search)return false;
  if(provider==='Australian Bureau of Statistics')return /^\/statistics\/economy\/price-indexes-and-inflation\/consumer-price-index-australia\/[a-z]{3}-\d{4}\/?$/.test(u.pathname);
- if(provider==='National Bureau of Statistics of China')return /^\/(?:sj\/(?:zxfb|zxfbhjd)|english\/PressRelease)\/\d{6}\/t\d{8}_\d+\.html$/.test(u.pathname);
+ if(provider==='National Bureau of Statistics of China')return /^\/(?:sj\/(?:zxfb|sjjd|zxfbhjd)|english\/PressRelease)\/\d{6}\/t\d{8}_\d+\.html$/.test(u.pathname);
  if(provider==='BLS')return /^\/news\.release\/archives\/cpi_\d{8}\.htm$/.test(u.pathname);
  if(provider==='BEA')return /^\/news\/\d{4}\/[a-z0-9-]+\/?$/.test(u.pathname)||/^\/sites\/default\/files\/\d{4}-\d{2}\/gdp[1-4]q\d{2}-(?:adv|2nd|3rd)\.pdf$/.test(u.pathname);
  if(provider==='ONS')return /^\/(?:economy|businessindustryandtrade)\/[a-z0-9]+\/bulletins\/[a-z0-9]+\/[a-z0-9]+\/?$/.test(u.pathname);
