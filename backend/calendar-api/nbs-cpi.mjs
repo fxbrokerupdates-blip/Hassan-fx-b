@@ -24,7 +24,7 @@ export function parseNbsCpi(html,release,now=new Date()){
  if(!Number.isInteger(y)||m<1||m>12||!s.includes(prefix+'居民消费价格'))throw Error('Wrong reference');
  const stamp=/\/t(\d{4})(\d{2})(\d{2})_/.exec(u.pathname),date=stamp.slice(1).join('-');
  // Require publisher page's visible timestamp, not the filename alone.
- const pub=new RegExp(date+'\\s+09:30(?::00)?').exec(s);
+ const pub=new RegExp('(?:'+date+'|'+date.replace(/-/g,'/')+')'+'\\s+09:30(?::00)?').exec(s);
  if(!pub||!Number.isFinite(Date.parse(date)))throw Error('Missing original release timestamp');
  const utc=date+'T01:30:00Z',lag=(Number(stamp[1])-y)*12+Number(stamp[2])-m;
  if(lag<0||lag>2||Date.parse(utc)>now.getTime())throw Error('Invalid release date');
@@ -35,7 +35,7 @@ export function parseNbsCpi(html,release,now=new Date()){
  const add=(basis,metric,match)=>{if(!match)return;const n=match[1]==='持平'?0:Number(match[2])*(match[1]==='下降'?-1:1);if(!Number.isFinite(n)||Math.abs(n)>100)throw Error('Invalid CPI reading');rows.push({provider,currency:'CNY',name:'CPI — '+months[m-1]+' ('+basis+')',reference:release.reference,date,utc,url:u.href,impact:'High',attribution:credit,actual:{value:n.toFixed(1)+'%',source:u.href,metric},cancelled:false,scheduleUnconfirmed:false});};
  const num='(上涨|下降|持平)(?:([0-9]+(?:\\.[0-9]+)?)%)?';
  add('year on year','China CPI, year on year',new RegExp('^'+prefix+'，全国居民消费价格同比'+num).exec(summary));
- add('month on month','China CPI, month on month',new RegExp(prefix+'，全国居民消费价格环比'+num).exec(summary));
+ add('month on month','China CPI, month on month',new RegExp(m+'月份，全国居民消费价格环比'+num).exec(summary));
  if(!rows.length)throw Error('No exact NBS reading');
  return rows;
 }
