@@ -48,6 +48,21 @@ with sync_playwright() as p:
         baseline.screenshot(path=str(ART/f'before-{width}.png'),animations='disabled')
     baseline.close()
     page=mount_page(browser,False)
+    info=page.locator('#fx-calendar .fx-ec-data-status')
+    expect(info.locator('summary')).to_have_text('Data information & downloads')
+    assert info.get_attribute('open') is None
+    assert page.get_by_text('ShowMyTrades',exact=True).count()==0
+    expect(page.get_by_text('Data by Narwhal API',exact=True)).to_be_visible()
+    expect(page.get_by_text('Data may be delayed. Forecasts are estimates.',exact=False)).to_be_visible()
+    assert not page.get_by_role('button',name='Export authorized ONS CSV',exact=True).is_visible()
+    info.locator('summary').click()
+    expect(page.get_by_role('button',name='Export authorized ONS CSV',exact=True)).to_be_visible()
+    expect(page.get_by_role('button',name='Export authorized ONS JSON',exact=True)).to_be_visible()
+    expect(page.get_by_role('button',name='Export authorized ONS ICS',exact=True)).to_be_visible()
+    info.locator('summary').click()
+    assert not page.get_by_role('button',name='Export authorized ONS CSV',exact=True).is_visible()
+    print('CLEAN_BRANDING candidate and live layout verified',flush=True)
+
     page.get_by_role('button',name='All events',exact=True).click()
     page.get_by_role('button',name='Today onward',exact=True).click()
     # All dates are not required for screenshots; production defaults remain intact.
