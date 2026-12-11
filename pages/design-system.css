@@ -1923,3 +1923,10 @@ body.reference-workspace .ws-enterprise .ws-main .ws-market-empty{background:#ed
  .bd-directory.bd-enterprise:not(.bp-reference) :is(.bd-controls,.bd-pagination,.bd-quick)>*{min-width:0;max-width:100%}
  .bd-directory.bd-enterprise:not(.bp-reference) .bd-stat{overflow-wrap:anywhere}
 }
+
+/* The 320px directory acceptance diagnostic identified the shared footer's
+   more-link as overflowing its 133px grid cell, not the broker table. */
+@media (max-width:360px){
+ body.reference-public #footer .foot-grid>div{min-width:0}
+ body.reference-public #footer .foot-grid .btn.more{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;padding-inline:10px;text-align:center}
+}
