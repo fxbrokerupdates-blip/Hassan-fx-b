@@ -9,7 +9,7 @@ function time(raw,zone){
  if(!Number.isFinite(nominal)||new Date(nominal).toISOString().slice(0,10)!==date||clock&&new Date(nominal).toISOString().slice(11,19)!==clock)throw Error("Invalid date");
  if(!clock)return {date,utc:null};
  if(m[7])return {date,utc:new Date(nominal).toISOString()};
- if(zone!=="America/New_York"&&zone!=="US/Eastern"&&zone!=="Eastern Standard Time"&&zone!=="")throw Error("Unsupported time zone");
+ if(zone!=="America/New_York"&&zone!=="US/Eastern"&&zone!=="US-Eastern"&&zone!=="Eastern Standard Time"&&zone!=="")throw Error("Unsupported time zone");
  const matches=[4,5].map(h=>new Date(nominal+h*3600000)).filter(d=>{
   const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(d);
   const get=(k)=>p.find(x=>x.type===k)?.value;
@@ -25,6 +25,9 @@ function title(s){
   const names={"consumer price index":["CPI","High"],"producer price index":["PPI","High"],"employment situation":["Employment situation","High"],"real earnings":["Real earnings","Medium"],"job openings and labor turnover survey":["JOLTS","High"],"u.s. import and export price indexes":["Import and export prices","Medium"]};
   const [name,impact]=names[m[1].toLowerCase()];return {name:name+" — "+month+(name==="Employment situation"?" (NFP)":""),impact,reference:m[3]+"-"+String(months.indexOf(month)+1).padStart(2,"0")};
  }
+ const generic={"consumer price index":["CPI","High"],"producer price index":["PPI","High"],"employment situation":["Employment situation (NFP)","High"],"real earnings":["Real earnings","Medium"],"job openings and labor turnover survey":["JOLTS","High"],"u.s. import and export price indexes":["Import and export prices","Medium"]}[s.toLowerCase()];
+ // The official ICS sometimes publishes a date without a statistical reference month.
+ if(generic)return {name:generic[0],impact:generic[1],genericSchedule:true};
  return null;
 }
 function beaTitle(s){
@@ -53,7 +56,7 @@ function parseOfficialCalendar(raw,provider){
     if(!uid||uid.length>300||!dt||! /^\d{1,9}$/.test(seq)||!["CONFIRMED","TENTATIVE","CANCELLED"].includes(status)||block.has("RRULE")||block.has("RECURRENCE-ID"))throw Error("Unsupported event identity");
     if(provider==="BEA"&&!dt.value.endsWith("Z"))throw Error("BEA release time must be explicit UTC");
     const when=time(dt.value,/\bTZID=([^;]+)/.exec(dt.params)?.[1]??"");
-    const key=info.name+"|"+info.reference;
+    const key=info.name+"|"+(info.reference??when.date+"|"+when.utc);
     if(seen.has(uid)||keys.has(key))throw Error("Duplicate calendar identity");
     seen.add(uid);keys.add(key);out.push({...info,...when,utc:status==="TENTATIVE"?null:when.utc,uid:provider==="BEA"?"bea:"+uid:uid,sequence:Number(seq),cancelled:status==="CANCELLED",currency:"USD",provider,url:provider==="BEA"?BEA_FEED:BLS_FEED});
    }
@@ -67,14 +70,13 @@ function parseOfficialCalendar(raw,provider){
 export function parseBlsCalendar(raw){return parseOfficialCalendar(raw,"BLS");}
 export function parseBeaCalendar(raw){return parseOfficialCalendar(raw,"BEA");}
 export function mergeCollectedEvents(curated,collected){
- const remaining=curated.filter(e=>!collected.some(c=>e.provider===c.provider&&e.name===c.name&&Math.abs(Date.parse(e.date)-Date.parse(c.date))<100*86400000));
- // Preserve evidence only when the collected schedule matches the exact release.
+ const genericMatch=(e,c)=>c.provider==='BLS'&&c.genericSchedule&&e.provider===c.provider&&e.currency===c.currency&&e.date===c.date&&e.utc&&c.utc&&Date.parse(e.utc)===Date.parse(c.utc)&&((c.name==='Employment situation (NFP)'&&/^Employment situation — [A-Za-z]+ \(NFP\)$/.test(e.name))||e.name.startsWith(c.name+' — ')&&!e.name.includes(' (month on month)'));
+ const remaining=curated.filter(e=>!collected.some(c=>e.provider===c.provider&&e.name===c.name&&Math.abs(Date.parse(e.date)-Date.parse(c.date))<100*86400000||genericMatch(e,c)));
  const enriched=collected.map(c=>{
-  const matches=curated.filter(e=>e.provider===c.provider&&e.currency===c.currency&&e.name===c.name&&e.date===c.date&&e.utc&&c.utc&&Date.parse(e.utc)===Date.parse(c.utc));
+  const matches=curated.filter(e=>e.provider===c.provider&&e.currency===c.currency&&e.name===c.name&&e.date===c.date&&e.utc&&c.utc&&Date.parse(e.utc)===Date.parse(c.utc)||genericMatch(e,c));
   if(matches.length!==1||c.cancelled||!c.utc)return c;
   const e=matches[0];
-  return {...c,actual:e.actual,previous:e.previous,revisedPrevious:e.revisedPrevious,forecast:e.forecast};
+  return {...c,...(c.genericSchedule?{name:e.name,reference:e.reference,genericSchedule:false}:{}),actual:e.actual,previous:e.previous,revisedPrevious:e.revisedPrevious,forecast:e.forecast};
  });
  return [...remaining,...enriched];
 }
-
