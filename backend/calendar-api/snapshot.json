@@ -79,9 +79,10 @@
       },
       "previous": {
         "value": "0.7%",
-        "source": "https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965808.html",
+        "source": "https://www.stats.gov.cn/sj/sjjd/202612/t20261209_1966047.html",
         "metric": "China CPI, year on year"
-      }
+      },
+      "attribution": "Quoted from the website of the National Bureau of Statistics: www.stats.gov.cn."
     },
     {
       "date": "2026-12-09",
@@ -581,9 +582,10 @@
       },
       "previous": {
         "value": "0.0%",
-        "source": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+        "source": "https://www.stats.gov.cn/sj/sjjd/202612/t20261209_1966047.html",
         "metric": "China CPI, month on month"
-      }
+      },
+      "attribution": "Quoted from the website of the National Bureau of Statistics: www.stats.gov.cn."
     },
     {
       "date": "2026-12-09",
@@ -595,14 +597,15 @@
       "impact": "High",
       "actual": {
         "value": "0.8%",
-        "source": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+        "source": "https://www.stats.gov.cn/sj/sjjd/202612/t20261209_1966047.html",
         "metric": "China core CPI, year on year"
       },
       "previous": {
         "value": "0.8%",
-        "source": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+        "source": "https://www.stats.gov.cn/sj/sjjd/202612/t20261209_1966047.html",
         "metric": "China core CPI, year on year"
-      }
+      },
+      "attribution": "Quoted from the website of the National Bureau of Statistics: www.stats.gov.cn."
     },
     {
       "provider": "Australian Bureau of Statistics",
