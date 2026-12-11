@@ -33,9 +33,19 @@ export function createForecastCache({loader=acquire,clock=Date.now,key=()=>proce
  };
 }
 // Public response exposes only the fields required by the calendar renderer.
+function publicForecastEvent(event){
+ const row={};
+ // Legacy matching and licence fields remain until the server-side merger replaces the browser merger.
+ for(const key of ['id','date','utc','country','currency','name','period','impact','provider','url','secondary','scheduleUnconfirmed'])if(Object.hasOwn(event,key))row[key]=event[key];
+ if(event.forecast&&typeof event.forecast==='object'){
+  row.forecast={};
+  for(const key of ['value','source','updatedAt'])if(Object.hasOwn(event.forecast,key))row.forecast[key]=event.forecast[key];
+ }
+ return row;
+}
 export function publicForecastSnapshot(snapshot){
  const status=['success','partial'].includes(snapshot.status)?snapshot.status:'unavailable';
- return {schema:1,status,generatedAt:snapshot.generatedAt,events:status==='unavailable'?[]:snapshot.events,...(snapshot.retained===true&&status!=='unavailable'?{retained:true}:{})};
+ return {schema:1,status,generatedAt:snapshot.generatedAt,events:status==='unavailable'?[]:snapshot.events.map(publicForecastEvent),...(snapshot.retained===true&&status!=='unavailable'?{retained:true}:{})};
 }
 const readForecast=createForecastCache();
 export default async function handler(req,res){
