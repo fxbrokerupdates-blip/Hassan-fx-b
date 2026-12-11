@@ -98,6 +98,11 @@ jobs:
               page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release td:nth-child(6)')].some(x => x.innerText.trim() !== '—')",timeout=45000)
               vals=page.locator('#fx-calendar .fx-ec-release td:nth-child(6)').all_inner_texts()
               print('Live browser rows',page.locator('#fx-calendar .fx-ec-release').count(),'forecasts',sum(v.strip() not in ('','—') for v in vals))
-              assert page.locator('#fx-calendar .fx-ec-forecast-credit a').get_attribute('href')=='https://showmytrades.com/tools/economic-calendar'
+              credit=page.locator('#fx-calendar .fx-ec-forecast-credit')
+              show=credit.get_by_role('link',name='ShowMyTrades',exact=True)
+              assert show.count()==1 and show.get_attribute('href')=='https://showmytrades.com/tools/economic-calendar'
+              narwhal=credit.get_by_role('link',name='Data by Narwhal API',exact=True)
+              assert narwhal.count()==1 and narwhal.get_attribute('href')=='https://narwhalapi.com/api/economic-calendar'
+              assert all(h.startswith('https://') for h in credit.locator('a').evaluate_all("(links) => links.map(a => a.getAttribute('href') || '')"))
               browser.close()
           PY
