@@ -1,11 +1,11 @@
 import {readFile} from 'node:fs/promises';
 import {BLS_FEED,BEA_FEED,parseBlsCalendar,parseBeaCalendar,mergeCollectedEvents} from '../../official-calendar.mjs';
 import {onsFeed,parseOnsCalendar} from '../../ons-calendar.mjs';
-import {BEA_CURRENT,BOC_POLICY,findGdpRelease,parseGdpRelease,parseBocPolicy,enrichOfficialMacro} from '../../macro-actuals.mjs';
+import {BEA_CURRENT,BOC_POLICY,findGdpRelease,parseGdpRelease,parseBocPolicy,enrichOfficialMacro,blsCpiArchive,parseBlsCpi,mergeBlsCpi,bocPressUrl,parseBocPress} from '../../macro-actuals.mjs';
 import {ECB_CALENDAR,parseEcbSchedule,mergeEcbSchedule} from '../../ecb-calendar.mjs';
 import {RBA_SCHEDULE,parseRbaSchedule,mergeRbaSchedule} from '../../rba-calendar.mjs';
 import {JP_LABOUR,parseJapanLabour,mergeJapanSchedule} from '../../japan-calendar.mjs';
-import {mergeCadSchedule} from '../../cad-schedule-fallback.mjs';
+import {mergeCadSchedule,cadScheduleFallback} from '../../cad-schedule-fallback.mjs';
 import {PCE_INDEX,findPceLinks,parsePce,enrichPce,priorPceLink,comparePceVintages} from '../../bea-pce.mjs';
 import {cpiReference,bulletinLink,parseCpiBulletin,mergeOnsCpi} from '../../ons-cpi.mjs';
 import {onsMacroIdentity,macroBulletinLink,parseOnsMacro,mergeOnsMacro} from '../../ons-macro.mjs';
@@ -46,7 +46,7 @@ export default async function handler(req,res){
    for(const row of parseOnsCalendar(response))rows.set(row.uid,row);
   }
   return [...rows.values()];
- }),collect('BEA-GDP',null,x=>x,now,async()=>{const url=findGdpRelease(await download(BEA_CURRENT,'text/html'));return [parseGdpRelease(await download(url,'text/html'),url)];}),collect('BOC-Policy',BOC_POLICY,parseBocPolicy,now,u=>download(u,'text/html')),collect('ECB',ECB_CALENDAR,parseEcbSchedule,now,u=>download(u,'text/html')),collect('RBA',RBA_SCHEDULE,parseRbaSchedule,now,u=>download(u,'text/html')),collect('Japan-Labour',JP_LABOUR,parseJapanLabour,now,u=>download(u,'text/html')),collect('BEA-PCE',null,x=>x,now,async()=>{const links=findPceLinks(await download(PCE_INDEX,'text/html'));if(links.length!==1)throw Error('Ambiguous current PCE release');const latest=parsePce(await download(links[0],'text/html'),links[0],now);try{const prior=priorPceLink(latest,findPceLinks(await download('https://www.bea.gov/news/schedule/full','text/html')));if(prior)return comparePceVintages(latest,parsePce(await download(prior,'text/html'),prior,now));}catch{}return latest;})]);
+ }),collect('BEA-GDP',null,x=>x,now,async()=>{const url=findGdpRelease(await download(BEA_CURRENT,'text/html'));return [parseGdpRelease(await download(url,'text/html'),url)];}),collect('BOC-Policy',null,x=>x,now,async()=>{try{return parseBocPolicy(await download(BOC_POLICY,'text/html'))}catch{const candidates=cadScheduleFallback().filter(e=>Date.parse(e.utc)<=now.getTime()&&Date.parse(e.date)>=now.getTime()-120*86400000).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2);const result=await Promise.allSettled(candidates.map(async e=>parseBocPress(await download(bocPressUrl(e.date),'text/html'),e.date)));const rows=result.filter(r=>r.status==='fulfilled').map(r=>r.value);if(!rows.length)throw Error('Policy releases unavailable');return rows}}),collect('ECB',ECB_CALENDAR,parseEcbSchedule,now,u=>download(u,'text/html')),collect('RBA',RBA_SCHEDULE,parseRbaSchedule,now,u=>download(u,'text/html')),collect('Japan-Labour',JP_LABOUR,parseJapanLabour,now,u=>download(u,'text/html')),collect('BEA-PCE',null,x=>x,now,async()=>{const links=findPceLinks(await download(PCE_INDEX,'text/html'));if(links.length!==1)throw Error('Ambiguous current PCE release');const latest=parsePce(await download(links[0],'text/html'),links[0],now);try{const prior=priorPceLink(latest,findPceLinks(await download('https://www.bea.gov/news/schedule/full','text/html')));if(prior)return comparePceVintages(latest,parsePce(await download(prior,'text/html'),prior,now));}catch{}return latest;})]);
  // Recover all supported releases in the public 31-day window, not only the latest.
  // Bound the load to two publications per series, using independent failure handling.
  const recoverOns=async(candidates,loader)=>{
@@ -66,8 +66,15 @@ export default async function handler(req,res){
   return cashRateDecisions(rates,decisionDates(current,year),now);
  });
  const eurostat=await collect('Eurostat-Published',EUROSTAT_NEWS,x=>parseEurostatNews(x,now),now,u=>download(u,'text/html'));
+ const blsCpi=await collect('BLS-CPI',null,x=>x,now,async()=>{
+  const unique=new Map();
+  for(const e of [...snapshot.events,...bls.rows])if(e.provider==='BLS'&&/^CPI — [A-Za-z]+$/.test(e.name)&&e.utc&&!e.cancelled&&Date.parse(e.utc)<=now.getTime()&&Date.parse(e.date)>=now.getTime()-31*86400000)unique.set(e.date,e);
+  const releases=[...unique.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2);
+  const result=await Promise.allSettled(releases.map(async e=>parseBlsCpi(await download(blsCpiArchive(e.date),'text/html'),e,now)));
+  const rows=result.filter(r=>r.status==='fulfilled').map(r=>r.value);if(!rows.length)throw Error('Official CPI archive unavailable');return rows;
+ });
  const records={BLS:bls,BEA:bea,ONS:ons,ECB:ecb,'Reserve Bank of Australia':rba,'Statistics Bureau of Japan':jp},collected=[...bls.rows,...bea.rows,...ons.rows],fresh=new Set(Object.entries(records).filter(([,r])=>r.status==='success'&&now.getTime()-Date.parse(r.lastSuccess)<24*3600000).map(([p])=>p));
- const rows=mergeEurostatNews(mergeRbaActuals(mergeOnsMacro(mergeOnsCpi(enrichPce(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCadSchedule(mergeCollectedEvents(snapshot.events,collected)),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows),pce.rows,now),cpi.rows),macro.flatMap(r=>r.rows)),rbaActual.rows),eurostat.rows);
+ const rows=mergeBlsCpi(mergeEurostatNews(mergeRbaActuals(mergeOnsMacro(mergeOnsCpi(enrichPce(mergeJapanSchedule(mergeRbaSchedule(mergeEcbSchedule(enrichOfficialMacro(mergeCadSchedule(mergeCollectedEvents(snapshot.events,collected)),gdp.rows,policy.rows,now),ecb.rows),rba.rows),jp.rows),pce.rows,now),cpi.rows),macro.flatMap(r=>r.rows)),rbaActual.rows),eurostat.rows),blsCpi.rows);
  const events=rows.filter(e=>{const t=Date.parse(e.date);return t>=now.getTime()-31*86400000&&t<=now.getTime()+61*86400000}).map(e=>{
  const upcoming=!e.utc?e.date>=now.toISOString().slice(0,10):Date.parse(e.utc)>now.getTime();
  const confirmed=!!e.uid&&!!e.utc&&fresh.has(e.provider);
@@ -76,5 +83,5 @@ export default async function handler(req,res){
  }).sort((a,b)=>(a.utc||a.date).localeCompare(b.utc||b.date)).slice(0,1000);
  // Shared CDN caching is intentional; upstream official subscription is not fetched on every browser refresh.
  res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=60');
- return res.status(200).json({schema:1,generatedAt:now.toISOString(),scheduleChecked:snapshot.scheduleChecked,sourceHealth:Object.fromEntries(Object.entries({...records,'BEA-GDP':gdp,'BOC-Policy':policy,'BEA-PCE':pce,'ONS-CPI':cpi,'ONS-GDP-Monthly':macro[0],'ONS-Retail':macro[1],'ONS-GDP-Quarterly':macro[2],'RBA-Actual':rbaActual,'Eurostat-Published':eurostat}).map(([p,r])=>[p,{status:r.status,lastSuccess:r.lastSuccess,events:r.rows.length}])),mode:fresh.size?'official-schedule':'curated-only',events});
+ return res.status(200).json({schema:1,generatedAt:now.toISOString(),scheduleChecked:snapshot.scheduleChecked,sourceHealth:Object.fromEntries(Object.entries({...records,'BLS-CPI':blsCpi,'BEA-GDP':gdp,'BOC-Policy':policy,'BEA-PCE':pce,'ONS-CPI':cpi,'ONS-GDP-Monthly':macro[0],'ONS-Retail':macro[1],'ONS-GDP-Quarterly':macro[2],'RBA-Actual':rbaActual,'Eurostat-Published':eurostat}).map(([p,r])=>[p,{status:r.status,lastSuccess:r.lastSuccess,events:r.rows.length}])),mode:fresh.size?'official-schedule':'curated-only',events});
 }
