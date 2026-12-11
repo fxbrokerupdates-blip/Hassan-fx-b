@@ -1,0 +1,32 @@
+name: Official BLS archive mirror acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/bls-mirror*','backend/calendar-api/api/calendar/public.mjs','.github/workflows/calendar-bls-mirror.yml']
+  push:
+    branches: [main]
+    paths: ['backend/calendar-api/bls-mirror*','.github/workflows/calendar-bls-mirror.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test backend/calendar-api/bls-mirror.test.mjs
+      - name: Live read-only official BLS mirror
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {fetchBlsMirrorRows,blsMirrorEvents} from './backend/calendar-api/bls-mirror.mjs';
+          const rows=await fetchBlsMirrorRows(),events=blsMirrorEvents(rows);
+          assert.ok(rows.length>=26);
+          const latest=events.filter(x=>x.date==='2026-12-10');
+          assert.equal(latest.length,4);
+          assert.deepEqual(Object.fromEntries(latest.map(e=>[e.name,e.actual.value])),{'CPI — November (month on month)':'-0.1%','CPI — November (year on year)':'3.7%','Core CPI — November (month on month)':'0.2%','Core CPI — November (year on year)':'2.9%'});
+          assert.ok(latest.every(e=>!e.forecast));
+          console.log('BLS_MIRROR '+JSON.stringify({observations:rows.length,releases:events.length,series:new Set(rows.map(r=>r.series_key)).size}));
+          JS

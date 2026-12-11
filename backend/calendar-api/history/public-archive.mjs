@@ -1,14 +1,16 @@
 // Append only authorized, source-linked economic observations; no consensus or private data.
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
+import {fetchBlsMirrorRows} from '../bls-mirror.mjs';
 const API='https://fx-broker-calendar-api.vercel.app/api/calendar/public';
-const sources={'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca']};
+const sources={'BLS':['USD','www.bls.gov'],'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca']};
 const months=['january','february','march','april','may','june','july','august','september','october','november','december'];
 const fieldMap=[['actual','actual'],['previous','previous'],['revisedPrevious','revised_previous']];
 const validValue=v=>typeof v==='string'&&/^[+-]?\d+(?:\.\d+)?%(?: annualized)?$/.test(v)&&Math.abs(parseFloat(v))<=200;
 function sourceAllowed(provider,raw){try{const u=new URL(raw);if(u.protocol!=='https:'||u.hostname!==sources[provider]?.[1]||u.port||u.username||u.password||u.hash)return false;
  if(provider==='Eurostat')return u.pathname==='/eurostat/product'&&/^\?code=\d+-\d{8}-ap$/.test(u.search);
  if(u.search)return false;
+ if(provider==='BLS')return /^\/news\.release\/archives\/cpi_\d{8}\.htm$/.test(u.pathname);
  if(provider==='BEA')return /^\/news\/\d{4}\/[a-z0-9-]+\/?$/.test(u.pathname)||/^\/sites\/default\/files\/\d{4}-\d{2}\/gdp[1-4]q\d{2}-(?:adv|2nd|3rd)\.pdf$/.test(u.pathname);
  if(provider==='ONS')return /^\/(?:economy|businessindustryandtrade)\/[a-z0-9]+\/bulletins\/[a-z0-9]+\/[a-z0-9]+\/?$/.test(u.pathname);
  if(provider==='Reserve Bank of Australia')return /^\/(?:media-releases\/\d{4}\/mr-[0-9-]+\.html|statistics\/cash-rate\/?)$/.test(u.pathname);
@@ -49,7 +51,7 @@ export function appendArchive(seed,feed,now=new Date()){
  }
  const count=rows.length;if(count!==seed.rows.length)throw Error('Duplicate baseline');
  for(const e of feed.events){
-  if(!e||e.cancelled||e.secondary||e.scheduleUnconfirmed||!sources[e.provider]||sources[e.provider][0]!==e.currency||!e.utc||!Number.isFinite(Date.parse(e.utc))||Date.parse(e.utc)>now||typeof e.name!=='string'||!e.actual?.metric||!validValue(e.actual.value)||!sourceAllowed(e.provider,e.actual.source)||!/^\d{4}-\d{2}-\d{2}$/.test(e.date))continue;
+  if(!e||e.provider==='BLS'||e.cancelled||e.secondary||e.scheduleUnconfirmed||!sources[e.provider]||sources[e.provider][0]!==e.currency||!e.utc||!Number.isFinite(Date.parse(e.utc))||Date.parse(e.utc)>now||typeof e.name!=='string'||!e.actual?.metric||!validValue(e.actual.value)||!sourceAllowed(e.provider,e.actual.source)||!/^\d{4}-\d{2}-\d{2}$/.test(e.date))continue;
   const metric=e.actual.metric,key=registry.get(e.provider+'|'+e.currency+'|'+metric);if(!key)continue;
   const h=feed.sourceHealth?.[healthKey(e,key)];if(h?.status!=='success'||!Number.isFinite(Date.parse(h.lastSuccess))||Math.abs(now-Date.parse(h.lastSuccess))>7200000)continue;
   const id=identity(e,key,metric);if(!id)continue;
@@ -64,13 +66,20 @@ export function appendArchive(seed,feed,now=new Date()){
  if(rows.length>25000)throw Error('Archive capacity gate reached');
  return {archive:{...seed,asOf:rows.length>count?now.toISOString().slice(0,10):seed.asOf,rows},added:rows.length-count};
 }
+export function appendBlsArchive(seed,bls,now=new Date()){
+ const rows=[...seed.rows],keys=new Set(rows.map(rowKey)),count=rows.length;
+ for(const r of bls){const hash=rowKey(r);if(!keys.has(hash)){keys.add(hash);rows.push(r);}}
+ if(rows.length>25000)throw Error('Archive capacity gate reached');
+ return {archive:{...seed,asOf:rows.length>count?now.toISOString().slice(0,10):seed.asOf,rows},added:rows.length-count};
+}
 async function fetchOfficial(){
  const r=await fetch(API,{redirect:'error',signal:AbortSignal.timeout(25000),headers:{Accept:'application/json'}});
  if(!r.ok)throw Error('Calendar HTTP '+r.status);const raw=await r.text();if(raw.length>2000000)throw Error('Response exceeds bound');return JSON.parse(raw);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const path=process.argv[2];if(!path)throw Error('Archive path required');
- const seed=JSON.parse(await readFile(path,'utf8')),feed=await fetchOfficial(),{archive,added}=appendArchive(seed,feed);
+ const seed=JSON.parse(await readFile(path,'utf8')),feed=await fetchOfficial(),official=appendArchive(seed,feed);
+ const mirror=await fetchBlsMirrorRows();if(!mirror.length)throw Error('Empty BLS official mirror');const bls=appendBlsArchive(official.archive,mirror),archive=bls.archive,added=official.added+bls.added;
  if(added)await writeFile(path,JSON.stringify(archive)+'\n');
  console.log(JSON.stringify({officialRows:archive.rows.length,added,series:new Set(archive.rows.map(r=>r.provider+'|'+r.series_key)).size,sourceHealth:Object.fromEntries(Object.entries(feed.sourceHealth||{}).map(([k,v])=>[k,v.status]))}));
 }
