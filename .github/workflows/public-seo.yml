@@ -1,0 +1,23 @@
+name: V4 public SEO and compatibility acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['index.html','**/index.html','pages/app.js','seo/**','sitemap.xml','robots.txt','scripts/public-entry-generator.mjs','scripts/check-public-seo.mjs','tests/public-seo-browser.py','.github/workflows/public-seo.yml']
+  push:
+    branches: [main]
+    paths: ['index.html','**/index.html','pages/app.js','seo/**','sitemap.xml','robots.txt','scripts/public-entry-generator.mjs','scripts/check-public-seo.mjs','tests/public-seo-browser.py','.github/workflows/public-seo.yml']
+permissions:
+  contents: read
+jobs:
+  seo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/check-static.mjs
+      - run: node scripts/check-public-seo.mjs
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/public-seo-browser.py
