@@ -141,6 +141,7 @@ with sync_playwright() as p:
                     check(f"{w} search",page.locator(".bd-table tbody tr").count()==1)
                     check(f"{w} search chip",page.locator('[data-bd-chip="search"]').count()==1)
                     page.locator('[data-bd-chip="search"]').click()
+                    check(f"{w} clear chip clears search",page.locator("#fx-broker-search").input_value()=="" and page.locator('[data-bd-chip="search"]').count()==0)
                     check(f"{w} clear chip restores results",page.locator(".bd-table tbody tr").count()==12)
                     page.locator("#fx-broker-search").fill("")
                     page.locator("[data-select-broker]").nth(0).check()
