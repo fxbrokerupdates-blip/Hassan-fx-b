@@ -2033,3 +2033,6 @@ body:is(.reference-public,.reference-landing)>header#fx-public-header #nav .fx-n
 @media(max-width:1199px){.hp-enterprise .v2-home-board,.hp-enterprise .hp-resources{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:767px){.hp-enterprise .hp-enterprise-hero.v2-hero{grid-template-columns:minmax(0,1fr)!important;padding:12px!important;gap:10px!important}.hp-enterprise .v2-home-board,.hp-enterprise .hp-resources{grid-template-columns:minmax(0,1fr)!important}.hp-enterprise .hp-v4-market-panel{grid-column:auto}.hp-enterprise .hp-v4-finder-fields :is(input,select,.btn){height:44px!important;min-height:44px!important}}
 @media(max-width:359px){.hp-enterprise .hp-v4-finder-fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Match homepage's flat public footer: legacy ornamental arcs have negative right offsets. */
+body.reference-public:has(.bd-enterprise)>footer::before,body.reference-public:has(.bd-enterprise)>footer::after,body.reference-public:has(.bd-enterprise) .hp-footer::before,body.reference-public:has(.bd-enterprise) .hp-footer::after{content:none!important;display:none!important}
