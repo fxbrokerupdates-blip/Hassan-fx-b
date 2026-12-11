@@ -43,3 +43,10 @@ test('public forecast envelope excludes operational diagnostics and preserves va
  assert.deepEqual(publicForecastSnapshot({schema:1,status:'partial',generatedAt,events,retained:true,diagnostics:{calls:4},refreshStatus:'http_429'}),{schema:1,status:'partial',generatedAt,events,retained:true});
  assert.deepEqual(publicForecastSnapshot({status:'missing_credentials',generatedAt,events,diagnostics:{secret:'fixture'}}),{schema:1,status:'unavailable',generatedAt,events:[]});
 });
+
+test('public forecast rows exclude unrecognized and nested operational fields',()=>{
+ const event={id:'fixture',currency:'USD',name:'Test',provider:'Narwhal',secret:'fixture-only',diagnostics:{internal:true},forecast:{value:'2.4%',source:'https://example.test',internal:'fixture-only'}};
+ const output=publicForecastSnapshot({status:'success',generatedAt:'2026-12-12T00:00:00Z',events:[event]});
+ assert.deepEqual(output.events,[{id:'fixture',currency:'USD',name:'Test',provider:'Narwhal',forecast:{value:'2.4%',source:'https://example.test'}}]);
+ assert.equal(event.forecast.internal,'fixture-only');
+});
