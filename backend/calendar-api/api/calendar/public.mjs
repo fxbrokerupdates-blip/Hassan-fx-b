@@ -85,7 +85,8 @@ export default async function handler(req,res){
  const upcoming=!e.utc?e.date>=now.toISOString().slice(0,10):Date.parse(e.utc)>now.getTime();
  const confirmed=!!e.uid&&!!e.utc&&fresh.has(e.provider);
  const {uid,sequence,reference,...publicRow}=e;
- return {...publicRow,scheduleUnconfirmed:!!e.scheduleUnconfirmed||upcoming&&!confirmed,cancelled:!!e.cancelled,actual:upcoming?undefined:e.actual,revisedPrevious:upcoming?undefined:e.revisedPrevious};
+ const verifiedReference=typeof reference==='string'&&/^(?:\d{4}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?|\d{4}-Q[1-4]|\d{4})$/.test(reference)?reference:undefined;
+ return {...publicRow,reference:verifiedReference,scheduleUnconfirmed:!!e.scheduleUnconfirmed||upcoming&&!confirmed,cancelled:!!e.cancelled,actual:upcoming?undefined:e.actual,revisedPrevious:upcoming?undefined:e.revisedPrevious};
  }).sort((a,b)=>(a.utc||a.date).localeCompare(b.utc||b.date)).slice(0,1000);
  // Shared CDN caching is intentional; upstream official subscription is not fetched on every browser refresh.
  res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=60');
