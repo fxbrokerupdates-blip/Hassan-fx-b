@@ -33,11 +33,13 @@ function identity(e,key,metric){
  const month=months.indexOf(m[1])+1,y=month>releaseMonth?year-1:year,lag=(year-y)*12+releaseMonth-month;
  if(lag<0||lag>3)return null;
  if(e.provider==='BEA'&&!e.actual.source.includes('-'+m[1]+'-'+y))return null;
+ if(e.provider==='National Bureau of Statistics of China'&&!e.actual.source.includes('/'+date.slice(0,7).replace('-','')+'/t'+date.replace(/-/g,'')+'_'))return null;
  if(e.provider==='ONS'&&!e.actual.source.endsWith('/'+m[1]+y)&&!e.actual.source.endsWith('/'+m[1]+y+'/'))return null;
  return {reference_period:y+'-'+String(month).padStart(2,'0'),release_stage:m[2]==='flash'?'advance':m[2]==='final'?'final':'initial'};
 }
 function healthKey(e,key){
  if(e.provider==='Australian Bureau of Statistics')return 'ABS-CPI';
+ if(e.provider==='National Bureau of Statistics of China')return 'NBS-CPI';
  if(e.provider==='BEA')return key==='real-gdp-saar'?'BEA-GDP':'BEA-PCE';
  if(e.provider==='ONS')return key.includes('cpi')?'ONS-CPI':key==='uk-gdp-mom'?'ONS-GDP-Monthly':key.includes('retail')?'ONS-Retail':'ONS-GDP-Quarterly';
  return {'Eurostat':'Eurostat-Published','Reserve Bank of Australia':'RBA-Actual','Bank of Canada':'BOC-Policy'}[e.provider];
