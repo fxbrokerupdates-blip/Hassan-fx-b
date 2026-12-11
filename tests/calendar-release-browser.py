@@ -31,6 +31,7 @@ with sync_playwright() as p:
     expect(page.get_by_label('Calendar date range')).to_have_value('forward')
     expect(page.get_by_role('button',name='Today onward',exact=True)).to_have_attribute('aria-pressed','true')
     page.get_by_role('button',name='Yesterday',exact=True).click()
+    page.get_by_text('More options',exact=True).click()
     page.get_by_label('Search economic events').fill('Fixture')
     page.evaluate("FXCalendar.mount.reset(document.querySelector('#calendar'))")
     expect(page.get_by_label('Calendar date range')).to_have_value('forward')
