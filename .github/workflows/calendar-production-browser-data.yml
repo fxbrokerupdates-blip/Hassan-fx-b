@@ -3,6 +3,9 @@ on:
   pull_request:
     branches: [main]
     paths: ['.github/workflows/calendar-production-browser-data.yml']
+  push:
+    branches: [main]
+    paths: ['pages/calendar-api.js','backend/calendar-api/narwhal-display.mjs','backend/calendar-api/api/calendar/forecasts.mjs','.github/workflows/calendar-production-browser-data.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,30 +21,65 @@ jobs:
       - name: Verify genuine live rows on desktop and mobile
         run: |
           python - <<'PY'
-          import json
+          import json, time
+          from datetime import datetime, timezone, timedelta
           from playwright.sync_api import sync_playwright
           URL='https://www.forexbrokerupdates.com/pages/#/economic-calendar'
           API='https://fx-broker-calendar-api.vercel.app/api/calendar/public'
           FEED='https://showmytrades.com/api/public/calendar/v1'
+          NARWHAL='https://fx-broker-calendar-api.vercel.app/api/calendar/forecasts'
+          import os
+          EXPECT_NARWHAL=True
+          REQUIRE_ARCHIVE_STATUS=os.environ.get('GITHUB_EVENT_NAME')=='push'
           results=[]
           with sync_playwright() as p:
               browser=p.chromium.launch()
               for name,width,height in [('desktop',1440,900),('mobile',390,844)]:
-                  page=browser.new_page(viewport={'width':width,'height':height},is_mobile=(name=='mobile'),has_touch=(name=='mobile'))
+                  page=browser.new_page(viewport={'width':width,'height':height},is_mobile=(name=='mobile'),has_touch=(name=='mobile'),timezone_id='Asia/Kuala_Lumpur')
                   network={}
                   def record(response):
-                      for key,prefix in [('official',API),('consensus',FEED)]:
+                      for key,prefix in [('official',API),('consensus',FEED),('narwhal',NARWHAL)]:
                           if response.url.startswith(prefix): network[key]=response.status
                   page.on('response',record)
-                  page.goto(URL,wait_until='domcontentloaded',timeout=45000)
+                  for attempt in range(6):
+                      page.goto(URL,wait_until='domcontentloaded',timeout=45000)
+                      if not EXPECT_NARWHAL: break
+                      try:
+                          page.wait_for_function("() => document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent.includes('Narwhal: available') && !!document.querySelector('[data-range=forward]')",timeout=30000)
+                          break
+                      except Exception:
+                          if attempt==5: raise
+                          time.sleep(10)
                   page.locator('#fx-calendar .fx-ec-controlbar').wait_for(timeout=30000)
                   page.wait_for_function("""() => document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent.includes('ShowMyTrades: available')""",timeout=45000)
+                  if EXPECT_NARWHAL:
+                      page.get_by_role('button',name='Today onward',exact=True).wait_for(timeout=60000)
+                      assert page.get_by_role('button',name='Today onward',exact=True).get_attribute('aria-pressed')=='true'
+                      today=datetime.now(timezone(timedelta(hours=8))).date()
+                      labels=page.locator('#fx-calendar .fx-ec-day td').all_text_contents()
+                      assert labels, 'No default date groups'
+                      for label in labels:
+                          date=datetime.strptime(label.split(' · ')[0].replace(',',''),'%A %d %B %Y').date()
+                          assert date>=today, (label,today)
+                      page.get_by_role('button',name='Yesterday',exact=True).click()
+                      page.reload(wait_until='domcontentloaded')
+                      page.get_by_role('button',name='Today onward',exact=True).wait_for()
+                      assert page.get_by_role('button',name='Today onward',exact=True).get_attribute('aria-pressed')=='true'
+                      print('DAILY_FLOW '+json.dumps({'viewport':name,'today':str(today),'dateGroups':len(labels),'reopenReset':True}),flush=True)
                   page.get_by_role('button',name='All events',exact=True).click()
                   page.locator('#fx-calendar .fx-ec-more summary').click()
                   page.get_by_label('Calendar date range').select_option('all')
                   page.locator('#fx-calendar .fx-ec-more summary').click()
                   assert not page.locator('#fx-calendar .fx-ec-more').evaluate('(e)=>e.open')
-                  page.wait_for_function("""() => document.querySelectorAll('#fx-calendar .fx-ec-release').length>30""",timeout=20000)
+                  page.wait_for_function("""() => {
+                    const status=document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'';
+                    const rows=[...document.querySelectorAll('#fx-calendar .fx-ec-release')];
+                    return status.includes('ShowMyTrades: available')&&status.includes('Narwhal: available')&&rows.length>30&&rows.some(r=>r.cells[5]?.querySelector('a[href^="https://narwhalapi.com/"]'));
+                  }""",timeout=45000)
+                  if REQUIRE_ARCHIVE_STATUS:
+                      page.wait_for_function("() => document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.archiveStatus==='ready'",timeout=30000)
+                  else:
+                      page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.textContent.includes('Official archive'))",timeout=30000)
                   result=page.evaluate("""() => {
                     let day='';
                     const rows=[];
@@ -49,23 +87,75 @@ jobs:
                       if(tr.classList.contains('fx-ec-day')){day=tr.textContent.trim();continue;}
                       if(!tr.classList.contains('fx-ec-release'))continue;
                       const c=[...tr.cells];
-                      rows.push({key:[day,c[0].querySelector('strong')?.textContent,c[1].querySelector('strong')?.textContent,c[3].querySelector('button')?.textContent].join('|'),forecast:!!c[5].querySelector('a'),actual:!!c[4].querySelector('a'),previous:!!c[6].querySelector('a')});
+                      rows.push({key:[day,c[0].querySelector('strong')?.textContent,c[1].querySelector('strong')?.textContent,c[3].querySelector('button')?.textContent].join('|'),forecast:!!c[5].querySelector('a'),narwhal:c[5].querySelector('a')?.href?.startsWith('https://narwhalapi.com/')||false,currency:c[1].querySelector('strong')?.textContent,actual:!!c[4].querySelector('a'),previous:!!c[6].querySelector('a')});
                     }
                     const wrap=document.querySelector('#fx-calendar .fx-native-calendar-scroll');
-                    return {rendered:rows.length,uniqueDisplayKeys:new Set(rows.map(r=>r.key)).size,withForecast:rows.filter(r=>r.forecast).length,withActual:rows.filter(r=>r.actual).length,withPrevious:rows.filter(r=>r.previous).length,calendarEmbeds:document.querySelectorAll('#fx-calendar iframe').length,tableWidth:wrap?.scrollWidth,tableViewport:wrap?.clientWidth,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};
+                    return {rendered:rows.length,uniqueDisplayKeys:new Set(rows.map(r=>r.key)).size,withForecast:rows.filter(r=>r.forecast).length,narwhalForecasts:rows.filter(r=>r.narwhal).length,byCurrency:Object.fromEntries(['USD','EUR','GBP','JPY','CAD','AUD','NZD','CHF','CNY'].map(c=>[c,rows.filter(r=>r.currency===c&&r.forecast).length])),withActual:rows.filter(r=>r.actual).length,withPrevious:rows.filter(r=>r.previous).length,calendarEmbeds:document.querySelectorAll('#fx-calendar iframe').length,tableWidth:wrap?.scrollWidth,tableViewport:wrap?.clientWidth,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};
                   }""")
+                  historical=page.evaluate("""() => {
+                    const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+                    const dates={};
+                    let day='';
+                    for(const tr of document.querySelectorAll('#fx-calendar tbody tr')){
+                      if(tr.classList.contains('fx-ec-day')){day=tr.textContent.trim();continue}
+                      if(!tr.classList.contains('fx-ec-release'))continue;
+                      const c=[...tr.cells],d=new Date(day.split(' · ')[0].replace(',','')+' UTC');
+                      if(!Number.isFinite(d.getTime()))continue;
+                      const key=d.toISOString().slice(0,10);
+                      const s=dates[key]??={total:0,actual:0,forecast:0,previous:0,allThree:0,awaiting:0};
+                      s.total++;const a=!!c[4].querySelector('a'),f=!!c[5].querySelector('a'),p=!!c[6].querySelector('a');
+                      s.actual+=+a;s.forecast+=+f;s.previous+=+p;s.allThree+=+(a&&f&&p);s.awaiting+=+(c[0].textContent.includes('Awaiting result'));
+                    }
+                    return {today,dates};
+                  }""")
+                  print('DATE_COVERAGE '+json.dumps(historical),flush=True)
                   result.update({'viewport':name,'network':network})
                   print('LIVE_BROWSER '+json.dumps(result),flush=True)
                   assert network.get('official')==200 and network.get('consensus')==200,network
                   assert result['withForecast']>0 and result['withActual']>0,result
+                  if EXPECT_NARWHAL:
+                      assert network.get('narwhal')==200 and result['narwhalForecasts']>0,result
                   assert result['calendarEmbeds']==0,result
                   assert result['tableViewport']<=width+1,result
                   event=page.locator('#fx-calendar .fx-ec-release .fx-ec-event-button').first
                   event.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
                   event.click()
                   page.locator('#fx-calendar dialog[open]').wait_for()
-                  assert page.locator('#fx-calendar dialog').get_by_text('Forecast',exact=True).count()==1
+                  assert page.locator('#fx-calendar dialog dl').get_by_text('Forecast',exact=True).count()==1
                   page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
+                  assert result['rendered']==result['uniqueDisplayKeys'],result
+                  # A real retained release from 2024 must be accessible after the 48-hour provider window.
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  page.get_by_label('Calendar date range').select_option('custom')
+                  page.get_by_label('From date').fill('2024-02-06')
+                  page.get_by_label('To date').fill('2024-02-06')
+                  page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.cells[4]?.textContent.includes('4.35%'))",timeout=20000)
+                  archive_row=page.locator('#fx-calendar .fx-ec-release').filter(has_text='Cash rate target').first
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  archive_button=archive_row.locator('.fx-ec-event-button')
+                  archive_button.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
+                  archive_button.click()
+                  page.locator('#fx-calendar dialog .fx-ec-history-chart').wait_for(timeout=20000)
+                  assert page.locator('#fx-calendar dialog .fx-ec-history-scroll tbody tr').count()>=24
+                  page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
+                  print('LIVE_ARCHIVE '+json.dumps({'viewport':name,'retainedDate':'2024-02-06','actual':'4.35%','chart':True}),flush=True)
+                  # Verify CNY history remains visible outside the upstream rolling window.
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  page.get_by_label('From date').fill('2026-09-09')
+                  page.get_by_label('To date').fill('2026-09-09')
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  page.wait_for_function("""() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r => r.cells[1]?.textContent.includes('CNY') && r.cells[3]?.textContent.includes('China CPI, year on year') && r.cells[4]?.textContent.includes('0.8%'))""",timeout=20000)
+                  china_row=page.locator('#fx-calendar .fx-ec-release').filter(has_text='China CPI, year on year').first
+                  china_button=china_row.locator('.fx-ec-event-button')
+                  china_button.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
+                  china_button.click()
+                  page.locator('#fx-calendar dialog .fx-ec-history-chart').wait_for(timeout=20000)
+                  assert page.locator('#fx-calendar dialog .fx-ec-history-scroll tbody tr').count()>=4
+                  text=page.locator('#fx-calendar dialog .fx-ec-history-scroll').inner_text()
+                  for value in ('0.8%','0.9%','0.7%','0.6%'):
+                      assert value in text,(name,value,text)
+                  page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
+                  print('LIVE_CNY_ARCHIVE '+json.dumps({'viewport':name,'retainedDate':'2026-09-09','actual':'0.8%','fourPeriods':True,'chart':True}),flush=True)
                   results.append(result)
                   page.close()
               browser.close()

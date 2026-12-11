@@ -5,6 +5,12 @@ const endpoint='https://fx-broker-calendar-api.vercel.app/api/calendar/public';
 const states=new WeakMap();
 const forecastEndpoint='https://showmytrades.com/api/public/calendar/v1?impact=all&days=30&format=json';
 const forecastSource='https://showmytrades.com/tools/economic-calendar';
+const narwhalSource='https://narwhalapi.com/api/economic-calendar';
+let narwhalCache={attempt:0,success:0,rows:[],status:'not checked'},narwhalPending=null;
+async function loadNarwhal(){
+ const now=Date.now();if(narwhalPending)return narwhalPending;if(now-narwhalCache.attempt<3600000)return narwhalCache;
+ narwhalCache.attempt=now;narwhalPending=(async()=>{try{const res=await fetch('https://fx-broker-calendar-api.vercel.app/api/calendar/forecasts',{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error('Unavailable');const data=await res.json(),stamp=Date.parse(data.generatedAt);if(data.schema!==1||!['success','partial'].includes(data.status)||!Number.isFinite(stamp)||stamp>now+60000||now-stamp>3660000||!Array.isArray(data.events)||data.events.length>2000)throw Error('Invalid forecast snapshot');const rows=data.events.filter(e=>valid(e)&&e.provider==='Narwhal'&&e.secondary===true&&e.forecast?.source===narwhalSource&&typeof e.forecast.value==='string'&&e.forecast.value.length<=100&&e.url===narwhalSource);narwhalCache={attempt:now,success:stamp,rows,status:data.retained===true?'retained (refresh unavailable)':'available'};}catch{narwhalCache={...narwhalCache,status:'unavailable'};}return narwhalCache;})().finally(()=>{narwhalPending=null});return narwhalPending;
+}
 let forecastCache={attempt:0,success:0,rows:[],status:'not checked'},forecastPending=null;
 // Retain returned releases long enough for Yesterday in every supported timezone.
 const recentReleaseWindowMs=48*3600000;
@@ -24,7 +30,7 @@ function identity(e){
  if(e.currency!=='EUR'&&rateNames[e.currency]?.includes(n))return 'policy-rate';
  // Match only explicit measure and basis, at the same official release instant.
  const aliases={
-  USD:{'pce price index mom':'pce-mom','pce price index month on month':'pce-mom','personal consumption expenditures price index mom':'pce-mom','pce price index yoy':'pce-yoy','pce price index year on year':'pce-yoy','core pce price index mom':'core-pce-mom','core pce price index month on month':'core-pce-mom','core pce price index yoy':'core-pce-yoy','core pce price index year on year':'core-pce-yoy','personal income mom':'income-mom','personal spending mom':'spending-mom'},
+  USD:{'cpi mom':'cpi-mom','consumer price index mom':'cpi-mom','cpi yoy':'cpi-yoy','consumer price index yoy':'cpi-yoy','core cpi mom':'core-cpi-mom','core consumer price index mom':'core-cpi-mom','core cpi yoy':'core-cpi-yoy','core consumer price index yoy':'core-cpi-yoy','pce price index mom':'pce-mom','pce price index month on month':'pce-mom','personal consumption expenditures price index mom':'pce-mom','pce price index yoy':'pce-yoy','pce price index year on year':'pce-yoy','core pce price index mom':'core-pce-mom','core pce price index month on month':'core-pce-mom','core pce price index yoy':'core-pce-yoy','core pce price index year on year':'core-pce-yoy','personal income mom':'income-mom','personal spending mom':'spending-mom'},
   GBP:{'consumer price index yoy':'cpi-yoy','cpi yoy':'cpi-yoy','consumer price index mom':'cpi-mom','cpi mom':'cpi-mom','core consumer price index yoy':'core-cpi-yoy','core cpi yoy':'core-cpi-yoy'}
  };
  const normalizedBasis=n.replace(/\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\b/g,'').replace(/\s+/g,' ').trim().replace(/ month on month$/,' mom').replace(/ year on year$/,' yoy');
@@ -36,11 +42,33 @@ function identity(e){
  return n;
 }
 function explicitMonth(e){return normalizedName(e.name).match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/)?.[1]??null;}
-function sameEvent(a,b){const am=explicitMonth(a),bm=explicitMonth(b);if(am&&bm&&am!==bm)return false;return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&identity(a)===identity(b)&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
+function sameEvent(a,b){const am=explicitMonth(a),bm=explicitMonth(b);if(am&&bm&&am!==bm)return false;const ap=a.reference||a.period,bp=b.reference||b.period;if(ap&&bp&&ap!==bp)return false;return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&identity(a)===identity(b)&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
+// Coverage is measured only for known numeric releases; uncertain and qualitative events are separate.
+function releaseApplicability(e){
+ const n=normalizedName(e.name);
+ if(/\b(?:holiday|speech|speaks|testimony|press conference|minutes|statement|panel discussion|remarks|hearing|forum|summit|report presentation)\b/.test(n)&&!(e.currency!=='EUR'&&rateNames[e.currency]?.includes(n)))return 'not_applicable';
+ if(['actual','forecast','previous','revisedPrevious'].some(k=>numericValue(e[k])))return 'numeric';
+ const id=identity(e);
+ if(id==='policy-rate'||['nfp','unemployment-rate','cpi-mom','cpi-yoy','core-cpi-yoy','pce-mom','pce-yoy','core-pce-mom','core-pce-yoy','income-mom','spending-mom'].includes(id))return 'numeric';
+ if(/\b(?:interest rate decision|deposit facility rate|cash rate target|overnight rate target|unemployment rate|jobless claims|nonfarm payrolls|non farm payrolls|manufacturing pmi|services pmi|composite pmi|consumer confidence index|retail sales volume|trade balance|average hourly earnings)\b/.test(n)||/\b(?:mom|yoy|qoq|month on month|year on year|quarter on quarter|annualized)\b/.test(n))return 'numeric';
+ return 'unknown';
+}
 function coverage(rows,now){
- const past=rows.filter(e=>e.utc&&!e.cancelled&&!e.scheduleUnconfirmed&&Date.parse(e.utc)<=now);
- const upcoming=rows.filter(e=>e.utc&&!e.cancelled&&Date.parse(e.utc)>now);
- return {total:rows.length,withForecast:rows.filter(e=>!e.cancelled&&!!e.forecast).length,upcoming:upcoming.length,upcomingForecast:upcoming.filter(e=>!!e.forecast).length,released:past.length,actual:past.filter(e=>!!e.actual).length,missing:upcoming.filter(e=>!e.forecast).map(e=>({currency:e.currency,name:e.name,utc:e.utc}))};
+ const out={total:rows.length,eligible:0,withForecast:0,upcoming:0,upcomingForecast:0,released:0,actual:0,previous:0,missing:[],excluded:{cancelled:0,unconfirmed:0,not_applicable:0,unknown:0},reasons:{actual:{},forecast:{},previous:{}}};
+ const add=(field,reason)=>{const o=out.reasons[field];o[reason]=(o[reason]||0)+1;};
+ for(const e of rows){
+  const stamp=Date.parse(e.utc||'');let reason=e.cancelled?'cancelled':e.scheduleUnconfirmed||!Number.isFinite(stamp)?'unconfirmed':null;
+  if(!reason){const kind=releaseApplicability(e);if(kind!=='numeric')reason=kind;}
+  if(reason){out.excluded[reason]++;for(const field of ['actual','forecast','previous'])add(field,reason);continue;}
+  out.eligible++;
+  const upcoming=stamp>now,actual=!!numericValue(e.actual),forecast=!!numericValue(e.forecast)&&!e.forecastConflict,previous=!!numericValue(e.previous);
+  if(forecast)out.withForecast++;if(previous)out.previous++;
+  add('forecast',e.forecastConflict?'conflicting_sources':forecast?'present':'provider_missing');
+  add('previous',previous?'present':'source_missing');
+  if(upcoming){out.upcoming++;if(forecast)out.upcomingForecast++;else out.missing.push({currency:e.currency,name:e.name,utc:e.utc});add('actual','upcoming');}
+  else{out.released++;if(actual)out.actual++;add('actual',actual?'present':'awaiting_result');}
+ }
+ return out;
 }
 function forecastRows(data,now){
  if(!data||!Array.isArray(data.events)||data.events.length>5000)throw Error('Invalid forecast response');
@@ -52,7 +80,7 @@ function forecastRows(data,now){
   seen.add(r.id);const utc=new Date(t).toISOString(),uncertain=r.status==='tentative'||!['official','sources_agree'].includes(r.confidence);
   const forecast=value(r.forecast),updated=typeof r.forecast_updated_at==='string'?Date.parse(r.forecast_updated_at):NaN;
   if(forecast&&Number.isFinite(updated)&&updated<=Math.min(now,t)+60000)forecast.updatedAt=new Date(updated).toISOString();
-  out.push({id:r.id,date:utc.slice(0,10),utc,currency:r.currency,name:r.title.trim(),impact:r.impact[0].toUpperCase()+r.impact.slice(1),provider:'ShowMyTrades',url:forecastSource,forecast,previous:value(r.previous),actual:t<=now&&!uncertain?value(r.actual):undefined,scheduleUnconfirmed:uncertain,secondary:true});
+  out.push({id:r.id,date:utc.slice(0,10),utc,currency:r.currency,name:r.title.trim(),impact:r.impact[0].toUpperCase()+r.impact.slice(1),provider:'ShowMyTrades',url:forecastSource,period:typeof r.period==='string'&&/^\d{4}-\d{2}$/.test(r.period)?r.period:undefined,confidence:r.confidence,providerStatus:r.status,forecast,previous:value(r.previous),actual:t<=now&&!uncertain?value(r.actual):undefined,scheduleUnconfirmed:uncertain,secondary:true});
  }
  if(!out.length&&data.events.length)throw Error('No valid forecast entries');
  return out;
@@ -78,12 +106,12 @@ function mergeForecast(official,secondary,now){
  return combined;
 }
 function mergeOneForecast(official,secondary,now){
- if(!secondary.success||now-secondary.success>1800000)return official;
+ if(!secondary.success||now-secondary.success>(secondary.rows?.some(e=>e.provider==='Narwhal')?3660000:1800000))return official;
  const rows=official.map(e=>({...e})),seen=new Set();
  for(const e of secondary.rows){
   if(Date.parse(e.utc)<now-recentReleaseWindowMs||seen.has(e.id))continue;seen.add(e.id);
   const matches=rows.filter(o=>sameEvent(o,e));
-  if(matches.length===1){const o=matches[0];if(!o.cancelled&&!e.scheduleUnconfirmed){if(o.forecast&&e.forecast&&o.forecast.source!==e.forecast.source&&o.forecast.value!==e.forecast.value)o.forecastConflict=true;o.forecast=o.forecast||e.forecast;o.previous=o.previous||e.previous;if(!o.actual&&e.actual)o.actual=e.actual;}continue}
+  if(matches.length===1){const o=matches[0];if(!o.cancelled&&(!e.scheduleUnconfirmed||(!o.secondary&&!o.scheduleUnconfirmed&&e.confidence==='single_source'&&e.providerStatus==='scheduled'))){if(o.forecast&&e.forecast&&o.forecast.source!==e.forecast.source&&o.forecast.value!==e.forecast.value)o.forecastConflict=true;o.forecast=o.forecast||e.forecast;if(!e.scheduleUnconfirmed){o.previous=o.previous||e.previous;if(!o.actual&&e.actual)o.actual=e.actual;}}continue}
   if(matches.length||rows.some(o=>o.secondary&&o.currency===e.currency&&o.utc===e.utc&&normalizedName(o.name)===normalizedName(e.name)))continue;
   rows.push(e);
  }
@@ -94,50 +122,172 @@ const countries={USD:'United States',EUR:'Euro area',GBP:'United Kingdom',JPY:'J
 const shortName=e=>e.name.replace(/^FOMC policy meeting — final day$/,'Fed Interest Rate Decision').replace(/^RBNZ monetary policy statement and OCR$/,'New Zealand Interest Rate Decision').replace(/^SNB monetary policy assessment$/,'Swiss Interest Rate Decision').replace(/^RBA monetary policy decision$/,'Australia Interest Rate Decision').replace(/^Bank of Canada interest rate announcement$/,'Canada Interest Rate Decision').replace(/^Bank of England MPC announcement and minutes$/,'UK Interest Rate Decision').replace(/^ECB monetary policy meeting — final day$/,'ECB Interest Rate Decision').replace(/^CPI — /,'Inflation (CPI) — ').replace(/^PPI — /,'Producer Prices (PPI) — ').replace(/^Industrial producer price index — /,'Producer Prices (PPI) — ');
 const prefsKey='fx-native-calendar-preferences-v1';
 const readPrefs=()=>{try{return JSON.parse(localStorage.getItem(prefsKey)||'{}')}catch{return {}}};
+const localZone=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch{return 'UTC'}};
 const zones=[['Asia/Kuala_Lumpur','Malaysia (MYT)'],['Asia/Karachi','Pakistan (PKT)'],['UTC','UTC'],['America/New_York','New York'],['Europe/London','London']];
 const make=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
 const dateKey=(d,zone)=>new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).filter(p=>['year','month','day'].includes(p.type)).sort((a,b)=>['year','month','day'].indexOf(a.type)-['year','month','day'].indexOf(b.type)).map(p=>p.value).join('-');
 const shift=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
 function range(rows,mode,zone,now,from,to){
  const today=dateKey(now,zone),monday=shift(today,-((new Date(today+'T00:00:00Z').getUTCDay()+6)%7));
- const bounds=mode==='custom'?(from&&to&&from<=to?[from,to]:['9999-12-31','0001-01-01']):mode==='yesterday'?[shift(today,-1),shift(today,-1)]:mode==='today'?[today,today]:mode==='tomorrow'?[shift(today,1),shift(today,1)]:mode==='week'?[monday,shift(monday,6)]:mode==='last-week'?[shift(monday,-7),shift(monday,-1)]:mode==='next-week'?[shift(monday,7),shift(monday,13)]:null;
+ const bounds=mode==='custom'?(from&&to&&from<=to?[from,to]:['9999-12-31','0001-01-01']):mode==='yesterday'?[shift(today,-1),shift(today,-1)]:mode==='forward'?[today,'9999-12-31']:mode==='today'?[today,today]:mode==='tomorrow'?[shift(today,1),shift(today,1)]:mode==='week'?[monday,shift(monday,6)]:mode==='last-week'?[shift(monday,-7),shift(monday,-1)]:mode==='next-week'?[shift(monday,7),shift(monday,13)]:null;
  return rows.filter(e=>{const d=e.utc?dateKey(new Date(e.utc),zone):e.date;return !bounds||d>=bounds[0]&&d<=bounds[1]});
 }
+function releaseState(e,now){if(e.cancelled)return 'Cancelled';if(e.scheduleUnconfirmed)return 'Time unconfirmed';if(!e.utc)return 'Time pending';if(Date.parse(e.utc)>now)return 'Upcoming';return e.actual?'Released':'Awaiting result';}
 function valid(e){return e&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&Number.isFinite(Date.parse(e.date))&&(!e.utc||Number.isFinite(Date.parse(e.utc)))&&Object.values(countryMap).includes(e.currency)&&['High','Medium','Low'].includes(e.impact)&&typeof e.name==='string'&&typeof e.provider==='string'}
 function link(url,label){try{const u=new URL(url);if(u.protocol==='https:'){const a=make('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}}catch{}return make('span',label)}
 function valueLink(v){const el=link(v.source,v.value);if(v.updatedAt)el.title='Provider recorded forecast update: '+v.updatedAt;return el;}
+function numericValue(v){const m=String(v?.value??'').trim().match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(%|K|M|B|T)?$/i);return m?{n:Number(m[1]),unit:(m[2]||'').toUpperCase()}:null;}
+function surprise(e){if(!e.actual||!e.forecast||e.forecastConflict)return null;const a=numericValue(e.actual),f=numericValue(e.forecast);if(!a||!f||a.unit!==f.unit||a.n===f.n)return null;return a.n>f.n?'above':'below';}
 function addValue(tr,v,note){const td=make('td');td.append(v&&typeof v.value==='string'?valueLink(v):make('span','—'));if(note)td.append(make('small',note));tr.append(td)}
+
+const historyUrl=typeof document!=='undefined'&&document.currentScript?.src?new URL('calendar-history.json',document.currentScript.src).href:null;
+let historyPending=null,historyCache=null,historyAttempt=0;
+const archiveRemote='https://raw.githubusercontent.com/fxbrokerupdates-blip/Hassan-fx-b/calendar-official-archive-data/pages/calendar-history.json';
+async function readArchive(url){
+ const r=await fetch(url,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error('History unavailable');
+ const raw=await r.text();if(raw.length>12000000)throw Error('History exceeds limit');const d=JSON.parse(raw);
+ if(d?.schema!==1||d.mode!=='dated-official-archive-snapshot'||!Array.isArray(d.rows)||d.rows.length<275||d.rows.length>25000||!/^\d{4}-\d{2}-\d{2}$/.test(d.asOf)||Date.parse(d.asOf)>Date.now())throw Error('Invalid archive');
+ return d;
+}
+function loadArchive(){
+ if(historyPending)return historyPending;
+ if(historyAttempt&&Date.now()-historyAttempt<(historyCache?15*60000:60000))return Promise.resolve(historyCache);
+ historyAttempt=Date.now();
+ historyPending=(async()=>{let d;const production=typeof location!=='undefined'&&['forexbrokerupdates.com','www.forexbrokerupdates.com'].includes(location.hostname);
+ const remote=production?readArchive(archiveRemote).catch(()=>null):Promise.resolve(null);
+ const local=historyUrl?readArchive(historyUrl).catch(()=>null):Promise.resolve(null);
+ const [latest,fallback]=await Promise.all([remote,local]);
+ d=latest&&(!fallback||latest.rows.length>=fallback.rows.length)?latest:fallback;
+ if(d&&(!historyCache||d.rows.length>=historyCache.rows.length))historyCache=d;
+ return historyCache;
+ })().finally(()=>{historyPending=null;});return historyPending;
+}
+function retainedCalendarRows(data,live,now){
+ if(!data||!Array.isArray(data.rows)||data.rows.length>25000)return live;
+ const groups=new Map();
+ for(const r of data.rows){
+  if(!r||historySources[r.provider]?.[0]!==r.currency||typeof r.metric!=='string'||typeof r.series_key!=='string'||!['actual','previous','revised_previous'].includes(r.value_kind)||typeof r.value_text!=='string'||!/^[+-]?\d+(?:\.\d+)?%(?: annualized)?$/.test(r.value_text)||typeof r.source_url!=='string'||!r.source_url.startsWith('https://'+historySources[r.provider][1]+'/')||!/^\d{4}(?:-(?:\d{2}(?:-\d{2})?|Q[1-4]))?$/.test(r.reference_period)||!['initial','advance','second','third','revised','decision','final'].includes(r.release_stage))continue;
+  const stamp=Date.parse(r.released_at);if(!Number.isFinite(stamp)||stamp>=now-48*3600000)continue;
+  const utc=new Date(stamp).toISOString(),key=[r.provider,r.currency,r.series_key,r.reference_period,r.release_stage,utc].join('|');
+  if(!groups.has(key))groups.set(key,{provider:r.provider,currency:r.currency,date:utc.slice(0,10),utc,name:r.metric+' — '+r.reference_period+(r.release_stage==='initial'?'':' ('+r.release_stage+')'),url:r.source_url,impact:'Unrated',archived:true,reference:r.reference_period,metric:r.metric,conflicts:new Set()});
+  const row=groups.get(key),field=r.value_kind==='revised_previous'?'revisedPrevious':r.value_kind;
+  if(row[field]&&row[field].value!==r.value_text){row.conflicts.add(field);delete row[field];}
+  if(!row.conflicts.has(field)&&!row[field])row[field]={value:r.value_text,source:r.source_url,metric:r.metric};
+ }
+ const out=live.map(e=>({...e})),liveIndex=new Map();
+ const keyFor=(e,metric)=>[e.provider,e.currency,Date.parse(e.utc),metric].join('|');
+ for(const e of out){
+  if(e.secondary||e.cancelled||e.scheduleUnconfirmed)continue;
+  const metric=e.actual?.metric||e.previous?.metric;if(!metric)continue;
+  const k=keyFor(e,metric);if(!liveIndex.has(k))liveIndex.set(k,[]);liveIndex.get(k).push(e);
+ }
+ for(const row of groups.values()){
+  if(!row.actual)continue;
+  const matches=(liveIndex.get(keyFor(row,row.metric))||[]).filter(e=>!(e.reference||e.period)||(e.reference||e.period)===row.reference);
+  const exact=matches.filter(e=>(e.reference||e.period)===row.reference);
+  if(exact.length===1&&matches.length===1){
+   const target=exact[0];
+   // Restore only missing values from the same publisher, timestamp, metric and reference.
+   // Never replace a live release value or an explicitly conflicting observation.
+   if(!target.actual)target.actual=row.actual;
+   if(!target.previous&&row.previous)target.previous=row.previous;
+   if(!target.revisedPrevious&&row.revisedPrevious)target.revisedPrevious=row.revisedPrevious;
+   continue;
+  }
+  if(matches.some(e=>e.actual))continue;
+  // Ambiguous or incomplete live identity: retain the independently dated archival row.
+  const {conflicts,metric,...pub}=row;out.push(pub);
+ }
+ return out;
+}
+const historySources={'Australian Bureau of Statistics':['AUD','www.abs.gov.au'],'National Bureau of Statistics of China':['CNY','www.stats.gov.cn'],'BLS':['USD','www.bls.gov'],'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca']};
+function historyRows(data,e,now=Date.now()){
+ if(data?.schema!==1||data.mode!=='dated-official-archive-snapshot'||!Array.isArray(data.rows)||data.rows.length>25000||!/^\d{4}-\d{2}-\d{2}$/.test(data.asOf)||Date.parse(data.asOf)>now)return [];
+ if(e.secondary||e.cancelled||historySources[e.provider]?.[0]!==e.currency)return [];
+ const rows=data.rows.filter(r=>r&&r.provider===e.provider&&r.currency===e.currency&&typeof r.metric==='string'&&typeof r.series_key==='string'&&['actual','previous','revised_previous'].includes(r.value_kind)&&typeof r.value_text==='string'&&/^[+-]?\d+(?:\.\d+)?%(?: annualized)?$/.test(r.value_text)&&Number.isFinite(Date.parse(r.released_at))&&Date.parse(r.released_at)<=now&&/^\d{4}(?:-(?:\d{2}(?:-\d{2})?|Q[1-4]))?$/.test(r.reference_period)&&['initial','advance','second','third','revised','decision','final'].includes(r.release_stage)&&typeof r.source_url==='string'&&r.source_url.startsWith('https://'+historySources[e.provider][1]+'/'));
+ let metric=e.actual?.metric||e.previous?.metric;
+ if(!metric&&e.provider==='Reserve Bank of Australia'&&e.name==='RBA monetary policy decision')metric='Cash rate target';
+ if(!metric&&e.provider==='Bank of Canada'&&e.name==='Bank of Canada interest rate announcement')metric='Announced target for overnight rate';
+ if(!metric&&e.provider==='BEA'&&/^GDP — Q[1-4] (advance|second|third) estimate$/.test(e.name))metric='Real GDP, seasonally adjusted annual rate';
+ if(!metric)return [];
+ const exact=rows.filter(r=>r.metric===metric),keys=new Set(exact.map(r=>r.series_key));if(keys.size!==1)return [];
+ const byRelease=new Map(),conflicts=new Set();
+ for(const r of exact){
+  const id=[r.released_at,r.reference_period,r.release_stage].join('|');
+  if(!byRelease.has(id))byRelease.set(id,{time:r.released_at,period:r.reference_period,stage:r.release_stage,metric:r.metric});
+  const item=byRelease.get(id),field=r.value_kind;
+  if(item[field]&&item[field].value!==r.value_text){conflicts.add(id+'|'+field);delete item[field];}
+  if(!conflicts.has(id+'|'+field)&&!item[field])item[field]={value:r.value_text,source:r.source_url};
+ }
+ return [...byRelease.values()].filter(r=>r.actual||r.previous||r.revised_previous).sort((a,b)=>a.time.localeCompare(b.time)||a.stage.localeCompare(b.stage)).slice(-60);
+}
+function historyChart(rows){
+ const points=rows.map((r,i)=>({i,n:r.actual?Number(r.actual.value.replace(/%.*/,'')):null})).filter(p=>p.n!==null&&Number.isFinite(p.n));
+ if(points.length<2)return null;
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),el=(tag,attrs)=>{const a=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,String(v));svg.append(a);return a;};
+ svg.setAttribute('viewBox','0 0 420 154');svg.setAttribute('role','img');svg.setAttribute('aria-label','Historical actual releases in chronological publication order');svg.classList.add('fx-ec-history-chart');
+ const vals=points.map(p=>p.n),lo=Math.min(...vals),hi=Math.max(...vals),pad=Math.max((hi-lo)*.12,.05),min=lo-pad,max=hi+pad,x=i=>38+i*370/Math.max(1,rows.length-1),y=n=>12+(max-n)*108/(max-min);
+ for(let j=0;j<3;j++){const n=max-(max-min)*j/2;el('line',{x1:38,y1:y(n),x2:408,y2:y(n),stroke:'currentColor','stroke-opacity':.16});const t=el('text',{x:34,y:y(n)+3,'text-anchor':'end','font-size':9,fill:'currentColor'});t.textContent=Number(n.toFixed(2))+'%';}
+ for(let i=1;i<points.length;i++)if(points[i].i===points[i-1].i+1)el('line',{x1:x(points[i-1].i),y1:y(points[i-1].n),x2:x(points[i].i),y2:y(points[i].n),stroke:'#b38a49','stroke-width':2});
+ for(const p of points){const dot=el('circle',{cx:x(p.i),cy:y(p.n),r:3,fill:'#b38a49'}),tip=document.createElementNS(ns,'title');tip.textContent=rows[p.i].period+' · '+rows[p.i].actual.value;dot.append(tip);}
+ for(const [i,anchor] of [[0,'start'],[rows.length-1,'end']]){const t=el('text',{x:x(i),y:144,'text-anchor':anchor,'font-size':10,fill:'currentColor'});t.textContent=rows[i].time.slice(0,10);}
+ return svg;
+}
+async function renderHistory(section,e,zone){
+ try{
+  if(!historyUrl||!historySources[e.provider]||e.secondary){section.textContent='Official history is not available for this event.';return;}
+  const data=await loadArchive(),rows=historyRows(data,e);if(!section.isConnected)return;
+  section.replaceChildren(make('h3','Release history'));
+  if(!rows.length){section.append(make('p','No verified history for this exact measure in the current archive.'));return;}
+  section.append(make('p',rows[0].metric+' · Official archive snapshot '+data.asOf+' · Publication vintages, not a continuous live series.'));
+  const chart=historyChart(rows);if(chart)section.append(chart);
+  const sc=make('div');sc.className='fx-ec-history-scroll';const table=make('table'),head=make('thead'),tr=make('tr');for(const h of ['Released','Period / stage','Actual','Forecast','Previous','Revised'])tr.append(make('th',h));head.append(tr);table.append(head);const body=make('tbody');
+  for(const r of [...rows].reverse()){const row=make('tr');row.append(make('td',dateKey(new Date(r.time),zone)),make('td',r.period+' · '+r.stage));for(const k of ['actual','forecast','previous','revised_previous']){const cell=make('td');cell.append(r[k]?valueLink(r[k]):make('span','—'));row.append(cell);}body.append(row);}table.append(body);sc.append(table);section.append(sc);
+  section.append(make('p','Historical forecast unavailable in this official snapshot. Blank values are not zero. '+(e.provider==='Reserve Bank of Australia'?'Source: Reserve Bank of Australia '+[...new Set(rows.map(r=>r.time.slice(0,4)))].join(', ')+'. RBA data are available free from the RBA; no endorsement implied.':e.provider==='Australian Bureau of Statistics'?'Source: Australian Bureau of Statistics (adapted; CC BY 4.0).':e.provider==='National Bureau of Statistics of China'?'Quoted from the website of the National Bureau of Statistics: www.stats.gov.cn.':e.provider==='ONS'?'Source: Office for National Statistics, Open Government Licence v3.0 (adapted).':'Source: '+e.provider+' (adapted from official publications; no endorsement implied).')));
+ }catch{if(section.isConnected)section.textContent='Official history could not be loaded. Please reopen this event.';}
+}
+
 function showDetails(host,e,zone){
  const dialog=make('dialog');dialog.className='fx-ec-detail';const title=make('h2',shortName(e)),close=make('button','Close');close.type='button';close.className='btn outline';close.onclick=()=>dialog.close();dialog.append(title,make('p',e.currency+' · '+e.impact+' impact · '+e.provider));if(shortName(e)!==e.name)dialog.append(make('p','Official event: '+e.name));
  const d=e.utc?new Date(e.utc):null;dialog.append(make('p',(d?new Intl.DateTimeFormat('en-GB',{timeZone:zone,dateStyle:'medium',timeStyle:'short'}).format(d):e.date+' · Time TBC')+(e.scheduleUnconfirmed?' · Time unconfirmed':'')));
- const dl=make('dl');for(const [label,v] of [['Actual',e.actual],['Forecast',e.forecast],['Previous',e.previous],['Revised',e.revisedPrevious]]){dl.append(make('dt',label));const dd=make('dd');dd.append(v?valueLink(v):make('span','Not available'));if(v?.updatedAt)dd.append(make('small',' · Provider recorded update: '+v.updatedAt));dl.append(dd)}dialog.append(dl,link(e.url,e.secondary?'Calendar provider ↗':'Official publisher ↗'),make('p','Historical series and release-vintage charts are not connected to this detail panel yet.'),close);host.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+ const dl=make('dl');for(const [label,v] of [['Actual',e.actual],['Forecast',e.forecast],['Previous',e.previous],['Revised',e.revisedPrevious]]){dl.append(make('dt',label));const dd=make('dd');dd.append(v?valueLink(v):make('span','Not available'));if(v?.updatedAt)dd.append(make('small',' · Provider recorded update: '+v.updatedAt));dl.append(dd)}dialog.append(dl,link(e.url,e.secondary?'Calendar provider ↗':'Official publisher ↗'),close);const history=make('section','Loading official release history…');history.className='fx-ec-history';dialog.insertBefore(history,close);host.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();void renderHistory(history,e,zone);
 }
 function mount(host,filters,force=false){
  if(!host)return;
  let s=states.get(host);
  if(!s){
   const toolbar=make('div');toolbar.className='ec-toolbar';const dates=make('select'),zone=make('select');dates.setAttribute('aria-label','Calendar date range');zone.setAttribute('aria-label','Calendar timezone');
-  for(const [v,t] of [['yesterday','Yesterday'],['today','Today'],['tomorrow','Tomorrow'],['week','This week'],['next-week','Next week'],['last-week','Last week'],['all','All dates'],['custom','Custom range']]){const o=make('option',t);o.value=v;dates.append(o)}
-  for(const [v,t] of zones){const o=make('option',t);o.value=v;zone.append(o)}
-  const prefs=readPrefs();dates.value=[...dates.options].some(o=>o.value===prefs.range)?prefs.range:'today';if([...zone.options].some(o=>o.value===prefs.zone))zone.value=prefs.zone;
-  const dateButtons=make('div');dateButtons.className='fx-ec-date-tabs';dateButtons.setAttribute('role','group');dateButtons.setAttribute('aria-label','Quick date range');for(const [v,t] of [['yesterday','Yesterday'],['today','Today'],['tomorrow','Tomorrow'],['week','This week'],['next-week','Next week'],['last-week','Last week']]){const btn=make('button',t);btn.type='button';btn.dataset.range=v;btn.onclick=()=>{dates.value=v;dates.onchange()};dateButtons.append(btn)}
-  const custom=make('div');custom.className='fx-ec-custom';const from=make('input'),to=make('input');from.type=to.type='date';from.setAttribute('aria-label','From date');to.setAttribute('aria-label','To date');from.value=prefs.from||dateKey(new Date(),zone.value);to.value=prefs.to||from.value;custom.append(make('span','From'),from,make('span','To'),to);
-  toolbar.classList.add('fx-ec-controlbar');toolbar.setAttribute('aria-label','Calendar controls');const advanced=make('details');advanced.className='fx-ec-more';advanced.append(make('summary','More options'));const options=make('div');options.className='fx-ec-more-content';options.append(make('span','Date range'),dates,custom);advanced.append(options);toolbar.append(dateButtons);const old=host.closest('.ec-enterprise')?.querySelector('section.ec-toolbar[aria-label="Calendar filters"]');if(old){for(const child of [...old.children])toolbar.append(child);old.remove()}toolbar.append(zone,advanced);const credit=make('p');credit.className='fx-ec-forecast-credit';credit.append(make('span','Consensus data: '),link(forecastSource,'ShowMyTrades'),make('span',' · Updates may be delayed.'));const statusWrap=make('details');statusWrap.className='fx-ec-data-status';const statusLabel=make('summary','Loading calendar…');const status=make('p','Connecting to official sources.');const metrics=make('p');metrics.className='fx-ec-coverage';status.setAttribute('role','status');statusWrap.append(statusLabel,status,metrics);
+  for(const [v,t] of [['forward','Today onward'],['yesterday','Yesterday'],['today','Today'],['tomorrow','Tomorrow'],['week','This week'],['next-week','Next week'],['last-week','Last week'],['all','All dates'],['custom','Custom range']]){const o=make('option',t);o.value=v;dates.append(o)}
+  const deviceZone=localZone();const choices=zones.some(([v])=>v===deviceZone)?zones:[[deviceZone,'Local · '+deviceZone],...zones];
+  for(const [v,t] of choices){const o=make('option',t);o.value=v;zone.append(o)}
+  const prefs=readPrefs();dates.value='forward';zone.value=[...zone.options].some(o=>o.value===prefs.zone)?prefs.zone:deviceZone;
+  const dateButtons=make('div');dateButtons.className='fx-ec-date-tabs';dateButtons.setAttribute('role','group');dateButtons.setAttribute('aria-label','Quick date range');for(const [v,t] of [['forward','Today onward'],['yesterday','Yesterday'],['today','Today'],['tomorrow','Tomorrow'],['week','This week'],['next-week','Next week'],['last-week','Last week']]){const btn=make('button',t);btn.type='button';btn.dataset.range=v;btn.onclick=()=>{dates.value=v;dates.onchange()};dateButtons.append(btn)}
+  const custom=make('div');custom.className='fx-ec-custom';const from=make('input'),to=make('input');from.type=to.type='date';from.setAttribute('aria-label','From date');to.setAttribute('aria-label','To date');from.value=dateKey(new Date(),zone.value);to.value=from.value;custom.append(make('span','From'),from,make('span','To'),to);
+  toolbar.classList.add('fx-ec-controlbar');toolbar.setAttribute('aria-label','Calendar controls');const advanced=make('details');advanced.className='fx-ec-more';advanced.append(make('summary','More options'));const options=make('div');options.className='fx-ec-more-content';options.append(make('span','Date range'),dates,custom);advanced.append(options);toolbar.append(dateButtons);const old=host.closest('.ec-enterprise')?.querySelector('section.ec-toolbar[aria-label="Calendar filters"]');if(old){for(const child of [...old.children])toolbar.append(child);old.remove()}toolbar.append(zone,advanced);const credit=make('p');credit.className='fx-ec-forecast-credit';credit.append(make('span','Consensus data: '),link(forecastSource,'ShowMyTrades'),make('span',' · '),link(narwhalSource,'Data by Narwhal API'),make('span',' · Updates may be delayed.'));const statusWrap=make('details');statusWrap.className='fx-ec-data-status';const statusLabel=make('summary','Loading calendar…');const status=make('p','Connecting to official sources.');const metrics=make('p');metrics.className='fx-ec-coverage';status.setAttribute('role','status');statusWrap.append(statusLabel,status,metrics);
   const search=make('input');search.type='search';search.placeholder='Search economic events';search.setAttribute('aria-label','Search economic events');const impactChoice=make('select');impactChoice.setAttribute('aria-label','Exact impact filter');for(const [v,t] of [['all','All impact'],['high','High only'],['medium','Medium only'],['low','Low only']]){const o=make('option',t);o.value=v;impactChoice.append(o)}options.append(search,impactChoice);
   const tableWrap=make('div');tableWrap.className='fx-native-calendar-scroll';tableWrap.tabIndex=0;tableWrap.setAttribute('role','region');tableWrap.setAttribute('aria-label','Economic releases table, scroll horizontally if needed');host.replaceChildren(toolbar,statusWrap,tableWrap,credit);
-  s={dates,zone,from,to,status,statusLabel,metrics,search,impactChoice,tableWrap,rows:[],official:[],filters,loading:false,loaded:false,lastSuccess:null,lastAttempt:0,meta:null};states.set(host,s);
-  const paint=()=>{if(!host.isConnected)return;const now=new Date(),rows=range(s.rows,s.dates.value,s.zone.value,now,s.from.value,s.to.value).filter(e=>(!s.search.value.trim()||normalizedName(e.name+' '+e.currency+' '+(countries[e.currency]||'')).includes(normalizedName(s.search.value)))&&(s.impactChoice.value==='all'||e.impact.toLowerCase()===s.impactChoice.value)&&(s.filters.country==='all'||e.currency===countryMap[s.filters.country])&&(s.filters.impact==='all'||s.filters.impact==='high'&&e.impact==='High'||s.filters.impact==='medium-high'&&e.impact!=='Low')).sort((a,b)=>(a.utc?dateKey(new Date(a.utc),s.zone.value):a.date).localeCompare(b.utc?dateKey(new Date(b.utc),s.zone.value):b.date)||(a.utc||a.date).localeCompare(b.utc||b.date));
+  s={dates,zone,from,to,status,statusLabel,metrics,search,impactChoice,tableWrap,rows:[],official:[],filters,loading:false,loaded:false,lastSuccess:null,lastAttempt:0,meta:null,signature:null,day:null,nextDue:null,failed:false,archive:null,archiveStatus:'not checked'};states.set(host,s);
+  const paint=()=>{if(!host.isConnected)return;const now=new Date(),rows=range(['all','last-week','custom','week','yesterday'].includes(s.dates.value)?retainedCalendarRows(s.archive,s.rows,now.getTime()):s.rows,s.dates.value,s.zone.value,now,s.from.value,s.to.value).filter(e=>(!s.search.value.trim()||normalizedName(e.name+' '+e.currency+' '+(countries[e.currency]||'')).includes(normalizedName(s.search.value)))&&(s.impactChoice.value==='all'||e.impact.toLowerCase()===s.impactChoice.value)&&(s.filters.country==='all'||e.currency===countryMap[s.filters.country])&&(s.impactChoice.value!=='all'||s.filters.impact==='all'||s.filters.impact==='high'&&e.impact==='High'||s.filters.impact==='medium-high'&&e.impact!=='Low')).sort((a,b)=>(a.utc?dateKey(new Date(a.utc),s.zone.value):a.date).localeCompare(b.utc?dateKey(new Date(b.utc),s.zone.value):b.date)||(a.utc||a.date).localeCompare(b.utc||b.date));
+   const next=rows.find(e=>releaseState(e,now.getTime())==='Upcoming');s.day=dateKey(now,s.zone.value);s.nextDue=next?Date.parse(next.utc):null;
+   const signature=JSON.stringify([s.day,s.zone.value,s.loaded,s.failed,rows,next?.utc,rows.map(e=>releaseState(e,now.getTime()))]);
+   const m=coverage(rows,now.getTime());s.metrics.textContent='Numeric releases: '+m.eligible+' · Actual '+m.actual+'/'+m.released+' due · Upcoming forecast '+m.upcomingForecast+'/'+m.upcoming+' · Previous '+m.previous+'/'+m.eligible+' · Excluded '+(m.total-m.eligible)+' (qualitative '+m.excluded.not_applicable+', unknown '+m.excluded.unknown+', unconfirmed '+m.excluded.unconfirmed+', cancelled '+m.excluded.cancelled+').';
+   const available=[forecastCache,narwhalCache].some((x,i)=>x.status==='available'&&Date.now()-x.success<=(i?3660000:1800000));s.statusLabel.textContent=(s.failed?'Update unavailable · Last received data':s.loaded?(available?'Calendar + consensus estimates':'Official schedule · Limited data'):'Loading calendar…')+' · '+rows.length+' events shown'+(['all','last-week','custom','week','yesterday'].includes(s.dates.value)?' · Archive: '+s.archiveStatus:'');
+   s.statusLabel.dataset.archiveStatus=s.archiveStatus;
+   if(s.signature===signature)return;s.signature=signature;const scrollLeft=s.tableWrap.scrollLeft,scrollTop=s.tableWrap.scrollTop;
    const table=make('table'),thead=make('thead'),hr=make('tr');table.className='fx-native-calendar-table';const cols=make('colgroup');for(const key of ['time','currency','impact','event','actual','forecast','previous']){const col=make('col');col.className='fx-ec-col-'+key;cols.append(col)}table.append(cols);for(const label of ['Time','Currency','Impact','Event','Actual','Forecast','Previous']){const th=make('th',label);th.scope='col';hr.append(th)}thead.append(hr);table.append(thead);const body=make('tbody');
-   let lastDate='';for(const e of rows){const d=e.utc?new Date(e.utc):null;const day=d?dateKey(d,s.zone.value):e.date;if(day!==lastDate){const group=make('tr');group.className='fx-ec-day';const cell=make('td',new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(day+'T00:00:00Z'))+(day===dateKey(now,s.zone.value)?' · Today':''));cell.colSpan=7;group.append(cell);body.append(group);lastDate=day}const tr=make('tr'),time=make('td');tr.className='fx-ec-release';time.append(make('strong',d?new Intl.DateTimeFormat('en-GB',{timeZone:s.zone.value,hour:'2-digit',minute:'2-digit',hour12:false}).format(d):'Time pending'));if(e.cancelled||e.scheduleUnconfirmed)time.append(make('small',e.cancelled?'Cancelled':'Unconfirmed'));if(d&&!e.cancelled&&!e.scheduleUnconfirmed&&d>now){const remain=Math.ceil((d-now)/1000);const countdown=make('small',remain<3600?Math.floor(remain/60)+'m '+remain%60+'s':Math.floor(remain/3600)+'h '+Math.floor(remain%3600/60)+'m');countdown.dataset.calendarDue=String(d.getTime());time.append(countdown)}const currency=make('td');currency.append(make('strong',e.currency),make('small',countries[e.currency]||''));tr.append(time,currency);const impact=make('td'),badge=make('span',e.impact);badge.className='fx-ec-impact '+e.impact.toLowerCase();impact.append(badge);tr.append(impact);const name=make('td');name.className='fx-ec-event';const details=make('button',shortName(e));details.type='button';details.className='fx-ec-event-button';details.onclick=()=>showDetails(host,e,s.zone.value);name.append(details);if((e.provider==='Reserve Bank of Australia'&&/^Source: Reserve Bank of Australia 20\d{2}$/.test(e.attribution||''))||(e.provider==='Statistics Bureau of Japan'&&e.attribution==='Source: Statistics Bureau of Japan (release schedule, adapted)')||(e.provider==='Bank of Canada'&&e.attribution==='Source: Bank of Canada (schedule adapted)')||(e.provider==='Stats NZ'&&e.attribution==='This work is based on/includes Stats NZ’s data which are licensed by Stats NZ for reuse under the Creative Commons Attribution 4.0 International licence.')||(e.provider==='Eurostat'&&e.attribution==='Source: Eurostat (release schedule, adapted; CC BY 4.0)')||(e.provider==='Swiss Federal Statistical Office'&&e.attribution==='Source: Swiss Federal Statistical Office (release schedule)')||(e.provider==='National Bureau of Statistics of China'&&e.attribution==='Quoted from the website of the National Bureau of Statistics: www.stats.gov.cn')||(e.provider==='ONS'&&e.attribution==='ONS: Adapted from data from the Office for National Statistics licensed under the Open Government Licence v.3.0'))name.append(make('small',e.attribution));tr.append(name);const released=!e.cancelled&&(!d||d<=now)&&(!e.secondary||!e.scheduleUnconfirmed);addValue(tr,released?e.actual:null);addValue(tr,e.forecast,e.forecastConflict?'Sources differ':null);addValue(tr,e.previous,e.revisedPrevious?'Revised':null);body.append(tr)}
-   table.append(body);const m=coverage(rows,now.getTime());s.metrics.textContent='Selected view: '+m.withForecast+'/'+m.total+' events with forecast · '+m.upcomingForecast+'/'+m.upcoming+' timed upcoming events with forecast · '+m.actual+'/'+m.released+' timed confirmed past events with actual. Coverage is not a comparison with Investing.com or Forex Factory.';s.statusLabel.textContent=(s.loaded?(forecastCache.status==='available'&&Date.now()-forecastCache.success<=1800000?'Calendar + consensus estimates':s.meta?.mode==='curated-only'?'Saved schedule · Limited data':'Official schedule · Limited data')+' · '+rows.length+' events shown':'Loading calendar…');s.tableWrap.replaceChildren(rows.length?table:make('p',s.loaded?'No published events for these filters.':'Calendar data not yet available.'));
+   let lastDate='',nextMarked=false;for(const e of rows){const d=e.utc?new Date(e.utc):null;const day=d?dateKey(d,s.zone.value):e.date;if(day!==lastDate){const group=make('tr');group.className='fx-ec-day';const cell=make('td',new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(day+'T00:00:00Z'))+(day===dateKey(now,s.zone.value)?' · Today':''));cell.colSpan=7;group.append(cell);body.append(group);lastDate=day}const tr=make('tr'),time=make('td');tr.className='fx-ec-release';if(!nextMarked&&e===next){nextMarked=true;tr.classList.add('fx-ec-next');const marker=make('tr');marker.className='fx-ec-now';const cell=make('td','Next scheduled release');cell.colSpan=7;marker.append(cell);body.append(marker)}time.append(make('strong',d?new Intl.DateTimeFormat('en-GB',{timeZone:s.zone.value,hour:'2-digit',minute:'2-digit',hour12:false}).format(d):'Time pending'));const state=releaseState(e,now.getTime());if(state!=='Upcoming')time.append(make('small',state));if(d&&!e.cancelled&&!e.scheduleUnconfirmed&&d>now){const remain=Math.ceil((d-now)/1000);const countdown=make('small',remain<3600?Math.floor(remain/60)+'m '+remain%60+'s':Math.floor(remain/3600)+'h '+Math.floor(remain%3600/60)+'m');countdown.dataset.calendarDue=String(d.getTime());time.append(countdown)}const currency=make('td');currency.append(make('strong',e.currency),make('small',e.currency==='EUR'&&e.country&&e.country!=='EMU'?e.country:countries[e.currency]||''));tr.append(time,currency);const impact=make('td'),badge=make('span',e.impact);badge.className='fx-ec-impact '+e.impact.toLowerCase();impact.append(badge);tr.append(impact);const name=make('td');name.className='fx-ec-event';const details=make('button',shortName(e));details.type='button';details.className='fx-ec-event-button';details.onclick=()=>showDetails(host,e,s.zone.value);name.append(details);if(e.archived)name.append(make('small','Official archive · Impact not rated'));if(e.providerStatus==='moved')name.append(make('small','Rescheduled'));if(/\b(bank holiday|public holiday|market holiday)\b/i.test(e.name))name.append(make('small','Holiday'));else if(/\b(speech|speaks|testimony)\b/i.test(e.name))name.append(make('small','Speech / testimony'));if((e.provider==='Australian Bureau of Statistics'&&e.attribution==='Source: Australian Bureau of Statistics (adapted; CC BY 4.0)')||(e.provider==='Reserve Bank of Australia'&&/^Source: Reserve Bank of Australia 20\d{2}$/.test(e.attribution||''))||(e.provider==='Statistics Bureau of Japan'&&e.attribution==='Source: Statistics Bureau of Japan (release schedule, adapted)')||(e.provider==='Bank of Canada'&&e.attribution==='Source: Bank of Canada (schedule adapted)')||(e.provider==='Stats NZ'&&e.attribution==='This work is based on/includes Stats NZ’s data which are licensed by Stats NZ for reuse under the Creative Commons Attribution 4.0 International licence.')||(e.provider==='Eurostat'&&e.attribution==='Source: Eurostat (release schedule, adapted; CC BY 4.0)')||(e.provider==='Swiss Federal Statistical Office'&&e.attribution==='Source: Swiss Federal Statistical Office (release schedule)')||(e.provider==='National Bureau of Statistics of China'&&e.attribution==='Quoted from the website of the National Bureau of Statistics: www.stats.gov.cn')||(e.provider==='ONS'&&e.attribution==='ONS: Adapted from data from the Office for National Statistics licensed under the Open Government Licence v.3.0'))name.append(make('small',e.attribution));tr.append(name);const released=!e.cancelled&&(!d||d<=now)&&(!e.secondary||!e.scheduleUnconfirmed);addValue(tr,released?e.actual:null);const direction=released?surprise(e):null;if(direction){tr.lastElementChild.classList.add('fx-ec-'+direction);tr.lastElementChild.append(make('small',direction==='above'?'Above forecast':'Below forecast'))}addValue(tr,e.forecast,e.forecastConflict?'Sources differ':null);addValue(tr,e.previous,e.revisedPrevious?'Revised':null);body.append(tr)}
+   table.append(body);s.tableWrap.replaceChildren(rows.length?table:make('p',s.failed?'Data update unavailable; no matching cached events.':s.loaded?'No published events for these filters.':'Calendar data not yet available.'));s.tableWrap.scrollLeft=scrollLeft;s.tableWrap.scrollTop=scrollTop;
   };s.paint=paint;
-  const apply=()=>{custom.hidden=dates.value!=='custom';for(const btn of dateButtons.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset.range===dates.value));try{localStorage.setItem(prefsKey,JSON.stringify({range:dates.value,zone:zone.value,from:from.value,to:to.value}))}catch{}paint()};
-  search.oninput=impactChoice.onchange=paint;dates.onchange=zone.onchange=from.onchange=to.onchange=apply;apply();
-  s.load=async()=>{if(s.loading||!host.isConnected)return;s.loading=true;s.lastAttempt=Date.now();const forecastRequest=loadForecast();const ac=new AbortController(),timeout=setTimeout(()=>ac.abort(),12000);try{const res=await fetch(endpoint,{credentials:'omit',signal:ac.signal,cache:'no-store'});if(!res.ok)throw Error('API unavailable');const data=await res.json();if(data.schema!==1||!Array.isArray(data.events)||data.events.length>1000||!Number.isFinite(Date.parse(data.generatedAt)))throw Error('Invalid calendar response');if(!host.isConnected)return;s.official=data.events.filter(valid);s.loaded=true;s.lastSuccess=new Date();s.meta=data;s.rows=s.official;s.status.textContent=(data.mode==='curated-only'?'Dated snapshot · Live feed inactive':'Official schedule feed · Release results coverage limited')+' · '+Object.entries(data.sourceHealth||{}).slice(0,30).map(([provider,h])=>provider.slice(0,80)+': '+(h?.status==='success'?'connected':h?.status==='unavailable'?'unavailable':'unknown')).join(' · ')+' · Response '+new Date(data.generatedAt).toLocaleTimeString()+' · '+s.rows.length+' available events';paint()}catch{if(host.isConnected){s.status.textContent=s.loaded?'Refresh unavailable; showing last received official snapshot (may be stale).':'FX Broker Updates API unavailable. See official schedule reference below.';paint();s.statusLabel.textContent=s.loaded?'Update unavailable · Saved data':'Calendar unavailable'}}finally{clearTimeout(timeout);const secondary=await forecastRequest;if(host.isConnected){s.rows=mergeForecast(s.official,secondary,Date.now());if(secondary.success&&Date.now()-secondary.success<=1800000)s.loaded=true;s.status.textContent+=' · ShowMyTrades: '+secondary.status+' · '+secondary.rows.filter(x=>x.forecast).length+' forecasts in provider response. Forecasts are provider estimates, not verified official results.';paint()}s.loading=false}};
-  const timer=setInterval(()=>{if(!host.isConnected){clearInterval(timer);return}for(const item of host.querySelectorAll('[data-calendar-due]')){const remain=Math.ceil((Number(item.dataset.calendarDue)-Date.now())/1000);item.textContent=remain<=0?'Awaiting release':remain<3600?Math.floor(remain/60)+'m '+remain%60+'s':Math.floor(remain/3600)+'h '+Math.floor(remain%3600/60)+'m';}if(Date.now()-s.lastAttempt>=60000)s.load()},1000);
+  const refreshArchive=()=>{if(s.archiveStatus==='loading')return;if(!s.archive)s.archiveStatus='loading';paint();void loadArchive().then(d=>{if(!host.isConnected)return;if(d)s.archive=d;s.archiveStatus=s.archive?'ready':'unavailable';paint()})};
+  const apply=()=>{custom.hidden=dates.value!=='custom';for(const btn of dateButtons.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset.range===dates.value));try{localStorage.setItem(prefsKey,JSON.stringify({zone:zone.value}))}catch{}paint();if(['all','last-week','custom','week','yesterday'].includes(dates.value))refreshArchive()};
+  search.oninput=impactChoice.onchange=paint;dates.onchange=zone.onchange=from.onchange=to.onchange=apply;s.reset=()=>{dates.value='forward';search.value='';impactChoice.value='all';from.value=to.value=dateKey(new Date(),zone.value);advanced.open=false;apply()};apply();
+  s.load=async()=>{if(s.loading||!host.isConnected)return;s.loading=true;s.lastAttempt=Date.now();refreshArchive();const forecastRequest=Promise.all([loadForecast(),loadNarwhal()]);const ac=new AbortController(),timeout=setTimeout(()=>ac.abort(),12000);try{const res=await fetch(endpoint,{credentials:'omit',signal:ac.signal,cache:'no-store'});if(!res.ok)throw Error('API unavailable');const data=await res.json();if(data.schema!==1||!Array.isArray(data.events)||data.events.length>1000||!Number.isFinite(Date.parse(data.generatedAt)))throw Error('Invalid calendar response');if(!host.isConnected)return;s.official=data.events.filter(valid);s.loaded=true;s.lastSuccess=new Date();s.meta=data;s.failed=false;s.status.textContent=(data.mode==='curated-only'?'Dated snapshot · Live feed inactive':'Official schedule feed · Release results coverage limited')+' · '+Object.entries(data.sourceHealth||{}).slice(0,30).map(([provider,h])=>provider.slice(0,80)+': '+(h?.status==='success'?'connected':h?.status==='unavailable'?'unavailable':'unknown')).join(' · ')+' · Response '+new Date(data.generatedAt).toLocaleTimeString()+' · '+s.official.length+ ' official events'}catch{if(host.isConnected){s.failed=true;s.status.textContent=s.loaded?'Refresh unavailable; showing last received official snapshot (may be stale).':'FX Broker Updates API unavailable. See official schedule reference below.';s.statusLabel.textContent=s.loaded?'Update unavailable · Saved data':'Calendar unavailable'}}finally{clearTimeout(timeout);const [secondary,narwhal]=await forecastRequest;if(host.isConnected){s.rows=mergeForecast(s.official,[secondary,narwhal],Date.now());if((secondary.success&&Date.now()-secondary.success<=1800000)||(narwhal.success&&Date.now()-narwhal.success<=3660000))s.loaded=true;s.status.textContent+=' · ShowMyTrades: '+secondary.status+' · '+secondary.rows.filter(x=>x.forecast).length+' forecasts in provider response · Narwhal: '+narwhal.status+' · '+narwhal.rows.length+' forecast measures · Last successful ShowMyTrades: '+(secondary.success?new Date(secondary.success).toLocaleString():'none')+' · Narwhal: '+(narwhal.success?new Date(narwhal.success).toLocaleString():'none')+'. Forecasts are provider estimates, not verified official results.';paint()}s.loading=false}};
+  const timer=setInterval(()=>{if(!host.isConnected){clearInterval(timer);return}for(const item of host.querySelectorAll('[data-calendar-due]')){const remain=Math.ceil((Number(item.dataset.calendarDue)-Date.now())/1000);item.textContent=remain<=0?'Awaiting release':remain<3600?Math.floor(remain/60)+'m '+remain%60+'s':Math.floor(remain/3600)+'h '+Math.floor(remain%3600/60)+'m';}const tick=Date.now();if(s.day!==dateKey(new Date(tick),s.zone.value)||(s.nextDue!==null&&tick>=s.nextDue))s.paint();if(Date.now()-s.lastAttempt>=60000)s.load()},1000);
  }
  s.filters=filters;s.paint();if(force||!s.loaded)s.load();
 }
+function reset(host){states.get(host)?.reset()}
+mount.reset=reset;
 window.FXCalendar=Object.freeze({mount});
 // CI exposes private pure functions through a VM-only source transformation, never through the browser API.
 })();
