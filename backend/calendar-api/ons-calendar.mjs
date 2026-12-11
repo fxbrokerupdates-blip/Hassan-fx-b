@@ -39,7 +39,7 @@ export function parseOnsCalendar(raw){
   const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(stamp));
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Invalid local date');
   seen.add(uri);
-  rows.push({uid:'ons:'+uri,sequence:0,name:name.trim(),date,utc:confirmed?new Date(stamp).toISOString():null,currency:'GBP',provider:'ONS',impact:topic[1],url:'https://www.ons.gov.uk'+uri,cancelled});
+  rows.push({uid:'ons:'+uri,sequence:0,name:name.trim(),date,utc:confirmed?new Date(stamp).toISOString():null,currency:'GBP',provider:'ONS',impact:topic[1],url:'https://www.ons.gov.uk'+uri,cancelled,scheduleStatus:cancelled?'cancelled':d.postponed===true?'postponed':confirmed?'scheduled':'tentative'});
  }
  return rows;
 }

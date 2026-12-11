@@ -55,7 +55,7 @@ function parseOfficialCalendar(raw,provider){
     const when=time(dt.value,/\bTZID=([^;]+)/.exec(dt.params)?.[1]??"");
     const key=info.name+"|"+info.reference;
     if(seen.has(uid)||keys.has(key))throw Error("Duplicate calendar identity");
-    seen.add(uid);keys.add(key);out.push({...info,...when,utc:status==="TENTATIVE"?null:when.utc,uid:provider==="BEA"?"bea:"+uid:uid,sequence:Number(seq),cancelled:status==="CANCELLED",currency:"USD",provider,url:provider==="BEA"?BEA_FEED:BLS_FEED});
+    seen.add(uid);keys.add(key);out.push({...info,...when,utc:status==="TENTATIVE"?null:when.utc,uid:provider==="BEA"?"bea:"+uid:uid,sequence:Number(seq),cancelled:status==="CANCELLED",scheduleStatus:status==="CANCELLED"?"cancelled":status==="TENTATIVE"?"tentative":when.utc?"scheduled":"all_day",currency:"USD",provider,url:provider==="BEA"?BEA_FEED:BLS_FEED});
    }
    block=null;continue;
   }
