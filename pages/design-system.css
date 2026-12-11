@@ -2036,3 +2036,7 @@ body:is(.reference-public,.reference-landing)>header#fx-public-header #nav .fx-n
 
 /* Match homepage's flat public footer: legacy ornamental arcs have negative right offsets. */
 body.reference-public:has(.bd-enterprise)>footer::before,body.reference-public:has(.bd-enterprise)>footer::after,body.reference-public:has(.bd-enterprise) .hp-footer::before,body.reference-public:has(.bd-enterprise) .hp-footer::after{content:none!important;display:none!important}
+
+/* Legacy directory footer CTA: allow long labels to wrap inside their grid cell. */
+body.reference-public:has(.bd-directory) > footer .foot-grid > div{min-width:0}
+body.reference-public:has(.bd-directory) > footer .foot-grid .btn.outline.more{box-sizing:border-box;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;height:auto;line-height:1.4;text-align:center}
