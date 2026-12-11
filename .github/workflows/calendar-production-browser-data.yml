@@ -69,7 +69,11 @@ jobs:
                   page.get_by_label('Calendar date range').select_option('all')
                   page.locator('#fx-calendar .fx-ec-more summary').click()
                   assert not page.locator('#fx-calendar .fx-ec-more').evaluate('(e)=>e.open')
-                  page.wait_for_function("""() => document.querySelectorAll('#fx-calendar .fx-ec-release').length>30""",timeout=20000)
+                  page.wait_for_function("""() => {
+                    const status=document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'';
+                    const rows=[...document.querySelectorAll('#fx-calendar .fx-ec-release')];
+                    return status.includes('ShowMyTrades: available')&&status.includes('Narwhal: available')&&rows.length>30&&rows.some(r=>r.cells[5]?.querySelector('a[href^="https://narwhalapi.com/"]'));
+                  }""",timeout=45000)
                   result=page.evaluate("""() => {
                     let day='';
                     const rows=[];
@@ -113,6 +117,22 @@ jobs:
                   page.locator('#fx-calendar dialog[open]').wait_for()
                   assert page.locator('#fx-calendar dialog dl').get_by_text('Forecast',exact=True).count()==1
                   page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
+                  assert result['rendered']==result['uniqueDisplayKeys'],result
+                  # A real retained release from 2024 must be accessible after the 48-hour provider window.
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  page.get_by_label('Calendar date range').select_option('custom')
+                  page.get_by_label('From date').fill('2024-02-06')
+                  page.get_by_label('To date').fill('2024-02-06')
+                  page.wait_for_function("() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.cells[4]?.textContent.includes('4.35%'))",timeout=20000)
+                  archive_row=page.locator('#fx-calendar .fx-ec-release').filter(has_text='Cash rate target').first
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  archive_button=archive_row.locator('.fx-ec-event-button')
+                  archive_button.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
+                  archive_button.click()
+                  page.locator('#fx-calendar dialog .fx-ec-history-chart').wait_for(timeout=20000)
+                  assert page.locator('#fx-calendar dialog .fx-ec-history-scroll tbody tr').count()>=24
+                  page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
+                  print('LIVE_ARCHIVE '+json.dumps({'viewport':name,'retainedDate':'2024-02-06','actual':'4.35%','chart':True}),flush=True)
                   results.append(result)
                   page.close()
               browser.close()
