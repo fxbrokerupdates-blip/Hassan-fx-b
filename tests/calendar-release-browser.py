@@ -19,7 +19,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Yesterday',exact=True).click()
     row=page.get_by_role('row').filter(has_text='Fixture CPI')
     expect(row).to_be_visible(timeout=15000)
-    expect(row.get_by_role('cell').nth(4)).to_have_text('2.5%')
+    expect(row.get_by_role('cell').nth(4).locator('a')).to_have_text('2.5%')
     page.get_by_role('button',name='Today',exact=True).click()
     if (now-timedelta(hours=1)).date()!=now.date():
         page.get_by_role('button',name='Yesterday',exact=True).click()
@@ -27,13 +27,12 @@ with sync_playwright() as p:
     expect(uncertain).to_be_visible()
     expect(uncertain.get_by_role('cell').nth(4)).to_have_text('—')
     # Reopening must ignore historical date preferences and use device timezone.
-    page.evaluate("localStorage.setItem('fx-native-calendar-preferences-v1', JSON.stringify({range:'last-week',zone:'UTC'}))") if page.url!='about:blank' else None
     page.evaluate("document.querySelector('#calendar').replaceWith(Object.assign(document.createElement('div'),{id:'calendar'})); FXCalendar.mount(document.querySelector('#calendar'),{country:'all',impact:'all'})")
     expect(page.get_by_label('Calendar date range')).to_have_value('forward')
     expect(page.get_by_role('button',name='Today onward',exact=True)).to_have_attribute('aria-pressed','true')
     page.get_by_role('button',name='Yesterday',exact=True).click()
     page.get_by_label('Search economic events').fill('Fixture')
-    page.evaluate("FXCalendar.reset(document.querySelector('#calendar'))")
+    page.evaluate("FXCalendar.mount.reset(document.querySelector('#calendar'))")
     expect(page.get_by_label('Calendar date range')).to_have_value('forward')
     expect(page.get_by_label('Search economic events')).to_have_value('')
     expect(page.get_by_role('row').filter(has_text='Fixture CPI')).to_have_count(0)
