@@ -47,6 +47,14 @@ export function parseOnsMacro(raw,url,release,now=new Date()){
   if(prior){const current=prior[1]===undefined?'0.0%':sign(prior[0].split(' in ')[0],prior[1]);if(prior[2]!==undefined){p=sign(prior[3],prior[2]);r=current;}else p=current;}
   if(!prior){const follow=new RegExp('(?:this follows|following) (?:a )?'+n+'% (growth|fall|rise|increase|decline) in '+x.priorMonth+' '+x.priorYear+'(?=[,;.]| and |$)','i').exec(tail);const zero=new RegExp('(?:this follows|following) (?:no growth|zero growth) in '+x.priorMonth+' '+x.priorYear+'(?=[,;.]| and |$)','i').exec(tail);if(follow)p=sign(follow[2],follow[1]);else if(zero)p='0.0%';}
   add('uk-gdp-mom','GDP','month on month',m[2]===undefined?'0.0%':sign(m[1],m[2]),p,r);
+  // Additional measures require explicit matching reference windows, not inferred values.
+  const fig=new RegExp('Real GDP (grew|fell|increased|decreased) by '+n+'% in the three months to '+x.month+' '+x.year+'(?:, following (?:a )?(growth|fall|increase|decline) of '+n+'% in the three months to '+x.priorMonth+' '+x.priorYear+')?','i').exec(txt);
+  if(fig)add('uk-gdp-3m3m','GDP','three months on three months',sign(fig[1],fig[2]),fig[4]!==undefined?sign(fig[3],fig[4]):undefined);
+  const monthSectors=new RegExp('There was (?:a )?(growth|increase) of '+n+'% in production and '+n+'% in construction in '+x.month+' '+x.year+'[;,\\.]','i').exec(summary);
+  if(monthSectors){
+   add('uk-industrial-production-mom','Industrial production','month on month',sign('growth',monthSectors[2]));
+   add('uk-construction-output-mom','Construction output','month on month',sign('growth',monthSectors[3]));
+  }
  }else if(x.kind==='retail'){
   const m=new RegExp('Retail sales volumes (?:are estimated to have )?(risen|fallen|increased|decreased) by '+n+'% in '+x.month+' '+x.year+'\\.','i').exec(summary);
   if(!m)throw Error('Exact retail volume not found');
