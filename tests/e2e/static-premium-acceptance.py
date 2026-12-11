@@ -394,7 +394,7 @@ with sync_playwright() as p:
                     page.locator(".bp-tabs [data-pp-tab=regulation]").click()
                     check(f"{w} profile licence evidence",page.locator(".pp-reg-row").count()==1)
                     page.locator(".bp-tabs [data-pp-tab=sources]").click()
-                    check(f"{w} profile source tab",page.locator("#pp-content h2").first.inner_text()=="Official Source Evidence")
+                    check(f"{w} profile source tab",page.locator("#pp-content h2").first.inner_text()=="Source Evidence")
                     page.locator(".bp-tabs [data-pp-tab=accounts]").click()
                     check(f"{w} account tab",page.locator("#pp-content h2").first.inner_text()=="Account Types")
                     page.locator(".bp-tabs [data-pp-tab=overview]").click()
