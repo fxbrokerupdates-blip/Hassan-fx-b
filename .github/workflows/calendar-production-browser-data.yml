@@ -175,10 +175,17 @@ jobs:
                           else:
                               assert 'BEGIN:VCALENDAR' in content and 'BEGIN:VEVENT' in content and 'DTSTART:' in content
                           print('LIVE_EXPORT '+json.dumps({'viewport':name,'format':fmt,'bytes':len(content.encode()),'restrictedExcluded':True}),flush=True)
-                      upcoming=page.locator('#fx-calendar .fx-ec-release').filter(has=page.locator('[data-calendar-due]'))
+                      official_payload=page.request.get(API,timeout=20000)
+                      assert official_payload.ok
+                      official_events=official_payload.json()['events']
+                      now_utc=datetime.now(timezone.utc)
+                      candidates=[e for e in official_events if e.get('provider')=='ONS' and e.get('utc') and not e.get('cancelled') and not e.get('scheduleUnconfirmed') and e.get('scheduleStatus')=='scheduled' and datetime.fromisoformat(e['utc'].replace('Z','+00:00'))>now_utc]
+                      assert candidates,'No confirmed upcoming ONS event in official API'
                       armed=False
-                      for ix in range(min(upcoming.count(),80)):
-                          b=upcoming.nth(ix).locator('.fx-ec-event-button')
+                      for candidate in candidates:
+                          buttons=page.locator('#fx-calendar .fx-ec-release').get_by_role('button',name=candidate['name'],exact=True)
+                          if buttons.count()!=1: continue
+                          b=buttons.first
                           b.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
                           b.click()
                           dialog=page.locator('#fx-calendar dialog[open]')
