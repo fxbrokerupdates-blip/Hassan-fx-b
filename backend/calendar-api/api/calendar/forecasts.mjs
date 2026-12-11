@@ -9,7 +9,9 @@ export default async function handler(req,res){
  if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
  if(req.method==='OPTIONS'){res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');return res.status(204).end();}
  if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
- if(Object.keys(req.query||{}).length)return res.status(400).json({error:'Fixed display window only'});
+ // Vercel may populate routing metadata in req.query even for a bare path.
+ // No query values are passed upstream: the server always uses the same bounded date window.
+ if(new URL(req.url||'/api/calendar/forecasts','https://fx-broker-calendar-api.vercel.app').searchParams.size)return res.status(400).json({error:'Fixed display window only'});
  const now=Date.now();
  if(!snapshot||now-attempt>=ttl){
   if(!pending){attempt=now;pending=acquire({key:process.env.NARWHAL_API_KEY,now}).then(r=>({schema:1,status:r.status,generatedAt:new Date().toISOString(),events:r.rows})).catch(()=>({schema:1,status:'unavailable',generatedAt:new Date().toISOString(),events:[]})).then(r=>{snapshot=r;return r}).finally(()=>{pending=null});}
