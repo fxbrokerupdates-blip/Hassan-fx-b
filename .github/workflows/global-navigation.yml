@@ -1,0 +1,29 @@
+name: Premium global navigation browser acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['pages/app.js','pages/index.html','pages/design-system.css','tests/global-navigation-browser.py','.github/workflows/global-navigation.yml']
+  push:
+    branches: [main]
+    paths: ['pages/app.js','pages/index.html','pages/design-system.css','tests/global-navigation-browser.py','.github/workflows/global-navigation.yml']
+permissions:
+  contents: read
+jobs:
+  navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: node scripts/check-static.mjs
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: python tests/global-navigation-browser.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: global-navigation-before-after-${{ github.run_id }}
+          path: navigation-evidence/
+          if-no-files-found: warn
