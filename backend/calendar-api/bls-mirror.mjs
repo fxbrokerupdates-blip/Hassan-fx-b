@@ -38,3 +38,33 @@ export function blsMirrorEvents(rows){
  }
  return [...groups.values()].filter(e=>e.actual);
 }
+
+const bocEndpoint='https://uunqgrxixpbahftmdigc.supabase.co/rest/v1/fx_calendar_official_boc_history';
+const bocSource='https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/';
+const bocMetric='Announced target for overnight rate';
+export function validateBocMirror(raw,now=new Date()){
+ if(!Array.isArray(raw)||raw.length>1000)throw Error('Invalid BOC official mirror');
+ const rows=[],keys=new Set();
+ for(const r of raw){
+  const stamp=Date.parse(r.released_at),observed=Date.parse(r.observed_at);
+  if(r.provider!=='Bank of Canada'||r.currency!=='CAD'||r.series_key!=='overnight-rate-target'||r.release_stage!=='decision'||r.metric!==bocMetric||!['actual','previous'].includes(r.value_kind)||r.source_url!==bocSource||typeof r.value_text!=='string'||!/^[+-]?\d+(?:\.\d+)?%$/.test(r.value_text)||Math.abs(parseFloat(r.value_text))>100||!Number.isFinite(stamp)||!Number.isFinite(observed)||stamp>now||observed<stamp||observed>now.getTime()+60000)throw Error('Invalid BOC observation');
+  const p=local.formatToParts(new Date(stamp)),get=k=>p.find(v=>v.type===k)?.value,date=[get('year'),get('month'),get('day')].join('-');
+  if(get('hour')!=='09'||get('minute')!=='45'||date!==r.reference_period)throw Error('Wrong BOC announcement date/time');
+  const row={provider:'Bank of Canada',currency:'CAD',series_key:'overnight-rate-target',reference_period:date,release_stage:'decision',released_at:new Date(stamp).toISOString().replace('.000Z','Z'),observed_at:new Date(observed).toISOString(),value_kind:r.value_kind,metric:bocMetric,value_text:r.value_text,source_url:bocSource};
+  const k=[row.reference_period,row.value_kind,row.value_text].join('|');if(keys.has(k))continue;keys.add(k);rows.push(row);
+ }
+ return rows;
+}
+export async function fetchBocMirrorRows(now=new Date(),fetcher=fetch){
+ const url=bocEndpoint+'?select=provider,currency,series_key,reference_period,release_stage,released_at,observed_at,value_kind,metric,value_text,source_url&order=released_at.desc&limit=1000';
+ const res=await fetcher(url,{redirect:'error',signal:AbortSignal.timeout(8000),headers:{apikey:publicKey,Accept:'application/json'}});
+ if(!res.ok)throw Error('BOC official mirror HTTP '+res.status);const raw=await res.text();if(raw.length>1000000)throw Error('BOC mirror exceeds bound');return validateBocMirror(JSON.parse(raw),now);
+}
+export function bocMirrorEvents(rows){
+ const groups=new Map(),conflicts=new Set();
+ for(const r of rows){const key=r.reference_period;if(!groups.has(key))groups.set(key,{date:key,reference:key});const e=groups.get(key);
+  if(e[r.value_kind]&&e[r.value_kind].value!==r.value_text){conflicts.add(key+'|'+r.value_kind);delete e[r.value_kind];}
+  if(!conflicts.has(key+'|'+r.value_kind)&&!e[r.value_kind])e[r.value_kind]={value:r.value_text,source:r.source_url,metric:bocMetric};
+ }
+ return [...groups.values()].filter(e=>e.actual);
+}

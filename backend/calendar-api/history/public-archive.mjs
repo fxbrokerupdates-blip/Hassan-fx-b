@@ -1,7 +1,7 @@
 // Append only authorized, source-linked economic observations; no consensus or private data.
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {fetchBlsMirrorRows} from '../bls-mirror.mjs';
+import {fetchBlsMirrorRows,fetchBocMirrorRows} from '../bls-mirror.mjs';
 const API='https://fx-broker-calendar-api.vercel.app/api/calendar/public';
 const sources={'BLS':['USD','www.bls.gov'],'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca']};
 const months=['january','february','march','april','may','june','july','august','september','october','november','december'];
@@ -79,7 +79,7 @@ async function fetchOfficial(){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const path=process.argv[2];if(!path)throw Error('Archive path required');
  const seed=JSON.parse(await readFile(path,'utf8')),feed=await fetchOfficial(),official=appendArchive(seed,feed);
- const mirror=await fetchBlsMirrorRows();if(!mirror.length)throw Error('Empty BLS official mirror');const bls=appendBlsArchive(official.archive,mirror),archive=bls.archive,added=official.added+bls.added;
+ const [mirror,bocMirror]=await Promise.all([fetchBlsMirrorRows(),fetchBocMirrorRows()]);if(!mirror.length||!bocMirror.length)throw Error('Empty official mirror');const bls=appendBlsArchive(official.archive,mirror),boc=appendBlsArchive(bls.archive,bocMirror),archive=boc.archive,added=official.added+bls.added+boc.added;
  if(added)await writeFile(path,JSON.stringify(archive)+'\n');
  console.log(JSON.stringify({officialRows:archive.rows.length,added,series:new Set(archive.rows.map(r=>r.provider+'|'+r.series_key)).size,sourceHealth:Object.fromEntries(Object.entries(feed.sourceHealth||{}).map(([k,v])=>[k,v.status]))}));
 }
