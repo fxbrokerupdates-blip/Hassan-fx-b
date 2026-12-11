@@ -1915,3 +1915,13 @@ body.reference-workspace .ws-enterprise .ws-main .ws-market-empty{background:#ed
 .ec-enterprise .fx-native-calendar-table td:first-child{white-space:normal}
 .ec-enterprise .ec-calendar-panel,.ec-enterprise .ec-calendar-host{min-width:0;max-width:100%}
 .ec-enterprise .fx-ec-controlbar{min-width:0;max-width:100%}
+
+/* Economic calendar: contain layout widths without clipping table or navigation controls. */
+body.reference-public:has(.ec-enterprise)>header,
+body.reference-public:has(.ec-enterprise)>header .header,
+body.reference-public:has(.ec-enterprise)>footer,
+body.reference-public .bd-directory.bd-enterprise.ec-enterprise{box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+body.reference-public:has(.ec-enterprise)>header #nav,
+body.reference-public .ec-enterprise :is(.mv-nav,.fx-ec-controlbar,.fx-native-calendar-scroll,.fx-ec-data-status,.ec-official,.ec-help){box-sizing:border-box;min-width:0;max-width:100%}
+body.reference-public .ec-enterprise .fx-ec-more-content{box-sizing:border-box;max-width:calc(100vw - 24px)}
+body.reference-public .ec-enterprise .fx-ec-data-status{overflow-wrap:anywhere}

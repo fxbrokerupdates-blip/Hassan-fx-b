@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/calendar-production-browser-data.yml']
   push:
     branches: [main]
-    paths: ['pages/calendar-api.js','backend/calendar-api/narwhal-display.mjs','backend/calendar-api/api/calendar/forecasts.mjs','.github/workflows/calendar-production-browser-data.yml']
+    paths: ['pages/calendar-api.js','pages/design-system.css','backend/calendar-api/narwhal-display.mjs','backend/calendar-api/api/calendar/forecasts.mjs','.github/workflows/calendar-production-browser-data.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,6 +14,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Check existing CI database backup access without disclosing secret values
         env:
           HAS_DB_URL: ${{ secrets.SUPABASE_DB_URL != '' || secrets.DATABASE_URL != '' || secrets.POSTGRES_URL != '' || secrets.POSTGRES_URL_NON_POOLING != '' || secrets.PRODUCTION_DATABASE_URL != '' || secrets.PROD_DATABASE_URL != '' || secrets.PRODUCTION_DB_URL != '' || secrets.DB_URL != '' || secrets.SUPABASE_DATABASE_URL != '' }}
@@ -44,6 +47,7 @@ jobs:
         run: |
           python - <<'PY'
           import json, time
+          from pathlib import Path
           from datetime import datetime, timezone, timedelta
           from playwright.sync_api import sync_playwright
           URL='https://www.forexbrokerupdates.com/pages/#/economic-calendar'
@@ -55,10 +59,17 @@ jobs:
           REQUIRE_ARCHIVE_STATUS=os.environ.get('GITHUB_EVENT_NAME')=='push'
           DB='https://uunqgrxixpbahftmdigc.supabase.co/rest/v1/fx_calendar_official_archive'
           results=[]
+          def candidate_assets(page):
+              if os.environ.get('GITHUB_EVENT_NAME')=='pull_request':
+                  page.route('**/calendar-api.js*',lambda r:r.fulfill(content_type='application/javascript',body=Path('pages/calendar-api.js').read_text()))
+                  page.route('**/design-system.css*',lambda r:r.fulfill(content_type='text/css',body=Path('pages/design-system.css').read_text()))
+          def overflow(page):
+              return page.evaluate("""() => [...document.querySelectorAll('body *')].map(e=>({e,r:e.getBoundingClientRect()})).filter(({e,r})=>r.width>0&&r.right>innerWidth+1&&getComputedStyle(e).position!=='fixed').filter(({e})=>!e.closest('.fx-native-calendar-scroll,#nav')).slice(0,20).map(({e,r})=>({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),right:Math.round(r.right),width:Math.round(r.width)}))""")
           with sync_playwright() as p:
               browser=p.chromium.launch()
               for name,width,height in [('desktop',1440,900),('mobile',390,844)]:
                   page=browser.new_page(viewport={'width':width,'height':height},is_mobile=(name=='mobile'),has_touch=(name=='mobile'),timezone_id='Asia/Kuala_Lumpur')
+                  candidate_assets(page)
                   network={}
                   def record(response):
                       for key,prefix in [('official',API),('consensus',FEED),('narwhal',NARWHAL),('archiveDatabase',DB)]:
@@ -142,6 +153,8 @@ jobs:
                       assert network.get('narwhal')==200 and result['narwhalForecasts']>0,result
                   assert result['calendarEmbeds']==0,result
                   assert result['tableViewport']<=width+1,result
+                  print('OVERFLOW_NODES '+json.dumps({'viewport':name,'nodes':overflow(page)}),flush=True)
+                  assert result['documentWidth']<=result['viewportWidth']+1,result
                   event=page.locator('#fx-calendar .fx-ec-release .fx-ec-event-button').first
                   event.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
                   event.click()
@@ -183,6 +196,47 @@ jobs:
                   print('LIVE_CNY_ARCHIVE '+json.dumps({'viewport':name,'retainedDate':'2026-09-09','actual':'0.8%','fourPeriods':True,'chart':True}),flush=True)
                   results.append(result)
                   page.close()
+              # Cold-start outage, failover and same-tab automatic recovery. Only browser requests are intercepted.
+              recovery=browser.new_page(viewport={'width':1440,'height':900},timezone_id='Asia/Kuala_Lumpur')
+              candidate_assets(recovery)
+              recovery.clock.install()
+              fail={'db':True,'remote':True}
+              def db_route(route):
+                  if fail['db']: route.abort('failed')
+                  else: route.continue_()
+              def remote_route(route):
+                  if fail['remote']: route.abort('failed')
+                  else: route.continue_()
+              recovery.route(DB+'**',db_route)
+              recovery.route('https://raw.githubusercontent.com/fxbrokerupdates-blip/Hassan-fx-b/calendar-official-archive-data/pages/calendar-history.json**',remote_route)
+              recovery.goto(URL,wait_until='domcontentloaded',timeout=45000)
+              recovery.get_by_role('button',name='All events',exact=True).click(timeout=30000)
+              recovery.locator('#fx-calendar .fx-ec-more summary').click()
+              recovery.get_by_label('Calendar date range').select_option('custom')
+              recovery.get_by_label('From date').fill('2024-02-06')
+              recovery.get_by_label('To date').fill('2024-02-06')
+              recovery.locator('#fx-calendar .fx-ec-more summary').click()
+              def source(expected):
+                  recovery.wait_for_function("(v)=>document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.archiveSource===v",arg=expected,timeout=30000)
+              def retained():
+                  recovery.wait_for_function("()=>[...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.cells[4]?.textContent.includes('4.35%'))",timeout=30000)
+              source('static');retained()
+              fail['remote']=False
+              recovery.clock.fast_forward(125000)
+              source('github');retained()
+              fail['db']=False
+              recovery.clock.fast_forward(125000)
+              source('database');retained()
+              fail['db']=True;fail['remote']=True
+              recovery.clock.fast_forward(965000)
+              recovery.wait_for_function("()=>document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.archiveCached==='true'",timeout=30000)
+              retained()
+              fail['db']=False;fail['remote']=False
+              recovery.clock.fast_forward(125000)
+              recovery.wait_for_function("()=>{const d=document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset;return d?.archiveSource==='database'&&d?.archiveCached==='false'}",timeout=30000)
+              retained()
+              print('LIVE_FALLBACK_RECOVERY '+json.dumps({'static':True,'github':True,'databaseRecovered':True,'largerCachePreserved':True,'recoveredAgain':True}),flush=True)
+              recovery.close()
               browser.close()
           assert len(results)==2
           PY
