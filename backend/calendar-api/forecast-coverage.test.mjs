@@ -76,3 +76,11 @@ test('New York and London local dates handle daylight saving and midnight bounda
  const uk=['2026-03-29T00:00:00Z','2026-03-29T22:59:00Z','2026-03-29T23:00:00Z'].map(utc=>event('UK CPI','GBP',{utc,date:utc.slice(0,10)}));
  assert.equal(range(uk,'today','Europe/London',new Date('2026-03-29T20:00:00Z')).length,2);
 });
+
+test('same-time consensus cannot attach to an incompatible original official reference period',()=>{
+ const official=event('CPI YoY','USD',{reference:'2026-11'});
+ const vendor=event('CPI YoY','USD',{id:'period-conflict',secondary:true,period:'2025-11',forecast:forecast('3.5%')});
+ assert.equal(mergeForecast([official],cache([vendor]),now)[0].forecast,undefined);
+ const exact={...vendor,period:'2026-11'};
+ assert.equal(mergeForecast([official],cache([exact]),now)[0].forecast.value,'3.5%');
+});
