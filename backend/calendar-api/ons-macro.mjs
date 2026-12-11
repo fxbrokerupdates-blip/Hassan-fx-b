@@ -39,12 +39,13 @@ export function parseOnsMacro(raw,url,release,now=new Date()){
   rows.push({series_key:key,reference:x.period,release_stage:x.stage,currency:'GBP',provider:'ONS',date:release.date,utc:release.utc,name:label+' — '+x.label+' ('+basis+')',impact:'High',url,attribution:ONS_CREDIT,actual:value(actual,metric),...(previous!==undefined?{previous:value(previous,metric,revised!==undefined?'Original prior figure explicitly identified by publisher':'Prior figure as reported in current bulletin')}:{}),...(revised!==undefined?{revisedPrevious:value(revised,metric,'Revised prior-period reading explicitly reported by publisher')}:{})});
  };
  if(x.kind==='monthly'){
-  const m=new RegExp('Monthly GDP (grew|fell|decreased|increased|showed no growth)(?: by '+n+'%)? in '+x.month+' '+x.year+'[,\\.]','i').exec(summary);
+  const m=new RegExp('Monthly GDP (grew|fell|decreased|increased|showed no growth|saw no growth)(?: by '+n+'%)? in '+x.month+' '+x.year+'[,;\\.]','i').exec(summary);
   if(!m||(!m[2]&&!/no growth/i.test(m[1])))throw Error('Exact monthly GDP not found');
   const tail=summary.slice(m.index+m[0].length,m.index+m[0].length+360);
   const prior=new RegExp('(?:after|following)\\s+(?:showing no growth|(?:a )?(?:growth|fall|rise|increase|decline) of '+n+'%) in '+x.priorMonth+' '+x.priorYear+'(?: \\(revised (?:down|up) from (?:a )?'+n+'% (growth|fall|rise|increase|decline) in our previous publication\\))?','i').exec(tail);
   let p,r;
   if(prior){const current=prior[1]===undefined?'0.0%':sign(prior[0].split(' in ')[0],prior[1]);if(prior[2]!==undefined){p=sign(prior[3],prior[2]);r=current;}else p=current;}
+  if(!prior){const follow=new RegExp('(?:this follows|following) (?:a )?'+n+'% (growth|fall|rise|increase|decline) in '+x.priorMonth+' '+x.priorYear+'(?=[,;.]| and |$)','i').exec(tail);const zero=new RegExp('(?:this follows|following) (?:no growth|zero growth) in '+x.priorMonth+' '+x.priorYear+'(?=[,;.]| and |$)','i').exec(tail);if(follow)p=sign(follow[2],follow[1]);else if(zero)p='0.0%';}
   add('uk-gdp-mom','GDP','month on month',m[2]===undefined?'0.0%':sign(m[1],m[2]),p,r);
  }else if(x.kind==='retail'){
   const m=new RegExp('Retail sales volumes (?:are estimated to have )?(risen|fallen|increased|decreased) by '+n+'% in '+x.month+' '+x.year+'\\.','i').exec(summary);
