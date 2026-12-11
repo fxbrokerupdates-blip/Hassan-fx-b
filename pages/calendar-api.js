@@ -179,7 +179,7 @@ function retainedCalendarRows(data,live,now){
  }
  return out;
 }
-const historySources={'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca']};
+const historySources={'BLS':['USD','www.bls.gov'],'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca']};
 function historyRows(data,e,now=Date.now()){
  if(data?.schema!==1||data.mode!=='dated-official-archive-snapshot'||!Array.isArray(data.rows)||data.rows.length>25000||!/^\d{4}-\d{2}-\d{2}$/.test(data.asOf)||Date.parse(data.asOf)>now)return [];
  if(e.secondary||e.cancelled||historySources[e.provider]?.[0]!==e.currency)return [];
