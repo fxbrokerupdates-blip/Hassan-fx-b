@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {generatePublicEntries} from './public-entry-generator.mjs';
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const manifest=JSON.parse(read('seo/public-pages.json'));
+const template=read('pages/index.html');
+assert.ok(template.includes('<meta name="robots" content="noindex,nofollow">'),'Legacy shared shell must retain noindex');
+const entries=generatePublicEntries(template,manifest);
+for(const [p,c] of Object.entries(entries)){
+ assert.equal(read(p),c,'Generated file drift: '+p);
+ if(!p.endsWith('.html'))continue;
+ const canonical=c.match(/<link rel="canonical" href="([^"]+)">/g);
+ assert.equal(canonical.length,1,p);
+ const expected=manifest.origin+'/'+(p==='index.html'?'':p.replace(/index\.html$/,''));
+ assert.equal(canonical[0],'<link rel="canonical" href="'+expected+'">',p);
+ assert.equal((c.match(/<meta name="robots" content="index,follow">/g)||[]).length,1,p);
+ assert.ok(c.includes('<main id="main"')&&c.includes('<h1>')&&c.includes('seo-public-content'),p);
+ const json=JSON.parse(c.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ assert.equal(json['@context'],'https://schema.org');
+ assert.equal(json['@graph'][0].url,expected);
+ assert.ok(json['@graph'].every(x=>['WebSite','WebPage','BreadcrumbList'].includes(x['@type'])));
+ assert.ok(!/aggregateRating|Review|FinancialProduct/.test(JSON.stringify(json)),p);
+ for(const s of c.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g))if(!/src=|application\/ld\+json/.test(s[1]))new Function(s[2]);
+}
+const urls=[...entries['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert.equal(urls.length,manifest.pages.length+manifest.profiles.length);
+assert.equal(new Set(urls).size,urls.length);
+assert.ok(urls.every(url=>url.startsWith(manifest.origin+'/')&&!url.includes('#')&&!/\/(?:dashboard|admin|login|signup|logout|forgot-password|reset-password)(?:\/|$)/.test(url)));
+assert.ok(entries['robots.txt'].includes('Sitemap: '+manifest.origin+'/sitemap.xml'));
+assert.ok(!/Disallow: \//.test(entries['robots.txt']),'Allow Googlebot to see legacy noindex');
+console.log('SEO_STATIC '+JSON.stringify({publicEntries:urls.length,profiles:manifest.profiles.length,legacyNoindex:true,canonical:true,sitemap:true,structuredData:true,generatedFilesExact:true}));
