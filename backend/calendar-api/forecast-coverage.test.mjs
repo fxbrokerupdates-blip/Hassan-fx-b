@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../../pages/calendar-api.js',import.meta.url),'utf8');
 const context={window:{},Intl,Date,URL};
-vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise})'),context);
-const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise}=context.window.FXCalendar;
+vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows})'),context);
+const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows}=context.window.FXCalendar;
 const now=Date.parse('2026-12-10T12:00:00Z'),utc='2026-12-10T13:30:00Z';
 const event=(name,currency='USD',extra={})=>({name,currency,utc,date:utc.slice(0,10),impact:'High',provider:'Official',...extra});
 const cache=(rows,success=now)=>({rows,success,status:'available'});
@@ -83,4 +83,23 @@ test('same-time consensus cannot attach to an incompatible original official ref
  assert.equal(mergeForecast([official],cache([vendor]),now)[0].forecast,undefined);
  const exact={...vendor,period:'2026-11'};
  assert.equal(mergeForecast([official],cache([exact]),now)[0].forecast.value,'3.5%');
+});
+
+const archived={provider:'National Bureau of Statistics of China',currency:'CNY',series_key:'cn-cpi-yoy',reference_period:'2026-10',release_stage:'initial',released_at:'2026-11-09T01:30:00Z',value_kind:'actual',metric:'China CPI, year on year',value_text:'0.7%',source_url:'https://www.stats.gov.cn/sj/zxfb/202611/t20261109_1965795.html'};
+const retainedSeed={rows:[archived]};
+const livePast={provider:archived.provider,currency:'CNY',name:'CPI — October (year on year)',reference:'2026-10',date:'2026-11-09',utc:archived.released_at,impact:'High',previous:{value:'0.6%',metric:archived.metric,source:archived.source_url}};
+test('restore archived actual to exact live identity without duplicates or mutating live rows',()=>{
+ const r=retainedCalendarRows(retainedSeed,[livePast],now);
+ assert.equal(r.length,1);assert.equal(r[0].actual.value,'0.7%');assert.equal(r[0].previous.value,'0.6%');assert.equal(livePast.actual,undefined);
+});
+test('never overwrite live official actual or merge incompatible period, cancelled release, or uncertain identity',()=>{
+ const fresh={...livePast,actual:{...livePast.previous,value:'0.8%'}};
+ assert.equal(retainedCalendarRows(retainedSeed,[fresh],now)[0].actual.value,'0.8%');
+ for(const e of [{...livePast,reference:'2025-10'},{...livePast,cancelled:true},{...livePast,scheduleUnconfirmed:true},{...livePast,reference:undefined}]){
+  const r=retainedCalendarRows(retainedSeed,[e],now);assert.equal(r.length,2);assert.equal(r[0].actual,undefined);assert.equal(r[1].actual.value,'0.7%');
+ }
+});
+test('conflicting historical values never become a displayed actual',()=>{
+ const d={rows:[archived,{...archived,value_text:'9.9%'}]};
+ const r=retainedCalendarRows(d,[livePast],now);assert.equal(r.length,1);assert.equal(r[0].actual,undefined);
 });
