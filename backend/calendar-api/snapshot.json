@@ -955,6 +955,141 @@
       },
       "publishedAt": "2026-12-10T11:00:00Z",
       "publicationTimeSource": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/"
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T07:00:00Z",
+      "country": "DEU",
+      "currency": "EUR",
+      "name": "DEU Hicp MoM",
+      "series_key": "de-hicp-mom",
+      "provider": "Federal Statistical Office of Germany",
+      "url": "https://www.destatis.de/EN/Press/2026/12/PE26_429_611.html",
+      "impact": "Medium",
+      "reference": "2026-11",
+      "release_stage": "final",
+      "scheduleStatus": "scheduled",
+      "attribution": "Source: Destatis, Data Licence Germany – Attribution – Version 2.0",
+      "license": "https://www.govdata.de/dl-de/by-2-0",
+      "actual": {
+        "value": "-0.6%",
+        "source": "https://www.destatis.de/EN/Press/2026/12/PE26_429_611.html",
+        "metric": "Germany HICP, month on month"
+      },
+      "previous": {
+        "value": "-0.1%",
+        "source": "https://www.destatis.de/EN/Press/2026/11/PE26_392_611.html",
+        "metric": "Germany HICP, month on month",
+        "note": "Corrected prior-period final release; not previous flash estimate"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T07:00:00Z",
+      "country": "DEU",
+      "currency": "EUR",
+      "name": "DEU Hicp YoY",
+      "series_key": "de-hicp-yoy",
+      "provider": "Federal Statistical Office of Germany",
+      "url": "https://www.destatis.de/EN/Press/2026/12/PE26_429_611.html",
+      "impact": "Medium",
+      "reference": "2026-11",
+      "release_stage": "final",
+      "scheduleStatus": "scheduled",
+      "attribution": "Source: Destatis, Data Licence Germany – Attribution – Version 2.0",
+      "license": "https://www.govdata.de/dl-de/by-2-0",
+      "actual": {
+        "value": "2.7%",
+        "source": "https://www.destatis.de/EN/Press/2026/12/PE26_429_611.html",
+        "metric": "Germany HICP, year on year"
+      },
+      "previous": {
+        "value": "2.9%",
+        "source": "https://www.destatis.de/EN/Press/2026/11/PE26_392_611.html",
+        "metric": "Germany HICP, year on year",
+        "note": "Corrected prior-period final release; not previous flash estimate"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T11:00:00Z",
+      "country": "IRL",
+      "currency": "EUR",
+      "name": "IRL Hicp YoY",
+      "series_key": "ie-hicp-yoy",
+      "provider": "Central Statistics Office Ireland",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+      "impact": "Low",
+      "reference": "2026-11",
+      "release_stage": "final",
+      "scheduleStatus": "scheduled",
+      "attribution": "Source: Central Statistics Office Ireland (CC BY 4.0)",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "actual": {
+        "value": "4.1%",
+        "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+        "metric": "Ireland HICP, year on year"
+      },
+      "previous": {
+        "value": "4.2%",
+        "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexoctober2026/",
+        "metric": "Ireland HICP, year on year",
+        "note": "Prior-period publication"
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "utc": "2026-12-11T09:00:00Z",
+      "country": "ITA",
+      "currency": "EUR",
+      "name": "ITA Industrial Production MoM",
+      "series_key": "it-ip-mom-sa",
+      "provider": "Istat",
+      "url": "https://www.istat.it/en/press-release/industrial-production-october-2026/",
+      "impact": "Low",
+      "reference": "2026-10",
+      "release_stage": "initial",
+      "scheduleStatus": "scheduled",
+      "attribution": "Source: Istat (CC BY 4.0); figures extracted and formatted",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "actual": {
+        "value": "0.2%",
+        "source": "https://www.istat.it/en/press-release/industrial-production-october-2026/",
+        "metric": "Italy industrial production, seasonally adjusted month on month"
+      },
+      "previous": {
+        "value": "1.2%",
+        "source": "https://www.istat.it/en/press-release/industrial-production-september-2026/",
+        "metric": "Italy industrial production, seasonally adjusted month on month",
+        "note": "Prior-period publication"
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "utc": "2026-12-11T09:00:00Z",
+      "country": "ITA",
+      "currency": "EUR",
+      "name": "ITA Industrial Production YoY NSA",
+      "series_key": "it-ip-yoy-nsa",
+      "provider": "Istat",
+      "url": "https://www.istat.it/en/press-release/industrial-production-october-2026/",
+      "impact": "Low",
+      "reference": "2026-10",
+      "release_stage": "initial",
+      "scheduleStatus": "scheduled",
+      "attribution": "Source: Istat (CC BY 4.0); figures extracted and formatted",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "actual": {
+        "value": "-1.9%",
+        "source": "https://www.istat.it/en/press-release/industrial-production-october-2026/",
+        "metric": "Italy industrial production, unadjusted year on year"
+      },
+      "previous": {
+        "value": "-0.1%",
+        "source": "https://www.istat.it/en/press-release/industrial-production-september-2026/",
+        "metric": "Italy industrial production, unadjusted year on year",
+        "note": "Prior-period publication"
+      }
     }
   ]
 }
