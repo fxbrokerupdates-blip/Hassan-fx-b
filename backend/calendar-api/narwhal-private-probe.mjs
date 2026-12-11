@@ -13,18 +13,19 @@ export function parsePage(data){
  if(!data||!Array.isArray(data.releases)||data.releases.length>100)throw Error('Unexpected calendar envelope');
  const rows=[];
  for(const release of data.releases){
-  if(!release||!uuid.test(release.release_id||'')||!curr[release.country]||!textField(release.name,240)||!Array.isArray(release.values)||release.values.length>80)continue;
+  if(!release||!uuid.test(release.release_id||'')||!Object.hasOwn(curr,release.country)||!textField(release.name,240)||!Array.isArray(release.values)||release.values.length>80)continue;
   const at=typeof release.at==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(release.at)&&Number.isFinite(Date.parse(release.at))?new Date(release.at).toISOString():null;
   if(!at&&!dateOk(release.date))continue;
   if(release.status==='cancelled')continue;
   const measures=[];
   for(const v of release.values){
    if(!v||!textField(v.measure,160)||!textField(v.unit,100))continue;
-   measures.push({measure:v.measure,unit:v.unit,consensus:amount(v.consensus)?v.consensus:null,actual:amount(v.actual)?v.actual:null,previous:amount(v.previous)?v.previous:null,provisional:v.provisional===true});
+   measures.push({measure:v.measure,unit:v.unit,period:textField(v.period,80)?v.period:(textField(release.period,80)?release.period:null),concept:textField(v.concept,100)?v.concept:null,transformation:textField(v.transformation,80)?v.transformation:null,annualized:v.annualized===true,notSeasonallyAdjusted:v.not_seasonally_adjusted===true,scale:textField(v.scale,40)?v.scale:null,valueCurrency:textField(v.currency,3)?v.currency:null,indexBase:textField(v.index_base,60)?v.index_base:null,previousRevisedFrom:amount(v.previous_revised_from)?v.previous_revised_from:null,consensus:amount(v.consensus)?v.consensus:null,actual:amount(v.actual)?v.actual:null,previous:amount(v.previous)?v.previous:null,provisional:v.provisional===true});
   }
   // A series can have multiple measures, never attach one forecast to every event or silently change the unit.
-  const unique=measures.filter((v,i,a)=>a.filter(x=>x.measure===v.measure&&x.unit===v.unit).length===1);
-  rows.push({releaseId:release.release_id,country:release.country,currency:curr[release.country],name:release.name,period:textField(release.period,80)?release.period:null,at,date:at?at.slice(0,10):release.date,importance:['high','medium','low'].includes(release.importance)?release.importance:null,measures:unique,notice:release.notice??null,lastCheckedAt:release.last_checked_at??null,indicative:release.date_basis==='indicative'});
+  const identity=v=>JSON.stringify([v.measure,v.unit,v.period,v.concept,v.transformation,v.annualized,v.notSeasonallyAdjusted,v.scale,v.valueCurrency,v.indexBase]);
+  const unique=measures.filter((v,i,a)=>a.filter(x=>identity(x)===identity(v)).length===1);
+  rows.push({releaseId:release.release_id,country:release.country,currency:curr[release.country],name:release.name,seriesId:textField(release.series_id,160)?release.series_id:null,period:textField(release.period,80)?release.period:null,at,date:at?at.slice(0,10):release.date,importance:['high','medium','low'].includes(release.importance)?release.importance:null,measures:unique,notice:release.notice??null,lastCheckedAt:release.last_checked_at??null,indicative:release.date_basis==='indicative'});
  }
  const cursor=data.next_cursor;
  if(cursor!=null&&(!textField(cursor,4096)))throw Error('Invalid cursor');
