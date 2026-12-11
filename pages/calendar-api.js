@@ -149,15 +149,42 @@ async function readArchive(url){
  if(d?.schema!==1||d.mode!=='dated-official-archive-snapshot'||!Array.isArray(d.rows)||d.rows.length<275||d.rows.length>25000||!/^\d{4}-\d{2}-\d{2}$/.test(d.asOf)||Date.parse(d.asOf)>Date.now())throw Error('Invalid archive');
  return d;
 }
+const archiveDatabase='https://uunqgrxixpbahftmdigc.supabase.co/rest/v1/fx_calendar_official_archive';
+// This publishable key already serves the official BLS/BOC mirrors. It cannot write archive rows.
+const archivePublicKey='sb_publishable_u8FSxspJY4yyL0swCOpj0g_uL0xXpNe';
+async function readDatabaseArchive(fetcher=fetch,now=Date.now()){
+ const rows=[],signal=AbortSignal.timeout(8000);let last=0;
+ const fields='archive_id,provider,currency,series_key,reference_period,release_stage,released_at,observed_at,value_kind,metric,value_text,source_url';
+ for(let page=0;page<26;page++){
+  const url=archiveDatabase+'?select='+fields+'&order=archive_id.asc&archive_id=gt.'+last+'&limit=1000';
+  const res=await fetcher(url,{credentials:'omit',redirect:'error',signal,headers:{apikey:archivePublicKey,Accept:'application/json'}});
+  if(!res.ok)throw Error('Archive database unavailable');
+  const raw=await res.text();if(raw.length>1500000)throw Error('Archive page too large');
+  const batch=JSON.parse(raw);if(!Array.isArray(batch)||batch.length>1000)throw Error('Invalid archive page');
+  for(const r of batch){
+   if(!Number.isSafeInteger(r.archive_id)||r.archive_id<=last||historySources[r.provider]?.[0]!==r.currency||typeof r.source_url!=='string'||!r.source_url.startsWith('https://'+historySources[r.provider][1]+'/')||!['actual','previous','revised_previous'].includes(r.value_kind)||!Number.isFinite(Date.parse(r.released_at))||Date.parse(r.released_at)>now||!Number.isFinite(Date.parse(r.observed_at))||Date.parse(r.observed_at)<Date.parse(r.released_at)||Date.parse(r.observed_at)>now+60000)throw Error('Invalid archive observation');
+   last=r.archive_id;const {archive_id,...row}=r;rows.push(row);
+   if(rows.length>25000)throw Error('Archive exceeds limit');
+  }
+  if(batch.length<1000){
+   if(rows.length<275)throw Error('Incomplete database archive');
+   return {schema:1,mode:'dated-official-archive-snapshot',asOf:new Date(now).toISOString().slice(0,10),source:'database',rows};
+  }
+ }
+ throw Error('Archive pagination incomplete');
+}
 function loadArchive(){
  if(historyPending)return historyPending;
  if(historyAttempt&&Date.now()-historyAttempt<(historyCache?15*60000:60000))return Promise.resolve(historyCache);
  historyAttempt=Date.now();
  historyPending=(async()=>{let d;const production=typeof location!=='undefined'&&['forexbrokerupdates.com','www.forexbrokerupdates.com'].includes(location.hostname);
- const remote=production?readArchive(archiveRemote).catch(()=>null):Promise.resolve(null);
- const local=historyUrl?readArchive(historyUrl).catch(()=>null):Promise.resolve(null);
- const [latest,fallback]=await Promise.all([remote,local]);
- d=latest&&(!fallback||latest.rows.length>=fallback.rows.length)?latest:fallback;
+ if(production){try{d=await readDatabaseArchive()}catch{}}
+ if(!d){
+  const remote=production?readArchive(archiveRemote).then(x=>({...x,source:'github'})).catch(()=>null):Promise.resolve(null);
+  const local=historyUrl?readArchive(historyUrl).then(x=>({...x,source:'static'})).catch(()=>null):Promise.resolve(null);
+  const [latest,fallback]=await Promise.all([remote,local]);
+  d=latest&&(!fallback||latest.rows.length>=fallback.rows.length)?latest:fallback;
+ }
  if(d&&(!historyCache||d.rows.length>=historyCache.rows.length))historyCache=d;
  return historyCache;
  })().finally(()=>{historyPending=null;});return historyPending;
@@ -272,7 +299,7 @@ function mount(host,filters,force=false){
    const signature=JSON.stringify([s.day,s.zone.value,s.loaded,s.failed,rows,next?.utc,rows.map(e=>releaseState(e,now.getTime()))]);
    const m=coverage(rows,now.getTime());s.metrics.textContent='Numeric releases: '+m.eligible+' · Actual '+m.actual+'/'+m.released+' due · Upcoming forecast '+m.upcomingForecast+'/'+m.upcoming+' · Previous '+m.previous+'/'+m.eligible+' · Excluded '+(m.total-m.eligible)+' (qualitative '+m.excluded.not_applicable+', unknown '+m.excluded.unknown+', unconfirmed '+m.excluded.unconfirmed+', cancelled '+m.excluded.cancelled+').';
    const available=[forecastCache,narwhalCache].some((x,i)=>x.status==='available'&&Date.now()-x.success<=(i?3660000:1800000));s.statusLabel.textContent=(s.failed?'Update unavailable · Last received data':s.loaded?(available?'Calendar + consensus estimates':'Official schedule · Limited data'):'Loading calendar…')+' · '+rows.length+' events shown'+(['all','last-week','custom','week','yesterday'].includes(s.dates.value)?' · Archive: '+s.archiveStatus:'');
-   s.statusLabel.dataset.archiveStatus=s.archiveStatus;
+   s.statusLabel.dataset.archiveStatus=s.archiveStatus;s.statusLabel.dataset.archiveSource=s.archive?.source||'none';
    if(s.signature===signature)return;s.signature=signature;const scrollLeft=s.tableWrap.scrollLeft,scrollTop=s.tableWrap.scrollTop;
    const table=make('table'),thead=make('thead'),hr=make('tr');table.className='fx-native-calendar-table';const cols=make('colgroup');for(const key of ['time','currency','impact','event','actual','forecast','previous']){const col=make('col');col.className='fx-ec-col-'+key;cols.append(col)}table.append(cols);for(const label of ['Time','Currency','Impact','Event','Actual','Forecast','Previous']){const th=make('th',label);th.scope='col';hr.append(th)}thead.append(hr);table.append(thead);const body=make('tbody');
    let lastDate='',nextMarked=false;for(const e of rows){const d=e.utc?new Date(e.utc):null;const day=d?dateKey(d,s.zone.value):e.date;if(day!==lastDate){const group=make('tr');group.className='fx-ec-day';const cell=make('td',new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(day+'T00:00:00Z'))+(day===dateKey(now,s.zone.value)?' · Today':''));cell.colSpan=7;group.append(cell);body.append(group);lastDate=day}const tr=make('tr'),time=make('td');tr.className='fx-ec-release';if(!nextMarked&&e===next){nextMarked=true;tr.classList.add('fx-ec-next');const marker=make('tr');marker.className='fx-ec-now';const cell=make('td','Next scheduled release');cell.colSpan=7;marker.append(cell);body.append(marker)}time.append(make('strong',d?new Intl.DateTimeFormat('en-GB',{timeZone:s.zone.value,hour:'2-digit',minute:'2-digit',hour12:false}).format(d):'Time pending'));const state=releaseState(e,now.getTime());if(state!=='Upcoming')time.append(make('small',state));if(d&&!e.cancelled&&!e.scheduleUnconfirmed&&d>now){const remain=Math.ceil((d-now)/1000);const countdown=make('small',remain<3600?Math.floor(remain/60)+'m '+remain%60+'s':Math.floor(remain/3600)+'h '+Math.floor(remain%3600/60)+'m');countdown.dataset.calendarDue=String(d.getTime());time.append(countdown)}const currency=make('td');currency.append(make('strong',e.currency),make('small',e.currency==='EUR'&&e.country&&e.country!=='EMU'?e.country:countries[e.currency]||''));tr.append(time,currency);const impact=make('td'),badge=make('span',e.impact);badge.className='fx-ec-impact '+e.impact.toLowerCase();impact.append(badge);tr.append(impact);const name=make('td');name.className='fx-ec-event';const details=make('button',shortName(e));details.type='button';details.className='fx-ec-event-button';details.onclick=()=>showDetails(host,e,s.zone.value);name.append(details);if(e.archived)name.append(make('small','Official archive · Impact not rated'));if(e.providerStatus==='moved')name.append(make('small','Rescheduled'));if(/\b(bank holiday|public holiday|market holiday)\b/i.test(e.name))name.append(make('small','Holiday'));else if(/\b(speech|speaks|testimony)\b/i.test(e.name))name.append(make('small','Speech / testimony'));if((e.provider==='Australian Bureau of Statistics'&&e.attribution==='Source: Australian Bureau of Statistics (adapted; CC BY 4.0)')||(e.provider==='Reserve Bank of Australia'&&/^Source: Reserve Bank of Australia 20\d{2}$/.test(e.attribution||''))||(e.provider==='Statistics Bureau of Japan'&&e.attribution==='Source: Statistics Bureau of Japan (release schedule, adapted)')||(e.provider==='Bank of Canada'&&e.attribution==='Source: Bank of Canada (schedule adapted)')||(e.provider==='Stats NZ'&&e.attribution==='This work is based on/includes Stats NZ’s data which are licensed by Stats NZ for reuse under the Creative Commons Attribution 4.0 International licence.')||(e.provider==='Eurostat'&&e.attribution==='Source: Eurostat (release schedule, adapted; CC BY 4.0)')||(e.provider==='Swiss Federal Statistical Office'&&e.attribution==='Source: Swiss Federal Statistical Office (release schedule)')||(e.provider==='National Bureau of Statistics of China'&&e.attribution==='Quoted from the website of the National Bureau of Statistics: www.stats.gov.cn')||(e.provider==='ONS'&&e.attribution==='ONS: Adapted from data from the Office for National Statistics licensed under the Open Government Licence v.3.0'))name.append(make('small',e.attribution));tr.append(name);const released=!e.cancelled&&(!d||d<=now)&&(!e.secondary||!e.scheduleUnconfirmed);addValue(tr,released?e.actual:null);const direction=released?surprise(e):null;if(direction){tr.lastElementChild.classList.add('fx-ec-'+direction);tr.lastElementChild.append(make('small',direction==='above'?'Above forecast':'Below forecast'))}addValue(tr,e.forecast,e.forecastConflict?'Sources differ':null);addValue(tr,e.previous,e.revisedPrevious?'Revised':null);body.append(tr)}
