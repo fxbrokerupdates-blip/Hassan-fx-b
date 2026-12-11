@@ -197,6 +197,17 @@ jobs:
                               assert cancel.get_attribute('aria-pressed')=='true'
                               cancel.click()
                               assert remind.get_attribute('aria-pressed')=='false'
+                              # Use the real official event and production client. Only the browser clock is advanced.
+                              page.clock.install()
+                              remind.click()
+                              assert cancel.get_attribute('aria-pressed')=='true'
+                              due=datetime.fromisoformat(candidate['utc'].replace('Z','+00:00'))
+                              page.clock.set_system_time(due-timedelta(milliseconds=1500))
+                              page.clock.run_for(2500)
+                              notice=page.locator('#fx-calendar [aria-live="polite"]').get_by_text('scheduled release time reached',exact=False)
+                              assert notice.count()==1,(name,candidate['name'])
+                              print('LIVE_REMINDER_DELIVERY '+json.dumps({'viewport':name,'event':candidate['name'],'clockControlled':True,'delivered':True}),flush=True)
+                              page.clock.set_system_time(datetime.now(timezone.utc))
                               armed=True
                           dialog.get_by_role('button',name='Close',exact=True).click()
                           if armed: break
