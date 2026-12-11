@@ -1142,6 +1142,68 @@
         "metric": "Nominal average hourly earnings, private nonfarm payrolls, seasonally adjusted, year on year",
         "note": "October value as shown in November table"
       }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T10:00:00Z",
+      "country": "GRC",
+      "currency": "EUR",
+      "name": "GRC Industrial Production YoY",
+      "series_key": "gr-ip-yoy-wda",
+      "provider": "ELSTAT",
+      "url": "https://www.statistics.gr/documents/20181/8293fbc4-5ff2-533d-8b1d-f75cfb0878b0",
+      "impact": "Low",
+      "reference": "2026-10",
+      "release_stage": "initial",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.statistics.gr/en/calendar",
+      "attribution": "Source: ELSTAT (www.statistics.gr); extracted and formatted; ELSTAT is not responsible for modifications",
+      "license": "https://www.statistics.gr/en/policies",
+      "actual": {
+        "value": "-1.6%",
+        "source": "https://www.statistics.gr/documents/20181/8293fbc4-5ff2-533d-8b1d-f75cfb0878b0",
+        "metric": "Greece industrial production, working-day adjusted year on year"
+      },
+      "previous": {
+        "value": "0.6%",
+        "source": "https://www.statistics.gr/documents/20181/1202adf7-6c9a-22a3-575b-c3b61deaba0a",
+        "metric": "Greece industrial production, working-day adjusted year on year",
+        "note": "Original September release"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T08:00:00Z",
+      "country": "AUT",
+      "currency": "EUR",
+      "name": "AUT Industrial Production YoY",
+      "series_key": "at-ip-yoy-wda",
+      "provider": "Statistics Austria",
+      "url": "https://www.statistik.at/fileadmin/announcement/2026/12/20261210ProduktionsindexOktober2026.pdf",
+      "impact": "Low",
+      "reference": "2026-10",
+      "release_stage": "initial",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.statistik.at/en/media/weekly-preview",
+      "attribution": "Source: STATISTIK AUSTRIA; data extracted and formatted",
+      "license": "https://www.statistik.at/en/about-us/responsibilities-and-principles/legal-basis/general-terms-and-conditions.html",
+      "actual": {
+        "value": "1.6%",
+        "source": "https://www.statistik.at/fileadmin/announcement/2026/12/20261210ProduktionsindexOktober2026.pdf",
+        "metric": "Austria industry B–E, working-day adjusted year on year (excludes construction)"
+      },
+      "previous": {
+        "value": "-0.4%",
+        "source": "https://www.statistik.at/fileadmin/announcement/2026/11/20261110ProduktionsindexSeptember2026.pdf",
+        "metric": "Austria industry B–E, working-day adjusted year on year (excludes construction)",
+        "note": "Original September release"
+      },
+      "revisedPrevious": {
+        "value": "2.3%",
+        "source": "https://www.statistik.at/fileadmin/announcement/2026/12/20261210ProduktionsindexOktober2026.pdf",
+        "metric": "Austria industry B–E, working-day adjusted year on year (excludes construction)",
+        "note": "September revised value in October release, table 2"
+      }
     }
   ]
 }
