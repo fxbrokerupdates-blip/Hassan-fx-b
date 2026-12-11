@@ -59,6 +59,15 @@ with sync_playwright() as p:
                 page.locator(selector).first.wait_for(state="visible",timeout=25000)
                 page.screenshot(path=str(OUT/f"{w}-{name}.png"),full_page=True,animations="disabled")
                 dims=page.evaluate("({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,overflow:[...document.querySelectorAll(\'body *\')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&!e.closest(\'.bd-table-scroll,.bp-table-scroll,.bp-tabs,#nav,.fx-master-ticker\')}).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,90),right:Math.round(e.getBoundingClientRect().right)}))})")
+                if dims["scroll"]>dims["viewport"]+1:
+                    dims["layoutDiagnostics"]=page.evaluate("""() => {
+                      const viewport=document.documentElement.clientWidth;
+                      const describe=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {tag:e.tagName,cls:String(e.className).slice(0,120),id:e.id,left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),client:e.clientWidth,scroll:e.scrollWidth,overflowX:s.overflowX,position:s.position,marginRight:s.marginRight,paddingRight:s.paddingRight,boxSizing:s.boxSizing}};
+                      const containers=[...document.querySelectorAll('html,body,header,main,footer,.header,#nav,#fx-master-ticker,.bd-directory,.bd-layout,.bd-filters,.bd-center,.bd-rail,.bd-table-scroll')].map(describe);
+                      const spills=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX==='visible'&&!e.closest('.bd-table-scroll,.bp-table-scroll,#nav,#fx-master-ticker')}).map(describe).slice(0,25);
+                      const probe=document.createElement('style');probe.textContent='*::before,*::after{content:none!important}';document.head.append(probe);const withoutPseudo=document.documentElement.scrollWidth;probe.remove();
+                      return {viewport,containers,spills,withoutPseudo};
+                    }""")
                 check(f"{w} {name} containment",dims["scroll"]<=dims["viewport"]+1,dims)
                 check(f"{w} {name} route",page.locator("text=Unable to open page").count()==0)
                 if name=="home":
