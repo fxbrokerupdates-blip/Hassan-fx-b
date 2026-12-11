@@ -57,7 +57,7 @@ jobs:
                       labels=page.locator('#fx-calendar .fx-ec-day td').all_text_contents()
                       assert labels, 'No default date groups'
                       for label in labels:
-                          date=datetime.strptime(label.split(' · ')[0],'%A, %d %B %Y').date()
+                          date=datetime.strptime(label.split(' · ')[0].replace(',',''),'%A %d %B %Y').date()
                           assert date>=today, (label,today)
                       page.get_by_role('button',name='Yesterday',exact=True).click()
                       page.reload(wait_until='domcontentloaded')
