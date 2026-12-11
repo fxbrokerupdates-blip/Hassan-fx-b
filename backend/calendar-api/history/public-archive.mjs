@@ -3,13 +3,16 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {fetchBlsMirrorRows,fetchBocMirrorRows} from '../bls-mirror.mjs';
 const API='https://fx-broker-calendar-api.vercel.app/api/calendar/public';
-const sources={'BLS':['USD','www.bls.gov'],'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca']};
+const regionalSeries={ 'Australian Bureau of Statistics':{'Australian CPI, annual change':'au-cpi-yoy','Australian trimmed mean CPI, annual change':'au-trimmed-cpi-yoy','Australian CPI, original monthly change':'au-cpi-mom-original','Australian CPI, seasonally adjusted monthly change':'au-cpi-mom-sa'}, 'National Bureau of Statistics of China':{'China CPI, year on year':'cn-cpi-yoy','China CPI, month on month':'cn-cpi-mom','China core CPI, year on year':'cn-core-cpi-yoy'}};
+const sources={'Australian Bureau of Statistics':['AUD','www.abs.gov.au'],'National Bureau of Statistics of China':['CNY','www.stats.gov.cn'],'BLS':['USD','www.bls.gov'],'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca']};
 const months=['january','february','march','april','may','june','july','august','september','october','november','december'];
 const fieldMap=[['actual','actual'],['previous','previous'],['revisedPrevious','revised_previous']];
 const validValue=v=>typeof v==='string'&&/^[+-]?\d+(?:\.\d+)?%(?: annualized)?$/.test(v)&&Math.abs(parseFloat(v))<=200;
 function sourceAllowed(provider,raw){try{const u=new URL(raw);if(u.protocol!=='https:'||u.hostname!==sources[provider]?.[1]||u.port||u.username||u.password||u.hash)return false;
  if(provider==='Eurostat')return u.pathname==='/eurostat/product'&&/^\?code=\d+-\d{8}-ap$/.test(u.search);
  if(u.search)return false;
+ if(provider==='Australian Bureau of Statistics')return /^\/statistics\/economy\/price-indexes-and-inflation\/consumer-price-index-australia\/[a-z]{3}-\d{4}\/?$/.test(u.pathname);
+ if(provider==='National Bureau of Statistics of China')return /^\/(?:sj\/(?:zxfb|zxfbhjd)|english\/PressRelease)\/\d{6}\/t\d{8}_\d+\.html$/.test(u.pathname);
  if(provider==='BLS')return /^\/news\.release\/archives\/cpi_\d{8}\.htm$/.test(u.pathname);
  if(provider==='BEA')return /^\/news\/\d{4}\/[a-z0-9-]+\/?$/.test(u.pathname)||/^\/sites\/default\/files\/\d{4}-\d{2}\/gdp[1-4]q\d{2}-(?:adv|2nd|3rd)\.pdf$/.test(u.pathname);
  if(provider==='ONS')return /^\/(?:economy|businessindustryandtrade)\/[a-z0-9]+\/bulletins\/[a-z0-9]+\/[a-z0-9]+\/?$/.test(u.pathname);
@@ -34,6 +37,7 @@ function identity(e,key,metric){
  return {reference_period:y+'-'+String(month).padStart(2,'0'),release_stage:m[2]==='flash'?'advance':m[2]==='final'?'final':'initial'};
 }
 function healthKey(e,key){
+ if(e.provider==='Australian Bureau of Statistics')return 'ABS-CPI';
  if(e.provider==='BEA')return key==='real-gdp-saar'?'BEA-GDP':'BEA-PCE';
  if(e.provider==='ONS')return key.includes('cpi')?'ONS-CPI':key==='uk-gdp-mom'?'ONS-GDP-Monthly':key.includes('retail')?'ONS-Retail':'ONS-GDP-Quarterly';
  return {'Eurostat':'Eurostat-Published','Reserve Bank of Australia':'RBA-Actual','Bank of Canada':'BOC-Policy'}[e.provider];
@@ -50,6 +54,7 @@ export function appendArchive(seed,feed,now=new Date()){
   const hash=rowKey(normalized);if(!keys.has(hash)){keys.add(hash);rows.push(normalized);}
  }
  const count=rows.length;if(count!==seed.rows.length)throw Error('Duplicate baseline');
+ for(const [provider,metrics] of Object.entries(regionalSeries))for(const [metric,key] of Object.entries(metrics))registry.set(provider+'|'+sources[provider][0]+'|'+metric,key);
  for(const e of feed.events){
   if(!e||e.provider==='BLS'||e.cancelled||e.secondary||e.scheduleUnconfirmed||!sources[e.provider]||sources[e.provider][0]!==e.currency||!e.utc||!Number.isFinite(Date.parse(e.utc))||Date.parse(e.utc)>now||typeof e.name!=='string'||!e.actual?.metric||!validValue(e.actual.value)||!sourceAllowed(e.provider,e.actual.source)||!/^\d{4}-\d{2}-\d{2}$/.test(e.date))continue;
   const metric=e.actual.metric,key=registry.get(e.provider+'|'+e.currency+'|'+metric);if(!key)continue;
@@ -79,7 +84,7 @@ async function fetchOfficial(){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const path=process.argv[2];if(!path)throw Error('Archive path required');
  const seed=JSON.parse(await readFile(path,'utf8')),feed=await fetchOfficial(),official=appendArchive(seed,feed);
- const [mirror,bocMirror]=await Promise.all([fetchBlsMirrorRows(),fetchBocMirrorRows()]);if(!mirror.length||!bocMirror.length)throw Error('Empty official mirror');const bls=appendBlsArchive(official.archive,mirror),boc=appendBlsArchive(bls.archive,bocMirror),archive=boc.archive,added=official.added+bls.added+boc.added;
+ const mirrors=await Promise.allSettled([fetchBlsMirrorRows(),fetchBocMirrorRows()]);let archive=official.archive,added=official.added;for(const [i,result] of mirrors.entries()){if(result.status!=='fulfilled'||!result.value.length){console.warn('Official mirror unavailable: '+['BLS','BOC'][i]);continue;}const next=appendBlsArchive(archive,result.value);archive=next.archive;added+=next.added;}
  if(added)await writeFile(path,JSON.stringify(archive)+'\n');
  console.log(JSON.stringify({officialRows:archive.rows.length,added,series:new Set(archive.rows.map(r=>r.provider+'|'+r.series_key)).size,sourceHealth:Object.fromEntries(Object.entries(feed.sourceHealth||{}).map(([k,v])=>[k,v.status]))}));
 }
