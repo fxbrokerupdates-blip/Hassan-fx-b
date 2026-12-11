@@ -1,0 +1,56 @@
+name: Official calendar persistent archive
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/history/public-archive*','pages/calendar-api.js','.github/workflows/calendar-official-archive.yml']
+  push:
+    branches: [main]
+    paths: ['backend/calendar-api/history/public-archive*','.github/workflows/calendar-official-archive.yml']
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: official-calendar-archive
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test backend/calendar-api/history/public-archive.test.mjs
+      - name: Live read-only official archive probe
+        run: |
+          cp pages/calendar-history.json "$RUNNER_TEMP/archive-test.json"
+          node backend/calendar-api/history/public-archive.mjs "$RUNNER_TEMP/archive-test.json"
+  collect:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: acceptance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: true
+      - name: Preserve approved official results in isolated data branch
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/calendar-official-archive-data:refs/remotes/origin/calendar-official-archive-data
+          git worktree add --detach "$RUNNER_TEMP/calendar-archive" refs/remotes/origin/calendar-official-archive-data
+          node backend/calendar-api/history/public-archive.mjs "$RUNNER_TEMP/calendar-archive/pages/calendar-history.json"
+          cd "$RUNNER_TEMP/calendar-archive"
+          if git diff --quiet -- pages/calendar-history.json; then
+            echo 'Archive unchanged; no new observations.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- pages/calendar-history.json
+          git commit -m 'Append authorized official calendar observations'
+          git push origin HEAD:refs/heads/calendar-official-archive-data
