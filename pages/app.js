@@ -77,7 +77,7 @@ function masterHeader(){
  nav.querySelectorAll('.fx-nav-item:has(.fx-nav-menu)').forEach(group=>{
   const btn=group.querySelector('button'),links=[...group.querySelectorAll('.fx-nav-menu a')];
   group.addEventListener('pointerenter',()=>{if(mobile.matches||!hover.matches)return;clearTimeout(leaveTimer);clearTimeout(enterTimer);enterTimer=setTimeout(()=>openMenu(group),90);});
-  group.addEventListener('pointerleave',()=>{if(mobile.matches||!hover.matches)return;clearTimeout(enterTimer);leaveTimer=setTimeout(()=>{if(opened===group&&!group.contains(document.activeElement))closeMenu();},160);});
+  group.addEventListener('pointerleave',()=>{if(mobile.matches||!hover.matches)return;clearTimeout(enterTimer);leaveTimer=setTimeout(()=>{if(opened===group&&!group.querySelector(':focus-visible'))closeMenu();},160);});
   btn.onclick=()=>{if(opened===group&&locked)closeMenu();else openMenu(group,true);};
   btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openMenu(group,true);links[e.key==='ArrowDown'?0:links.length-1]?.focus();}});
   links.forEach((item,i)=>item.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();links[(i+(e.key==='ArrowDown'?1:-1)+links.length)%links.length]?.focus();}else if(e.key==='Home'||e.key==='End'){e.preventDefault();links[e.key==='Home'?0:links.length-1]?.focus();}}));
