@@ -69,6 +69,9 @@ with sync_playwright() as p:
         assert all(result['values']) and result['flag'] and result['timezone'],result
         if width>=768: assert result['header']=='sticky',result
         page.screenshot(path=str(ART/f'after-{width}.png'),animations='disabled')
+        page.locator('#fx-calendar .fx-native-calendar-scroll').scroll_into_view_if_needed()
+        page.evaluate("document.querySelector('#fx-calendar .fx-native-calendar-scroll').scrollIntoView({block:'start'})")
+        page.screenshot(path=str(ART/f'after-table-{width}.png'),animations='disabled')
         print('V3_VIEWPORT '+json.dumps(result),flush=True)
         if width<768:
             row.locator('.fx-ec-event-button').click()
@@ -84,6 +87,8 @@ with sync_playwright() as p:
     expect(search).to_be_focused()
     search.fill('zzzz-no-matching-economic-event')
     expect(page.locator('#fx-calendar .fx-ec-release')).to_have_count(0)
+    chip=page.locator('#fx-calendar .fx-ec-active-filters').get_by_role('button',name=re.compile('Search:'))
+    assert chip.evaluate("""e=>{const r=e.getBoundingClientRect();const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit===e||e.contains(hit)}"""),'Search chip obstructed'
     page.locator('#fx-calendar .fx-ec-active-filters').get_by_role('button',name=re.compile('Search:')).click()
     expect(search).to_have_value('')
     expect(page.locator('#fx-calendar .fx-ec-release').first).to_be_visible()
