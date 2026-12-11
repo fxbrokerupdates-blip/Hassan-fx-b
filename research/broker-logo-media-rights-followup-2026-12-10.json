@@ -57,5 +57,61 @@
     "preferredCleanCandidatesFromExistingReview": 22,
     "notes": "Recognizable marks include 10 unsuitable/dim or stylized variants held by earlier review. No change to existing stricter shortlist. No new publication approval."
   },
-  "requestTemplate": "Please confirm whether FX Broker Updates may display your current official logo in an independent broker directory, comparison tables and broker profiles, for factual identification only, without implying sponsorship or endorsement. Please supply original SVG/PNG, permitted usage scope, brand guidelines and any required attribution. No logo will be published before the required approval."
+  "requestTemplate": "Please confirm whether FX Broker Updates may display your current official logo in an independent broker directory, comparison tables and broker profiles, for factual identification only, without implying sponsorship or endorsement. Please supply original SVG/PNG, permitted usage scope, brand guidelines and any required attribution. No logo will be published before the required approval.",
+  "latestReview": {
+    "date": "2026-12-11",
+    "workflow": 48762707730,
+    "artifact": 16511387620,
+    "downloaded": 2,
+    "sha256Matches": 2,
+    "visualReviews": 2,
+    "publicationApproved": 0,
+    "details": [
+      {
+        "slug": "exness",
+        "file": "exness-media-logotype.svg",
+        "sha256": "403e78e476868d844e171136d56905de3eeb5f09d74c9a32f7ac00104623ba42",
+        "source": "https://www.exness.com/exness-in-the-media/",
+        "asset": "https://d33vw3iu5hs0zi.cloudfront.net/media/exness_logo_76096879aa.svg",
+        "visual": "Circular white background with black ex shorthand; not the full primary Exness wordmark.",
+        "decision": "hold_for_full_original_wordmark_and_usage_scope",
+        "notes": "Official media page offers assets for press coverage, presentations and public mentions. This file is a media-page illustration, not confirmed full wordmark. Media-kit PDF search index distinguishes primary logotype and shorthand; direct PDF opening failed. Do not publish as full logo."
+      },
+      {
+        "slug": "oanda",
+        "file": "oanda-media.webp",
+        "sha256": "976e0a3aab385dd4e8b72222940aa61b80a9b54b4c8bb4f7489ed9a4f38960a5",
+        "source": "https://www.oanda.com/group/media-resource-centre/",
+        "asset": "https://storage.googleapis.com/web-content.oanda.com/images/Logo_on_Dark.format-webp.width-228.webp",
+        "visual": "179x52 native pixels, white OANDA and SMARTER TRADING wordmark with green/white symbol, legible against dark background.",
+        "decision": "visual_pass_dark_variant_permission_hold",
+        "notes": "Media page explicitly lists OANDA logo separately from corporate/sub-brand marks. Existing publication permission hold remains.",
+        "contact": "pr@oanda.com"
+      }
+    ],
+    "nextSources": [
+      {
+        "slug": "fxpro",
+        "source": "https://www.fxpro.com/playbook",
+        "finding": "Publisher brand playbook offers downloadable assets and specifies clear space. Direct opening yielded iframe only; actual downloadable asset URL not established."
+      },
+      {
+        "slug": "etoro",
+        "source": "https://www.etoro.com/about/media-center/",
+        "contact": "PR@etoro.com",
+        "finding": "Official July 2026 new app announcement explicitly states refreshed logo. Obtain current original, not pre-refresh mark."
+      },
+      {
+        "slug": "pepperstone",
+        "source": "https://pepperstone.com/en/about-us/press",
+        "contact": "media@pepperstone.com",
+        "finding": "Official press contact for original assets and usage scope."
+      },
+      {
+        "slug": "fp-markets",
+        "source": "https://www.fpmarkets.com/en-ae/20-years-trading/",
+        "finding": "Publisher confirms refreshed visual identity. Partner marketing rules at https://partnershub.fpmarkets.com/marketing-material require advance approval for promotional material; not proof of independent directory permission."
+      }
+    ]
+  }
 }
