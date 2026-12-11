@@ -17,6 +17,7 @@ from html.parser import HTMLParser
 MAX_BYTES=2_000_000
 UA="FXBrokerUpdatesBot/1.0 (+https://www.forexbrokerupdates.com/about/)"
 OFFICIAL=[
+    {"organization":"Federal Reserve","url":"https://www.federalreserve.gov/feeds/press_monetary.xml","rights":"https://www.federalreserve.gov/disclaimer.htm","collection_approved":True,"article_hosts":["federalreserve.gov","www.federalreserve.gov"]},
     {"organization":"BEA","url":"https://apps.bea.gov/rss/rss.xml","rights":"https://www.bea.gov/help/faq/147","collection_approved":True,"article_hosts":["bea.gov","www.bea.gov","apps.bea.gov"]},
     {"organization":"EIA","url":"https://www.eia.gov/rss/todayinenergy.xml","rights":"https://www.eia.gov/about/copyrights_reuse.php","collection_approved":True,"article_hosts":["eia.gov","www.eia.gov"]},
 ]
@@ -105,12 +106,15 @@ def robots_rules(text,url,agent="FXBrokerUpdatesBot"):
         if re.search(pattern,path):matches.append((len(raw.replace("*","").encode("utf-8")),k=="allow"))
     return max(matches,default=(0,True))[1]
 
-def robots_allowed(url):
+def robots_check(url):
     p=url_parts(url)
     code,_,body=fetch("https://"+p.hostname+"/robots.txt")
-    if code==404:return True
-    if code!=200:return False
-    return robots_rules(body.decode("utf-8",errors="replace"),url)
+    if code==404:return True,"robots.txt HTTP 404"
+    if code!=200:return False,"robots.txt HTTP "+str(code)
+    allowed=robots_rules(body.decode("utf-8",errors="replace"),url)
+    return allowed,"robots.txt permits path" if allowed else "robots.txt path or crawl-rate restriction"
+
+def robots_allowed(url):return robots_check(url)[0]
 
 class FeedLinks(HTMLParser):
     def __init__(self,base):
@@ -184,7 +188,8 @@ def parse_feed(body,article_hosts,now=None):
 def verify(record):
     url=record["url"]
     if record.get("collection_approved") is not True or not record.get("rights"):return {"status":"permission_pending","organization":record["organization"]}
-    if not robots_allowed(url):return {"status":"robots_restricted","organization":record["organization"]}
+    allowed,reason=robots_check(url)
+    if not allowed:return {"status":"robots_restricted","organization":record["organization"],"reason":reason}
     start=time.monotonic()
     status,meta,body=fetch(url)
     result={"organization":record["organization"],"url":url,"http_status":status,"bytes":len(body),"elapsed_ms":round((time.monotonic()-start)*1000)}
