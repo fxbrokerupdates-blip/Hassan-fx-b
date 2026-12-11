@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../../pages/calendar-api.js',import.meta.url),'utf8');
 const context={window:{},Intl,Date,URL};
-vm.runInNewContext(source.replace('Object.freeze({mount,reset})','Object.freeze({mount,reset,forecastResponse,mergeForecast,coverage,range})'),context);
+vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range})'),context);
 const {forecastResponse,mergeForecast,coverage,range}=context.window.FXCalendar;
 async function read(url){
  const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(25000),headers:{Accept:'application/json','User-Agent':'FXBrokerUpdates permitted coverage audit'}});
