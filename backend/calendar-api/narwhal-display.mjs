@@ -44,16 +44,26 @@ export async function acquire({key,now=Date.now(),fetcher=fetch}){
  const base=new URL(NARWHAL_URL);for(const c of Object.keys(country))base.searchParams.append('countries',c);
  const day=n=>new Date(now+n*86400000).toISOString().slice(0,10);
  base.searchParams.set('start_date',day(-2));base.searchParams.set('end_date',day(10));base.searchParams.set('limit','100');
- let cursor=null,calls=0,status='success';const rows=new Map(),cursors=new Set();
+ let cursor=null,calls=0,status='success';const rows=new Map(),cursors=new Set(),conflicts=new Set();
  for(let i=0;i<4;i++){
   const u=new URL(base);if(cursor)u.searchParams.set('cursor',cursor);
   calls++;const res=await fetcher(u,{redirect:'error',signal:AbortSignal.timeout(7000),headers:{Authorization:'Bearer '+key,Accept:'application/json'}});
   if(!res.ok){status='http_'+res.status;break;}
   const raw=await res.text();if(raw.length>3000000)throw Error('Response too large');const data=JSON.parse(raw);
-  for(const row of displayRows(data.releases,now))rows.set(row.id,row);
+  for(const row of displayRows(data.releases,now)){
+   if(conflicts.has(row.id))continue;
+   const previous=rows.get(row.id);
+   if(previous&&(previous.forecast.value!==row.forecast.value||previous.utc!==row.utc||previous.currency!==row.currency)){
+    rows.delete(row.id);conflicts.add(row.id);continue;
+   }
+   if(!previous)rows.set(row.id,row);
+  }
   cursor=data.next_cursor;if(!cursor)break;
   if(typeof cursor!=='string'||cursor.length>4096||cursors.has(cursor))throw Error('Invalid cursor');cursors.add(cursor);
   if(i===3)status='partial';
  }
- return {status,rows:['success','partial'].includes(status)?[...rows.values()]:[],calls};
+ const accepted=['success','partial'].includes(status)?[...rows.values()]:[];
+ const byCurrency=Object.fromEntries([...new Set(Object.values(country))].map(c=>[c,0]));
+ for(const row of accepted)byCurrency[row.currency]++;
+ return {status,rows:accepted,calls,diagnostics:{pagesAttempted:calls,pageLimitReached:status==='partial',conflictingMeasures:conflicts.size,byCurrency}};
 }
