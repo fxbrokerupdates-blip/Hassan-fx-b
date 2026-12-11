@@ -1,0 +1,43 @@
+# GitHub Pages serves the repository root through Jekyll. Keep implementation,
+# deployment, research and test inputs out of the generated public site.
+# This is a publication boundary, not a substitute for a private repository.
+exclude:
+  - backend
+  - src
+  - supabase
+  - tests
+  - scripts
+  - docs
+  - research
+  - seo
+  - node_modules
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - eslint.config.mjs
+  - postcss.config.mjs
+  - next.config.ts
+  - tsconfig.json
+  - vitest.config.ts
+  - README.md
+  - SECURITY.md
+  - SETUP.md
+  - IMPLEMENTATION_STATUS.md
+  - GITHUB_PAGES_STATUS.md
+  - DEPLOYMENT.md
+  - TEST_REPORT.md
+  - ENVIRONMENT_VARIABLES.md
+  - TESTING-DEPLOYMENT.md
+  - DATABASE.md
+  - ADMIN_GUIDE.md
+  - ANALYTICS_GUIDE.md
+  - ARCHITECTURE.md
+  - pages/README.md
+  - pages/vercel.json
+  - pages/calendar-release-state.test.mjs
+  - .github
+  - .env
+  - .env.example
+  - "**/*.map"
