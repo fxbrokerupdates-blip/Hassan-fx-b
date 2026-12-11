@@ -1,0 +1,29 @@
+name: Premium website V4 browser acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['pages/app.js','pages/index.html','pages/design-system.css','tests/premium-v4-browser.py','.github/workflows/premium-v4.yml']
+  push:
+    branches: [main]
+    paths: ['pages/app.js','pages/index.html','pages/design-system.css','tests/premium-v4-browser.py','.github/workflows/premium-v4.yml']
+permissions:
+  contents: read
+jobs:
+  public-v4:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: node scripts/check-static.mjs
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: python tests/premium-v4-browser.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: premium-v4-before-after-${{ github.run_id }}
+          path: premium-v4-evidence/
+          if-no-files-found: warn
