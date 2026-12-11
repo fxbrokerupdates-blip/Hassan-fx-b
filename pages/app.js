@@ -508,7 +508,31 @@ async function brokers(id){
  const choice=new Set(),quick=new Set(),savedKey='fx-broker-directory-saved-v4';let saved=new Set(),pageIndex=1,layout='list',found=[];
  try{const raw=JSON.parse(localStorage.getItem(savedKey)||'[]');if(Array.isArray(raw))saved=new Set(raw.filter(s=>rows.some(b=>b.slug===s)));/* Always open the approved table layout. Card view remains an optional session control. */}catch{}
  const persist=()=>{try{localStorage.setItem(savedKey,JSON.stringify([...saved]));}catch{}};
- const routeParams=new URLSearchParams(currentRoute().split('?')[1]||'');if(routeParams.has('q'))search.value=routeParams.get('q').slice(0,100);if(routeParams.get('rated')==='1'&&completeReviews){main.querySelector('[name="bd-rating"][value="3"]').checked=true;$('pb-sort').value='rating';}
+ const filterKey='fx-broker-directory-preferences-v4';
+ const filterSelects=['bd-account','bd-country','bd-assets','bd-jurisdiction','bd-payment'];
+ const setSelect=(k,v)=>{const el=$(k);if(!el.disabled&&typeof v==='string'&&[...el.options].some(o=>o.value===v))el.value=v;};
+ const setChecks=(name,vals)=>{if(Array.isArray(vals))main.querySelectorAll('input[name="'+name+'"]').forEach(el=>{el.checked=!el.disabled&&vals.includes(el.value);});};
+ const routeParams=new URLSearchParams(currentRoute().split('?')[1]||'');
+ try{const p=JSON.parse(localStorage.getItem(filterKey)||'null');if(p&&typeof p==='object'){
+  if(typeof p.search==='string')search.value=p.search.slice(0,100);
+  for(const k of filterSelects)setSelect(k,p.selects?.[k]);
+  setChecks('bd-reg',p.reg);setChecks('bd-platform',p.platform);
+  if(completeReviews){const el=[...main.querySelectorAll('[name="bd-rating"]')].find(el=>el.value===String(p.rating));if(el&&!el.disabled)el.checked=true;}
+  if(typeof p.max==='number'&&p.max>=0&&p.max<=1000)$('bd-max-deposit').value=String(p.max);
+  $('bd-deposit-enabled').checked=p.deposit===true;$('bd-saved-only').checked=p.saved===true;
+  if(Array.isArray(p.quick))for(const key of p.quick){const btn=[...main.querySelectorAll('[data-bd-quick]')].find(el=>el.dataset.bdQuick===key);if(btn&&!btn.disabled){quick.add(key);btn.setAttribute('aria-pressed','true');}}
+  if(['az','za','rating','recent'].includes(p.sort))$('pb-sort').value=p.sort;
+ }}catch{}
+ if(routeParams.has('q')||routeParams.has('country')||routeParams.has('platform')||routeParams.get('rated')==='1'){
+  search.value=(routeParams.get('q')||'').slice(0,100);
+  for(const k of filterSelects)$(k).value='';
+  for(const el of main.querySelectorAll('.bd-filters input[type="checkbox"]'))el.checked=false;
+  main.querySelector('[name="bd-rating"][value="0"]').checked=true;quick.clear();main.querySelectorAll('[data-bd-quick]').forEach(el=>el.setAttribute('aria-pressed','false'));
+  setSelect('bd-country',routeParams.get('country'));if(routeParams.has('platform'))setChecks('bd-platform',[routeParams.get('platform')]);$('pb-sort').value='az';
+  if(routeParams.get('rated')==='1'&&completeReviews){main.querySelector('[name="bd-rating"][value="3"]').checked=true;$('pb-sort').value='rating';}
+ }
+ $('bd-deposit-value').textContent='$'+Number($('bd-max-deposit').value).toLocaleString('en-US');
+ const saveFilters=()=>{try{localStorage.setItem(filterKey,JSON.stringify({search:search.value.slice(0,100),selects:Object.fromEntries(filterSelects.map(k=>[k,$(k).value])),reg:checked('bd-reg'),platform:checked('bd-platform'),rating:checked('bd-rating')[0]||'0',max:Number($('bd-max-deposit').value),deposit:$('bd-deposit-enabled').checked,saved:$('bd-saved-only').checked,quick:[...quick],sort:$('pb-sort').value}));}catch{}};
  const checked=name=>[...main.querySelectorAll('input[name="'+name+'"]:checked')].map(el=>el.value);
  const euRecord=r=>/^(?:EU|European Union|Cyprus|Germany|France|Ireland|Spain|Italy|Netherlands|Malta|Greece|Austria|Belgium|Portugal|Sweden|Finland|Denmark|Poland|Luxembourg|Estonia|Latvia|Lithuania|Czech Republic|Czechia|Slovakia|Slovenia|Croatia|Hungary|Romania|Bulgaria)$/i.test(String(r.jurisdiction||'').trim());
  const logo=b=>pbLogo(b);
@@ -532,7 +556,7 @@ async function brokers(id){
   const mode=$('pb-sort').value;found.sort((a,b)=>mode==='za'?b.name.localeCompare(a.name):mode==='rating'?(rating(b)?.avg??0)-(rating(a)?.avg??0)||a.name.localeCompare(b.name):mode==='recent'?(Date.parse(b.last_verified_at)||0)-(Date.parse(a.last_verified_at)||0)||a.name.localeCompare(b.name):a.name.localeCompare(b.name));
   const size=Number($('bd-size').value),pages=Math.max(1,Math.ceil(found.length/size));pageIndex=Math.min(pageIndex,pages);const subset=found.slice((pageIndex-1)*size,pageIndex*size);
   $('pb-results-count').textContent=found.length+' Brokers Found'+(rows.length===500?' (loaded subset)':'');$('pb-apply').textContent='Apply Filters ('+found.length+')';
-  renderFilterChips();
+  renderFilterChips();saveFilters();
   $('pb-list-view').setAttribute('aria-pressed',String(layout==='list'));$('pb-grid-view').setAttribute('aria-pressed',String(layout==='grid'));
   root.innerHTML=subset.length?(layout==='list'?'<div class="bd-table-scroll" tabindex="0" role="region" aria-label="Broker comparison table"><table class="bd-table"><thead><tr><th scope="col" aria-label="Select"></th><th>Broker</th><th>Regulation</th><th>Rating</th><th>Min Deposit</th><th class="bd-extra-col">Spread From</th><th>Platforms</th><th class="bd-extra-col">Trust Score</th><th>Actions</th></tr></thead><tbody>'+subset.map(row).join('')+'</tbody></table></div>':'<div class="bd-cards">'+subset.map(card).join('')+'</div>'):'<div class="bd-empty bd-no-results">'+pbIcon('filter')+'<strong>No matching broker profiles</strong><p>Try removing a filter or changing your search.</p><button type="button" class="bd-compare-btn" data-bd-clear-results>Clear filters</button></div>';
   $('bd-range').textContent='Showing '+(found.length?(pageIndex-1)*size+1:0)+' – '+Math.min(pageIndex*size,found.length)+' of '+found.length+' brokers';
