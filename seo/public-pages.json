@@ -1,0 +1,687 @@
+{
+  "origin": "https://www.forexbrokerupdates.com",
+  "profileSnapshot": "2026-12-12",
+  "pages": [
+    {
+      "route": "/",
+      "title": "FX Broker Updates — Broker Research, Markets & News",
+      "description": "Research published forex broker profiles, compare trading conditions, follow economic releases and explore market news and trading calculators.",
+      "heading": "FX Broker Updates",
+      "body": "Explore published broker records, official economic schedules, market reference data and practical trading tools."
+    },
+    {
+      "route": "/brokers",
+      "title": "Forex Broker Directory — FX Broker Updates",
+      "description": "Browse published forex and CFD broker profiles. Filter recorded platforms, jurisdictions, payment methods and account conditions.",
+      "heading": "Broker Directory",
+      "body": "Compare published broker information by platform, minimum deposit, jurisdiction and other available records. Missing fields are not assumed verified."
+    },
+    {
+      "route": "/brokers/compare",
+      "title": "Compare Forex Brokers — FX Broker Updates",
+      "description": "Compare published broker records side by side, including platforms, funding, regulatory records and trading conditions.",
+      "heading": "Compare Brokers",
+      "body": "Choose two or more published broker profiles to compare their recorded trading conditions and differences. Check the contracting legal entity before trading."
+    },
+    {
+      "route": "/broker-safety",
+      "title": "Broker Safety & Regulation — FX Broker Updates",
+      "description": "Find official regulatory registers, investor warnings and recorded broker authorities.",
+      "heading": "Broker Safety & Regulation",
+      "body": "Consult official registers and warning resources. A recorded authority or licence does not establish current authorization in every jurisdiction."
+    },
+    {
+      "route": "/category/promotions-bonuses",
+      "title": "Broker Promotions & Bonuses — FX Broker Updates",
+      "description": "Explore published broker offers and their official eligibility terms.",
+      "heading": "Broker Promotions & Bonuses",
+      "body": "Browse recorded broker promotions and review eligibility, expiry dates and original terms. Availability varies by jurisdiction."
+    },
+    {
+      "route": "/news",
+      "title": "Financial News & Market Updates — FX Broker Updates",
+      "description": "Read published broker, forex, gold, economic and financial market updates.",
+      "heading": "Financial News & Market Updates",
+      "body": "Browse published financial news, original source links and market coverage. Use the interactive news filters to narrow the latest updates."
+    },
+    {
+      "route": "/broker-updates",
+      "title": "Broker News — FX Broker Updates",
+      "description": "Follow published broker announcements, regulation updates and industry news.",
+      "heading": "Broker News",
+      "body": "Browse broker announcements, regulatory updates and source-linked coverage."
+    },
+    {
+      "route": "/trading-updates",
+      "title": "Trading & Market Updates — FX Broker Updates",
+      "description": "Read published trading and market analysis updates and their source information.",
+      "heading": "Trading Updates",
+      "body": "Explore published market analysis and trading updates. Commentary is informational, not personalized investment advice."
+    },
+    {
+      "route": "/markets",
+      "title": "Global Markets — FX Broker Updates",
+      "description": "Explore currency, commodity, equity-index and digital-asset instrument research and available market reference data.",
+      "heading": "Global Markets",
+      "body": "Select instruments and view available market observations, charts and reference data. Reference prices are not executable quotes."
+    },
+    {
+      "route": "/economic-calendar",
+      "title": "Economic Calendar — FX Broker Updates",
+      "description": "Follow scheduled economic releases with actual, forecast and previous values where available, impact filters and historical charts.",
+      "heading": "Economic Calendar",
+      "body": "Track economic releases, compare available actual, forecast and previous values, and use date, currency and impact filters. Forecasts are estimates and data may be delayed."
+    },
+    {
+      "route": "/economic-data",
+      "title": "Economic Data — FX Broker Updates",
+      "description": "Explore available official economic indicators and historical observations.",
+      "heading": "Economic Data",
+      "body": "Review published economic observations and historical series from the available sources. Coverage and update timing vary by indicator."
+    },
+    {
+      "route": "/trading-tools",
+      "title": "Trading Calculators & Tools — FX Broker Updates",
+      "description": "Use trading calculators for pip values, position sizing, margin, profit and risk management.",
+      "heading": "Trading Tools",
+      "body": "Explore the existing trading calculators and market research tools. Calculations depend on supplied inputs and do not guarantee execution results."
+    },
+    {
+      "route": "/central-banks",
+      "title": "Central Bank Research — FX Broker Updates",
+      "description": "Explore central bank policy rate information and available official observations.",
+      "heading": "Central Banks",
+      "body": "Review recorded central bank policy observations and related research. Verify current official policy statements before making decisions."
+    },
+    {
+      "route": "/cot-reports",
+      "title": "Commitments of Traders Reports — FX Broker Updates",
+      "description": "Explore available COT positioning reports and source information.",
+      "heading": "COT Reports",
+      "body": "Review available positioning observations and report dates. Historical positioning is not a prediction of future market movements."
+    },
+    {
+      "route": "/market-intelligence",
+      "title": "Market Intelligence — FX Broker Updates",
+      "description": "Explore published market research and economic observations.",
+      "heading": "Market Intelligence",
+      "body": "Review the existing market intelligence panels and available source observations."
+    },
+    {
+      "route": "/currency-strength",
+      "title": "Currency Strength — FX Broker Updates",
+      "description": "Explore relative currency strength using available reference observations.",
+      "heading": "Currency Strength",
+      "body": "Review available relative currency reference observations. Reference rates may be delayed and are not live execution prices."
+    },
+    {
+      "route": "/currency-correlation",
+      "title": "Currency Correlation — FX Broker Updates",
+      "description": "Explore available currency correlation research and historical observations.",
+      "heading": "Currency Correlation",
+      "body": "Review historical relationships between currency pairs. Correlation can change and does not guarantee future results."
+    },
+    {
+      "route": "/market-volatility",
+      "title": "Market Volatility — FX Broker Updates",
+      "description": "Explore available market volatility observations and research.",
+      "heading": "Market Volatility",
+      "body": "Review available historical volatility measures and their source dates. Market conditions can change."
+    },
+    {
+      "route": "/forex-heatmap",
+      "title": "Forex Heatmap — FX Broker Updates",
+      "description": "Explore available foreign exchange reference movements in the forex heatmap.",
+      "heading": "Forex Heatmap",
+      "body": "Review relative currency movements from available reference observations. The heatmap is informational."
+    },
+    {
+      "route": "/trading-sessions",
+      "title": "Trading Sessions — FX Broker Updates",
+      "description": "Explore trading session information and market opening schedules.",
+      "heading": "Trading Sessions",
+      "body": "Review major trading sessions and their displayed schedules. Individual market and broker trading hours may differ."
+    },
+    {
+      "route": "/partnerships",
+      "title": "Broker Partnerships — FX Broker Updates",
+      "description": "Explore published broker partnership and introducing broker information.",
+      "heading": "IB & Partnerships",
+      "body": "Review published partnership information and original terms. No commission, rebate or income is guaranteed."
+    },
+    {
+      "route": "/free-tools",
+      "title": "Free Trading Content Resources — FX Broker Updates",
+      "description": "Explore available trading content resources and calculators.",
+      "heading": "Daily Free Tools",
+      "body": "Browse existing financial content resources and trading utilities."
+    },
+    {
+      "route": "/markets/eurusd",
+      "title": "EUR/USD Market Research — FX Broker Updates",
+      "description": "Explore EUR/USD market research, available charts and reference observations.",
+      "heading": "EUR/USD",
+      "body": "Review available EUR/USD reference data and historical observations; values are not executable quotes."
+    },
+    {
+      "route": "/markets/xauusd",
+      "title": "Gold XAU/USD Market Research — FX Broker Updates",
+      "description": "Explore gold market research, available XAU/USD charts and reference observations.",
+      "heading": "Gold (XAU/USD)",
+      "body": "Review available gold reference data and charts. Source coverage varies and missing observations remain unavailable."
+    },
+    {
+      "route": "/markets/dxy",
+      "title": "US Dollar Index Research — FX Broker Updates",
+      "description": "Explore available US Dollar Index reference observations and charts.",
+      "heading": "US Dollar Index",
+      "body": "Review available US Dollar Index observations and source information."
+    },
+    {
+      "route": "/markets/btcusd",
+      "title": "Bitcoin Market Research — FX Broker Updates",
+      "description": "Explore available BTC/USD market research, charts and reference observations.",
+      "heading": "Bitcoin (BTC/USD)",
+      "body": "Review available BTC/USD observations and source information. Historical performance does not predict future results."
+    },
+    {
+      "route": "/trading-tools/pip",
+      "title": "Pip Calculator — FX Broker Updates",
+      "description": "Calculate pip value using trade size and instrument inputs.",
+      "heading": "Pip Calculator",
+      "body": "Estimate pip value from the supplied trade and instrument parameters. Actual profit or loss can differ due to currency conversion and execution."
+    },
+    {
+      "route": "/trading-tools/position-size",
+      "title": "Position Size Calculator — FX Broker Updates",
+      "description": "Estimate position size using account risk and stop-loss inputs.",
+      "heading": "Position Size Calculator",
+      "body": "Use account balance, risk and stop-loss inputs to estimate position size. Verify instrument specifications and costs before trading."
+    },
+    {
+      "route": "/trading-tools/profit",
+      "title": "Profit Calculator — FX Broker Updates",
+      "description": "Estimate trade profit or loss using the supplied entry, exit and position inputs.",
+      "heading": "Profit Calculator",
+      "body": "Calculate illustrative trade profit or loss. Actual results depend on spreads, commissions, currency conversion and execution."
+    },
+    {
+      "route": "/trading-tools/margin",
+      "title": "Margin Calculator — FX Broker Updates",
+      "description": "Estimate margin requirements from trade inputs.",
+      "heading": "Margin Calculator",
+      "body": "Estimate required margin using the supplied position and leverage inputs. Broker-specific margin rules may differ."
+    },
+    {
+      "route": "/trading-tools/currency-converter",
+      "title": "Currency Converter — FX Broker Updates",
+      "description": "Convert currency amounts using the available reference inputs.",
+      "heading": "Currency Converter",
+      "body": "Estimate currency conversions using the available inputs and reference rates. Actual conversion rates and fees may differ."
+    },
+    {
+      "route": "/trading-tools/risk-reward",
+      "title": "Risk Reward Calculator — FX Broker Updates",
+      "description": "Estimate the relationship between potential risk and reward using price inputs.",
+      "heading": "Risk / Reward Calculator",
+      "body": "Compare illustrative risk and reward distances. Calculated ratios do not guarantee a trade outcome."
+    }
+  ],
+  "profiles": [
+    {
+      "slug": "admirals",
+      "name": "Admirals",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "Tallinn, Estonia (group headquarters per company history)",
+      "founded_year": 2001,
+      "platforms": [
+        "MT4",
+        "MT5",
+        "WebTrader",
+        "Admirals Platform"
+      ],
+      "min_deposit": "EUR 100 activation (published account comparison; account type and entity conditions differ)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "avatrade",
+      "name": "AvaTrade",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "Dublin, Ireland (group headquarters)",
+      "founded_year": 2006,
+      "platforms": [
+        "AvaTrade App",
+        "MT4",
+        "MT5",
+        "WebTrader"
+      ],
+      "min_deposit": "EU: 100 account-currency units by card; 500 by wire (method eligibility applies)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "axi",
+      "name": "Axi",
+      "short_description": "Broker listing based on published corporate disclosures. Confirm the specific legal entity, local eligibility and current terms before trading.",
+      "headquarters": "Sydney, Australia (AxiCorp Financial Services Pty Ltd)",
+      "founded_year": 2007,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5"
+      ],
+      "min_deposit": "Payment-method dependent; recommended deposit USD 100 for Standard/Premium per publisher comparison, not a mandatory account minimum",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "blackbull",
+      "name": "BlackBull Markets",
+      "short_description": "Informational listing based on broker-published product information. Local availability and independent license verification are pending. This listing is not an endorsement.",
+      "headquarters": "Auckland, New Zealand (group headquarters)",
+      "founded_year": 2014,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "cTrader",
+        "TradingView",
+        "BlackBull Invest"
+      ],
+      "min_deposit": "No account minimum (NZ-targeted published account comparison); funding methods may impose minimums",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "cmc-markets",
+      "name": "CMC Markets",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "London, United Kingdom (group headquarters)",
+      "founded_year": 1989,
+      "platforms": [
+        "CMC web platform",
+        "CMC mobile app",
+        "MetaTrader 4"
+      ],
+      "min_deposit": "No opening minimum (UK CFD, FX Active and spread betting; sufficient trade funds required)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "eightcap",
+      "name": "Eightcap",
+      "short_description": "Informational listing based on broker-published product information. Local availability and independent license verification are pending. This listing is not an endorsement.",
+      "headquarters": "Melbourne, Australia (Eightcap Pty Ltd)",
+      "founded_year": 2015,
+      "platforms": [
+        "TradingView (eligible accounts)"
+      ],
+      "min_deposit": "$100 or equivalent account currency (Australian published FAQ)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "etoro",
+      "name": "eToro",
+      "short_description": "Broker listing based on published corporate disclosures. Confirm the specific legal entity, local eligibility and current terms before trading.",
+      "headquarters": "Bnei Brak, Israel (group headquarters)",
+      "founded_year": 2007,
+      "platforms": [
+        "eToro mobile app",
+        "eToro web platform"
+      ],
+      "min_deposit": "First deposit USD 10–10,000 depending on region and regulations (private accounts)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "exness",
+      "name": "Exness",
+      "short_description": "Multi-entity online trading brand. Product availability and terms vary by contracting entity.",
+      "headquarters": "Limassol, Cyprus (group headquarters)",
+      "founded_year": 2008,
+      "platforms": [
+        "Exness Terminal",
+        "MT4",
+        "MT5"
+      ],
+      "min_deposit": "Standard/Cent: payment-method and regional minimum; Pro/Raw Spread/Zero: first deposit at least USD 200 depending on region",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "fbs",
+      "name": "FBS",
+      "short_description": "Informational listing based on broker-published product information. Local availability and independent license verification are pending. This listing is not an endorsement.",
+      "headquarters": "Belize City, Belize (FBS Markets Inc; LEI partially corroborated; current publisher office same city)",
+      "founded_year": 2009,
+      "platforms": [
+        "FBS App",
+        "MetaTrader",
+        "WebTrader"
+      ],
+      "min_deposit": "USD 5 as stated in publisher funding guide; actual payment-method and regional limits apply",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "forex-com",
+      "name": "FOREX.com",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "Warren, New Jersey, United States (GAIN Capital Group LLC)",
+      "founded_year": 2001,
+      "platforms": [
+        "MT4",
+        "TradingView",
+        "Web Trader"
+      ],
+      "min_deposit": "USD 100 initial deposit (US individual forex account)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "fp-markets",
+      "name": "FP Markets",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "Sydney, Australia (group headquarters)",
+      "founded_year": 2005,
+      "platforms": [
+        "cTrader",
+        "MT4",
+        "MT5",
+        "TradingView",
+        "WebTrader"
+      ],
+      "min_deposit": "AUD 100 or equivalent (Australian MT4/MT5 Standard and Raw accounts; Iress terms differ)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "fusion-markets",
+      "name": "Fusion Markets",
+      "short_description": "Informational listing based on the provider’s published FX product information. Independent license checks and local availability are pending. Not an endorsement.",
+      "headquarters": "Limassol, Cyprus (Fusion Markets EU Ltd)",
+      "founded_year": 2017,
+      "platforms": [
+        "MT4",
+        "MT5",
+        "cTrader",
+        "TradingView (eligible accounts)"
+      ],
+      "min_deposit": "No broker minimum (Australian published offering; payment-provider limits may apply)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "fxcm",
+      "name": "FXCM",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "London, United Kingdom (Stratos Group headquarters)",
+      "founded_year": 1999,
+      "platforms": [
+        "MT4",
+        "Trading Station",
+        "TradingView"
+      ],
+      "min_deposit": "50 account-currency units (UK published deposit FAQ)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "fxpro",
+      "name": "FxPro",
+      "short_description": "Broker listing based on published corporate disclosures. Confirm the specific legal entity, local eligibility and current terms before trading.",
+      "headquarters": "London, United Kingdom (group headquarters)",
+      "founded_year": 2006,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "cTrader",
+        "FxPro integrated platform"
+      ],
+      "min_deposit": "No fixed minimum for Standard account; payment-method minimums may apply",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "fxtm",
+      "name": "FXTM",
+      "short_description": "Informational listing based on broker-published product information. Local availability and independent license verification are pending. This listing is not an endorsement.",
+      "headquarters": "Ebene, Mauritius (Exinity Limited)",
+      "founded_year": 2011,
+      "platforms": [
+        "MT4",
+        "MT5 (account and region dependent)"
+      ],
+      "min_deposit": "Advantage: 500 USD/EUR/GBP (published activation FAQ); other account types and regions differ",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "go-markets",
+      "name": "GO Markets",
+      "short_description": "Informational listing based on the provider’s published FX product information. Independent license checks and local availability are pending. Not an endorsement.",
+      "headquarters": "Melbourne, Australia (group headquarters)",
+      "founded_year": 2006,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "cTrader",
+        "TradingView (Mauritius offering; eligibility applies)"
+      ],
+      "min_deposit": "Australian FAQ: no opening minimum; account and funding conditions may differ",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "hfm",
+      "name": "HFM",
+      "short_description": "Broker listing based on published corporate disclosures. Confirm the specific legal entity, local eligibility and current terms before trading.",
+      "headquarters": "Larnaca, Cyprus (HF Markets (Europe) Ltd)",
+      "founded_year": 2010,
+      "platforms": [
+        "MT4",
+        "MT5",
+        "HFM WebTrader",
+        "HFM Platform (international offering)"
+      ],
+      "min_deposit": "No opening minimum for published international Cent, Premium and Zero accounts; funding method and entity conditions differ",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "ic-markets",
+      "name": "IC Markets",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "Sydney, Australia (International Capital Markets Pty Ltd)",
+      "founded_year": 2007,
+      "platforms": [
+        "cTrader",
+        "cTrader (Global)",
+        "MetaTrader",
+        "MetaTrader 4 (Global)",
+        "MetaTrader 5 (Global)",
+        "TradingView",
+        "WebTrader"
+      ],
+      "min_deposit": "USD 200 or equivalent (Australian live account)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "ig",
+      "name": "IG",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "London, United Kingdom (group headquarters)",
+      "founded_year": 1974,
+      "platforms": [
+        "IG mobile app (UK)",
+        "IG web platform (UK)",
+        "MetaTrader 4 (UK)",
+        "ProRealTime (UK)"
+      ],
+      "min_deposit": "No bank-transfer minimum (UK funding FAQ; other payment methods may differ)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "interactive-brokers",
+      "name": "Interactive Brokers",
+      "short_description": "Informational listing based on the provider’s published FX product information. Independent license checks and local availability are pending. Not an endorsement.",
+      "headquarters": "Greenwich, Connecticut, United States (group headquarters; original organization founded 1977)",
+      "founded_year": 1977,
+      "platforms": [
+        "IBKR web trading platform",
+        "IBKR desktop and mobile platforms (eligible accounts)"
+      ],
+      "min_deposit": "USD 0 account minimum (US IBKR Pro/Lite individual accounts; margin and product requirements differ)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "justmarkets",
+      "name": "JustMarkets",
+      "short_description": "Cyprus entity JustMarkets Ltd publishes two live CFD accounts, Pro and Raw Spread, on MetaTrader 5. Optional swap-free treatment is subject to eligibility and handling charges. Regional restrictions apply. This is not an endorsement.",
+      "headquarters": "Limassol, Cyprus (JustMarkets Ltd)",
+      "founded_year": 2012,
+      "platforms": [
+        "MetaTrader 5"
+      ],
+      "min_deposit": "EUR 100 or equivalent (Cyprus Pro and Raw Spread accounts)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "oanda",
+      "name": "OANDA",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "New York, United States (company-authored headquarters)",
+      "founded_year": 1996,
+      "platforms": [
+        "MetaTrader 5 (Singapore)",
+        "MT4",
+        "OANDA Trade",
+        "TradingView"
+      ],
+      "min_deposit": "No opening or balance minimum (Singapore division; trading margin still required)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "pepperstone",
+      "name": "Pepperstone",
+      "short_description": "Online CFD trading brand with multiple platforms and account types. Terms depend on the legal entity.",
+      "headquarters": "Melbourne, Australia (Pepperstone Group Limited location)",
+      "founded_year": 2010,
+      "platforms": [
+        "cTrader",
+        "MT4",
+        "MT5",
+        "Pepperstone platform",
+        "TradingView"
+      ],
+      "min_deposit": "UK bank transfers: no minimum; card, Apple Pay and Google Pay: GBP 10",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "plus500",
+      "name": "Plus500",
+      "short_description": "Broker listing based on published corporate disclosures. Confirm the specific legal entity, local eligibility and current terms before trading.",
+      "headquarters": "Haifa, Israel (group headquarters)",
+      "founded_year": 2008,
+      "platforms": [
+        "Plus500 proprietary desktop and mobile platform (region-specific)"
+      ],
+      "min_deposit": "Payment-method dependent; specific minimum shown in deposit screen (CFD offering)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "saxo",
+      "name": "Saxo",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "Copenhagen, Denmark (group headquarters)",
+      "founded_year": 1992,
+      "platforms": [
+        "SaxoTrader",
+        "SaxoInvestor"
+      ],
+      "min_deposit": "Singapore Classic individual: no opening minimum; Platinum/VIP qualification thresholds separate",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "swissquote",
+      "name": "Swissquote",
+      "short_description": "Informational listing based on broker-published product information. Local availability and independent license verification are pending. This listing is not an endorsement.",
+      "headquarters": "Gland, Switzerland (group headquarters)",
+      "founded_year": 1996,
+      "platforms": [
+        "CFXD",
+        "TradingView"
+      ],
+      "min_deposit": "USD 1,000 Standard; USD 10,000 Premium; USD 50,000 Prime (Swiss Forex/CFD account tiers; other account types differ)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "tickmill",
+      "name": "Tickmill",
+      "short_description": "Broker website sourced; terms, availability and legal entity vary by jurisdiction. Independent license verification pending.",
+      "headquarters": "London, United Kingdom (Tickmill UK Ltd)",
+      "founded_year": 2014,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "TradingView (eligible Raw account)"
+      ],
+      "min_deposit": "USD 100 Classic/Raw; USD 1,000 Futures (UK account overview; currency conditions may differ)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "vantage",
+      "name": "Vantage Markets",
+      "short_description": "Informational listing based on broker-published product information. Local availability and independent license verification are pending. This listing is not an endorsement.",
+      "headquarters": "Sydney, Australia (Vantage Global Prime Pty Ltd)",
+      "founded_year": 2009,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "TradingView",
+        "Vantage App",
+        "Vantage Web Trading"
+      ],
+      "min_deposit": "AUD 50 or equivalent (Australian Standard account; other accounts and agreements may differ)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "xm",
+      "name": "XM",
+      "short_description": "Online trading brand offering MetaTrader platforms. Check the entity serving your jurisdiction.",
+      "headquarters": "Limassol, Cyprus (Trading Point Group corporate headquarters)",
+      "founded_year": 2009,
+      "platforms": [
+        "MT4",
+        "MT5"
+      ],
+      "min_deposit": "USD 5 (Kenya published account comparison; other jurisdictions differ)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    },
+    {
+      "slug": "xtb",
+      "name": "XTB",
+      "short_description": "Legal-entity listing based on the CySEC register. Product access and local authorization vary by entity and jurisdiction.",
+      "headquarters": "Warsaw, Poland (XTB S.A. headquarters)",
+      "founded_year": 2002,
+      "platforms": [
+        "xStation (UK)"
+      ],
+      "min_deposit": "No minimum deposit (UK CFD offering; margin requirements apply)",
+      "is_sponsored": false,
+      "affiliate_disclosure": null
+    }
+  ]
+}
