@@ -11,15 +11,14 @@ import socket
 import ssl
 import time
 import urllib.parse
-import urllib.robotparser
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 MAX_BYTES=2_000_000
 UA="FXBrokerUpdatesBot/1.0 (+https://www.forexbrokerupdates.com/about/)"
 OFFICIAL=[
-    {"organization":"BEA","url":"https://apps.bea.gov/rss/rss.xml","rights":"https://www.bea.gov/help/faq/147","article_hosts":["bea.gov","www.bea.gov","apps.bea.gov"]},
-    {"organization":"EIA","url":"https://www.eia.gov/rss/todayinenergy.xml","rights":"https://www.eia.gov/about/copyrights_reuse.php","article_hosts":["eia.gov","www.eia.gov"]},
+    {"organization":"BEA","url":"https://apps.bea.gov/rss/rss.xml","rights":"https://www.bea.gov/help/faq/147","collection_approved":True,"article_hosts":["bea.gov","www.bea.gov","apps.bea.gov"]},
+    {"organization":"EIA","url":"https://www.eia.gov/rss/todayinenergy.xml","rights":"https://www.eia.gov/about/copyrights_reuse.php","collection_approved":True,"article_hosts":["eia.gov","www.eia.gov"]},
 ]
 def url_parts(url):
     p=urllib.parse.urlsplit(url)
@@ -77,19 +76,41 @@ def fetch(url,headers=None):
         return status,meta,bytes(out)
     finally:c.close()
 
+def robots_rules(text,url,agent="FXBrokerUpdatesBot"):
+    # RFC 9309 longest matching rule; match the most specific agent group.
+    groups=[];agents=[];rules=[];directives=False
+    for line in text.splitlines():
+        line=line.split("#",1)[0].strip()
+        if ":" not in line:continue
+        key,value=(v.strip() for v in line.split(":",1));key=key.lower()
+        if key=="user-agent":
+            if directives:groups.append((agents,rules));agents=[];rules=[];directives=False
+            agents.append(value.lower())
+        elif agents and key in ("allow","disallow","crawl-delay","request-rate"):
+            rules.append((key,value));directives=True
+    if agents:groups.append((agents,rules))
+    candidates=[(max((len(a) if a!="*" else 0 for a in agents if a=="*" or a and a in agent.lower()),default=-1),rules) for agents,rules in groups]
+    best=max((n for n,_ in candidates),default=-1)
+    if best<0:return True
+    selected=[r for n,rules in candidates if n==best for r in rules]
+    if any(k in ("crawl-delay","request-rate") and v for k,v in selected):return False
+    p=url_parts(url);path=p.path or "/";path+=("?" + p.query) if p.query else ""
+    def norm(s):
+        return re.sub(r"%([0-9a-fA-F]{2})",lambda m:chr(int(m[1],16)) if chr(int(m[1],16)) in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~" else m[0].upper(),s)
+    path=norm(path);matches=[]
+    for k,v in selected:
+        if k not in ("allow","disallow") or not v:continue
+        v=norm(v);end=v.endswith("$");raw=v[:-1] if end else v
+        pattern="^"+".*".join(re.escape(p) for p in raw.split("*"))+("$" if end else "")
+        if re.search(pattern,path):matches.append((len(raw.replace("*","").encode("utf-8")),k=="allow"))
+    return max(matches,default=(0,True))[1]
+
 def robots_allowed(url):
     p=url_parts(url)
     code,_,body=fetch("https://"+p.hostname+"/robots.txt")
     if code==404:return True
     if code!=200:return False
-    text=body.decode("utf-8",errors="replace")
-    # Standard RobotFileParser does not fully implement wildcard rules.
-    # Fail closed for such directives rather than assume permission.
-    if any(re.match(r"\s*(allow|disallow)\s*:",line,re.I) and any(x in line.split(":",1)[1] for x in ("*","$")) for line in text.splitlines()):
-        return False
-    parser=urllib.robotparser.RobotFileParser()
-    parser.parse(text.splitlines())
-    return parser.can_fetch("FXBrokerUpdatesBot",url) and not parser.crawl_delay("FXBrokerUpdatesBot") and not parser.request_rate("FXBrokerUpdatesBot")
+    return robots_rules(body.decode("utf-8",errors="replace"),url)
 
 class FeedLinks(HTMLParser):
     def __init__(self,base):
@@ -162,7 +183,7 @@ def parse_feed(body,article_hosts,now=None):
 
 def verify(record):
     url=record["url"]
-    if not record.get("rights"):return {"status":"permission_pending","organization":record["organization"]}
+    if record.get("collection_approved") is not True or not record.get("rights"):return {"status":"permission_pending","organization":record["organization"]}
     if not robots_allowed(url):return {"status":"robots_restricted","organization":record["organization"]}
     start=time.monotonic()
     status,meta,body=fetch(url)
