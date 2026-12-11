@@ -1906,3 +1906,12 @@ body.reference-workspace .ws-enterprise .ws-main .ws-market-empty{background:#ed
 @media(max-width:600px){.ec-enterprise .fx-ec-controlbar{gap:5px}.ec-enterprise .fx-ec-controlbar button,.ec-enterprise .fx-ec-controlbar select{min-height:36px;padding:6px 8px}.ec-enterprise .fx-ec-more-content{left:0;right:auto}}
 
 .ec-enterprise .fx-ec-forecast-credit{margin:6px 0 0;color:#52647b;font-size:11px}.ec-enterprise .fx-ec-forecast-credit a{color:#183d67;text-decoration:underline}
+
+/* Calendar-only release lifecycle and stable compact default view. */
+.ec-enterprise .fx-native-calendar-table tr.fx-ec-now td{background:#e8eff7;color:#183d67;border-top:2px solid #183d67;font-weight:700;padding:5px 12px;font-size:11px}
+.ec-enterprise .fx-native-calendar-table tr.fx-ec-next td{background:#f1f6fb}
+.ec-enterprise .fx-native-calendar-table td.fx-ec-above a,.ec-enterprise .fx-native-calendar-table td.fx-ec-above small{color:#147047}
+.ec-enterprise .fx-native-calendar-table td.fx-ec-below a,.ec-enterprise .fx-native-calendar-table td.fx-ec-below small{color:#a72a36}
+.ec-enterprise .fx-native-calendar-table td:first-child{white-space:normal}
+.ec-enterprise .ec-calendar-panel,.ec-enterprise .ec-calendar-host{min-width:0;max-width:100%}
+.ec-enterprise .fx-ec-controlbar{min-width:0;max-width:100%}

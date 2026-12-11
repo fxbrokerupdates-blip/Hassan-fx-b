@@ -29,7 +29,7 @@ jobs:
           const seen=new Set(),latest=[];
           for(const kind of ['monthly','retail','quarterly']){
             const release=sorted.find(e=>onsMacroIdentity(e).kind===kind);assert.ok(release,kind);
-            const url=macroBulletinLink(await read(release.url,'text/html'),release),rows=parseOnsMacro(await read(url,'text/html'),url,release,now);
+            const url=macroBulletinLink(await read(release.url,'text/html'),release),html=await read(url,'text/html'); let rows; try { rows=parseOnsMacro(html,url,release,now); } catch(e) { const flat=html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' '); const m=flat.match(/1\. (?:Main points|Overview)\s+([\s\S]*?)Back to table of contents/i); console.log('ONS_PARSE_EVIDENCE '+JSON.stringify({url,release:release.name,summary:m?.[1]?.slice(0,4500)}));throw e; }
             assert.ok(rows.length>=1);latest.push(...rows);seen.add(release.uid);observations.push(...archiveOnsMacro(rows,now));
           }
           console.log('ONS_MACRO_LIVE '+JSON.stringify(latest.map(r=>({name:r.name,actual:r.actual.value,previous:r.previous?.value,revised:r.revisedPrevious?.value}))));
