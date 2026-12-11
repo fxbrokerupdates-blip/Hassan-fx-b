@@ -113,5 +113,51 @@
         "finding": "Publisher confirms refreshed visual identity. Partner marketing rules at https://partnershub.fpmarkets.com/marketing-material require advance approval for promotional material; not proof of independent directory permission."
       }
     ]
+  },
+  "licensingFollowup": {
+    "date": "2026-12-11",
+    "publicationApproved": 0,
+    "published": 0,
+    "findings": [
+      {
+        "slug": "xm",
+        "source": "https://commons.wikimedia.org/wiki/File:XM-logo-2024.jpg",
+        "license": "CC BY-SA 4.0",
+        "authorClaim": "Xmbroker",
+        "state": "hold_for_authorship_and_current_publisher_confirmation",
+        "notes": "Direct file description retrieved; uploader claims ownership. Not independent confirmation of corporate authority or current December 2026 mark. No asset retrieval or publication approval."
+      },
+      {
+        "slug": "tickmill",
+        "source": "https://commons.wikimedia.org/wiki/File:Tickmill_logo_red%26grey.png",
+        "licenseClaim": "CC BY-SA 4.0",
+        "authorClaim": "Tickmill Ltd.",
+        "state": "hold_for_current_original_and_license_confirmation",
+        "notes": "Indexed 2016 file; direct retrieval failed. Do not infer current branding from historic artwork."
+      },
+      {
+        "slug": "swissquote",
+        "source": "https://commons.wikimedia.org/wiki/File:Logo-Swissquote.svg",
+        "licenseClaim": "PD-textlogo; trademark notice",
+        "state": "hold_for_current_original_and_publication_scope",
+        "notes": "Direct file description retrieved, 2016 upload. Copyright label does not resolve trademark scope or current visual identity.",
+        "contact": "mediarelations@swissquote.ch",
+        "contactSource": "https://www.swissquote.com/en/group/media/contact"
+      },
+      {
+        "slug": "exness",
+        "source": "https://www.exness.com/exness-in-the-media/",
+        "state": "hold_for_full_original_and_scope",
+        "notes": "Official media page explicitly offers assets for public mentions, but footer requires express written permission to copy website information. Full media-kit PDF link could not be opened. Brandfolder describes itself as private. No inference of directory-wide permission."
+      },
+      {
+        "slug": "etoro",
+        "source": "https://www.etoro.com/news-and-analysis/press-releases/etoro-launches-new-app-ai-first-smart-and-social/",
+        "state": "hold_for_current_original",
+        "notes": "7 July 2026 announcement confirms logo refresh. Official contact pr@etoro.com; no old logo substituted."
+      }
+    ],
+    "externalRequestsSent": 0,
+    "notes": "Retain existing approved assets and name fallback. Do not repeat inaccessible asset requests without new evidence. Direct publisher licensing or written confirmation remains necessary under existing release policy."
   }
 }
