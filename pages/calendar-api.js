@@ -117,10 +117,61 @@ function valueLink(v){const el=link(v.source,v.value);if(v.updatedAt)el.title='P
 function numericValue(v){const m=String(v?.value??'').trim().match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(%|K|M|B|T)?$/i);return m?{n:Number(m[1]),unit:(m[2]||'').toUpperCase()}:null;}
 function surprise(e){if(!e.actual||!e.forecast||e.forecastConflict)return null;const a=numericValue(e.actual),f=numericValue(e.forecast);if(!a||!f||a.unit!==f.unit||a.n===f.n)return null;return a.n>f.n?'above':'below';}
 function addValue(tr,v,note){const td=make('td');td.append(v&&typeof v.value==='string'?valueLink(v):make('span','—'));if(note)td.append(make('small',note));tr.append(td)}
+
+const historyUrl=typeof document!=='undefined'&&document.currentScript?.src?new URL('calendar-history.json',document.currentScript.src).href:null;
+let historyPending=null;
+const historySources={'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca']};
+function historyRows(data,e,now=Date.now()){
+ if(data?.schema!==1||data.mode!=='dated-official-archive-snapshot'||!Array.isArray(data.rows)||data.rows.length>5000||!/^\d{4}-\d{2}-\d{2}$/.test(data.asOf)||Date.parse(data.asOf)>now)return [];
+ if(e.secondary||e.cancelled||historySources[e.provider]?.[0]!==e.currency)return [];
+ const rows=data.rows.filter(r=>r&&r.provider===e.provider&&r.currency===e.currency&&typeof r.metric==='string'&&typeof r.series_key==='string'&&['actual','previous','revised_previous'].includes(r.value_kind)&&typeof r.value_text==='string'&&/^[+-]?\d+(?:\.\d+)?%(?: annualized)?$/.test(r.value_text)&&Number.isFinite(Date.parse(r.released_at))&&Date.parse(r.released_at)<=now&&/^\d{4}(?:-(?:\d{2}(?:-\d{2})?|Q[1-4]))?$/.test(r.reference_period)&&['initial','advance','second','third','revised','decision','final'].includes(r.release_stage)&&typeof r.source_url==='string'&&r.source_url.startsWith('https://'+historySources[e.provider][1]+'/'));
+ let metric=e.actual?.metric||e.previous?.metric;
+ if(!metric&&e.provider==='Reserve Bank of Australia'&&e.name==='RBA monetary policy decision')metric='Cash rate target';
+ if(!metric&&e.provider==='Bank of Canada'&&e.name==='Bank of Canada interest rate announcement')metric='Announced target for overnight rate';
+ if(!metric&&e.provider==='BEA'&&/^GDP — Q[1-4] (advance|second|third) estimate$/.test(e.name))metric='Real GDP, seasonally adjusted annual rate';
+ if(!metric)return [];
+ const exact=rows.filter(r=>r.metric===metric),keys=new Set(exact.map(r=>r.series_key));if(keys.size!==1)return [];
+ const byRelease=new Map(),conflicts=new Set();
+ for(const r of exact){
+  const id=[r.released_at,r.reference_period,r.release_stage].join('|');
+  if(!byRelease.has(id))byRelease.set(id,{time:r.released_at,period:r.reference_period,stage:r.release_stage,metric:r.metric});
+  const item=byRelease.get(id),field=r.value_kind;
+  if(item[field]&&item[field].value!==r.value_text){conflicts.add(id+'|'+field);delete item[field];}
+  if(!conflicts.has(id+'|'+field)&&!item[field])item[field]={value:r.value_text,source:r.source_url};
+ }
+ return [...byRelease.values()].filter(r=>r.actual||r.previous||r.revised_previous).sort((a,b)=>a.time.localeCompare(b.time)||a.stage.localeCompare(b.stage)).slice(-60);
+}
+function historyChart(rows){
+ const points=rows.map((r,i)=>({i,n:r.actual?Number(r.actual.value.replace(/%.*/,'')):null})).filter(p=>p.n!==null&&Number.isFinite(p.n));
+ if(points.length<2)return null;
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),el=(tag,attrs)=>{const a=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,String(v));svg.append(a);return a;};
+ svg.setAttribute('viewBox','0 0 420 154');svg.setAttribute('role','img');svg.setAttribute('aria-label','Historical actual releases in chronological publication order');svg.classList.add('fx-ec-history-chart');
+ const vals=points.map(p=>p.n),lo=Math.min(...vals),hi=Math.max(...vals),pad=Math.max((hi-lo)*.12,.05),min=lo-pad,max=hi+pad,x=i=>38+i*370/Math.max(1,rows.length-1),y=n=>12+(max-n)*108/(max-min);
+ for(let j=0;j<3;j++){const n=max-(max-min)*j/2;el('line',{x1:38,y1:y(n),x2:408,y2:y(n),stroke:'currentColor','stroke-opacity':.16});const t=el('text',{x:34,y:y(n)+3,'text-anchor':'end','font-size':9,fill:'currentColor'});t.textContent=Number(n.toFixed(2))+'%';}
+ for(let i=1;i<points.length;i++)if(points[i].i===points[i-1].i+1)el('line',{x1:x(points[i-1].i),y1:y(points[i-1].n),x2:x(points[i].i),y2:y(points[i].n),stroke:'#b38a49','stroke-width':2});
+ for(const p of points){const dot=el('circle',{cx:x(p.i),cy:y(p.n),r:3,fill:'#b38a49'}),tip=document.createElementNS(ns,'title');tip.textContent=rows[p.i].period+' · '+rows[p.i].actual.value;dot.append(tip);}
+ for(const [i,anchor] of [[0,'start'],[rows.length-1,'end']]){const t=el('text',{x:x(i),y:144,'text-anchor':anchor,'font-size':10,fill:'currentColor'});t.textContent=rows[i].time.slice(0,10);}
+ return svg;
+}
+async function renderHistory(section,e,zone){
+ try{
+  if(!historyUrl||!historySources[e.provider]||e.secondary){section.textContent='Official history is not available for this event.';return;}
+  if(!historyPending)historyPending=fetch(historyUrl,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(10000)}).then(async r=>{if(!r.ok)throw Error('History unavailable');const raw=await r.text();if(raw.length>2000000)throw Error('History exceeds limit');return JSON.parse(raw);}).catch(err=>{historyPending=null;throw err;});
+  const data=await historyPending,rows=historyRows(data,e);if(!section.isConnected)return;
+  section.replaceChildren(make('h3','Release history'));
+  if(!rows.length){section.append(make('p','No verified history for this exact measure in the current archive.'));return;}
+  section.append(make('p',rows[0].metric+' · Official archive snapshot '+data.asOf+' · Publication vintages, not a continuous live series.'));
+  const chart=historyChart(rows);if(chart)section.append(chart);
+  const sc=make('div');sc.className='fx-ec-history-scroll';const table=make('table'),head=make('thead'),tr=make('tr');for(const h of ['Released','Period / stage','Actual','Forecast','Previous','Revised'])tr.append(make('th',h));head.append(tr);table.append(head);const body=make('tbody');
+  for(const r of [...rows].reverse()){const row=make('tr');row.append(make('td',dateKey(new Date(r.time),zone)),make('td',r.period+' · '+r.stage));for(const k of ['actual','forecast','previous','revised_previous']){const cell=make('td');cell.append(r[k]?valueLink(r[k]):make('span','—'));row.append(cell);}body.append(row);}table.append(body);sc.append(table);section.append(sc);
+  section.append(make('p','Historical forecast unavailable in this official snapshot. Blank values are not zero. '+(e.provider==='Reserve Bank of Australia'?'Source: Reserve Bank of Australia '+[...new Set(rows.map(r=>r.time.slice(0,4)))].join(', ')+'. RBA data are available free from the RBA; no endorsement implied.':e.provider==='ONS'?'Source: Office for National Statistics, Open Government Licence v3.0 (adapted).':'Source: '+e.provider+' (adapted from official publications; no endorsement implied).')));
+ }catch{if(section.isConnected)section.textContent='Official history could not be loaded. Please reopen this event.';}
+}
+
 function showDetails(host,e,zone){
  const dialog=make('dialog');dialog.className='fx-ec-detail';const title=make('h2',shortName(e)),close=make('button','Close');close.type='button';close.className='btn outline';close.onclick=()=>dialog.close();dialog.append(title,make('p',e.currency+' · '+e.impact+' impact · '+e.provider));if(shortName(e)!==e.name)dialog.append(make('p','Official event: '+e.name));
  const d=e.utc?new Date(e.utc):null;dialog.append(make('p',(d?new Intl.DateTimeFormat('en-GB',{timeZone:zone,dateStyle:'medium',timeStyle:'short'}).format(d):e.date+' · Time TBC')+(e.scheduleUnconfirmed?' · Time unconfirmed':'')));
- const dl=make('dl');for(const [label,v] of [['Actual',e.actual],['Forecast',e.forecast],['Previous',e.previous],['Revised',e.revisedPrevious]]){dl.append(make('dt',label));const dd=make('dd');dd.append(v?valueLink(v):make('span','Not available'));if(v?.updatedAt)dd.append(make('small',' · Provider recorded update: '+v.updatedAt));dl.append(dd)}dialog.append(dl,link(e.url,e.secondary?'Calendar provider ↗':'Official publisher ↗'),make('p','Historical series and release-vintage charts are not connected to this detail panel yet.'),close);host.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+ const dl=make('dl');for(const [label,v] of [['Actual',e.actual],['Forecast',e.forecast],['Previous',e.previous],['Revised',e.revisedPrevious]]){dl.append(make('dt',label));const dd=make('dd');dd.append(v?valueLink(v):make('span','Not available'));if(v?.updatedAt)dd.append(make('small',' · Provider recorded update: '+v.updatedAt));dl.append(dd)}dialog.append(dl,link(e.url,e.secondary?'Calendar provider ↗':'Official publisher ↗'),close);const history=make('section','Loading official release history…');history.className='fx-ec-history';dialog.insertBefore(history,close);host.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();void renderHistory(history,e,zone);
 }
 function mount(host,filters,force=false){
  if(!host)return;

@@ -111,7 +111,7 @@ jobs:
                   event.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
                   event.click()
                   page.locator('#fx-calendar dialog[open]').wait_for()
-                  assert page.locator('#fx-calendar dialog').get_by_text('Forecast',exact=True).count()==1
+                  assert page.locator('#fx-calendar dialog dl').get_by_text('Forecast',exact=True).count()==1
                   page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
                   results.append(result)
                   page.close()
