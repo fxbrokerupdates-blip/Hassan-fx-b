@@ -1090,6 +1090,58 @@
         "metric": "Italy industrial production, unadjusted year on year",
         "note": "Prior-period publication"
       }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T13:30:00Z",
+      "country": "USA",
+      "currency": "USD",
+      "name": "Average Hourly Earnings MoM",
+      "series_key": "us-ahe-mom",
+      "provider": "BLS",
+      "url": "https://www.bls.gov/news.release/realer.t01.htm?mf_ct_campaign=msn-feed",
+      "impact": "Medium",
+      "reference": "2026-11",
+      "release_stage": "initial",
+      "scheduleStatus": "scheduled",
+      "actual": {
+        "value": "0.2%",
+        "source": "https://www.bls.gov/news.release/realer.t01.htm?mf_ct_campaign=msn-feed",
+        "metric": "Nominal average hourly earnings, private nonfarm payrolls, seasonally adjusted, month on month",
+        "note": "November 2026 Table A-1, current-dollar series, not real earnings"
+      },
+      "previous": {
+        "value": "0.4%",
+        "source": "https://www.bls.gov/news.release/realer.t01.htm?mf_ct_campaign=msn-feed",
+        "metric": "Nominal average hourly earnings, private nonfarm payrolls, seasonally adjusted, month on month",
+        "note": "October value as shown in November table"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T13:30:00Z",
+      "country": "USA",
+      "currency": "USD",
+      "name": "Average Hourly Earnings YoY",
+      "series_key": "us-ahe-yoy",
+      "provider": "BLS",
+      "url": "https://www.bls.gov/news.release/realer.t01.htm?mf_ct_campaign=msn-feed",
+      "impact": "Medium",
+      "reference": "2026-11",
+      "release_stage": "initial",
+      "scheduleStatus": "scheduled",
+      "actual": {
+        "value": "3.0%",
+        "source": "https://www.bls.gov/news.release/realer.t01.htm?mf_ct_campaign=msn-feed",
+        "metric": "Nominal average hourly earnings, private nonfarm payrolls, seasonally adjusted, year on year",
+        "note": "November 2026 Table A-1, current-dollar series, not real earnings"
+      },
+      "previous": {
+        "value": "3.2%",
+        "source": "https://www.bls.gov/news.release/realer.t01.htm?mf_ct_campaign=msn-feed",
+        "metric": "Nominal average hourly earnings, private nonfarm payrolls, seasonally adjusted, year on year",
+        "note": "October value as shown in November table"
+      }
     }
   ]
 }
