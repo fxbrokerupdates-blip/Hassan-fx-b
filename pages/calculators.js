@@ -45,15 +45,24 @@ function sessionSnapshot(now=Date.now()){
 }
 function sessions(){page('Trading Sessions','<p>Indicative weekday local business hours; daylight-saving adjusted. Not a broker or exchange schedule; holidays are not included.</p><label>Display timezone <select id="session-zone"><option value="local">Device timezone</option><option value="UTC">UTC</option><option value="Asia/Kuala_Lumpur">Malaysia</option><option value="Asia/Karachi">Pakistan</option><option value="Asia/Kolkata">India</option><option value="Europe/London">London</option><option value="America/New_York">New York</option></select></label><p id="session-overlaps"></p><div id="session-cards" class="calc-grid"></div>');
  const el=document.getElementById('session-cards'),zone=document.getElementById('session-zone'),overlaps=document.getElementById('session-overlaps');
- let snapshot=[],minute=-1;
- function tick(){const now=Date.now(),m=Math.floor(now/60000);if(m!==minute){snapshot=sessionSnapshot(now);minute=m;}
+ const preferenceKey='fx-session-display-zone';
+ try{const saved=localStorage.getItem(preferenceKey);if([...zone.options].some(o=>o.value===saved))zone.value=saved;}catch{}
+ let snapshot=[],minute=-1,lastDisplayZone='';
+ function tick(){const now=Date.now(),m=Math.floor(now/60000);
  const displayZone=zone.value==='local'?Intl.DateTimeFormat().resolvedOptions().timeZone:zone.value;
- const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:displayZone,weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
- const active=snapshot.filter(s=>s.open).map(s=>s.name);
- overlaps.textContent=active.length>1?'Active overlap: '+active.join(' / '):active.length?'Active session: '+active[0]:'No indicative session currently open';
- el.innerHTML=snapshot.map(s=>{const seconds=Math.max(0,Math.ceil((s.next-now)/1000)),hours=Math.floor(seconds/3600),mins=Math.floor(seconds%3600/60),secs=seconds%60;return '<article class="calc-card"><h3>'+esc(s.name)+'</h3><strong>'+esc(s.local.weekday+' '+s.local.hour+':'+s.local.minute)+'</strong><p>'+s.start+':00–'+s.end+':00 local</p><small>'+(s.open?'Indicative open':'Outside indicative hours')+'</small><p>'+(s.open?'Closes':'Opens')+' in '+hours+'h '+String(mins).padStart(2,'0')+'m '+String(secs).padStart(2,'0')+'s</p><small>'+esc(fmt.format(new Date(s.next)))+' ('+esc(displayZone)+')</small></article>';}).join('');
+ if(m!==minute||displayZone!==lastDisplayZone){
+   if(m!==minute){snapshot=sessionSnapshot(now);minute=m;}
+   lastDisplayZone=displayZone;
+   const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:displayZone,weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+   const active=snapshot.filter(s=>s.open).map(s=>s.name);
+   const status=active.length>1?'Active overlap: '+active.join(' / '):active.length?'Active session: '+active[0]:'No indicative session currently open';
+   if(overlaps.textContent!==status)overlaps.textContent=status;
+   el.innerHTML=snapshot.map(s=>'<article class="calc-card"><h3>'+esc(s.name)+'</h3><strong>'+esc(s.local.weekday+' '+s.local.hour+':'+s.local.minute)+'</strong><p>'+s.start+':00–'+s.end+':00 local</p><small>'+(s.open?'Indicative open':'Outside indicative hours')+'</small><p data-session-countdown></p><small>'+esc(fmt.format(new Date(s.next)))+' ('+esc(displayZone)+')</small></article>').join('');
  }
- zone.addEventListener('change',tick);tick();const timer=setInterval(()=>{if(!el.isConnected)clearInterval(timer);else tick()},1000);
+ const countdowns=el.querySelectorAll('[data-session-countdown]');
+ snapshot.forEach((s,i)=>{const seconds=Math.max(0,Math.ceil((s.next-now)/1000)),hours=Math.floor(seconds/3600),mins=Math.floor(seconds%3600/60),secs=seconds%60;const value=(s.open?'Closes':'Opens')+' in '+hours+'h '+String(mins).padStart(2,'0')+'m '+String(secs).padStart(2,'0')+'s';if(countdowns[i].textContent!==value)countdowns[i].textContent=value;});
+ }
+ zone.addEventListener('change',()=>{try{localStorage.setItem(preferenceKey,zone.value);}catch{}tick();});tick();const timer=setInterval(()=>{if(!el.isConnected)clearInterval(timer);else tick()},1000);
 }
 window.FXCalculators={list,inputs,calculate,sessionSnapshot,route(path){if(path==='/trading-tools'){page('Free Trading Tools','<p class="calc-intro">Free manual calculators. No login required. Use verified broker specifications.</p><div class="calc-grid">'+list.map(t=>a('/trading-tools/'+t[0],'<img class="v2-calc-icon" src="images/premium-v2/icon-'+({pip:'pip','position-size':'lot-size',margin:'margin',profit:'profit','risk-reward':'risk-reward','currency-converter':'currency-converter'}[t[0]]||'risk')+'.webp" alt=""><h3>'+esc(t[1])+'</h3><small>Open calculator →</small>','calc-card')).join('')+a('/trading-sessions','<h3>Trading Session Clock</h3><small>View sessions →</small>','calc-card')+'</div>');return true;}if(path==='/trading-sessions'){sessions();return true}const t=list.find(t=>path==='/trading-tools/'+t[0]);if(t){show(t);return true}return false;}};
 })();
