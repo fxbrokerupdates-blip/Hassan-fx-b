@@ -6,7 +6,7 @@ const code=fs.readFileSync(new URL('../pages/calendar-api.js',import.meta.url),'
 const marker='window.FXCalendar=Object.freeze({mount});';
 assert.equal(code.split(marker).length,2);
 const context={window:{}};
-vm.runInNewContext(code.replace(marker,'window.FXCalendar={forecastRows,mergeForecast,range,forecastResponse,historyRows};'),context);
+vm.runInNewContext(code.replace(marker,'window.FXCalendar={forecastRows,mergeForecast,range,forecastResponse,historyRows,retainedCalendarRows};'),context);
 const {forecastRows,mergeForecast,range,forecastResponse}=context.window.FXCalendar;
 const now=Date.parse('2026-12-10T07:00:00Z');
 const event=(id,offset,confidence='official',status='scheduled')=>{const t=now+offset*3600000;return {id,title:'CPI',currency:'USD',ts:t/1000,time:new Date(t).toISOString(),impact:'high',status,confidence,actual:'2.5%',forecast:'2.4%',previous:'2.3%'}};
@@ -79,4 +79,16 @@ test('history rejects mixed series and conflicting official values, never fills 
  assert.equal(rows.length,0);
  assert.equal(historyRows({...historyData,rows:[row,{...row,series_key:'other-series'}]},event,historyNow).length,0);
  assert.equal(historyRows({...historyData,asOf:'2027-01-01'},event,historyNow).length,0);
+});
+
+test('old releases remain searchable without fabricating impact or historical forecasts',()=>{
+ const retain=context.window.FXCalendar.retainedCalendarRows;
+ const rows=retain(historyData,[],historyNow);
+ assert.ok(rows.length>100);
+ const rate=rows.find(r=>r.provider==='Reserve Bank of Australia'&&r.date==='2024-02-06');
+ assert.ok(rate);assert.equal(rate.impact,'Unrated');assert.equal(rate.actual.value,'4.35%');assert.equal(rate.forecast,undefined);
+ const live={provider:rate.provider,currency:rate.currency,utc:rate.utc,actual:{...rate.actual},name:'RBA monetary policy decision'};
+ assert.equal(retain(historyData,[live],historyNow).length,rows.length);
+ assert.equal(range(rows,'custom','UTC',new Date(historyNow),'2024-02-06','2024-02-06').length,1);
+ assert.equal(retain(historyData,[],Date.parse('2026-12-12T00:00:00Z')).filter(r=>Date.parse(r.utc)>=Date.parse('2026-12-10T00:00:00Z')).length,0);
 });
