@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/calendar-production-browser-data.yml']
   push:
     branches: [main]
-    paths: ['pages/calendar-api.js','backend/calendar-api/narwhal-display.mjs','backend/calendar-api/api/calendar/forecasts.mjs','.github/workflows/calendar-production-browser-data.yml']
+    paths: ['pages/calendar-api.js','pages/design-system.css','pages/index.html','backend/calendar-api/narwhal-display.mjs','backend/calendar-api/api/calendar/forecasts.mjs','.github/workflows/calendar-production-browser-data.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -142,6 +142,8 @@ jobs:
                       assert network.get('narwhal')==200 and result['narwhalForecasts']>0,result
                   assert result['calendarEmbeds']==0,result
                   assert result['tableViewport']<=width+1,result
+                  if REQUIRE_ARCHIVE_STATUS:
+                      assert result['documentWidth']<=width+1,result
                   event=page.locator('#fx-calendar .fx-ec-release .fx-ec-event-button').first
                   event.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
                   event.click()

@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../../pages/calendar-api.js',import.meta.url),'utf8');
 const context={window:{},Intl,Date,URL,AbortSignal};
-vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive})'),context);
-const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive}=context.window.FXCalendar;
+vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive})'),context);
+const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive}=context.window.FXCalendar;
 const now=Date.parse('2026-12-10T12:00:00Z'),utc='2026-12-10T13:30:00Z';
 const event=(name,currency='USD',extra={})=>({name,currency,utc,date:utc.slice(0,10),impact:'High',provider:'Official',...extra});
 const cache=(rows,success=now)=>({rows,success,status:'available'});
@@ -119,4 +119,24 @@ test('read-only isolated archive database validates provenance, cursor and compl
  await assert.rejects(()=>readDatabaseArchive(fake([batch[0],batch[0],...batch.slice(2)]),archiveNow),/Invalid archive observation/);
  await assert.rejects(()=>readDatabaseArchive(fake([{...batch[0],observed_at:new Date(Date.parse(batch[0].released_at)-1000).toISOString()},...batch.slice(1)]),archiveNow),/Invalid archive observation/);
  await assert.rejects(()=>readDatabaseArchive(fake([{...batch[0],observed_at:new Date(archiveNow+61000).toISOString()},...batch.slice(1)]),archiveNow),/Invalid archive observation/);
+});
+
+
+test('archive connection failure selects fallback and retries to recover automatically',async()=>{
+ const rows=JSON.parse(readFileSync(new URL('../../pages/calendar-history.json',import.meta.url),'utf8')).rows;
+ let clock=Date.parse('2026-12-11T14:00:00Z'),available=false,attempts=0;
+ class Clock extends Date{static now(){return clock}}
+ const dbRows=rows.slice(0,275).map((r,i)=>({...r,archive_id:i+1,observed_at:r.observed_at||new Date(clock-1000).toISOString()}));
+ const snapshot={schema:1,mode:'dated-official-archive-snapshot',asOf:'2026-12-11',rows};
+ const sandbox={window:{},Intl,Date:Clock,URL,AbortSignal,location:{hostname:'www.forexbrokerupdates.com'},document:{currentScript:{src:'https://www.forexbrokerupdates.com/pages/calendar-api.js'}},fetch:async(url)=>{
+  if(url.includes('/rest/v1/')){attempts++;if(!available)throw Error('simulated connection failure');return {ok:true,text:async()=>JSON.stringify(dbRows)}}
+  return {ok:true,json:async()=>snapshot,text:async()=>JSON.stringify(snapshot)};
+ }};
+ vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,loadArchive})'),sandbox);
+ const load=sandbox.window.FXCalendar.loadArchive;
+ assert.equal((await load()).source,'github');
+ clock+=59000;assert.equal((await load()).source,'github');assert.equal(attempts,1);
+ available=true;clock+=2000;assert.equal((await load()).source,'database');assert.equal(attempts,2);
+ available=false;clock+=15*60000+1;assert.equal((await load()).source,'github');
+ available=true;clock+=61000;assert.equal((await load()).source,'database');assert.equal(attempts,4);
 });
