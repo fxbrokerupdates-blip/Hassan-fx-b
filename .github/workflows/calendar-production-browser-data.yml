@@ -72,13 +72,13 @@ jobs:
                       try:
                           if REQUIRE_ARCHIVE_STATUS:
                               page.wait_for_function("() => Array.from(document.styleSheets).some(s=>s.href?.includes('design-system.css?v=20261211-calendar-closure-3')) && getComputedStyle(document.documentElement).overflowX==='clip'",timeout=12000)
-                          page.wait_for_function("() => document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics.includes('Narwhal: available') && !!document.querySelector('[data-range=forward]')",timeout=30000)
+                          page.wait_for_function("() => (document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics||document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'').includes('Narwhal: available') && !!document.querySelector('[data-range=forward]')",timeout=30000)
                           break
                       except Exception:
                           if attempt==5: raise
                           time.sleep(10)
                   page.locator('#fx-calendar .fx-ec-controlbar').wait_for(timeout=30000)
-                  page.wait_for_function("""() => document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics.includes('ShowMyTrades: available')""",timeout=45000)
+                  page.wait_for_function("""() => (document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics||document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'').includes('ShowMyTrades: available')""",timeout=45000)
                   if EXPECT_NARWHAL:
                       page.get_by_role('button',name='Today onward',exact=True).wait_for(timeout=60000)
                       assert page.get_by_role('button',name='Today onward',exact=True).get_attribute('aria-pressed')=='true'
@@ -99,7 +99,7 @@ jobs:
                   page.locator('#fx-calendar .fx-ec-more summary').click()
                   assert not page.locator('#fx-calendar .fx-ec-more').evaluate('(e)=>e.open')
                   page.wait_for_function("""() => {
-                    const status=document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics||'';
+                    const status=document.querySelector('#fx-calendar .fx-ec-data-status summary')?.dataset.sourceDiagnostics||document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent||'';
                     const rows=[...document.querySelectorAll('#fx-calendar .fx-ec-release')];
                     return status.includes('ShowMyTrades: available')&&status.includes('Narwhal: available')&&rows.length>30&&rows.some(r=>r.cells[5]?.querySelector('a[href^="https://narwhalapi.com/"]'));
                   }""",timeout=45000)
