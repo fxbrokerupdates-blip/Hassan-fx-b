@@ -113,3 +113,26 @@ body.reference-public .mv-reference select{min-width:0;max-width:100%;width:auto
 
 /* Official release history: compact, scroll-safe on mobile. */
 .fx-ec-history{margin:12px 0;min-width:0}.fx-ec-history h3{font-size:15px;margin:0 0 6px}.fx-ec-history p{font-size:12px;line-height:1.45;margin:6px 0}.fx-ec-history-chart{display:block;width:100%;max-height:190px;margin:8px 0}.fx-ec-history-scroll{max-height:210px;overflow:auto;max-width:100%;border:1px solid rgba(130,130,130,.22);border-radius:6px}.fx-ec-history-scroll table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}.fx-ec-history-scroll th,.fx-ec-history-scroll td{padding:6px 8px;text-align:left;border-bottom:1px solid rgba(130,130,130,.15)}.fx-ec-history-scroll th{position:sticky;top:0;background:var(--card,#f7f8fa);color:#24344a}.fx-ec-detail{max-height:88vh;overflow:auto}.fx-ec-history-scroll a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* Economic intelligence: compact, scoped layout, no global navigation changes. */
+#fx-macro-dashboard,#fx-macro-history{min-width:0;max-width:100%;box-sizing:border-box}
+#fx-macro-dashboard .fx-macro-controls,#fx-macro-history .fx-macro-controls{align-items:end;gap:8px;flex-wrap:wrap}
+#fx-macro-history .fx-macro-controls label,#fx-macro-dashboard .fx-macro-controls label{flex:1 1 150px;min-width:0;max-width:240px}
+#fx-macro-history .fx-macro-controls select,#fx-macro-dashboard .fx-macro-controls select,#fx-macro-dashboard .fx-macro-controls input{width:100%;box-sizing:border-box}
+.fx-macro-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.fx-macro-summary>div{border:1px solid #bacbdc;border-radius:7px;padding:10px;min-width:0}
+.fx-macro-summary small,.fx-macro-summary strong{display:block;overflow-wrap:anywhere}
+.fx-macro-summary small{font-size:.76rem;color:inherit;opacity:.8}
+.fx-macro-summary strong{font-size:1.25rem;font-variant-numeric:tabular-nums;margin:3px 0}
+#fx-macro-history .fx-macro-chart{width:100%;height:auto;max-height:none;color:inherit;display:block;touch-action:pan-y}
+.fx-macro-chart text{font-size:11px;fill:currentColor}
+.fx-macro-plot{min-width:0;max-width:100%;color:inherit}
+.fx-macro-tooltip{display:block;min-height:1.5em;font-size:.85rem;font-variant-numeric:tabular-nums;padding:3px 8px}
+.fx-macro-paging{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem}
+.fx-macro-paging button:disabled{opacity:.5;cursor:default}
+.fx-macro-economy{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+#fx-macro-history:fullscreen{overflow:auto;background:#fff;color:#132946;padding:24px}
+#fx-macro-history:fullscreen .fx-macro-chart{max-height:65vh}
+#fx-macro-dashboard .fx-macro-table,#fx-macro-history .fx-macro-table{overscroll-behavior-inline:contain}
+#fx-macro-history .fx-macro-table table{min-width:260px}
+@media(max-width:600px){#fx-macro-history .fx-macro-controls label,#fx-macro-dashboard .fx-macro-controls label{flex:1 1 120px;max-width:none;width:auto}.fx-macro-summary{gap:4px}.fx-macro-summary>div{padding:6px}.fx-macro-summary strong{font-size:1rem}#fx-macro-history:fullscreen{padding:8px}}
