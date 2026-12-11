@@ -9,7 +9,7 @@ const validValue=v=>typeof v==='string'&&/^[+-]?\d+(?:\.\d+)?%(?: annualized)?$/
 function sourceAllowed(provider,raw){try{const u=new URL(raw);if(u.protocol!=='https:'||u.hostname!==sources[provider]?.[1]||u.port||u.username||u.password||u.hash)return false;
  if(provider==='Eurostat')return u.pathname==='/eurostat/product'&&/^\?code=\d+-\d{8}-ap$/.test(u.search);
  if(u.search)return false;
- if(provider==='BEA')return /^\/news\/\d{4}\/[a-z0-9-]+\/?$/.test(u.pathname);
+ if(provider==='BEA')return /^\/news\/\d{4}\/[a-z0-9-]+\/?$/.test(u.pathname)||/^\/sites\/default\/files\/\d{4}-\d{2}\/gdp[1-4]q\d{2}-(?:adv|2nd|3rd)\.pdf$/.test(u.pathname);
  if(provider==='ONS')return /^\/(?:economy|businessindustryandtrade)\/[a-z0-9]+\/bulletins\/[a-z0-9]+\/[a-z0-9]+\/?$/.test(u.pathname);
  if(provider==='Reserve Bank of Australia')return /^\/(?:media-releases\/\d{4}\/mr-[0-9-]+\.html|statistics\/cash-rate\/?)$/.test(u.pathname);
  if(provider==='Bank of Canada')return /^\/(?:core-functions\/monetary-policy\/key-interest-rate\/?|\d{4}\/\d{2}\/fad-press-release-\d{4}-\d{2}-\d{2}\/?)$/.test(u.pathname);
