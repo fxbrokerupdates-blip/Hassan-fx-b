@@ -22,6 +22,7 @@ jobs:
         run: |
           python - <<'PY'
           import json, time
+          from datetime import datetime, timezone, timedelta
           from playwright.sync_api import sync_playwright
           URL='https://www.forexbrokerupdates.com/pages/#/economic-calendar'
           API='https://fx-broker-calendar-api.vercel.app/api/calendar/public'
@@ -32,7 +33,7 @@ jobs:
           with sync_playwright() as p:
               browser=p.chromium.launch()
               for name,width,height in [('desktop',1440,900),('mobile',390,844)]:
-                  page=browser.new_page(viewport={'width':width,'height':height},is_mobile=(name=='mobile'),has_touch=(name=='mobile'))
+                  page=browser.new_page(viewport={'width':width,'height':height},is_mobile=(name=='mobile'),has_touch=(name=='mobile'),timezone_id='Asia/Kuala_Lumpur')
                   network={}
                   def record(response):
                       for key,prefix in [('official',API),('consensus',FEED),('narwhal',NARWHAL)]:
@@ -42,13 +43,27 @@ jobs:
                       page.goto(URL,wait_until='domcontentloaded',timeout=45000)
                       if not EXPECT_NARWHAL: break
                       try:
-                          page.wait_for_function("() => document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent.includes('Narwhal: available')",timeout=30000)
+                          page.wait_for_function("() => document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent.includes('Narwhal: available') && !!document.querySelector('[data-range=forward]')",timeout=30000)
                           break
                       except Exception:
                           if attempt==5: raise
                           time.sleep(10)
                   page.locator('#fx-calendar .fx-ec-controlbar').wait_for(timeout=30000)
                   page.wait_for_function("""() => document.querySelector('#fx-calendar .fx-ec-data-status')?.textContent.includes('ShowMyTrades: available')""",timeout=45000)
+                  if EXPECT_NARWHAL:
+                      page.get_by_role('button',name='Today onward',exact=True).wait_for(timeout=60000)
+                      assert page.get_by_role('button',name='Today onward',exact=True).get_attribute('aria-pressed')=='true'
+                      today=datetime.now(timezone(timedelta(hours=8))).date()
+                      labels=page.locator('#fx-calendar .fx-ec-day td').all_text_contents()
+                      assert labels, 'No default date groups'
+                      for label in labels:
+                          date=datetime.strptime(label.split(' · ')[0],'%A, %d %B %Y').date()
+                          assert date>=today, (label,today)
+                      page.get_by_role('button',name='Yesterday',exact=True).click()
+                      page.reload(wait_until='domcontentloaded')
+                      page.get_by_role('button',name='Today onward',exact=True).wait_for()
+                      assert page.get_by_role('button',name='Today onward',exact=True).get_attribute('aria-pressed')=='true'
+                      print('DAILY_FLOW '+json.dumps({'viewport':name,'today':str(today),'dateGroups':len(labels),'reopenReset':True}),flush=True)
                   page.get_by_role('button',name='All events',exact=True).click()
                   page.locator('#fx-calendar .fx-ec-more summary').click()
                   page.get_by_label('Calendar date range').select_option('all')
