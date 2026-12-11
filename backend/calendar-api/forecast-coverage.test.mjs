@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../../pages/calendar-api.js',import.meta.url),'utf8');
-const context={window:{},Intl,Date,URL};
-vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows})'),context);
-const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows}=context.window.FXCalendar;
+const context={window:{},Intl,Date,URL,AbortSignal};
+vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive})'),context);
+const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive}=context.window.FXCalendar;
 const now=Date.parse('2026-12-10T12:00:00Z'),utc='2026-12-10T13:30:00Z';
 const event=(name,currency='USD',extra={})=>({name,currency,utc,date:utc.slice(0,10),impact:'High',provider:'Official',...extra});
 const cache=(rows,success=now)=>({rows,success,status:'available'});
@@ -102,4 +102,16 @@ test('never overwrite live official actual or merge incompatible period, cancell
 test('conflicting historical values never become a displayed actual',()=>{
  const d={rows:[archived,{...archived,value_text:'9.9%'}]};
  const r=retainedCalendarRows(d,[livePast],now);assert.equal(r.length,1);assert.equal(r[0].actual,undefined);
+});
+
+test('read-only isolated archive database validates provenance, cursor and complete bounded pages',async()=>{
+ const source=JSON.parse(readFileSync(new URL('../../pages/calendar-history.json',import.meta.url),'utf8')).rows;
+ const batch=source.slice(0,275).map((row,i)=>({...row,archive_id:i+1,observed_at:row.observed_at||'2026-12-10T11:00:00Z'}));
+ const fake=rows=>async(url,opts)=>{assert.match(url,/fx_calendar_official_archive/);assert.equal(opts.credentials,'omit');assert.equal(opts.redirect,'error');return {ok:true,text:async()=>JSON.stringify(rows)}};
+ const result=await readDatabaseArchive(fake(batch),now);
+ assert.equal(result.source,'database');assert.equal(result.rows.length,275);assert.equal(result.rows[0].archive_id,undefined);
+ await assert.rejects(()=>readDatabaseArchive(fake(batch.slice(0,274)),now),/Incomplete/);
+ await assert.rejects(()=>readDatabaseArchive(fake([{...batch[0],source_url:'https://example.com/private'},...batch.slice(1)]),now),/Invalid archive observation/);
+ await assert.rejects(()=>readDatabaseArchive(fake([{...batch[0],released_at:'2027-01-01T00:00:00Z'},...batch.slice(1)]),now),/Invalid archive observation/);
+ await assert.rejects(()=>readDatabaseArchive(fake([batch[0],batch[0],...batch.slice(2)]),now),/Invalid archive observation/);
 });
