@@ -28,6 +28,7 @@ function identity(e){
  const n=normalizedName(e.name);
  // ECB main refinancing and deposit facility are separate series; only exact names for EUR.
  if(e.currency!=='EUR'&&rateNames[e.currency]?.includes(n))return 'policy-rate';
+ if(e.provider==='Narwhal'&&e.country==='CHE'&&e.currency==='CHF'&&n==='policy rate')return 'policy-rate';
  // Match only explicit measure and basis, at the same official release instant.
  const aliases={
   USD:{'cpi mom':'cpi-mom','consumer price index mom':'cpi-mom','cpi yoy':'cpi-yoy','consumer price index yoy':'cpi-yoy','core cpi mom':'core-cpi-mom','core consumer price index mom':'core-cpi-mom','core cpi yoy':'core-cpi-yoy','core consumer price index yoy':'core-cpi-yoy','pce price index mom':'pce-mom','pce price index month on month':'pce-mom','personal consumption expenditures price index mom':'pce-mom','pce price index yoy':'pce-yoy','pce price index year on year':'pce-yoy','core pce price index mom':'core-pce-mom','core pce price index month on month':'core-pce-mom','core pce price index yoy':'core-pce-yoy','core pce price index year on year':'core-pce-yoy','personal income mom':'income-mom','personal spending mom':'spending-mom'},
@@ -42,7 +43,14 @@ function identity(e){
  return n;
 }
 function explicitMonth(e){return normalizedName(e.name).match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/)?.[1]??null;}
-function sameEvent(a,b){const am=explicitMonth(a),bm=explicitMonth(b);if(am&&bm&&am!==bm)return false;const ap=a.reference||a.period,bp=b.reference||b.period;if(ap&&bp&&ap!==bp)return false;return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&identity(a)===identity(b)&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
+function sameEvent(a,b){const am=explicitMonth(a),bm=explicitMonth(b);if(am&&bm&&am!==bm)return false;const ap=a.reference||a.period,bp=b.reference||b.period;if(ap&&bp&&ap!==bp)return false;return a.currency===b.currency&&!!a.utc&&!!b.utc&&Date.parse(a.utc)===Date.parse(b.utc)&&(identity(a)===identity(b)||matchBlsUnadjusted(a,b)||matchBlsUnadjusted(b,a))&&!(a.currency==='EUR'&&a.provider!==b.provider&&(!a.country||!b.country||a.country!==b.country));}
+function matchBlsUnadjusted(official,secondary){
+ if(official.currency!=='USD'||official.provider!=='BLS'||secondary.provider!=='Narwhal'||secondary.country!=='USA')return false;
+ const period=official.reference||official.period,other=secondary.reference||secondary.period;
+ if(!period||period!==other)return false;
+ const n=normalizedName(secondary.name),metric=official.actual?.metric||official.previous?.metric||'';
+ return (n==='cpi yoy nsa'&&identity(official)==='cpi-yoy'&&metric==='CPI-U all items, unadjusted annual change')||(n==='core cpi yoy nsa'&&identity(official)==='core-cpi-yoy'&&metric==='CPI-U less food and energy, unadjusted annual change');
+}
 // Coverage is measured only for known numeric releases; uncertain and qualitative events are separate.
 function releaseApplicability(e){
  const n=normalizedName(e.name);
@@ -136,7 +144,7 @@ function releaseState(e,now){if(e.cancelled||e.scheduleStatus==='cancelled')retu
 function valid(e){return e&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&Number.isFinite(Date.parse(e.date))&&(!e.utc||Number.isFinite(Date.parse(e.utc)))&&Object.values(countryMap).includes(e.currency)&&['High','Medium','Low'].includes(e.impact)&&typeof e.name==='string'&&typeof e.provider==='string'}
 function link(url,label){try{const u=new URL(url);if(u.protocol==='https:'){const a=make('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}}catch{}return make('span',label)}
 function valueLink(v){const el=link(v.source,v.value);if(v.updatedAt)el.title='Provider recorded forecast update: '+v.updatedAt;return el;}
-function numericValue(v){const m=String(v?.value??'').trim().match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(%|K|M|B|T)?$/i);return m?{n:Number(m[1]),unit:(m[2]||'').toUpperCase()}:null;}
+function numericValue(v){const m=String(v?.value??'').trim().match(/^([+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+))\s*(%|K|M|B|T)?$/i);if(!m)return null;const n=Number(m[1].replace(/,/g,''));return Number.isFinite(n)?{n,unit:(m[2]||'').toUpperCase()}:null;}
 function surprise(e){if(!e.actual||!e.forecast||e.forecastConflict)return null;const a=numericValue(e.actual),f=numericValue(e.forecast);if(!a||!f||a.unit!==f.unit||a.n===f.n)return null;return a.n>f.n?'above':'below';}
 function addValue(tr,v,note){const td=make('td');td.append(v&&typeof v.value==='string'?valueLink(v):make('span','—'));if(note)td.append(make('small',note));tr.append(td)}
 
