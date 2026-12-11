@@ -87,8 +87,13 @@ jobs:
               expect(london).to_contain_text('01:00 (Asia/Kuala_Lumpur)')
               expect(london).to_contain_text('Closes in')
               before=london.inner_text()
+              london.evaluate('(e)=>window.__sessionCard=e')
               page.clock.run_for(2100)
               assert london.inner_text()!=before,'Countdown did not update'
+              assert london.evaluate('(e)=>window.__sessionCard===e'),'Unnecessary per-second card remount'
+              page.reload(wait_until='domcontentloaded',timeout=45000)
+              expect(zone).to_have_value('Asia/Kuala_Lumpur',timeout=45000)
+              expect(london).to_contain_text('01:00 (Asia/Kuala_Lumpur)')
               for width in [320,360,390,414,768,1024,1280,1366,1440,1920,2560]:
                   page.set_viewport_size({'width':width,'height':900})
                   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width
