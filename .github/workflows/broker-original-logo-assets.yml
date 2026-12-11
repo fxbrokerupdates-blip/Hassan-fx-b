@@ -24,6 +24,31 @@ jobs:
             ("exness-media-logotype", "https://d33vw3iu5hs0zi.cloudfront.net/media/exness_logo_76096879aa.svg", "https://www.exness.com/exness-in-the-media/", "svg"),
             ("oanda-media", "https://storage.googleapis.com/web-content.oanda.com/images/Logo_on_Dark.format-webp.width-228.webp", "https://www.oanda.com/group/media-resource-centre/", "webp"),
           ]
+          # Preserve the prior full-batch collector for its original branch.
+          import os
+          if os.environ.get("GITHUB_REF_NAME") != "release-reconciliation-20261210":
+              targets = [
+                ("amana", "https://amana-web.ams3.cdn.digitaloceanspaces.com/cms-media-prod/7dcab42db0db94dd490af51b927fb157.svg", "https://amana.app/legal-documents", "svg"),
+                ("roboforex", "https://roboforex.com/bundles/appfront/img/brand/logo-bz.svg?v=1796731865", "https://roboforex.com/forex-trading/assets/forex/", "svg"),
+                ("trade-nation", "https://images.prismic.io/tnfev2/tpFAtDdHD21alg4K_Trade_Nation_Primary_Webiste_Logo_2026.png", "https://tradenation.com/forex/", "png"),
+                ("colmex-pro", "https://colmexpro.com/wp-content/uploads/2022/08/logow-v.png", "https://www.colmexpro.com/", "png"),
+                ("finansero", "https://finansero.com/_astro/logo.Gr7SrTV5_Z2dzCao.webp", "https://www.finansero.com", "webp"),
+                ("spreadex", "https://www.spreadex.com/extra/images/spreadex/spreadex-trading-primary-logo-wo.svg", "https://www.spreadex.com/financials/markets/forex/", "svg"),
+                ("oexn", "https://oexn.com/wp-content/uploads/2023/06/cropped-47-370-W-2@4x.png", "https://www.oexn.com", "png"),
+                ("errante", "https://errante.eu/wp-content/uploads/2024/10/Errante-LOGO-White.svg", "https://www.errante.eu", "svg"),
+                ("global-prime", "https://cdn.prod.website-files.com/6a681e0246ba76c910e45052/6a681e0246ba76c910e4508d_M2%20Studio_POS.svg", "https://globalprime.com/trading/forex", "svg"),
+                ("oanda-header", "https://www.oanda.com/assets/images/oanda-logo-flat-nav.7085827b9b7e.svg", "https://www.oanda.com/", "svg"),
+                ("tmgm", "https://tmgm-cdn2.com/image/trading/top-logo.webp", "https://www.tmgm.com/en/trading/forex", "webp"),
+                ("fusion-markets", "https://fusionmarkets.com/static_images/Logo_ab44812e71.svg", "https://fusionmarkets.com/Trading/Forex", "svg"),
+                ("tickmill", "https://www.tickmill.com/images/logos/tickmill-logo-dark-animated.gif", "https://www.tickmill.com/", "gif"),
+                ("eightcap", "https://au-images.contentstack.com/v3/assets/blt4d1a225173fe15f3/bltb485d283802910f9/698bee8284c7454e765aebd1/Eightcap_Logos_WEB.svg?branch=main", "https://www.eightcap.com/en/traders/markets/forex/", "svg"),
+                ("finpros", "https://finpros.eu/wp-content/uploads/2021/05/FinPros-Solid.svg", "https://www.finpros.eu", "svg"),
+                ("fxtm", "https://cdn.builder.io/api/v1/image/assets%2Fd1ea04c96fbd47f48af9be8e44606865%2F8532a1a0a28f43df81aff8b0ca59c771?width=256&quality=100", "https://www.fxtm.com/trading-instruments/forex", "auto"),
+                ("ingot-brokers", "https://wh-cdn.ingot.link/logo_44b825ce96.svg", "https://ingotbrokers.eu", "svg"),
+                ("moneta-markets", "https://d1yjbo6kbyfpcz.cloudfront.net/Moneta/images/header-logo.svg", "https://www.monetamarkets.com/trading/products/forex/", "svg"),
+                ("lirunex", "https://lirunex.eu/media/2024/01/Default-Logo.png", "https://www.lirunex.eu", "png"),
+                ("exness-release-2024", "https://mma.prnewswire.com/media/2328294/Exness_Logo.jpg", "https://www.prnewswire.com/news-releases/exness-takes-its-brand-to-the-next-level-as-it-marks-15-years-of-unprecedented-growth-302046278.html", "jpg"),
+              ]
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, req, fp, code, msg, headers, newurl):
                   return None
