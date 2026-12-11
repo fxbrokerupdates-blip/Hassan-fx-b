@@ -693,6 +693,122 @@
       },
       "cancelled": false,
       "scheduleUnconfirmed": false
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T13:30:00Z",
+      "currency": "USD",
+      "name": "Initial Claims",
+      "provider": "U.S. Department of Labor",
+      "url": "https://www.dol.gov/index.php/newsroom/releases/eta",
+      "impact": "High",
+      "reference": "2026-12-05",
+      "series_key": "us-initial-claims",
+      "release_stage": "initial",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.dol.gov/index.php/newsroom/releases/opa/opa20200701",
+      "actual": {
+        "value": "193K",
+        "source": "https://www.dol.gov/index.php/newsroom/releases/eta",
+        "metric": "Seasonally adjusted initial claims, thousands",
+        "note": "Official advance reading converted to thousands"
+      },
+      "previous": {
+        "value": "181K",
+        "source": "https://www.dol.gov/index.php/newsroom/releases/eta",
+        "metric": "Seasonally adjusted initial claims, thousands",
+        "note": "Prior-week unrevised reading"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "2026-12-10T13:30:00Z",
+      "currency": "USD",
+      "name": "Initial Claims 4w Average",
+      "provider": "U.S. Department of Labor",
+      "url": "https://www.dol.gov/index.php/newsroom/releases/eta",
+      "impact": "Medium",
+      "reference": "2026-12-05",
+      "series_key": "us-initial-claims-4w",
+      "release_stage": "initial",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.dol.gov/index.php/newsroom/releases/opa/opa20200701",
+      "actual": {
+        "value": "191.75K",
+        "source": "https://www.dol.gov/index.php/newsroom/releases/eta",
+        "metric": "Seasonally adjusted initial claims, four-week moving average, thousands",
+        "note": "Official advance reading converted to thousands"
+      },
+      "previous": {
+        "value": "194K",
+        "source": "https://www.dol.gov/index.php/newsroom/releases/eta",
+        "metric": "Seasonally adjusted initial claims, four-week moving average, thousands",
+        "note": "Prior-week unrevised reading"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "utc": "2026-12-03T13:30:00Z",
+      "currency": "USD",
+      "name": "Initial Claims",
+      "provider": "U.S. Department of Labor",
+      "url": "https://www.dol.gov/index.php/newsroom/releases/eta",
+      "impact": "High",
+      "reference": "2026-11-28",
+      "series_key": "us-initial-claims",
+      "release_stage": "initial",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.dol.gov/index.php/newsroom/releases/opa/opa20200701",
+      "actual": {
+        "value": "181K",
+        "source": "https://www.dol.gov/index.php/newsroom/releases/eta",
+        "metric": "Seasonally adjusted initial claims, thousands",
+        "note": "Official advance reading converted to thousands"
+      },
+      "previous": {
+        "value": "189K",
+        "source": "https://www.dol.gov/index.php/newsroom/releases/eta",
+        "metric": "Seasonally adjusted initial claims, thousands",
+        "note": "Original prior-week reading"
+      },
+      "revisedPrevious": {
+        "value": "191K",
+        "source": "https://www.dol.gov/index.php/newsroom/releases/eta",
+        "metric": "Seasonally adjusted initial claims, thousands",
+        "note": "Revised prior-week reading explicitly reported"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "utc": "2026-12-03T13:30:00Z",
+      "currency": "USD",
+      "name": "Initial Claims 4w Average",
+      "provider": "U.S. Department of Labor",
+      "url": "https://www.dol.gov/index.php/newsroom/releases/eta",
+      "impact": "Medium",
+      "reference": "2026-11-28",
+      "series_key": "us-initial-claims-4w",
+      "release_stage": "initial",
+      "scheduleStatus": "scheduled",
+      "scheduleSource": "https://www.dol.gov/index.php/newsroom/releases/opa/opa20200701",
+      "actual": {
+        "value": "194K",
+        "source": "https://www.dol.gov/index.php/newsroom/releases/eta",
+        "metric": "Seasonally adjusted initial claims, four-week moving average, thousands",
+        "note": "Official advance reading converted to thousands"
+      },
+      "previous": {
+        "value": "196K",
+        "source": "https://www.dol.gov/index.php/newsroom/releases/eta",
+        "metric": "Seasonally adjusted initial claims, four-week moving average, thousands",
+        "note": "Original prior-week reading"
+      },
+      "revisedPrevious": {
+        "value": "196.5K",
+        "source": "https://www.dol.gov/index.php/newsroom/releases/eta",
+        "metric": "Seasonally adjusted initial claims, four-week moving average, thousands",
+        "note": "Revised prior-week reading explicitly reported"
+      }
     }
   ]
 }
