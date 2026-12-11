@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../../pages/calendar-api.js',import.meta.url),'utf8');
-const context={window:{},Intl,Date,URL,AbortSignal};
-vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive})'),context);
+const context={window:{},Intl,Date,URL,AbortSignal,TextEncoder};
+vm.runInNewContext(source.replace('Object.freeze({mount})','Object.freeze({mount,forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive,exportRows,calendarExport,canRemind,reminderKey,reminderMessages})'),context);
 const {forecastResponse,mergeForecast,coverage,range,releaseState,surprise,retainedCalendarRows,readDatabaseArchive,loadArchive}=context.window.FXCalendar;
 const now=Date.parse('2026-12-10T12:00:00Z'),utc='2026-12-10T13:30:00Z';
 const event=(name,currency='USD',extra={})=>({name,currency,utc,date:utc.slice(0,10),impact:'High',provider:'Official',...extra});
@@ -139,4 +139,50 @@ test('archive connection failure selects fallback and retries to recover automat
  available=true;clock+=2000;assert.equal((await load()).source,'database');assert.equal(attempts,2);
  available=false;clock+=15*60000+1;assert.equal((await load()).source,'github');
  available=true;clock+=61000;assert.equal((await load()).source,'database');assert.equal(attempts,4);
+});
+
+test('grouped official Actual and Previous values count; malformed groups and ranges do not become scalar surprises',()=>{
+ const e=event('Nonfarm Payrolls','USD',{utc:'2026-12-10T11:30:00Z',actual:forecast('-6,000'),previous:forecast('+165,000'),forecast:forecast('90,000')});
+ const m=coverage([e],now);assert.equal(m.actual,1);assert.equal(m.previous,1);assert.equal(surprise(e),'below');
+ assert.equal(surprise({...e,actual:forecast('12,34')}),null);
+ assert.equal(surprise({...e,actual:forecast('4.00–4.25%'),forecast:forecast('4.25%')}),null);
+});
+test('official Swiss policy and BLS unadjusted annual CPI match only precise authorized counterparts',()=>{
+ const a=event('SNB monetary policy assessment','CHF',{provider:'Swiss National Bank',actual:forecast('0.0%')});
+ const b=event('Policy Rate','CHF',{provider:'Narwhal',country:'CHE',id:'ch-rate',secondary:true,forecast:forecast('0%','https://narwhalapi.com/api/economic-calendar')});
+ assert.equal(mergeForecast([a],cache([b]),now).length,1);
+ assert.equal(mergeForecast([a],cache([{...b,country:'USA'}]),now).length,2);
+ const c=event('CPI — November (year on year)','USD',{provider:'BLS',reference:'2026-11',actual:{...forecast('3.7%'),metric:'CPI-U all items, unadjusted annual change'}});
+ const d=event('CPI YoY NSA','USD',{provider:'Narwhal',country:'USA',period:'2026-11',id:'cpi-nsa',secondary:true,forecast:b.forecast});
+ assert.equal(mergeForecast([c],cache([d]),now).length,1);
+ for(const patch of [{period:'2026-10'},{name:'Core CPI YoY NSA'},{country:'CAN'}])assert.equal(mergeForecast([c],cache([{...d,...patch}]),now).length,2);
+});
+test('ONS rolling GDP and output measures require same canonical period and country',()=>{
+ for(const [series,name,label] of [['uk-gdp-3m3m','GDP — October (three months on three months)','GDP 3m 3m/3m'],['uk-industrial-production-mom','Industrial production — October (month on month)','Industrial Production MoM'],['uk-construction-output-mom','Construction output — October (month on month)','Construction Output MoM']]){
+  const a=event(name,'GBP',{provider:'ONS',reference:'2026-10',series_key:series});
+  const b=event(label,'GBP',{provider:'Narwhal',country:'GBR',id:series,period:'2026-10',secondary:true,forecast:forecast('0.3%','https://narwhalapi.com/api/economic-calendar')});
+  assert.equal(mergeForecast([a],cache([b]),now).length,1);
+  assert.equal(mergeForecast([a],cache([{...b,period:'2026-09'}]),now).length,2);
+  assert.equal(mergeForecast([a],cache([{...b,country:'USA'}]),now).length,2);
+ }
+});
+
+test('authorized exports include only attributed first-party ONS fields and no consensus or restricted rows',()=>{
+ const {exportRows,calendarExport}=context.window.FXCalendar;
+ const url='https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026';
+ const e=event('GDP, UK','GBP',{provider:'ONS',url,attribution:'ONS: Adapted from data from the Office for National Statistics licensed under the Open Government Licence v.3.0',actual:{value:'0.0%',source:url},forecast:{value:'0.1%',source:'https://narwhalapi.com/api/economic-calendar'},previous:{value:'0.2%',source:'https://showmytrades.com/tools/economic-calendar'}});
+ const rows=[e,{...e,provider:'Narwhal'},{...e,secondary:true},{...e,attribution:undefined},{...e,url:'https://invalid.example/'},{...e,cancelled:true}];
+ assert.equal(exportRows(rows).length,1);assert.equal(exportRows(rows)[0].actual,'0.0%');assert.equal(exportRows(rows)[0].previous,undefined);
+ for(const format of ['csv','json','ics']){const payload=calendarExport(rows,format,now);assert.ok(!payload.includes('narwhalapi'));assert.ok(!payload.includes('showmytrades'));assert.ok(!payload.includes('invalid.example'));}
+ assert.match(calendarExport(rows,'ics',now),/DTSTART:20261210T133000Z/);
+ assert.ok(calendarExport([{...e,name:'=1+1'}],'csv',now).includes("\"'=1+1\""));
+});
+test('opt-in tab reminders fire only at the scheduled time and cancel on explicit schedule change',()=>{
+ const {canRemind,reminderKey,reminderMessages}=context.window.FXCalendar;
+ const e=event('GDP','GBP',{provider:'ONS'}),key=reminderKey(e),due=Date.parse(utc),make=()=>new Map([[key,{name:'GDP',due}]]);
+ assert.equal(canRemind(e,now),true);assert.equal(canRemind({...e,secondary:true},now),false);assert.equal(canRemind({...e,scheduleUnconfirmed:true},now),false);
+ assert.equal(reminderMessages(make(),[e],now).length,0);
+ const reminders=make();assert.match(reminderMessages(reminders,[e],due)[0],/scheduled release time reached/);assert.equal(reminders.size,0);
+ assert.match(reminderMessages(make(),[{...e,cancelled:true}],due)[0],/cancelled/);
+ assert.match(reminderMessages(make(),[{...e,utc:'2026-12-10T14:30:00Z'}],due)[0],/cancelled/);
 });
