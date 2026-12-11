@@ -133,6 +133,23 @@ jobs:
                   assert page.locator('#fx-calendar dialog .fx-ec-history-scroll tbody tr').count()>=24
                   page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
                   print('LIVE_ARCHIVE '+json.dumps({'viewport':name,'retainedDate':'2024-02-06','actual':'4.35%','chart':True}),flush=True)
+                  # Verify CNY history remains visible outside the upstream rolling window.
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  page.get_by_label('From date').fill('2026-09-09')
+                  page.get_by_label('To date').fill('2026-09-09')
+                  page.locator('#fx-calendar .fx-ec-more summary').click()
+                  page.wait_for_function("""() => [...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r => r.cells[1]?.textContent.includes('CNY') && r.cells[3]?.textContent.includes('China CPI, year on year') && r.cells[4]?.textContent.includes('0.8%'))""",timeout=20000)
+                  china_row=page.locator('#fx-calendar .fx-ec-release').filter(has_text='China CPI, year on year').first
+                  china_button=china_row.locator('.fx-ec-event-button')
+                  china_button.evaluate("e => e.scrollIntoView({block:'center',inline:'center'})")
+                  china_button.click()
+                  page.locator('#fx-calendar dialog .fx-ec-history-chart').wait_for(timeout=20000)
+                  assert page.locator('#fx-calendar dialog .fx-ec-history-scroll tbody tr').count()>=4
+                  text=page.locator('#fx-calendar dialog .fx-ec-history-scroll').inner_text()
+                  for value in ('0.8%','0.9%','0.7%','0.6%'):
+                      assert value in text,(name,value,text)
+                  page.locator('#fx-calendar dialog').get_by_role('button',name='Close',exact=True).click()
+                  print('LIVE_CNY_ARCHIVE '+json.dumps({'viewport':name,'retainedDate':'2026-09-09','actual':'0.8%','fourPeriods':True,'chart':True}),flush=True)
                   results.append(result)
                   page.close()
               browser.close()
