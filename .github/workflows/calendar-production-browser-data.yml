@@ -158,13 +158,13 @@ jobs:
                   assert result['rendered']==result['uniqueDisplayKeys'],result
                   if REQUIRE_ARCHIVE_STATUS:
                       from pathlib import Path
-                      info=page.locator('#fx-calendar .fx-ec-data-status')
-                      assert not info.get_attribute('open')
+                      disclosure=page.locator('#fx-calendar .fx-ec-data-status')
+                      assert not disclosure.get_attribute('open')
                       assert not page.get_by_role('button',name='Export authorized ONS CSV',exact=True).is_visible()
                       assert page.get_by_text('Data by Narwhal API',exact=True).is_visible()
                       assert page.get_by_text('Data may be delayed. Forecasts are estimates.',exact=False).is_visible()
                       assert page.get_by_text('ShowMyTrades',exact=True).count()==0
-                      info.locator('summary').click()
+                      disclosure.locator('summary').click()
                       for fmt in ('CSV','JSON','ICS'):
                           btn=page.get_by_role('button',name='Export authorized ONS '+fmt,exact=True)
                           assert btn.is_enabled(),(name,fmt)
@@ -184,7 +184,7 @@ jobs:
                           else:
                               assert 'BEGIN:VCALENDAR' in content and 'BEGIN:VEVENT' in content and 'DTSTART:' in content
                           print('LIVE_EXPORT '+json.dumps({'viewport':name,'format':fmt,'bytes':len(content.encode()),'restrictedExcluded':True}),flush=True)
-                      info.locator('summary').click()
+                      disclosure.locator('summary').click()
                       assert not page.get_by_role('button',name='Export authorized ONS CSV',exact=True).is_visible()
                       print('CLEAN_BRANDING '+json.dumps({'viewport':name,'mandatoryCredit':True,'delayDisclosure':True,'downloadsCollapsed':True}),flush=True)
                   # A real retained release from 2024 must be accessible after the 48-hour provider window.
