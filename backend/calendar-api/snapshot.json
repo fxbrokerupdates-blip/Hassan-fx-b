@@ -353,7 +353,7 @@
       },
       "scheduleStatus": "scheduled",
       "publishedAt": "2026-12-09T19:00:00Z",
-      "publicationTimeSource": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm"
+      "publicationTimeSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
     },
     {
       "date": "2026-12-10",
@@ -892,7 +892,9 @@
         "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexoctober2026/",
         "metric": "Ireland CPI, unadjusted month on month",
         "note": "Prior-period final publication"
-      }
+      },
+      "publishedAt": "2026-12-10T11:00:00Z",
+      "publicationTimeSource": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/"
     },
     {
       "date": "2026-12-10",
@@ -920,7 +922,9 @@
         "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexoctober2026/",
         "metric": "Ireland CPI, unadjusted year on year",
         "note": "Prior-period final publication"
-      }
+      },
+      "publishedAt": "2026-12-10T11:00:00Z",
+      "publicationTimeSource": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/"
     },
     {
       "date": "2026-12-10",
@@ -948,7 +952,9 @@
         "source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexoctober2026/",
         "metric": "Ireland HICP, month on month",
         "note": "Prior-period final publication"
-      }
+      },
+      "publishedAt": "2026-12-10T11:00:00Z",
+      "publicationTimeSource": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/"
     }
   ]
 }
