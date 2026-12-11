@@ -32,6 +32,11 @@ export function createForecastCache({loader=acquire,clock=Date.now,key=()=>proce
   return snapshot;
  };
 }
+// Public response exposes only the fields required by the calendar renderer.
+export function publicForecastSnapshot(snapshot){
+ const status=['success','partial'].includes(snapshot.status)?snapshot.status:'unavailable';
+ return {schema:1,status,generatedAt:snapshot.generatedAt,events:status==='unavailable'?[]:snapshot.events,...(snapshot.retained===true&&status!=='unavailable'?{retained:true}:{})};
+}
 const readForecast=createForecastCache();
 export default async function handler(req,res){
  const origin=req.headers.origin;
@@ -46,5 +51,5 @@ export default async function handler(req,res){
  const remaining=snapshot.retained?Math.max(0,Math.floor((maxAge-age)/1000)):Math.max(0,Math.min(3600,Math.floor((ttl-age)/1000)));
  // Do not extend a retained forecast beyond its original freshness window.
  res.setHeader('Cache-Control','public, s-maxage='+remaining+(snapshot.retained?'':', stale-while-revalidate=60'));
- return res.status(200).json(snapshot);
+ return res.status(200).json(publicForecastSnapshot(snapshot));
 }
