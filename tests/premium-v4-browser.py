@@ -44,9 +44,10 @@ def snapshot(page,name,width,baseline):
     if not baseline:assert result['document']<=width+1 and result['body']<=width+1,result
 def inventory(page,baseline):
     measures=[]
+    started=time.perf_counter()
     ms=goto(page,'/','.hp-enterprise')
     expect(page.locator('#v2-home-brokers .hp-broker-line').first).to_be_visible(timeout=45000)
-    measures.append({'page':'home','shellMs':ms,'dataReadyMs':round(page.evaluate('performance.now()'))})
+    measures.append({'page':'home','shellMs':ms,'dataReadyMs':round((time.perf_counter()-started)*1000)})
     if not baseline:
         expect(page.locator('#hp-broker-finder')).to_be_visible()
         expect(page.locator('#hp-upcoming-high')).to_have_attribute('aria-busy','false',timeout=45000)
@@ -56,16 +57,19 @@ def inventory(page,baseline):
         assert all(x=='High' for x in page.locator('#hp-upcoming-high .hp-event-impact').all_text_contents())
     for w in WIDTHS:snapshot(page,'home',w,baseline)
     page.set_viewport_size({'width':1440,'height':900})
+    started=time.perf_counter()
     ms=goto(page,'/brokers','#results');directory_ready(page)
-    measures.append({'page':'directory','shellMs':ms,'dataReadyMs':round(page.evaluate('performance.now()'))})
+    measures.append({'page':'directory','shellMs':ms,'dataReadyMs':round((time.perf_counter()-started)*1000)})
     slugs=page.locator('#results [data-broker-card]').evaluate_all('(els)=>els.map(e=>e.dataset.brokerCard)')
     assert len(slugs)>=2,slugs
     for w in WIDTHS:snapshot(page,'directory',w,baseline)
     page.set_viewport_size({'width':1440,'height':900})
-    ms=goto(page,'/brokers/'+slugs[0],'.bp-enterprise');measures.append({'page':'profile','shellMs':ms,'dataReadyMs':round(page.evaluate('performance.now()'))})
+    started=time.perf_counter()
+    ms=goto(page,'/brokers/'+slugs[0],'.bp-enterprise');measures.append({'page':'profile','shellMs':ms,'dataReadyMs':round((time.perf_counter()-started)*1000)})
     for w in WIDTHS:snapshot(page,'profile',w,baseline)
     page.set_viewport_size({'width':1440,'height':900})
-    ms=goto(page,'/brokers/compare?selected='+','.join(slugs[:2]),'.bc-table');measures.append({'page':'comparison','shellMs':ms,'dataReadyMs':round(page.evaluate('performance.now()'))})
+    started=time.perf_counter()
+    ms=goto(page,'/brokers/compare?selected='+','.join(slugs[:2]),'.bc-table');measures.append({'page':'comparison','shellMs':ms,'dataReadyMs':round((time.perf_counter()-started)*1000)})
     for w in WIDTHS:snapshot(page,'comparison',w,baseline)
     page.set_viewport_size({'width':1440,'height':900})
     goto(page,'/broker-safety','.rs-enterprise')
@@ -74,7 +78,10 @@ def inventory(page,baseline):
     goto(page,'/category/promotions-bonuses','.pm-enterprise')
     expect(page.locator('#pm-count')).not_to_have_text(re.compile('Loading'),timeout=45000)
     for w in WIDTHS:snapshot(page,'promotions',w,baseline)
-    print('V4_TIMINGS '+json.dumps({'baseline':baseline,'observations':measures,'method':'fresh navigation; actual production data, baseline/candidate local changed assets'}),flush=True)
+    page.set_viewport_size({'width':1440,'height':900})
+    goto(page,'/brokers?rated=1','#results');directory_ready(page)
+    for w in WIDTHS:snapshot(page,'reviews',w,baseline)
+    print('V4_TIMINGS '+json.dumps({'baseline':baseline,'observations':measures,'method':'elapsed per route transition to visible data, same live sources, single observations, not Core Web Vitals'}),flush=True)
     return slugs
 with sync_playwright() as p:
     b=p.chromium.launch()
@@ -108,6 +115,17 @@ with sync_playwright() as p:
     expect(q.locator('#fx-broker-search')).to_have_value('zzzz-no-published-broker-987654')
     q.get_by_role('button',name='Clear all filters',exact=True).click()
     assert q.locator('#results [data-broker-card]').count()>=2
+    # Enumerate published profiles via all directory pages.
+    all_slugs=set()
+    total=int(re.search(r'\d+',q.locator('#pb-results-count').inner_text()).group())
+    while True:
+        all_slugs.update(q.locator('#results [data-broker-card]').evaluate_all('(els)=>els.map(e=>e.dataset.brokerCard)'))
+        nxt=q.get_by_role('button',name='Next page',exact=True)
+        if nxt.is_disabled():break
+        nxt.click()
+    assert len(all_slugs)==total,(len(all_slugs),total)
+    first=q.get_by_role('button',name='First page',exact=True)
+    if not first.is_disabled():first.click()
     q.locator('#pb-grid-view').click();expect(q.locator('.bd-cards')).to_be_visible()
     q.locator('#pb-list-view').click();expect(q.locator('.bd-table')).to_be_visible()
     q.locator('[data-select-broker]').nth(0).check();q.locator('[data-select-broker]').nth(1).check()
@@ -121,14 +139,36 @@ with sync_playwright() as p:
     goto(q,'/brokers/'+slugs[0],'.bp-enterprise')
     for key in ['fees','platforms','accounts','regulation','funding','promotions','reviews','sources','overview']:
         tab=q.locator('.bp-tabs [data-pp-tab="'+key+'"]');tab.click();expect(tab).to_have_attribute('aria-pressed','true')
-    goto(q,'/',' .hp-enterprise')
+    for slug in sorted(all_slugs):
+        goto(q,'/brokers/'+slug,'.bp-enterprise')
+        expect(q.locator('.bp-hero h1')).to_be_visible()
+        assert q.locator('.bp-tabs [data-pp-tab]').count()>=9
+        assert q.locator('.bp-hero a[href^="#/brokers/compare"]').count()>=1
+        q.set_viewport_size({'width':320,'height':900})
+        assert q.evaluate('document.documentElement.scrollWidth<=innerWidth+1 && document.body.scrollWidth<=innerWidth+1'),slug
+        q.set_viewport_size({'width':1440,'height':900})
+        print('V4_PROFILE '+slug+' PASS',flush=True)
+    goto(q,'/','.hp-enterprise')
     assert q.locator('#nav .fx-nav-primary').count()==7
     assert q.locator('footer a[href="#/economic-calendar"]').count()>=1
+    footer_routes=q.locator('footer a[href^="#/"]').evaluate_all('(a)=>[...new Set(a.map(x=>x.getAttribute("href").slice(1)))]')
+    for route in footer_routes:
+        if route.startswith('/dashboard') or route.startswith('/admin'):continue
+        q.goto(URL+'#'+route,wait_until='domcontentloaded',timeout=45000)
+        q.wait_for_function("()=>!document.body.classList.contains('route-boot') && !!document.querySelector('main h1,main h2') && !document.querySelector('main .fx-route-loading,main .fx-public-boot')",timeout=45000)
+        assert not q.get_by_role('heading',name=re.compile('^(Page not found|Unable to open page)$')).count(),route
+        print('V4_FOOTER_ROUTE '+route+' PASS',flush=True)
+    goto(q,'/','#hp-broker-finder')
+    q.get_by_label('Broker name',exact=True).focus()
+    expect(q.get_by_label('Broker name',exact=True)).to_be_focused()
+    q.keyboard.press('Tab')
+    assert q.evaluate('document.activeElement.closest("#hp-broker-finder")!==null')
+    print('V4_PUBLIC_SCOPE '+json.dumps({'profiles':len(all_slugs),'footerRoutes':len(footer_routes),'finderKeyboard':True}),flush=True)
     # Public authentication gate only; no synthetic private roles.
     q.goto(URL+'#/admin/overview',wait_until='domcontentloaded')
     q.wait_for_url(re.compile(r'#/login(?:\?.*)?$'),timeout=30000)
     assert not q.locator('.ws-admin-enterprise').count()
-    print('V4_INTERACTIONS '+json.dumps({'finder':True,'persistentFilters':True,'comparison':True,'profileSections':True,'footer':True,'publicAuthGate':True,'widths':WIDTHS,'pageCount':6}),flush=True)
+    print('V4_INTERACTIONS '+json.dumps({'finder':True,'persistentFilters':True,'comparison':True,'profileSections':True,'footer':True,'publicAuthGate':True,'widths':WIDTHS,'pageCount':7}),flush=True)
     q.close();b.close()
     for engine in ['firefox','webkit']:
         b=getattr(p,engine).launch();q=make(b)
