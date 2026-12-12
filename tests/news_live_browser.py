@@ -1,5 +1,5 @@
 """Candidate browser acceptance against genuine read-only production news data."""
-import pathlib
+import pathlib, os
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright,expect
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -14,7 +14,8 @@ with sync_playwright() as pw:
         if path=="/news/":route.fulfill(status=200,content_type="text/html; charset=utf-8",body=(ROOT/"news/index.html").read_bytes())
         elif path=="/pages/app.js":route.fulfill(status=200,content_type="application/javascript; charset=utf-8",body=(ROOT/"pages/app.js").read_bytes())
         else:route.continue_()
-    ctx.route(ORIGIN+"/**",candidate)
+    if not os.environ.get("NEWS_PRODUCTION"):ctx.route(ORIGIN+"/**",candidate)
+    ctx.add_init_script("""window.__newsSpeech=[];const speech={getVoices:()=>[],addEventListener:()=>{},removeEventListener:()=>{},speak:u=>{window.__newsSpeech.push({text:u.text,volume:u.volume,rate:u.rate});},cancel:()=>{},pause:()=>{window.__newsPaused=true},resume:()=>{window.__newsPaused=false}};Object.defineProperty(window,'speechSynthesis',{value:speech,configurable:true});""")
     page=ctx.new_page()
     page.goto(ORIGIN+"/news/",wait_until="domcontentloaded",timeout=60000)
     terminal=page.locator("#fx-news-live")
@@ -48,7 +49,17 @@ with sync_playwright() as pw:
         expect(audio).to_have_attribute("aria-pressed","false")
         audio.click()
         expect(audio).to_have_attribute("aria-pressed","true")
+        terminal.get_by_role("button",name="Read latest",exact=True).click()
+        assert page.evaluate("window.__newsSpeech.length") == 1
+        assert page.evaluate("window.__newsSpeech[0].text.length") > 8
+        terminal.get_by_role("button",name="Pause audio",exact=True).click()
+        assert page.evaluate("window.__newsPaused") is True
+        terminal.get_by_role("button",name="Resume audio",exact=True).click()
+        assert page.evaluate("window.__newsPaused") is False
+        terminal.get_by_role("checkbox",name="In-site alerts").check()
+        terminal.get_by_role("checkbox",name="In-site alerts").uncheck()
         audio.click()
+        print("NEWS_AUDIO_BROWSER_API PASS (mock speech output; real voice audibility not tested)",flush=True)
     for w in WIDTHS:
         page.set_viewport_size({"width":w,"height":950})
         page.wait_for_timeout(200)
