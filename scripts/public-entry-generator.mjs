@@ -47,6 +47,6 @@ export function generatePublicEntries(template,manifest){
  }
  entries['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+routes.map(r=>'  <url><loc>'+origin+path(r)+'</loc></url>').join('\n')+'\n</urlset>\n';
  // Let crawlers read the legacy noindex shell. Robots.txt is not an authorization boundary.
- entries['robots.txt']='User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\nSitemap: '+origin+'/news-articles-sitemap.xml\n';
+ entries['robots.txt']='User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\nSitemap: '+origin+'/news-articles-sitemap.xml\nSitemap: '+origin+'/news-sitemap.xml\n';
  return entries;
 }
