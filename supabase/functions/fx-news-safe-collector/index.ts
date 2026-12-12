@@ -43,6 +43,30 @@ async function rpc(name:string,body:unknown){
  return await r.json();
 }
 type Claim={source_id:string;endpoint:string;lease:string};
+async function govEnrich(c:Claim,atom:string,robots:string){
+ const candidates=await rpc("news_engine_gov_candidates",{p_source:c.source_id,p_lease:c.lease,p_xml:atom});
+ if(!Array.isArray(candidates)||candidates.length>3)throw Error("invalid_candidates");
+ const org=new URL(c.endpoint).searchParams.get("organisations[]");
+ const items:string[]=[];
+ const escape=(x:string)=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ for(const link of candidates){
+  if(typeof link!=="string"||!/^https:\/\/www\.gov\.uk\/government\/(news|speeches)\/[a-z0-9-]+$/.test(link))continue;
+  const path=new URL(link).pathname,url="https://www.gov.uk/api/content"+path;
+  if(!robotsAllowed(robots,url))continue;
+  try{
+   const res=await fetch(url,{method:"GET",redirect:"error",signal:AbortSignal.timeout(3000),headers:{"User-Agent":UA,"Accept":"application/json"}});
+   if(res.status!==200){await res.body?.cancel().catch(()=>{});continue;}
+   const doc=JSON.parse(await readBounded(res,maxBytes));
+   const orgs=[...(Array.isArray(doc.links?.organisations)?doc.links.organisations:[]),...(Array.isArray(doc.links?.primary_publishing_organisation)?doc.links.primary_publishing_organisation:[])];
+   if(doc.base_path!==path||doc.locale!=="en"||doc.withdrawn_notice||!orgs.some(x=>x?.base_path==="/government/organisations/"+org))continue;
+   if(typeof doc.title!=="string"||typeof doc.first_published_at!=="string"||!/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(doc.first_published_at))continue;
+   const d=Date.parse(doc.first_published_at);
+   if(!Number.isFinite(d)||d<Date.now()-30*86400000||d>Date.now()+300000)continue;
+   items.push("<item><title>"+escape(doc.title)+"</title><link>"+escape(link)+"</link><pubDate>"+escape(doc.first_published_at)+"</pubDate></item>");
+  }catch{continue;}
+ }
+ return "<rss><channel>"+items.join("")+"</channel></rss>";
+}
 async function collect(c:Claim){
  let status="transport_failed",http:number|null=null,xml:string|null=null;
  try{
@@ -50,7 +74,7 @@ async function collect(c:Claim){
  else{
  const robots=await get(new URL(c.endpoint).origin+"/robots.txt",256000);
  if(robots.status!==404&&(robots.status!==200||!robotsAllowed(robots.text,c.endpoint)))status="robots_restricted";
- else{const feed=await get(c.endpoint,maxBytes);http=feed.status;status=http===200?"ok":"http_failed";xml=http===200?feed.text:null;}
+ else{const feed=await get(c.endpoint,maxBytes);http=feed.status;status=http===200?"ok":"http_failed";xml=http===200?feed.text:null;if(xml&&new URL(c.endpoint).hostname==="www.gov.uk")xml=await govEnrich(c,xml,robots.text);}
  }}catch{status="transport_failed";}
  try{return await rpc("news_engine_edge_finish",{p_source:c.source_id,p_lease:c.lease,p_status:status,p_http:http,p_xml:xml});}
  catch{return {status:"database_finish_failed"};}
