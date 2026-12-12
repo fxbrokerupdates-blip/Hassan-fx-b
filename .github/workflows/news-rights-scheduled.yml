@@ -1,0 +1,17 @@
+name: Scheduled news rights evidence worker
+on:
+  push:
+    branches: [global-ai-news-engine-v1]
+    paths: ['.github/workflows/news-rights-scheduled.yml']
+  schedule:
+    - cron: '2,17,32,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: bounded-news-rights-worker
+  cancel-in-progress: false
+jobs:
+  rights:
+    uses: fxbrokerupdates-blip/Hassan-fx-b/.github/workflows/news-rights-reusable.yml@c2e9ba010c8cd912cf715f2c733a7259e624b2b8
