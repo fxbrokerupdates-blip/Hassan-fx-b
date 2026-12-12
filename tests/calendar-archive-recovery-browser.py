@@ -13,6 +13,8 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={'width':1440,'height':900},timezone_id='Asia/Kuala_Lumpur')
     if os.environ.get('GITHUB_EVENT_NAME')=='pull_request':
         page.route('**/calendar-api.js*',lambda route:route.fulfill(content_type='application/javascript',body=(ROOT/'pages/calendar-api.js').read_bytes()))
+    errors=[]
+    page.on('pageerror',lambda error:errors.append(str(error)))
     page.clock.install()
     fail={'database':True,'remote':True}
     attempts={'database':0,'remote':0}
@@ -58,14 +60,17 @@ with sync_playwright() as p:
     fail['database']=True
     fail['remote']=True
     before=dict(attempts)
+    before_clock=page.evaluate('Date.now()')
     page.clock.fast_forward(965000)
     page.clock.run_for(2000)
+    after_clock=page.evaluate('Date.now()')
+    assert after_clock-before_clock>=965000,(before_clock,after_clock)
     try:
         expect(stale).to_be_visible(timeout=30000)
         assert attempts['database']>before['database'] and attempts['remote']>before['remote'], (before,attempts)
         retained()
     except Exception:
-        print('ARCHIVE_OUTAGE_DIAGNOSTICS '+json.dumps({'before':before,'after':attempts,'statuses':page.locator('#fx-calendar [role=status]').all_text_contents()}),flush=True)
+        print('ARCHIVE_OUTAGE_DIAGNOSTICS '+json.dumps({'before':before,'after':attempts,'beforeClock':before_clock,'afterClock':after_clock,'pageErrors':errors,'statuses':page.locator('#fx-calendar [role=status]').all_text_contents()}),flush=True)
         raise
     fail['database']=False
     fail['remote']=False
