@@ -65,7 +65,7 @@ def inspect(j):
 def main():
     start=time.monotonic()
     jobs=call("claim")
-    if jobs==[] and os.environ.get("FX_NEWS_HOST_TOKEN"):
+    if jobs==[] and (os.environ.get("FX_NEWS_HOST_TOKEN") or os.environ.get("FX_NEWS_SCHEDULED")=="1"):
         print("No eligible work or host quota reached",flush=True);return
     if not isinstance(jobs,list) or not 1<=len(jobs)<=250:raise SystemExit("No eligible queue lease")
     print("CLAIMED",len(jobs),flush=True)
