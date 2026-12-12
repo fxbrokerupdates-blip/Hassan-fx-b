@@ -1,0 +1,17 @@
+name: Pinned authorized feed fallback
+on:
+  workflow_call:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 366d64d1f1d94e6aa7d28e7b65bf2b045dea2896
+          persist-credentials: false
+      - run: python3 -m py_compile scripts/news_authorized_collector.py scripts/news_rights_runner.py scripts/news_bulk_discovery.py
+      - run: python3 scripts/news_authorized_collector.py
