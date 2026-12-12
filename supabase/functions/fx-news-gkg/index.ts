@@ -29,16 +29,23 @@ Deno.serve(async(req)=>{
  const index=DEC.decode(await download(HOST+"/gdeltv2/lastupdate.txt",8192));
  const line=index.split(/\r?\n/).map(x=>/^(\d+) ([a-f0-9]{32}) https?:\/\/data\.gdeltproject\.org\/gdeltv2\/(\d{14})\.gkg\.csv\.zip$/.exec(x.trim())).find(Boolean);
  if(!line)throw Error("index");
- file=line[3];const date=stamp(file);if(!date||!Number.isFinite(Date.parse(date))||Math.abs(Date.now()-Date.parse(date))>86400000)throw Error("date");
- if(job.last_file===file){status="unchanged";}else{
- const size=Number(line[1]);if(size<1||size>MAX)throw Error("size");
- const raw=await download(HOST+"/gdeltv2/"+file+".gkg.csv.zip",MAX);bytes=raw.length;if(bytes!==size)throw Error("length");
+ const latest=line[3],date=stamp(latest);if(!date||!Number.isFinite(Date.parse(date))||Math.abs(Date.now()-Date.parse(date))>86400000)throw Error("date");
+ const latestMs=Date.parse(date),previous=job.last_file?stamp(job.last_file):null;
+ if(job.last_file&&(!previous||!Number.isFinite(Date.parse(previous))))throw Error("cursor");
+ const previousMs=previous?Date.parse(previous):null;
+ if(previousMs!==null&&(latestMs-previousMs)>7*86400000){status="catchup_window_exceeded";throw Error("catchup_window_exceeded");}
+ if(previousMs!==null&&previousMs>=latestMs){file=job.last_file;status="unchanged";}else{
+ const target=previousMs===null?latestMs:previousMs+900000;
+ if(target>latestMs||target%900000!==0)throw Error("cursor_alignment");
+ file=new Date(target).toISOString().replace(/[-:T]/g,"").slice(0,14);
+ const size=file===latest?Number(line[1]):null;if(size!==null&&(size<1||size>MAX))throw Error("size");
+ const raw=await download(HOST+"/gdeltv2/"+file+".gkg.csv.zip",MAX);bytes=raw.length;if(size!==null&&bytes!==size)throw Error("length");
  const csv=DEC.decode(await unzip(raw,file));
  for(const line of csv.split("\n")){if(!line.trim())continue;scanned++;if(scanned>50000)throw Error("row_limit");const f=line.split("\t",9);if(f.length<9||f[2]!=="1"||!relevant.test(f[7]))continue;matched++;
  if(rows.length>=1000)continue;
  try{const u=new URL(f[4]);if(!["http:","https:"].includes(u.protocol)||u.username||u.password||u.port||!/[a-z]{2,}$/i.test(u.hostname))continue;u.hash="";for(const k of [...u.searchParams.keys()])if(/^utm_|^(fbclid|gclid)$/i.test(k))u.searchParams.delete(k);const t=stamp(f[1]);if(!t||u.href.length>2048)continue;rows.push({url:u.href,domain:u.hostname.toLowerCase().replace(/^www\./,""),seen_at:t});}catch{continue;}
  }
  status="ok";}
- }catch{if(status!=="restricted")status="retry";}
+ }catch{if(!["restricted","catchup_window_exceeded"].includes(status))status="retry";}
  try{return response(200,await rpc("news_gkg_finish",{p_lease:job.lease,p_file:file,p_status:status,p_scanned:scanned,p_matched:matched,p_bytes:bytes,p_rows:status==="ok"?rows:[],p_retry:retry}));}catch{return response(503,{status:"finish_failed"});}
 });
