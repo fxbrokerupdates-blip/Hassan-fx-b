@@ -1,0 +1,17 @@
+name: Pinned rights-evidence worker
+on:
+  workflow_call:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 38f2236b1cbfe1eefac3f719dc3ca874481e0c52
+          persist-credentials: false
+      - run: python3 -m py_compile scripts/news_rights_runner.py scripts/news_bulk_discovery.py
+      - run: python3 scripts/news_rights_runner.py
