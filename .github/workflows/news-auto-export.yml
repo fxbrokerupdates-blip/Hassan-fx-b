@@ -1,0 +1,37 @@
+name: Public article automatic export acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['scripts/news-article-sync.mjs','scripts/news-article-export.mjs','.github/workflows/news-auto-export.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: news-public-export
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/news-article-sync.mjs
+      - run: node scripts/news-article-export.mjs
+      - run: node scripts/check-public-seo.mjs
+      - run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as E
+          import json
+          from pathlib import Path
+          r=json.loads(Path('seo/news-public-articles.json').read_text())
+          for a in r:
+              p=Path('news')/a['slug']/'index.html'
+              assert p.is_file() and p.stat().st_size>1000
+          for file in ('news-articles-sitemap.xml','news-sitemap.xml'):
+              E.parse(file)
+          print('NEWS_SYNC_XML PASS')
+          PY
