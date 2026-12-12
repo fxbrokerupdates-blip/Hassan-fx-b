@@ -2,10 +2,10 @@ name: Original news article route acceptance
 on:
   pull_request:
     branches: [main]
-    paths: ['seo/news-public-articles.json','scripts/news-article-export.mjs','news/**/index.html','.github/workflows/news-article-export.yml']
+    paths: ['seo/news-public-articles.json','scripts/news-article-export.mjs','news/**/index.html','news-articles-sitemap.xml','.github/workflows/news-article-export.yml']
   push:
     branches: [main]
-    paths: ['seo/news-public-articles.json','scripts/news-article-export.mjs','news/**/index.html','.github/workflows/news-article-export.yml']
+    paths: ['seo/news-public-articles.json','scripts/news-article-export.mjs','news/**/index.html','news-articles-sitemap.xml','.github/workflows/news-article-export.yml']
 permissions:
   contents: read
 jobs:

@@ -21,3 +21,6 @@ for(const a of rows){assert.ok(validArticle(a),'Unsafe or incomplete article');a
 for(const a of rows){const file='news/'+a.slug+'/index.html',html=renderArticle(a,rows);
 if(process.argv.includes('--write')){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);}else assert.equal(fs.readFileSync(file,'utf8'),html,'Generated article drift '+a.slug);}
 console.log('NEWS_ARTICLE_EXPORT PASS '+rows.length+' original reports; '+rows.filter(a=>!a.noindex).length+' indexable');
+
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+rows.filter(a=>!a.noindex).map(a=>'  <url><loc>https://www.forexbrokerupdates.com/news/'+a.slug+'/</loc><lastmod>'+a.updated_at.slice(0,10)+'</lastmod></url>').join('\n')+'\n</urlset>\n';
+if(process.argv.includes('--write'))fs.writeFileSync('news-articles-sitemap.xml',sitemap);else assert.equal(fs.readFileSync('news-articles-sitemap.xml','utf8'),sitemap,'Article sitemap drift');
