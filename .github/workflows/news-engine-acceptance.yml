@@ -52,6 +52,7 @@ jobs:
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install chromium
       - run: NEWS_PRODUCTION=1 python tests/news_live_browser.py
+      - run: python tests/news_article_production.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
