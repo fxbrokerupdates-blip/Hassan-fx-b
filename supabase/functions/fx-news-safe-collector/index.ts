@@ -1,6 +1,8 @@
 // Candidate: authenticated, fixed publisher allowlist, no redirect following or arbitrary URLs.
 const allowed=new Set([
  "https://www.federalreserve.gov/feeds/press_monetary.xml",
+ "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+ "https://www.bankofcanada.ca/content_type/press-releases/feed/",
  ...["hm-treasury","hm-revenue-customs","department-for-business-and-trade","competition-and-markets-authority","uk-export-finance"].map(s=>"https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D="+s)
 ]);
 const UA="FXBrokerUpdatesBot/1.0 (+https://www.forexbrokerupdates.com/about/)";
@@ -32,6 +34,7 @@ function robotsAllowed(text:string,url:string){
 }
 async function get(url:string,limit:number){
  const r=await fetch(url,{method:"GET",redirect:"error",signal:AbortSignal.timeout(7000),headers:{"User-Agent":UA,"Accept":"application/rss+xml, application/atom+xml, application/xml, text/plain"}});
+ if(r.status===200&&limit===maxBytes&&!/xml|rss|atom/i.test(r.headers.get("content-type")||"")){await r.body?.cancel();throw Error("invalid_feed_content_type");}
  const text=r.status===200?await readBounded(r,limit):"";if(r.status!==200)await r.body?.cancel().catch(()=>{});
  return {status:r.status,text};
 }
