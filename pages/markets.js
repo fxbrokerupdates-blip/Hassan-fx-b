@@ -71,21 +71,86 @@ const stamp=r=>r?esc(r.period):'Unavailable';
 const cell=r=>r?'<strong>'+esc(pct(r.value))+'</strong><small>'+stamp(r)+'</small>':'<small>Unavailable</small>';
 const annualCell=r=>r?'<strong>'+esc(pct(r.value))+'</strong><small>'+esc(r.period.slice(0,4))+'</small>':'<small>Unavailable</small>';
 const sourceNote=()=>'<p class="fx-market-note">Sources: '+macroLink(macroSources.BIS,'BIS central bank policy rates')+' · '+macroLink(macroSources['World Bank'],'World Bank World Development Indicators')+' · '+macroLink(macroSources.ECB,'ECB Data Portal')+'. BIS rates are selected representative policy instruments (including target-range midpoint where applicable); they are not real-time and are subject to revisions. BIS data are freely accessible here and are not investment advice or an endorsement. World Bank annual indicators may lag and are not monthly release values. See '+macroLink('https://data.worldbank.org/summary-terms-of-use','World Bank data terms')+' and '+macroLink('https://data.bis.org/help/legal','BIS terms')+'.</p>';
+function macroValid(r){return r&&r.value!==null&&r.value!==undefined&&r.value!==''&&Number.isFinite(Number(r.value))&&/^\d{4}-\d{2}-\d{2}$/.test(r.period)&&Number.isFinite(Date.parse(r.period));}
+function macroSummary(rows){const valid=rows.filter(macroValid).sort((a,b)=>b.period.localeCompare(a.period));return {latest:valid[0]||null,previous:valid[1]||null,changed:valid.find(r=>Number(r.value)!==Number(valid[0]?.value))||null};}
+async function macroHistory(fetchPage,params,isCurrent){
+ const rows=[];let cursor=null;
+ for(let pageIndex=0;pageIndex<100;pageIndex++){
+  if(!isCurrent())return null;
+  const filter={...params,order:'period.desc',limit:'250'};
+  if(cursor)filter.period='lt.'+cursor;
+  const batch=await fetchPage('macro_observations',filter);
+  if(!isCurrent())return null;
+  if(!Array.isArray(batch))throw Error('Invalid observations');
+  if(!batch.length)return rows;
+  const last=batch.at(-1).period;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(last)||(cursor&&last>=cursor))throw Error('Invalid history cursor');
+  rows.push(...batch);cursor=last;
+  if(batch.length<250)return rows;
+ }
+ throw Error('Historical range exceeds safe request budget');
+}
 async function macroPage(kind){
  const isBanks=kind==='banks';
- page(isBanks?'Central Banks':'Economic Data Center',nav()+'<p class="fx-market-note">Official historical data · No login required · No estimates invented. The observation date is displayed alongside each rate.</p><div class="fx-market-widget" id="fx-macro-dashboard" aria-live="polite">Loading official observations…</div>'+sourceNote()+'<div class="fx-market-widget" id="fx-macro-history"><h2>Historical data</h2><div class="fx-macro-controls"><label>Economy <select id="fx-macro-area">'+banks.map(([k,cc,n])=>'<option value="'+k+'">'+esc(cc+' · '+n)+'</option>').join('')+'</select></label><label>Indicator <select id="fx-macro-indicator"><option value="policy_rate">Policy rate (BIS)</option>'+macroIndicators.map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('')+'<option value="deposit_rate">ECB deposit rate (EUR only)</option></select></label></div><div data-macro-history aria-live="polite">Loading historical data…</div></div>');
+ const countryNames={US:'United States',XM:'Euro Area',GB:'United Kingdom',JP:'Japan',AU:'Australia',NZ:'New Zealand',CA:'Canada',CH:'Switzerland'};
+ const economies=isBanks?banks:[...banks.map(([k,cc,,url])=>[k,cc,countryNames[k],url]),['CN','CNY','China','']];
+ page(isBanks?'Central Banks':'Economic Data Center',nav()+'<p class="fx-market-note">Latest available official observations. Annual indicators and daily policy rates are separate series.</p><div class="fx-market-widget" id="fx-macro-dashboard" aria-live="polite">Loading official observations…</div>'+sourceNote()+'<div class="fx-market-widget fx-macro-v1" id="fx-macro-history"><h2>Historical data</h2><div class="fx-macro-controls"><label>Economy <select id="fx-macro-area">'+economies.map(([k,cc,n])=>'<option value="'+k+'">'+esc(cc+' · '+n)+'</option>').join('')+'</select></label><label>Indicator <select id="fx-macro-indicator"><option value="policy_rate">Policy rate</option>'+macroIndicators.map(([k,n])=>'<option value="'+k+'">'+esc(n)+' (annual)</option>').join('')+'<option value="deposit_rate">Deposit facility rate (EUR only)</option></select></label><label>Range <select id="fx-macro-range"><option value="all">All available</option><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="10">10 years</option><option value="20">20 years</option></select></label><button type="button" class="btn outline" data-macro-full>Fullscreen</button></div><div data-macro-history aria-live="polite">Loading historical data…</div></div>');
  const host=document.getElementById('fx-macro-dashboard'),history=document.getElementById('fx-macro-history');
- let seq=0; const area=history.querySelector('#fx-macro-area'), indicator=history.querySelector('#fx-macro-indicator');
+ let seq=0;const area=history.querySelector('#fx-macro-area'),indicator=history.querySelector('#fx-macro-indicator'),range=history.querySelector('#fx-macro-range');
  if(!isBanks)indicator.value='gdp_growth';
- async function loadHistory(){const token=++seq,box=history.querySelector('[data-macro-history]'),ind=indicator.value,geo=area.value,provider=ind==='policy_rate'?'BIS':ind==='deposit_rate'?'ECB':'World Bank';box.textContent='Loading historical observations…';
- if(ind==='deposit_rate'&&geo!=='XM'){box.textContent='Select EUR for the ECB deposit facility rate.';return;}
- try{const rows=await rest('macro_observations',{select:'period,value',provider:'eq.'+provider,area:'eq.'+geo,indicator:'eq.'+ind,order:'period.desc',limit:'400'});if(!history.isConnected||token!==seq)return;if(!rows.length){box.textContent='No observations available.';return;}const valid=rows.filter(r=>r.value!==null&&Number.isFinite(Number(r.value)));const points=valid.slice().reverse();const annual=provider==='World Bank';const max=Math.max(...points.map(r=>Number(r.value))),min=Math.min(...points.map(r=>Number(r.value))),span=max-min||1;const coords=points.map((r,i)=>[20+(points.length===1?0:i/(points.length-1)*560),145-(Number(r.value)-min)/span*120]);const path=coords.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join(' ');const svg='<svg role="img" aria-label="Historical observation trend" viewBox="0 0 600 175" class="fx-macro-chart"><path d="M20 25 H580 M20 85 H580 M20 145 H580" stroke="#dbe3eb" fill="none"/><path d="'+path+'" stroke="#b58a3b" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"/><circle cx="'+coords.at(-1)[0].toFixed(1)+'" cy="'+coords.at(-1)[1].toFixed(1)+'" r="3" fill="#b58a3b"/></svg>';
- const last=valid[0],prior=valid.find(r=>Number(r.value)!==Number(last.value));box.innerHTML='<div class="fx-macro-trend"><strong>'+esc(pct(last.value))+'</strong><small>Latest observation: '+esc(annual?last.period.slice(0,4):last.period)+' · '+esc(provider)+'</small><small>Previous distinct value: '+(prior?esc(pct(prior.value))+' ('+esc(annual?prior.period.slice(0,4):prior.period)+')':'Unavailable in loaded history')+'</small></div>'+svg+'<div class="fx-macro-axis"><span>'+esc(annual?points[0].period.slice(0,4):points[0].period)+'</span><span>'+esc(pct(min))+' to '+esc(pct(max))+'</span><span>'+esc(annual?last.period.slice(0,4):last.period)+'</span></div><details><summary>View historical observations ('+valid.length+')</summary><div class="fx-macro-table"><table><thead><tr><th>Period</th><th>Value (%)</th></tr></thead><tbody>'+valid.map(r=>'<tr><td>'+esc(annual?r.period.slice(0,4):r.period)+'</td><td>'+esc(pct(r.value))+'</td></tr>').join('')+'</tbody></table></div></details>';
- }catch(e){if(history.isConnected&&token===seq)box.textContent='Historical data unavailable. Please retry later.';}}
- area.addEventListener('change',loadHistory);indicator.addEventListener('change',loadHistory);loadHistory();
- try{const rows=await rest('macro_latest',{select:'provider,area,indicator,period,value',limit:'100'});if(!host.isConnected)return;const find=(p,g,i)=>rows.find(r=>r.provider===p&&r.area===g&&r.indicator===i);
- host.innerHTML='<h2>'+(isBanks?'Major central bank rates':'Annual economic indicators')+'</h2><div class="fx-macro-table"><table><thead><tr><th>Currency / central bank</th>'+(isBanks?'<th>BIS policy rate</th><th>ECB deposit rate</th><th>Official policy / calendar</th>':macroIndicators.map(([,n])=>'<th>'+esc(n)+'</th>').join(''))+'</tr></thead><tbody>'+banks.map(([g,cc,name,url])=>'<tr><td><b>'+esc(cc)+'</b><small>'+esc(name)+'</small></td>'+(isBanks?'<td>'+cell(find('BIS',g,'policy_rate'))+'</td><td>'+(g==='XM'?cell(find('ECB',g,'deposit_rate')):'—')+'</td><td>'+macroLink(url,'Official source ↗')+'</td>':macroIndicators.map(([k])=>'<td>'+annualCell(find('World Bank',g,k))+'</td>').join(''))+'</tr>').join('')+'</tbody></table></div>'+(isBanks?'<p class="fx-market-note">Meeting dates: use the official bank calendars above or '+a('/economic-calendar','Economic Calendar')+'. The dashboard does not infer future decisions.</p>':'<p class="fx-market-note">Annual GDP, CPI and unemployment series are not substitutes for live GDP/CPI releases, NFP, PPI or forecasts. Missing values remain unavailable.</p>');
- }catch(e){if(host.isConnected)host.textContent='Official data unavailable. Please refresh to retry.';}}
+ const full=history.querySelector('[data-macro-full]');
+ if(!document.fullscreenEnabled||!history.requestFullscreen)full.hidden=true;
+ full.addEventListener('click',async()=>{try{if(document.fullscreenElement===history)await document.exitFullscreen();else await history.requestFullscreen();}catch{full.textContent='Fullscreen unavailable';}});
+ history.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement===history?'Exit fullscreen':'Fullscreen';});
+ async function loadHistory(){
+  const token=++seq,box=history.querySelector('[data-macro-history]'),ind=indicator.value,geo=area.value,provider=ind==='policy_rate'?'BIS':ind==='deposit_rate'?'ECB':'World Bank';
+  const current=()=>history.isConnected&&token===seq;
+  box.textContent='Loading historical observations…';
+  if(ind==='deposit_rate'&&geo!=='XM'){box.textContent='Select EUR for the deposit facility rate.';return;}
+  try{
+   const rows=await macroHistory(rest,{select:'period,value',provider:'eq.'+provider,area:'eq.'+geo,indicator:'eq.'+ind},current);
+   if(!current()||!rows)return;
+   const {latest,previous,changed}=macroSummary(rows);
+   if(!latest){box.textContent='No verified observations available for this series.';return;}
+   const annual=provider==='World Bank',label=r=>annual?r.period.slice(0,4):r.period;
+   const cutoff=new Date(latest.period+'T00:00:00Z');if(range.value!=='all'){cutoff.setUTCFullYear(cutoff.getUTCFullYear()-Number(range.value));}
+   const filtered=rows.filter(r=>range.value==='all'||r.period>=cutoff.toISOString().slice(0,10)).sort((a,b)=>a.period.localeCompare(b.period));
+   const valid=filtered.filter(macroValid);
+   const change=previous?Number(latest.value)-Number(previous.value):null;
+   box.innerHTML='<div class="fx-macro-trend"><strong>'+esc(pct(latest.value))+'</strong><small>Latest observation: '+esc(label(latest))+' · '+(annual?'Annual':'Daily')+'</small><small>Previous observation: '+(previous?esc(pct(previous.value))+' ('+esc(label(previous))+')':'Unavailable')+'</small><small>Change: '+(change===null?'Unavailable':esc(change.toLocaleString('en',{maximumFractionDigits:3,signDisplay:'exceptZero'}))+' pp')+'</small><small>Previous changed value: '+(changed?esc(pct(changed.value))+' ('+esc(label(changed))+')':'Unavailable')+'</small></div><div class="fx-macro-chart-tools"><button type="button" data-zoom="in">Zoom in</button><button type="button" data-zoom="out">Zoom out</button><button type="button" data-zoom="left">Earlier</button><button type="button" data-zoom="right">Later</button><button type="button" data-zoom="reset">Reset</button></div><div data-macro-plot></div><output data-macro-point aria-live="off"></output><label class="fx-macro-scrub">Inspect observation <input type="range" min="0" value="0" data-macro-scrub aria-label="Inspect observation"></label><details><summary>Historical observations ('+valid.length+')</summary><div class="fx-macro-table"><table><thead><tr><th>Period</th><th>Value (%)</th></tr></thead><tbody data-macro-rows></tbody></table></div><div class="fx-macro-chart-tools"><button type="button" data-macro-prev>Previous page</button><span data-macro-page></span><button type="button" data-macro-next>Next page</button></div></details>';
+   let lo=0,hi=filtered.length,tablePage=0;
+   const plot=box.querySelector('[data-macro-plot]'),scrub=box.querySelector('[data-macro-scrub]'),output=box.querySelector('[data-macro-point]');
+   function render(){
+    const windowRows=filtered.slice(lo,hi),points=windowRows.filter(macroValid);
+    if(!points.length){plot.textContent='No valid values in this range.';scrub.disabled=true;output.textContent='';return;}
+    scrub.disabled=false;
+    const values=points.map(r=>Number(r.value)),min=Math.min(...values),max=Math.max(...values),span=max-min||1;
+    const first=Date.parse(windowRows[0].period),last=Date.parse(windowRows.at(-1).period),timeSpan=last-first||1;
+    const x=r=>64+(Date.parse(r.period)-first)/timeSpan*828,y=r=>208-(max===min?.5:(Number(r.value)-min)/span)*180;
+    let pen=false,d='';
+    for(const r of windowRows){if(!macroValid(r)){pen=false;continue;}d+=(pen?' L':' M')+x(r).toFixed(2)+' '+y(r).toFixed(2);pen=true;}
+    const ticks=Array.from({length:5},(_,i)=>{const v=max-(max-min)*i/4,yy=28+i*45;return '<path d="M64 '+yy+' H892" stroke="currentColor" opacity=".13"/><text x="58" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" font-size="11">'+esc(pct(v))+'</text>';}).join('');
+    plot.innerHTML='<svg class="fx-macro-chart" role="img" aria-label="Historical trend; inspect observations with the slider below" viewBox="0 0 920 245">'+ticks+'<path d="'+d+'" stroke="#b58a3b" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><text x="64" y="234" fill="currentColor" font-size="11">'+esc(label(windowRows[0]))+'</text><text x="892" y="234" text-anchor="end" fill="currentColor" font-size="11">'+esc(label(windowRows.at(-1)))+'</text><line data-cross x1="0" x2="0" y1="28" y2="208" stroke="currentColor" stroke-dasharray="4 4"/><circle data-point r="4" fill="#b58a3b" stroke="currentColor"/></svg>';
+    const svg=plot.querySelector('svg'),line=svg.querySelector('[data-cross]'),dot=svg.querySelector('[data-point]');
+    function inspect(i){const r=points[Math.max(0,Math.min(points.length-1,i))];scrub.value=String(points.indexOf(r));line.setAttribute('x1',x(r));line.setAttribute('x2',x(r));dot.setAttribute('cx',x(r));dot.setAttribute('cy',y(r));output.textContent=label(r)+' · '+pct(r.value);}
+    scrub.max=String(points.length-1);scrub.oninput=()=>inspect(Number(scrub.value));inspect(points.length-1);
+    svg.onpointermove=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const matrix=svg.getScreenCTM();if(!matrix)return;const local=p.matrixTransform(matrix.inverse());let left=0,right=points.length-1;while(left<right){const mid=(left+right)>>1;if(x(points[mid])<local.x)left=mid+1;else right=mid;}if(left>0&&Math.abs(x(points[left-1])-local.x)<Math.abs(x(points[left])-local.x))left--;inspect(left);};
+    const n=filtered.length,w=hi-lo;box.querySelector('[data-zoom="in"]').disabled=w<=Math.min(5,n);box.querySelector('[data-zoom="out"]').disabled=w===n;box.querySelector('[data-zoom="left"]').disabled=lo===0;box.querySelector('[data-zoom="right"]').disabled=hi===n;
+   }
+   box.querySelectorAll('[data-zoom]').forEach(button=>button.addEventListener('click',()=>{const n=filtered.length,w=hi-lo,step=Math.max(1,Math.floor(w/4));switch(button.dataset.zoom){case 'in':lo=hi-Math.max(Math.min(5,n),Math.floor(w*.65));break;case 'out':lo=Math.max(0,lo-step);hi=Math.min(n,hi+step);break;case 'left':{const shift=Math.min(lo,step);lo-=shift;hi-=shift;break;}case 'right':{const shift=Math.min(n-hi,step);lo+=shift;hi+=shift;break;}default:lo=0;hi=n;}render();}));
+   const descending=valid.slice().reverse(),prevBtn=box.querySelector('[data-macro-prev]'),nextBtn=box.querySelector('[data-macro-next]');
+   function table(){const count=Math.max(1,Math.ceil(descending.length/50));box.querySelector('[data-macro-rows]').innerHTML=descending.slice(tablePage*50,tablePage*50+50).map(r=>'<tr><td>'+esc(label(r))+'</td><td>'+esc(pct(r.value))+'</td></tr>').join('');box.querySelector('[data-macro-page]').textContent=(tablePage+1)+' / '+count;prevBtn.disabled=tablePage===0;nextBtn.disabled=tablePage>=count-1;}
+   prevBtn.onclick=()=>{tablePage--;table();};nextBtn.onclick=()=>{tablePage++;table();};render();table();
+  }catch(e){if(current())box.textContent='Historical data temporarily unavailable. Change the selection to retry.';}
+ }
+ area.addEventListener('change',loadHistory);indicator.addEventListener('change',loadHistory);range.addEventListener('change',loadHistory);loadHistory();
+ try{
+  const rows=await rest('macro_latest',{select:'provider,area,indicator,period,value',limit:'100'});if(!host.isConnected)return;
+  const find=(p,g,i)=>rows.find(r=>r.provider===p&&r.area===g&&r.indicator===i);
+  host.innerHTML='<h2>'+(isBanks?'Major central bank rates':'Annual economic indicators')+'</h2>'+(!isBanks?'<div class="fx-macro-controls"><label>Country or currency <input type="search" data-macro-search placeholder="Search economies"></label></div>':'')+'<div class="fx-macro-table"><table><thead><tr><th>Currency / economy</th>'+(isBanks?'<th>BIS policy rate</th><th>ECB deposit rate</th><th>Official policy / calendar</th>':macroIndicators.map(([,n])=>'<th>'+esc(n)+'</th>').join(''))+'</tr></thead><tbody>'+economies.map(([g,cc,name,url])=>'<tr><td><b>'+esc(cc)+'</b><small>'+esc(name)+'</small></td>'+(isBanks?'<td>'+cell(find('BIS',g,'policy_rate'))+'</td><td>'+(g==='XM'?cell(find('ECB',g,'deposit_rate')):'—')+'</td><td>'+macroLink(url,'Official source ↗')+'</td>':macroIndicators.map(([k])=>'<td>'+annualCell(find('World Bank',g,k))+'</td>').join(''))+'</tr>').join('')+'</tbody></table></div>'+(isBanks?'<p class="fx-market-note">Meeting dates: use the official bank calendars above or '+a('/economic-calendar','Economic Calendar')+'. The dashboard does not infer future decisions.</p>':'<p class="fx-market-note">Annual GDP, CPI and unemployment series are not substitutes for monthly or quarterly releases. Missing values remain unavailable.</p>');
+  const search=host.querySelector('[data-macro-search]');if(search)search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();host.querySelectorAll('tbody tr').forEach(tr=>{tr.hidden=!tr.cells[0].textContent.toLowerCase().includes(q);});});
+ }catch(e){if(host.isConnected)host.textContent='Official data temporarily unavailable. Please refresh to retry.';}
+}
 
 
 const currencies=['USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF'];

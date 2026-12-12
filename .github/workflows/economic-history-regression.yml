@@ -1,0 +1,37 @@
+name: Economic history regression
+on:
+  pull_request:
+    branches: [main]
+    paths: ['pages/markets.js','pages/markets.css','tests/macro-history.test.mjs','tests/economic-history-browser.py','.github/workflows/economic-history-regression.yml']
+  push:
+    branches: [main]
+    paths: ['pages/markets.js','pages/markets.css','tests/macro-history.test.mjs','tests/economic-history-browser.py','.github/workflows/economic-history-regression.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check pages/markets.js
+      - run: node --test tests/macro-history.test.mjs
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/economic-history-browser.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: economic-history-evidence
+          path: economic-history-evidence/
+          if-no-files-found: warn
