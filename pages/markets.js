@@ -96,7 +96,7 @@ function macroComparison(rows,areas){
  const valid=rows.filter(r=>areas.includes(r.area)&&macroValid(r));
  if(!valid.length)return {periods:[],common:[],matrix:[],unit:'',frequency:'',label:'',rights:'',source:''};
  const first=valid[0],unit=first.unit,frequency=first.frequency,code=first.source_series;
- if(!unit||!['annual','monthly'].includes(frequency)||!code||valid.some(r=>r.unit!==unit||r.frequency!==frequency||r.source_series!==code))throw Error('Incompatible comparison series');
+ if(!unit||!['annual','monthly','daily'].includes(frequency)||!code||valid.some(r=>r.unit!==unit||r.frequency!==frequency||r.source_series!==code))throw Error('Incompatible comparison series');
  const byArea=new Map(areas.map(x=>[x,new Map()]));
  for(const r of valid){const map=byArea.get(r.area);if(map.has(r.period))throw Error('Duplicate reference period');map.set(r.period,Number(r.value));}
  const periods=[...new Set(valid.map(r=>r.period))].sort(),matrix=periods.map(period=>({period,values:areas.map(a=>byArea.get(a).has(period)?byArea.get(a).get(period):null)})),common=matrix.filter(r=>r.values.every(v=>v!==null));
@@ -104,11 +104,11 @@ function macroComparison(rows,areas){
 }
 async function macroGlobalRows(fetchPage,params,current){
  const rows=[];
- for(let i=0;i<20;i++){
+ for(let i=0;i<24;i++){
   if(!current())return null;
-  const batch=await fetchPage('rpc/macro_global_history',{...params,order:'period.asc,area.asc',limit:'250',offset:String(i*250)});
+  const batch=await fetchPage('rpc/macro_global_history',{...params,order:'period.asc,area.asc',limit:'500',offset:String(i*500)});
   if(!current())return null;
-  if(!Array.isArray(batch)||batch.length>250)throw Error('Invalid global history page');
+  if(!Array.isArray(batch)||batch.length>500)throw Error('Invalid global history page');
   rows.push(...batch);
   if(batch.length<250)return rows;
  }
@@ -116,7 +116,7 @@ async function macroGlobalRows(fetchPage,params,current){
 }
 function macroNumber(value,unit,compact=false){
  if(value===null||value===undefined||!Number.isFinite(value))return 'Unavailable';
- return value.toLocaleString('en',{maximumFractionDigits:3,...(compact?{notation:'compact'}:{})})+(/percent/.test(unit)?'%':'');
+ return value.toLocaleString('en',{maximumFractionDigits:3,...(compact?{notation:'compact'}:{})})+(unit==='percentage points'?' pp':/percent/.test(unit)?'%':'');
 }
 async function globalMacroPanel(panel,isBanks){
  panel.innerHTML='<h2>Global economic series & comparison</h2><p role="status" data-global-status>Loading verified series catalog…</p>';
@@ -148,7 +148,7 @@ async function globalMacroPanel(panel,isBanks){
   if(range.value==='custom'){start.disabled=end.disabled=false;return;}
   start.disabled=end.disabled=true;end.value=last;
   if(range.value==='all')start.value=m?.first_period||'1960-01-01';
-  else{const d=new Date(last+'T00:00:00Z');if(m?.frequency==='monthly')d.setUTCMonth(d.getUTCMonth()-Number(range.value)*12+1);else d.setUTCFullYear(d.getUTCFullYear()-Number(range.value)+1);start.value=d.toISOString().slice(0,10);}
+  else{const d=new Date(last+'T00:00:00Z');if(m?.frequency==='monthly')d.setUTCMonth(d.getUTCMonth()-Number(range.value)*12+1);else if(m?.frequency==='daily'){d.setUTCFullYear(d.getUTCFullYear()-Number(range.value));d.setUTCDate(d.getUTCDate()+1);}else d.setUTCFullYear(d.getUTCFullYear()-Number(range.value)+1);start.value=d.toISOString().slice(0,10);}
  }
  async function load(){
   const token=++seq,current=()=>panel.isConnected&&token===seq,areas=chosen.filter(Boolean),meta=indicators.find(x=>x.key===indicator.value);
@@ -156,22 +156,23 @@ async function globalMacroPanel(panel,isBanks){
   if(!areas.length||new Set(areas).size!==areas.length){status.textContent='Select distinct economies (maximum four).';return;}
   if(!meta||Number(meta.observations)===0){status.textContent='No verified comparable observations for this indicator yet. The catalog entry is retained; no values are simulated.';return;}
   if(!start.value||!end.value||start.value>end.value||start.value<'1960-01-01'||end.value>today){status.textContent='Select a valid date range.';return;}
+  if(meta.frequency==='daily'&&!areas.includes('XM')){status.textContent='This ECB series is available for the Euro area only. Select Euro area to view its genuine history.';return;}
   status.textContent='Loading actual reference periods…';
   try{
    const rows=await macroGlobalRows(rest,{p_areas:areas.join(','),p_indicator:meta.key,p_start:start.value,p_end:end.value},current);
    if(!current()||!rows)return;
    const c=macroComparison(rows,areas);
    if(!c.matrix.length){status.textContent='No verified observations for the selected economies and period.';return;}
-   const names=areas.map(a=>selections.find(x=>x.area===a)?.label||a),last=c.common.at(-1),prev=c.common.at(-2),label=r=>c.frequency==='monthly'?r.period.slice(0,7):r.period.slice(0,4);
+   const names=areas.map(a=>selections.find(x=>x.area===a)?.label||a),last=c.common.at(-1),prev=c.common.at(-2),label=r=>c.frequency==='daily'?r.period:c.frequency==='monthly'?r.period.slice(0,7):r.period.slice(0,4);
    const vals=c.matrix.flatMap(x=>x.values.filter(v=>v!==null)),lo=Math.min(...vals),hi=Math.max(...vals),span=hi-lo||1;
    const t0=Date.parse(c.periods[0]),t1=Date.parse(c.periods.at(-1)),x=r=>72+(Date.parse(r.period)-t0)/(t1-t0||1)*800,y=v=>216-(hi===lo?.5:(v-lo)/span)*180;
    const colors=['#153855','#a38146','#217e76','#725397'];
-   const interval=(a,b)=>{const d=new Date(a+'T00:00:00Z');if(c.frequency==='annual')d.setUTCFullYear(d.getUTCFullYear()+1);else d.setUTCMonth(d.getUTCMonth()+1);return d.toISOString().slice(0,10)===b;};
+   const interval=(a,b)=>{const d=new Date(a+'T00:00:00Z');if(c.frequency==='annual')d.setUTCFullYear(d.getUTCFullYear()+1);else if(c.frequency==='monthly')d.setUTCMonth(d.getUTCMonth()+1);else d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)===b;};
    const ticks=Array.from({length:5},(_,i)=>{const yy=36+i*45,v=hi-(hi-lo)*i/4;return '<path d="M72 '+yy+' H872" stroke="currentColor" opacity=".12"/><text x="66" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="currentColor">'+esc(macroNumber(v,c.unit,true))+'</text>';}).join('');
-   const lines=areas.map((a,i)=>{let d='',previous=null;for(const row of c.matrix){const v=row.values[i];if(v===null){previous=null;continue;}d+=(previous&&interval(previous,row.period)?' L':' M')+x(row).toFixed(2)+' '+y(v).toFixed(2);previous=row.period;}const points=c.matrix.filter(r=>r.values[i]!==null).map(r=>'<circle cx="'+x(r).toFixed(2)+'" cy="'+y(r.values[i]).toFixed(2)+'" r="2" fill="'+colors[i]+'"/>').join('');return '<path d="'+d+'" fill="none" stroke="'+colors[i]+'" stroke-width="2" vector-effect="non-scaling-stroke"/>'+points;}).join('');
-   const rights=/^https:\/\/(?:data\.worldbank\.org\/indicator\/[A-Z0-9.]+|data\.bis\.org\/help\/legal)$/.test(c.rights)?macroLink(c.rights,'Source & reuse terms'):'Source terms unavailable';
+   const lines=areas.map((a,i)=>{let d='',previous=null;for(const row of c.matrix){const v=row.values[i];if(v===null){previous=null;continue;}d+=(previous&&interval(previous,row.period)?' L':' M')+x(row).toFixed(2)+' '+y(v).toFixed(2);previous=row.period;}const points=c.matrix.filter((r,j)=>r.values[i]!==null&&(c.matrix.length<=1000||j%Math.ceil(c.matrix.length/1000)===0||j===c.matrix.length-1)).map(r=>'<circle cx="'+x(r).toFixed(2)+'" cy="'+y(r.values[i]).toFixed(2)+'" r="2" fill="'+colors[i]+'"/>').join('');return '<path d="'+d+'" fill="none" stroke="'+colors[i]+'" stroke-width="2" vector-effect="non-scaling-stroke"/>'+points;}).join('');
+   const rights=/^https:\/\/(?:data\.worldbank\.org\/indicator\/[A-Z0-9.]+|data\.bis\.org\/help\/legal|data\.ecb\.europa\.eu\/data\/datasets\/(?:FM|YC)\/[A-Z0-9._]+)$/.test(c.rights)?macroLink(c.rights,'Source & reuse terms'):'Source terms unavailable';
    status.textContent=c.label+' · '+c.frequency+' · '+c.unit+' · '+c.matrix.length+' reference periods';
-   result.innerHTML='<div class="fx-macro-trend"><strong>'+(last?'Latest common period: '+esc(label(last)):'No common period across all selected economies')+'</strong><small>'+esc(c.sourceUpdated?'Source dataset updated '+c.sourceUpdated:'Source publication timestamp not supplied')+'</small></div><div class="fx-global-legend">'+areas.map((a,i)=>'<span><i style="background:'+colors[i]+'"></i><b>'+esc(names[i])+'</b>'+(last?' · '+esc(macroNumber(last.values[i],c.unit)):'')+(prev?' · previous '+esc(macroNumber(prev.values[i],c.unit))+' · change '+esc(c.unit.includes('percent')?(last.values[i]-prev.values[i]).toLocaleString('en',{maximumFractionDigits:3})+' pp':macroNumber(last.values[i]-prev.values[i],c.unit)):'')+'</span>').join('')+'</div><svg class="fx-macro-chart" viewBox="0 0 920 252" role="img" aria-label="Comparable observed series, gaps not interpolated">'+ticks+lines+'<text x="72" y="239" font-size="11" fill="currentColor">'+esc(label(c.matrix[0]))+'</text><text x="872" y="239" font-size="11" text-anchor="end" fill="currentColor">'+esc(label(c.matrix.at(-1)))+'</text><line data-global-cross x1="0" x2="0" y1="36" y2="216" stroke="currentColor" stroke-dasharray="4 4"/></svg><label class="fx-macro-scrub">Inspect reference period <input type="range" min="0" max="'+(c.matrix.length-1)+'" value="'+(c.matrix.length-1)+'" data-global-inspect></label><output data-global-point></output><details open><summary>Historical comparison table ('+c.matrix.length+' periods)</summary><div class="fx-macro-table"><table><thead><tr><th>Period</th>'+names.map(n=>'<th>'+esc(n)+'</th>').join('')+'</tr></thead><tbody data-global-rows></tbody></table></div><div class="fx-macro-chart-tools"><button data-global-prev type="button">Previous</button><span data-global-page></span><button data-global-next type="button">Next</button></div></details><p class="fx-market-note">Source: '+esc(c.frequency==='monthly'?'Bank for International Settlements (BIS)':'World Bank, World Development Indicators')+' · '+esc(c.source)+' · '+rights+'. Reference periods are not publication dates. No investment recommendation.</p>';
+   result.innerHTML='<div class="fx-macro-trend"><strong>'+(last?'Latest common period: '+esc(label(last)):'No common period across all selected economies')+'</strong><small>'+esc(c.sourceUpdated?'Source dataset updated '+c.sourceUpdated:'Source publication timestamp not supplied')+'</small></div><div class="fx-global-legend">'+areas.map((a,i)=>'<span><i style="background:'+colors[i]+'"></i><b>'+esc(names[i])+'</b>'+(last?' · '+esc(macroNumber(last.values[i],c.unit)):'')+(prev?' · previous '+esc(macroNumber(prev.values[i],c.unit))+' · change '+esc(c.unit.includes('percent')?(last.values[i]-prev.values[i]).toLocaleString('en',{maximumFractionDigits:3})+' pp':macroNumber(last.values[i]-prev.values[i],c.unit)):'')+'</span>').join('')+'</div><svg class="fx-macro-chart" viewBox="0 0 920 252" role="img" aria-label="Comparable observed series, gaps not interpolated">'+ticks+lines+'<text x="72" y="239" font-size="11" fill="currentColor">'+esc(label(c.matrix[0]))+'</text><text x="872" y="239" font-size="11" text-anchor="end" fill="currentColor">'+esc(label(c.matrix.at(-1)))+'</text><line data-global-cross x1="0" x2="0" y1="36" y2="216" stroke="currentColor" stroke-dasharray="4 4"/></svg><label class="fx-macro-scrub">Inspect reference period <input type="range" min="0" max="'+(c.matrix.length-1)+'" value="'+(c.matrix.length-1)+'" data-global-inspect></label><output data-global-point></output><details open><summary>Historical comparison table ('+c.matrix.length+' periods)</summary><div class="fx-macro-table"><table><thead><tr><th>Period</th>'+names.map(n=>'<th>'+esc(n)+'</th>').join('')+'</tr></thead><tbody data-global-rows></tbody></table></div><div class="fx-macro-chart-tools"><button data-global-prev type="button">Previous</button><span data-global-page></span><button data-global-next type="button">Next</button></div></details><p class="fx-market-note">Source: '+esc(c.frequency==='daily'?'European Central Bank (ECB)':c.frequency==='monthly'?'Bank for International Settlements (BIS)':'World Bank, World Development Indicators')+' · '+esc(c.source)+' · '+rights+'. Reference periods are not publication dates. No investment recommendation.</p>';
    const slider=q('[data-global-inspect]'),cross=q('[data-global-cross]'),point=q('[data-global-point]'),svg=result.querySelector('svg');
    function inspect(idx){const row=c.matrix[Math.max(0,Math.min(c.matrix.length-1,idx))];cross.setAttribute('x1',x(row));cross.setAttribute('x2',x(row));slider.value=String(c.matrix.indexOf(row));point.textContent=label(row)+' · '+names.map((n,i)=>n+': '+macroNumber(row.values[i],c.unit)).join(' · ');}
    slider.oninput=()=>inspect(Number(slider.value));svg.onpointermove=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const mt=svg.getScreenCTM();if(!mt)return;const px=pt.matrixTransform(mt.inverse()).x;let best=0;for(let i=1;i<c.matrix.length;i++)if(Math.abs(x(c.matrix[i])-px)<Math.abs(x(c.matrix[best])-px))best=i;inspect(best);};inspect(c.matrix.length-1);
