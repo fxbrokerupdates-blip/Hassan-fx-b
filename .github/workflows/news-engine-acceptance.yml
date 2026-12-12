@@ -2,7 +2,7 @@ name: Global News Engine acceptance
 on:
   pull_request:
     branches: [main]
-    paths: ['scripts/news_bulk_discovery.py','tests/news_bulk_acceptance.py','tests/news_live_browser.py','pages/app.js','supabase/news-engine/**','.github/workflows/news-engine-acceptance.yml']
+    paths: ['scripts/news_bulk_discovery.py','scripts/news_bulk_pipeline_v2.py','tests/news_bulk_pipeline_v2_acceptance.py','tests/news_bulk_acceptance.py','tests/news_live_browser.py','pages/app.js','supabase/news-engine/**','.github/workflows/news-engine-acceptance.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +15,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tests/news_bulk_acceptance.py
+      - run: python3 tests/news_bulk_pipeline_v2_acceptance.py
+      - run: python3 scripts/news_bulk_pipeline_v2.py --checkpoint "$RUNNER_TEMP/news-v2.sqlite" --directory fdic --offset 0
       - run: python3 scripts/news_bulk_discovery.py --require-verified 1 --output news-source-evidence.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
