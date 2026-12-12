@@ -218,10 +218,34 @@ function loadArchive(){
  return historyCache;
  })().finally(()=>{historyPending=null;});return historyPending;
 }
+// Reconcile only source-proven BEA prior-period vintages; keep all stored observations intact.
+function reconcileBeaPrevious(rows){
+ const eligible=r=>r?.provider==='BEA'&&r.currency==='USD'&&r.release_stage==='initial'&&typeof r.series_key==='string'&&typeof r.metric==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(r.reference_period)&&/^https:\/\/www\.bea\.gov\/news\/\d{4}\/personal-income-and-outlays-[a-z]+-\d{4}$/.test(r.source_url)&&Number.isFinite(Date.parse(r.released_at))&&/^[+-]?\d+(?:\.\d+)?%$/.test(r.value_text);
+ const key=r=>JSON.stringify([r.series_key,r.metric,r.reference_period]);
+ const groups=new Map();
+ for(const r of rows){if(!eligible(r))continue;const k=key(r);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r);}
+ const excluded=new Set();
+ for(const group of groups.values()){
+  const originals=group.filter(r=>r.value_kind==='actual');
+  if(originals.length!==1)continue;
+  const current=originals[0],same=r=>r.released_at===current.released_at;
+  const priorValues=group.filter(r=>r.value_kind==='previous'&&same(r));
+  const revisions=group.filter(r=>r.value_kind==='revised_previous'&&same(r));
+  if(priorValues.length!==2||revisions.length!==1)continue;
+  const revised=revisions[0];if(revised.source_url!==current.source_url)continue;
+  const redundant=priorValues.find(r=>r.value_text===revised.value_text&&r.source_url===revised.source_url);
+  const original=priorValues.find(r=>r.value_text!==revised.value_text&&r.source_url!==revised.source_url);
+  if(!redundant||!original)continue;
+  const [year,month]=current.reference_period.split('-').map(Number),priorPeriod=new Date(Date.UTC(year,month-2,1)).toISOString().slice(0,7);
+  const evidence=(groups.get(JSON.stringify([current.series_key,current.metric,priorPeriod]))||[]).filter(r=>r.value_kind==='actual'&&Date.parse(r.released_at)<Date.parse(current.released_at));
+  if(evidence.length===1&&evidence[0].source_url===original.source_url&&evidence[0].value_text===original.value_text)excluded.add(redundant);
+ }
+ return rows.filter(r=>!excluded.has(r));
+}
 function retainedCalendarRows(data,live,now){
  if(!data||!Array.isArray(data.rows)||data.rows.length>25000)return live;
  const groups=new Map();
- for(const r of data.rows){
+ for(const r of reconcileBeaPrevious(data.rows)){
   if(!r||historySources[r.provider]?.[0]!==r.currency||typeof r.metric!=='string'||typeof r.series_key!=='string'||!['actual','previous','revised_previous'].includes(r.value_kind)||typeof r.value_text!=='string'||!/^[+-]?\d+(?:\.\d+)?%(?: annualized)?$/.test(r.value_text)||typeof r.source_url!=='string'||!r.source_url.startsWith('https://'+historySources[r.provider][1]+'/')||!/^\d{4}(?:-(?:\d{2}(?:-\d{2})?|Q[1-4]))?$/.test(r.reference_period)||!['initial','advance','second','third','revised','decision','final'].includes(r.release_stage))continue;
   const stamp=Date.parse(r.released_at);if(!Number.isFinite(stamp)||stamp>=now-48*3600000)continue;
   const utc=new Date(stamp).toISOString(),key=[r.provider,r.currency,r.series_key,r.reference_period,r.release_stage,utc].join('|');
@@ -266,7 +290,7 @@ function historyRows(data,e,now=Date.now()){
  if(!metric&&e.provider==='Bank of Canada'&&e.name==='Bank of Canada interest rate announcement')metric='Announced target for overnight rate';
  if(!metric&&e.provider==='BEA'&&/^GDP — Q[1-4] (advance|second|third) estimate$/.test(e.name))metric='Real GDP, seasonally adjusted annual rate';
  if(!metric)return [];
- const exact=rows.filter(r=>r.metric===metric),keys=new Set(exact.map(r=>r.series_key));if(keys.size!==1)return [];
+ const exact=reconcileBeaPrevious(rows.filter(r=>r.metric===metric)),keys=new Set(exact.map(r=>r.series_key));if(keys.size!==1)return [];
  const byRelease=new Map(),conflicts=new Set();
  for(const r of exact){
   const id=[r.released_at,r.reference_period,r.release_stage].join('|');
