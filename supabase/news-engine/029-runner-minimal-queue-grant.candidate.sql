@@ -1,0 +1,1 @@
+grant select(domain,state) on fx_news_evidence.candidate_review_queue to service_role;
