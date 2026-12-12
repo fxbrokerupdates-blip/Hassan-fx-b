@@ -69,8 +69,12 @@ jobs:
               for name,width,height in [('desktop',1440,900),('mobile',390,844)]:
                   page=browser.new_page(viewport={'width':width,'height':height},is_mobile=(name=='mobile'),has_touch=(name=='mobile'),timezone_id='Asia/Kuala_Lumpur')
                   if os.environ.get('GITHUB_EVENT_NAME')=='pull_request':
+                      def serve_candidate(asset,kind):
+                          def serve(route):
+                              route.fulfill(content_type=kind,body=Path('pages',asset).read_bytes())
+                          return serve
                       for asset,kind in [('calendar-api.js','application/javascript'),('design-system.css','text/css')]:
-                          page.route('**/'+asset+'*',lambda route,a=asset,k=kind:route.fulfill(content_type=k,body=Path('pages',a).read_bytes()))
+                          page.route('**/'+asset+'*',serve_candidate(asset,kind))
                   if REQUIRE_ARCHIVE_STATUS:
                       page.clock.install()
                   network={}
