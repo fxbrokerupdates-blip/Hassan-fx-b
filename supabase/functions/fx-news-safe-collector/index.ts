@@ -49,6 +49,11 @@ async function rpc(name:string,body:unknown){
  return await r.json();
 }
 type Claim={source_id:string;endpoint:string;lease:string;policy_allowed?:boolean};
+// GOV.UK returns an empty withdrawn_notice object for live content. Reject actual notices and unknown shapes.
+function isWithdrawn(doc:any){
+ const notice=doc.withdrawn_notice;
+ return doc.withdrawn===true||!(notice===undefined||notice===null||(typeof notice==="object"&&!Array.isArray(notice)&&Object.keys(notice).length===0));
+}
 async function govEnrich(c:Claim,atom:string,robots:string){
  const candidates=await rpc("news_engine_gov_candidates",{p_source:c.source_id,p_lease:c.lease,p_xml:atom});
  if(!Array.isArray(candidates)||candidates.length>3)throw Error("invalid_candidates");
@@ -64,7 +69,7 @@ async function govEnrich(c:Claim,atom:string,robots:string){
    if(res.status!==200){unavailable++;await res.body?.cancel().catch(()=>{});continue;}
    const doc=JSON.parse(await readBounded(res,maxBytes));
    const orgs=[...(Array.isArray(doc.links?.organisations)?doc.links.organisations:[]),...(Array.isArray(doc.links?.primary_publishing_organisation)?doc.links.primary_publishing_organisation:[])];
-   if(doc.base_path!==path||doc.locale!=="en"||doc.withdrawn_notice||!orgs.some(x=>x?.base_path==="/government/organisations/"+org)){identity++;continue;}
+   if(doc.base_path!==path||doc.locale!=="en"||isWithdrawn(doc)||!orgs.some(x=>x?.base_path==="/government/organisations/"+org)){identity++;continue;}
    if(typeof doc.title!=="string"||typeof doc.first_published_at!=="string"||!/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(doc.first_published_at))continue;
    const d=Date.parse(doc.first_published_at);
    if(!Number.isFinite(d)||d<Date.now()-30*86400000||d>Date.now()+300000){dateRejected++;continue;}
