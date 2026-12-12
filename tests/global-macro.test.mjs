@@ -52,3 +52,21 @@ test('history handles a server page cap without skipping rows',async()=>{
  const result=await rows(async(table,p)=>data.slice(Number(p.offset),Number(p.offset)+250),{},()=>true);
  assert.deepEqual(Array.from(result,x=>x.i),data.map(x=>x.i));
 });
+
+test('weekly claims retain actual Saturday dates and gaps',()=>{
+ const r=compare([row('US','2026-11-07',215000,'claims','weekly','ETA539/InitialClaims/SA'),row('US','2026-11-14',218000,'claims','weekly','ETA539/InitialClaims/SA')],['US']);
+ assert.equal(r.frequency,'weekly');assert.equal(ctx.periodLabel(r.matrix[1].period,'weekly'),'2026-11-14');
+ assert.equal(ctx.adjacent('2026-11-07','2026-11-14','weekly'),true);
+ assert.equal(ctx.adjacent('2026-11-07','2026-11-21','weekly'),false);
+});
+test('observed catalog snapshot reconciles selected series and separately retained daily policy observations',()=>{
+ const d=JSON.parse(fs.readFileSync(new URL('./fixtures/global-macro-observed.json',import.meta.url),'utf8'));
+ assert.equal(d.indicators.filter(x=>x.target).length,63);
+ assert.equal(d.indicators.filter(x=>x.target&&Number(x.observations)>0).length,d.inventory.backed_targets);
+ assert.equal(d.indicators.reduce((sum,x)=>sum+Number(x.observations),0),Number(d.inventory.catalog_observations));
+ assert.equal(Number(d.inventory.catalog_observations)+Number(d.inventory.separate_daily_policy_observations),d.inventory.total);
+ assert.equal(d.inventory.total,d.inventory.unique_keys);
+ for(const k of ['deposit_rate','lending_facility_rate','bond_yield_2y','bond_yield_10y','gdp_deflator','cpi_mom','cpi_yoy','core_cpi_mom','core_cpi_yoy','ppi_mom','ppi_yoy','nonfarm_payrolls','average_hourly_earnings','employment_change','job_vacancies','initial_claims','continuing_claims']){
+   assert.ok(Number(d.indicators.find(x=>x.key===k)?.observations)>0,k);
+ }
+});
