@@ -1,0 +1,41 @@
+name: Global News Engine acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['scripts/news_bulk_discovery.py','tests/news_bulk_acceptance.py','tests/news_live_browser.py','pages/app.js','supabase/news-engine/**','.github/workflows/news-engine-acceptance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tests/news_bulk_acceptance.py
+      - run: python3 scripts/news_bulk_discovery.py --require-verified 1 --output news-source-evidence.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genuine-source-evidence
+          path: news-source-evidence.json
+          if-no-files-found: ignore
+  browser-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check pages/app.js
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/news_live_browser.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: news-browser-evidence
+          path: news-browser-evidence/
+          if-no-files-found: ignore

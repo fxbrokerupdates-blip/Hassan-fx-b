@@ -17,12 +17,12 @@ jobs:
       - name: Verify actual main domain publication
         run: |
           python3 - <<'PY'
-          import urllib.request, time, re
+          import urllib.request, urllib.error, time, re
           from pathlib import Path
           local=Path('pages')
           expected=local.joinpath('index.html').read_text()
           assets={}
-          for name in ('calendar-api.js','design-system.css','markets.js'):
+          for name in ('calendar-api.js','design-system.css','markets.js','app.js'):
               matches=set(re.findall(re.escape(name)+r'\?v=[A-Za-z0-9_-]+',expected))
               assert len(matches)==1, (name,matches)
               assets[name]=matches.pop()
@@ -44,12 +44,25 @@ jobs:
                   assert css==local.joinpath("design-system.css").read_text(), "Live CSS differs from checked-out version"
                   assert "col.fx-ec-col-event{width:37%}" in css
                   assert "showmytrades.com/api/public/calendar/v1" in client and "mergeForecast" in client and "forecastSource" in client
-                  assert "cell.colSpan=7" in client and "fx-ec-more" in client and "fx-ec-data-status" in client
+                  assert "cell.colSpan=7" in client and "fx-ec-more" in client
+                  assert "fx-ec-data-status" not in client and "Data information & downloads" not in client and "sourceDiagnostics" not in client
+                  assert "Data by Narwhal API" in client and "Data may be delayed. Forecasts are estimates." in client
                   code=read(assets["markets.js"])
                   assert code==local.joinpath("markets.js").read_text(), "Live market script differs from checked-out version"
                   cal=code.split("function calendar(){",1)[1].split("function heatmap(){",1)[0]
                   assert "FXCalendar.mount" in cal and "embed('fx-calendar'" not in cal and "How to read this calendar" in cal
-                  print("PASS actual GitHub Pages main domain serves native calendar assets; no TradingView calendar embed")
+                  app=read(assets["app.js"])
+                  assert app==local.joinpath("app.js").read_text(), "Live application script differs from checked-out version"
+                  private_paths=["/backend/calendar-api/narwhal-display.mjs","/backend/calendar-api/api/calendar/public.mjs","/SECURITY.html","/pages/calendar-release-state.test.mjs","/scripts/public-entry-generator.mjs"]
+                  for path in private_paths:
+                      for suffix in ("","?release="+assets["calendar-api.js"].split("=",1)[1]):
+                          try:
+                              request=urllib.request.Request("https://www.forexbrokerupdates.com"+path+suffix,headers={"Cache-Control":"no-cache"})
+                              with urllib.request.urlopen(request,timeout=15) as response:
+                                  raise AssertionError("Private implementation path still publicly served")
+                          except urllib.error.HTTPError as error:
+                              assert error.code in (403,404,410),error.code
+                  print("PASS main domain exact native calendar assets, required disclosures, and inaccessible implementation paths")
                   break
               except Exception as e:
                   print("Publication check",attempt+1,type(e).__name__,str(e),flush=True)

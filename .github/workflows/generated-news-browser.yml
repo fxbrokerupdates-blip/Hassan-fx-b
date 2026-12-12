@@ -1,0 +1,21 @@
+name: Generated article browser acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['tests/generated_news_browser.py','scripts/news-article-export.mjs','news/**/index.html','.github/workflows/generated-news-browser.yml']
+  push:
+    branches: [main]
+    paths: ['tests/generated_news_browser.py','scripts/news-article-export.mjs','news/**/index.html','.github/workflows/generated-news-browser.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.52.0
+      - run: python -m playwright install chromium
+      - run: python tests/generated_news_browser.py

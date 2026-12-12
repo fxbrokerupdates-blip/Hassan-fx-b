@@ -1,0 +1,72 @@
+"""Candidate browser acceptance against genuine read-only production news data."""
+import pathlib, os
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright,expect
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+ORIGIN="https://www.forexbrokerupdates.com"
+WIDTHS=[320,360,390,414,768,1024,1280,1366,1440,1920,2560]
+OUT=ROOT/"news-browser-evidence";OUT.mkdir(exist_ok=True)
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    ctx=browser.new_context(viewport={"width":1440,"height":950},timezone_id="Asia/Kuala_Lumpur")
+    def candidate(route):
+        path=urlparse(route.request.url).path
+        if path=="/news/":route.fulfill(status=200,content_type="text/html; charset=utf-8",body=(ROOT/"news/index.html").read_bytes())
+        elif path=="/pages/app.js":route.fulfill(status=200,content_type="application/javascript; charset=utf-8",body=(ROOT/"pages/app.js").read_bytes())
+        else:route.continue_()
+    if not os.environ.get("NEWS_PRODUCTION"):ctx.route(ORIGIN+"/**",candidate)
+    ctx.add_init_script("""window.__newsSpeech=[];const speech={getVoices:()=>[],addEventListener:()=>{},removeEventListener:()=>{},speak:u=>{window.__newsSpeech.push({text:u.text,volume:u.volume,rate:u.rate});},cancel:()=>{},pause:()=>{window.__newsPaused=true},resume:()=>{window.__newsPaused=false}};Object.defineProperty(window,'speechSynthesis',{value:speech,configurable:true});""")
+    page=ctx.new_page()
+    page.goto(ORIGIN+"/news/",wait_until="domcontentloaded",timeout=60000)
+    terminal=page.locator("#fx-news-live")
+    expect(terminal).to_be_visible(timeout=60000)
+    expect(terminal.locator(".fxnl-status")).to_contain_text("latest published",timeout=60000)
+    headlines=terminal.locator(".fxnl-row")
+    assert headlines.count()>0,"No genuine published news returned"
+    original=headlines.count()
+    terminal.get_by_role("searchbox",name="Search live headlines").fill("no-results-9a5d-test-only")
+    expect(terminal.locator(".fxnl-list")).to_contain_text("No published headlines match")
+    terminal.get_by_role("searchbox",name="Search live headlines").fill("")
+    assert headlines.count()==original
+    terminal.get_by_role("combobox",name="News impact").select_option("high")
+    assert headlines.count()<=original
+    terminal.get_by_role("combobox",name="News impact").select_option("")
+    terminal.get_by_role("combobox",name="Currency relevance").select_option("USD")
+    assert headlines.count()<=original
+    terminal.get_by_role("combobox",name="Currency relevance").select_option("")
+    terminal.get_by_role("checkbox",name="Breaking only").check()
+    assert headlines.count()<=original
+    terminal.get_by_role("checkbox",name="Breaking only").uncheck()
+    terminal.get_by_role("button",name="Pause",exact=True).click()
+    expect(terminal.get_by_role("button",name="Resume",exact=True)).to_be_visible()
+    terminal.get_by_role("button",name="Resume",exact=True).click()
+    expect(terminal.locator(".fxnl-status")).to_contain_text("latest published",timeout=60000)
+    terminal.get_by_role("button",name="Compact",exact=True).click()
+    expect(terminal).to_have_class("fxnl-compact")
+    terminal.get_by_role("button",name="Compact",exact=True).click()
+    audio=terminal.locator('[data-fxnl="audio"]')
+    if audio.is_enabled():
+        expect(audio).to_have_attribute("aria-pressed","false")
+        audio.click()
+        expect(audio).to_have_attribute("aria-pressed","true")
+        terminal.get_by_role("button",name="Read latest",exact=True).click()
+        assert page.evaluate("window.__newsSpeech.length") == 1
+        assert page.evaluate("window.__newsSpeech[0].text.length") > 8
+        terminal.get_by_role("button",name="Pause audio",exact=True).click()
+        assert page.evaluate("window.__newsPaused") is True
+        terminal.get_by_role("button",name="Resume audio",exact=True).click()
+        assert page.evaluate("window.__newsPaused") is False
+        terminal.get_by_role("checkbox",name="In-site alerts").check()
+        terminal.get_by_role("checkbox",name="In-site alerts").uncheck()
+        audio.click()
+        print("NEWS_AUDIO_BROWSER_API PASS (mock speech output; real voice audibility not tested)",flush=True)
+    for w in WIDTHS:
+        page.set_viewport_size({"width":w,"height":950})
+        page.wait_for_timeout(200)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),f"Page overflow at {w}px"
+        assert terminal.evaluate("(el)=>el.scrollWidth<=el.clientWidth+1"),f"Terminal overflow at {w}px"
+        page.screenshot(path=str(OUT/f"news-{w}.png"))
+        print(f"NEWS_VIEWPORT {w} PASS",flush=True)
+    print(f"NEWS_LIVE_CONTROLS PASS: {original} genuine published headlines",flush=True)
+    ctx.close()
+    browser.close()

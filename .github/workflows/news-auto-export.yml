@@ -1,0 +1,51 @@
+name: Native Pages article publishing
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/news-auto-export.yml','scripts/news-article-sync.mjs','scripts/news-article-export.mjs','scripts/check-pages-artifact.py','seo/news-public-articles.json','news/**/index.html']
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: native-pages-publication
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || vars.NEWS_NATIVE_PAGES == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/news-article-export.mjs && node scripts/check-public-seo.mjs
+      - name: Synchronize published original reports from public API
+        if: github.event_name != 'pull_request' && vars.NEWS_NATIVE_PAGES == 'true'
+        run: node scripts/news-article-sync.mjs && node scripts/news-article-export.mjs
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
+        with:
+          source: ./
+          destination: ./_site
+      - run: python scripts/check-pages-artifact.py
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: ./_site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.NEWS_NATIVE_PAGES == 'true'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy complete existing site
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
