@@ -1,0 +1,17 @@
+name: Scheduled authorized news transport fallback
+on:
+  push:
+    branches: [global-ai-news-engine-v1]
+    paths: ['.github/workflows/news-host-collector-scheduled.yml']
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: bounded-news-host-collector
+  cancel-in-progress: false
+jobs:
+  fallback:
+    uses: fxbrokerupdates-blip/Hassan-fx-b/.github/workflows/news-host-collector-reusable.yml@896cf22a1fcd80d5fe2cffbc9bd1751b205bad4a
