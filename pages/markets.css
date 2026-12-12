@@ -113,3 +113,20 @@ body.reference-public .mv-reference select{min-width:0;max-width:100%;width:auto
 
 /* Official release history: compact, scroll-safe on mobile. */
 .fx-ec-history{margin:12px 0;min-width:0}.fx-ec-history h3{font-size:15px;margin:0 0 6px}.fx-ec-history p{font-size:12px;line-height:1.45;margin:6px 0}.fx-ec-history-chart{display:block;width:100%;max-height:190px;margin:8px 0}.fx-ec-history-scroll{max-height:210px;overflow:auto;max-width:100%;border:1px solid rgba(130,130,130,.22);border-radius:6px}.fx-ec-history-scroll table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}.fx-ec-history-scroll th,.fx-ec-history-scroll td{padding:6px 8px;text-align:left;border-bottom:1px solid rgba(130,130,130,.15)}.fx-ec-history-scroll th{position:sticky;top:0;background:var(--card,#f7f8fa);color:#24344a}.fx-ec-detail{max-height:88vh;overflow:auto}.fx-ec-history-scroll a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* Economic history controls: scoped to the macro dashboard. */
+.fx-macro-v1{min-width:0;max-width:100%;color:#132946}
+.fx-macro-v1 .fx-macro-controls{align-items:end;gap:8px}
+.fx-macro-v1 .fx-macro-controls label{flex:1 1 150px;min-width:0}
+.fx-macro-v1 .fx-macro-controls select{max-width:none;width:100%}
+.fx-macro-v1 .fx-macro-chart{width:100%;height:auto;max-height:none;min-height:145px;color:#52637a}
+.fx-macro-v1 .fx-macro-chart-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.fx-macro-v1 .fx-macro-chart-tools button{font:inherit;font-size:12px;padding:7px 10px;border:1px solid #bacbdc;border-radius:6px;background:#fff;color:#132946;cursor:pointer}
+.fx-macro-v1 button:disabled{opacity:.45;cursor:default}
+.fx-macro-v1 [data-macro-point]{display:block;font-size:13px;font-weight:600;min-height:1.5em}
+.fx-macro-v1 .fx-macro-scrub{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px}
+.fx-macro-v1 .fx-macro-scrub input{flex:1 1 120px;min-width:0;accent-color:#9a743c}
+.fx-macro-v1:fullscreen{overflow:auto;background:#fff;padding:20px}
+.fx-macro-v1:fullscreen .fx-macro-chart{max-height:65vh}
+#fx-macro-dashboard tr[hidden]{display:none}
+@media(max-width:600px){.fx-macro-v1 .fx-macro-controls label{flex-basis:100%}.fx-macro-v1 .fx-macro-chart-tools button{min-height:40px}.fx-macro-v1:fullscreen{padding:10px}}
