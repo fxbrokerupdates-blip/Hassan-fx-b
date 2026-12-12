@@ -9,7 +9,7 @@
     "original_published_at": "2026-12-09T19:00:00.000Z",
     "published_at": "2026-12-12T05:13:02.767Z",
     "updated_at": "2026-12-12T05:22:00.022Z",
-    "noindex": true,
+    "noindex": false,
     "content_origin": "original"
   },
   {
@@ -22,7 +22,7 @@
     "original_published_at": "2026-11-16T10:00:04.000Z",
     "published_at": "2026-12-12T05:13:02.767Z",
     "updated_at": "2026-12-12T05:22:00.022Z",
-    "noindex": true,
+    "noindex": false,
     "content_origin": "original"
   }
 ]
