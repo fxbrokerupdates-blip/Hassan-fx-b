@@ -22,12 +22,18 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node --test backend/calendar-api/history/public-archive.test.mjs
+      - run: node --test backend/calendar-api/history/public-archive*.test.mjs
       - name: Live read-only official archive probe
         if: github.event_name == 'pull_request'
         run: |
           cp pages/calendar-history.json "$RUNNER_TEMP/archive-test.json"
           node backend/calendar-api/history/public-archive.mjs "$RUNNER_TEMP/archive-test.json"
+      - name: Verify exact Japan CPI publisher release and replay
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m pip install pypdf==5.9.0
+          curl --fail --silent --show-error --max-time 15 https://raw.githubusercontent.com/fxbrokerupdates-blip/Hassan-fx-b/calendar-official-archive-data/pages/calendar-history.json -o "$RUNNER_TEMP/japan-test.json"
+          python backend/calendar-api/history/public-archive-japan-cpi.py "$RUNNER_TEMP/japan-test.json" --verify
   collect:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: acceptance
@@ -45,6 +51,8 @@ jobs:
           git fetch --no-tags origin refs/heads/calendar-official-archive-data:refs/remotes/origin/calendar-official-archive-data
           git worktree add --detach "$RUNNER_TEMP/calendar-archive" refs/remotes/origin/calendar-official-archive-data
           node backend/calendar-api/history/public-archive.mjs "$RUNNER_TEMP/calendar-archive/pages/calendar-history.json"
+          python -m pip install pypdf==5.9.0
+          python backend/calendar-api/history/public-archive-japan-cpi.py "$RUNNER_TEMP/calendar-archive/pages/calendar-history.json"
           cd "$RUNNER_TEMP/calendar-archive"
           if git diff --quiet -- pages/calendar-history.json; then
             echo 'Archive unchanged; no new observations.'
