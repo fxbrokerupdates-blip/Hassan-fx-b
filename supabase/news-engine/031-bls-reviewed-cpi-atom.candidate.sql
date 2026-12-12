@@ -1,0 +1,3 @@
+insert into fx_news_evidence.feed_policies(endpoint,domain,organization,category,country,directory_url,rights_url,rights_notes,article_pattern,title_pattern,upgrade_http) values
+('https://www.bls.gov/feed/cpi.rss','bls.gov','US Bureau of Labor Statistics','government','US','https://www.bls.gov/feed/','https://www.bls.gov/opub/copyright-information.htm','First-party BLS public domain text and statistics only; cite BLS, exclude third-party copyrighted media. Dated CPI archive releases only; independent facts and editorial review before publication.','^https://www[.]bls[.]gov/news[.]release/archives/cpi_[0-9]{8}[.]htm$','^CPI',false)
+on conflict(endpoint) do nothing;
