@@ -27,3 +27,13 @@ test('four-economy monthly history paginates beyond PostgREST default limits',as
 test('stale comparison discarded',async()=>{
  let current=true;assert.equal(await rows(async()=>{current=false;return [];},{},()=>current),null);
 });
+
+test('daily ECB observations retain dates, gaps, units and source identity',()=>{
+ const r=compare([row('XM','2026-12-09',1.2,'percentage points','daily','YC.B.TEST'),row('XM','2026-12-11',1.3,'percentage points','daily','YC.B.TEST')],['XM']);
+ assert.equal(r.frequency,'daily');assert.equal(r.matrix.length,2);assert.equal(r.matrix[1].period,'2026-12-11');assert.equal(r.unit,'percentage points');
+});
+test('large daily archive paginates all stored observations',async()=>{
+ const data=Array.from({length:10208},(_,i)=>({i}));
+ const result=await rows(async(table,p)=>data.slice(Number(p.offset),Number(p.offset)+Number(p.limit)),{},()=>true);
+ assert.equal(result.length,10208);
+});

@@ -20,7 +20,7 @@ with sync_playwright() as p:
         else:
             key=q['p_indicator'][0]
             meta=next(x for x in D['indicators'] if x['key']==key)
-            rows=[dict(x,frequency=meta['frequency'],unit=meta['unit'],source_series='WS_CBPOL/M' if key=='policy_rate' else 'NY.GDP.MKTP.KD.ZG',series_label=meta['series_label'],rights_url=meta['rights_url'],source_organization=meta['source_organization']) for x in D.get(key,[]) if x['area'] in q['p_areas'][0].split(',') and q['p_start'][0]<=x['period']<=q['p_end'][0]]
+            rows=[dict(x,frequency=meta['frequency'],unit=meta['unit'],source_series=x.get('source_series') or ('WS_CBPOL/M' if key=='policy_rate' else 'NY.GDP.MKTP.KD.ZG'),series_label=meta['series_label'],rights_url=meta['rights_url'],source_organization=meta['source_organization']) for x in D.get(key,[]) if x['area'] in q['p_areas'][0].split(',') and q['p_start'][0]<=x['period']<=q['p_end'][0]]
             offset=int(q.get('offset',[0])[0]); limit=int(q.get('limit',[250])[0])
             rows=rows[offset:offset+limit]
         route.fulfill(json=rows,headers={'access-control-allow-origin':'*'})
@@ -45,6 +45,15 @@ with sync_playwright() as p:
         sizes=page.evaluate('()=>[innerWidth,document.documentElement.scrollWidth,document.body.scrollWidth]')
         assert max(sizes[1:])<=width+1,sizes
         print('GLOBAL_MACRO_VIEWPORT_PASS',width,flush=True)
+    panel.locator('[data-global-area="0"]').select_option('XM')
+    for i in (1,2,3):
+        panel.locator('[data-global-area="'+str(i)+'"]').select_option('')
+    panel.locator('[data-global-indicator]').select_option('bond_yield_spread')
+    expect(panel.locator('[data-global-status]')).to_contain_text('daily',timeout=30000)
+    expect(panel.locator('[data-global-status]')).to_contain_text('percentage points')
+    expect(panel.locator('[data-global-point]')).to_contain_text('2026-12-10')
+    expect(panel.locator('svg')).to_be_visible()
+    expect(panel.locator('a',has_text='Source & reuse terms')).to_have_attribute('href',D['indicators'][next(i for i,x in enumerate(D['indicators']) if x['key']=='bond_yield_spread')]['rights_url'])
     unavailable=next(x['key'] for x in D['indicators'] if x['target'] and x['observations']==0)
     panel.locator('[data-global-indicator]').select_option(unavailable)
     expect(panel.locator('[data-global-status]')).to_contain_text('No verified comparable observations')
