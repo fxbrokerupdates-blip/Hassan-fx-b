@@ -1,5 +1,8 @@
 // Candidate: authenticated, fixed publisher allowlist, no redirect following or arbitrary URLs.
 const allowed=new Set([
+ "https://www.cftc.gov/RSS/RSSGP/rssgp.xml",
+ "https://www.sec.gov/news/pressreleases.rss",
+ "https://www.census.gov/economic-indicators/indicator.xml",
  "https://www.federalreserve.gov/feeds/press_monetary.xml",
  "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
  "https://www.bankofcanada.ca/content_type/press-releases/feed/",
