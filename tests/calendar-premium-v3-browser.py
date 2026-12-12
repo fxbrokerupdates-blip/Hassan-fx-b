@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 BASE='de0090c55d3995dbd61fe221cd12ed0555d7ca1d'
 URL='https://www.forexbrokerupdates.com/pages/#/economic-calendar'
-WIDTHS=[320,360,390,768,1024,1280,1440,1920,2560]
+WIDTHS=[320,360,390,414,768,1024,1280,1366,1440,1920,2560]
 ART=ROOT/'calendar-ui-evidence'
 ART.mkdir(exist_ok=True)
 LIVE=os.environ.get('GITHUB_EVENT_NAME')=='push'
