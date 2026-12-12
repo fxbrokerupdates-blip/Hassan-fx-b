@@ -4,7 +4,7 @@ on:
     branches: [global-ai-news-engine-v1]
     paths: ['.github/workflows/news-probe-scheduled.yml']
   schedule:
-    - cron: '11,26,41,56 * * * *'
+    - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
