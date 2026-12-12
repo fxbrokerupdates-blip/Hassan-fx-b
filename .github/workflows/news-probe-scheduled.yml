@@ -1,0 +1,17 @@
+name: Scheduled news candidate metadata worker
+on:
+  push:
+    branches: [global-ai-news-engine-v1]
+    paths: ['.github/workflows/news-probe-scheduled.yml']
+  schedule:
+    - cron: '11,26,41,56 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: bounded-news-metadata-worker
+  cancel-in-progress: false
+jobs:
+  probe:
+    uses: fxbrokerupdates-blip/Hassan-fx-b/.github/workflows/news-probe-reusable.yml@b37cad1e908d2149eb756a64c612d63ed007ffe1
