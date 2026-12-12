@@ -105,6 +105,17 @@ with sync_playwright() as p:
         sizes=page.evaluate('()=>[innerWidth,document.documentElement.scrollWidth,document.body.scrollWidth]')
         assert max(sizes[1:])<=width+1,sizes
         print('REGIONAL_MACRO_VIEWPORT_PASS',width,flush=True)
+    panel.locator('[data-global-area="0"]').select_option('AU')
+    for i in (1,2,3):
+        panel.locator('[data-global-area="'+str(i)+'"]').select_option('')
+    panel.locator('[data-global-indicator]').select_option('housing_starts')
+    expect(panel.locator('[data-global-status]')).to_contain_text('dwellings',timeout=30000)
+    expect(panel.locator('[data-global-point]')).to_contain_text('2026 Q2')
+    expect(panel.locator('a',has_text='Source & reuse terms')).to_have_attribute('href','https://www.abs.gov.au/website-privacy-copyright-and-disclaimer')
+    panel.locator('[data-global-area="0"]').select_option('CA')
+    panel.locator('[data-global-indicator]').select_option('fx_reserves')
+    expect(panel.locator('[data-global-status]')).to_contain_text('million USD',timeout=30000)
+    expect(panel.locator('a',has_text='Source & reuse terms')).to_have_attribute('href','https://www.bankofcanada.ca/terms/')
     unavailable=next(x['key'] for x in D['indicators'] if x['target'] and x['observations']==0)
     panel.locator('[data-global-indicator]').select_option(unavailable)
     expect(panel.locator('[data-global-status]')).to_contain_text('No verified comparable observations')

@@ -64,7 +64,7 @@ test('observed catalog snapshot reconciles selected series and separately retain
  assert.equal(d.indicators.filter(x=>x.target).length,63);
  assert.equal(d.indicators.filter(x=>x.target&&Number(x.observations)>0).length,d.inventory.backed_targets);
  assert.equal(d.indicators.reduce((sum,x)=>sum+Number(x.observations),0),Number(d.inventory.catalog_observations));
- assert.equal(Number(d.inventory.catalog_observations)+Number(d.inventory.separate_daily_policy_observations),d.inventory.total);
+ assert.equal(Number(d.inventory.catalog_observations)+Number(d.inventory.separate_daily_policy_observations)+Number(d.inventory.other_nonselected_observations||0),d.inventory.total);
  assert.equal(d.inventory.total,d.inventory.unique_keys);
  for(const k of ['deposit_rate','lending_facility_rate','bond_yield_2y','bond_yield_10y','gdp_deflator','cpi_mom','cpi_yoy','core_cpi_mom','core_cpi_yoy','ppi_mom','ppi_yoy','nonfarm_payrolls','average_hourly_earnings','employment_change','job_vacancies','initial_claims','continuing_claims']){
    assert.ok(Number(d.indicators.find(x=>x.key===k)?.observations)>0,k);
@@ -83,4 +83,17 @@ test('Eurostat snapshot preserves region-scoped comparable series, quarterly hou
  assert.equal(d.indicators.find(x=>x.key==='house_price_index').unit,'index 2015=100');
  const allowed=new Set(['XM','DE','FR','IT']);
  assert.ok(d.industrial_production.every(r=>allowed.has(r.area)));
+});
+
+test('completion catalog preserves unavailable PMI and exact source scopes',()=>{
+ const d=JSON.parse(fs.readFileSync(new URL('./fixtures/global-macro-observed.json',import.meta.url),'utf8'));
+ assert.deepEqual(d.indicators.filter(x=>x.target&&!Number(x.observations)).map(x=>x.key).sort(),['composite_pmi','manufacturing_pmi','services_pmi']);
+ for(const key of ['private_credit_growth','bank_lending_growth'])assert.equal(d.indicators.find(x=>x.key===key).economies,9);
+ assert.equal(d.indicators.find(x=>x.key==='inflation_expectations').economies,11);
+ for(const key of ['housing_starts','fx_reserves','central_bank_balance_sheet'])assert.equal(d.indicators.find(x=>x.key===key).economies,1);
+ assert.ok(d.housing_starts.every(r=>r.area==='AU'&&r.frequency==='quarterly'&&r.unit==='dwellings'));
+ assert.ok(d.fx_reserves.every(r=>r.area==='CA'&&r.unit==='million USD'));
+ assert.ok(d.pce_yoy.every(r=>r.area==='US'&&r.published_at));
+ assert.ok(compare(d.bank_lending_growth,['US','GB','JP','AU']).common.length>=4);
+ assert.ok(compare(d.inflation_expectations,['DE','FR','IT','ES']).common.length>=12);
 });
