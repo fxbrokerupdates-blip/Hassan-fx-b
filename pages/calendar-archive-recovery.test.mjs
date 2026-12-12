@@ -1,3 +1,4 @@
+import {regionalVintageRows} from '../backend/calendar-api/history/public-archive-regional-vintages.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -39,5 +40,14 @@ test('verified BEA original and revised vintages remain separately visible',()=>
   assert.equal(resolve(rows.slice(1)).length,4,'missing prior actual must keep both conflicting values');
   const ambiguous={...data,rows:rows.slice(1)};
   assert.equal(retained(ambiguous,[],now)[0].previous,undefined);
+ }
+});
+
+test('regional genuine release vintages render and produce two dated history points',()=>{
+ const now=Date.parse('2026-12-12T00:00:00Z');const rows=regionalVintageRows(new Date(now));const data={schema:1,mode:'dated-official-archive-snapshot',asOf:'2026-12-12',rows};
+ const {retainedCalendarRows:retained,historyRows:history}=context.window.recovery;
+ const visible=retained(data,[],now);assert.equal(visible.length,14);
+ for(const [currency,metric,actual,previous] of [['NZD','New Zealand CPI, year on year','3.7%','4.1%'],['JPY','Japan CPI, all items, year on year','2.3%','2.1%'],['CHF','Swiss CPI, year on year','1.4%','1.5%']]){
+  const series=visible.filter(e=>e.currency===currency&&e.actual?.metric===metric).sort((a,b)=>a.utc.localeCompare(b.utc));assert.equal(series.length,2);assert.equal(series[1].actual.value,actual);assert.equal(series[1].previous.value,previous);assert.equal(series[1].forecast,undefined);const points=history(data,series[1],now);assert.equal(points.length,2);assert.equal(points[1].actual.value,actual);assert.equal(points[1].previous.value,previous);
  }
 });

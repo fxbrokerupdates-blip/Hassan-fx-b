@@ -1,0 +1,24 @@
+name: Isolated official archive export and restore acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['backend/calendar-api/history/014-isolated-regional-source-allowlist.candidate.sql','backend/calendar-api/history/public-archive-restore-check.py','.github/workflows/calendar-archive-restore-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local_archive_test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python backend/calendar-api/history/public-archive-restore-check.py
