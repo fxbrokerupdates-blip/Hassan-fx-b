@@ -1,0 +1,19 @@
+name: Original news article route acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['seo/news-public-articles.json','scripts/news-article-export.mjs','news/**/index.html','news-articles-sitemap.xml','.github/workflows/news-article-export.yml']
+  push:
+    branches: [main]
+    paths: ['seo/news-public-articles.json','scripts/news-article-export.mjs','news/**/index.html','news-articles-sitemap.xml','.github/workflows/news-article-export.yml']
+permissions:
+  contents: read
+jobs:
+  article-export:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/news-article-export.mjs
+      - run: node scripts/check-public-seo.mjs

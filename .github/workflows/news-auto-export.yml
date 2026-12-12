@@ -1,0 +1,66 @@
+name: Public article automatic export acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['scripts/news-article-sync.mjs','scripts/news-article-export.mjs','.github/workflows/news-auto-export.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: news-public-export
+  cancel-in-progress: false
+jobs:
+  export:
+    if: github.event_name != 'schedule' || vars.NEWS_AUTO_DEPLOY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/news-article-sync.mjs
+      - run: node scripts/news-article-export.mjs
+      - run: node scripts/check-public-seo.mjs
+      - run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as E
+          import json
+          from pathlib import Path
+          r=json.loads(Path('seo/news-public-articles.json').read_text())
+          for a in r:
+              p=Path('news')/a['slug']/'index.html'
+              assert p.is_file() and p.stat().st_size>1000
+          for file in ('news-articles-sitemap.xml','news-sitemap.xml'):
+              E.parse(file)
+          print('NEWS_SYNC_XML PASS')
+          PY
+
+      # The owner must provide a repository-scoped deployment token. GITHUB_TOKEN
+      # pushes do not trigger branch-based Pages builds. No token is used in PRs.
+      - name: Commit approved public output for branch-based publishing
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.NEWS_AUTO_DEPLOY == 'true'
+        env:
+          NEWS_DEPLOY_TOKEN: ${{ secrets.NEWS_PAGES_DEPLOY_TOKEN }}
+        run: |
+          test -n "$NEWS_DEPLOY_TOKEN" || { echo 'Missing owner-authorized deployment secret'; exit 1; }
+          git config user.name 'FX Broker Updates publishing'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          rows=json.loads(Path('seo/news-public-articles.json').read_text())
+          paths=['seo/news-public-articles.json','news-articles-sitemap.xml','news-sitemap.xml']
+          for a in rows:
+              assert re.fullmatch(r'official-[a-f0-9]{32}',a['slug'])
+              paths.append('news/'+a['slug']+'/index.html')
+          subprocess.run(['git','add','--',*paths],check=True)
+          staged=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          assert set(staged)<=set(paths)
+          PY
+          if git diff --cached --quiet; then echo 'No approved content changes'; exit 0; fi
+          git commit -m 'Publish verified original article export and sitemaps'
+          auth=$(printf 'x-access-token:%s' "$NEWS_DEPLOY_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin HEAD:main
