@@ -7,6 +7,11 @@ import news_bulk_discovery as base
 BRIDGE="https://uunqgrxixpbahftmdigc.supabase.co/functions/v1/fx-news-probe-runner"
 AUD="fx-news-probe-development-acceptance"
 def call(op, payload=None):
+    host_token=os.environ.get("FX_NEWS_HOST_TOKEN")
+    if host_token:
+        if not re.fullmatch(r"[a-f0-9]{64}",host_token):raise ValueError("Invalid dedicated host credential")
+        req=urllib.request.Request("https://uunqgrxixpbahftmdigc.supabase.co/functions/v1/fx-news-probe-host",data=json.dumps({"op":op,"results":payload}).encode(),headers={"Authorization":"Bearer "+host_token,"Content-Type":"application/json"},method="POST")
+        with urllib.request.urlopen(req,timeout=45) as res:return json.load(res)
     u=os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]+"&audience="+urllib.parse.quote(AUD,safe="")
     req=urllib.request.Request(u,headers={"Authorization":"Bearer "+os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
     with urllib.request.urlopen(req,timeout=20) as res: token=json.load(res)["value"]
@@ -60,6 +65,8 @@ def inspect(j):
 def main():
     start=time.monotonic()
     jobs=call("claim")
+    if jobs==[] and os.environ.get("FX_NEWS_HOST_TOKEN"):
+        print("No eligible work or host quota reached",flush=True);return
     if not isinstance(jobs,list) or not 1<=len(jobs)<=250:raise SystemExit("No eligible queue lease")
     print("CLAIMED",len(jobs),flush=True)
     counts=collections.Counter();http=0;feeds=0;policies=0;saved=0
