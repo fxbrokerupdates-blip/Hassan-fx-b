@@ -48,7 +48,7 @@ async function rpc(name:string,body:unknown){
  if(!r.ok){await r.body?.cancel().catch(()=>{});throw Error("database_rpc_"+r.status);}
  return await r.json();
 }
-type Claim={source_id:string;endpoint:string;lease:string};
+type Claim={source_id:string;endpoint:string;lease:string;policy_allowed?:boolean};
 async function govEnrich(c:Claim,atom:string,robots:string){
  const candidates=await rpc("news_engine_gov_candidates",{p_source:c.source_id,p_lease:c.lease,p_xml:atom});
  if(!Array.isArray(candidates)||candidates.length>3)throw Error("invalid_candidates");
@@ -76,7 +76,7 @@ async function govEnrich(c:Claim,atom:string,robots:string){
 async function collect(c:Claim){
  let status="transport_failed",http:number|null=null,xml:string|null=null;
  try{
- if(!allowed.has(c.endpoint))status="not_allowlisted";
+ if(!allowed.has(c.endpoint)&&!(c.policy_allowed===true&&/^https:\/\/(?:www\.)?[a-z0-9.-]+\/(?:[^\s<>@\\]*)$/i.test(c.endpoint)&&!new URL(c.endpoint).port&&!new URL(c.endpoint).username&&!new URL(c.endpoint).password))status="not_allowlisted";
  else{
  const robots=await get(new URL(c.endpoint).origin+"/robots.txt",256000);
  if(robots.status!==404&&(robots.status!==200||!robotsAllowed(robots.text,c.endpoint)))status="robots_restricted";
