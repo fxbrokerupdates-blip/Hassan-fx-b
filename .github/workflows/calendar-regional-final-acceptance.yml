@@ -1,0 +1,139 @@
+name: Calendar regional final production acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/calendar-regional-final-acceptance.yml','backend/calendar-api/history/015-isolated-regional-direct-collectors.sql']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0 && python -m playwright install chromium --with-deps
+      - name: Verify imported regional archive on actual main domain
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          code=Path('pages/calendar-api.js').read_text()
+          db=re.search(r"const archiveDatabase='([^']+)'",code).group(1)
+          key=re.search(r"const archivePublicKey='([^']+)'",code).group(1)
+          cases=[
+            ('2026-11-20','JPY','Japan CPI, all items, year on year','2.3%','2.1%','Statistics Bureau'),
+            ('2026-10-22','NZD','New Zealand CPI, year on year','3.7%','4.1%','Stats NZ'),
+            ('2026-12-02','CHF','Swiss CPI, month on month','-0.3%','0.2%','Swiss Federal Statistical Office'),
+            ('2026-10-01','CHF','Swiss CPI, year on year','1.0%',None,'Swiss Federal Statistical Office'),
+            ('2026-11-03','CHF','Swiss CPI, month on month','0.2%','0%','Swiss Federal Statistical Office')
+          ]
+          widths=[320,360,390,414,768,1024,1280,1366,1440,1920,2560]
+          with sync_playwright() as p:
+            browser=p.chromium.launch()
+            req=p.request.new_context()
+            data=req.get(db+'?select=provider,currency,series_key,reference_period,release_stage,released_at,value_kind,metric,value_text,source_url&order=archive_id.asc&limit=1000',headers={'apikey':key,'Accept':'application/json'},timeout=20000)
+            assert data.ok
+            records=data.json()
+            assert len(records)>=412
+            assert len({json.dumps(x,sort_keys=True) for x in records})==len(records)
+            counts={c:sum(r['currency']==c for r in records) for c in ['USD','EUR','GBP','JPY','CAD','AUD','NZD','CHF','CNY']}
+            assert counts['JPY']>=9 and counts['NZD']>=6 and counts['CHF']>=10 and all(counts.values()),counts
+            print('REGIONAL_DB '+json.dumps({'total':len(records),'unique':len(records),'counts':counts}),flush=True)
+            for width in (1440,390):
+              page=browser.new_page(viewport={'width':width,'height':900},timezone_id='Asia/Kuala_Lumpur',is_mobile=width==390,has_touch=width==390)
+              observed=[]
+              page.on('response',lambda r: observed.append(r.status) if r.url.startswith(db) else None)
+              page.goto('https://www.forexbrokerupdates.com/pages/#/economic-calendar',wait_until='domcontentloaded',timeout=45000)
+              page.get_by_role('button',name='All events',exact=True).click(timeout=45000)
+              page.locator('#fx-calendar .fx-ec-more summary').click()
+              page.get_by_label('Calendar date range').select_option('custom')
+              for date,currency,metric,actual,previous,credit in cases:
+                more=page.locator('#fx-calendar .fx-ec-more')
+                if not more.evaluate('(e)=>e.open'): more.locator('summary').click()
+                page.get_by_label('From date').fill(date)
+                page.get_by_label('To date').fill(date)
+                more.locator('summary').click()
+                case={'currency':currency,'metric':metric,'actual':actual,'previous':previous}
+                page.wait_for_function("""c=>[...document.querySelectorAll('#fx-calendar .fx-ec-release')].some(r=>r.cells[1]?.textContent.includes(c.currency)&&r.cells[3]?.textContent.includes(c.metric)&&r.cells[4]?.querySelector('a,span')?.textContent.trim()===c.actual&&(!c.previous||r.cells[6]?.querySelector('a,span')?.textContent.trim()===c.previous))""",arg=case,timeout=30000)
+                btn=page.locator('#fx-calendar .fx-ec-release').filter(has_text=metric).first.locator('.fx-ec-event-button')
+                btn.evaluate("e=>e.scrollIntoView({block:'center',inline:'center'})")
+                btn.click()
+                dialog=page.locator('#fx-calendar dialog[open]')
+                dialog.locator('.fx-ec-history-chart').wait_for(timeout=20000)
+                assert credit in dialog.inner_text(),(currency,credit)
+                dialog.get_by_role('button',name='Close',exact=True).click()
+                print('REGIONAL_ROW '+json.dumps({'width':width,'currency':currency,'date':date,'metric':metric,'actual':actual,'previous':previous,'chart':True}),flush=True)
+              assert 200 in observed,observed
+              if width==1440:
+                for w in widths:
+                  page.set_viewport_size({'width':w,'height':900})
+                  size=page.evaluate("()=>({doc:document.documentElement.scrollWidth,viewport:innerWidth})")
+                  assert size['doc']<=w+1 and size['viewport']<=w+1,(w,size)
+                print('REGIONAL_WIDTHS '+json.dumps(widths),flush=True)
+              page.close()
+            browser.close()
+          PY
+  japan-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Inspect authorized dated publication format without storing documents
+        run: |
+          set -euo pipefail
+          command -v pdftotext >/dev/null
+          python - <<'PY'
+          import urllib.request,re,subprocess,tempfile
+          from pathlib import Path
+          base='https://www.stat.go.jp'
+          with urllib.request.urlopen(base+'/info/mail/back.html',timeout=15) as r:
+            html=r.read().decode('shift_jis',errors='replace')
+          links=set(re.findall(r'href="(/info/mail/pdf/\d{8}_no\d+\.pdf)"',html))
+          for path in ['/info/mail/pdf/20261023_no1910.pdf','/info/mail/pdf/20261120_no1917.pdf']:
+            assert path in links,path
+            with urllib.request.urlopen(base+path,timeout=15) as r:
+              raw=r.read(1000001)
+            assert raw.startswith(b'%PDF') and len(raw)<=1000000
+            with tempfile.TemporaryDirectory() as d:
+              pdf=Path(d)/'release.pdf';pdf.write_bytes(raw)
+              txt=subprocess.check_output(['pdftotext','-layout',str(pdf),'-'],timeout=20).decode('utf-8')
+              relevant=[line.strip() for line in txt.splitlines() if any(term in line for term in ('消費者物価','前年同月','生鮮食品','エネルギー','総合指数'))]
+              assert relevant,path
+              print('JP_RELEASE_FORMAT '+path+' '+repr(relevant[:15]),flush=True)
+          PY
+  forecast-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Bounded targeted acquisition using existing approved account
+        env:
+          NARWHAL_API_KEY: ${{ secrets.NARWHAL_API_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          import {NARWHAL_URL} from './backend/calendar-api/narwhal-private-probe.mjs';
+          import {displayRows} from './backend/calendar-api/narwhal-display.mjs';
+          const key=process.env.NARWHAL_API_KEY;if(!key)throw Error('missing credentials');
+          const now=Date.now(),day=n=>new Date(now+n*86400000).toISOString().slice(0,10);
+          const u=new URL(NARWHAL_URL);
+          for(const country of ['AUS','CHE','CHN'])u.searchParams.append('countries',country);
+          u.searchParams.set('start_date',day(-2));u.searchParams.set('end_date',day(10));u.searchParams.set('limit','100');
+          const counts={AUS:{releases:0,rawConsensus:0},CHE:{releases:0,rawConsensus:0},CHN:{releases:0,rawConsensus:0}};
+          const accepted=new Map();let cursor=null,calls=0;
+          for(let i=0;i<2;i++){
+            const url=new URL(u);if(cursor)url.searchParams.set('cursor',cursor);
+            const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(7000),headers:{Authorization:'Bearer '+key,Accept:'application/json'}});
+            calls++;if(!r.ok)throw Error('Provider HTTP '+r.status);
+            const raw=await r.text();if(raw.length>3000000)throw Error('oversized payload');
+            const data=JSON.parse(raw);if(!Array.isArray(data.releases)||data.releases.length>100)throw Error('invalid envelope');
+            for(const rel of data.releases){if(!counts[rel.country])continue;counts[rel.country].releases++;counts[rel.country].rawConsensus+=(rel.values||[]).filter(v=>typeof v.consensus==='string'&&/^[-+]?\d+(?:\.\d+)?$/.test(v.consensus)).length;}
+            for(const e of displayRows(data.releases,now))accepted.set(e.id,e.currency);
+            cursor=data.next_cursor;if(!cursor)break;
+          }
+          console.log('REGIONAL_FORECAST_SCOPE '+JSON.stringify({calls,complete:!cursor,counts,displayable:Object.fromEntries(['AUD','CHF','CNY'].map(c=>[c,[...accepted.values()].filter(x=>x===c).length]))}));
+          JS
