@@ -1,16 +1,20 @@
 // Append only authorized, source-linked economic observations; no consensus or private data.
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
+import {appendRegionalVintages} from './public-archive-regional-vintages.mjs';
 import {fetchBlsMirrorRows,fetchBocMirrorRows} from '../bls-mirror.mjs';
 const API='https://fx-broker-calendar-api.vercel.app/api/calendar/public';
 const regionalSeries={ 'Australian Bureau of Statistics':{'Australian CPI, annual change':'au-cpi-yoy','Australian trimmed mean CPI, annual change':'au-trimmed-cpi-yoy','Australian CPI, original monthly change':'au-cpi-mom-original','Australian CPI, seasonally adjusted monthly change':'au-cpi-mom-sa'}, 'National Bureau of Statistics of China':{'China CPI, year on year':'cn-cpi-yoy','China CPI, month on month':'cn-cpi-mom','China core CPI, year on year':'cn-core-cpi-yoy'}};
-const sources={'Australian Bureau of Statistics':['AUD','www.abs.gov.au'],'National Bureau of Statistics of China':['CNY','www.stats.gov.cn'],'BLS':['USD','www.bls.gov'],'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca']};
+const sources={'Australian Bureau of Statistics':['AUD','www.abs.gov.au'],'National Bureau of Statistics of China':['CNY','www.stats.gov.cn'],'BLS':['USD','www.bls.gov'],'BEA':['USD','www.bea.gov'],'ONS':['GBP','www.ons.gov.uk'],'Eurostat':['EUR','ec.europa.eu'],'Reserve Bank of Australia':['AUD','www.rba.gov.au'],'Bank of Canada':['CAD','www.bankofcanada.ca'],'Stats NZ':['NZD','www.stats.govt.nz'],'Statistics Bureau of Japan':['JPY','www.stat.go.jp'],'Swiss Federal Statistical Office':['CHF','www.bfs.admin.ch']};
 const months=['january','february','march','april','may','june','july','august','september','october','november','december'];
 const fieldMap=[['actual','actual'],['previous','previous'],['revisedPrevious','revised_previous']];
 const validValue=v=>typeof v==='string'&&/^[+-]?\d+(?:\.\d+)?%(?: annualized)?$/.test(v)&&Math.abs(parseFloat(v))<=200;
 function sourceAllowed(provider,raw){try{const u=new URL(raw);if(u.protocol!=='https:'||u.hostname!==sources[provider]?.[1]||u.port||u.username||u.password||u.hash)return false;
  if(provider==='Eurostat')return u.pathname==='/eurostat/product'&&/^\?code=\d+-\d{8}-ap$/.test(u.search);
  if(u.search)return false;
+ if(provider==='Stats NZ')return /^\/information-releases\/consumers-price-index-(?:march|june|september|december)-\d{4}-quarter\/$/.test(u.pathname);
+ if(provider==='Statistics Bureau of Japan')return /^\/info\/mail\/pdf\/\d{8}_no\d+\.pdf$/.test(u.pathname);
+ if(provider==='Swiss Federal Statistical Office')return /^\/en\/newnsb\/[A-Za-z0-9_-]+$/.test(u.pathname);
  if(provider==='Australian Bureau of Statistics')return /^\/statistics\/economy\/price-indexes-and-inflation\/consumer-price-index-australia\/[a-z]{3}-\d{4}\/?$/.test(u.pathname);
  if(provider==='National Bureau of Statistics of China')return /^\/(?:sj\/(?:zxfb|sjjd|zxfbhjd)|english\/PressRelease)\/\d{6}\/t\d{8}_\d+\.html$/.test(u.pathname);
  if(provider==='BLS')return /^\/news\.release\/archives\/cpi_\d{8}\.htm$/.test(u.pathname);
@@ -83,10 +87,11 @@ async function fetchOfficial(){
  if(!r.ok)throw Error('Calendar HTTP '+r.status);const raw=await r.text();if(raw.length>2000000)throw Error('Response exceeds bound');return JSON.parse(raw);
 }
 // Validate the retained archive before allowing any independent source to append.
-export async function collectArchive(seed,{official=fetchOfficial,bls=fetchBlsMirrorRows,boc=fetchBocMirrorRows,now=()=>new Date()}={}){
+export async function collectArchive(seed,{official=fetchOfficial,bls=fetchBlsMirrorRows,boc=fetchBocMirrorRows,now=()=>new Date(),regionalAuthorized=false}={}){
  const results=await Promise.allSettled([Promise.resolve().then(()=>official()),Promise.resolve().then(()=>bls()),Promise.resolve().then(()=>boc())]);
  const stamp=now();
  let archive=appendArchive(seed,{schema:1,generatedAt:stamp.toISOString(),events:[]},stamp).archive,added=0;
+ if(regionalAuthorized){const regional=appendRegionalVintages(archive,stamp);archive=regional.archive;added+=regional.added;}
  const health={},names=['official','BLS','BOC'];let sourceHealth={};
  for(const [i,result] of results.entries()){
   const source=names[i];
@@ -103,7 +108,7 @@ export async function collectArchive(seed,{official=fetchOfficial,bls=fetchBlsMi
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const path=process.argv[2];if(!path)throw Error('Archive path required');
  const seed=JSON.parse(await readFile(path,'utf8'));
- const {archive,added,health,sourceHealth}=await collectArchive(seed);
+ const {archive,added,health,sourceHealth}=await collectArchive(seed,{regionalAuthorized:process.env.FX_REGIONAL_ARCHIVE_ACTIVATED==='true'});
  if(added)await writeFile(path,JSON.stringify(archive)+'\n');
  console.log(JSON.stringify({officialRows:archive.rows.length,added,series:new Set(archive.rows.map(r=>r.provider+'|'+r.series_key)).size,health,sourceHealth}));
 }
