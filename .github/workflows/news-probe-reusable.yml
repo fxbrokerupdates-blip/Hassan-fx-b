@@ -1,0 +1,19 @@
+name: Pinned candidate metadata worker
+on:
+  workflow_call:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 35bd4a44e7bf21a1744cca45b21c48efd1dce8dd
+          persist-credentials: false
+      - run: python3 -m py_compile scripts/news_candidate_runner.py
+      - run: python3 scripts/news_candidate_runner.py
+        env:
+          FX_NEWS_SCHEDULED: '1'
