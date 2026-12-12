@@ -2,6 +2,7 @@
 // DNS pinned direct IPv4 TLS; no redirect, proxy, fallback fetch, credentials or rights grants.
 import {request} from "node:https";
 import {checkServerIdentity} from "node:tls";
+import {lookup} from "node:dns/promises";
 const UA="FXBrokerUpdatesBot/2.1 (+https://www.forexbrokerupdates.com/about/)";
 const DEC=new TextDecoder(),MAX=1000000;
 const reply=(status:number,x:unknown)=>new Response(JSON.stringify(x),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
@@ -15,7 +16,7 @@ function safeURL(raw:string,domain:string){
  return u;
 }
 async function pinned(u:URL,limit:number){
- const ips=await Promise.race([Deno.resolveDns(u.hostname,"A"),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error("dns_timeout")),3000))]);
+ let ips:string[];try{const resolved=await Promise.race([lookup(u.hostname,{all:true,family:4}),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error("dns_timeout")),3000))]);ips=resolved.map(x=>x.address);}catch(e){throw Error(e instanceof Error&&e.message==="dns_timeout"?"dns_timeout":"dns_unavailable");}
  if(!Array.isArray(ips)||ips.length===0||ips.some(x=>!publicIP(x)))throw Error("unsafe_dns");
  const ip=ips[0];
  return await new Promise<{status:number,body:string,bytes:number,retry:number,type:string}>((resolve,reject)=>{
@@ -29,7 +30,7 @@ async function pinned(u:URL,limit:number){
  let n=0;const chunks:Uint8Array[]=[];res.on("data",(chunk:Uint8Array)=>{n+=chunk.length;if(n>limit){res.destroy();req.destroy();fail(Error("size"));return;}chunks.push(new Uint8Array(chunk));});
  res.on("error",fail);res.on("end",()=>{if(settled)return;const bytes=new Uint8Array(n);let at=0;for(const c of chunks){bytes.set(c,at);at+=c.length;}settled=true;clearTimeout(timer);resolve({status,body:DEC.decode(bytes),bytes:n,retry,type:ct});});
  });
- req.on("error",fail);timer=setTimeout(()=>{req.destroy();fail(Error("timeout"));},4000);req.end();
+ req.on("error",(e:any)=>fail(Error(typeof e?.code==="string"&&/^E[A-Z0-9_]{2,50}$/.test(e.code)?"tls_"+e.code:"tls_unavailable")));timer=setTimeout(()=>{req.destroy();fail(Error("timeout"));},4000);req.end();
  });
 }
 function robotsAllowed(text:string,url:string){
@@ -79,7 +80,7 @@ async function probe(j:any){
  }else if(r.status===429||r.status>=500){state="retry";reason="temporary_http";}
  else{state="restricted";reason="access_redirect_or_non_html";}
  }
- }catch(e){const msg=e instanceof Error?e.message:"transport";state=["unsafe_url","unsafe_dns"].includes(msg)?"invalid":"retry";reason=["unsafe_url","unsafe_dns","pin_unverified","dns_timeout","size","oversize_or_encoding","timeout"].includes(msg)?msg:"transport";}
+ }catch(e){const msg=e instanceof Error?e.message:"transport";state=["unsafe_url","unsafe_dns"].includes(msg)?"invalid":"retry";reason=(["unsafe_url","unsafe_dns","pin_unverified","dns_timeout","dns_unavailable","size","oversize_or_encoding","timeout","tls_unavailable"].includes(msg)||/^tls_E[A-Z0-9_]{2,50}$/.test(msg))?msg:"transport";}
  return rpc("news_probe_finish",{p_domain:j.domain,p_lease:j.lease,p_state:state,p_http:http,p_robots:robots,p_feeds:feeds,p_policies:policies,p_bytes:bytes,p_reason:reason,p_retry:retry});
 }
 Deno.serve(async(req)=>{
