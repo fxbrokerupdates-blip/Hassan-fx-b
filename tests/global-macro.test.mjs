@@ -70,3 +70,17 @@ test('observed catalog snapshot reconciles selected series and separately retain
    assert.ok(Number(d.indicators.find(x=>x.key===k)?.observations)>0,k);
  }
 });
+
+test('Eurostat snapshot preserves region-scoped comparable series, quarterly housing definition and attribution',()=>{
+ const d=JSON.parse(fs.readFileSync(new URL('./fixtures/global-macro-observed.json',import.meta.url),'utf8'));
+ for(const k of ['industrial_production','manufacturing_production','retail_sales_mom','retail_sales_yoy','house_price_index']){
+   const m=d.indicators.find(x=>x.key===k);
+   assert.ok(Number(m.observations)>0&&Number(m.economies)>=4,k);
+   assert.ok(m.source_organization.startsWith('Eurostat,'));
+   assert.ok(d[k].length>0);
+ }
+ assert.equal(d.indicators.find(x=>x.key==='house_price_index').frequency,'quarterly');
+ assert.equal(d.indicators.find(x=>x.key==='house_price_index').unit,'index 2015=100');
+ const allowed=new Set(['XM','DE','FR','IT']);
+ assert.ok(d.industrial_production.every(r=>allowed.has(r.area)));
+});
