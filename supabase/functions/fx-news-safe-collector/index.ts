@@ -74,15 +74,15 @@ async function govEnrich(c:Claim,atom:string,robots:string){
  return {xml:"<rss><channel>"+items.join("")+"</channel></rss>",status:items.length?"ok":restricted?"robots_restricted":candidates.length===0?"no_eligible_atom_links":identity?"publisher_identity_unconfirmed":dateRejected?"no_current_original_dates":unavailable?"content_api_unavailable":"no_verified_content_items"};
 }
 async function collect(c:Claim){
- let status="transport_failed",http:number|null=null,xml:string|null=null;
+ let status="transport_failed",http:number|null=null,xml:string|null=null,fetchCompletedAt:string|null=null;
  try{
  if(!allowed.has(c.endpoint)&&!(c.policy_allowed===true&&/^https:\/\/(?:www\.)?[a-z0-9.-]+\/(?:[^\s<>@\\]*)$/i.test(c.endpoint)&&!new URL(c.endpoint).port&&!new URL(c.endpoint).username&&!new URL(c.endpoint).password))status="not_allowlisted";
  else{
  const robots=await get(new URL(c.endpoint).origin+"/robots.txt",256000);
  if(robots.status!==404&&(robots.status!==200||!robotsAllowed(robots.text,c.endpoint)))status="robots_restricted";
- else{const feed=await get(c.endpoint,maxBytes);http=feed.status;status=http===200?"ok":"http_failed";xml=http===200?feed.text:null;if(xml&&new URL(c.endpoint).hostname==="www.gov.uk"){const enriched=await govEnrich(c,xml,robots.text);xml=enriched.xml;status=enriched.status;}}
+ else{const feed=await get(c.endpoint,maxBytes);if(feed.status===200)fetchCompletedAt=new Date().toISOString();http=feed.status;status=http===200?"ok":"http_failed";xml=http===200?feed.text:null;if(xml&&new URL(c.endpoint).hostname==="www.gov.uk"){const enriched=await govEnrich(c,xml,robots.text);xml=enriched.xml;status=enriched.status;}}
  }}catch{status="transport_failed";}
- try{return await rpc("news_engine_edge_finish",{p_source:c.source_id,p_lease:c.lease,p_status:status,p_http:http,p_xml:xml});}
+ try{return await rpc("news_engine_edge_finish_v2",{p_source:c.source_id,p_lease:c.lease,p_status:status,p_http:http,p_xml:xml,p_fetch_completed_at:fetchCompletedAt});}
  catch{return {status:"database_finish_failed"};}
 }
 
