@@ -60,6 +60,22 @@ with sync_playwright() as pw:
         terminal.get_by_role("checkbox",name="In-site alerts").uncheck()
         audio.click()
         print("NEWS_AUDIO_BROWSER_API PASS (mock speech output; real voice audibility not tested)",flush=True)
+    if not os.environ.get("NEWS_PRODUCTION"):
+        terminal.get_by_role("checkbox",name="Breaking sound").check()
+        terminal.get_by_role("checkbox",name="Breaking sound").uncheck()
+        assert "Official headline feed" in terminal.locator(".fxnl-status").inner_text()
+        terminal.get_by_role("combobox",name="Headline timezone").select_option("UTC")
+        terminal.get_by_role("combobox",name="News impact").select_option("high-medium")
+        terminal.get_by_role("combobox",name="Market topic").select_option("central")
+        terminal.get_by_role("combobox",name="Market topic").select_option("")
+        terminal.get_by_role("combobox",name="News impact").select_option("")
+        terminal.get_by_role("button",name="Light mode").click()
+        expect(terminal).to_have_class("fxnl-light")
+        terminal.get_by_role("button",name="Dark mode").click()
+        terminal.get_by_role("button",name="Load older headlines").click()
+        expect(terminal.locator('[data-fxnl="older"]')).to_contain_text("Loaded available history",timeout=60000)
+        assert page.evaluate("JSON.parse(localStorage.getItem('fx-news-terminal-v2')).zone")=="UTC"
+        assert terminal.locator(".fxnl-row time").first.get_attribute("datetime")
     for w in WIDTHS:
         page.set_viewport_size({"width":w,"height":950})
         page.wait_for_timeout(200)
