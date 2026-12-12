@@ -62,7 +62,7 @@ function calendar(){
 }
 function heatmap(){page('Forex Heatmap',nav()+note+'<div id="fx-heatmap" class="fx-market-widget fx-heatmap"></div><p><a href="https://www.tradingview.com/markets/currencies/" target="_blank" rel="noopener noreferrer nofollow">Forex market data by TradingView</a></p>');const root=document.getElementById('fx-heatmap');const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Loading forex table…';const el=document.createElement('tv-forex-table');el.setAttribute('displayed-value','dailyChange');el.setAttribute('heatmap','');root.append(status,el);const tag='tv-forex-table';let s=document.querySelector('script[data-fx-forex-table]');if(!s){s=document.createElement('script');s.type='module';s.src='https://widgets.tradingview-widget.com/w/en/tv-forex-table.js';s.dataset.fxForexTable='1';document.head.append(s);}const timeout=setTimeout(()=>{if(root.isConnected)status.textContent='Widget unavailable or blocked. Use the provider link below.';},18000);customElements.whenDefined(tag).then(()=>{clearTimeout(timeout);if(root.isConnected)status.textContent='Daily change data is supplied by TradingView.';});}
 
-const banks=[['US','USD','Federal Reserve','https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'],['XM','EUR','European Central Bank','https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html'],['GB','GBP','Bank of England','https://www.bankofengland.co.uk/monetary-policy'],['JP','JPY','Bank of Japan','https://www.boj.or.jp/en/mopo/'],['AU','AUD','Reserve Bank of Australia','https://www.rba.gov.au/monetary-policy/'],['NZ','NZD','Reserve Bank of New Zealand','https://www.rbnz.govt.nz/monetary-policy'],['CA','CAD','Bank of Canada','https://www.bankofcanada.ca/core-functions/monetary-policy/'],['CH','CHF','Swiss National Bank','https://www.snb.ch/en/']];
+const banks=[['US','USD','Federal Reserve','https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'],['XM','EUR','European Central Bank','https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html'],['GB','GBP','Bank of England','https://www.bankofengland.co.uk/monetary-policy'],['JP','JPY','Bank of Japan','https://www.boj.or.jp/en/mopo/'],['AU','AUD','Reserve Bank of Australia','https://www.rba.gov.au/monetary-policy/'],['NZ','NZD','Reserve Bank of New Zealand','https://www.rbnz.govt.nz/monetary-policy'],['CA','CAD','Bank of Canada','https://www.bankofcanada.ca/core-functions/monetary-policy/'],['CH','CHF','Swiss National Bank','https://www.snb.ch/en/'],['CN','CNY',"People's Bank of China",'https://www.pbc.gov.cn/en/']];
 const macroIndicators=[['gdp_growth','GDP growth','NY.GDP.MKTP.KD.ZG'],['inflation','CPI inflation','FP.CPI.TOTL.ZG'],['unemployment','Unemployment (modelled ILO estimate)','SL.UEM.TOTL.ZS']];
 const macroSources={BIS:'https://data.bis.org/topics/CBPOL','World Bank':'https://data.worldbank.org/topic/world-development-indicators',ECB:'https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV'};
 const macroLink=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
@@ -90,12 +90,108 @@ async function macroHistory(fetchPage,params,isCurrent){
  }
  throw Error('Historical range exceeds safe request budget');
 }
+
+function macroComparison(rows,areas){
+ if(!Array.isArray(rows)||areas.length<1||areas.length>4||new Set(areas).size!==areas.length)throw Error('Invalid economy comparison');
+ const valid=rows.filter(r=>areas.includes(r.area)&&macroValid(r));
+ if(!valid.length)return {periods:[],common:[],matrix:[],unit:'',frequency:'',label:'',rights:'',source:''};
+ const first=valid[0],unit=first.unit,frequency=first.frequency,code=first.source_series;
+ if(!unit||!['annual','monthly','daily'].includes(frequency)||!code||valid.some(r=>r.unit!==unit||r.frequency!==frequency||r.source_series!==code))throw Error('Incompatible comparison series');
+ const byArea=new Map(areas.map(x=>[x,new Map()]));
+ for(const r of valid){const map=byArea.get(r.area);if(map.has(r.period))throw Error('Duplicate reference period');map.set(r.period,Number(r.value));}
+ const periods=[...new Set(valid.map(r=>r.period))].sort(),matrix=periods.map(period=>({period,values:areas.map(a=>byArea.get(a).has(period)?byArea.get(a).get(period):null)})),common=matrix.filter(r=>r.values.every(v=>v!==null));
+ return {periods,common,matrix,unit,frequency,label:first.series_label||'',rights:first.rights_url||'',source:first.source_organization||'',sourceUpdated:valid.map(r=>r.source_updated).filter(Boolean).sort().at(-1)||null};
+}
+async function macroGlobalRows(fetchPage,params,current){
+ const rows=[];
+ for(let i=0;i<24;i++){
+  if(!current())return null;
+  const batch=await fetchPage('rpc/macro_global_history',{...params,order:'period.asc,area.asc',limit:'500',offset:String(i*500)});
+  if(!current())return null;
+  if(!Array.isArray(batch)||batch.length>500)throw Error('Invalid global history page');
+  rows.push(...batch);
+  if(batch.length<250)return rows;
+ }
+ throw Error('Comparison exceeds safe request budget');
+}
+function macroNumber(value,unit,compact=false){
+ if(value===null||value===undefined||!Number.isFinite(value))return 'Unavailable';
+ return value.toLocaleString('en',{maximumFractionDigits:3,...(compact?{notation:'compact'}:{})})+(unit==='percentage points'?' pp':/percent/.test(unit)?'%':'');
+}
+async function globalMacroPanel(panel,isBanks){
+ panel.innerHTML='<h2>Global economic series & comparison</h2><p role="status" data-global-status>Loading verified series catalog…</p>';
+ let catalogs;
+ try{catalogs=await Promise.all([rest('macro_global_economies',{select:'area,label,kind,currency,observations',order:'label.asc',limit:'400'}),rest('macro_global_indicators',{select:'key,label,category,target,series_label,frequency,unit,observations,economies,first_period,last_period',order:'category.asc,label.asc',limit:'100'})]);}
+ catch{if(panel.isConnected)panel.querySelector('[data-global-status]').textContent='The expanded global registry is not yet available on this deployment. Existing verified history above remains available.';return;}
+ if(!panel.isConnected)return;
+ const [economies,indicators]=catalogs;if(!economies.length||!indicators.length){panel.querySelector('[data-global-status]').textContent='Global registry unavailable.';return;}
+ const cats={growth:'Growth & production',prices:'Inflation & prices',labour_consumers:'Labour & consumers',monetary_credit:'Monetary policy & credit',trade_fiscal_housing:'Trade, government & housing'};
+ const choice=x=>esc(x.label+(x.currency?' · '+x.currency:'')+(x.kind==='regional_aggregate'?' · aggregate':x.kind==='territory_or_special_economy'?' · special economy':'')+(Number(x.observations)>0?'':' · unavailable'));
+ const major=new Set(['US','XM','GB','JP','CH','CA','AU','NZ','CN']);
+ const selections=isBanks?economies.filter(x=>major.has(x.area)):economies;
+ const selectedDefault=isBanks?'policy_rate':'gdp_growth';
+ panel.innerHTML='<h2>Global economic series & comparison</h2><p class="fx-market-note">Compare up to four economies using a single verified definition, unit and frequency. Annual-average CPI is not a monthly YoY release. Missing values remain unavailable.</p><div class="fx-macro-controls fx-global-filters"><label>Economy search <input type="search" data-global-search placeholder="Country, currency or code"></label><label>Category <select data-global-category><option value="">All categories</option>'+Object.entries(cats).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')+'</select></label><label>Indicator <select data-global-indicator></select></label></div><div class="fx-macro-controls fx-global-economies">'+[0,1,2,3].map((_,i)=>'<label>Economy '+(i+1)+' <select data-global-area="'+i+'" aria-label="Economy '+(i+1)+'"></select></label>').join('')+'</div><div class="fx-macro-controls"><label>History range <select data-global-range><option value="1">1Y</option><option value="3">3Y</option><option value="5">5Y</option><option value="10">10Y</option><option value="all">All available</option><option value="custom">Custom dates</option></select></label><label>From <input type="date" data-global-start min="1960-01-01"></label><label>To <input type="date" data-global-end min="1960-01-01"></label><button type="button" class="btn outline" data-global-apply>Apply</button><button type="button" class="btn outline" data-global-full>Fullscreen</button></div><p role="status" data-global-status></p><div data-global-result></div>';
+ const q=s=>panel.querySelector(s),areaSelects=[...panel.querySelectorAll('[data-global-area]')],search=q('[data-global-search]'),category=q('[data-global-category]'),indicator=q('[data-global-indicator]'),range=q('[data-global-range]'),start=q('[data-global-start]'),end=q('[data-global-end]'),status=q('[data-global-status]'),result=q('[data-global-result]');
+ let seq=0,chosen=['US','CN','',''],selected=selectedDefault;
+ const today=new Date().toISOString().slice(0,10);start.max=end.max=today;range.value='all';
+ function fillEconomies(){
+  const term=search.value.trim().toLowerCase();
+  areaSelects.forEach((el,i)=>{el.innerHTML=(i?'<option value="">Not selected</option>':'')+selections.filter(x=>x.area===chosen[i]||!term||(x.label+' '+x.area+' '+(x.currency||'')).toLowerCase().includes(term)).map(x=>'<option value="'+esc(x.area)+'">'+choice(x)+'</option>').join('');el.value=chosen[i];});
+ }
+ function fillIndicators(){
+  const list=indicators.filter(x=>!category.value||x.category===category.value);
+  indicator.innerHTML=list.map(x=>'<option value="'+esc(x.key)+'">'+esc(x.label+(Number(x.observations)>0?' · '+x.frequency:' · unavailable'))+'</option>').join('');
+  indicator.value=list.some(x=>x.key===selected)?selected:(list[0]?.key||'');selected=indicator.value;
+ }
+ function dates(){
+  const m=indicators.find(x=>x.key===indicator.value),last=m?.last_period||today;
+  if(range.value==='custom'){start.disabled=end.disabled=false;return;}
+  start.disabled=end.disabled=true;end.value=last;
+  if(range.value==='all')start.value=m?.first_period||'1960-01-01';
+  else{const d=new Date(last+'T00:00:00Z');if(m?.frequency==='monthly')d.setUTCMonth(d.getUTCMonth()-Number(range.value)*12+1);else if(m?.frequency==='daily'){d.setUTCFullYear(d.getUTCFullYear()-Number(range.value));d.setUTCDate(d.getUTCDate()+1);}else d.setUTCFullYear(d.getUTCFullYear()-Number(range.value)+1);start.value=d.toISOString().slice(0,10);}
+ }
+ async function load(){
+  const token=++seq,current=()=>panel.isConnected&&token===seq,areas=chosen.filter(Boolean),meta=indicators.find(x=>x.key===indicator.value);
+  result.replaceChildren();
+  if(!areas.length||new Set(areas).size!==areas.length){status.textContent='Select distinct economies (maximum four).';return;}
+  if(!meta||Number(meta.observations)===0){status.textContent='No verified comparable observations for this indicator yet. The catalog entry is retained; no values are simulated.';return;}
+  if(!start.value||!end.value||start.value>end.value||start.value<'1960-01-01'||end.value>today){status.textContent='Select a valid date range.';return;}
+  if(meta.frequency==='daily'&&!areas.includes('XM')){status.textContent='This ECB series is available for the Euro area only. Select Euro area to view its genuine history.';return;}
+  status.textContent='Loading actual reference periods…';
+  try{
+   const rows=await macroGlobalRows(rest,{p_areas:areas.join(','),p_indicator:meta.key,p_start:start.value,p_end:end.value},current);
+   if(!current()||!rows)return;
+   const c=macroComparison(rows,areas);
+   if(!c.matrix.length){status.textContent='No verified observations for the selected economies and period.';return;}
+   const names=areas.map(a=>selections.find(x=>x.area===a)?.label||a),last=c.common.at(-1),prev=c.common.at(-2),label=r=>c.frequency==='daily'?r.period:c.frequency==='monthly'?r.period.slice(0,7):r.period.slice(0,4);
+   const vals=c.matrix.flatMap(x=>x.values.filter(v=>v!==null)),lo=Math.min(...vals),hi=Math.max(...vals),span=hi-lo||1;
+   const t0=Date.parse(c.periods[0]),t1=Date.parse(c.periods.at(-1)),x=r=>72+(Date.parse(r.period)-t0)/(t1-t0||1)*800,y=v=>216-(hi===lo?.5:(v-lo)/span)*180;
+   const colors=['#153855','#a38146','#217e76','#725397'];
+   const interval=(a,b)=>{const d=new Date(a+'T00:00:00Z');if(c.frequency==='annual')d.setUTCFullYear(d.getUTCFullYear()+1);else if(c.frequency==='monthly')d.setUTCMonth(d.getUTCMonth()+1);else d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)===b;};
+   const ticks=Array.from({length:5},(_,i)=>{const yy=36+i*45,v=hi-(hi-lo)*i/4;return '<path d="M72 '+yy+' H872" stroke="currentColor" opacity=".12"/><text x="66" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="currentColor">'+esc(macroNumber(v,c.unit,true))+'</text>';}).join('');
+   const lines=areas.map((a,i)=>{let d='',previous=null;for(const row of c.matrix){const v=row.values[i];if(v===null){previous=null;continue;}d+=(previous&&interval(previous,row.period)?' L':' M')+x(row).toFixed(2)+' '+y(v).toFixed(2);previous=row.period;}const points=c.matrix.filter((r,j)=>r.values[i]!==null&&(c.matrix.length<=1000||j%Math.ceil(c.matrix.length/1000)===0||j===c.matrix.length-1)).map(r=>'<circle cx="'+x(r).toFixed(2)+'" cy="'+y(r.values[i]).toFixed(2)+'" r="2" fill="'+colors[i]+'"/>').join('');return '<path d="'+d+'" fill="none" stroke="'+colors[i]+'" stroke-width="2" vector-effect="non-scaling-stroke"/>'+points;}).join('');
+   const rights=/^https:\/\/(?:data\.worldbank\.org\/indicator\/[A-Z0-9.]+|data\.bis\.org\/help\/legal|data\.ecb\.europa\.eu\/data\/datasets\/(?:FM|YC)\/[A-Z0-9._]+)$/.test(c.rights)?macroLink(c.rights,'Source & reuse terms'):'Source terms unavailable';
+   status.textContent=c.label+' · '+c.frequency+' · '+c.unit+' · '+c.matrix.length+' reference periods';
+   result.innerHTML='<div class="fx-macro-trend"><strong>'+(last?'Latest common period: '+esc(label(last)):'No common period across all selected economies')+'</strong><small>'+esc(c.sourceUpdated?'Source dataset updated '+c.sourceUpdated:'Source publication timestamp not supplied')+'</small></div><div class="fx-global-legend">'+areas.map((a,i)=>'<span><i style="background:'+colors[i]+'"></i><b>'+esc(names[i])+'</b>'+(last?' · '+esc(macroNumber(last.values[i],c.unit)):'')+(prev?' · previous '+esc(macroNumber(prev.values[i],c.unit))+' · change '+esc(c.unit.includes('percent')?(last.values[i]-prev.values[i]).toLocaleString('en',{maximumFractionDigits:3})+' pp':macroNumber(last.values[i]-prev.values[i],c.unit)):'')+'</span>').join('')+'</div><svg class="fx-macro-chart" viewBox="0 0 920 252" role="img" aria-label="Comparable observed series, gaps not interpolated">'+ticks+lines+'<text x="72" y="239" font-size="11" fill="currentColor">'+esc(label(c.matrix[0]))+'</text><text x="872" y="239" font-size="11" text-anchor="end" fill="currentColor">'+esc(label(c.matrix.at(-1)))+'</text><line data-global-cross x1="0" x2="0" y1="36" y2="216" stroke="currentColor" stroke-dasharray="4 4"/></svg><label class="fx-macro-scrub">Inspect reference period <input type="range" min="0" max="'+(c.matrix.length-1)+'" value="'+(c.matrix.length-1)+'" data-global-inspect></label><output data-global-point></output><details open><summary>Historical comparison table ('+c.matrix.length+' periods)</summary><div class="fx-macro-table"><table><thead><tr><th>Period</th>'+names.map(n=>'<th>'+esc(n)+'</th>').join('')+'</tr></thead><tbody data-global-rows></tbody></table></div><div class="fx-macro-chart-tools"><button data-global-prev type="button">Previous</button><span data-global-page></span><button data-global-next type="button">Next</button></div></details><p class="fx-market-note">Source: '+esc(c.frequency==='daily'?'European Central Bank (ECB)':c.frequency==='monthly'?'Bank for International Settlements (BIS)':'World Bank, World Development Indicators')+' · '+esc(c.source)+' · '+rights+'. Reference periods are not publication dates. No investment recommendation.</p>';
+   const slider=q('[data-global-inspect]'),cross=q('[data-global-cross]'),point=q('[data-global-point]'),svg=result.querySelector('svg');
+   function inspect(idx){const row=c.matrix[Math.max(0,Math.min(c.matrix.length-1,idx))];cross.setAttribute('x1',x(row));cross.setAttribute('x2',x(row));slider.value=String(c.matrix.indexOf(row));point.textContent=label(row)+' · '+names.map((n,i)=>n+': '+macroNumber(row.values[i],c.unit)).join(' · ');}
+   slider.oninput=()=>inspect(Number(slider.value));svg.onpointermove=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const mt=svg.getScreenCTM();if(!mt)return;const px=pt.matrixTransform(mt.inverse()).x;let best=0;for(let i=1;i<c.matrix.length;i++)if(Math.abs(x(c.matrix[i])-px)<Math.abs(x(c.matrix[best])-px))best=i;inspect(best);};inspect(c.matrix.length-1);
+   let pageNo=0;const desc=c.matrix.slice().reverse();function table(){const pages=Math.ceil(desc.length/25);q('[data-global-rows]').innerHTML=desc.slice(pageNo*25,pageNo*25+25).map(row=>'<tr><td>'+esc(label(row))+'</td>'+row.values.map(v=>'<td>'+esc(macroNumber(v,c.unit))+'</td>').join('')+'</tr>').join('');q('[data-global-page]').textContent=(pageNo+1)+' / '+pages;q('[data-global-prev]').disabled=pageNo===0;q('[data-global-next]').disabled=pageNo>=pages-1;}
+   q('[data-global-prev]').onclick=()=>{pageNo--;table()};q('[data-global-next]').onclick=()=>{pageNo++;table()};table();
+  }catch{if(current())status.textContent='Comparison unavailable or incompatible. No missing values were substituted.';}
+ }
+ search.oninput=fillEconomies;category.onchange=()=>{fillIndicators();dates();load()};indicator.onchange=()=>{selected=indicator.value;dates();load()};areaSelects.forEach((el,i)=>el.onchange=()=>{chosen[i]=el.value;load()});range.onchange=()=>{dates();if(range.value!=='custom')load()};q('[data-global-apply]').onclick=load;
+ const full=q('[data-global-full]');if(!document.fullscreenEnabled||!panel.requestFullscreen)full.hidden=true;full.onclick=async()=>{try{if(document.fullscreenElement===panel)await document.exitFullscreen();else await panel.requestFullscreen();}catch{status.textContent='Fullscreen unavailable.';}};
+ fillEconomies();fillIndicators();dates();load();
+}
+
 async function macroPage(kind){
  const isBanks=kind==='banks';
- const countryNames={US:'United States',XM:'Euro Area',GB:'United Kingdom',JP:'Japan',AU:'Australia',NZ:'New Zealand',CA:'Canada',CH:'Switzerland'};
- const economies=isBanks?banks:[...banks.map(([k,cc,,url])=>[k,cc,countryNames[k],url]),['CN','CNY','China','']];
+ const countryNames={US:'United States',XM:'Euro Area',GB:'United Kingdom',JP:'Japan',AU:'Australia',NZ:'New Zealand',CA:'Canada',CH:'Switzerland',CN:'China'};
+ const economies=isBanks?banks:banks.map(([k,cc,,url])=>[k,cc,countryNames[k],url]);
  page(isBanks?'Central Banks':'Economic Data Center',nav()+'<p class="fx-market-note">Latest available official observations. Annual indicators and daily policy rates are separate series.</p><div class="fx-market-widget" id="fx-macro-dashboard" aria-live="polite">Loading official observations…</div>'+sourceNote()+'<div class="fx-market-widget fx-macro-v1" id="fx-macro-history"><h2>Historical data</h2><div class="fx-macro-controls"><label>Economy <select id="fx-macro-area">'+economies.map(([k,cc,n])=>'<option value="'+k+'">'+esc(cc+' · '+n)+'</option>').join('')+'</select></label><label>Indicator <select id="fx-macro-indicator"><option value="policy_rate">Policy rate</option>'+macroIndicators.map(([k,n])=>'<option value="'+k+'">'+esc(n)+' (annual)</option>').join('')+'<option value="deposit_rate">Deposit facility rate (EUR only)</option></select></label><label>Range <select id="fx-macro-range"><option value="all">All available</option><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="10">10 years</option><option value="20">20 years</option></select></label><button type="button" class="btn outline" data-macro-full>Fullscreen</button></div><div data-macro-history aria-live="polite">Loading historical data…</div></div>');
  const host=document.getElementById('fx-macro-dashboard'),history=document.getElementById('fx-macro-history');
+ const global=document.createElement('section');global.className='fx-market-widget fx-macro-v1 fx-global-macro';global.id='fx-global-macro';history.after(global);globalMacroPanel(global,isBanks);
  let seq=0;const area=history.querySelector('#fx-macro-area'),indicator=history.querySelector('#fx-macro-indicator'),range=history.querySelector('#fx-macro-range');
  if(!isBanks)indicator.value='gdp_growth';
  const full=history.querySelector('[data-macro-full]');
@@ -145,7 +241,7 @@ async function macroPage(kind){
  }
  area.addEventListener('change',loadHistory);indicator.addEventListener('change',loadHistory);range.addEventListener('change',loadHistory);loadHistory();
  try{
-  const rows=await rest('macro_latest',{select:'provider,area,indicator,period,value',limit:'100'});if(!host.isConnected)return;
+  const rows=await rest('macro_latest',{select:'provider,area,indicator,period,value',area:'in.('+economies.map(x=>x[0]).join(',')+')',indicator:'in.(policy_rate,deposit_rate,gdp_growth,inflation,unemployment)',limit:'100'});if(!host.isConnected)return;
   const find=(p,g,i)=>rows.find(r=>r.provider===p&&r.area===g&&r.indicator===i);
   host.innerHTML='<h2>'+(isBanks?'Major central bank rates':'Annual economic indicators')+'</h2>'+(!isBanks?'<div class="fx-macro-controls"><label>Country or currency <input type="search" data-macro-search placeholder="Search economies"></label></div>':'')+'<div class="fx-macro-table"><table><thead><tr><th>Currency / economy</th>'+(isBanks?'<th>BIS policy rate</th><th>ECB deposit rate</th><th>Official policy / calendar</th>':macroIndicators.map(([,n])=>'<th>'+esc(n)+'</th>').join(''))+'</tr></thead><tbody>'+economies.map(([g,cc,name,url])=>'<tr><td><b>'+esc(cc)+'</b><small>'+esc(name)+'</small></td>'+(isBanks?'<td>'+cell(find('BIS',g,'policy_rate'))+'</td><td>'+(g==='XM'?cell(find('ECB',g,'deposit_rate')):'—')+'</td><td>'+macroLink(url,'Official source ↗')+'</td>':macroIndicators.map(([k])=>'<td>'+annualCell(find('World Bank',g,k))+'</td>').join(''))+'</tr>').join('')+'</tbody></table></div>'+(isBanks?'<p class="fx-market-note">Meeting dates: use the official bank calendars above or '+a('/economic-calendar','Economic Calendar')+'. The dashboard does not infer future decisions.</p>':'<p class="fx-market-note">Annual GDP, CPI and unemployment series are not substitutes for monthly or quarterly releases. Missing values remain unavailable.</p>');
   const search=host.querySelector('[data-macro-search]');if(search)search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();host.querySelectorAll('tbody tr').forEach(tr=>{tr.hidden=!tr.cells[0].textContent.toLowerCase().includes(q);});});
@@ -185,7 +281,7 @@ function briefPage(kind){
  const labels={brief:'Daily Market Briefing',why:'Why Market Is Moving',radar:'Smart Market Radar',before:'Before You Trade'};
  page(labels[kind],briefNav()+'<p class="fx-market-note">Automated, rules-based research from official reference data. Generative AI is not enabled. Observations are not real-time market prices, forecasts or trading signals.</p><div id="fx-brief" aria-live="polite">Loading source data…</div>');
  const host=document.getElementById('fx-brief');
- const jobs=[Promise.all(currencies.filter(k=>k!=='EUR').map(k=>rest('fx_reference_rates',{select:'currency,period,units_per_eur',currency:'eq.'+k,order:'period.desc',limit:'100'}))).then(r=>r.flat()),rest('macro_latest',{select:'provider,area,indicator,period,value',limit:'100'}),rest('cot_currency_positions',{select:'currency,period,leveraged_long,leveraged_short',order:'period.desc',limit:'500'}),news({limit:'6'})];
+ const jobs=[Promise.all(currencies.filter(k=>k!=='EUR').map(k=>rest('fx_reference_rates',{select:'currency,period,units_per_eur',currency:'eq.'+k,order:'period.desc',limit:'100'}))).then(r=>r.flat()),rest('macro_latest',{select:'provider,area,indicator,period,value',area:'in.('+banks.map(x=>x[0]).join(',')+')',indicator:'in.(policy_rate,deposit_rate,gdp_growth,inflation,unemployment)',limit:'100'}),rest('cot_currency_positions',{select:'currency,period,leveraged_long,leveraged_short',order:'period.desc',limit:'500'}),news({limit:'6'})];
  Promise.allSettled(jobs).then(results=>{
  if(!host.isConnected)return;const get=i=>results[i].status==='fulfilled'?results[i].value:[];const facts=briefingFacts(get(0),get(1),get(2));const s=facts.stats;const status=results.map((r,i)=>r.status==='rejected'?['Currency reference rates','Economic data','Positioning','News'][i]:null).filter(Boolean);
  const moveHtml=s?'<p class="fx-market-note">Five aligned daily returns: '+esc(s.start)+' → '+esc(s.end)+'.</p><div class="fx-macro-table"><table><thead><tr><th>Pair</th><th>Reference-rate change</th><th>Annualized volatility</th></tr></thead><tbody>'+facts.moves.map(x=>'<tr><td>'+esc(x.pair)+'</td><td>'+esc(intelPct(x.change))+'</td><td>'+esc(x.value.toFixed(2))+'%</td></tr>').join('')+'</tbody></table></div>':'<p>No complete FX data window available.</p>';

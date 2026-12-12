@@ -61,7 +61,7 @@ with sync_playwright() as p:
         page.screenshot(path=str(ART/f'economic-history-{width}.png'),animations='disabled',full_page=True)
         print('ECONOMIC_HISTORY_VIEWPORT_PASS',width,flush=True)
     page.goto(BASE+'/central-banks/',wait_until='domcontentloaded',timeout=45000)
-    expect(page.locator('#fx-macro-dashboard tbody tr')).to_have_count(8,timeout=60000)
+    expect(page.locator('#fx-macro-dashboard tbody tr')).to_have_count(9,timeout=60000)
     expect(page.locator('#fx-macro-history [data-macro-plot] svg')).to_be_visible(timeout=60000)
     page.goto(BASE+'/economic-calendar/',wait_until='domcontentloaded',timeout=45000)
     expect(page.get_by_role('heading',name=re.compile('Economic Calendar',re.I)).first).to_be_visible(timeout=60000)
