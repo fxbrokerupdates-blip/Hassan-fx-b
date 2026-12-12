@@ -1,8 +1,5 @@
 // Metadata-only public discovery. No articles or feed bodies are collected.
-// DNS pinned direct IPv4 TLS; no redirect, proxy, fallback fetch, credentials or rights grants.
-import {request} from "node:https";
-import {checkServerIdentity} from "node:tls";
-import {lookup} from "node:dns/promises";
+// Deno-native DNS-pinned direct IPv4 TLS; no redirect, proxy, fallback fetch, credentials or rights grants.
 const UA="FXBrokerUpdatesBot/2.1 (+https://www.forexbrokerupdates.com/about/)";
 const DEC=new TextDecoder(),MAX=1000000;
 const reply=(status:number,x:unknown)=>new Response(JSON.stringify(x),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
@@ -16,22 +13,66 @@ function safeURL(raw:string,domain:string){
  return u;
 }
 async function pinned(u:URL,limit:number){
- let ips:string[];try{const resolved=await Promise.race([lookup(u.hostname,{all:true,family:4}),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error("dns_timeout")),3000))]);ips=resolved.map(x=>x.address);}catch(e){throw Error(e instanceof Error&&e.message==="dns_timeout"?"dns_timeout":"dns_unavailable");}
+ let ips:string[];
+ try{ips=await Promise.race([Deno.resolveDns(u.hostname,"A"),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error("dns_timeout")),3000))]);}
+ catch(e){throw Error(e instanceof Error&&e.message==="dns_timeout"?"dns_timeout":"dns_unavailable");}
  if(!Array.isArray(ips)||ips.length===0||ips.some(x=>!publicIP(x)))throw Error("unsafe_dns");
- const ip=ips[0];
- return await new Promise<{status:number,body:string,bytes:number,retry:number,type:string}>((resolve,reject)=>{
- let settled=false,timer:any;const fail=(e:unknown)=>{if(settled)return;settled=true;clearTimeout(timer);reject(e);};
- const req=request({hostname:ip,port:443,servername:u.hostname,path:u.pathname+u.search,method:"GET",agent:false,rejectUnauthorized:true,checkServerIdentity:(_h,cert)=>checkServerIdentity(u.hostname,cert),headers:{"Host":u.hostname,"User-Agent":UA,"Accept":"text/html,text/plain,application/xhtml+xml","Accept-Encoding":"identity","Connection":"close"}},res=>{
- const remote=res.socket?.remoteAddress?.replace(/^::ffff:/,"");if(remote!==ip){res.destroy();req.destroy();fail(Error("pin_unverified"));return;}
- const status=res.statusCode||0,ct=String(res.headers["content-type"]||""),enc=String(res.headers["content-encoding"]||"identity");
- const h=String(res.headers["retry-after"]||"");const delta=/^\d+$/.test(h)?Number(h):Math.ceil((Date.parse(h)-Date.now())/1000);const retry=Number.isFinite(delta)?Math.max(0,Math.min(2147483647,delta)):0;
- if(status!==200){settled=true;clearTimeout(timer);res.destroy();resolve({status,body:"",bytes:0,retry,type:ct});return;}
- if(enc!=="identity"||Number(res.headers["content-length"]||0)>limit){res.destroy();fail(Error("oversize_or_encoding"));return;}
- let n=0;const chunks:Uint8Array[]=[];res.on("data",(chunk:Uint8Array)=>{n+=chunk.length;if(n>limit){res.destroy();req.destroy();fail(Error("size"));return;}chunks.push(new Uint8Array(chunk));});
- res.on("error",fail);res.on("end",()=>{if(settled)return;const bytes=new Uint8Array(n);let at=0;for(const c of chunks){bytes.set(c,at);at+=c.length;}settled=true;clearTimeout(timer);resolve({status,body:DEC.decode(bytes),bytes:n,retry,type:ct});});
- });
- req.on("error",(e:any)=>fail(Error(typeof e?.code==="string"&&/^E[A-Z0-9_]{2,50}$/.test(e.code)?"tls_"+e.code:"tls_unavailable")));timer=setTimeout(()=>{req.destroy();fail(Error("timeout"));},4000);req.end();
- });
+ const ip=ips[0],deadline=Date.now()+6000;
+ let conn:Deno.Conn|null=null,tls:Deno.TlsConn|null=null,timer:number|undefined,expired=false;
+ const cleanup=()=>{try{tls?.close();}catch{}try{conn?.close();}catch{}};
+ const timeout=new Promise<never>((_,reject)=>{timer=setTimeout(()=>{expired=true;cleanup();reject(Error("timeout"));},6000);});
+ const work=async()=>{
+  try{
+   conn=await Deno.connect({hostname:ip,port:443,transport:"tcp"});
+   if(expired){cleanup();throw Error("timeout");}
+   if(conn.remoteAddr.transport!=="tcp"||conn.remoteAddr.hostname.replace(/^::ffff:/,"")!==ip)throw Error("pin_unverified");
+   try{tls=await Deno.startTls(conn,{hostname:u.hostname});conn=null;if(expired){cleanup();throw Error("timeout");}await tls.handshake();}
+   catch{throw Error("tls_unavailable");}
+   if(tls.remoteAddr.transport!=="tcp"||tls.remoteAddr.hostname.replace(/^::ffff:/,"")!==ip)throw Error("pin_unverified");
+   // SNI and default CA trust are bound to the requested host, not the IP.
+   const req=new TextEncoder().encode("GET "+u.pathname+u.search+" HTTP/1.1\r\nHost: "+u.hostname+"\r\nUser-Agent: "+UA+"\r\nAccept: text/html,text/plain,application/xhtml+xml\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n");
+   for(let at=0;at<req.length;){const n=await tls.write(req.subarray(at));if(n<=0)throw Error("transport");at+=n;}
+   const chunks:Uint8Array[]=[];let n=0,headerEnd=-1,head="";
+   const chunk=new Uint8Array(16384);let status=0,type="",retry=0,encoding="identity",transfer="",length:number|null=null;
+   const join=(xs:Uint8Array[],total:number)=>{const b=new Uint8Array(total);let at=0;for(const x of xs){b.set(x,at);at+=x.length;}return b;};
+   while(Date.now()<deadline){
+    const count=await tls.read(chunk);if(count===null)break;if(count===0)continue;
+    n+=count;if(n>limit+131072)throw Error("size");chunks.push(chunk.slice(0,count));
+    if(headerEnd<0){
+     const b=join(chunks,n);for(let i=0;i+3<b.length;i++)if(b[i]===13&&b[i+1]===10&&b[i+2]===13&&b[i+3]===10){headerEnd=i+4;break;}
+     if(headerEnd<0){if(n>32768)throw Error("size");continue;}
+     if(headerEnd>32768)throw Error("size");
+     head=DEC.decode(b.subarray(0,headerEnd-4));
+     const lines=head.split("\r\n"),m=lines.shift()?.match(/^HTTP\/1\.[01] ([1-5]\d\d)(?: |$)/);if(!m)throw Error("transport");status=Number(m[1]);
+     const headers=new Map<string,string>();
+     for(const line of lines){const x=line.match(/^([!#$%&'*+.^_\x60|~0-9A-Za-z-]+):[ \t]*([^\r\n]*)$/);if(!x)throw Error("transport");const k=x[1].toLowerCase();if(["content-length","transfer-encoding","content-encoding","retry-after"].includes(k)&&headers.has(k))throw Error("transport");headers.set(k,x[2].trim());}
+     type=headers.get("content-type")||"";encoding=(headers.get("content-encoding")||"identity").toLowerCase();transfer=(headers.get("transfer-encoding")||"").toLowerCase();
+     const h=headers.get("retry-after")||"";const delta=/^\d+$/.test(h)?Number(h):Math.ceil((Date.parse(h)-Date.now())/1000);retry=Number.isFinite(delta)?Math.max(0,Math.min(2147483647,delta)):0;
+     if(status!==200)return {status,body:"",bytes:0,retry,type};
+     if(encoding!=="identity"||transfer!==""&&transfer!=="chunked")throw Error("oversize_or_encoding");
+     if(headers.has("content-length")){const v=headers.get("content-length")!;if(!/^\d+$/.test(v)||transfer)throw Error("transport");length=Number(v);if(!Number.isSafeInteger(length)||length>limit)throw Error("size");}
+    }
+    if(length!==null&&n-headerEnd>=length)break;
+   }
+   if(headerEnd<0||expired)throw Error("transport");
+   const data=join(chunks,n).subarray(headerEnd);let body:Uint8Array;
+   if(transfer==="chunked"){
+    const parts:Uint8Array[]=[];let at=0,total=0,done=false;
+    while(at<data.length){
+     let e=at;while(e+1<data.length&&!(data[e]===13&&data[e+1]===10)&&e-at<=1024)e++;
+     if(e+1>=data.length||e-at>1024)throw Error("transport");
+     const line=DEC.decode(data.subarray(at,e)),m=line.match(/^([0-9a-fA-F]{1,8})(?:;[^\r\n]{0,1000})?$/);if(!m)throw Error("transport");
+     const size=parseInt(m[1],16);at=e+2;
+     if(size===0){if(at+1>=data.length)throw Error("transport");done=true;break;}
+     if(total+size>limit||at+size+2>data.length||data[at+size]!==13||data[at+size+1]!==10)throw Error("size");
+     parts.push(data.subarray(at,at+size));total+=size;at+=size+2;
+    }
+    if(!done)throw Error("transport");body=join(parts,total);
+   }else{if(length!==null&&data.length!==length)throw Error("transport");if(data.length>limit)throw Error("size");body=data;}
+   return {status,body:DEC.decode(body),bytes:body.length,retry,type};
+  }finally{cleanup();}
+ };
+ try{return await Promise.race([work(),timeout]);}finally{clearTimeout(timer);cleanup();}
 }
 function robotsAllowed(text:string,url:string){
  const groups:{agents:string[];rules:[string,string][]}[]=[];let agents:string[]=[],rules:[string,string][]=[],directives=false;
