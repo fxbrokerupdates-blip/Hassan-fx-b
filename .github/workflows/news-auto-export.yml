@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   export:
+    if: github.event_name != 'schedule' || vars.NEWS_AUTO_DEPLOY == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

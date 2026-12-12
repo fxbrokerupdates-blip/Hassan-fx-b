@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Sitemap: https://www.forexbrokerupdates.com/sitemap.xml
 Sitemap: https://www.forexbrokerupdates.com/news-articles-sitemap.xml
+Sitemap: https://www.forexbrokerupdates.com/news-sitemap.xml
