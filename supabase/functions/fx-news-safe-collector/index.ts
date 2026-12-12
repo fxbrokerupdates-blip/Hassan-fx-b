@@ -68,7 +68,9 @@ async function govEnrich(c:Claim,atom:string,robots:string){
    const res=await fetch(url,{method:"GET",redirect:"error",signal:AbortSignal.timeout(3000),headers:{"User-Agent":UA,"Accept":"application/json"}});
    if(res.status!==200){unavailable++;await res.body?.cancel().catch(()=>{});continue;}
    const doc=JSON.parse(await readBounded(res,maxBytes));
-   const orgs=[...(Array.isArray(doc.links?.organisations)?doc.links.organisations:[]),...(Array.isArray(doc.links?.primary_publishing_organisation)?doc.links.primary_publishing_organisation:[])];
+   const primary=Array.isArray(doc.links?.primary_publishing_organisation)?doc.links.primary_publishing_organisation:[];
+   // New scoped group policies require an independent primary publisher, not a co-tag.
+   const orgs=c.policy_allowed===true?primary:[...(Array.isArray(doc.links?.organisations)?doc.links.organisations:[]),...primary];
    if(doc.base_path!==path||doc.locale!=="en"||isWithdrawn(doc)||!orgs.some(x=>x?.base_path==="/government/organisations/"+org)){identity++;continue;}
    if(typeof doc.title!=="string"||typeof doc.first_published_at!=="string"||!/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(doc.first_published_at))continue;
    const d=Date.parse(doc.first_published_at);
