@@ -85,6 +85,60 @@ async function collect(c:Claim){
  try{return await rpc("news_engine_edge_finish",{p_source:c.source_id,p_lease:c.lease,p_status:status,p_http:http,p_xml:xml});}
  catch{return {status:"database_finish_failed"};}
 }
+
+// Narrow first-party low-risk SEC policy; no market-impact or numerical inference.
+// An announcement must match its canonical URL, feed date, release ID and explicit facts.
+async function autoReport(j:any,robots:string){
+ const reject=(reason:string)=>rpc("news_auto_report_finish",{p_id:j.id,p_lease:j.lease,p_result:{status:"review",reason}});
+ try{
+ if(typeof j.url!=="string"||!/^https:\/\/www\.sec\.gov\/newsroom\/press-releases\/[0-9]{4}-[0-9]+-[a-z0-9-]+$/.test(j.url)||!robotsAllowed(robots,j.url))return reject("robots_or_url");
+ const res=await fetch(j.url,{method:"GET",redirect:"error",signal:AbortSignal.timeout(6000),headers:{"User-Agent":UA,"Accept":"text/html"}});
+ if(res.status!==200||!/text\/html/i.test(res.headers.get("content-type")||"")){await res.body?.cancel();return reject("source_unavailable");}
+ const html=await readBounded(res,maxBytes);
+ if(!html.includes('rel="canonical" href="'+j.url+'"'))return reject("canonical_mismatch");
+ const text=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/\s+/g," ").trim();
+ const release=j.url.match(/\/([0-9]{4}-[0-9]+)-/)?.[1];
+ const body=text.slice(Math.max(0,text.indexOf("For Immediate Release")),text.indexOf("###")>0?text.indexOf("###"):undefined);
+ const m=body.match(/^For Immediate Release ([0-9]{4}-[0-9]+) Washington D\.C\., ([A-Z][a-z]{2,8}\.? \d{1,2}, \d{4})\s*[—–-]/);
+ if(!m||m[1]!==release||!text.includes(j.title))return reject("release_identity");
+ const d=new Date(j.date),date=new Date(m[2]);if(!Number.isFinite(d.getTime())||!Number.isFinite(date.getTime()))return reject("date");
+ const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+ const parts2=new Intl.DateTimeFormat("en-US",{timeZone:"UTC",year:"numeric",month:"2-digit",day:"2-digit"}).format(date);
+ if(parts!==parts2)return reject("date_mismatch");
+ let title="",summary="",report="",policy="";
+ const releaseDate=m[2].replace(".","");
+ if(j.title==="SEC Seeks Candidates for Membership on the Investor Advisory Committee"){
+  const deadline=body.match(/deadline for submission[^.]{0,200} is (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), ([A-Z][a-z]+ \d{1,2}, \d{4})/i)?.[1];
+  if(!deadline||!Number.isFinite(Date.parse(deadline))||Date.parse(deadline)<date.getTime()||!/at-large membership positions/i.test(body)||!/advise and consult with the Commission/i.test(body)||!/investor interests/i.test(body))return reject("committee_facts_missing");
+  policy="sec_iac_v1";title="SEC opens applications for investor advisory committee";summary="The SEC is seeking candidates for open investor advisory committee positions, with applications due "+deadline+".";
+  report="The US Securities and Exchange Commission announced on "+releaseDate+" that it is recruiting candidates for at-large positions on its Investor Advisory Committee. The committee advises the regulator on priorities for securities regulation, investment products and investor protection. Interested candidates should consult the official release for application requirements before the "+deadline+" deadline. This recruitment notice does not announce new securities rules.";
+ }else if(j.title==="SEC Publishes Staff Report on Capital-Raising Dynamics"){
+  const y=body.match(/its\s+(\d{4}) staff report/i)?.[1];
+  if(!y||y!==release?.split("-")[0]||!/delivered to Congress/i.test(body)||!/three company lifecycle stages/i.test(body)||!/Initial public offerings and small public companies/i.test(body)||!/Mature and later-stage businesses/i.test(body))return reject("report_facts_missing");
+  policy="sec_capital_report_v1";title="SEC releases "+y+" small-business capital formation report";summary="The SEC has delivered its "+y+" staff report on financing conditions across different business development stages to Congress.";
+  report="On "+releaseDate+", the SEC announced publication of its "+y+" staff report on small-business capital formation and delivery of the report to Congress. The publication organizes capital-raising information around early-stage businesses, later-stage companies, and initial public offerings and small listed businesses. The release describes a research resource, rather than an adopted financing rule. Readers can consult the linked official publication for underlying data.";
+ }else{
+  const name=j.title.match(/^SEC Appoints ([A-Za-z .-]{3,80}) to Second Term on PCAOB$/)?.[1];
+  const until=body.match(/second term will run until ([A-Z][a-z]{2,8}\.? \d{1,2}, \d{4})/i)?.[1];
+  if(!name||!until||!Number.isFinite(Date.parse(until))||Date.parse(until)<date.getTime()||!body.includes("appointment of "+name+" to a second term")||!/Public Company Accounting Oversight Board/i.test(body)||!/subject to oversight by the SEC/i.test(body))return reject("appointment_facts_missing");
+  policy="sec_pcaob_reappointment_v1";title="SEC reappoints "+name+" to audit oversight board";summary="The SEC announced a second term for "+name+" on the Public Company Accounting Oversight Board.";
+  report="The US securities regulator announced on "+releaseDate+" that "+name+" will serve a second term on the Public Company Accounting Oversight Board. The official announcement specifies that the term will run through "+until+". The board is responsible for oversight of registered public accounting firms and operates under SEC supervision. The release concerns board membership, not a change to accounting or broker-dealer regulation.";
+ }
+ report+=" Source: SEC release "+release+".";
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(html)))).map(x=>x.toString(16).padStart(2,"0")).join("");
+ return rpc("news_auto_report_finish",{p_id:j.id,p_lease:j.lease,p_result:{status:"verified",url:j.url,policy,hash,title,summary,body:report}});
+ }catch{return reject("source_verification_failed");}
+}
+async function autoReports(token:string){
+ try{
+ const jobs=await rpc("news_auto_report_claim",{p_token:token});
+ if(!Array.isArray(jobs)||jobs.length>3||!jobs.length)return [];
+ const robots=await get("https://www.sec.gov/robots.txt",256000);
+ if(robots.status!==200&&robots.status!==404)return [];
+ const results=[];for(const j of jobs)results.push(await autoReport(j,robots.text));return results;
+ }catch{return [{status:"auto_report_unavailable"}];}
+}
+
 Deno.serve(async(req)=>{
  if(req.method!=="POST")return response(405,{error:"method"});
  let token:string;
@@ -95,5 +149,6 @@ Deno.serve(async(req)=>{
  catch{return response(403,{error:"unauthorized_or_unavailable"});}
  if(!Array.isArray(claimed)||claimed.length>3)return response(500,{error:"claim_invalid"});
  const results=await Promise.all(claimed.map(collect));
- return response(results.some(r=>r.status==="database_finish_failed")?503:200,{claimed:claimed.length,results});
+ const reports=await autoReports(token);
+ return response(results.some(r=>r.status==="database_finish_failed")||reports.some(r=>r.status==="auto_report_unavailable")?503:200,{claimed:claimed.length,results,reports});
 });
