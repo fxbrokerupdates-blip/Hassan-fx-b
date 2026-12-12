@@ -61,6 +61,9 @@ with sync_playwright() as pw:
         audio.click()
         print("NEWS_AUDIO_BROWSER_API PASS (mock speech output; real voice audibility not tested)",flush=True)
     if not os.environ.get("NEWS_PRODUCTION"):
+        terminal.get_by_role("checkbox",name="Breaking sound").check()
+        terminal.get_by_role("checkbox",name="Breaking sound").uncheck()
+        assert "Official headline feed" in terminal.locator(".fxnl-status").inner_text()
         terminal.get_by_role("combobox",name="Headline timezone").select_option("UTC")
         terminal.get_by_role("combobox",name="News impact").select_option("high-medium")
         terminal.get_by_role("combobox",name="Market topic").select_option("central")
