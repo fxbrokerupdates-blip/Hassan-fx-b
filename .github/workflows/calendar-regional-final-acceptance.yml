@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python -m pip install playwright==1.51.0 && python -m playwright install chromium --with-deps
+      - run: python -m pip install playwright==1.51.0 && python -m playwright install chromium
       - name: Verify imported regional archive on actual main domain
         run: |
           python - <<'PY'
@@ -81,13 +81,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
+      - run: python -m pip install pypdf==5.9.0
       - name: Inspect authorized dated publication format without storing documents
         run: |
           set -euo pipefail
-          command -v pdftotext >/dev/null
           python - <<'PY'
           import urllib.request,re,subprocess,tempfile
           from pathlib import Path
+          from pypdf import PdfReader
           base='https://www.stat.go.jp'
           with urllib.request.urlopen(base+'/info/mail/back.html',timeout=15) as r:
             html=r.read().decode('shift_jis',errors='replace')
@@ -99,7 +100,7 @@ jobs:
             assert raw.startswith(b'%PDF') and len(raw)<=1000000
             with tempfile.TemporaryDirectory() as d:
               pdf=Path(d)/'release.pdf';pdf.write_bytes(raw)
-              txt=subprocess.check_output(['pdftotext','-layout',str(pdf),'-'],timeout=20).decode('utf-8')
+              txt='\n'.join(page.extract_text(extraction_mode='layout') or '' for page in PdfReader(pdf).pages)
               relevant=[line.strip() for line in txt.splitlines() if any(term in line for term in ('消費者物価','前年同月','生鮮食品','エネルギー','総合指数'))]
               assert relevant,path
               print('JP_RELEASE_FORMAT '+path+' '+repr(relevant[:15]),flush=True)
@@ -124,7 +125,7 @@ jobs:
           for(const country of ['AUS','CHE','CHN'])u.searchParams.append('countries',country);
           u.searchParams.set('start_date',day(-2));u.searchParams.set('end_date',day(10));u.searchParams.set('limit','100');
           const counts={AUS:{releases:0,rawConsensus:0},CHE:{releases:0,rawConsensus:0},CHN:{releases:0,rawConsensus:0}};
-          const accepted=new Map();let cursor=null,calls=0;
+          const accepted=new Map(),reasons={};let cursor=null,calls=0;
           for(let i=0;i<2;i++){
             const url=new URL(u);if(cursor)url.searchParams.set('cursor',cursor);
             const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(7000),headers:{Authorization:'Bearer '+key,Accept:'application/json'}});
@@ -132,8 +133,9 @@ jobs:
             const raw=await r.text();if(raw.length>3000000)throw Error('oversized payload');
             const data=JSON.parse(raw);if(!Array.isArray(data.releases)||data.releases.length>100)throw Error('invalid envelope');
             for(const rel of data.releases){if(!counts[rel.country])continue;counts[rel.country].releases++;counts[rel.country].rawConsensus+=(rel.values||[]).filter(v=>typeof v.consensus==='string'&&/^[-+]?\d+(?:\.\d+)?$/.test(v.consensus)).length;}
+            for(const rel of data.releases){if(!counts[rel.country])continue;for(const v of rel.values||[]){if(typeof v.consensus!=='string'||!/^[-+]?\d+(?:\.\d+)?$/.test(v.consensus))continue;const why=[];if(rel.notice!=null||rel.license!=null||rel.licence!=null||v.notice!=null||v.license!=null||v.licence!=null||v.third_party===true||v.restricted===true)why.push('license_or_notice');if(rel.date_basis==='indicative')why.push('indicative');if(!Number.isFinite(Date.parse(rel.at)))why.push('missing_time');if(!['high','medium','low'].includes(rel.importance))why.push('importance');if(!['percent','thousands','index','ratio','balance','currency'].includes(v.unit))why.push('unit:'+String(v.unit).slice(0,40));if(!why.length&&!displayRows([{...rel,values:[v]}],now).length)why.push('other_validation');for(const w of why){const k=rel.country+':'+w;reasons[k]=(reasons[k]||0)+1;}}}
             for(const e of displayRows(data.releases,now))accepted.set(e.id,e.currency);
             cursor=data.next_cursor;if(!cursor)break;
           }
-          console.log('REGIONAL_FORECAST_SCOPE '+JSON.stringify({calls,complete:!cursor,counts,displayable:Object.fromEntries(['AUD','CHF','CNY'].map(c=>[c,[...accepted.values()].filter(x=>x===c).length]))}));
+          console.log('REGIONAL_FORECAST_SCOPE '+JSON.stringify({calls,complete:!cursor,counts,reasons,displayable:Object.fromEntries(['AUD','CHF','CNY'].map(c=>[c,[...accepted.values()].filter(x=>x===c).length]))}));
           JS
