@@ -9,7 +9,7 @@ import os, pathlib, re, sqlite3, subprocess, time, urllib.parse
 import news_bulk_discovery as base
 
 PAGE=250
-CLASSES={"Q106651372":"publisher","Q192283":"publisher","Q22687":"institution","Q11032":"publisher"}
+CLASSES={"Q106651372":"publisher","Q192283":"publisher","Q22687":"institution","Q11032":"publisher","Q66344":"central_bank","Q11691":"exchange","Q319845":"institution","Q1123526":"institution","Q3591545":"institution"}
 def utc(): return dt.datetime.now(dt.timezone.utc)
 def domain(url): return base.url_parts(url).hostname.removeprefix("www.")
 def candidate_url(value):
@@ -56,10 +56,10 @@ def retry_seconds(meta,failures):
     return max(60,delay,min(86400,60*2**min(failures,10)))
 
 def db(path):
-    if str(path).startswith("/github/workspace/"):raise ValueError("Private checkpoint must be outside checkout")
+    if pathlib.Path(path).resolve().is_relative_to(pathlib.Path(__file__).resolve().parents[1]):raise ValueError("Private checkpoint must be outside checkout")
     c=sqlite3.connect(path);c.execute("pragma journal_mode=WAL")
     c.executescript("""create table if not exists batches(key text primary key, state text not null, failures integer not null default 0, retry_at real not null default 0, result text);
-    create table if not exists checks(key text primary key, state text not null, failures integer not null default 0, retry_at real not null default 0, evidence text, checked_at text);""")
+    create table if not exists checks(key text primary key, state text not null, failures integer not null default 0, retry_at real not null default 0, evidence text, checked_at text); create table if not exists host_cooldowns(host text primary key, retry_at real not null);""")
     return c
 def save_batch(c,key,state,failures,retry_at,result):
     with c:c.execute("insert into batches values(?,?,?,?,?) on conflict(key) do update set state=excluded.state,failures=excluded.failures,retry_at=excluded.retry_at,result=excluded.result",(key,state,failures,retry_at,json.dumps(result)))
@@ -91,8 +91,11 @@ def process_directory(c,directory,qid,offset,run_date,commit=False):
         if status!=200:
             restricted=status in (401,403,404) or 300<=status<400
             save_batch(c,key,"restricted" if restricted else "retry",failures+1,time.time()+retry_seconds(meta,failures+1),{"http":status});return {"key":key,"state":"restricted" if restricted else "retry","http":status}
-        if "json" not in meta.get("content-type","").lower():raise ValueError("Directory returned non-JSON")
-        rows=rows_from(directory,"institution" if directory=="fdic" else CLASSES[qid],json.loads(body))
+        try:
+            if "json" not in meta.get("content-type","").lower():raise ValueError("Directory returned non-JSON")
+            rows=rows_from(directory,"institution" if directory=="fdic" else CLASSES[qid],json.loads(body))
+        except (ValueError,KeyError,TypeError):
+            save_batch(c,key,"retry",failures+1,time.time()+retry_seconds(meta,failures+1),{"error":"invalid_directory_response"});return {"key":key,"state":"retry"}
         save_batch(c,key,"staged",0,0,{"rows":rows})
     if commit:
         result=import_db(key,directory,url,rows)
@@ -121,6 +124,8 @@ def verify_bulk(c,records,workers=4):
     for r in records:groups.setdefault(base.url_parts(r["url"]).hostname,[]).append(r)
     due=[]
     for host,rs in groups.items():
+        cooldown=c.execute("select retry_at from host_cooldowns where host=?",(host,)).fetchone()
+        if cooldown and cooldown[0]>time.time():continue
         current=[]
         for r in rs:
             key=hashlib.sha256(r["url"].encode()).hexdigest()
@@ -133,9 +138,10 @@ def verify_bulk(c,records,workers=4):
         for key,r,failures in group:
             try:
                 # Check robots and then perform a bounded feed GET, no redirects.
-                allowed,reason=base.robots_check(r["url"])
+                robots_status,meta,robots=base.fetch("https://"+base.url_parts(r["url"]).hostname+"/robots.txt")
+                allowed=robots_status==404 or (robots_status==200 and base.robots_rules(robots.decode("utf-8",errors="replace"),r["url"]))
                 if not allowed:
-                    result={"status":"restricted","reason":reason};meta={}
+                    result={"status":"retry" if robots_status==429 or robots_status>=500 else "restricted","reason":"robots","http":robots_status}
                 else:
                     status,meta,body=base.fetch(r["url"])
                     if status!=200:result={"status":"restricted" if status in (401,403,404) or 300<=status<400 else "retry","http":status}
@@ -147,13 +153,15 @@ def verify_bulk(c,records,workers=4):
                         result={"status":"verified" if items else "no_current_items","valid_items":len(items),"duplicates":duplicates,"bytes":len(body),"etag":meta.get("etag"),"last_modified":meta.get("last-modified"),"latest":max((x["published"] for x in items),default=None)}
             except (ValueError,OSError,TimeoutError,base.ET.ParseError,base.http.client.HTTPException):
                 result={"status":"retry","reason":"transport_or_parse"};meta={}
-            results.append((key,result,failures,retry_seconds(meta,failures+1)))
+            results.append((key,base.url_parts(r["url"]).hostname,result,failures,retry_seconds(meta,failures+1)))
             if result["status"]=="retry" and result.get("http")==429:break
         return results
     aggregate={}
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(4,max(1,workers))) as pool:
         for group in pool.map(run,due):
-            for key,result,failures,delay in group:
+            for key,host,result,failures,delay in group:
+                if result.get("http")==429:
+                    with c:c.execute("insert into host_cooldowns values(?,?) on conflict(host) do update set retry_at=max(host_cooldowns.retry_at,excluded.retry_at)",(host,time.time()+delay))
                 state=result["status"];aggregate[state]=aggregate.get(state,0)+1
                 with c:c.execute("insert into checks values(?,?,?,?,?,?) on conflict(key) do update set state=excluded.state,failures=excluded.failures,retry_at=excluded.retry_at,evidence=excluded.evidence,checked_at=excluded.checked_at",(key,state,0 if state=="verified" else failures+1,time.time()+(3600 if state=="verified" else delay),json.dumps(result),utc().isoformat()))
     return aggregate
