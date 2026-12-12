@@ -8,8 +8,34 @@
     "source_name": "Federal Reserve — Monetary Policy",
     "original_published_at": "2026-12-09T19:00:00.000Z",
     "published_at": "2026-12-12T05:13:02.767Z",
-    "updated_at": "2026-12-12T05:22:00.022Z",
+    "updated_at": "2026-12-12T07:15:52.522Z",
     "noindex": false,
+    "content_origin": "original"
+  },
+  {
+    "slug": "official-6daec47580dc755e6b27a4db9aa50a17",
+    "title": "SEC releases 2026 small-business capital formation report",
+    "summary": "A staff report delivered to Congress on December 11 examines financing across different stages of US business development.",
+    "content": "The SEC’s small-business capital formation office has released its annual staff report for 2026 and submitted it to Congress. The publication organizes financing data around emerging companies, later-stage businesses, and initial public offerings and smaller listed companies. It also describes the office’s outreach and advisory committee activity during the fiscal year. The announcement is a research and policy resource rather than a new financing regulation, and it does not itself establish new capital-raising requirements. Source: SEC release 2026-128.",
+    "original_url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics",
+    "source_name": "SEC — Press Releases",
+    "original_published_at": "2026-12-11T15:20:46.000Z",
+    "published_at": "2026-12-12T07:18:32.580Z",
+    "updated_at": "2026-12-12T07:26:51.516Z",
+    "noindex": true,
+    "content_origin": "original"
+  },
+  {
+    "slug": "official-ae3fed0155d1fba110c3337d7cc3dc8d",
+    "title": "SEC opens applications for investor advisory committee",
+    "summary": "The SEC is accepting applications for at-large members of its investor advisory committee until January 15, 2027.",
+    "content": "The US Securities and Exchange Commission announced on December 11 that it is seeking candidates to fill open at-large positions on its Investor Advisory Committee. The committee advises the agency on regulatory priorities, investment products, trading strategies, disclosure and measures intended to protect investors. Applicants should submit a letter of interest and a résumé or CV by January 15, 2027. The recruitment announcement does not introduce new securities rules. Source: SEC release 2026-130.",
+    "original_url": "https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee",
+    "source_name": "SEC — Press Releases",
+    "original_published_at": "2026-12-11T17:39:07.000Z",
+    "published_at": "2026-12-12T07:53:32.654Z",
+    "updated_at": "2026-12-12T07:59:00.084Z",
+    "noindex": true,
     "content_origin": "original"
   },
   {
@@ -21,8 +47,34 @@
     "source_name": "Bank of Canada — Press Releases",
     "original_published_at": "2026-11-16T10:00:04.000Z",
     "published_at": "2026-12-12T05:13:02.767Z",
-    "updated_at": "2026-12-12T05:22:00.022Z",
+    "updated_at": "2026-12-12T07:15:52.522Z",
     "noindex": false,
+    "content_origin": "original"
+  },
+  {
+    "slug": "official-e80f21c5a2ca80b1e660c10cf4b5aa1d",
+    "title": "SEC reappoints Steven Laughton to audit oversight board",
+    "summary": "The US securities regulator announced a second term for Steven D. Laughton on the Public Company Accounting Oversight Board.",
+    "content": "The SEC announced on December 11, 2026, that Steven D. Laughton will serve another term on the PCAOB, extending his appointment through October 24, 2031. He joined the board in February 2026 to complete a previous term and earlier worked as a lawyer at the US Treasury and as counsel at the PCAOB. The board oversees registered audit firms under SEC supervision. The decision concerns board membership; it does not announce a change to auditing standards or broker-dealer rules. Source: SEC release 2026-129.",
+    "original_url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
+    "source_name": "SEC — Press Releases",
+    "original_published_at": "2026-12-11T16:18:00.000Z",
+    "published_at": "2026-12-12T07:18:32.580Z",
+    "updated_at": "2026-12-12T07:26:51.516Z",
+    "noindex": true,
+    "content_origin": "original"
+  },
+  {
+    "slug": "official-ff8683bed866e08fcc35f7b9635c5675",
+    "title": "SEC proposes simpler securities lending and short-position reporting",
+    "summary": "The US securities regulator proposed revisions to two market-transparency rules on December 11, 2026, including replacing Form SHO with a different reporting process.",
+    "content": "The SEC has proposed changing how securities loans and institutional short positions are reported. Its amendments to Rule 10c-1a would narrow reporting to member broker-dealers and settled equity loans, with aggregated information made public. A separate proposal would replace Form SHO with twice-monthly aggregated reports on institutional equity short positions submitted through member broker-dealers. The changes are proposals, not adopted requirements. The comment window is set to run for 60 days after publication in the Federal Register. Source: SEC release 2026-131.",
+    "original_url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+    "source_name": "SEC — Press Releases",
+    "original_published_at": "2026-12-11T19:00:00.000Z",
+    "published_at": "2026-12-12T07:18:32.580Z",
+    "updated_at": "2026-12-12T07:26:51.516Z",
+    "noindex": true,
     "content_origin": "original"
   }
 ]

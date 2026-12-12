@@ -35,3 +35,31 @@ jobs:
               E.parse(file)
           print('NEWS_SYNC_XML PASS')
           PY
+
+      # The owner must provide a repository-scoped deployment token. GITHUB_TOKEN
+      # pushes do not trigger branch-based Pages builds. No token is used in PRs.
+      - name: Commit approved public output for branch-based publishing
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.NEWS_AUTO_DEPLOY == 'true'
+        env:
+          NEWS_DEPLOY_TOKEN: ${{ secrets.NEWS_PAGES_DEPLOY_TOKEN }}
+        run: |
+          test -n "$NEWS_DEPLOY_TOKEN" || { echo 'Missing owner-authorized deployment secret'; exit 1; }
+          git config user.name 'FX Broker Updates publishing'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          rows=json.loads(Path('seo/news-public-articles.json').read_text())
+          paths=['seo/news-public-articles.json','news-articles-sitemap.xml','news-sitemap.xml']
+          for a in rows:
+              assert re.fullmatch(r'official-[a-f0-9]{32}',a['slug'])
+              paths.append('news/'+a['slug']+'/index.html')
+          subprocess.run(['git','add','--',*paths],check=True)
+          staged=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          assert set(staged)<=set(paths)
+          PY
+          if git diff --cached --quiet; then echo 'No approved content changes'; exit 0; fi
+          git commit -m 'Publish verified original article export and sitemaps'
+          auth=$(printf 'x-access-token:%s' "$NEWS_DEPLOY_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin HEAD:main
