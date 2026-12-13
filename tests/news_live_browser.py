@@ -14,9 +14,20 @@ with sync_playwright() as pw:
         if path=="/news/":route.fulfill(status=200,content_type="text/html; charset=utf-8",body=(ROOT/"news/index.html").read_bytes())
         elif path=="/pages/app.js":route.fulfill(status=200,content_type="application/javascript; charset=utf-8",body=(ROOT/"pages/app.js").read_bytes())
         else:route.continue_()
-    if not os.environ.get("NEWS_PRODUCTION"):ctx.route(ORIGIN+"/**",candidate)
+    if not os.environ.get("NEWS_PRODUCTION"):
+        before=ctx.new_page()
+        before.goto(ORIGIN+"/news/",wait_until="domcontentloaded",timeout=60000)
+        expect(before.locator("#fx-news-live .fxnl-status")).to_contain_text("latest published",timeout=60000)
+        for w in WIDTHS:
+            before.set_viewport_size({"width":w,"height":950})
+            before.wait_for_timeout(200)
+            before.screenshot(path=str(OUT/f"before-news-{w}.png"))
+        before.close()
+        ctx.route(ORIGIN+"/**",candidate)
     ctx.add_init_script("""window.__newsSpeech=[];const speech={getVoices:()=>[],addEventListener:()=>{},removeEventListener:()=>{},speak:u=>{window.__newsSpeech.push({text:u.text,volume:u.volume,rate:u.rate});},cancel:()=>{},pause:()=>{window.__newsPaused=true},resume:()=>{window.__newsPaused=false}};Object.defineProperty(window,'speechSynthesis',{value:speech,configurable:true});""")
     page=ctx.new_page()
+    errors=[]
+    page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(ORIGIN+"/news/",wait_until="domcontentloaded",timeout=60000)
     terminal=page.locator("#fx-news-live")
     expect(terminal).to_be_visible(timeout=60000)
@@ -24,6 +35,18 @@ with sync_playwright() as pw:
     headlines=terminal.locator(".fxnl-row")
     assert headlines.count()>0,"No genuine published news returned"
     original=headlines.count()
+    premium=terminal.locator(".fxnl-tabs").count()>0
+    if premium:
+        assert terminal.evaluate("(el)=>el.parentElement.querySelector('.nd-layout')!==null"),"Terminal must span the entire news desk"
+        expect(terminal.get_by_role("button",name="All News",exact=True)).to_have_attribute("aria-pressed","true")
+        terminal.get_by_role("button",name="Forex",exact=True).click()
+        expect(terminal.get_by_role("button",name="Forex",exact=True)).to_have_attribute("aria-pressed","true")
+        terminal.get_by_role("button",name="All News",exact=True).click()
+        assert headlines.count()==original
+        terminal.locator(".fxnl-settings summary").first.click()
+        terminal.locator(".fxnl-settings summary").nth(1).click()
+        assert terminal.locator('.fxnl-row[data-breaking=true]').count()<=original
+
     terminal.get_by_role("searchbox",name="Search live headlines").fill("no-results-9a5d-test-only")
     expect(terminal.locator(".fxnl-list")).to_contain_text("No published headlines match")
     terminal.get_by_role("searchbox",name="Search live headlines").fill("")
@@ -76,6 +99,9 @@ with sync_playwright() as pw:
         expect(terminal.locator('[data-fxnl="older"]')).to_contain_text("Loaded available history",timeout=60000)
         assert page.evaluate("JSON.parse(localStorage.getItem('fx-news-terminal-v2')).zone")=="UTC"
         assert terminal.locator(".fxnl-row time").first.get_attribute("datetime")
+    if premium:
+        terminal.locator(".fxnl-settings summary").first.click()
+        terminal.locator(".fxnl-settings summary").nth(1).click()
     for w in WIDTHS:
         page.set_viewport_size({"width":w,"height":950})
         page.wait_for_timeout(200)
@@ -83,6 +109,9 @@ with sync_playwright() as pw:
         assert terminal.evaluate("(el)=>el.scrollWidth<=el.clientWidth+1"),f"Terminal overflow at {w}px"
         page.screenshot(path=str(OUT/f"news-{w}.png"))
         print(f"NEWS_VIEWPORT {w} PASS",flush=True)
+    if premium:
+        assert not errors,errors
+        print("PREMIUM_TERMINAL_LAYOUT_AND_CONTROLS PASS",flush=True)
     print(f"NEWS_LIVE_CONTROLS PASS: {original} genuine published headlines",flush=True)
     ctx.close()
     browser.close()
