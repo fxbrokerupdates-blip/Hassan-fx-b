@@ -43,7 +43,7 @@ with sync_playwright() as p:
         ctx.route("**/*",intercept)
         page=ctx.new_page(); page.set_default_timeout(8000); errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
-        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row"),("regulation","/broker-safety",".rs-regulator"),("promotions","/category/promotions-bonuses",".pm-empty"),("news","/news",".nd-enterprise .nd-empty"),("markets","/markets",".mv-enterprise #mv-chart"),("calendar","/economic-calendar",".ec-enterprise #fx-calendar")]:
+        for name,path,selector in [("home","/","#v2-home-brokers .hp-broker-line"),("directory","/brokers",".bd-table tbody tr"),("profile","/brokers/qa-broker-01",".bp-reference .bp-hero"),("comparison","/brokers/compare?selected=qa-broker-01,qa-broker-02",".bc-table tbody tr.bc-data-row"),("regulation","/broker-safety",".rs-regulator"),("promotions","/category/promotions-bonuses",".pm-empty"),("news","/news",".fxclassic .fxc-feature > p"),("markets","/markets",".mv-enterprise #mv-chart"),("calendar","/economic-calendar",".ec-enterprise #fx-calendar")]:
             try:
                 page.goto(BASE+"/pages/#"+path,wait_until="domcontentloaded")
                 if INVENTORY:
@@ -265,15 +265,18 @@ with sync_playwright() as p:
                 if name=="news":
                     check(f"{w} news shared navigation",page.locator("#nav .fx-nav-primary").count()==7)
                     check(f"{w} news shared shell",page.locator(".nd-enterprise.bd-enterprise").count()==1)
-                    check(f"{w} news light theme",page.locator(".nd-enterprise .nd-latest").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)")
+                    classic=page.locator(".fxclassic")
+                    check(f"{w} classic visible default",classic.is_visible() and page.locator('[data-mode="classic"]').get_attribute("aria-pressed")=="true")
+                    check(f"{w} news light theme",classic.locator(".fxc-latest").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)")
                     check(f"{w} no fabricated breaking news",not page.locator("#nd-breaking").is_visible())
-                    check(f"{w} country filter available",page.locator("#nd-country").count()==1)
-                    check(f"{w} country in search toolbar",page.locator("#filters #nd-country").count()==1)
-                    check(f"{w} full width news research",page.locator(".nd-layout > .nd-topic-desk").count()==1)
-                    check(f"{w} compact primary categories",page.locator(".nd-tabs > .nd-tab").count()==7)
-                    check(f"{w} news grid fits viewport",page.locator(".nd-layout").evaluate("(e)=>e.getBoundingClientRect().right<=innerWidth+1"))
-                    check(f"{w} honest freshness status",not page.locator("#nd-freshness").is_visible())
-                    check(f"{w} market contrast",page.locator(".nd-market-panel").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)")
+                    check(f"{w} honest empty feed",classic.locator(".fxc-feature").inner_text()=="No published stories match.")
+                    check(f"{w} compact primary categories",classic.locator("[data-fxc-category]").count()==8)
+                    check(f"{w} news grid fits viewport",classic.locator(".fxc-grid").evaluate("(e)=>e.getBoundingClientRect().right<=innerWidth+1"))
+                    check(f"{w} market contrast",classic.locator(".fxc-impact").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(255, 255, 255)")
+                    check(f"{w} calendar destination","economic-calendar" in classic.locator(".fxc-calendar-link").get_attribute("href"))
+                    classic.locator('[data-fxc-category="gold"]').click()
+                    check(f"{w} category selection",classic.locator('[data-fxc-category="gold"]').get_attribute("aria-pressed")=="true")
+                    classic.locator('[data-fxc-category="all"]').click()
                     if w==1440:
                         boot=[]
                         def inspect_boot(route):
@@ -281,11 +284,16 @@ with sync_playwright() as p:
                             intercept(route)
                         page.route("**/rest/v1/homepage_sections?*",inspect_boot)
                         page.reload(wait_until="domcontentloaded")
-                        page.locator(".nd-enterprise .nd-latest").wait_for(timeout=25000)
+                        page.locator(".fxclassic .fxc-feature").wait_for(timeout=25000)
                         page.unroute("**/rest/v1/homepage_sections?*",inspect_boot)
                         check(f"{w} initial public header visible and shell reserved",any(x["shell"] and x["header"]=="visible" and x["footer"]>=x["viewport"] for x in boot),boot)
                         check(f"{w} public boot removed after route",page.locator(".fx-public-boot").count()==0)
-                        check(f"{w} news search placeholder contrast",page.locator(".nd-search input").evaluate("(e)=>getComputedStyle(e,'::placeholder').color")=="rgb(82, 97, 117)")
+                        check(f"{w} news search placeholder contrast",page.locator(".fxc-search input").evaluate("(e)=>getComputedStyle(e,'::placeholder').color")=="rgb(66, 83, 106)")
+                    classic.locator(".fxc-trend-head a").click()
+                    page.locator(".nd-enterprise .nd-latest").wait_for(timeout=25000)
+                    check(f"{w} country filter available",page.locator("#nd-country").is_visible())
+                    check(f"{w} country in search toolbar",page.locator("#filters #nd-country").count()==1)
+                    check(f"{w} full news browse grid",page.locator(".nd-layout").is_visible())
                 if name=="promotions":
                     check(f"{w} promotions shared navigation",page.locator("#nav .fx-nav-primary").count()==7)
                     check(f"{w} promotions shared shell",page.locator(".pm-enterprise.bd-enterprise").count()==1)
