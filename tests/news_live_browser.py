@@ -13,6 +13,7 @@ with sync_playwright() as pw:
         path=urlparse(route.request.url).path
         if path=="/news/":route.fulfill(status=200,content_type="text/html; charset=utf-8",body=(ROOT/"news/index.html").read_bytes())
         elif path=="/pages/app.js":route.fulfill(status=200,content_type="application/javascript; charset=utf-8",body=(ROOT/"pages/app.js").read_bytes())
+        elif path=="/pages/news-reference.css":route.fulfill(status=200,content_type="text/css; charset=utf-8",body=(ROOT/"pages/news-reference.css").read_bytes())
         else:route.continue_()
     if not os.environ.get("NEWS_PRODUCTION"):
         before=ctx.new_page()
@@ -38,6 +39,8 @@ with sync_playwright() as pw:
     premium=terminal.locator(".fxnl-tabs").count()>0
     if premium:
         assert terminal.evaluate("(el)=>el.parentElement.querySelector('.nd-layout')!==null"),"Terminal must span the entire news desk"
+        if not os.environ.get("NEWS_PRODUCTION"):
+            assert page.locator(".nd-reference").evaluate("(el)=>getComputedStyle(el).getPropertyValue('--news-gold').trim()")== "#d2b682"
         expect(terminal.get_by_role("button",name="All News",exact=True)).to_have_attribute("aria-pressed","true")
         terminal.get_by_role("button",name="Forex",exact=True).click()
         expect(terminal.get_by_role("button",name="Forex",exact=True)).to_have_attribute("aria-pressed","true")
@@ -113,5 +116,25 @@ with sync_playwright() as pw:
         assert not errors,errors
         print("PREMIUM_TERMINAL_LAYOUT_AND_CONTROLS PASS",flush=True)
     print(f"NEWS_LIVE_CONTROLS PASS: {original} genuine published headlines",flush=True)
+    if premium:
+        for w in [390,1440]:
+            page.set_viewport_size({"width":w,"height":950})
+            light=terminal.get_by_role("button",name="Light mode",exact=True)
+            if light.count():light.click()
+            expect(terminal).to_have_class("fxnl-light")
+            page.screenshot(path=str(OUT/f"premium-light-{w}.png"))
+            terminal.get_by_role("button",name="Dark mode",exact=True).click()
+            page.screenshot(path=str(OUT/f"premium-dark-{w}.png"))
+        # Follow an actual reviewed article, not a synthetic fixture.
+        article=terminal.locator('.fxnl-row a[href*="/news/"]').first
+        href=article.get_attribute("href")
+        if href and href.startswith("#/news/"):
+            article.click()
+            expect(page.locator(".na-reader h1")).to_be_visible(timeout=60000)
+            for w in WIDTHS:
+                page.set_viewport_size({"width":w,"height":950})
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),f"Reader overflow at {w}"
+                page.screenshot(path=str(OUT/f"reader-{w}.png"))
+            print("NEWS_READER_VIEWPORTS PASS",flush=True)
     ctx.close()
     browser.close()
