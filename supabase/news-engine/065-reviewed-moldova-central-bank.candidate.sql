@@ -1,0 +1,13 @@
+begin;
+-- Scoped first-party BNM English releases only; no rapid policy or date-only statistical reports.
+insert into fx_news_evidence.rights_manifest(domain,endpoint,publisher,directory_url,policy_url,license_id,decision,commercial_scope,access_restrictions,attribution,exclusions,publication_format,article_pattern,title_pattern,country)
+select 'bnm.md','https://www.bnm.md/en/rss.xml','National Bank of Moldova','https://www.bnm.md/en','https://www.bnm.md/en/content/terms-use','BNM-site-terms-scoped','approved_scoped','Terms allow reproduction and distribution with source attribution and impose notice obligations for documents intended for sale. Scope only first-party English financial release metadata for private editorial review, not paid documents or republication.','Official RSS, bounded polling; robots HTTP 404; same-host HTTPS canonical links only. No third-party content or date-only statistical reports.','Credit National Bank of Moldova; link original in a new window and disclose that information is freely available from BNM. Identify any statistical processing.','Exclude separately licensed and third-party content, photographs, logos, personal data, paid documents and translations. Do not publish without checking item-specific conditions and attribution display.','private_review','^https://www[.]bnm[.]md/en/content/[a-z0-9-]+$','monetary policy|interest rate|financial stability|inflation|banking union|foreign exchange|financial sector|financial market|competitiveness outlook|international reserves|financial system','MD'
+from fx_news_evidence.organizations o where o.domain='bnm.md' and o.rights_status<>'restricted' and not exists(select 1 from fx_news_evidence.candidate_probes p where p.domain=o.domain and p.state='restricted')
+on conflict(domain,endpoint) do nothing;
+insert into fx_news_evidence.feed_policies(endpoint,domain,organization,category,country,directory_url,rights_url,rights_notes,article_pattern,title_pattern,upgrade_http)
+select m.endpoint,m.domain,m.publisher,'central_bank',m.country,m.directory_url,m.policy_url,concat_ws(' | ',m.license_id,m.commercial_scope,m.attribution,m.exclusions),m.article_pattern,m.title_pattern,true
+from fx_news_evidence.rights_manifest m where m.endpoint='https://www.bnm.md/en/rss.xml' and m.decision='approved_scoped' and m.reviewed_at>now()-interval '90 days'
+and not exists(select 1 from fx_news_evidence.candidate_probes p where p.domain=m.domain and p.state='restricted')
+and not exists(select 1 from public.news_sources s join fx_news_evidence.source_reviews r on r.source_id=s.id where s.feed_url=m.endpoint and (not r.commercial_use_approved or r.verification_status in ('restricted','requires_permission')))
+on conflict(endpoint) do nothing;
+commit;
