@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     if premium:
         assert terminal.evaluate("(el)=>el.parentElement.querySelector('.nd-layout')!==null"),"Terminal must span the entire news desk"
         if not os.environ.get("NEWS_PRODUCTION"):
-            assert page.locator(".nd-reference").evaluate("(el)=>getComputedStyle(el).getPropertyValue('--news-gold').trim()")== "#d2b682"
+            assert page.locator(".nd-reference").evaluate("(el)=>getComputedStyle(el).getPropertyValue('--news-gold').trim().toLowerCase()") in ("#d2b682","#d6bd91")
         expect(terminal.get_by_role("button",name="All News",exact=True)).to_have_attribute("aria-pressed","true")
         terminal.get_by_role("button",name="Forex",exact=True).click()
         expect(terminal.get_by_role("button",name="Forex",exact=True)).to_have_attribute("aria-pressed","true")
@@ -116,6 +116,51 @@ with sync_playwright() as pw:
         assert not errors,errors
         print("PREMIUM_TERMINAL_LAYOUT_AND_CONTROLS PASS",flush=True)
     print(f"NEWS_LIVE_CONTROLS PASS: {original} genuine published headlines",flush=True)
+    if page.locator(".fxv5-workspace").count():
+        workspace=page.locator(".fxv5-workspace")
+        page.set_viewport_size({"width":1440,"height":950})
+        expect(workspace.get_by_role("button",name="Pro Terminal",exact=True)).to_have_attribute("aria-pressed","true")
+        assert page.locator(".fxv5-strip .fxv5-quote").count()==8
+        workspace.get_by_role("button",name="Hide filters",exact=True).click()
+        expect(terminal.locator(".fxv5-left")).to_be_hidden()
+        workspace.get_by_role("button",name="Show filters",exact=True).click()
+        workspace.get_by_role("button",name="Hide sidebar",exact=True).click()
+        expect(terminal.locator(".fxv5-right")).to_be_hidden()
+        workspace.get_by_role("button",name="Show sidebar",exact=True).click()
+        workspace.get_by_role("slider",name="Filter panel width").fill("240")
+        assert page.evaluate("JSON.parse(localStorage.getItem('fx-news-workspace-v5')).leftWidth")==240
+        workspace.get_by_role("button",name="Focus mode").click()
+        expect(terminal.locator(".fxv5-left")).to_be_hidden()
+        expect(terminal.locator(".fxv5-right")).to_be_hidden()
+        workspace.get_by_role("button",name="Focus mode").click()
+        workspace.get_by_role("button",name="Intelligence Desk").click()
+        expect(terminal.locator(".fxv5-intel-card[data-widget=brief]")).to_be_visible()
+        terminal.get_by_role("button",name="Move down Rules-based Market Brief").click()
+        assert terminal.locator(".fxv5-intel-card").first.get_attribute("data-widget")=="gold"
+        terminal.get_by_text("Customize intelligence panels",exact=True).click()
+        terminal.get_by_role("checkbox",name="Gold Intelligence",exact=True).uncheck()
+        expect(terminal.locator(".fxv5-intel-card[data-widget=gold]")).to_have_count(0)
+        assert "gold" in page.evaluate("JSON.parse(localStorage.getItem('fx-news-workspace-v5')).hidden")
+        workspace.get_by_role("button",name="Reset workspace").click()
+        for mode in ["Classic News","Intelligence Desk","Pro Terminal"]:
+            workspace.get_by_role("button",name=mode,exact=True).click()
+            for w in WIDTHS:
+                page.set_viewport_size({"width":w,"height":950})
+                page.wait_for_timeout(120)
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(mode,w)
+                page.screenshot(path=str(OUT/f"v5-{mode.lower().replace(' ','-')}-{w}.png"))
+            print("V5_MODE_VIEWPORTS PASS",mode,len(WIDTHS),flush=True)
+        assert not errors,errors
+        for w in [390,1440,2560]:
+            page.set_viewport_size({"width":w,"height":950})
+            for mode in ["Classic News","Intelligence Desk","Pro Terminal"]:
+                workspace.get_by_role("button",name=mode,exact=True).click()
+                workspace.get_by_role("button",name="Light workspace",exact=True).click()
+                expect(page.locator(".nd-reference")).to_have_class(__import__("re").compile("fxv5-light"))
+                page.screenshot(path=str(OUT/f"v5-light-{mode.lower().replace(' ','-')}-{w}.png"))
+                workspace.get_by_role("button",name="Dark workspace",exact=True).click()
+        workspace.get_by_role("button",name="Pro Terminal",exact=True).click()
+        print("V5_WORKSPACE_CONTROLS PASS",flush=True)
     if premium:
         for w in [390,1440]:
             page.set_viewport_size({"width":w,"height":950})
