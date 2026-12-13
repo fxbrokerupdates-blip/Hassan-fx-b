@@ -3,7 +3,7 @@ begin;
 CREATE OR REPLACE FUNCTION fx_news_evidence.stage_trade_review_reports(p_limit integer DEFAULT 3)
 RETURNS jsonb LANGUAGE plpgsql SET search_path TO 'pg_catalog'
 AS $fn$
-declare a record; robots record; doc record; d date; day_label text; id_match text[]; title_match text[]; u text; clean text; head text; facts text; outcome text; report_title text; report_summary text; report_body text; why text; checked integer:=0; approved integer:=0; held integer:=0; remaining integer;
+declare item record; robots record; doc record; d date; day_label text; id_match text[]; title_match text[]; u text; clean text; head text; facts text; outcome text; report_title text; report_summary text; report_body text; why text; checked integer:=0; approved integer:=0; held integer:=0; remaining integer;
 begin
  if not exists(select 1 from fx_news_evidence.controls where singleton and publishing_enabled) or not pg_try_advisory_xact_lock(788640239) then return '{"status":"paused_or_busy"}';end if;
  select greatest(0,30-count(*)) into remaining from fx_news_evidence.auto_reporting_attempts where checked_at>=date_trunc('day',now() at time zone 'UTC') at time zone 'UTC' and reason like 'fr_trade_%';
@@ -16,7 +16,7 @@ begin
  select * into robots from fx_calendar_transport.http_get('https://www.govinfo.gov/robots.txt');
  if robots.status<>200 or encode(sha256(convert_to(robots.content,'UTF8')),'hex')<>'44c5698f1245cef059b8722b6108a87a128c61dbf4c25fbe11402952b805309c' then
  perform fx_calendar_transport.http_reset_curlopt();return '{"status":"robots_review_required"}';end if;
- for a in
+ for item in
  select a.id,a.title,a.original_url,a.original_published_at,r.rights_url from public.news_articles a join fx_news_evidence.source_reviews r using(source_id)
  where a.status='pending_review' and not a.is_sample and r.organization='International Trade Administration' and r.commercial_use_approved and r.verification_status='verified' and r.rights_url='https://www.federalregister.gov/reader-aids/policy/legal-status'
  and a.original_published_at between now()-interval '14 days' and now() and a.title~* '^[^:]{3,170}: Final Results of (Antidumping|Countervailing) Duty Administrative Review[;,] [0-9]{4}(-[0-9]{4})?$'
@@ -25,11 +25,11 @@ begin
  loop
  checked:=checked+1;why:=null;outcome:=null;
  begin
- id_match:=regexp_match(a.original_url,'^https://www[.]federalregister[.]gov/documents/([0-9]{4})/([0-9]{2})/([0-9]{2})/([0-9]{4}-[0-9]{5})/[a-z0-9-]+$');
- title_match:=regexp_match(a.title,'^([^:]{3,170}): Final Results of (Antidumping|Countervailing) Duty Administrative Review[;,] ([0-9]{4}(?:-[0-9]{4})?)$','i');
+ id_match:=regexp_match(item.original_url,'^https://www[.]federalregister[.]gov/documents/([0-9]{4})/([0-9]{2})/([0-9]{2})/([0-9]{4}-[0-9]{5})/[a-z0-9-]+$');
+ title_match:=regexp_match(item.title,'^([^:]{3,170}): Final Results of (Antidumping|Countervailing) Duty Administrative Review[;,] ([0-9]{4}(?:-[0-9]{4})?)$','i');
  if id_match is null or title_match is null then why:='fr_trade_url_or_title';
  else
- d:=(a.original_published_at at time zone 'America/New_York')::date;
+ d:=(item.original_published_at at time zone 'America/New_York')::date;
  if to_char(d,'YYYY/MM/DD')<>id_match[1]||'/'||id_match[2]||'/'||id_match[3] or left(id_match[4],4)<>id_match[1] then why:='fr_trade_date';
  else
  u:='https://www.govinfo.gov/content/pkg/FR-'||to_char(d,'YYYY-MM-DD')||'/html/'||id_match[4]||'.htm';
@@ -41,7 +41,7 @@ begin
  head:=split_part(clean,'AGENCY:',1);
  facts:=trim(split_part(split_part(clean,'SUMMARY:',2),'DATES:',1));
  day_label:=to_char(d,'FMMonth FMDD, YYYY');
- if strpos(head,'[FR Doc No: '||id_match[4]||']')=0 or strpos(head,'DEPARTMENT OF COMMERCE International Trade Administration')=0 or strpos(lower(head),lower(a.title))=0 or strpos(clean,'DATES: Applicable '||day_label||'.')=0 or length(facts) not between 60 and 1800 or facts !~* '^The U[.]S[.] Department of Commerce' or facts !~* 'period of review' then why:='fr_trade_identity_or_summary';
+ if strpos(head,'[FR Doc No: '||id_match[4]||']')=0 or strpos(head,'DEPARTMENT OF COMMERCE International Trade Administration')=0 or strpos(lower(head),lower(item.title))=0 or strpos(clean,'DATES: Applicable '||day_label||'.')=0 or length(facts) not between 60 and 1800 or facts !~* '^The U[.]S[.] Department of Commerce' or facts !~* 'period of review' then why:='fr_trade_identity_or_summary';
  elsif title_match[2] ilike 'Antidumping' then
  if facts~* '(was|were) not sold[^.]{0,220}at less than normal value' and facts !~* 'made sales[^.]{0,220}at less than normal value' then outcome:='Commerce determined that the reviewed sales were not below normal value during the specified review period.';
  elsif facts~* 'made sales[^.]{0,220}at less than normal value' and facts !~* '\m(not|no|except|some|preliminary)\M' then outcome:='Commerce determined that sales covered by the review were below normal value during the specified review period.';
@@ -55,14 +55,14 @@ begin
  report_title:='US publishes final '||lower(title_match[2])||' review: '||title_match[1]||' ('||title_match[3]||')';
  report_summary:='The Commerce Department published its final administrative review covering '||title_match[1]||' on '||day_label||'. '||outcome;
  report_body:='On '||day_label||', the US Department of Commerce published final results of an existing '||lower(title_match[2])||' duty administrative review covering '||title_match[1]||' for the review period identified as '||title_match[3]||'. '||outcome||' This is a review of the specific covered merchandise and transactions, not a new across-the-board tariff or a claim about all exporters. Consult the official notice for the precise scope, duty rates, assessment instructions and applicable conditions. No current market reaction is inferred.'||E'\n\nSource: International Trade Administration, US Department of Commerce. Federal Register document '||id_match[4]||'. Verified official Government Publishing Office text: '||u;
- insert into fx_news_evidence.approved_reporting(article_id,title,summary,body,evidence_url,rights_url,approval_policy,evidence_hash,evidence_checked_at) values(a.id,report_title,report_summary,report_body,a.original_url,a.rights_url,'fr_trade_final_v1',encode(sha256(convert_to(doc.content,'UTF8')),'hex'),now()) on conflict(article_id) do nothing;
+ insert into fx_news_evidence.approved_reporting(article_id,title,summary,body,evidence_url,rights_url,approval_policy,evidence_hash,evidence_checked_at) values(item.id,report_title,report_summary,report_body,item.original_url,item.rights_url,'fr_trade_final_v1',encode(sha256(convert_to(doc.content,'UTF8')),'hex'),now()) on conflict(article_id) do nothing;
  if found then approved:=approved+1;else why:='fr_trade_already_approved';end if;
  end if;
  end if;
  end if;
  end if;
  exception when others then why:='fr_trade_verification_error';end;
- insert into fx_news_evidence.auto_reporting_attempts(article_id,state,reason) values(a.id,case when why is null and outcome is not null then 'approved' else 'review' end,coalesce(why,'fr_trade_final_v1')) on conflict(article_id) do nothing;
+ insert into fx_news_evidence.auto_reporting_attempts(article_id,state,reason) values(item.id,case when why is null and outcome is not null then 'approved' else 'review' end,coalesce(why,'fr_trade_final_v1')) on conflict(article_id) do nothing;
  if why is not null then held:=held+1;end if;
  end loop;
  perform fx_calendar_transport.http_reset_curlopt();
