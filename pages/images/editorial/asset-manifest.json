@@ -242,6 +242,138 @@
           "sha256": "57c8a14a97c982080c40e042305e4a302051d8b68503ea5de2f7a236f8b69d74"
         }
       ]
+    },
+    {
+      "id": "factory",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Industrial_production_line_operating_in_a_large_modern_factory.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Industrial_production_line_operating_in_a_large_modern_factory.jpg/960px-Industrial_production_line_operating_in_a_large_modern_factory.jpg",
+      "input_sha256": "e55ebf118fe69d84f3061de5fa71041a60d79f3a20c327eaa06cc12be6e4a173",
+      "variants": [
+        {
+          "file": "factory-360.webp",
+          "width": 360,
+          "height": 240,
+          "bytes": 24788,
+          "sha256": "a70aa31ffe2ea6f199a1b74f0003d1d925f0c7fcd01518bdf9f131ee7f4502ac"
+        },
+        {
+          "file": "factory-960.webp",
+          "width": 960,
+          "height": 641,
+          "bytes": 175834,
+          "sha256": "962f8d0c23d0d88f83f06795a8540389526821bd9274affbd6873e3322e2d02c"
+        }
+      ]
+    },
+    {
+      "id": "farm",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Wheat_field_%28geograph_3021195%29.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Wheat_field_%28geograph_3021195%29.jpg/960px-Wheat_field_%28geograph_3021195%29.jpg",
+      "input_sha256": "94e67b89d5ba7409ff99f3d977d08591b77f024d11f667b55675cc2e95167023",
+      "variants": [
+        {
+          "file": "farm-360.webp",
+          "width": 360,
+          "height": 257,
+          "bytes": 11484,
+          "sha256": "14cf1fae284241b4f2593c5a0cd781c8fa1cf6927e54a18a1c32417acd8c23db"
+        },
+        {
+          "file": "farm-960.webp",
+          "width": 960,
+          "height": 686,
+          "bytes": 58018,
+          "sha256": "b8e0cdb9294ad7540cd2aeb4c391ce8684831982648fc8762d425c1e44917c79"
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/City_skyline_from_Hungerford_Bridge_2026-09-13.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/City_skyline_from_Hungerford_Bridge_2026-09-13.jpg/960px-City_skyline_from_Hungerford_Bridge_2026-09-13.jpg",
+      "input_sha256": "70e8a41f1a82ec41eb47e3e07b6205f9c9ea0672ccc7b98e5a1f7d84473b4753",
+      "variants": [
+        {
+          "file": "london-360.webp",
+          "width": 360,
+          "height": 272,
+          "bytes": 18032,
+          "sha256": "3d33a57b8f9473ff6a7c4928e66913cf7b40edfc3182e04b44d5abf8d8538c6d"
+        },
+        {
+          "file": "london-960.webp",
+          "width": 960,
+          "height": 725,
+          "bytes": 153368,
+          "sha256": "67ea966009a15a7cb8294abea5cc7d349a56a12348dd0661a88a2d737fed5f42"
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Natural_Gas_Pipeline_Station.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Natural_Gas_Pipeline_Station.jpg/960px-Natural_Gas_Pipeline_Station.jpg",
+      "input_sha256": "1357a42c49fe4d6d9c222a19809bd71251c46a079b190886886711407f394592",
+      "variants": [
+        {
+          "file": "gas-360.webp",
+          "width": 360,
+          "height": 270,
+          "bytes": 39798,
+          "sha256": "b949f1e4216861fad1e37f54c2d0f7696fca13469ff2bae1267568878aa0ba3f"
+        },
+        {
+          "file": "gas-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 279422,
+          "sha256": "e64dd291eb84cac69a3edc6a29be971c9c5ba752b292b2926e3aace6af53d2f9"
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/First_Source_Jobs_Program_job_fair.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/First_Source_Jobs_Program_job_fair.jpg/960px-First_Source_Jobs_Program_job_fair.jpg",
+      "input_sha256": "53ff7cc6fd5fa17e72b170b3613c65525b242aacf446a5f54f5636d2aa071921",
+      "variants": [
+        {
+          "file": "jobs-360.webp",
+          "width": 360,
+          "height": 240,
+          "bytes": 9932,
+          "sha256": "1cb1e08a8f14fa4e5f2bb1e537b69c52b47ef90a011eaedb3d8438430f5a8383"
+        },
+        {
+          "file": "jobs-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 47658,
+          "sha256": "da78d23ba8bf95f11e6fa8783a6805db06d6eb0602574ec47635127c99a79cdc"
+        }
+      ]
+    },
+    {
+      "id": "fuel",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Petrol_pump.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Petrol_pump.jpg/960px-Petrol_pump.jpg",
+      "input_sha256": "3b05fc220636ea621c2d6a809ed93986be630b7c766471520c386da595a05d6d",
+      "variants": [
+        {
+          "file": "fuel-360.webp",
+          "width": 360,
+          "height": 555,
+          "bytes": 19784,
+          "sha256": "0b9f7ad0574d3a01fae03abf7b85a2458dc486d290a5684f429c9244281a63b4"
+        },
+        {
+          "file": "fuel-960.webp",
+          "width": 960,
+          "height": 1480,
+          "bytes": 80706,
+          "sha256": "0c8d60888a6c0003567b9dd65432644637ce87d2c1753cf9291799254423fba7"
+        }
+      ]
     }
   ]
 }
