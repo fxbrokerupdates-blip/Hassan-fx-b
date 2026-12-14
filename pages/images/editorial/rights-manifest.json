@@ -91,6 +91,81 @@
         360,
         960
       ]
+    },
+    {
+      "id": "rba",
+      "file": "RBA_Building_August_2025.jpg",
+      "creator": "Nick-D",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RBA_Building_August_2025.jpg",
+      "alt": "Reserve Bank of Australia building, Sydney, August 2025",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
+    },
+    {
+      "id": "nyse",
+      "file": "New_York_Stock_Exchange_building,_20231002_1718_1841.jpg",
+      "creator": "Jakub Hałun",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_building%2C_20231002_1718_1841.jpg",
+      "alt": "New York Stock Exchange building, October 2023",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
+    },
+    {
+      "id": "retail",
+      "file": "The_interior_of_a_Fresh_Market_store.jpg",
+      "creator": "Hkeely",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_interior_of_a_Fresh_Market_store.jpg",
+      "alt": "Produce department of a supermarket in Delaware, historical reference photograph",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
+    },
+    {
+      "id": "treasury",
+      "file": "Us-treasury-building.jpg",
+      "creator": "MeanieHyaena",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Us-treasury-building.jpg",
+      "alt": "United States Treasury building, historical reference photograph",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
+    },
+    {
+      "id": "hmt",
+      "file": "HMT.jpg",
+      "creator": "UK Government",
+      "license": "OGL-3.0",
+      "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:HMT.jpg",
+      "alt": "HM Treasury main building, 2018",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
     }
   ]
 }
