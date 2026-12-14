@@ -36,7 +36,9 @@ def main():
             raise ValueError("Unreviewed manifest entry")
         if not all(row.get(k) for k in ("creator","source_url","license_url","modifications","disclosure")): raise ValueError("Missing rights evidence")
         h=hashlib.md5(name.encode("utf-8")).hexdigest()
-        url="https://upload.wikimedia.org/wikipedia/commons/"+h[0]+"/"+h[:2]+"/"+urllib.parse.quote(name,safe="")
+        original_url="https://upload.wikimedia.org/wikipedia/commons/"+h[0]+"/"+h[:2]+"/"+urllib.parse.quote(name,safe="")
+        url="https://upload.wikimedia.org/wikipedia/commons/thumb/"+h[0]+"/"+h[:2]+"/"+urllib.parse.quote(name,safe="")+"/960px-"+urllib.parse.quote(name,safe="")
+        print("Fetching reviewed reference thumbnail:",ident,flush=True)
         if not robots_rules(robots,url): raise ValueError("Robots restriction: "+ident)
         raw=fetch(url,MAX_BYTES)
         with Image.open(io.BytesIO(raw)) as im:
@@ -52,7 +54,7 @@ def main():
                 with Image.open(dest) as check:
                     assert check.format=="WEBP" and check.width>0 and check.width<=width
                 variants.append({"file":dest.name,"width":copy.width,"height":copy.height,"bytes":dest.stat().st_size,"sha256":hashlib.sha256(dest.read_bytes()).hexdigest()})
-        results.append({"id":ident,"original_url":url,"original_sha256":hashlib.sha256(raw).hexdigest(),"variants":variants})
+        results.append({"id":ident,"original_url":original_url,"input_url":url,"input_sha256":hashlib.sha256(raw).hexdigest(),"variants":variants})
         time.sleep(2)
     (OUT/"asset-manifest.json").write_text(json.dumps({"version":1,"assets":results},indent=2)+"\n")
     print("Verified WebP variants:",sum(len(x["variants"]) for x in results))
