@@ -132,6 +132,248 @@
           "sha256": "cc8a6f5b1a694c7e93537fba8135a91c5b52d10a16ddf80afdb761b46e983031"
         }
       ]
+    },
+    {
+      "id": "rba",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/RBA_Building_August_2025.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/RBA_Building_August_2025.jpg/960px-RBA_Building_August_2025.jpg",
+      "input_sha256": "bed3dd2c8670f40d02897df44bf0c6d476a62d75d095a8596435297188e9e17b",
+      "variants": [
+        {
+          "file": "rba-360.webp",
+          "width": 360,
+          "height": 480,
+          "bytes": 57962,
+          "sha256": "7771a2e3397a58c2ad78dd9f2063424e0fd5fec5686a1d3eb997a4d712c259a6"
+        },
+        {
+          "file": "rba-960.webp",
+          "width": 960,
+          "height": 1280,
+          "bytes": 399224,
+          "sha256": "10da930885316c92d35f10b98256e1d9a4f08d660ff4415127f0045a5602ddd2"
+        }
+      ]
+    },
+    {
+      "id": "nyse",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/New_York_Stock_Exchange_building%2C_20231002_1718_1841.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/New_York_Stock_Exchange_building%2C_20231002_1718_1841.jpg/960px-New_York_Stock_Exchange_building%2C_20231002_1718_1841.jpg",
+      "input_sha256": "c5b5dee148907fc4ad6f041902c3efe7166472215fa46cfc6a7f3e5a280e3be8",
+      "variants": [
+        {
+          "file": "nyse-360.webp",
+          "width": 360,
+          "height": 539,
+          "bytes": 46470,
+          "sha256": "293209d4f60f5e050e71c2c48cedd5dec375ece9819833e901e690dee07ee6b6"
+        },
+        {
+          "file": "nyse-960.webp",
+          "width": 960,
+          "height": 1438,
+          "bytes": 265602,
+          "sha256": "62d22f74f5769672cc8abae7bcfad316f42cc5fc7dfc08eafa04cb32ad1f2e4b"
+        }
+      ]
+    },
+    {
+      "id": "retail",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/The_interior_of_a_Fresh_Market_store.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/The_interior_of_a_Fresh_Market_store.jpg/960px-The_interior_of_a_Fresh_Market_store.jpg",
+      "input_sha256": "b882f2a44ed40839988d3a267cba90f7799aa382ce99361114f852018e5a8b97",
+      "variants": [
+        {
+          "file": "retail-360.webp",
+          "width": 360,
+          "height": 261,
+          "bytes": 35592,
+          "sha256": "93b4c53f4b3e36a637a9588e3ceb165ffd46870192379eceb21b1221aa7b9363"
+        },
+        {
+          "file": "retail-960.webp",
+          "width": 960,
+          "height": 696,
+          "bytes": 239118,
+          "sha256": "db8f546d10c5ed61a317d2b233a7a658cd2443046273e2736cb76e20cfe84c4b"
+        }
+      ]
+    },
+    {
+      "id": "treasury",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Us-treasury-building.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Us-treasury-building.jpg/960px-Us-treasury-building.jpg",
+      "input_sha256": "22c3991aa59037012f4618511ae7b7e1f5fd5a8f865c6070a9b250b8c94eb22a",
+      "variants": [
+        {
+          "file": "treasury-360.webp",
+          "width": 360,
+          "height": 270,
+          "bytes": 18484,
+          "sha256": "ac24ed720284d8cd51653fc731226d691acb22bbd1d62af4cb8a380dcf214d4d"
+        },
+        {
+          "file": "treasury-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 106942,
+          "sha256": "67fa9ef73965d86fa8ff2ae62787c4437a9359dbd371abe6f9a729b0fbf5e711"
+        }
+      ]
+    },
+    {
+      "id": "hmt",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/HMT.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/HMT.jpg/960px-HMT.jpg",
+      "input_sha256": "a45572355e57f600a4f6ce80b4e8d442e6b68b7e96c58a769164600f2fd6bc86",
+      "variants": [
+        {
+          "file": "hmt-360.webp",
+          "width": 360,
+          "height": 240,
+          "bytes": 21210,
+          "sha256": "64ae6ffc33198d3ce9238a965be300db5f5c519bb36b1e14ba96a704129fce2f"
+        },
+        {
+          "file": "hmt-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 74446,
+          "sha256": "57c8a14a97c982080c40e042305e4a302051d8b68503ea5de2f7a236f8b69d74"
+        }
+      ]
+    },
+    {
+      "id": "factory",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Industrial_production_line_operating_in_a_large_modern_factory.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Industrial_production_line_operating_in_a_large_modern_factory.jpg/960px-Industrial_production_line_operating_in_a_large_modern_factory.jpg",
+      "input_sha256": "e55ebf118fe69d84f3061de5fa71041a60d79f3a20c327eaa06cc12be6e4a173",
+      "variants": [
+        {
+          "file": "factory-360.webp",
+          "width": 360,
+          "height": 240,
+          "bytes": 24788,
+          "sha256": "a70aa31ffe2ea6f199a1b74f0003d1d925f0c7fcd01518bdf9f131ee7f4502ac"
+        },
+        {
+          "file": "factory-960.webp",
+          "width": 960,
+          "height": 641,
+          "bytes": 175834,
+          "sha256": "962f8d0c23d0d88f83f06795a8540389526821bd9274affbd6873e3322e2d02c"
+        }
+      ]
+    },
+    {
+      "id": "farm",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Wheat_field_%28geograph_3021195%29.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Wheat_field_%28geograph_3021195%29.jpg/960px-Wheat_field_%28geograph_3021195%29.jpg",
+      "input_sha256": "94e67b89d5ba7409ff99f3d977d08591b77f024d11f667b55675cc2e95167023",
+      "variants": [
+        {
+          "file": "farm-360.webp",
+          "width": 360,
+          "height": 257,
+          "bytes": 11484,
+          "sha256": "14cf1fae284241b4f2593c5a0cd781c8fa1cf6927e54a18a1c32417acd8c23db"
+        },
+        {
+          "file": "farm-960.webp",
+          "width": 960,
+          "height": 686,
+          "bytes": 58018,
+          "sha256": "b8e0cdb9294ad7540cd2aeb4c391ce8684831982648fc8762d425c1e44917c79"
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/City_skyline_from_Hungerford_Bridge_2026-09-13.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/City_skyline_from_Hungerford_Bridge_2026-09-13.jpg/960px-City_skyline_from_Hungerford_Bridge_2026-09-13.jpg",
+      "input_sha256": "70e8a41f1a82ec41eb47e3e07b6205f9c9ea0672ccc7b98e5a1f7d84473b4753",
+      "variants": [
+        {
+          "file": "london-360.webp",
+          "width": 360,
+          "height": 272,
+          "bytes": 18032,
+          "sha256": "3d33a57b8f9473ff6a7c4928e66913cf7b40edfc3182e04b44d5abf8d8538c6d"
+        },
+        {
+          "file": "london-960.webp",
+          "width": 960,
+          "height": 725,
+          "bytes": 153368,
+          "sha256": "67ea966009a15a7cb8294abea5cc7d349a56a12348dd0661a88a2d737fed5f42"
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Natural_Gas_Pipeline_Station.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Natural_Gas_Pipeline_Station.jpg/960px-Natural_Gas_Pipeline_Station.jpg",
+      "input_sha256": "1357a42c49fe4d6d9c222a19809bd71251c46a079b190886886711407f394592",
+      "variants": [
+        {
+          "file": "gas-360.webp",
+          "width": 360,
+          "height": 270,
+          "bytes": 39798,
+          "sha256": "b949f1e4216861fad1e37f54c2d0f7696fca13469ff2bae1267568878aa0ba3f"
+        },
+        {
+          "file": "gas-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 279422,
+          "sha256": "e64dd291eb84cac69a3edc6a29be971c9c5ba752b292b2926e3aace6af53d2f9"
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/First_Source_Jobs_Program_job_fair.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/First_Source_Jobs_Program_job_fair.jpg/960px-First_Source_Jobs_Program_job_fair.jpg",
+      "input_sha256": "53ff7cc6fd5fa17e72b170b3613c65525b242aacf446a5f54f5636d2aa071921",
+      "variants": [
+        {
+          "file": "jobs-360.webp",
+          "width": 360,
+          "height": 240,
+          "bytes": 9932,
+          "sha256": "1cb1e08a8f14fa4e5f2bb1e537b69c52b47ef90a011eaedb3d8438430f5a8383"
+        },
+        {
+          "file": "jobs-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 47658,
+          "sha256": "da78d23ba8bf95f11e6fa8783a6805db06d6eb0602574ec47635127c99a79cdc"
+        }
+      ]
+    },
+    {
+      "id": "fuel",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Petrol_pump.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Petrol_pump.jpg/960px-Petrol_pump.jpg",
+      "input_sha256": "3b05fc220636ea621c2d6a809ed93986be630b7c766471520c386da595a05d6d",
+      "variants": [
+        {
+          "file": "fuel-360.webp",
+          "width": 360,
+          "height": 555,
+          "bytes": 19784,
+          "sha256": "0b9f7ad0574d3a01fae03abf7b85a2458dc486d290a5684f429c9244281a63b4"
+        },
+        {
+          "file": "fuel-960.webp",
+          "width": 960,
+          "height": 1480,
+          "bytes": 80706,
+          "sha256": "0c8d60888a6c0003567b9dd65432644637ce87d2c1753cf9291799254423fba7"
+        }
+      ]
     }
   ]
 }

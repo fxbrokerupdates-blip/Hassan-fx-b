@@ -32,7 +32,7 @@ def main():
     results=[]
     for row in manifest["images"]:
         ident=row["id"]; name=row["file"]
-        if not re.fullmatch(r"[a-z0-9-]+",ident) or "/" in name or row["license"] not in {"CC0-1.0","CC-BY-2.0","CC-BY-4.0","CC-BY-SA-3.0"}:
+        if not re.fullmatch(r"[a-z0-9-]+",ident) or "/" in name or row["license"] not in {"CC0-1.0","CC-BY-2.0","CC-BY-4.0","CC-BY-SA-3.0","CC-BY-SA-4.0","CC-BY-SA-2.0","OGL-3.0"}:
             raise ValueError("Unreviewed manifest entry")
         if not all(row.get(k) for k in ("creator","source_url","license_url","modifications","disclosure")): raise ValueError("Missing rights evidence")
         h=hashlib.md5(name.encode("utf-8")).hexdigest()
