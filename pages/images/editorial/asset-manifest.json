@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "sec",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/U.S._Securities_and_Exchange_Commission_headquarters.JPG",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/U.S._Securities_and_Exchange_Commission_headquarters.JPG/960px-U.S._Securities_and_Exchange_Commission_headquarters.JPG",
+      "input_sha256": "b1cc95854269de90823906011b2b5514f42ed0fe5a33c3ed4b78876aedb3d25d",
+      "variants": [
+        {
+          "file": "sec-360.webp",
+          "width": 360,
+          "height": 371,
+          "bytes": 23990,
+          "sha256": "3f4b11e1af518b12165c9d82ba277a2808761b2c3fc2d09195bcf00aadf20747"
+        },
+        {
+          "file": "sec-960.webp",
+          "width": 960,
+          "height": 989,
+          "bytes": 130490,
+          "sha256": "ccdfe8ea71466c948c7b9e613ad3ef4d9184847bbbb3a92ae565213902ecafdd"
+        }
+      ]
+    },
+    {
+      "id": "fed",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/The_Federal_Reserve_Building_-_Washington_D.C..jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/The_Federal_Reserve_Building_-_Washington_D.C..jpg/960px-The_Federal_Reserve_Building_-_Washington_D.C..jpg",
+      "input_sha256": "a1674d1c2bb0031781c87dbe5a035a26084ec1ecc3e2e308fab5124baba6de40",
+      "variants": [
+        {
+          "file": "fed-360.webp",
+          "width": 360,
+          "height": 240,
+          "bytes": 13992,
+          "sha256": "b1e8963c83def79bd3161fa33c5ad2a1e3e78fc8d2305e8d971fd0ce6598305b"
+        },
+        {
+          "file": "fed-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 69694,
+          "sha256": "fda8492974bc6f64eea47986c7bd71292d7c3ae4d43d0a8a4ac3e8fb38172f85"
+        }
+      ]
+    },
+    {
+      "id": "boc",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Bank_of_Canada.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Bank_of_Canada.jpg/960px-Bank_of_Canada.jpg",
+      "input_sha256": "139643dca6b0c5fb24a14acd4ab3a160adcc45862f2d55980901c6d23209fa03",
+      "variants": [
+        {
+          "file": "boc-360.webp",
+          "width": 360,
+          "height": 270,
+          "bytes": 20968,
+          "sha256": "4e2e4921edfad9ae6678dc789a37b8df2167abd43caf7a2f419959f81b70bd9c"
+        },
+        {
+          "file": "boc-960.webp",
+          "width": 960,
+          "height": 719,
+          "bytes": 129458,
+          "sha256": "911962c6faee2f1eb1fce0c1fa9656671b208498d04f89174dda16235423db40"
+        }
+      ]
+    },
+    {
+      "id": "gold",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Gold_bullion_bars.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Gold_bullion_bars.jpg/960px-Gold_bullion_bars.jpg",
+      "input_sha256": "615a68bf496cfb23d84b516ce064fa12abc45d5a81c0ad14e9ca26e6458d1f77",
+      "variants": [
+        {
+          "file": "gold-360.webp",
+          "width": 360,
+          "height": 270,
+          "bytes": 17650,
+          "sha256": "0508774de1167933291e8a2bed6f2f55f0b74286e55f21388447a0a733333202"
+        },
+        {
+          "file": "gold-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 107960,
+          "sha256": "8d0950d6a1bdcbddfdf42e82a6f0a0c90dda357ba469015a0f377a770566c0a4"
+        }
+      ]
+    },
+    {
+      "id": "oil",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Oil_pumpjack_in_the_Permian_Basin.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Oil_pumpjack_in_the_Permian_Basin.jpg/960px-Oil_pumpjack_in_the_Permian_Basin.jpg",
+      "input_sha256": "d2d7a7114883ee1ca793a9ed7e4f5c942b86020920953c26d88a6206b4148a68",
+      "variants": [
+        {
+          "file": "oil-360.webp",
+          "width": 360,
+          "height": 240,
+          "bytes": 15716,
+          "sha256": "636dcbc9fa8b6fc3550d0b67f4ad46935c69078852f0c8ed84664c6c8d151fca"
+        },
+        {
+          "file": "oil-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 110542,
+          "sha256": "bb22a97ab07c8ee7d1ac9246fdbb139a6316946661fd028ae9841574486df8e4"
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Shipping_containers_in_a_port_%28Unsplash%29.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Shipping_containers_in_a_port_%28Unsplash%29.jpg/960px-Shipping_containers_in_a_port_%28Unsplash%29.jpg",
+      "input_sha256": "1fb911eb4e9bdb5943a74772849f66edf4a5ba0a222a6e06886e285dc61436c1",
+      "variants": [
+        {
+          "file": "trade-360.webp",
+          "width": 360,
+          "height": 240,
+          "bytes": 29270,
+          "sha256": "bcb297e70482d7630a3f829347cb7bcf5e35b3e1e628314c2baa2ccacabb3f08"
+        },
+        {
+          "file": "trade-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 182520,
+          "sha256": "cc8a6f5b1a694c7e93537fba8135a91c5b52d10a16ddf80afdb761b46e983031"
+        }
+      ]
+    }
+  ]
+}
