@@ -24,7 +24,7 @@ try:
             assert r and r.status==200,(slug,base)
             expect(page.locator('h1')).to_have_text(a['title'])
             expect(page.locator('link[rel="canonical"]')).to_have_attribute('href',canonical)
-            expected_noindex=a['noindex'] or (is_live and premerge and slug in ["official-3009d2d943d0257db4f732148a18f6d7","official-6daec47580dc755e6b27a4db9aa50a17","official-ae3fed0155d1fba110c3337d7cc3dc8d","official-e80f21c5a2ca80b1e660c10cf4b5aa1d","official-ff8683bed866e08fcc35f7b9635c5675"])
+            expected_noindex=a['noindex']
             assert page.locator('meta[name="robots"]').get_attribute('content')==('noindex,follow' if expected_noindex else 'index,follow')
             j=json.loads(page.locator('script[type="application/ld+json"]').text_content())
             assert j['@type']=='NewsArticle' and j['headline']==a['title'] and j['mainEntityOfPage']['@id']==canonical

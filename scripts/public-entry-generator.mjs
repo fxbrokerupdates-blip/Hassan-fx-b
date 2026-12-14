@@ -43,6 +43,8 @@ export function generatePublicEntries(template,manifest){
   html=html.replace(/<footer id="footer" class="footer">[\s\S]*?<\/footer>/,'<footer id="footer" class="footer"><div class="wrap"><p>FX Broker Updates</p><nav aria-label="Public pages">'+mainRoutes.map(r=>href(r,pages.find(x=>x.route===r).heading)).join(' · ')+'</nav></div></footer>');
   html=html.replace('<noscript><p class="wrap">JavaScript is required to load news and navigate this website.</p></noscript>','<noscript><p class="wrap">Enable JavaScript to use interactive tables, charts, filters and calculators. Public information and navigation remain available above.</p></noscript>');
   if(!html.includes('class="wrap seo-public-content"')||!html.includes('content="index,follow"')||!html.includes('rel="canonical" href="'+canonical+'"'))throw Error('Public entry template mismatch: '+p.route);
+  // News-only release assets: deterministic and isolated from unrelated public entries.
+  if(p.route==='/news')html=html.replace(/(news-reference\.css|app\.js)\?v=20261212-white-label-57743f3/g,'$1?v=20261214-owner-classic-v1');
   entries[p.route==='/'?'index.html':p.route.slice(1)+'/index.html']=html;
  }
  entries['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+routes.map(r=>'  <url><loc>'+origin+path(r)+'</loc></url>').join('\n')+'\n</urlset>\n';
