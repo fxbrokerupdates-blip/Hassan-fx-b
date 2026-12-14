@@ -569,3 +569,14 @@ body.reference-public .fxclassic .fxc-card h3{font-size:clamp(14px,1.2vw,19px);c
 #fx-news-live .fxv5-brief-group p,#fx-news-live .fxv5-intel-card>p{font-size:12px;line-height:1.5;color:var(--desk-text);margin:4px 0}
 #fx-news-live .fxv5-brief-group a{font-size:11px;color:var(--desk-gold)}
 
+
+/* Owner A–Z audit corrections: no layout redesign. */
+body.reference-public .nd-reference[data-news-mode=classic].fxv5-light .nd-hero h1,body.reference-public .nd-reference[data-news-mode=classic].fxv5-light .nd-hero h1 span{color:#10243a!important}
+body.reference-public .nd-reference[data-news-mode=classic]:not(.fxv5-light) .nd-hero h1 span{color:#e1bd75!important}
+.fxc-feature-art>.fxc-source-art{font-size:0;align-items:flex-end;justify-content:flex-start;padding:24px 24px 0 0;opacity:.4}
+.fxc-feature-art>.fxc-source-art svg{width:72px;height:72px;max-width:20%;opacity:.6}
+.fxc-feature-copy{min-width:0;overflow-wrap:anywhere}
+body.reference-public .na-reader .na-source-btn,.na-reader .na-kicker>span{background:#d6bf92!important;color:#10243a!important;border-color:#b7a17a!important;box-shadow:none!important}
+#fx-news-live .fxv5-radar-event strong{word-break:normal;overflow-wrap:break-word;line-height:1.45;hyphens:none}
+#fx-news-live .fxv5-radar-values{grid-template-columns:repeat(auto-fit,minmax(75px,1fr));}
+@media(min-width:1250px){.nd-reference[data-news-mode=classic] .nd-hero{min-height:94px;padding-top:18px}.nd-reference[data-news-mode=classic] .fxv5-workspace{top:21px}.nd-reference[data-news-mode=classic] .fxc-tools{margin-top:8px}}
