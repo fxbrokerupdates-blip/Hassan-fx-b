@@ -1,3 +1,4 @@
+import re
 """Candidate browser acceptance against genuine read-only production news data."""
 import pathlib, os
 from urllib.parse import urlparse
@@ -15,6 +16,10 @@ with sync_playwright() as pw:
         elif path=="/pages/app.js":route.fulfill(status=200,content_type="application/javascript; charset=utf-8",body=(ROOT/"pages/app.js").read_bytes())
         elif path=="/pages/news-reference.css":route.fulfill(status=200,content_type="text/css; charset=utf-8",body=(ROOT/"pages/news-reference.css").read_bytes())
         elif path=="/pages/markets.js":route.fulfill(status=200,content_type="application/javascript; charset=utf-8",body=(ROOT/"pages/markets.js").read_bytes())
+        elif path.startswith("/pages/images/editorial/") and path.endswith(".webp"):
+            asset=ROOT/path.lstrip("/")
+            if asset.is_file():route.fulfill(status=200,content_type="image/webp",body=asset.read_bytes())
+            else:route.abort()
         else:route.continue_()
     if not os.environ.get("NEWS_PRODUCTION"):
         before=ctx.new_page()
@@ -58,7 +63,8 @@ with sync_playwright() as pw:
         if not os.environ.get("NEWS_PRODUCTION"):
             expect(classic.locator(".fxc-feature-art img")).to_be_visible(timeout=45000)
             expect(classic.locator(".fxc-feature .nd-photo-credit")).to_be_visible()
-            assert classic.locator(".fxc-feature-art img").evaluate("(e)=>e.complete && e.naturalWidth>0"),"Licensed lead photograph must actually load"
+            expect(classic.locator(".fxc-feature-art img")).to_have_attribute("src",re.compile(r"^/pages/images/editorial/[a-z]+-960\.webp$"))
+            assert classic.locator(".fxc-feature-art img").evaluate("(e)=>e.complete && e.naturalWidth>0"),"Licensed local WebP photograph must actually load"
         page.set_viewport_size({"width":1440,"height":950})
         assert classic.locator(".fxc-feature").bounding_box()["x"]<classic.locator(".fxc-latest").bounding_box()["x"]<classic.locator(".fxc-sidebar").bounding_box()["x"]
         bookmark=classic.locator("[data-fxc-save]").first
