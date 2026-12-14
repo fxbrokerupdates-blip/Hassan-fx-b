@@ -14,6 +14,7 @@ with sync_playwright() as pw:
         if path=="/news/":route.fulfill(status=200,content_type="text/html; charset=utf-8",body=(ROOT/"news/index.html").read_bytes())
         elif path=="/pages/app.js":route.fulfill(status=200,content_type="application/javascript; charset=utf-8",body=(ROOT/"pages/app.js").read_bytes())
         elif path=="/pages/news-reference.css":route.fulfill(status=200,content_type="text/css; charset=utf-8",body=(ROOT/"pages/news-reference.css").read_bytes())
+        elif path=="/pages/markets.js":route.fulfill(status=200,content_type="application/javascript; charset=utf-8",body=(ROOT/"pages/markets.js").read_bytes())
         else:route.continue_()
     if not os.environ.get("NEWS_PRODUCTION"):
         before=ctx.new_page()
@@ -50,6 +51,14 @@ with sync_playwright() as pw:
             page.set_viewport_size({"width":w,"height":950})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),("Classic",w)
             page.screenshot(path=str(OUT/f"owner-classic-{w}.png"))
+        for width,height in [(1536,1024),(1920,1080),(390,844)]:
+            page.set_viewport_size({"width":width,"height":height})
+            page.screenshot(path=str(OUT/f"reference-classic-{width}x{height}.png"))
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,height)
+        if not os.environ.get("NEWS_PRODUCTION"):
+            expect(classic.locator(".fxc-feature-art img")).to_be_visible(timeout=45000)
+            expect(classic.locator(".fxc-feature .nd-photo-credit")).to_be_visible()
+            assert classic.locator(".fxc-feature-art img").evaluate("(e)=>e.complete && e.naturalWidth>0"),"Licensed lead photograph must actually load"
         page.set_viewport_size({"width":1440,"height":950})
         assert classic.locator(".fxc-feature").bounding_box()["x"]<classic.locator(".fxc-latest").bounding_box()["x"]<classic.locator(".fxc-sidebar").bounding_box()["x"]
         bookmark=classic.locator("[data-fxc-save]").first
@@ -163,6 +172,22 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width":1440,"height":950})
         expect(workspace.get_by_role("button",name="Pro Terminal",exact=True)).to_have_attribute("aria-pressed","true")
         assert page.locator(".fxv5-strip .fxv5-quote").count()==8
+        if not os.environ.get("NEWS_PRODUCTION"):
+            expect(page.locator("#fxv5-provider-strip")).to_be_visible()
+        if page.locator("#fxv5-provider-strip").count():
+            assert page.locator("#fxv5-provider-strip").get_by_text("Market quotes by TradingView").count()==1
+            assert page.locator("#fxv5-provider-strip script").count()>=1 or page.locator("#fxv5-provider-strip iframe").count()>=1
+            radar=terminal.locator("[data-v5-calendar]")
+            expect(radar).to_contain_text("API snapshot",timeout=45000)
+            terminal.get_by_role("button",name="Tomorrow",exact=True).click()
+            expect(terminal.get_by_role("button",name="Tomorrow",exact=True)).to_have_attribute("aria-pressed","true")
+            terminal.get_by_role("button",name="Next week",exact=True).click()
+            expect(terminal.get_by_role("button",name="Next week",exact=True)).to_have_attribute("aria-pressed","true")
+            assert radar.locator(".fxv5-radar-event").count()>0
+            assert radar.get_by_text("Previous",exact=False).count()>0
+            terminal.get_by_role("button",name="Today",exact=True).click()
+            assert terminal.locator("[data-v5-impact]").inner_text().strip()
+            print("V5_OFFICIAL_RADAR_AND_PROVIDER_WIDGET PASS (widget presence, not verified individual quote values)",flush=True)
         workspace.get_by_role("button",name="Hide filters",exact=True).click()
         expect(terminal.locator(".fxv5-left")).to_be_hidden()
         workspace.get_by_role("button",name="Show filters",exact=True).click()
