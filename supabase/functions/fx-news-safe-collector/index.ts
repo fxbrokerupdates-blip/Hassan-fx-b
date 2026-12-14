@@ -112,6 +112,21 @@ async function onsSchedule(c:Claim,robots:string){
  }catch{try{return await finish(null,null);}catch{return {status:"finish_failed"};}}
 }
 
+// Official BLS future schedule, sharing the current source lease. No pre-release document fetch.
+async function blsSchedule(c:Claim,robots:string){
+ const url="https://www.bls.gov/schedule/news_release/bls.ics";
+ if(!robotsAllowed(robots,url))return {status:"robots_restricted"};
+ try{if(!await rpc("news_bls_schedule_claim",{p_source:c.source_id,p_lease:c.lease}))return {status:"not_due"};}catch{return {status:"claim_failed"};}
+ const finish=(ical:string|null,hash:string|null)=>rpc("news_bls_schedule_finish",{p_source:c.source_id,p_lease:c.lease,p_ical:ical,p_hash:hash});
+ try{
+  const res=await fetch(url,{method:"GET",redirect:"manual",signal:AbortSignal.timeout(6000),headers:{"User-Agent":UA,"Accept":"text/calendar,application/octet-stream"}});
+  if(res.status!==200||res.url!==url||!/text\/calendar|application\/octet-stream/i.test(res.headers.get("content-type")||"")){await res.body?.cancel().catch(()=>{});return await finish(null,null);}
+  const ical=await readBounded(res,maxBytes);
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ical)))).map(x=>x.toString(16).padStart(2,"0")).join("");
+  return await finish(ical,hash);
+ }catch{try{return await finish(null,null);}catch{return {status:"finish_failed"};}}
+}
+
 async function collect(c:Claim){
  let status="transport_failed",http:number|null=null,xml:string|null=null,fetchCompletedAt:string|null=null,onsRobots:string|null=null;
  try{
@@ -119,7 +134,7 @@ async function collect(c:Claim){
  else{
  const robots=await get(new URL(c.endpoint).origin+"/robots.txt",256000);
  if(robots.status!==404&&(robots.status!==200||!robotsAllowed(robots.text,c.endpoint)))status="robots_restricted";
- else{const feed=await get(c.endpoint,maxBytes);if(feed.status===200)fetchCompletedAt=new Date().toISOString();http=feed.status;status=http===200?"ok":"http_failed";xml=http===200?feed.text:null;if(xml&&new URL(c.endpoint).hostname==="www.gov.uk"){const enriched=await govEnrich(c,xml,robots.text);xml=enriched.xml;status=enriched.status;}if(xml&&status==="ok"&&new URL(c.endpoint).hostname==="www.ons.gov.uk"){onsRobots=robots.text;}}
+ else{const feed=await get(c.endpoint,maxBytes);if(feed.status===200)fetchCompletedAt=new Date().toISOString();http=feed.status;status=http===200?"ok":"http_failed";xml=http===200?feed.text:null;if(xml&&new URL(c.endpoint).hostname==="www.gov.uk"){const enriched=await govEnrich(c,xml,robots.text);xml=enriched.xml;status=enriched.status;}if(xml&&status==="ok"&&new URL(c.endpoint).hostname==="www.ons.gov.uk"){onsRobots=robots.text;}if(xml&&status==="ok"&&new URL(c.endpoint).hostname==="www.bls.gov"&&robots.status===200){await blsSchedule(c,robots.text);}}
  }}catch{status="transport_failed";}
  try{const result=await rpc("news_engine_edge_finish_v2",{p_source:c.source_id,p_lease:c.lease,p_status:status,p_http:http,p_xml:xml,p_fetch_completed_at:fetchCompletedAt});if(onsRobots!==null&&result?.status==="success"){const report=await onsReport(c,onsRobots);const schedule=report?.status==='not_due'?await onsSchedule(c,onsRobots):{status:'deferred_for_report'};return {...result,ons_report:report,ons_schedule:schedule};}return result;}
  catch{return {status:"database_finish_failed"};}
