@@ -27,4 +27,7 @@ jobs:
           git add pages/images/editorial/*.webp pages/images/editorial/asset-manifest.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Generate licensed editorial WebP assets and integrity manifest"
+          git fetch origin news-editorial-image-expansion
+          git diff --quiet HEAD^ origin/news-editorial-image-expansion -- pages/images/editorial/rights-manifest.json scripts/build_news_editorial_images.py
+          git rebase origin/news-editorial-image-expansion
           git push origin HEAD:refs/heads/news-editorial-image-expansion
