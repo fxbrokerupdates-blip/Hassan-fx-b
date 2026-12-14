@@ -86,7 +86,7 @@ async function onsReport(c:Claim,robots:string){
  if(!j)return {status:"not_due"};
  const finish=(status:string,html:string|null=null,hash:string|null=null)=>rpc("news_ons_document_finish",{p_source:c.source_id,p_lease:c.lease,p_id:j.id,p_status:status,p_html:html,p_hash:hash});
  try{
-  if(typeof j.url!=="string"||!/^https:\/\/www\.ons\.gov\.uk\/(?:economy\/grossdomesticproductgdp\/bulletins\/gdpmonthlyestimateuk|economy\/economicoutputandproductivity\/output\/bulletins\/indexofproduction|economy\/nationalaccounts\/balanceofpayments\/bulletins\/uktrade)\/[a-z]+\d{4}$/.test(j.url)||!robotsAllowed(robots,j.url))return await finish("robots_or_url");
+  if(typeof j.url!=="string"||!/^https:\/\/www\.ons\.gov\.uk\/(?:economy\/grossdomesticproductgdp\/bulletins\/gdpmonthlyestimateuk|economy\/economicoutputandproductivity\/output\/bulletins\/indexofproduction|economy\/nationalaccounts\/balanceofpayments\/bulletins\/uktrade|employmentandlabourmarket\/peopleinwork\/employmentandemployeetypes\/bulletins\/uklabourmarket)\/[a-z]+\d{4}$/.test(j.url)||!robotsAllowed(robots,j.url))return await finish("robots_or_url");
   const res=await fetch(j.url,{method:"GET",redirect:"manual",signal:AbortSignal.timeout(6000),headers:{"User-Agent":UA,"Accept":"text/html"}});
   if(res.status!==200||res.url!==j.url||!/text\/html/i.test(res.headers.get("content-type")||"")){await res.body?.cancel().catch(()=>{});return await finish(res.status>=500&&res.status<=599?"temporary_http":"access_or_identity");}
   const html=await readBounded(res,maxBytes);
@@ -96,15 +96,15 @@ async function onsReport(c:Claim,robots:string){
 }
 
 async function collect(c:Claim){
- let status="transport_failed",http:number|null=null,xml:string|null=null,fetchCompletedAt:string|null=null;
+ let status="transport_failed",http:number|null=null,xml:string|null=null,fetchCompletedAt:string|null=null,onsRobots:string|null=null;
  try{
  if(!allowed.has(c.endpoint)&&!(c.policy_allowed===true&&/^https:\/\/(?:www\.)?[a-z0-9.-]+\/(?:[^\s<>@\\]*)$/i.test(c.endpoint)&&!new URL(c.endpoint).port&&!new URL(c.endpoint).username&&!new URL(c.endpoint).password))status="not_allowlisted";
  else{
  const robots=await get(new URL(c.endpoint).origin+"/robots.txt",256000);
  if(robots.status!==404&&(robots.status!==200||!robotsAllowed(robots.text,c.endpoint)))status="robots_restricted";
- else{const feed=await get(c.endpoint,maxBytes);if(feed.status===200)fetchCompletedAt=new Date().toISOString();http=feed.status;status=http===200?"ok":"http_failed";xml=http===200?feed.text:null;if(xml&&new URL(c.endpoint).hostname==="www.gov.uk"){const enriched=await govEnrich(c,xml,robots.text);xml=enriched.xml;status=enriched.status;}if(xml&&status==="ok"&&new URL(c.endpoint).hostname==="www.ons.gov.uk"){await onsReport(c,robots.text);}}
+ else{const feed=await get(c.endpoint,maxBytes);if(feed.status===200)fetchCompletedAt=new Date().toISOString();http=feed.status;status=http===200?"ok":"http_failed";xml=http===200?feed.text:null;if(xml&&new URL(c.endpoint).hostname==="www.gov.uk"){const enriched=await govEnrich(c,xml,robots.text);xml=enriched.xml;status=enriched.status;}if(xml&&status==="ok"&&new URL(c.endpoint).hostname==="www.ons.gov.uk"){onsRobots=robots.text;}}
  }}catch{status="transport_failed";}
- try{return await rpc("news_engine_edge_finish_v2",{p_source:c.source_id,p_lease:c.lease,p_status:status,p_http:http,p_xml:xml,p_fetch_completed_at:fetchCompletedAt});}
+ try{const result=await rpc("news_engine_edge_finish_v2",{p_source:c.source_id,p_lease:c.lease,p_status:status,p_http:http,p_xml:xml,p_fetch_completed_at:fetchCompletedAt});if(onsRobots!==null&&result?.status==="success"){const report=await onsReport(c,onsRobots);return {...result,ons_report:report};}return result;}
  catch{return {status:"database_finish_failed"};}
 }
 
