@@ -51,6 +51,14 @@ with sync_playwright() as pw:
             page.set_viewport_size({"width":w,"height":950})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),("Classic",w)
             page.screenshot(path=str(OUT/f"owner-classic-{w}.png"))
+        for width,height in [(1536,1024),(1920,1080),(390,844)]:
+            page.set_viewport_size({"width":width,"height":height})
+            page.screenshot(path=str(OUT/f"reference-classic-{width}x{height}.png"))
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,height)
+        if not os.environ.get("NEWS_PRODUCTION"):
+            expect(classic.locator(".fxc-feature-art img")).to_be_visible(timeout=45000)
+            expect(classic.locator(".fxc-feature .nd-photo-credit")).to_be_visible()
+            assert classic.locator(".fxc-feature-art img").evaluate("(e)=>e.complete && e.naturalWidth>0"),"Licensed lead photograph must actually load"
         page.set_viewport_size({"width":1440,"height":950})
         assert classic.locator(".fxc-feature").bounding_box()["x"]<classic.locator(".fxc-latest").bounding_box()["x"]<classic.locator(".fxc-sidebar").bounding_box()["x"]
         bookmark=classic.locator("[data-fxc-save]").first
