@@ -1,0 +1,41 @@
+name: Verify deployed editorial WebP integrity
+on:
+  push:
+    branches: [news-production-image-verification]
+    paths: ['.github/workflows/news-production-image-verification.yml']
+permissions:
+  contents: read
+jobs:
+  public-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check real production release and all twelve image bytes
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,time,urllib.request
+          base='https://www.forexbrokerupdates.com'
+          manifest=json.loads(pathlib.Path('pages/images/editorial/asset-manifest.json').read_text())
+          def get(path):
+              req=urllib.request.Request(base+path,headers={'User-Agent':'FXBrokerUpdates production acceptance','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  if not r.url.startswith(base+'/') or r.status!=200: raise RuntimeError('Wrong host or status')
+                  return r.read(2_000_000),r.headers.get_content_type()
+          for attempt in range(12):
+              try:
+                  html,_=get('/news/')
+                  assert b'20261214-editorial-webp-v1' in html,'Release marker not deployed'
+                  for row in manifest['assets']:
+                      for v in row['variants']:
+                          b,mime=get('/pages/images/editorial/'+v['file'])
+                          assert mime=='image/webp' and b[:4]==b'RIFF' and b[8:12]==b'WEBP'
+                          assert len(b)==v['bytes'] and hashlib.sha256(b).hexdigest()==v['sha256'],v['file']
+                          print('PRODUCTION_WEBP_PASS',v['file'],len(b),flush=True)
+                  print('PRODUCTION_EDITORIAL_ASSETS_PASS 12/12',flush=True)
+                  break
+              except Exception as e:
+                  print('Production verification:',type(e).__name__,str(e)[:180],flush=True)
+                  if attempt==11: raise
+                  time.sleep(10)
+          PY
