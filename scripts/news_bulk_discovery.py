@@ -20,6 +20,11 @@ OFFICIAL=[
     {"organization":"Federal Reserve","url":"https://www.federalreserve.gov/feeds/press_monetary.xml","rights":"https://www.federalreserve.gov/disclaimer.htm","collection_approved":True,"article_hosts":["federalreserve.gov","www.federalreserve.gov"]},
     {"organization":"BEA","url":"https://apps.bea.gov/rss/rss.xml","rights":"https://www.bea.gov/help/faq/147","collection_approved":True,"article_hosts":["bea.gov","www.bea.gov","apps.bea.gov"]},
     {"organization":"EIA","url":"https://www.eia.gov/rss/todayinenergy.xml","rights":"https://www.eia.gov/about/copyrights_reuse.php","collection_approved":True,"article_hosts":["eia.gov","www.eia.gov"]},
+    # These exact endpoints have verified scoped rights and successful direct collection in development.
+    {"organization":"Bank of Canada","url":"https://www.bankofcanada.ca/content_type/press-releases/feed/","rights":"https://www.bankofcanada.ca/terms/","collection_approved":True,"article_hosts":["bankofcanada.ca","www.bankofcanada.ca"]},
+    {"organization":"Central Bank of Ireland","url":"https://www.centralbank.ie/feeds/news-media-feed","rights":"https://www.centralbank.ie/fns/re-use-of-public-sector-information","collection_approved":True,"article_hosts":["centralbank.ie","www.centralbank.ie"]},
+    {"organization":"Sveriges Riksbank","url":"https://www.riksbank.se/en-gb/rss/notices/","rights":"https://www.riksbank.se/en-gb/about-the-riksbank/about-the-website/open-data--information-available-for-re-use/","collection_approved":True,"article_hosts":["riksbank.se","www.riksbank.se"]},
+    {"organization":"New Zealand Treasury","url":"https://www.treasury.govt.nz/feeds/data-charts","rights":"https://www.treasury.govt.nz/copyright-and-licensing","collection_approved":True,"article_hosts":["treasury.govt.nz","www.treasury.govt.nz"]},
 ]
 def url_parts(url):
     p=urllib.parse.urlsplit(url)
