@@ -132,6 +132,116 @@
           "sha256": "cc8a6f5b1a694c7e93537fba8135a91c5b52d10a16ddf80afdb761b46e983031"
         }
       ]
+    },
+    {
+      "id": "rba",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/RBA_Building_August_2025.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/RBA_Building_August_2025.jpg/960px-RBA_Building_August_2025.jpg",
+      "input_sha256": "bed3dd2c8670f40d02897df44bf0c6d476a62d75d095a8596435297188e9e17b",
+      "variants": [
+        {
+          "file": "rba-360.webp",
+          "width": 360,
+          "height": 480,
+          "bytes": 57962,
+          "sha256": "7771a2e3397a58c2ad78dd9f2063424e0fd5fec5686a1d3eb997a4d712c259a6"
+        },
+        {
+          "file": "rba-960.webp",
+          "width": 960,
+          "height": 1280,
+          "bytes": 399224,
+          "sha256": "10da930885316c92d35f10b98256e1d9a4f08d660ff4415127f0045a5602ddd2"
+        }
+      ]
+    },
+    {
+      "id": "nyse",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/New_York_Stock_Exchange_building%2C_20231002_1718_1841.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/New_York_Stock_Exchange_building%2C_20231002_1718_1841.jpg/960px-New_York_Stock_Exchange_building%2C_20231002_1718_1841.jpg",
+      "input_sha256": "c5b5dee148907fc4ad6f041902c3efe7166472215fa46cfc6a7f3e5a280e3be8",
+      "variants": [
+        {
+          "file": "nyse-360.webp",
+          "width": 360,
+          "height": 539,
+          "bytes": 46470,
+          "sha256": "293209d4f60f5e050e71c2c48cedd5dec375ece9819833e901e690dee07ee6b6"
+        },
+        {
+          "file": "nyse-960.webp",
+          "width": 960,
+          "height": 1438,
+          "bytes": 265602,
+          "sha256": "62d22f74f5769672cc8abae7bcfad316f42cc5fc7dfc08eafa04cb32ad1f2e4b"
+        }
+      ]
+    },
+    {
+      "id": "retail",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/The_interior_of_a_Fresh_Market_store.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/The_interior_of_a_Fresh_Market_store.jpg/960px-The_interior_of_a_Fresh_Market_store.jpg",
+      "input_sha256": "b882f2a44ed40839988d3a267cba90f7799aa382ce99361114f852018e5a8b97",
+      "variants": [
+        {
+          "file": "retail-360.webp",
+          "width": 360,
+          "height": 261,
+          "bytes": 35592,
+          "sha256": "93b4c53f4b3e36a637a9588e3ceb165ffd46870192379eceb21b1221aa7b9363"
+        },
+        {
+          "file": "retail-960.webp",
+          "width": 960,
+          "height": 696,
+          "bytes": 239118,
+          "sha256": "db8f546d10c5ed61a317d2b233a7a658cd2443046273e2736cb76e20cfe84c4b"
+        }
+      ]
+    },
+    {
+      "id": "treasury",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Us-treasury-building.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Us-treasury-building.jpg/960px-Us-treasury-building.jpg",
+      "input_sha256": "22c3991aa59037012f4618511ae7b7e1f5fd5a8f865c6070a9b250b8c94eb22a",
+      "variants": [
+        {
+          "file": "treasury-360.webp",
+          "width": 360,
+          "height": 270,
+          "bytes": 18484,
+          "sha256": "ac24ed720284d8cd51653fc731226d691acb22bbd1d62af4cb8a380dcf214d4d"
+        },
+        {
+          "file": "treasury-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 106942,
+          "sha256": "67fa9ef73965d86fa8ff2ae62787c4437a9359dbd371abe6f9a729b0fbf5e711"
+        }
+      ]
+    },
+    {
+      "id": "hmt",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/HMT.jpg",
+      "input_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/HMT.jpg/960px-HMT.jpg",
+      "input_sha256": "a45572355e57f600a4f6ce80b4e8d442e6b68b7e96c58a769164600f2fd6bc86",
+      "variants": [
+        {
+          "file": "hmt-360.webp",
+          "width": 360,
+          "height": 240,
+          "bytes": 21210,
+          "sha256": "64ae6ffc33198d3ce9238a965be300db5f5c519bb36b1e14ba96a704129fce2f"
+        },
+        {
+          "file": "hmt-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 74446,
+          "sha256": "57c8a14a97c982080c40e042305e4a302051d8b68503ea5de2f7a236f8b69d74"
+        }
+      ]
     }
   ]
 }
