@@ -10,12 +10,11 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:U.S._Securities_and_Exchange_Commission_headquarters.JPG",
       "alt": "SEC headquarters, historical reference photograph",
-      "modifications": "Resize, EXIF orientation correction, WebP compression; layout may crop. Preserve applicable share-alike license on modified image.",
+      "modifications": "Publisher thumbnail, EXIF orientation correction, resize and WebP compression; layout may crop. Preserve applicable share-alike license.",
       "disclosure": "Reference photograph; not evidence of the reported event.",
       "widths": [
         360,
-        960,
-        1536
+        960
       ]
     },
     {
@@ -26,12 +25,11 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_Building_-_Washington_D.C..jpg",
       "alt": "Federal Reserve building in Washington, historical reference photograph",
-      "modifications": "Resize, EXIF orientation correction, WebP compression; layout may crop. Preserve applicable share-alike license on modified image.",
+      "modifications": "Publisher thumbnail, EXIF orientation correction, resize and WebP compression; layout may crop. Preserve applicable share-alike license.",
       "disclosure": "Reference photograph; not evidence of the reported event.",
       "widths": [
         360,
-        960,
-        1536
+        960
       ]
     },
     {
@@ -42,12 +40,11 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Bank_of_Canada.jpg",
       "alt": "Bank of Canada building, historical reference photograph",
-      "modifications": "Resize, EXIF orientation correction, WebP compression; layout may crop. Preserve applicable share-alike license on modified image.",
+      "modifications": "Publisher thumbnail, EXIF orientation correction, resize and WebP compression; layout may crop. Preserve applicable share-alike license.",
       "disclosure": "Reference photograph; not evidence of the reported event.",
       "widths": [
         360,
-        960,
-        1536
+        960
       ]
     },
     {
@@ -58,12 +55,11 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Gold_bullion_bars.jpg",
       "alt": "Gold bullion reference photograph",
-      "modifications": "Resize, EXIF orientation correction, WebP compression; layout may crop. Preserve applicable share-alike license on modified image.",
+      "modifications": "Publisher thumbnail, EXIF orientation correction, resize and WebP compression; layout may crop. Preserve applicable share-alike license.",
       "disclosure": "Reference photograph; not evidence of the reported event.",
       "widths": [
         360,
-        960,
-        1536
+        960
       ]
     },
     {
@@ -74,12 +70,11 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Oil_pumpjack_in_the_Permian_Basin.jpg",
       "alt": "Oil pumpjack in the Permian Basin, reference photograph",
-      "modifications": "Resize, EXIF orientation correction, WebP compression; layout may crop. Preserve applicable share-alike license on modified image.",
+      "modifications": "Publisher thumbnail, EXIF orientation correction, resize and WebP compression; layout may crop. Preserve applicable share-alike license.",
       "disclosure": "Reference photograph; not evidence of the reported event.",
       "widths": [
         360,
-        960,
-        1536
+        960
       ]
     },
     {
@@ -90,12 +85,11 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Shipping_containers_in_a_port_(Unsplash).jpg",
       "alt": "Shipping containers in Barcelona port, historical reference photograph",
-      "modifications": "Resize, EXIF orientation correction, WebP compression; layout may crop. Preserve applicable share-alike license on modified image.",
+      "modifications": "Publisher thumbnail, EXIF orientation correction, resize and WebP compression; layout may crop. Preserve applicable share-alike license.",
       "disclosure": "Reference photograph; not evidence of the reported event.",
       "widths": [
         360,
-        960,
-        1536
+        960
       ]
     }
   ]
