@@ -166,6 +166,96 @@
         360,
         960
       ]
+    },
+    {
+      "id": "factory",
+      "file": "Industrial_production_line_operating_in_a_large_modern_factory.jpg",
+      "creator": "Shixart1985",
+      "license": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Industrial_production_line_operating_in_a_large_modern_factory.jpg",
+      "alt": "Industrial production line, illustrative reference photograph",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
+    },
+    {
+      "id": "farm",
+      "file": "Wheat_field_(geograph_3021195).jpg",
+      "creator": "Neil Oakes",
+      "license": "CC-BY-SA-2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wheat_field_(geograph_3021195).jpg",
+      "alt": "Wheat field in the United Kingdom, historical reference photograph",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
+    },
+    {
+      "id": "london",
+      "file": "City_skyline_from_Hungerford_Bridge_2026-09-13.jpg",
+      "creator": "Matt Brown",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:City_skyline_from_Hungerford_Bridge_2026-09-13.jpg",
+      "alt": "London skyline from Hungerford Bridge, September 2026",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
+    },
+    {
+      "id": "gas",
+      "file": "Natural_Gas_Pipeline_Station.jpg",
+      "creator": "Mbrickn",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Natural_Gas_Pipeline_Station.jpg",
+      "alt": "Natural gas pipeline station, unrelated reference photograph",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
+    },
+    {
+      "id": "jobs",
+      "file": "First_Source_Jobs_Program_job_fair.jpg",
+      "creator": "Mscalafani",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:First_Source_Jobs_Program_job_fair.jpg",
+      "alt": "Historical job fair, illustrative employment reference photograph",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
+    },
+    {
+      "id": "fuel",
+      "file": "Petrol_pump.jpg",
+      "creator": "Kulmalukko",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Petrol_pump.jpg",
+      "alt": "Petrol pump, illustrative reference photograph",
+      "modifications": "Publisher thumbnail, resize and WebP compression; preserve share-alike licence where applicable.",
+      "disclosure": "Reference photograph; not evidence of the reported event.",
+      "widths": [
+        360,
+        960
+      ]
     }
   ]
 }
