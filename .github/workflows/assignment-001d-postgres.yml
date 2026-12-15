@@ -1,0 +1,28 @@
+name: Assignment 001-D disposable PostgreSQL acceptance
+on:
+  push:
+    branches: ['data/broker-assignment-001-20261215']
+    paths: ['.github/workflows/assignment-001d-postgres.yml']
+permissions:
+  contents: read
+jobs:
+  concurrency:
+    if: github.ref == 'refs/heads/data/broker-assignment-001-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: fixture
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d fixture"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run disposable two-session transaction tests
+        run: python3 research/staging/broker-assignment-001d-concurrency.py
