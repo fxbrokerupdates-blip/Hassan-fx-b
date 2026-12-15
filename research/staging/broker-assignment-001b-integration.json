@@ -1,0 +1,828 @@
+{
+  "assignment": "001-B",
+  "as_of": "2026-12-15",
+  "branch": "data/broker-assignment-001-20261215",
+  "scope_slugs": [
+    "admirals",
+    "avatrade",
+    "axi",
+    "blackbull",
+    "cmc-markets",
+    "eightcap",
+    "etoro",
+    "exness",
+    "fbs",
+    "forex-com",
+    "fp-markets",
+    "fusion-markets",
+    "fxcm",
+    "fxpro",
+    "fxtm",
+    "go-markets",
+    "hfm",
+    "ic-markets",
+    "ig",
+    "interactive-brokers",
+    "justmarkets",
+    "oanda",
+    "pepperstone",
+    "plus500",
+    "saxo",
+    "swissquote",
+    "tickmill",
+    "vantage",
+    "xm",
+    "xtb"
+  ],
+  "mode": "staging only; deny by default; no database writes",
+  "assets": [
+    {
+      "slug": "exness",
+      "path": "images/brokers/exness.webp",
+      "sha": "430ed3ff0217125c372d4bdb0a9d8c8544769a14",
+      "bytes": 1090,
+      "base64_header": "UklGRjoEAABXRUJQVlA4IC4EAAAQGQCd",
+      "width": 192,
+      "height": 96,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable small wordmark; dark backing; prior official media asset scope not established",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "fxpro",
+      "path": "images/brokers/fxpro.webp",
+      "sha": "5ebe114e3d83e1c46542ef86d2507b4b0f04e3ff",
+      "bytes": 1516,
+      "base64_header": "UklGRuQFAABXRUJQVlA4WAoAAAAQAAAA",
+      "width": 192,
+      "height": 99,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable wordmark but visible low-resolution edges; replacement desirable",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "fxtm",
+      "path": "images/brokers/fxtm.png",
+      "sha": "ef8150e6d49ec48e47624fc2f71d992ca7040660",
+      "bytes": 8061,
+      "base64_header": "iVBORw0KGgoAAAANSUhEUgAAALwAAAA7",
+      "width": 188,
+      "height": 59,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable white-on-dark wordmark",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "hfm",
+      "path": "images/brokers/hfm.webp",
+      "sha": "2f66c1d16f8232c9d8dc3b4e377b14339552e538",
+      "bytes": 836,
+      "base64_header": "UklGRjwDAABXRUJQVlA4IDADAADQFQCd",
+      "width": 192,
+      "height": 101,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable white-on-black mark",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "ic-markets",
+      "path": "images/brokers/ic-markets.png",
+      "sha": "75c472993d82764816c013c8cbecd96523d7ea7e",
+      "bytes": 5801,
+      "base64_header": "iVBORw0KGgoAAAANSUhEUgAAAMEAAAAm",
+      "width": 193,
+      "height": 38,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable IC with tagline; not full IC Markets text; contrast-sensitive",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "justmarkets",
+      "path": "images/brokers/justmarkets.png",
+      "sha": "101eeec93c4d2c806a1deb2fad3256ba52ba3b91",
+      "bytes": 3311,
+      "base64_header": "iVBORw0KGgoAAAANSUhEUgAAALYAAAAa",
+      "width": 182,
+      "height": 26,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable blue wordmark",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "oanda",
+      "path": "images/brokers/oanda.webp",
+      "sha": "bed1f1d9e1f7e8e522ed940244fe71fc0d55597b",
+      "bytes": 1038,
+      "base64_header": "UklGRgYEAABXRUJQVlA4IPoDAACwGACd",
+      "width": 192,
+      "height": 128,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable mark; previous official media rights hold",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "pepperstone",
+      "path": "images/brokers/pepperstone.webp",
+      "sha": "b045019064ccdddd3051d997c85ab3aa92750b41",
+      "bytes": 1396,
+      "base64_header": "UklGRmwFAABXRUJQVlA4IGAFAABQHgCd",
+      "width": 192,
+      "height": 100,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable full wordmark",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "saxo",
+      "path": "images/brokers/saxo.png",
+      "sha": "77e2c3ec89d79c25248f11d41dd1d45e83c46da6",
+      "bytes": 14412,
+      "base64_header": "iVBORw0KGgoAAAANSUhEUgAAAWgAAACh",
+      "width": 360,
+      "height": 161,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable full wordmark with slogan; dark-on-light",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "swissquote",
+      "path": "images/brokers/swissquote.png",
+      "sha": "4302ca94d401dcd0ce1c08336b0e3eb420632006",
+      "bytes": 4597,
+      "base64_header": "iVBORw0KGgoAAAANSUhEUgAAANQAAAAp",
+      "width": 212,
+      "height": 41,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable full mark",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "tickmill",
+      "path": "images/brokers/tickmill.png",
+      "sha": "4cf832063ab2ca8bc55bcc6d28aa5413c0434f03",
+      "bytes": 3115,
+      "base64_header": "iVBORw0KGgoAAAANSUhEUgAAAKAAAAAw",
+      "width": 160,
+      "height": 48,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Recognizable dark-backed wordmark",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    },
+    {
+      "slug": "xtb",
+      "path": "images/brokers/xtb.png",
+      "sha": "bf22dfe5d9d15af5b80b3976e2086b01822ffbf9",
+      "bytes": 11322,
+      "base64_header": "iVBORw0KGgoAAAANSUhEUgAAAZAAAACg",
+      "width": 400,
+      "height": 160,
+      "byte_length_match": true,
+      "blob_match": true,
+      "container_length_pass": true,
+      "visual_review": "Symbol visible; dark lettering requires light-background check",
+      "rights_status": "existing published mapping; new database-reference promotion requires rights review",
+      "publication_accepted": false
+    }
+  ],
+  "logo_references": [
+    {
+      "slug": "exness",
+      "expected_old": null,
+      "desired": "images/brokers/exness.webp",
+      "asset_sha": "430ed3ff0217125c372d4bdb0a9d8c8544769a14",
+      "approved_for_application": false,
+      "reason": "existing mapped image bytes confirmed; approval gate for new DB reference"
+    },
+    {
+      "slug": "fxpro",
+      "expected_old": null,
+      "desired": "images/brokers/fxpro.webp",
+      "asset_sha": "5ebe114e3d83e1c46542ef86d2507b4b0f04e3ff",
+      "approved_for_application": false,
+      "reason": "existing mapped image bytes confirmed; approval gate for new DB reference"
+    },
+    {
+      "slug": "fxtm",
+      "expected_old": null,
+      "desired": "images/brokers/fxtm.png",
+      "asset_sha": "ef8150e6d49ec48e47624fc2f71d992ca7040660",
+      "approved_for_application": false,
+      "reason": "existing mapped image bytes confirmed; approval gate for new DB reference"
+    },
+    {
+      "slug": "hfm",
+      "expected_old": null,
+      "desired": "images/brokers/hfm.webp",
+      "asset_sha": "2f66c1d16f8232c9d8dc3b4e377b14339552e538",
+      "approved_for_application": false,
+      "reason": "existing mapped image bytes confirmed; approval gate for new DB reference"
+    },
+    {
+      "slug": "ic-markets",
+      "expected_old": null,
+      "desired": "images/brokers/ic-markets.png",
+      "asset_sha": "75c472993d82764816c013c8cbecd96523d7ea7e",
+      "approved_for_application": false,
+      "reason": "existing mapped image bytes confirmed; approval gate for new DB reference"
+    },
+    {
+      "slug": "oanda",
+      "expected_old": null,
+      "desired": "images/brokers/oanda.webp",
+      "asset_sha": "bed1f1d9e1f7e8e522ed940244fe71fc0d55597b",
+      "approved_for_application": false,
+      "reason": "existing mapped image bytes confirmed; approval gate for new DB reference"
+    },
+    {
+      "slug": "pepperstone",
+      "expected_old": null,
+      "desired": "images/brokers/pepperstone.webp",
+      "asset_sha": "b045019064ccdddd3051d997c85ab3aa92750b41",
+      "approved_for_application": false,
+      "reason": "existing mapped image bytes confirmed; approval gate for new DB reference"
+    },
+    {
+      "slug": "swissquote",
+      "expected_old": null,
+      "desired": "images/brokers/swissquote.png",
+      "asset_sha": "4302ca94d401dcd0ce1c08336b0e3eb420632006",
+      "approved_for_application": false,
+      "reason": "existing mapped image bytes confirmed; approval gate for new DB reference"
+    },
+    {
+      "slug": "tickmill",
+      "expected_old": null,
+      "desired": "images/brokers/tickmill.png",
+      "asset_sha": "4cf832063ab2ca8bc55bcc6d28aa5413c0434f03",
+      "approved_for_application": false,
+      "reason": "existing mapped image bytes confirmed; approval gate for new DB reference"
+    }
+  ],
+  "logo_holds": [
+    {
+      "slug": "admirals",
+      "source": "https://commons.wikimedia.org/wiki/File:Admiral_Markets.png",
+      "note": "2007 historic logo; current Admirals identity not established",
+      "approved": false,
+      "followup": {
+        "url": "https://www.admirals.group/markets/admiral-markets-celebrates-its-20th-anniversary-with-rebranding-to-admirals",
+        "reason": "Publisher confirms rebrand; historic Admiral Markets artwork not accepted."
+      },
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "avatrade",
+      "source": "https://commons.wikimedia.org/wiki/File:AvaTrade-Logo.png",
+      "note": "file page inaccessible; identity, rights and bytes unverified",
+      "approved": false,
+      "followup": null,
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "axi",
+      "source": "https://www.prnewswire.com/news-releases/axi-secures-fsc-mauritius-licence-bringing-regulated-trading-to-the-worlds-fastest-growing-markets-302803179.html",
+      "note": "existing December 7 inventory candidate predates recorded brand refresh; no reuse",
+      "approved": false,
+      "followup": {
+        "url": "https://www.axi.group/int/blog/company-news/axi-announces-brand-refresh-and-launch-of-new-website",
+        "reason": "August 2026 refresh retains logo form; current original file and use grant not acquired."
+      },
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "blackbull",
+      "source": "https://blackbull.com/en/trading/instruments/forex/",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false,
+      "followup": null,
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "cmc-markets",
+      "source": "https://commons.wikimedia.org/wiki/File:CMC-Markets_Logo.png",
+      "note": "search index indicates CC BY-SA 4.0; full page, author and bytes not verified",
+      "approved": false,
+      "followup": {
+        "url": "https://www.cmcmarkets.com/en-sg/important-information",
+        "reason": "Existing publication permission hold; no new grant verified."
+      },
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "eightcap",
+      "source": "https://www.eightcap.com/en/traders/markets/forex/",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false,
+      "followup": {
+        "url": "https://github.com/fxbrokerupdates-blip/Hassan-fx-b/blob/7caff0eb219bb5ca3d07e79eb8e7bc5cadf94389/research/broker-original-logo-batch02-review-2026-12-10.json",
+        "reason": "Existing original SVG review held for publication basis; do not repeat acquisition or publish."
+      },
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "etoro",
+      "source": "https://commons.wikimedia.org/wiki/File:EToro_Logo_2026.svg",
+      "note": "512 x 96 listed; full page unavailable, rights unverified",
+      "approved": false,
+      "followup": {
+        "url": "https://www.etoro.com/news-and-analysis/press-releases/etoro-launches-new-app-ai-first-smart-and-social/",
+        "reason": "July 2026 new logo; prior artwork not accepted."
+      },
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "fbs",
+      "source": "https://fbs.com/trading/specs/forex",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false,
+      "followup": null,
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "forex-com",
+      "source": "https://commons.wikimedia.org/wiki/File:Forex.com_Logo.svg",
+      "note": "full page unavailable",
+      "approved": false,
+      "followup": null,
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "fp-markets",
+      "source": "https://commons.wikimedia.org/wiki/File:FP_logo.png",
+      "note": "search candidate; identity and current branding unconfirmed",
+      "approved": false,
+      "followup": {
+        "url": "https://partnershub.fpmarkets.com/marketing-material",
+        "reason": "Partner traffic approval required; no independent directory use grant established."
+      },
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "fusion-markets",
+      "source": "https://fusionmarkets.com/Trading/Forex",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false,
+      "followup": {
+        "url": "https://github.com/fxbrokerupdates-blip/Hassan-fx-b/blob/7caff0eb219bb5ca3d07e79eb8e7bc5cadf94389/research/broker-logo-visual-review-2026-12-10.json",
+        "reason": "Existing visual candidate pending original file and rights."
+      },
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "fxcm",
+      "source": "https://commons.wikimedia.org/wiki/File:FXCM_logo.svg",
+      "note": "2017 artwork 669 x 187, Commons PD-textlogo and trademark notices, author FXCM/SVG Guanaco; current identity and asset bytes not verified",
+      "approved": false,
+      "followup": null,
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "go-markets",
+      "source": "https://www.gomarkets.com/en/markets/forex-cfds",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false,
+      "followup": null,
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "ig",
+      "source": "https://commons.wikimedia.org/wiki/File:IG_Logo_2026.svg",
+      "note": "file page inaccessible; verify trading firm, not unrelated IG logos",
+      "approved": false,
+      "followup": null,
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "interactive-brokers",
+      "source": "https://commons.wikimedia.org/wiki/File:Interactive_Brokers_Logo_(2014).svg",
+      "note": "2014 historical artwork, Commons PD-textlogo, company website source, current file 425 x 65; current identity and asset bytes not verified",
+      "approved": false,
+      "followup": null,
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "plus500",
+      "source": "https://www.plus500.com/",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false,
+      "followup": null,
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    },
+    {
+      "slug": "vantage",
+      "source": "https://www.vantagemarkets.com/",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false,
+      "followup": null,
+      "asset_prepared": false,
+      "decision": "HOLD: current original bytes and/or independent directory usage rights not verified"
+    }
+  ],
+  "xm": {
+    "source": "https://commons.wikimedia.org/wiki/File:XM-logo-2024.jpg",
+    "author": "Xmbroker",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 1200,
+    "height": 627,
+    "year": 2024,
+    "decision": "Historical attributed external icon only; Commons page verified; direct binary download failed; current identity not verified."
+  },
+  "fresh_field_evidence": [
+    {
+      "slug": "eightcap",
+      "scope": "Australia, Eightcap Pty Ltd per prior evidence; Standard/Raw",
+      "source": "https://www.eightcap.com/en-au/faqs/what-is-the-difference-between-raw-and-standard-accounts/",
+      "fields": {
+        "spreads": "Standard from 1.0 pip; Raw from 0.0",
+        "commissions": "Standard generally no separate commission except shares; Raw USD 3.50 per standard lot per side, varies by currency/entity"
+      },
+      "checked_on": "2026-12-15",
+      "evidence_type": "current publisher search-index extract; not full contract or regulator verification",
+      "approved_for_application": false
+    },
+    {
+      "slug": "fp-markets",
+      "scope": "Australian account offering; First Prudential Markets Pty Ltd per publisher partner disclosure",
+      "source": "https://www.fpmarkets.com/en-au/account-types/forex-account-types/",
+      "fields": {
+        "commissions": "Standard spread-based; Raw AUD 3.50 per lot each way"
+      },
+      "checked_on": "2026-12-15",
+      "evidence_type": "current publisher search-index extract; not full contract or regulator verification",
+      "approved_for_application": false
+    },
+    {
+      "slug": "fp-markets",
+      "scope": "Australian retail FX/CFD offering",
+      "source": "https://www.fpmarkets.com/en-au/account-types/",
+      "fields": {
+        "leverage": "Up to 30:1, instrument dependent"
+      },
+      "checked_on": "2026-12-15",
+      "evidence_type": "current publisher search-index extract; not full contract or regulator verification",
+      "approved_for_application": false
+    },
+    {
+      "slug": "tickmill",
+      "scope": "Tickmill UK Ltd, Raw account",
+      "source": "https://www.tickmill.com/uk/trading/raw-account",
+      "fields": {
+        "spreads": "Advertised floor 0.0 pips; variable",
+        "commissions": "USD 3 or account currency equivalent per lot per side",
+        "leverage": "Maximum 1:30"
+      },
+      "checked_on": "2026-12-15",
+      "evidence_type": "current publisher search-index extract; not full contract or regulator verification",
+      "approved_for_application": false
+    },
+    {
+      "slug": "pepperstone",
+      "scope": "UK CFD Standard/Razor offering; exact contractual entity reconfirm before publication",
+      "source": "https://pepperstone.com/en-gb/trading/trading-accounts",
+      "fields": {
+        "commissions": "Standard spread-based for FX; Razor raw spreads plus commissions; other assets differ"
+      },
+      "checked_on": "2026-12-15",
+      "evidence_type": "current publisher search-index extract; not full contract or regulator verification",
+      "approved_for_application": false
+    },
+    {
+      "slug": "fusion-markets",
+      "scope": "Official Zero account disclosure, legal entity not established on retrieved extract",
+      "source": "https://static.fusionmarkets.com/Trading/Zero-Trading-Account",
+      "fields": {
+        "spreads": "Advertised floor 0.0",
+        "commissions": "Advertised $2.25 per side; account currency/unit verify"
+      },
+      "checked_on": "2026-12-15",
+      "evidence_type": "current publisher search-index extract; not full contract or regulator verification",
+      "approved_for_application": false
+    },
+    {
+      "slug": "exness",
+      "scope": "International Pro/Zero/Raw Spread disclosure, exact contracting entity not established",
+      "source": "https://www.exness.com/pro-accounts/",
+      "fields": {
+        "commissions": "Pro described as zero commission; other account terms differ"
+      },
+      "checked_on": "2026-12-15",
+      "evidence_type": "current publisher search-index extract; not full contract or regulator verification",
+      "approved_for_application": false
+    }
+  ],
+  "promotions": [
+    {
+      "slug": "tickmill",
+      "title": "USD 30 Welcome Account",
+      "entity": "Tickmill Ltd (Seychelles FSA)",
+      "status": "publisher_offer_terms_reviewed; no target-country publication approval",
+      "source_url": "https://www.tickmill.com/promotions/welcome-account/",
+      "terms_url": "https://www.tickmill.com/promotions/welcome-account/",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "New eligible clients only, excludes EU citizens, one account; PK and IN explicitly excluded; MY not established",
+      "conditions": "60-day trading window; 14 additional days to request eligible profit; credit itself non-withdrawable; USD 30–100 eligible profit; ID verification and USD 100 wallet deposit required before transfer; no other promotion on new live MT4 account. Campaign cancellable.",
+      "publishable": false,
+      "review_date": "2026-12-15",
+      "followup": "Current FAQ states country/entity/account-dependent eligibility. Older full terms and recent localized index differ on country exclusions; India consistently excluded, Pakistan status must be rechecked; no MY authorization.",
+      "additional_sources": [
+        "https://www.tickmill.com/about/faq/who-is-eligible-for-the-welcome-account",
+        "https://www.tickmill.com/ms/promotions/welcome-account/"
+      ]
+    },
+    {
+      "slug": "vantage",
+      "title": "50% + 10% Deposit Bonus",
+      "entity": "Vantage Global Limited (Vanuatu)",
+      "status": "official indexed terms in current date window; full page inaccessible",
+      "source_url": "https://www.vantagemarkets.com/en/promotions/deposit-bonus-5010-v3-tnc/",
+      "terms_url": "https://www.vantagemarkets.com/en/promotions/deposit-bonus-5010-v3-tnc/",
+      "starts_at": "2026-06-22",
+      "ends_at": "2026-12-31",
+      "eligibility": "Client Portal availability and local law; PK/IN/MY not verified",
+      "publishable": false,
+      "review_date": "2026-12-15",
+      "followup": "Current indexed official terms corroborate campaign windows for 50+10, 100+25 and power-up; full terms retrieval failed; preserve 150+25 as prior lead. Country eligibility, withdrawal and applicable version remain held.",
+      "additional_sources": []
+    },
+    {
+      "slug": "vantage",
+      "title": "100% + 25% Deposit Bonus",
+      "entity": "Vantage Global Limited (Vanuatu)",
+      "status": "official indexed terms in current date window; full page inaccessible",
+      "source_url": "https://www.vantagemarkets.com/promotions/deposit-bonus-10025-tnc/",
+      "terms_url": "https://www.vantagemarkets.com/promotions/deposit-bonus-10025-tnc/",
+      "starts_at": "2026-03-04",
+      "ends_at": "2027-12-31",
+      "eligibility": "Country and account eligibility unresolved; some e-wallet and digital-coin deposits excluded",
+      "publishable": false,
+      "review_date": "2026-12-15",
+      "followup": "Current indexed official terms corroborate campaign windows for 50+10, 100+25 and power-up; full terms retrieval failed; preserve 150+25 as prior lead. Country eligibility, withdrawal and applicable version remain held.",
+      "additional_sources": []
+    },
+    {
+      "slug": "vantage",
+      "title": "150% + 25% Deposit Bonus",
+      "entity": "Vantage Global Limited (Vanuatu)",
+      "status": "official indexed terms in current date window; regional versions differ",
+      "source_url": "https://www.vantagemarkets.com/promotions/deposit-bonus-15025-tnc/",
+      "terms_url": "https://www.vantagemarkets.com/promotions/deposit-bonus-15025-tnc/",
+      "starts_at": "2025-06-09",
+      "ends_at": "2027-12-31",
+      "eligibility": "Country and account eligibility unresolved; regional terms differ; do not merge with other offers",
+      "publishable": false,
+      "review_date": "2026-12-15",
+      "followup": "Current indexed official terms corroborate campaign windows for 50+10, 100+25 and power-up; full terms retrieval failed; preserve 150+25 as prior lead. Country eligibility, withdrawal and applicable version remain held.",
+      "additional_sources": []
+    },
+    {
+      "slug": "vantage",
+      "title": "10% Deposit Power-Up",
+      "entity": "Vantage Global Limited (Vanuatu)",
+      "status": "official indexed terms in current date window",
+      "source_url": "https://www.vantagemarkets.com/promotions/deposit-power-up-10-tnc/",
+      "terms_url": "https://www.vantagemarkets.com/promotions/deposit-power-up-10-tnc/",
+      "starts_at": "2026-06-01",
+      "ends_at": "2026-12-31",
+      "eligibility": "Country/account eligibility unresolved; specified e-wallet/digital coin deposits excluded",
+      "publishable": false,
+      "review_date": "2026-12-15",
+      "followup": "Current indexed official terms corroborate campaign windows for 50+10, 100+25 and power-up; full terms retrieval failed; preserve 150+25 as prior lead. Country eligibility, withdrawal and applicable version remain held.",
+      "additional_sources": []
+    },
+    {
+      "slug": "xm",
+      "title": "End-of-year deposit bonus",
+      "entity": null,
+      "status": "issuer press release lead; complete governing terms unavailable",
+      "source_url": "https://www.globenewswire.com/news-release/2026/12/02/3413680/0/en/xm-launches-end-of-year-100-deposit-bonus-up-to-500-for-new-traders.html",
+      "terms_url": null,
+      "starts_at": "2026-12-01",
+      "ends_at": "2027-01-04",
+      "eligibility": "New traders per press release; country and entity not established",
+      "publishable": false,
+      "review_date": "2026-12-15",
+      "followup": "Current official global registration advertises $500 cap; Malay registration advertises $100 cap. Different region terms; do not conflate. XM Global Limited Belize publisher disclosure, licence 8557558, not independent verification.",
+      "additional_sources": [
+        "https://www.xm.com/en/register",
+        "https://www.xm.com/my/register/profile-account?countryConfiguration=default&gid=1920",
+        "https://www.xm.com/bonus"
+      ]
+    },
+    {
+      "slug": "hfm",
+      "title": "Top-up Bonus",
+      "entity": "HF Markets (SV) Ltd",
+      "status": "official terms candidate; full conditions and current expiry unverified",
+      "source_url": "https://www.hfm.com/int/my/promotions",
+      "terms_url": "https://www.hfm.com/load_terms?file=HFSV%2F2026-04_HFSV_Top-up_Bonus_04.2026.pdf",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Country eligibility unverified; never infer from Malay-language site",
+      "publishable": false,
+      "review_date": "2026-12-15",
+      "followup": "Exact current SV governing terms and eligibility unverified.",
+      "additional_sources": []
+    }
+  ],
+  "publication_ready_promotions": [],
+  "other_broker_promotion_outcomes": [
+    {
+      "slug": "admirals",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "avatrade",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "axi",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "blackbull",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "cmc-markets",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "eightcap",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "etoro",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "exness",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "fbs",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "forex-com",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "fp-markets",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "fusion-markets",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "fxcm",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "fxpro",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "fxtm",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "go-markets",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "ic-markets",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "ig",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "interactive-brokers",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "justmarkets",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "oanda",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "pepperstone",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "plus500",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "saxo",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "swissquote",
+      "status": "no verified current promotion established; not proof of absence"
+    },
+    {
+      "slug": "xtb",
+      "status": "no verified current promotion established; not proof of absence"
+    }
+  ],
+  "field_evidence_path": "research/staging/broker-assignment-001b-field-evidence.json",
+  "regional_review_path": "research/staging/broker-assignment-001-20261215-source-review.json",
+  "rollback": {
+    "method": "snapshot before applying; compare-and-set old/new; never overwrite later edits; preserve archived and editorial fields",
+    "prior_values": [
+      {
+        "slug": "exness",
+        "logo_url": null
+      },
+      {
+        "slug": "fxpro",
+        "logo_url": null
+      },
+      {
+        "slug": "fxtm",
+        "logo_url": null
+      },
+      {
+        "slug": "hfm",
+        "logo_url": null
+      },
+      {
+        "slug": "ic-markets",
+        "logo_url": null
+      },
+      {
+        "slug": "oanda",
+        "logo_url": null
+      },
+      {
+        "slug": "pepperstone",
+        "logo_url": null
+      },
+      {
+        "slug": "swissquote",
+        "logo_url": null
+      },
+      {
+        "slug": "tickmill",
+        "logo_url": null
+      }
+    ]
+  },
+  "schema_note": "Production brokers.logo_url exists; profile_facts exists only in development. Do not import profile_facts into production or alter schema. No promotion or evidence row writes in this package; future reviewed import needs verified schema and separate authorization."
+}
