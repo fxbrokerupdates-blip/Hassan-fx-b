@@ -1,0 +1,982 @@
+{
+  "assignment": "001-D",
+  "date": "2026-12-15",
+  "parent_checkpoint": "4140b5ec1c8775c414cf60a04d5109869b360241",
+  "baseline_coverage": 302,
+  "final_coverage": 353,
+  "total_categories": 420,
+  "newly_closed": 51,
+  "new_scoped_records": 29,
+  "reclassified_existing_records": 22,
+  "conditional_records": 4,
+  "remaining_gaps": 67,
+  "remaining_by_category": {
+    "spreads": 3,
+    "commissions": 4,
+    "leverage": 8,
+    "islamic_swap_free": 16,
+    "withdrawal_time": 5,
+    "ib_affiliate": 7,
+    "country_restrictions": 2,
+    "platforms": 4,
+    "deposit_methods": 7,
+    "withdrawal_methods": 6,
+    "minimum_deposit": 3,
+    "account_types": 2
+  },
+  "broker_coverage": [
+    {
+      "slug": "admirals",
+      "before": 12,
+      "newly_closed": [
+        "deposit_methods",
+        "ib_affiliate"
+      ],
+      "after": 14,
+      "remaining": [],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "avatrade",
+      "before": 7,
+      "newly_closed": [],
+      "after": 7,
+      "remaining": [
+        "spreads",
+        "commissions",
+        "leverage",
+        "islamic_swap_free",
+        "withdrawal_time",
+        "ib_affiliate",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "axi",
+      "before": 10,
+      "newly_closed": [
+        "account_types",
+        "platforms",
+        "withdrawal_methods",
+        "withdrawal_time"
+      ],
+      "after": 14,
+      "remaining": [],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "blackbull",
+      "before": 4,
+      "newly_closed": [
+        "account_types"
+      ],
+      "after": 5,
+      "remaining": [
+        "spreads",
+        "commissions",
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "withdrawal_time",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "cmc-markets",
+      "before": 11,
+      "newly_closed": [
+        "withdrawal_methods"
+      ],
+      "after": 12,
+      "remaining": [
+        "islamic_swap_free",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "eightcap",
+      "before": 9,
+      "newly_closed": [
+        "leverage",
+        "platforms",
+        "risk"
+      ],
+      "after": 12,
+      "remaining": [
+        "islamic_swap_free",
+        "deposit_methods"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "etoro",
+      "before": 7,
+      "newly_closed": [
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "after": 9,
+      "remaining": [
+        "minimum_deposit",
+        "commissions",
+        "leverage",
+        "islamic_swap_free",
+        "platforms"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "exness",
+      "before": 12,
+      "newly_closed": [
+        "ib_affiliate"
+      ],
+      "after": 13,
+      "remaining": [
+        "withdrawal_methods"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "fbs",
+      "before": 11,
+      "newly_closed": [
+        "account_types",
+        "country_restrictions"
+      ],
+      "after": 13,
+      "remaining": [
+        "withdrawal_methods"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "forex-com",
+      "before": 8,
+      "newly_closed": [
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "risk"
+      ],
+      "after": 12,
+      "remaining": [
+        "islamic_swap_free",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "fp-markets",
+      "before": 10,
+      "newly_closed": [
+        "ib_affiliate"
+      ],
+      "after": 11,
+      "remaining": [
+        "islamic_swap_free",
+        "withdrawal_methods",
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "fusion-markets",
+      "before": 9,
+      "newly_closed": [
+        "withdrawal_methods",
+        "withdrawal_time"
+      ],
+      "after": 11,
+      "remaining": [
+        "leverage",
+        "islamic_swap_free",
+        "deposit_methods"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "fxcm",
+      "before": 8,
+      "newly_closed": [
+        "account_types",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "risk"
+      ],
+      "after": 13,
+      "remaining": [
+        "islamic_swap_free"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "fxpro",
+      "before": 8,
+      "newly_closed": [
+        "withdrawal_methods"
+      ],
+      "after": 9,
+      "remaining": [
+        "account_types",
+        "minimum_deposit",
+        "leverage",
+        "deposit_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "fxtm",
+      "before": 13,
+      "newly_closed": [],
+      "after": 13,
+      "remaining": [
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "go-markets",
+      "before": 14,
+      "newly_closed": [],
+      "after": 14,
+      "remaining": [],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "hfm",
+      "before": 5,
+      "newly_closed": [
+        "account_types",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "country_restrictions"
+      ],
+      "after": 9,
+      "remaining": [
+        "minimum_deposit",
+        "spreads",
+        "commissions",
+        "platforms",
+        "deposit_methods"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "ic-markets",
+      "before": 14,
+      "newly_closed": [],
+      "after": 14,
+      "remaining": [],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "ig",
+      "before": 13,
+      "newly_closed": [],
+      "after": 13,
+      "remaining": [
+        "islamic_swap_free"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "interactive-brokers",
+      "before": 10,
+      "newly_closed": [
+        "entity"
+      ],
+      "after": 11,
+      "remaining": [
+        "leverage",
+        "islamic_swap_free",
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "justmarkets",
+      "before": 14,
+      "newly_closed": [],
+      "after": 14,
+      "remaining": [],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "oanda",
+      "before": 10,
+      "newly_closed": [
+        "leverage",
+        "ib_affiliate",
+        "risk"
+      ],
+      "after": 13,
+      "remaining": [
+        "islamic_swap_free"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "pepperstone",
+      "before": 12,
+      "newly_closed": [
+        "islamic_swap_free"
+      ],
+      "after": 13,
+      "remaining": [
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "plus500",
+      "before": 7,
+      "newly_closed": [
+        "platforms",
+        "risk"
+      ],
+      "after": 9,
+      "remaining": [
+        "account_types",
+        "leverage",
+        "islamic_swap_free",
+        "deposit_methods",
+        "withdrawal_methods"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "saxo",
+      "before": 13,
+      "newly_closed": [],
+      "after": 13,
+      "remaining": [
+        "islamic_swap_free"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "swissquote",
+      "before": 9,
+      "newly_closed": [
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "country_restrictions"
+      ],
+      "after": 13,
+      "remaining": [
+        "islamic_swap_free"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "tickmill",
+      "before": 13,
+      "newly_closed": [
+        "withdrawal_methods"
+      ],
+      "after": 14,
+      "remaining": [],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "vantage",
+      "before": 7,
+      "newly_closed": [
+        "account_types",
+        "risk"
+      ],
+      "after": 9,
+      "remaining": [
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "xm",
+      "before": 8,
+      "newly_closed": [
+        "spreads",
+        "commissions",
+        "platforms",
+        "withdrawal_methods"
+      ],
+      "after": 12,
+      "remaining": [
+        "deposit_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null
+    },
+    {
+      "slug": "xtb",
+      "before": 14,
+      "newly_closed": [],
+      "after": 14,
+      "remaining": [],
+      "comprehensive_verified_at": null
+    }
+  ],
+  "remaining_decisions": [
+    {
+      "slug": "avatrade",
+      "category": "spreads",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group FAQ and comparison tables do not establish every exact contracting-entity condition.",
+      "publication_approved": false
+    },
+    {
+      "slug": "avatrade",
+      "category": "commissions",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group FAQ and comparison tables do not establish every exact contracting-entity condition.",
+      "publication_approved": false
+    },
+    {
+      "slug": "avatrade",
+      "category": "leverage",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group FAQ and comparison tables do not establish every exact contracting-entity condition.",
+      "publication_approved": false
+    },
+    {
+      "slug": "avatrade",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group FAQ and comparison tables do not establish every exact contracting-entity condition.",
+      "publication_approved": false
+    },
+    {
+      "slug": "avatrade",
+      "category": "withdrawal_time",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group FAQ and comparison tables do not establish every exact contracting-entity condition.",
+      "publication_approved": false
+    },
+    {
+      "slug": "avatrade",
+      "category": "ib_affiliate",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group FAQ and comparison tables do not establish every exact contracting-entity condition.",
+      "publication_approved": false
+    },
+    {
+      "slug": "avatrade",
+      "category": "country_restrictions",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group FAQ and comparison tables do not establish every exact contracting-entity condition.",
+      "publication_approved": false
+    },
+    {
+      "slug": "blackbull",
+      "category": "spreads",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group-level account and pricing pages identify multiple legal entities; NZ entity contract-to-account mapping and local conditions remain incomplete.",
+      "publication_approved": false
+    },
+    {
+      "slug": "blackbull",
+      "category": "commissions",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group-level account and pricing pages identify multiple legal entities; NZ entity contract-to-account mapping and local conditions remain incomplete.",
+      "publication_approved": false
+    },
+    {
+      "slug": "blackbull",
+      "category": "leverage",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group-level account and pricing pages identify multiple legal entities; NZ entity contract-to-account mapping and local conditions remain incomplete.",
+      "publication_approved": false
+    },
+    {
+      "slug": "blackbull",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group-level account and pricing pages identify multiple legal entities; NZ entity contract-to-account mapping and local conditions remain incomplete.",
+      "publication_approved": false
+    },
+    {
+      "slug": "blackbull",
+      "category": "platforms",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group-level account and pricing pages identify multiple legal entities; NZ entity contract-to-account mapping and local conditions remain incomplete.",
+      "publication_approved": false
+    },
+    {
+      "slug": "blackbull",
+      "category": "deposit_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group-level account and pricing pages identify multiple legal entities; NZ entity contract-to-account mapping and local conditions remain incomplete.",
+      "publication_approved": false
+    },
+    {
+      "slug": "blackbull",
+      "category": "withdrawal_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group-level account and pricing pages identify multiple legal entities; NZ entity contract-to-account mapping and local conditions remain incomplete.",
+      "publication_approved": false
+    },
+    {
+      "slug": "blackbull",
+      "category": "withdrawal_time",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group-level account and pricing pages identify multiple legal entities; NZ entity contract-to-account mapping and local conditions remain incomplete.",
+      "publication_approved": false
+    },
+    {
+      "slug": "blackbull",
+      "category": "ib_affiliate",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Group-level account and pricing pages identify multiple legal entities; NZ entity contract-to-account mapping and local conditions remain incomplete.",
+      "publication_approved": false
+    },
+    {
+      "slug": "cmc-markets",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "cmc-markets",
+      "category": "ib_affiliate",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "eightcap",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "eightcap",
+      "category": "deposit_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "etoro",
+      "category": "minimum_deposit",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "General fee and eligibility pages require account/entity mapping.",
+      "publication_approved": false
+    },
+    {
+      "slug": "etoro",
+      "category": "commissions",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "General fee and eligibility pages require account/entity mapping.",
+      "publication_approved": false
+    },
+    {
+      "slug": "etoro",
+      "category": "leverage",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "General fee and eligibility pages require account/entity mapping.",
+      "publication_approved": false
+    },
+    {
+      "slug": "etoro",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "General fee and eligibility pages require account/entity mapping.",
+      "publication_approved": false
+    },
+    {
+      "slug": "etoro",
+      "category": "platforms",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "General fee and eligibility pages require account/entity mapping.",
+      "publication_approved": false
+    },
+    {
+      "slug": "exness",
+      "category": "withdrawal_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fbs",
+      "category": "withdrawal_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "forex-com",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "forex-com",
+      "category": "country_restrictions",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fp-markets",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Australian swap-free index is conditional until exact contracting terms confirmed.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fp-markets",
+      "category": "withdrawal_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Australian swap-free index is conditional until exact contracting terms confirmed.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fp-markets",
+      "category": "withdrawal_time",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Australian swap-free index is conditional until exact contracting terms confirmed.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "category": "leverage",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "category": "deposit_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fxcm",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fxpro",
+      "category": "account_types",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "General FAQ lacks reliable entity-specific mapping for unresolved categories.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fxpro",
+      "category": "minimum_deposit",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "General FAQ lacks reliable entity-specific mapping for unresolved categories.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fxpro",
+      "category": "leverage",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "General FAQ lacks reliable entity-specific mapping for unresolved categories.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fxpro",
+      "category": "deposit_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "General FAQ lacks reliable entity-specific mapping for unresolved categories.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fxpro",
+      "category": "ib_affiliate",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "General FAQ lacks reliable entity-specific mapping for unresolved categories.",
+      "publication_approved": false
+    },
+    {
+      "slug": "fxtm",
+      "category": "withdrawal_time",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "hfm",
+      "category": "minimum_deposit",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "International account tables and Kenya pages differ or redirect; Kenya-specific product and payment terms not fully established.",
+      "publication_approved": false
+    },
+    {
+      "slug": "hfm",
+      "category": "spreads",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "International account tables and Kenya pages differ or redirect; Kenya-specific product and payment terms not fully established.",
+      "publication_approved": false
+    },
+    {
+      "slug": "hfm",
+      "category": "commissions",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "International account tables and Kenya pages differ or redirect; Kenya-specific product and payment terms not fully established.",
+      "publication_approved": false
+    },
+    {
+      "slug": "hfm",
+      "category": "platforms",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "International account tables and Kenya pages differ or redirect; Kenya-specific product and payment terms not fully established.",
+      "publication_approved": false
+    },
+    {
+      "slug": "hfm",
+      "category": "deposit_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "International account tables and Kenya pages differ or redirect; Kenya-specific product and payment terms not fully established.",
+      "publication_approved": false
+    },
+    {
+      "slug": "ig",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Older comparison advertises South African swap-free option, but current cessation notice conflicts.",
+      "publication_approved": false
+    },
+    {
+      "slug": "interactive-brokers",
+      "category": "leverage",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "interactive-brokers",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "interactive-brokers",
+      "category": "withdrawal_time",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "oanda",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "pepperstone",
+      "category": "ib_affiliate",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "plus500",
+      "category": "account_types",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "plus500",
+      "category": "leverage",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "plus500",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "plus500",
+      "category": "deposit_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "plus500",
+      "category": "withdrawal_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "saxo",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "swissquote",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "vantage",
+      "category": "leverage",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Regional Australian URLs can redirect to offshore operator; exact scope not safely assigned.",
+      "publication_approved": false
+    },
+    {
+      "slug": "vantage",
+      "category": "islamic_swap_free",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Regional Australian URLs can redirect to offshore operator; exact scope not safely assigned.",
+      "publication_approved": false
+    },
+    {
+      "slug": "vantage",
+      "category": "platforms",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Regional Australian URLs can redirect to offshore operator; exact scope not safely assigned.",
+      "publication_approved": false
+    },
+    {
+      "slug": "vantage",
+      "category": "withdrawal_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Regional Australian URLs can redirect to offshore operator; exact scope not safely assigned.",
+      "publication_approved": false
+    },
+    {
+      "slug": "vantage",
+      "category": "ib_affiliate",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Regional Australian URLs can redirect to offshore operator; exact scope not safely assigned.",
+      "publication_approved": false
+    },
+    {
+      "slug": "xm",
+      "category": "deposit_methods",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    },
+    {
+      "slug": "xm",
+      "category": "ib_affiliate",
+      "decision": "UNRESOLVED_NOT_VERIFIED_ABSENT",
+      "reason": "Sufficient exact entity/account-specific proof not established in this execution; further targeted review may be possible.",
+      "publication_approved": false
+    }
+  ],
+  "definition": "Newly covered = at least one relevant publisher disclosure scoped to named legal entity; not complete account verification or publication approval. Conditional or unscoped evidence not counted. Source review date only, not full profile verification.",
+  "editorial_acceptance": "Existing approvals preserved; no new comprehensive approvals.",
+  "production_activation": "NONE",
+  "logos": {
+    "new_original_files": 2,
+    "cumulative_original_files": 4,
+    "remaining_original_files": 13,
+    "publication_accepted_new": 0,
+    "assets": [
+      {
+        "slug": "plus500",
+        "path": "research/staging/logo-review-001c/plus500.svg",
+        "sha256": "bc0bf78637631cd52db4568152f57c65ce2b29bff3f733504e0e3f8153b1b839",
+        "license": "Public domain",
+        "artist": "Plus500",
+        "source": "https://commons.wikimedia.org/wiki/File:Plus500_logo.svg",
+        "publication_accepted": false,
+        "visual_review": "Original SVG re-read; visual/current identity/trademark acceptance not established.",
+        "blob_readback_match": true
+      },
+      {
+        "slug": "fxcm",
+        "path": "research/staging/logo-review-001c/fxcm.svg",
+        "sha256": "ef3ffeac24d604dfa298c1cd7ef03a81d9da5b73d5277670364509fd03da9987",
+        "license": "Public domain",
+        "artist": "Logo by FXCM; SVG by Guanaco",
+        "source": "https://commons.wikimedia.org/wiki/File:FXCM_logo.svg",
+        "publication_accepted": false,
+        "visual_review": "Original SVG re-read; visual/current identity/trademark acceptance not established.",
+        "blob_readback_match": true
+      },
+      {
+        "slug": "cmc-markets",
+        "path": "research/staging/logo-review-001d/cmc-markets.png",
+        "sha256": "f94e748faa0507df1f9f6d4f26925a6d84b7b2661efc865324f97a1c8eea558d",
+        "license": "CC BY-SA 4.0",
+        "artist": "A.zegcmcmarkets",
+        "source": "https://commons.wikimedia.org/wiki/File:CMC-Markets_Logo.png",
+        "publication_accepted": false,
+        "visual_review": "Dark preview did not establish visual suitability; retain for contrast-aware review.",
+        "blob_readback_match": true
+      },
+      {
+        "slug": "eightcap",
+        "path": "research/staging/logo-review-001d/eightcap.jpg",
+        "sha256": "5d5fa79db590be55ef4840a3c84707696cad13da9f98fa23fc72fb021e1652d2",
+        "license": "CC BY-SA 4.0",
+        "artist": "MishelleThurai",
+        "source": "https://commons.wikimedia.org/wiki/File:Eightcap-Logo.jpg",
+        "publication_accepted": false,
+        "visual_review": "Recognizable green wordmark on white; current identity/trademark review pending.",
+        "blob_readback_match": true
+      }
+    ],
+    "rate_limit_stop": "FBS HTTP 429; stop further requests to provider.",
+    "fallback": "Existing text-based branding unchanged; no new mapping."
+  },
+  "promotions": {
+    "approved": 0,
+    "held": 7,
+    "source_file": "broker-assignment-001d-promotion-decisions.json"
+  },
+  "integration": {
+    "candidate": "broker-assignment-001d-schema-review.sql",
+    "tests": "broker-assignment-001d-concurrency-results.json",
+    "passed": 10,
+    "run_id": "49544596891",
+    "limitations": "Disposable fixture, not a full production clone. Trusted operator membership must be granted separately. No production migration, live region identity enforcement or offer approval. Unique index covers exact normalized title/entity/terms URL, not semantic variants."
+  },
+  "additional_cost_usd": 0,
+  "status": "PARTIAL",
+  "source_files": [
+    "broker-assignment-001d-evidence.json",
+    "broker-assignment-001d-logo-retrieval.json",
+    "broker-assignment-001d-promotion-decisions.json",
+    "broker-assignment-001d-concurrency-results.json",
+    "broker-assignment-001d-schema-review.sql",
+    "broker-assignment-001d-concurrency.py"
+  ]
+}
