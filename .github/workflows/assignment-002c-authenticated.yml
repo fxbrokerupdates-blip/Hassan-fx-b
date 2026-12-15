@@ -1,0 +1,44 @@
+name: Assignment 002-C real isolated backend
+on:
+  push:
+    branches: [assignment-002-functional-acceptance]
+    paths: ['pages/**','src/lib/admin/audit.ts','supabase/security-review/**','tests/db/fixtures/assignment-002c-personal-schema.sql','tests/e2e/assignment-002c-authenticated.py','.github/workflows/assignment-002c-authenticated.yml','tests/e2e/local-stack/**']
+permissions:
+  contents: read
+jobs:
+  authenticated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GOTRUE_SMTP_HOST: 127.0.0.1
+      GOTRUE_SMTP_PORT: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Start existing disposable GoTrue and PostgREST stack
+        run: |
+          test -x "$(command -v psql)" || { sudo apt-get update -qq; sudo apt-get install -y postgresql; }
+          bash tests/e2e/local-stack/start.sh
+      - name: Apply reviewed candidates to disposable local database only
+        run: |
+          set -euo pipefail
+          P=(psql -X -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1)
+          "${P[@]}" -f tests/db/fixtures/assignment-002c-personal-schema.sql
+          "${P[@]}" -c 'create schema if not exists extensions; revoke all on public.favourite_brokers from anon,authenticated; revoke update on public.profiles from authenticated; revoke update on public.user_notifications from authenticated; grant update(read_at,opened_at) on public.user_notifications to authenticated;'
+          git show 0c9126a6b9b0f1decceb541b1b6ceba573a4a98e:supabase/security-review/assignment-001b-rpc-hardening.candidate.sql > /tmp/assignment001b-rpc.sql
+          git show 0c9126a6b9b0f1decceb541b1b6ceba573a4a98e:supabase/security-review/assignment-001b-extension.candidate.sql > /tmp/assignment001b-ext.sql
+          "${P[@]}" -f /tmp/assignment001b-rpc.sql
+          "${P[@]}" -f /tmp/assignment001b-ext.sql
+          "${P[@]}" -c "select extensions.similarity('test','test') = 1 as extension_compatible"
+          for f in supabase/security-review/assignment-002-member-grants.candidate.sql supabase/security-review/assignment-002-boundaries.candidate.sql supabase/security-review/assignment-002c-active-member.candidate.sql supabase/security-review/assignment-002c-admin-integration.candidate.sql supabase/security-review/assignment-002c-trusted-audit.candidate.sql; do "${P[@]}" -f "$f"; done
+          "${P[@]}" -c "notify pgrst,'reload schema';"
+      - name: Real authenticated API and database regression
+        run: |
+          source .stack/app.env
+          python tests/e2e/assignment-002c-authenticated.py
+      - name: Local diagnostics
+        if: failure()
+        run: |
+          tail -n 30 .stack/auth.log .stack/pgrst.log .stack/pgdata/log 2>/dev/null || true
