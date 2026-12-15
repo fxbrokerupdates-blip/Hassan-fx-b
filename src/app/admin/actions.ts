@@ -158,17 +158,20 @@ async function userAdmin() {
 }
 
 export async function setUserStatusAction(userId: string, status: "active" | "suspended", reason?: string): Promise<AdminState> {
-  const { viewer, admin } = await userAdmin();
-  if (userId === viewer.id) return { error: "You cannot change your own status." };
-  const { data: target } = await admin.from("user_roles").select("role_key").eq("user_id", userId);
-  if ((target ?? []).some((r) => r.role_key === "super_admin") && !viewer.roles.includes("super_admin")) return { error: "Only a Super Admin can suspend a Super Admin." };
-  const supabase = await createSupabaseServer();
-  const { error } = await supabase.from("profiles").update({ status, suspended_reason: status === "suspended" ? (reason ?? "").slice(0, 300) || null : null }).eq("id", userId);
-  if (error) return { error: error.message };
-  await admin.auth.admin.updateUserById(userId, { ban_duration: status === "suspended" ? "876000h" : "none" });
-  await audit(status === "suspended" ? "suspend_user" : "reactivate_user", "profiles", userId, { reason: reason ?? null });
+  await assertPermission("users.manage");
+  const db = await createSupabaseServer();
+  const {data,error} = await db.rpc("fx_admin_account_lifecycle",{p_target:userId,p_action:status==="suspended"?"suspend":"restore",p_reason:reason??null});
+  if(error || data?.ok!==true) return {error:error?.message ?? "Account operation rejected."};
   revalidatePath(`/admin/users/${userId}`);
-  return { ok: true, message: status === "suspended" ? "User suspended and signed out." : "User reactivated." };
+  return {ok:true,message:status==="suspended"?"User suspended and all sessions revoked.":"User reactivated; a new login is required."};
+}
+
+export async function revokeUserSessionsAction(userId:string):Promise<AdminState>{
+  await assertPermission("users.manage");
+  const db=await createSupabaseServer();
+  const {data,error}=await db.rpc("fx_admin_account_lifecycle",{p_target:userId,p_action:"revoke_sessions"});
+  if(error||data?.ok!==true)return {error:error?.message??"Session revocation rejected."};
+  return {ok:true,message:"All sessions revoked."};
 }
 
 export async function bulkUserStatusAction(ids: string[], status: "active" | "suspended"): Promise<AdminState> {
