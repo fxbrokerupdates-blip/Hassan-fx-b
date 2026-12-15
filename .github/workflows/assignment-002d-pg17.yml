@@ -70,6 +70,10 @@ jobs:
           python tests/e2e/assignment-002c-real-browser.py
           psql -X -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f supabase/security-review/assignment-002c-site-catalog.candidate.sql
           python tests/e2e/assignment-002c-site-catalog.py
+      - name: Authorized calendar collector and live official sources
+        run: |
+          source .stack/app.env
+          node tests/e2e/assignment-002d-calendar.mjs
       - name: Local diagnostics
         if: failure()
         run: |
