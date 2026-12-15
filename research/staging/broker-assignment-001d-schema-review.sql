@@ -32,7 +32,7 @@ begin
 end $$;
 revoke all on function public.valid_broker_profile_facts(jsonb) from public,anon;
 grant execute on function public.valid_broker_profile_facts(jsonb) to authenticated,service_role;
-DO $ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='public.brokers'::regclass AND conname='brokers_profile_facts_shape') THEN ALTER TABLE public.brokers ADD CONSTRAINT brokers_profile_facts_shape CHECK (public.valid_broker_profile_facts(profile_facts)); END IF; END $;
+DO $shape$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='public.brokers'::regclass AND conname='brokers_profile_facts_shape') THEN ALTER TABLE public.brokers ADD CONSTRAINT brokers_profile_facts_shape CHECK (public.valid_broker_profile_facts(profile_facts)); END IF; END $shape$;
 
 
 ALTER TABLE public.broker_promotions ADD COLUMN IF NOT EXISTS legal_entity text,
