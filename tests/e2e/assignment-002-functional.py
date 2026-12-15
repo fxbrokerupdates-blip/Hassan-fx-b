@@ -31,7 +31,7 @@ if(operation==='delete'){out=rows.filter(matches);rows=rows.filter(r=>!matches(r
 if(operation!=='select'){db[table]=rows;localStorage.setItem('qaDb',JSON.stringify(db))}
 return {data:single?out?.[0]||null:out||[],count:(out||[]).length,error:null}}
 chain=new Proxy({}, {get(_,k){if(k==='then')return (resolve,reject)=>Promise.resolve(execute()).then(resolve,reject);if(k==='single'||k==='maybeSingle')return ()=>{single=true;return chain};if(k==='eq'||k==='is')return (a,b)=>{filters.push([a,b]);return chain};if(['insert','upsert','update','delete'].includes(k))return p=>{operation=k;payload=p;return chain};return ()=>chain}});return chain}
-return {auth,from}}};
+return {auth,from,rpc:async name=>({data:name==='is_staff'?role!=='member':role==='administrator'?["dashboard.view","users.view","news.view","news.edit","news.publish","sources.manage","health.view","prompts.manage","scripts.manage","ai.use_admin","brokers.manage","content_reports.manage","notifications.manage","homepage.manage","analytics.view","settings.manage"]:role==='editor'?['dashboard.view','news.view','news.edit','news.publish','brokers.manage','content_reports.manage']:[],error:null})}}};
 """
 def intercept(route):
     u=urlsplit(route.request.url)
@@ -112,6 +112,10 @@ with sync_playwright() as pw:
         def article_editor():
             go(p,"/admin/news?status=pending_review","[data-editor]");p.fill("[data-editor] [name=title]","Fixture news");p.fill("[data-editor] [name=summary]","Fixture summary");p.fill("[data-editor] [name=content]","Fixture body");p.locator("[data-editor] [type=submit]").click();text(p,"[data-message]","Saved successfully")
         check(label+"admin article editor submission contract",article_editor)
+        p.evaluate("localStorage.setItem('qaRole','editor')")
+        def editor_scope():
+            go(p,"/admin/overview",".ws-admin-enterprise");require(p.locator("#ws-navigation a[href='#/admin/users']").count()==0);require(p.locator("#ws-navigation a[href='#/admin/news?type=broker']").count()==1);go(p,"/admin/users","h1:has-text('Access denied')")
+        check(label+"staff scoped navigation and route denial",editor_scope)
         c.close()
     b.close()
 print(json.dumps({"fixture_only":True,"checks":len(results),"passed":sum(x[1] for x in results),"failed":[x[0] for x in results if not x[1]]}),flush=True)
