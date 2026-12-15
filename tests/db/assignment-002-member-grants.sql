@@ -35,11 +35,11 @@ end$$;
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000003',true);
 do $$begin
  begin insert into public.favourite_brokers(user_id,broker_id) values(auth.uid(),'20000000-0000-4000-8000-000000000001');raise exception 'Suspended member write accepted';exception when insufficient_privilege then null;end;
-end$;
+end$$;
 reset role;
-do $begin
+do $$begin
  if (select full_name from public.profiles where id='10000000-0000-4000-8000-000000000001') is distinct from 'Updated' then raise exception 'Profile update not persisted';end if;
  if (select count(*) from public.favourite_brokers)<>1 then raise exception 'Unexpected fixture mutation';end if;
-end$;
+end$$;
 rollback;
 select 'PASS real PostgreSQL fixture: profile column grants, member isolation, favourite CRUD, archived and suspended rejection';
