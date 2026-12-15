@@ -60,15 +60,15 @@ async function identity(){
 
 let wsContext;
 const memberLinks=[['/dashboard','Dashboard','⌂'],['/dashboard/watchlist','Watchlist','☆'],['/dashboard/partnerships','IB & Partnerships','↔'],['/dashboard/learning','My Learning','▤'],['/dashboard/community','Community','◇'],['/dashboard/journal','Trading Journal','▤'],['/dashboard/alerts','Price Watch Rules','♧'],['/dashboard/plan','Trading Plan & Risk','◇'],['/dashboard/broker','Broker Updates','▤'],['/dashboard/trading','Trading Updates','▥'],['/dashboard/resources/banner-prompts','Banner Prompts','▧'],['/dashboard/resources/video-scripts','Video Scripts','▷'],['/dashboard/studio','AI Creator Studio','✦'],['/dashboard/brokers','Favourite Brokers','☆'],['/dashboard/saved','Saved Content','◇'],['/dashboard/notifications','Notifications','♧'],['/dashboard/profile','My Profile','♙'],['/dashboard/settings','Account Settings','⚙'],['/logout','Logout','↪']];
-const adminLinks=[['/admin/overview','Dashboard','▦'],['/admin/users','Users & Members','♙'],['/admin/news?type=broker','Broker Updates','▤'],['/admin/news?type=trading','Trading Updates','▥'],['/admin/news?status=pending_review','News Review Queue','▤'],['/admin/sources','News Sources','◎'],['/admin/banners','Banner Prompts','▧'],['/admin/scripts','Video Scripts','▷'],['/admin/studio','AI Creator Studio','✦'],['/admin/brokers','Broker Reviews','☆'],['/admin/partnerships','Partnership Moderation','↔'],['/admin/community','Community Moderation','◇'],['/admin/categories','Categories & Tags','◇'],['/admin/notifications','Notifications','♧'],['/admin/site','Site Management','▣'],['/admin/analytics','Reports & Analytics','▥'],['/admin/settings','Settings','⚙'],['/dashboard','Member Panel','⌂'],['/logout','Logout','↪']];
-const adminRequirements={overview:['dashboard.view'],users:['users.view'],news:['news.view'],sources:['sources.manage','health.view'],banners:['prompts.manage'],scripts:['scripts.manage'],studio:['ai.use_admin'],brokers:['brokers.manage'],partnerships:['brokers.manage'],community:['content_reports.manage'],categories:['news.edit'],notifications:['notifications.manage'],site:['homepage.manage'],analytics:['analytics.view'],settings:['settings.manage']};
+const adminLinks=[['/admin/overview','Dashboard','▦'],['/admin/users','Users & Members','♙'],['/admin/news?type=broker','Broker Updates','▤'],['/admin/news?type=trading','Trading Updates','▥'],['/admin/news?status=pending_review','News Review Queue','▤'],['/admin/sources','News Sources','◎'],['/admin/banners','Banner Prompts','▧'],['/admin/scripts','Video Scripts','▷'],['/admin/studio','AI Creator Studio','✦'],['/admin/brokers','Broker Reviews','☆'],['/admin/partnerships','Partnership Moderation','↔'],['/admin/community','Community Moderation','◇'],['/admin/categories','Categories & Tags','◇'],['/admin/notifications','Notifications','♧'],['/admin/site','Site Management','▣'],['/admin/analytics','Reports & Analytics','▥'],['/admin/settings','Settings','⚙'],['/dashboard','Member Panel','⌂'],['/logout','Logout','↪'],['/admin/calendar','Calendar administration','▤'],['/admin/intelligence','Economic Intelligence','▥'],['/admin/audit','Audit logs','▤'],['/admin/navigation','Navigation','▣'],['/admin/footer','Footer','▣'],['/admin/ads','Advertisements','▣']];
+const adminRequirements={overview:['dashboard.view'],users:['users.view'],news:['news.view'],sources:['sources.manage'],banners:['prompts.manage'],scripts:['scripts.manage'],studio:['ai.use_admin'],brokers:['brokers.manage'],partnerships:['brokers.manage'],community:['content_reports.manage'],categories:['news.edit'],notifications:['notifications.manage'],site:['homepage.manage'],analytics:['analytics.view'],settings:['settings.manage'],calendar:['health.view'],intelligence:['health.view'],audit:['audit.view'],navigation:['homepage.manage'],footer:['homepage.manage'],ads:['ads.manage']};
 const canAdmin=(ctx,route)=>{const type=route.split('?')[0].split('/')[2]||'overview';const required=adminRequirements[type];return !!(ctx?.admin&&required&&(ctx.roles.includes('super_admin')||required.some(p=>ctx.permissions.includes(p))));};
 function workspace(title,sub,content,adminMode=false){
  routeMode('workspace');
  const ctx=wsContext,route=location.hash.slice(1),path=route.split('?')[0];
  const links=adminMode?adminLinks:memberLinks;
  const person=adminMode?(ctx?.roles.includes('super_admin')?'Super Admin':ctx?.roles.includes('administrator')?'Administrator':'Staff'):(ctx?.profile.full_name||'Member');
- const groups=adminMode?[['Overview',[0,1]],['Editorial',[2,3,4,5,6,7,8]],['Moderation',[9,10,11,12]],['Operations',[13,14,15,16]],['Account',[17,18]]]:[['Overview',[0]],['Trading workspace',[1,5,6,7]],['Research & content',[8,9,13,14]],['Community & resources',[2,3,4,10,11,12]],['Account',[15,16,17,18]]];
+ const groups=adminMode?[['Overview',[0,1]],['Editorial',[2,3,4,5,6,7,8]],['Moderation',[9,10,11,12]],['Operations',[13,14,15,16,19,20,21,22,23,24]],['Account',[17,18]]]:[['Overview',[0]],['Trading workspace',[1,5,6,7]],['Research & content',[8,9,13,14]],['Community & resources',[2,3,4,10,11,12]],['Account',[15,16,17,18]]];
  const active=u=>route===u||(route==='/admin'&&u==='/admin/overview')||(path===u&&u!=='/dashboard'&&!u.includes('?'));
  const link=([u,l,k])=>'<a href="#'+u+'" class="'+(active(u)?'active':'')+'" aria-label="'+safe(l)+'" title="'+safe(l)+'"'+(active(u)?' aria-current="page"':'')+'><i aria-hidden="true">'+k+'</i><span>'+safe(l)+'</span></a>';
  const nav=groups.map(([label,indices])=>{const visible=indices.filter(i=>!adminMode||!links[i][0].startsWith('/admin')||canAdmin(ctx,links[i][0]));return visible.length?'<div class="ws-nav-heading">'+safe(label)+'</div>'+visible.map(i=>link(links[i])).join(''):'';}).join('');
@@ -260,12 +260,72 @@ function editor(type){
  if(type==='banners')return title+textarea('prompt_text','Full prompt','minlength="10" maxlength="8000"')+language+select('aspect_ratio','Aspect ratio',[['1:1','1:1'],['4:5','4:5'],['9:16','9:16'],['16:9','16:9']])+access+status;
  return title+textarea('hook','Hook')+textarea('body','Script body')+optional('closing','Closing')+optional('cta','Call to action')+select('duration_seconds','Duration',[15,30,40,60,90,120].map(v=>[String(v),v+' sec']))+language+access+status;
 }
+
+const adminResourceSpecs={
+ brokers:{title:'Broker directory & publication',label:'name',fields:[['name','Broker name','text'],['short_description','Short description','text'],['headquarters','Headquarters','text'],['website_url','Official website','url'],['status','Publication status','brokerStatus']],permission:'brokers.manage'},
+ sources:{title:'News source management',label:'name',fields:[['enabled','Enabled','bool'],['refresh_minutes','Refresh interval (minutes)','number']],permission:'sources.manage'},
+ users:{title:'User management',label:'full_name',fields:[['status','Account status','userStatus']],permission:'users.manage'},
+ audit:{title:'Administrative audit logs',label:'action',fields:[]},
+ settings:{title:'Website settings',label:'key',fields:[['value','Validated setting (JSON)','json']],permission:'settings.manage'},
+ navigation:{title:'Navigation management',label:'label',fields:[['label','Label','text'],['href','Link','text'],['sort_order','Order','number'],['is_visible','Visible','bool']],permission:'homepage.manage'},
+ footer:{title:'Footer management',label:'title',fields:[['title','Title','text'],['items','Footer links (JSON)','json'],['sort_order','Order','number'],['is_visible','Visible','bool']],permission:'homepage.manage'},
+ ads:{title:'Advertisement management',label:'campaign_name',fields:[['headline','Headline','text'],['destination_url','Destination URL','url'],['is_active','Active','bool']],permission:'ads.manage'},
+ intelligence:{title:'Economic Intelligence source health',label:'provider',fields:[]}
+};
+function adminControl([key,label,type],value){
+ const name=safe(key),v=value??'';
+ if(type==='bool')return '<label class="member-check"><input type="checkbox" name="'+name+'"'+(v===true?' checked':'')+'> '+safe(label)+'</label>';
+ if(type==='json')return '<label>'+safe(label)+'<textarea name="'+name+'" rows="6">'+safe(JSON.stringify(value,null,2))+'</textarea></label>';
+ if(type==='brokerStatus'||type==='userStatus'){const choices=type==='brokerStatus'?['active','archived']:['active','suspended'];return '<label>'+safe(label)+'<select name="'+name+'">'+choices.map(x=>'<option value="'+x+'"'+(x===v?' selected':'')+'>'+x+'</option>').join('')+'</select></label>';}
+ return '<label>'+safe(label)+'<input name="'+name+'" type="'+(type==='number'?'number':type==='url'?'url':'text')+'" value="'+safe(v)+'"'+(type==='number'?' min="0" step="1"':'')+'></label>';
+}
+async function adminResource(ctx,type,id,area){
+ const spec=adminResourceSpecs[type],{data,error}=await client.rpc('fx_admin_module_rows',{p_module:type});
+ if(!routeCurrent(id)||!area.isConnected)return;
+ if(error||!Array.isArray(data)){area.textContent='Unable to load this administration module. '+(error?.message||'Invalid response.');return;}
+ if(!data.length){area.innerHTML='<section class="ws-panel"><h2>'+safe(spec.title)+'</h2><p>No records found.</p></section>';return;}
+ const canWrite=spec.permission&&(ctx.roles.includes('super_admin')||ctx.permissions.includes(spec.permission));
+ area.innerHTML='<div class="admin-layout"><section class="member-tile"><h2>'+safe(spec.title)+'</h2><label>Search records<input type="search" data-resource-search></label><div class="admin-records" data-resource-list>'+data.map((r,i)=>'<button type="button" data-resource-row="'+i+'"><strong>'+safe(r[spec.label]||r.id||r.key)+'</strong><small>'+safe(r.status??r.result??r.kind??(typeof r.enabled==='boolean'?(r.enabled?'Enabled':'Disabled'):'') )+'</small></button>').join('')+'</div></section><section class="member-tile" data-resource-detail><p>Select a record.</p></section></div>';
+ const detail=area.querySelector('[data-resource-detail]'),search=area.querySelector('[data-resource-search]');
+ search.oninput=()=>area.querySelectorAll('[data-resource-row]').forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes(search.value.toLowerCase());});
+ function show(i){const r=data[i];if(!r)return;
+  const fields=spec.fields,editable=canWrite&&fields.length&&!(type==='settings'&&!['site.maintenance','site.registration'].includes(r.key))&&!(type==='brokers'&&r.is_sample)&&!(type==='users'&&!['active','suspended'].includes(r.status));
+  const fieldNames=new Set(fields.map(f=>f[0]));
+  const summary=Object.entries(r).filter(([k])=>k!=='id'&&(!editable||!fieldNames.has(k))).map(([k,v])=>'<p><strong>'+safe(k.replaceAll('_',' '))+':</strong> '+safe(v==null?'—':typeof v==='object'?JSON.stringify(v):String(v))+'</p>').join('');
+  detail.innerHTML='<h2>'+safe(r[spec.label]||'Record')+'</h2>'+summary+(editable?'<form class="member-form" data-admin-resource-form>'+fields.map(f=>adminControl(f,r[f[0]])).join('')+'<button class="btn gold" type="submit">Save changes</button></form>':'<p>Read only.</p>');
+  const form=detail.querySelector('form');if(!form)return;
+  form.onsubmit=async e=>{e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;try{
+    const values={};for(const [k,,t] of fields){const el=form.elements.namedItem(k);let v=t==='bool'?el.checked:t==='number'?Number(el.value):t==='json'?JSON.parse(el.value):el.value.trim();if(JSON.stringify(v)!==JSON.stringify(r[k]??''))values[k]=v;}
+    if(!Object.keys(values).length){message('No changes.');return;}
+    if((type==='users'||type==='brokers')&&values.status&&!confirm('Confirm status change?'))return;
+    const res=await client.rpc('fx_admin_module_update',{p_module:type,p_id:String(r.id??r.key),p_values:values});
+    if(res.error||res.data?.ok!==true)throw Error(res.error?.message||'Update rejected.');
+    if(!routeCurrent(id)||!area.isConnected)return;
+    await adminResource(ctx,type,id,area);message('Changes saved successfully.');
+   }catch(e){if(routeCurrent(id))message(e.message||'Unable to save changes.',true);}finally{btn.disabled=false;}
+  };
+ }
+ area.querySelectorAll('[data-resource-row]').forEach(b=>b.onclick=()=>show(Number(b.dataset.resourceRow)));show(0);
+}
+async function adminAnalytics(id,area){
+ const end=new Date(),start=new Date(end.getTime()-30*86400000);
+ const {data,error}=await client.rpc('analytics_timeseries',{p_from:start.toISOString(),p_to:end.toISOString(),p_bucket:'day'});
+ if(!routeCurrent(id)||!area.isConnected)return;
+ if(error){area.textContent='Analytics unavailable: '+error.message;return;}
+ const rows=Array.isArray(data)?data:[];const keys=rows.length?Object.keys(rows[0]):[];
+ area.innerHTML='<section class="ws-panel"><h2>Analytics · last 30 days</h2>'+(rows.length?personalTable(keys,rows.map(r=>'<tr>'+keys.map(k=>'<td>'+safe(r[k])+'</td>').join('')+'</tr>')):'<p>No analytics observations available.</p>')+'</section>';
+}
+
 async function admin(ctx,path,id){
  const type=path.split('/')[2]||'overview';
  if(!canAdmin(ctx,path)){root.innerHTML=workspace('Access denied','Admin access is restricted.','<a href="#/dashboard" class="btn gold">Back to Dashboard</a>',false);return;}
  if(type==='studio'){await creatorStudio(ctx,id,true);return;}if(type==='partnerships'){await partnershipAdmin(ctx,id);return;}if(type==='community'){await communityAdmin(ctx,id);return;}
  if(type!=='overview')root.innerHTML=workspace('Admin Panel','Manage published content and free demo accounts.','<div data-admin-area class="admin-area"><p>Loading…</p></div>',true);
  const area=root.querySelector('[data-admin-area]');
+ if(adminResourceSpecs[type]){await adminResource(ctx,type,id,area);return;}
+ if(type==='analytics'){await adminAnalytics(id,area);return;}
+ if(type==='site'){area.innerHTML='<section class="ws-panel"><h2>Site management</h2><div class="ws-tiles">'+adminLinks.filter(x=>['/admin/navigation','/admin/footer','/admin/settings','/admin/ads'].includes(x[0])&&canAdmin(ctx,x[0])).map(x=>tile(x[0],x[1],'Open existing management module',x[2])).join('')+'</div></section>';return;}
+ if(type==='calendar'){area.innerHTML='<section class="ws-panel"><h2>Economic Calendar</h2><p>Calendar collection uses the existing separately authorized backend. Administrative mutations are not connected to this application.</p><a class="btn outline" href="#/economic-calendar">Inspect published calendar</a></section>';return;}
 
  if(type==='overview'){
  const defs=[['profiles','Total Users','♙','/admin/users'],['news_articles','Broker Updates','▤','/admin/news?type=broker','broker'],['news_articles','Trading Updates','▥','/admin/news?type=trading','trading'],['banner_prompts','Banner Prompts','▧','/admin/banners'],['video_scripts','Video Scripts','▷','/admin/scripts']];
