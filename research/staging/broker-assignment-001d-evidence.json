@@ -889,11 +889,27 @@
       "source_kind": "broker_disclosure",
       "provenance": "001d_targeted_review",
       "publication_approved": false
+    },
+    {
+      "slug": "admirals",
+      "category": "ib_affiliate",
+      "entity": "Admirals SC Ltd",
+      "jurisdiction": "Seychelles",
+      "value": "Official partnership FAQ explicitly identifies sub-partnership offering through Admirals SC Ltd; exact compensation and acceptance depend on signed agreement.",
+      "source_url": "https://admiralmarkets.com/partners",
+      "account_type": "Sub-partnership",
+      "quality": "scoped_publisher_disclosure",
+      "limitations": "No rates or country-wide eligibility inferred.",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; indexed retrieval may predate review",
+      "source_kind": "broker_disclosure",
+      "provenance": "001d_targeted_review",
+      "publication_approved": false
     }
   ],
-  "closed_categories": 50,
+  "closed_categories": 51,
   "prior_reclassified": 22,
-  "new_scoped_records": 28,
+  "new_scoped_records": 29,
   "conditional_records": 4,
   "publication_approved": false
 }
