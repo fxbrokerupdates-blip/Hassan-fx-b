@@ -1,0 +1,29 @@
+name: Assignment 002 isolated member SQL
+on:
+  push:
+    branches: [assignment-002-functional-acceptance]
+    paths: ['tests/db/assignment-002-member-grants.sql','supabase/security-review/assignment-002-member-grants.candidate.sql','.github/workflows/assignment-002-member-sql.yml']
+permissions:
+  contents: read
+jobs:
+  member-sql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: disposable-test-only
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test actual grants and RLS on synthetic rows
+        env:
+          CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec "$CONTAINER" mkdir -p /tmp/fixture/tests/db /tmp/fixture/supabase/security-review
+          docker cp tests/db/assignment-002-member-grants.sql "$CONTAINER:/tmp/fixture/tests/db/"
+          docker cp supabase/security-review/assignment-002-member-grants.candidate.sql "$CONTAINER:/tmp/fixture/supabase/security-review/"
+          docker exec "$CONTAINER" psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/fixture/tests/db/assignment-002-member-grants.sql
