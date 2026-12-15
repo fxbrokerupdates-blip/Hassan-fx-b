@@ -1,0 +1,59 @@
+{
+  "assignment": "001-D",
+  "run_id": 49544596891,
+  "job_id": 152542411222,
+  "initial_failure_run": 49544439375,
+  "initial_failure": "SQL dollar quote delimiter; fixed",
+  "engine": "17.12 (Debian 17.12-1.pgdg13+1)",
+  "tests": [
+    {
+      "name": "two-session same-version fact import: stale second writer",
+      "result": "PASS"
+    },
+    {
+      "name": "fresh-version exact fact repeat idempotent",
+      "result": "PASS"
+    },
+    {
+      "name": "editorial and profile-wide timestamp unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "whole import rollback after later failure",
+      "result": "PASS"
+    },
+    {
+      "name": "archived broker rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "anonymous execution denied by permissions",
+      "result": "PASS"
+    },
+    {
+      "name": "two-session promotion import serialized and deduplicated",
+      "result": "PASS"
+    },
+    {
+      "name": "promotion remains draft and nonpublic",
+      "result": "PASS"
+    },
+    {
+      "name": "two independent sessions: database unique index rejects duplicate",
+      "result": "PASS"
+    },
+    {
+      "name": "restrictive RLS defeats legacy permissive active policy",
+      "result": "PASS"
+    }
+  ],
+  "pass": 10,
+  "total": 10,
+  "mode": "Disposable postgres service; distinct client processes with actual lock contention. No Supabase connection or persistent changes.",
+  "limitations": [
+    "Synthetic schema fixture, not full production clone; full RLS/grant and trigger integration still requires later approved rehearsal.",
+    "Trusted role is a DBA-managed operator, not ordinary user; no membership granted in live DB.",
+    "Date-only evidence remains date-only. Existing facts constraint reused. Promotion publication remains fail-closed until trusted jurisdiction evidence is designed.",
+    "Unique key covers normalized title/entity and exact governing terms URL, not semantically identical offers under different URLs. Existing duplicates cause candidate to abort; no data deletion."
+  ]
+}
