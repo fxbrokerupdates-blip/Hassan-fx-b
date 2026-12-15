@@ -1,5 +1,6 @@
 import "server-only";
-import { createSupabaseServer } from "@/lib/supabase/server";
+import { createSupabaseAdmin } from "@/lib/supabase/admin";
+import { getViewer } from "@/lib/auth";
 
 const SENSITIVE = /password|token|secret|key|api/i;
 
@@ -8,8 +9,11 @@ export async function audit(action: string, resource: string, resourceId: string
   try {
     const safe: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(summary)) safe[k] = SENSITIVE.test(k) ? "[redacted]" : typeof v === "string" ? v.slice(0, 300) : v;
-    const supabase = await createSupabaseServer();
-    await supabase.rpc("log_admin_action", { p_action: action, p_resource: resource, p_resource_id: resourceId, p_summary: safe, p_result: result });
+    const viewer = await getViewer();
+    const supabase = createSupabaseAdmin();
+    if (!viewer?.isStaff || !supabase) throw new Error("Trusted audit context unavailable");
+    const { error } = await supabase.rpc("fx_trusted_admin_audit", { p_actor: viewer.id, p_action: action, p_resource: resource, p_resource_id: resourceId, p_summary: safe, p_result: result });
+    if (error) throw error;
   } catch (e) {
     console.error("[audit] failed", e);
   }
