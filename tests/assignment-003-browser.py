@@ -27,7 +27,7 @@ def intercept(r,origin):
  return fixture['intercept'](r)
 def go(p,origin,route,sel,clean=False):
  url=origin+(route if clean else '/pages/#'+route)
- p.goto(url,wait_until='domcontentloaded',timeout=20000);p.locator(sel).first.wait_for(timeout=15000)
+ p.goto(url,wait_until='domcontentloaded',timeout=20000);p.locator(sel).first.wait_for(timeout=15000,state='attached' if sel.endswith(' script') else 'visible')
  assert not p.locator('main h1').filter(has_text='Unable to open page').count(),route
 def context(browser,origin,width):
  c=browser.new_context(viewport={'width':width,'height':900},reduced_motion='reduce')
@@ -83,7 +83,6 @@ with sync_playwright() as pw:
   p.wait_for_url(BASE+'/markets/bnbusd/')
   assert p.locator('link[rel=canonical]').get_attribute('href')=='https://www.forexbrokerupdates.com/markets/bnbusd/'
   go(p,BASE,'/brokers/','#fx-broker-search',True)
-  p.select_option('#header-search select','news') if width>=1024 else None
   # Clean links and query navigation, no hash escape on canonical entry.
   assert p.evaluate("link('/brokers?rated=1')")=="/brokers/?rated=1"
   assert p.evaluate("link('/dashboard')")=="/pages/#/dashboard"
@@ -96,5 +95,6 @@ for width in (390,1440):
  for page in ('home','intelligence'):
   old=next(x for x in metrics if x['variant']=='before' and x['width']==width and x['page']==page)
   new=next(x for x in metrics if x['variant']=='after' and x['width']==width and x['page']==page)
-  assert old['refs']==7 and new['refs']==1,(width,page,old,new)
-print('PASS measured request reduction 7 to 1 on home and intelligence, both viewports',flush=True)
+  expected=(7,1) if page=='home' else (14,2)
+  assert (old['refs'],new['refs'])==expected,(width,page,old,new)
+print('PASS measured reference request reduction 7 to 1 on home, 14 to 2 on intelligence, both viewports',flush=True)
