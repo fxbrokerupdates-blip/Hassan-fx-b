@@ -10,9 +10,15 @@ PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)}"
 [ -x auth ] || curl -sSL https://github.com/supabase/auth/releases/download/v2.180.0/auth-v2.180.0-x86.tar.gz | tar xz
 node "$ROOT/tests/e2e/local-stack/keys.mjs" > keys.env; source keys.env
 RUN=""; [ "$(id -u)" = "0" ] && RUN="runuser -u postgres --"
+if [ "${FX_TEST_EXTERNAL_PG:-0}" = "1" ]; then
+  # CI-only service container at a fixed loopback port; never use configured remote credentials.
+  test "$(psql -h localhost -p 55433 -U postgres -d postgres -Atc 'show server_version_num')" -ge 170000
+  test "$(psql -h localhost -p 55433 -U postgres -d postgres -Atc 'show server_version_num')" -lt 180000
+else
 rm -rf pgdata; mkdir pgdata; [ -n "$RUN" ] && chown postgres pgdata
 $RUN "$PGBIN/initdb" -D "$S/pgdata" -U postgres -A trust >/dev/null
 $RUN "$PGBIN/pg_ctl" -D "$S/pgdata" -o "-p 55433 -k /tmp -c listen_addresses=localhost" -l "$S/pgdata/log" start >/dev/null; sleep 2
+fi
 P="psql -h localhost -p 55433 -U postgres -v ON_ERROR_STOP=1 -q"
 $P -c "create database app"
 $P -d app <<'SQL'
