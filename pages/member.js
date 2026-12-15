@@ -61,7 +61,7 @@ async function identity(){
 let wsContext;
 const memberLinks=[['/dashboard','Dashboard','⌂'],['/dashboard/watchlist','Watchlist','☆'],['/dashboard/partnerships','IB & Partnerships','↔'],['/dashboard/learning','My Learning','▤'],['/dashboard/community','Community','◇'],['/dashboard/journal','Trading Journal','▤'],['/dashboard/alerts','Price Watch Rules','♧'],['/dashboard/plan','Trading Plan & Risk','◇'],['/dashboard/broker','Broker Updates','▤'],['/dashboard/trading','Trading Updates','▥'],['/dashboard/resources/banner-prompts','Banner Prompts','▧'],['/dashboard/resources/video-scripts','Video Scripts','▷'],['/dashboard/studio','AI Creator Studio','✦'],['/dashboard/brokers','Favourite Brokers','☆'],['/dashboard/saved','Saved Content','◇'],['/dashboard/notifications','Notifications','♧'],['/dashboard/profile','My Profile','♙'],['/dashboard/settings','Account Settings','⚙'],['/logout','Logout','↪']];
 const adminLinks=[['/admin/overview','Dashboard','▦'],['/admin/users','Users & Members','♙'],['/admin/news?type=broker','Broker Updates','▤'],['/admin/news?type=trading','Trading Updates','▥'],['/admin/news?status=pending_review','News Review Queue','▤'],['/admin/sources','News Sources','◎'],['/admin/banners','Banner Prompts','▧'],['/admin/scripts','Video Scripts','▷'],['/admin/studio','AI Creator Studio','✦'],['/admin/brokers','Broker Reviews','☆'],['/admin/partnerships','Partnership Moderation','↔'],['/admin/community','Community Moderation','◇'],['/admin/categories','Categories & Tags','◇'],['/admin/notifications','Notifications','♧'],['/admin/site','Site Management','▣'],['/admin/analytics','Reports & Analytics','▥'],['/admin/settings','Settings','⚙'],['/dashboard','Member Panel','⌂'],['/logout','Logout','↪'],['/admin/calendar','Calendar administration','▤'],['/admin/intelligence','Economic Intelligence','▥'],['/admin/audit','Audit logs','▤'],['/admin/navigation','Navigation','▣'],['/admin/footer','Footer','▣'],['/admin/ads','Advertisements','▣']];
-const adminRequirements={overview:['dashboard.view'],users:['users.view'],news:['news.view'],sources:['sources.manage'],banners:['prompts.manage'],scripts:['scripts.manage'],studio:['ai.use_admin'],brokers:['brokers.manage'],partnerships:['brokers.manage'],community:['content_reports.manage'],categories:['news.edit'],notifications:['notifications.manage'],site:['homepage.manage'],analytics:['analytics.view'],settings:['settings.manage'],calendar:['health.view'],intelligence:['health.view'],audit:['audit.view'],navigation:['homepage.manage'],footer:['homepage.manage'],ads:['ads.manage']};
+const adminRequirements={overview:['dashboard.view'],users:['users.view'],news:['news.view'],sources:['sources.manage'],banners:['prompts.manage'],scripts:['scripts.manage'],studio:['ai.use_admin'],brokers:['brokers.manage'],partnerships:['brokers.manage'],community:['content_reports.manage'],categories:['news.edit'],notifications:['notifications.manage'],site:['homepage.manage'],analytics:['analytics.view'],settings:['settings.manage'],calendar:['health.view','jobs.manage'],intelligence:['health.view','jobs.manage'],audit:['audit.view'],navigation:['homepage.manage'],footer:['homepage.manage'],ads:['ads.manage']};
 const canAdmin=(ctx,route)=>{const type=route.split('?')[0].split('/')[2]||'overview';const required=adminRequirements[type];return !!(ctx?.admin&&required&&(ctx.roles.includes('super_admin')||required.some(p=>ctx.permissions.includes(p))));};
 function workspace(title,sub,content,adminMode=false){
  routeMode('workspace');
@@ -307,7 +307,7 @@ async function adminResource(ctx,type,id,area){
  }
  area.querySelectorAll('[data-resource-row]').forEach(b=>b.onclick=()=>show(Number(b.dataset.resourceRow)));show(0);
 }
-async function adminCalendar(id,area){
+async function adminCalendar(ctx,id,area){
  area.innerHTML='<section class="ws-panel"><h2>Economic Calendar · collection health</h2><p class="member-sub">The existing public calendar API supplies source health and coverage. Refresh checks the published snapshot; it does not start or reconfigure a collector.</p><button type="button" class="btn outline" data-calendar-refresh>Refresh status</button> <a class="btn outline" href="#/economic-calendar">Inspect published calendar</a><div data-calendar-health role="status">Loading…</div></section>';
  const host=area.querySelector('[data-calendar-health]'),button=area.querySelector('[data-calendar-refresh]');
  async function load(){button.disabled=true;host.textContent='Loading…';try{
@@ -318,7 +318,19 @@ async function adminCalendar(id,area){
   const sources=Object.entries(d.sourceHealth);
   host.innerHTML='<p><strong>Published snapshot:</strong> '+safe(d.generatedAt||'Unavailable')+' · '+safe(d.mode||'Unknown')+'</p><p><strong>Published events:</strong> '+d.events.length+'</p>'+ (sources.length?personalTable(['Source','Status','Last success','Events'],sources.map(([name,r])=>'<tr><td>'+safe(name)+'</td><td>'+safe(r?.status||'Unknown')+'</td><td>'+safe(r?.lastSuccess||'—')+'</td><td>'+safe(r?.events??'—')+'</td></tr>')):'<p>No source health returned.</p>');
  }catch(e){if(routeCurrent(id)&&area.isConnected)host.textContent='Calendar health unavailable. Please retry.';}finally{button.disabled=false;}}
- button.onclick=load;await load();
+ button.onclick=load;
+ if(ctx.roles.includes('super_admin')||ctx.permissions.includes('jobs.manage')){
+  const run=document.createElement('button');run.type='button';run.className='btn outline';run.textContent='Run due collection';run.dataset.calendarCollect='';button.after(run);
+  const result=document.createElement('p');result.setAttribute('role','status');run.after(result);
+  run.onclick=async()=>{if(!confirm('Execute existing due collectors within their configured backoff?'))return;run.disabled=true;result.textContent='Checking due collectors…';try{
+   const {data}=await client.auth.getSession();const token=data?.session?.access_token;if(!token)throw Error('Authentication required');
+   const res=await fetch('https://fx-broker-calendar-api.vercel.app/api/calendar/admin',{method:'POST',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(60000),headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'collect_due'})});
+   const d=await res.json();if(!res.ok)throw Error(d.error||'Collection failed');if(!routeCurrent(id))return;
+   result.textContent=d.status==='available'?'Existing collector returned '+d.successfulSources+' successful source(s); cached results may be retained.':'No successful source retrieval reported.';
+   await load();
+  }catch(e){result.textContent=e.message||'Collection unavailable';}finally{run.disabled=false;}};
+ }
+ await load();
 }
 async function adminAnalytics(id,area){
  const end=new Date(),start=new Date(end.getTime()-30*86400000);
@@ -353,7 +365,7 @@ async function admin(ctx,path,id){
  if(adminResourceSpecs[type]){await adminResource(ctx,type,id,area);return;}
  if(type==='analytics'){await adminAnalytics(id,area);return;}
  if(type==='site'){area.innerHTML='<section class="ws-panel"><h2>Site management</h2><div class="ws-tiles">'+adminLinks.filter(x=>['/admin/navigation','/admin/footer','/admin/settings','/admin/ads'].includes(x[0])&&canAdmin(ctx,x[0])).map(x=>tile(x[0],x[1],'Open existing management module',x[2])).join('')+'</div></section>';return;}
- if(type==='calendar'){await adminCalendar(id,area);return;}
+ if(type==='calendar'){await adminCalendar(ctx,id,area);return;}
 
  if(type==='overview'){
  const defs=[['profiles','Total Users','♙','/admin/users'],['news_articles','Broker Updates','▤','/admin/news?type=broker','broker'],['news_articles','Trading Updates','▥','/admin/news?type=trading','trading'],['banner_prompts','Banner Prompts','▧','/admin/banners'],['video_scripts','Video Scripts','▷','/admin/scripts']];
