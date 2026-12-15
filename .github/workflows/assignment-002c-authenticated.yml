@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
       GOTRUE_SMTP_HOST: 127.0.0.1
       GOTRUE_SMTP_PORT: '1'
     steps:
@@ -19,7 +20,8 @@ jobs:
           fetch-depth: 0
       - name: Start existing disposable GoTrue and PostgREST stack
         run: |
-          test -x "$(command -v psql)" || { sudo apt-get update -qq; sudo apt-get install -y postgresql; }
+          if ! test -x /usr/lib/postgresql/17/bin/postgres; then sudo apt-get update -qq; sudo apt-get install -y postgresql-17; fi
+          export PGBIN=/usr/lib/postgresql/17/bin
           bash tests/e2e/local-stack/start.sh
       - name: Apply reviewed candidates to disposable local database only
         run: |
