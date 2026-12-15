@@ -3,7 +3,7 @@
 begin;
 create or replace function public.fx_admin_module_rows(p_module text)
 returns jsonb language plpgsql security definer set search_path=pg_catalog,public,pg_temp as $fn$
-declare perm text; result jsonb;
+declare perm text; v_rows jsonb;
 begin
  perm:=case p_module when 'brokers' then 'brokers.manage' when 'sources' then 'sources.manage'
  when 'users' then 'users.view' when 'audit' then 'audit.view' when 'settings' then 'settings.manage'
@@ -13,19 +13,19 @@ begin
   raise exception 'Not authorized' using errcode='42501';
  end if;
  case p_module
- when 'brokers' then select coalesce(jsonb_agg(r),'[]') into result from (select id,name,short_description,headquarters,website_url,status,last_verified_at,is_sample from public.brokers order by name limit 200) r;
- when 'sources' then select coalesce(jsonb_agg(r),'[]') into result from (select id,name,enabled,refresh_minutes,collection_permitted,last_success_at,last_error from public.news_sources order by name limit 200) r;
- when 'users' then select coalesce(jsonb_agg(r),'[]') into result from (select id,full_name,case when public.has_permission('users.pii') then email else null end email,status,email_verified_at from public.profiles order by created_at desc limit 100) r;
- when 'audit' then select coalesce(jsonb_agg(r),'[]') into result from (select id,actor_id,case when public.has_permission('users.pii') then actor_email else null end actor_email,action,resource,resource_id,result,created_at from public.admin_audit_logs order by id desc limit 100) r;
- when 'settings' then select coalesce(jsonb_agg(r),'[]') into result from (select key,value from public.website_settings where key in ('site.general','site.maintenance','site.registration') order by key) r;
- when 'navigation' then select coalesce(jsonb_agg(r),'[]') into result from (select id,label,href,sort_order,is_visible,parent_id from public.navigation_items order by sort_order limit 200) r;
- when 'footer' then select coalesce(jsonb_agg(r),'[]') into result from (select id,title,items,sort_order,is_visible from public.footer_sections order by sort_order limit 100) r;
- when 'ads' then select coalesce(jsonb_agg(r),'[]') into result from (select id,campaign_name,advertiser,headline,destination_url,placement,is_active,starts_at,ends_at,impressions,clicks from public.advertisements order by created_at desc limit 100) r;
+ when 'brokers' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,name,short_description,headquarters,website_url,status,last_verified_at,is_sample from public.brokers order by name limit 200) r;
+ when 'sources' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,name,enabled,refresh_minutes,collection_permitted,last_success_at,last_error from public.news_sources order by name limit 200) r;
+ when 'users' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,full_name,case when public.has_permission('users.pii') then email else null end email,status,email_verified_at from public.profiles order by created_at desc limit 100) r;
+ when 'audit' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,actor_id,case when public.has_permission('users.pii') then actor_email else null end actor_email,action,resource,resource_id,result,created_at from public.admin_audit_logs order by id desc limit 100) r;
+ when 'settings' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select key,value from public.website_settings where key in ('site.general','site.maintenance','site.registration') order by key) r;
+ when 'navigation' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,label,href,sort_order,is_visible,parent_id from public.navigation_items order by sort_order limit 200) r;
+ when 'footer' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,title,items,sort_order,is_visible from public.footer_sections order by sort_order limit 100) r;
+ when 'ads' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,campaign_name,advertiser,headline,destination_url,placement,is_active,starts_at,ends_at,impressions,clicks from public.advertisements order by created_at desc limit 100) r;
  when 'intelligence' then
   if to_regclass('public.market_intelligence_health') is null or to_regclass('public.macro_source_health') is null then raise exception 'Collector health schema unavailable'; end if;
-  execute 'select coalesce(jsonb_agg(r),''[]'') from (select ''intelligence'' kind,provider,last_attempt,last_success,last_error from public.market_intelligence_health union all select ''macro'',provider,last_attempt,last_success,last_error from public.macro_source_health order by kind,provider limit 200) r' into result;
+  execute 'select coalesce(jsonb_agg(r),''[]'') from (select ''intelligence'' kind,provider,last_attempt,last_success,last_error from public.market_intelligence_health union all select ''macro'',provider,last_attempt,last_success,last_error from public.macro_source_health order by kind,provider limit 200) r' into v_rows;
  end case;
- return result;
+ return v_rows;
 end $fn$;
 revoke all on function public.fx_admin_module_rows(text) from public,anon,authenticated;
 grant execute on function public.fx_admin_module_rows(text) to authenticated;
