@@ -50,9 +50,17 @@ jobs:
           python tests/e2e/assignment-002-functional.py
   live-read-only:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - run: python tests/assignment-003-live-sources.py
+      - run: python -m pip install playwright==1.52.0 && python -m playwright install --with-deps chromium
+      - name: Real provider embed smoke probe (read-only)
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 >/tmp/fx-provider-probe.log 2>&1 &
+          P=$!
+          trap 'kill "$P" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8766/pages/ >/dev/null && break; sleep 1; done
+          python tests/assignment-003-provider-browser.py
