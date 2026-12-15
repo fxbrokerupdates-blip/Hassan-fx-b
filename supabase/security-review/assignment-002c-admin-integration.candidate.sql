@@ -18,8 +18,8 @@ begin
  when 'users' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,full_name,case when public.has_permission('users.pii') then email else null end email,status,email_verified_at from public.profiles order by created_at desc limit 100) r;
  when 'audit' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,actor_id,case when public.has_permission('users.pii') then actor_email else null end actor_email,action,resource,resource_id,result,created_at from public.admin_audit_logs order by id desc limit 100) r;
  when 'settings' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select key,value from public.website_settings where key in ('site.general','site.maintenance','site.registration') order by key) r;
- when 'navigation' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,label,href,sort_order,is_visible,parent_id from public.navigation_items order by sort_order limit 200) r;
- when 'footer' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,title,items,sort_order,is_visible from public.footer_sections order by sort_order limit 100) r;
+ when 'navigation' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,label,href,sort_order,is_visible,parent_id from public.navigation_items where (not exists(select 1 from public.website_settings where key='site.catalog_version' and value->>'version'='1') or id::text like 'f2002c00-0000-4000-8000-%') order by sort_order limit 200) r;
+ when 'footer' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,title,items,sort_order,is_visible from public.footer_sections where (not exists(select 1 from public.website_settings where key='site.catalog_version' and value->>'version'='1') or starts_with(column_key,'premium_catalog_')) order by sort_order limit 100) r;
  when 'ads' then select coalesce(jsonb_agg(r),'[]') into v_rows from (select id,campaign_name,advertiser,headline,destination_url,placement,is_active,starts_at,ends_at,impressions,clicks from public.advertisements order by created_at desc limit 100) r;
  when 'intelligence' then
   if to_regclass('public.market_intelligence_health') is null or to_regclass('public.macro_source_health') is null then raise exception 'Collector health schema unavailable'; end if;
@@ -91,8 +91,10 @@ begin
   else raise exception 'Use existing validated server settings editor for this key' using errcode='42501';end if;
   update public.website_settings set value=setting,updated_by=auth.uid() where key=p_id;
  when 'navigation' then
+  if exists(select 1 from public.website_settings where key='site.catalog_version' and value->>'version'='1') and target::text not like 'f2002c00-0000-4000-8000-%' then raise exception 'Legacy navigation record is not part of the active catalog' using errcode='42501';end if;
   update public.navigation_items set label=coalesce(p_values->>'label',label),href=coalesce(p_values->>'href',href),sort_order=coalesce((p_values->>'sort_order')::int,sort_order),is_visible=coalesce((p_values->>'is_visible')::boolean,is_visible) where id=target;
  when 'footer' then
+  if exists(select 1 from public.website_settings where key='site.catalog_version' and value->>'version'='1') and not exists(select 1 from public.footer_sections where id=target and starts_with(column_key,'premium_catalog_')) then raise exception 'Legacy footer record is not part of the active catalog' using errcode='42501';end if;
   if p_values ? 'items' then
    if jsonb_typeof(p_values->'items')<>'array' or jsonb_array_length(p_values->'items')>50 then raise exception 'Invalid footer links';end if;
    if exists(select 1 from jsonb_array_elements(p_values->'items') x where jsonb_typeof(x)<>'object' or jsonb_typeof(x->'label') is distinct from 'string' or jsonb_typeof(x->'href') is distinct from 'string' or length(x->>'label')>120 or length(x->>'href')>500 or x->>'href' !~ '^(https://[^[:space:]<>]+|/[a-zA-Z0-9_./?&=%#-]*)$' or x->>'href' like '//%') then raise exception 'Invalid footer link';end if;
