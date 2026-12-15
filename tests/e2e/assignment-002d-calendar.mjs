@@ -1,12 +1,12 @@
 // Real Auth and actual existing calendar collector execution. No intercepted responses.
 import assert from 'node:assert/strict';
-import {readFile,unlink} from 'node:fs/promises';
+import {readFile} from 'node:fs/promises';
 import handler from '../../backend/calendar-api/api/calendar/admin.mjs';
 import {BLS_FEED,BEA_FEED,parseBlsCalendar,parseBeaCalendar} from '../../backend/calendar-api/official-calendar.mjs';
 process.env.FX_LOCAL_ACCEPTANCE='1';
 const file='/tmp/fx-assignment002d-tokens.json';
 const tokens=JSON.parse(await readFile(file,'utf8'));
-await unlink(file);
+// The disposable workflow removes its temporary test data in the final cleanup step.
 async function request(token,body,origin='http://localhost:3100'){
  let code=200,result;
  const req={method:'POST',headers:{origin,...(token?{authorization:'Bearer '+token}:{})},body};
