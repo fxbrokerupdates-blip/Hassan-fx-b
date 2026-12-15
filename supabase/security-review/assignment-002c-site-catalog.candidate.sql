@@ -3,7 +3,7 @@
 begin;
 do $guard$
 begin
- if exists(select 1 from public.website_settings where key='site.catalog_version') or exists(select 1 from public.navigation_items where id::text like 'f2002c00-0000-4000-8000-%') or exists(select 1 from public.footer_sections where column_key like 'premium_catalog_%') then
+ if exists(select 1 from public.website_settings where key='site.catalog_version') or exists(select 1 from public.navigation_items where id::text like 'f2002c00-0000-4000-8000-%') or exists(select 1 from public.footer_sections where starts_with(column_key,'premium_catalog_')) then
  raise exception 'Catalog already exists; refuse to overwrite administrative edits';
  end if;
 end $guard$;
@@ -60,6 +60,6 @@ select 'premium_catalog_legacy_'||c.column_key,c.title,x.items,1000+c.sort_order
 from public.footer_sections c
 cross join lateral (select jsonb_agg(i.value order by i.ord) items from jsonb_array_elements(case when jsonb_typeof(c.items)='array' then c.items else '[]'::jsonb end) with ordinality i(value,ord)
 where i.value->>'href' is not null and i.value->>'href' not in ('/brokers','/brokers/compare','/broker-safety','/category/promotions-bonuses','/markets','/economic-calendar','/news','/economic-data','/trading-tools','/trading-sessions','/free-tools','/partnerships','/about','/contact','/privacy','/terms','/disclaimer')) x
-where c.is_visible and c.column_key not like 'premium_catalog_%' and x.items is not null;
+where c.is_visible and not starts_with(c.column_key,'premium_catalog_') and x.items is not null;
 insert into public.website_settings(key,value,is_public,description) values ('site.catalog_version','{"version":1}',true,'Approved premium navigation/footer catalog activation');
 commit;
