@@ -1,0 +1,115 @@
+{
+  "assignment": "001-E",
+  "run_id": 49548107334,
+  "job_id": 152554691114,
+  "tested_commit": "e6c2dbeedc877e1ca4108741f72634211cf00c40",
+  "engine": "17.12 (Debian 17.12-1.pgdg13+1)",
+  "pass": 24,
+  "total": 24,
+  "previous_concurrency_regression": 10,
+  "new_authorization_regression": 14,
+  "tests": [
+    {
+      "name": "two-session same-version fact import: stale second writer",
+      "result": "PASS"
+    },
+    {
+      "name": "fresh-version exact fact repeat idempotent",
+      "result": "PASS"
+    },
+    {
+      "name": "editorial and profile-wide timestamp unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "whole import rollback after later failure",
+      "result": "PASS"
+    },
+    {
+      "name": "archived broker rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "anonymous execution denied by permissions",
+      "result": "PASS"
+    },
+    {
+      "name": "two-session promotion import serialized and deduplicated",
+      "result": "PASS"
+    },
+    {
+      "name": "promotion remains draft and nonpublic",
+      "result": "PASS"
+    },
+    {
+      "name": "two independent sessions: database unique index rejects duplicate",
+      "result": "PASS"
+    },
+    {
+      "name": "restrictive RLS defeats legacy permissive active policy",
+      "result": "PASS"
+    },
+    {
+      "name": "operator cannot directly overwrite structured facts",
+      "result": "PASS"
+    },
+    {
+      "name": "operator cannot directly fabricate verification timestamp",
+      "result": "PASS"
+    },
+    {
+      "name": "operator cannot directly modify archived broker",
+      "result": "PASS"
+    },
+    {
+      "name": "operator cannot directly insert unattributed or future source",
+      "result": "PASS"
+    },
+    {
+      "name": "operator cannot directly publish unapproved promotion",
+      "result": "PASS"
+    },
+    {
+      "name": "operator cannot directly activate existing promotion",
+      "result": "PASS"
+    },
+    {
+      "name": "operator cannot assume executor role",
+      "result": "PASS"
+    },
+    {
+      "name": "operator cannot replace privileged function",
+      "result": "PASS"
+    },
+    {
+      "name": "real operator function rejects missing approval",
+      "result": "PASS"
+    },
+    {
+      "name": "real operator function rejects future evidence time",
+      "result": "PASS"
+    },
+    {
+      "name": "real operator cannot use function to publish active promotion",
+      "result": "PASS"
+    },
+    {
+      "name": "real operator retains valid guarded execution",
+      "result": "PASS"
+    },
+    {
+      "name": "executor has no login bypass RLS or superuser",
+      "result": "PASS"
+    },
+    {
+      "name": "all preserved data unchanged after bypass attempts",
+      "result": "PASS"
+    }
+  ],
+  "mode": "Disposable PostgreSQL service, real login and concurrent client processes, no persistent DB connection.",
+  "limitations": [
+    "Role ACL prevents direct writes by the dedicated import operator, not by pre-existing independent privileged administrators.",
+    "Trusted operator is responsible for supplying genuinely reviewed approval_reference and approved flags; no independent immutable reviewer ledger is implemented.",
+    "Full production ACL, role membership, triggers, RLS and existing privileged RPC inventory must be reconciled before release. No operator memberships granted on live DB."
+  ]
+}
