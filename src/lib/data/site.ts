@@ -59,12 +59,13 @@ export const getSiteConfig = cache(async (): Promise<SiteConfig> => {
     const flagMap = { ...DEFAULT_FLAGS };
     for (const f of flags.data ?? []) flagMap[f.key] = f.enabled;
 
+    const managedCatalog = (s['site.catalog_version'] as { version?: number } | undefined)?.version === 1;
     return {
       settings: mergedSettings,
       homepage: homepage as unknown as HomepageContent,
       visibility: visibility as Record<HomepageKey, boolean>,
-      nav: nav.data?.length ? (nav.data as NavItem[]) : DEFAULT_NAV,
-      footer: footer.data?.length ? (footer.data as FooterSection[]) : DEFAULT_FOOTER,
+      nav: managedCatalog && !nav.error ? ((nav.data ?? []) as NavItem[]).filter(r => r.id.startsWith('f2002c00-0000-4000-8000-')) : nav.data?.length ? (nav.data as NavItem[]) : DEFAULT_NAV,
+      footer: managedCatalog && !footer.error ? ((footer.data ?? []) as FooterSection[]).filter(r => r.column_key.startsWith('premium_catalog_')) : footer.data?.length ? (footer.data as FooterSection[]) : DEFAULT_FOOTER,
       social: (social.data as SocialLink[]) ?? DEFAULT_SOCIAL,
       categories: cats.data?.length ? (cats.data as Category[]) : DEFAULT_CATEGORIES,
       flags: flagMap,
