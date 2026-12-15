@@ -1,5 +1,7 @@
 // Read only the existing public, RLS-protected production article API.
 import fs from 'node:fs';
+import path from 'node:path';
+import {generatePublicEntries} from './public-entry-generator.mjs';
 import assert from 'node:assert/strict';
 import {validArticle,renderArticle} from './news-article-export.mjs';
 const origin='https://www.forexbrokerupdates.com';
@@ -8,7 +10,8 @@ const api=config.match(/url:\s*['"](https:\/\/[a-z0-9-]+\.supabase\.co)['"]/);
 const key=config.match(/key:\s*['"](sb_publishable_[A-Za-z0-9_-]+)['"]/);
 assert.ok(api&&key,'Only existing public API configuration accepted');
 const fields='slug,title,summary,content,original_url,source_name,original_published_at,published_at,updated_at,noindex,content_origin';
-const legacy=new Set(JSON.parse(fs.readFileSync('seo/public-pages.json','utf8')).pages.map(x=>x.route));
+const manifest=JSON.parse(fs.readFileSync('seo/public-pages.json','utf8'));
+const legacy=new Set(manifest.pages.map(x=>x.route));
 const old=JSON.parse(fs.readFileSync('seo/news-public-articles.json','utf8'));
 const u=new URL(api[1]+'/rest/v1/news_articles');
 for(const [k,v] of Object.entries({select:fields,status:'eq.published',is_sample:'eq.false',content_origin:'eq.original',published_at:'lte.'+new Date().toISOString(),order:'slug.asc',limit:'501'}))u.searchParams.set(k,v);
@@ -27,6 +30,7 @@ assert.equal(new Set(rows.map(a=>a.slug)).size,rows.length);
 // Removal/correction workflow must explicitly reconcile withdrawn records before deployment.
 for(const a of old)assert.ok(rows.some(b=>b.slug===a.slug),'Previously exported article missing: '+a.slug);
 assert.ok(rows.length>=old.length);
+const entries=generatePublicEntries(fs.readFileSync('pages/index.html','utf8'),manifest,rows);
 const indexed=rows.filter(a=>!a.noindex);
 for(const a of rows){
  const dir='news/'+a.slug;
@@ -36,6 +40,8 @@ for(const a of rows){
  fs.writeFileSync(dir+'/index.html',html);
 }
 fs.writeFileSync('seo/news-public-articles.json',JSON.stringify(rows,null,2)+'\n');
+// Rebuild public navigation and crawl links from the same approved article snapshot.
+for(const [file,content] of Object.entries(entries)){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,content);}
 const xml=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[x]));
 fs.writeFileSync('news-articles-sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexed.map(a=>'  <url><loc>'+origin+'/news/'+a.slug+'/</loc><lastmod>'+a.updated_at.slice(0,10)+'</lastmod></url>').join('\n')+'\n</urlset>\n');
 // Only genuinely recent original announcements, and only explicitly indexable articles.

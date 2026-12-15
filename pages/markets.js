@@ -25,7 +25,7 @@ function embed(id,kind,config,label,height,lazy=false){
  widgetCleanup.set(host,cleanup);
  const fail=()=>{observer?.disconnect();clearTimeout(timer);if(host.isConnected&&!disposed)status.textContent='Widget unavailable or blocked. Open the provider link below.';};
  function start(){if(disposed||!host.isConnected)return;visible?.disconnect();status.textContent='Loading provider widget…';
-  observer=new MutationObserver(()=>{const frame=wrapper.querySelector('iframe');if(!frame)return;frame.title=label+' — TradingView';status.textContent='Provider widget loaded. Check quote time, delay and market status inside; live availability is not verified.';observer.disconnect();clearTimeout(timer);});
+  observer=new MutationObserver(()=>{const frame=wrapper.querySelector('iframe');if(!frame)return;frame.title=label+' — TradingView';status.textContent='Provider frame attached. Check quote time, delay and market status inside; live availability is not verified.';observer.disconnect();clearTimeout(timer);});
   observer.observe(wrapper,{childList:true,subtree:true});
   const script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+kind+'.js';script.async=true;script.textContent=JSON.stringify(config);script.addEventListener('error',fail,{once:true});timer=setTimeout(fail,18000);wrapper.append(script);
  }

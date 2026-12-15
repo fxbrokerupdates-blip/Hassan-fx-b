@@ -82,7 +82,7 @@ with sync_playwright() as pw:
   p.select_option('#fx-symbol','bnbusd')
   p.wait_for_url(BASE+'/markets/bnbusd/')
   assert p.locator('link[rel=canonical]').get_attribute('href')=='https://www.forexbrokerupdates.com/markets/bnbusd/'
-  go(p,BASE,'/brokers/','#fx-broker-search',True)
+  go(p,BASE,'/brokers/','.bd-table tbody tr',True)
   # Clean links and query navigation, no hash escape on canonical entry.
   assert p.evaluate("link('/brokers?rated=1')")=="/brokers/?rated=1"
   assert p.evaluate("link('/dashboard')")=="/pages/#/dashboard"
