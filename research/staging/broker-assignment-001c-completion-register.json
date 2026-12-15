@@ -1,0 +1,650 @@
+{
+  "assignment": "001-C",
+  "date": "2026-12-15",
+  "baseline_coverage": 238,
+  "final_coverage": 302,
+  "total_categories": 420,
+  "new_scoped_categories": 64,
+  "remaining_gaps": 118,
+  "added_records_total": 90,
+  "final_incremental_records": [
+    {
+      "slug": "blackbull",
+      "entity": "Black Bull Group Limited",
+      "jurisdiction": "New Zealand",
+      "category": "country_restrictions",
+      "value": "Publisher identifies the domain as owned by Black Bull Group Limited and states that the offering is not intended for EU, UK, India or non-New-Zealand residents; no US or Canada applications accepted. Do not transfer this restriction to separate Seychelles contracts.",
+      "source_url": "https://partners.blackbull.com/en/about/legal/compliance/",
+      "quality": "scoped_publisher_disclosure",
+      "account_type": "Publisher scope as stated",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; indexed retrieval may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "No full profile, licensing, local onboarding or publication approval inferred.",
+      "publication_approved": false
+    },
+    {
+      "slug": "avatrade",
+      "entity": "Ava Trade EU Ltd",
+      "jurisdiction": "Ireland",
+      "category": "withdrawal_methods",
+      "value": "European contracting-entity comparison identifies bank-wire routes via NatWest/Barclays and lists credit card, bank wire and e-payment fee categories. Specific permitted return route and account eligibility still require current contract review.",
+      "source_url": "https://www.avatrade.com/about-avatrade/compare-regulation?aclid=179861919",
+      "quality": "scoped_publisher_disclosure",
+      "account_type": "Publisher scope as stated",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; indexed retrieval may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "No full profile, licensing, local onboarding or publication approval inferred.",
+      "publication_approved": false
+    },
+    {
+      "slug": "hfm",
+      "entity": "HF Markets (SV) Ltd",
+      "jurisdiction": "Saint Vincent and the Grenadines",
+      "category": "withdrawal_methods",
+      "value": "Indexed entity-specific withdrawal conditions state that original deposit payment route is used for withdrawals, with possible alternative routes. Full governing PDF not retrieved; do not treat as completed.",
+      "source_url": "https://www.hfm.com/getTerms?branch=HFSV&lang=en&type=withdrawal_conditions",
+      "quality": "conditional_scope",
+      "account_type": "Publisher scope as stated",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; indexed retrieval may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "No full profile, licensing, local onboarding or publication approval inferred.",
+      "publication_approved": false
+    },
+    {
+      "slug": "blackbull",
+      "entity": null,
+      "jurisdiction": null,
+      "category": "ib_affiliate",
+      "value": "Partner site publishes IB/affiliate pathways and compliance restrictions but does not establish exact contracting entity for the individual partner agreement.",
+      "source_url": "https://partners.blackbull.com/en/about/legal/compliance/",
+      "quality": "conditional_scope",
+      "account_type": "Publisher scope as stated",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; indexed retrieval may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "No full profile, licensing, local onboarding or publication approval inferred.",
+      "publication_approved": false
+    }
+  ],
+  "broker_coverage": [
+    {
+      "slug": "admirals",
+      "before": 9,
+      "newly_covered": [
+        "platforms",
+        "withdrawal_methods",
+        "risk"
+      ],
+      "remaining": [
+        "deposit_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 12,
+      "final_covered": []
+    },
+    {
+      "slug": "avatrade",
+      "before": 3,
+      "newly_covered": [
+        "entity",
+        "deposit_methods",
+        "risk"
+      ],
+      "remaining": [
+        "spreads",
+        "commissions",
+        "leverage",
+        "islamic_swap_free",
+        "withdrawal_time",
+        "ib_affiliate",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 7,
+      "final_covered": [
+        "withdrawal_methods"
+      ]
+    },
+    {
+      "slug": "axi",
+      "before": 8,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "platforms",
+        "withdrawal_methods",
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "islamic_swap_free",
+        "risk"
+      ],
+      "after": 10,
+      "final_covered": []
+    },
+    {
+      "slug": "blackbull",
+      "before": 1,
+      "newly_covered": [
+        "entity",
+        "risk"
+      ],
+      "remaining": [
+        "account_types",
+        "spreads",
+        "commissions",
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "withdrawal_time",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 4,
+      "final_covered": [
+        "country_restrictions"
+      ]
+    },
+    {
+      "slug": "cmc-markets",
+      "before": 9,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "platforms",
+        "risk"
+      ],
+      "after": 11,
+      "final_covered": []
+    },
+    {
+      "slug": "eightcap",
+      "before": 9,
+      "newly_covered": [],
+      "remaining": [
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "deposit_methods",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 9,
+      "final_covered": []
+    },
+    {
+      "slug": "etoro",
+      "before": 4,
+      "newly_covered": [
+        "entity",
+        "account_types",
+        "risk"
+      ],
+      "remaining": [
+        "minimum_deposit",
+        "commissions",
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 7,
+      "final_covered": []
+    },
+    {
+      "slug": "exness",
+      "before": 10,
+      "newly_covered": [],
+      "remaining": [
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "platforms",
+        "risk"
+      ],
+      "after": 12,
+      "final_covered": []
+    },
+    {
+      "slug": "fbs",
+      "before": 11,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "withdrawal_methods",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 11,
+      "final_covered": []
+    },
+    {
+      "slug": "forex-com",
+      "before": 8,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "country_restrictions",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 8,
+      "final_covered": []
+    },
+    {
+      "slug": "fp-markets",
+      "before": 9,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free",
+        "withdrawal_methods",
+        "withdrawal_time",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "risk"
+      ],
+      "after": 10,
+      "final_covered": []
+    },
+    {
+      "slug": "fusion-markets",
+      "before": 2,
+      "newly_covered": [
+        "risk"
+      ],
+      "remaining": [
+        "leverage",
+        "islamic_swap_free",
+        "deposit_methods",
+        "withdrawal_methods",
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "account_types",
+        "minimum_deposit",
+        "spreads",
+        "commissions",
+        "platforms",
+        "ib_affiliate"
+      ],
+      "after": 9,
+      "final_covered": []
+    },
+    {
+      "slug": "fxcm",
+      "before": 7,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "islamic_swap_free",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "platforms"
+      ],
+      "after": 8,
+      "final_covered": []
+    },
+    {
+      "slug": "fxpro",
+      "before": 8,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "minimum_deposit",
+        "leverage",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 8,
+      "final_covered": []
+    },
+    {
+      "slug": "fxtm",
+      "before": 5,
+      "newly_covered": [
+        "entity",
+        "account_types",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "country_restrictions",
+        "risk"
+      ],
+      "remaining": [
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 13,
+      "final_covered": []
+    },
+    {
+      "slug": "go-markets",
+      "before": 8,
+      "newly_covered": [],
+      "remaining": [],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "entity",
+        "account_types",
+        "islamic_swap_free",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "after": 14,
+      "final_covered": []
+    },
+    {
+      "slug": "hfm",
+      "before": 5,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "minimum_deposit",
+        "spreads",
+        "commissions",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 5,
+      "final_covered": []
+    },
+    {
+      "slug": "ic-markets",
+      "before": 12,
+      "newly_covered": [
+        "ib_affiliate",
+        "risk"
+      ],
+      "remaining": [],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 14,
+      "final_covered": []
+    },
+    {
+      "slug": "ig",
+      "before": 6,
+      "newly_covered": [
+        "account_types",
+        "minimum_deposit",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "risk"
+      ],
+      "remaining": [
+        "islamic_swap_free"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "platforms"
+      ],
+      "after": 13,
+      "final_covered": []
+    },
+    {
+      "slug": "interactive-brokers",
+      "before": 5,
+      "newly_covered": [
+        "account_types",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "risk"
+      ],
+      "remaining": [
+        "entity",
+        "leverage",
+        "islamic_swap_free",
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 10,
+      "final_covered": []
+    },
+    {
+      "slug": "justmarkets",
+      "before": 12,
+      "newly_covered": [],
+      "remaining": [],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "ib_affiliate",
+        "risk"
+      ],
+      "after": 14,
+      "final_covered": []
+    },
+    {
+      "slug": "oanda",
+      "before": 10,
+      "newly_covered": [],
+      "remaining": [
+        "leverage",
+        "islamic_swap_free",
+        "ib_affiliate",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 10,
+      "final_covered": []
+    },
+    {
+      "slug": "pepperstone",
+      "before": 11,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "risk"
+      ],
+      "after": 12,
+      "final_covered": []
+    },
+    {
+      "slug": "plus500",
+      "before": 7,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 7,
+      "final_covered": []
+    },
+    {
+      "slug": "saxo",
+      "before": 13,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 13,
+      "final_covered": []
+    },
+    {
+      "slug": "swissquote",
+      "before": 7,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "entity",
+        "risk"
+      ],
+      "after": 9,
+      "final_covered": []
+    },
+    {
+      "slug": "tickmill",
+      "before": 12,
+      "newly_covered": [],
+      "remaining": [
+        "withdrawal_methods"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "risk"
+      ],
+      "after": 13,
+      "final_covered": []
+    },
+    {
+      "slug": "vantage",
+      "before": 7,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 7,
+      "final_covered": []
+    },
+    {
+      "slug": "xm",
+      "before": 7,
+      "newly_covered": [],
+      "remaining": [
+        "spreads",
+        "commissions",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "risk"
+      ],
+      "after": 8,
+      "final_covered": []
+    },
+    {
+      "slug": "xtb",
+      "before": 13,
+      "newly_covered": [],
+      "remaining": [],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "account_types"
+      ],
+      "after": 14,
+      "final_covered": []
+    }
+  ],
+  "remaining_by_category": {
+    "account_types": 8,
+    "commissions": 5,
+    "country_restrictions": 5,
+    "deposit_methods": 10,
+    "entity": 1,
+    "ib_affiliate": 16,
+    "islamic_swap_free": 17,
+    "leverage": 10,
+    "minimum_deposit": 3,
+    "platforms": 9,
+    "risk": 6,
+    "spreads": 4,
+    "withdrawal_methods": 17,
+    "withdrawal_time": 7
+  },
+  "definition": "Newly covered = at least one relevant publisher disclosure scoped to named legal entity; not complete account verification or publication approval. Conditional or unscoped evidence not counted. Source review date only, not full profile verification.",
+  "source_files": [
+    "broker-assignment-001c-gap-evidence.json",
+    "broker-assignment-001c-additional-evidence.json",
+    "broker-assignment-001c-promotion-review.json",
+    "broker-assignment-001c-logo-retrieval.json",
+    "broker-assignment-001c-postgres-results.json",
+    "broker-assignment-001c-guarded-import.sql"
+  ],
+  "logo": {
+    "retrieved": 2,
+    "accepted": 0,
+    "run": 49539930591
+  },
+  "promotion": {
+    "reviewed": 7,
+    "accepted": 0
+  },
+  "postgres": {
+    "engine": "17.12",
+    "pass": 20,
+    "total": 20,
+    "temporary_objects_cleanup_verified": true
+  },
+  "integration_decision": "No production writes authorised. All new records are staged, date-only and not publication-approved. Existing production source-reference schema can accept separately reviewed attributed source rows; full fact values require a separately approved schema/interface decision from Project Manager. Promotion adapter draft-only; no country fields/enforcement in production schema; natural-key concurrency across independent writers requires later design. Two-session concurrency not executed. No full broker verification timestamps set.",
+  "unavailable_or_unconfirmed_policy": "Remaining categories are explicitly unresolved; not inferred absent or unavailable unless official evidence establishes that. No legal advice, current commercial terms or local authorisation inferred.",
+  "additional_cost_usd": 0
+}
