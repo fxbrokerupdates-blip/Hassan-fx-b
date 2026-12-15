@@ -1,0 +1,30 @@
+name: Global economic catalog acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['pages/markets.js','pages/markets.css','pages/member.js','tests/global-macro.test.mjs','tests/global-macro-browser.py','tests/fixtures/global-macro-observed.json','supabase/economic-intelligence/**','.github/workflows/global-macro-acceptance.yml']
+  push:
+    branches: [main]
+    paths: ['pages/markets.js','pages/markets.css','pages/member.js','tests/global-macro.test.mjs','tests/global-macro-browser.py','tests/fixtures/global-macro-observed.json','supabase/economic-intelligence/**','.github/workflows/global-macro-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check pages/markets.js && node --check pages/member.js
+      - run: node --test tests/macro-history.test.mjs tests/global-macro.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0
+      - run: playwright install --with-deps chromium
+      - run: python tests/global-macro-browser.py
