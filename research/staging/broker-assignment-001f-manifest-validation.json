@@ -1,0 +1,13 @@
+{
+  "assignment": "001-F",
+  "manifest_blob_sha": "aabfadc182d1207c9244975858e40b50095a2e2e",
+  "validation": "PASS",
+  "source_blobs_matched": 7,
+  "review_candidates_verified": 903,
+  "held_records_verified": 64,
+  "unique_record_ids": 967,
+  "approved_records": 0,
+  "generated_source_timestamps": 0,
+  "mode": "Executed connector readback and source-to-payload assertions; no SQL execution, no new database regression.",
+  "note": "Manifest counts are individual fact records, not evidence category coverage. Prior scoped evidence has not been freshly re-researched or editorially approved. 001-B separate informal extracts and original inventory remain reference-only."
+}
