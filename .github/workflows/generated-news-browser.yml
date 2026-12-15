@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - run: python -m pip install playwright==1.52.0
       - run: python -m playwright install chromium
       - run: python tests/generated_news_browser.py
