@@ -12,7 +12,7 @@ exec(source.split("with sync_playwright() as p:")[0],fixture)
 ARTICLE=dict(id="00000000-0000-4000-8000-000000000001",slug="qa-old-article",title="QA old article",summary="Fixture summary",content="Fixture content",status="published",news_type="broker",published_at="2026-01-01T00:00:00Z",source_name="Fixture",is_sample=False)
 SDK=r"""
 window.supabase={createClient(){
-let user=null,sub=null;const role=localStorage.getItem('qaRole')||'member';
+let user=null,sub=null;const role=()=>localStorage.getItem('qaRole')||'member';
 const identity=()=>({id:'qa-user',email:'qa@example.invalid'});
 const session=()=>localStorage.getItem('qaSession')==='yes'?{user:identity()}:null;
 const auth={getSession:async()=>({data:{session:session()}}),getUser:async()=>({data:{user:session()?.user||null}}),
@@ -22,7 +22,7 @@ resetPasswordForEmail:async()=>{localStorage.setItem('qaReset','requested');retu
 signOut:async()=>{localStorage.removeItem('qaSession');sub?.('SIGNED_OUT',null);return {}}};
 function from(table){let filters=[],operation='select',payload,single=false,chain;
 let db=JSON.parse(localStorage.getItem('qaDb')||'{}');
-const initial={profiles:[{id:'qa-user',full_name:'QA Member',email:'qa@example.invalid',status:'active'}],user_roles:[{user_id:'qa-user',role_key:role}],user_notifications:[{id:'qa-note',user_id:'qa-user',read_at:null,created_at:'2026-01-01',notifications:{title:'QA notice',body:'Test only',category:'account'}}]};
+const initial={profiles:[{id:'qa-user',full_name:'QA Member',email:'qa@example.invalid',status:'active'}],user_roles:[{user_id:'qa-user',role_key:role()}],user_notifications:[{id:'qa-note',user_id:'qa-user',read_at:null,created_at:'2026-01-01',notifications:{title:'QA notice',body:'Test only',category:'account'}}]};
 function execute(){let rows=db[table]||initial[table]||[],matches=r=>filters.every(([k,v])=>r[k]===v),out;
 if(operation==='select'){out=rows.filter(matches)}
 if(operation==='insert'||operation==='upsert'){let p={id:crypto.randomUUID(),created_at:new Date().toISOString(),enabled:true,...payload};let k=table==='personal_trading_plan'?['user_id']:table==='personal_watchlist'?['user_id','symbol']:table==='saved_content'?['user_id','content_id','content_type']:[];let existing=k.length?rows.find(r=>k.every(x=>r[x]===p[x])):null;if(existing)Object.assign(existing,payload);else rows.push(p);out=[existing||p]}
@@ -31,7 +31,7 @@ if(operation==='delete'){out=rows.filter(matches);rows=rows.filter(r=>!matches(r
 if(operation!=='select'){db[table]=rows;localStorage.setItem('qaDb',JSON.stringify(db))}
 return {data:single?out?.[0]||null:out||[],count:(out||[]).length,error:null}}
 chain=new Proxy({}, {get(_,k){if(k==='then')return (resolve,reject)=>Promise.resolve(execute()).then(resolve,reject);if(k==='single'||k==='maybeSingle')return ()=>{single=true;return chain};if(k==='eq'||k==='is')return (a,b)=>{filters.push([a,b]);return chain};if(['insert','upsert','update','delete'].includes(k))return p=>{operation=k;payload=p;return chain};return ()=>chain}});return chain}
-return {auth,from,rpc:async name=>({data:name==='is_staff'?role!=='member':role==='administrator'?["dashboard.view","users.view","news.view","news.edit","news.publish","sources.manage","health.view","prompts.manage","scripts.manage","ai.use_admin","brokers.manage","content_reports.manage","notifications.manage","homepage.manage","analytics.view","settings.manage"]:role==='editor'?['dashboard.view','news.view','news.edit','news.publish','brokers.manage','content_reports.manage']:[],error:null})}}};
+return {auth,from,rpc:async name=>({data:name==='is_staff'?role()!=='member':role()==='administrator'?["dashboard.view","users.view","news.view","news.edit","news.publish","sources.manage","health.view","prompts.manage","scripts.manage","ai.use_admin","brokers.manage","content_reports.manage","notifications.manage","homepage.manage","analytics.view","settings.manage"]:role()==='editor'?['dashboard.view','news.view','news.edit','news.publish','brokers.manage','content_reports.manage']:[],error:null})}}};
 """
 def intercept(route):
     u=urlsplit(route.request.url)
@@ -104,6 +104,7 @@ with sync_playwright() as pw:
         def logout():go(p,"/logout","[data-auth-form]");go(p,"/dashboard","[data-auth-form]")
         check(label+"logout and private redirect",logout)
         p.evaluate("localStorage.setItem('qaRole','administrator');localStorage.removeItem('qaDb');localStorage.setItem('qaSession','yes')")
+        p.reload(wait_until='domcontentloaded')
         def admin():
             go(p,"/admin/overview",".ws-admin-enterprise");require(p.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"))
             if width==390:
@@ -113,6 +114,7 @@ with sync_playwright() as pw:
             go(p,"/admin/news?status=pending_review","[data-editor]");p.fill("[data-editor] [name=title]","Fixture news");p.fill("[data-editor] [name=summary]","Fixture summary");p.fill("[data-editor] [name=content]","Fixture body");p.locator("[data-editor] [type=submit]").click();text(p,"[data-message]","Saved successfully")
         check(label+"admin article editor submission contract",article_editor)
         p.evaluate("localStorage.setItem('qaRole','editor')")
+        p.reload(wait_until='domcontentloaded')
         def editor_scope():
             go(p,"/admin/overview",".ws-admin-enterprise");require(p.locator("#ws-navigation a[href='#/admin/users']").count()==0);require(p.locator("#ws-navigation a[href='#/admin/news?type=broker']").count()==1);go(p,"/admin/users","h1:has-text('Access denied')")
         check(label+"staff scoped navigation and route denial",editor_scope)
