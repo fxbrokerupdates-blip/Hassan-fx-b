@@ -1,0 +1,142 @@
+{
+  "assignment": "001-C",
+  "reviewed_on": "2026-12-15",
+  "candidate_count": 7,
+  "approved": 0,
+  "records": [
+    {
+      "slug": "tickmill",
+      "candidate": "USD 30 welcome account",
+      "entity": "Tickmill Ltd",
+      "jurisdiction": "Seychelles",
+      "sources": [
+        "https://www.tickmill.com/promotions/welcome-account/",
+        "https://www.tickmill.com/ms/promotions/welcome-account",
+        "https://www.tickmill.com/about/faq/who-is-eligible-for-the-welcome-account"
+      ],
+      "start": null,
+      "end": null,
+      "findings": "Global indexed exclusion list includes India but omits Pakistan; Malay indexed list excludes both India and Pakistan. Eligibility FAQ requires country/entity/account checks. New eligible clients only; 60 days from opening; wallet deposit required before requesting eligible profit transfer. Do not confuse profit with withdrawable bonus.",
+      "regional_decision": "India excluded; Pakistan disputed, hold; Malaysia not independently approved; no positive Asia-wide claim.",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only",
+      "publication_approved": false,
+      "decision": "HOLD",
+      "approved_countries": []
+    },
+    {
+      "slug": "xm",
+      "candidate": "100% deposit bonus",
+      "entity": "XM Global Limited",
+      "jurisdiction": "Belize",
+      "sources": [
+        "https://www.xm.com/en/register",
+        "https://www.xm.com/my/register/profile-account?countryConfiguration=default&gid=1920",
+        "https://www.xm.com/bonus"
+      ],
+      "start": null,
+      "end": null,
+      "findings": "Global English registration advertises $500 cap, Malay registration variant $100 cap. Both are registration disclosures rather than matched current campaign terms; language does not establish residency eligibility.",
+      "regional_decision": "Separate regional caps, no universal value; Pakistan, India and Malaysia eligibility and governing withdrawal conditions unverified.",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only",
+      "publication_approved": false,
+      "decision": "HOLD",
+      "approved_countries": []
+    },
+    {
+      "slug": "vantage",
+      "candidate": "50% + 10% Deposit Bonus",
+      "entity": "Vantage Global Limited",
+      "jurisdiction": "Vanuatu",
+      "sources": [
+        "https://www.vantagemarkets.com/en/promotions/deposit-bonus-5010-v3-tnc/",
+        "https://www.vantagemarkets.com/en/promotions/deposit-bonus-5010-V2-tnc/"
+      ],
+      "start": "2026-06-22",
+      "end": "2026-12-31",
+      "findings": "V3 indexed dates; V2 is distinct (2025-10-01 start); full pages inaccessible. Indexed V3 country restriction includes India; exact applicable version and withdrawal provisions require full terms.",
+      "regional_decision": "Hold all requested target countries; India restricted on retrieved V3 evidence.",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only",
+      "publication_approved": false,
+      "decision": "HOLD",
+      "approved_countries": []
+    },
+    {
+      "slug": "vantage",
+      "candidate": "100% + 25% Deposit Bonus",
+      "entity": "Vantage Global Limited",
+      "jurisdiction": "Vanuatu",
+      "sources": [
+        "https://www.vantagemarkets.com/promotions/deposit-bonus-10025-tnc/",
+        "https://www.vantagemarkets.com/promotions/deposit-bonus-10025/"
+      ],
+      "start": "2026-03-04",
+      "end": "2027-12-31",
+      "findings": "Indexed campaign dates and publisher examples retrieved; some payment methods excluded; full governing terms unavailable.",
+      "regional_decision": "Country eligibility and withdrawal provisions unresolved.",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only",
+      "publication_approved": false,
+      "decision": "HOLD",
+      "approved_countries": []
+    },
+    {
+      "slug": "vantage",
+      "candidate": "150% + 25% Deposit Bonus",
+      "entity": "Vantage Global Limited",
+      "jurisdiction": "Vanuatu",
+      "sources": [
+        "https://www.vantagemarkets.com/promotions/deposit-bonus-15025-tnc/",
+        "https://www.vantagemarkets.com/promotions/deposit-bonus-15025/"
+      ],
+      "start": "2025-06-09",
+      "end": "2027-12-31",
+      "findings": "Indexed terms prohibit combination with specified other bonuses; residency-dependent mechanism; full terms inaccessible. Palau-specific version not treated as universal.",
+      "regional_decision": "Country eligibility and withdrawal provisions unresolved.",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only",
+      "publication_approved": false,
+      "decision": "HOLD",
+      "approved_countries": []
+    },
+    {
+      "slug": "vantage",
+      "candidate": "10% Deposit Power-Up",
+      "entity": "Vantage Global Limited",
+      "jurisdiction": "Vanuatu",
+      "sources": [
+        "https://www.vantagemarkets.com/promotions/deposit-power-up-10-tnc/"
+      ],
+      "start": "2026-06-01",
+      "end": "2026-12-31",
+      "findings": "Indexed dates; certain e-wallet/digital-coin deposits ineligible. Full terms inaccessible.",
+      "regional_decision": "Country eligibility and withdrawal provisions unresolved.",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only",
+      "publication_approved": false,
+      "decision": "HOLD",
+      "approved_countries": []
+    },
+    {
+      "slug": "hfm",
+      "candidate": "Top-up Bonus",
+      "entity": "HF Markets (SV) Ltd",
+      "jurisdiction": "Saint Vincent and the Grenadines",
+      "sources": [
+        "https://www.hfm.com/load_terms?file=HFSV%2F2026-04_HFSV_Top-up_Bonus_04.2026.pdf"
+      ],
+      "start": null,
+      "end": null,
+      "findings": "Indexed April 2026 terms excerpt says withdrawals trigger bonus removal. PDF cannot be opened; no complete governing-document review or screenshot possible.",
+      "regional_decision": "Expiry, country-specific eligibility and full withdrawal clauses remain unresolved.",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only",
+      "publication_approved": false,
+      "decision": "HOLD",
+      "approved_countries": []
+    }
+  ],
+  "global_guard": "Do not activate promotions; existing production schema lacks entity/country enforcement. Hold until exact governing version, timestamp, lawful regional eligibility and publication approval are verified."
+}
