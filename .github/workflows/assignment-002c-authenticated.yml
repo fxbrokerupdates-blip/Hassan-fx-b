@@ -2,13 +2,13 @@ name: Assignment 002-C real isolated backend
 on:
   push:
     branches: [assignment-002-functional-acceptance]
-    paths: ['pages/**','src/lib/admin/audit.ts','supabase/security-review/**','tests/db/fixtures/assignment-002c-personal-schema.sql','tests/e2e/assignment-002c-authenticated.py','.github/workflows/assignment-002c-authenticated.yml','tests/e2e/local-stack/**']
+    paths: ['pages/**','src/lib/admin/audit.ts','supabase/security-review/**','tests/db/fixtures/assignment-002c-personal-schema.sql','tests/e2e/assignment-002c-authenticated.py','tests/e2e/assignment-002c-real-browser.py','.github/workflows/assignment-002c-authenticated.yml','tests/e2e/local-stack/**']
 permissions:
   contents: read
 jobs:
   authenticated:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     env:
       GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
       GOTRUE_SMTP_HOST: 127.0.0.1
@@ -40,6 +40,20 @@ jobs:
         run: |
           source .stack/app.env
           python tests/e2e/assignment-002c-authenticated.py
+      - name: Actual browser acceptance against disposable database
+        run: |
+          source .stack/app.env
+          python -m pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+          curl -fLsS https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js -o pages/qa-supabase.js
+          test -s pages/qa-supabase.js
+          sed -i 's|https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js|qa-supabase.js|' pages/index.html
+          python -c 'import os,json; from pathlib import Path; Path("pages/config.js").write_text("window.FX_CONFIG = Object.freeze("+json.dumps({"url":os.environ["NEXT_PUBLIC_SUPABASE_URL"],"key":os.environ["NEXT_PUBLIC_SUPABASE_ANON_KEY"]})+");")'
+          python -m http.server 3100 --bind 127.0.0.1 >/tmp/fx-real-browser.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in {1..20}; do curl -fsS http://localhost:3100/pages/ >/dev/null && break; sleep 1; done
+          python tests/e2e/assignment-002c-real-browser.py
       - name: Local diagnostics
         if: failure()
         run: |
