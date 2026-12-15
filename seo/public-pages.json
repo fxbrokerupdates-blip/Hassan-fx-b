@@ -530,6 +530,76 @@
         "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
         "publishedDate": "2026-11-25"
       }
+    },
+    {
+      "route": "/market-briefing",
+      "title": "Daily Market Briefing — FX Broker Updates",
+      "description": "Review recent aligned ECB reference-rate changes, economic observations and reported futures positioning. These are historical source observations, not trade recommendations.",
+      "heading": "Daily Market Briefing",
+      "body": "Review recent aligned ECB reference-rate changes, economic observations and reported futures positioning. These are historical source observations, not trade recommendations."
+    },
+    {
+      "route": "/why-market-moving",
+      "title": "Why Markets Are Moving — FX Broker Updates",
+      "description": "Explore the existing source-backed market research summary and recent published financial news. Observed changes do not establish causation.",
+      "heading": "Why Markets Are Moving",
+      "body": "Explore the existing source-backed market research summary and recent published financial news. Observed changes do not establish causation."
+    },
+    {
+      "route": "/smart-market-radar",
+      "title": "Smart Market Radar — FX Broker Updates",
+      "description": "Review the existing market radar for source-backed currency observations, positioning and published developments. Coverage and timing vary.",
+      "heading": "Smart Market Radar",
+      "body": "Review the existing market radar for source-backed currency observations, positioning and published developments. Coverage and timing vary."
+    },
+    {
+      "route": "/before-you-trade",
+      "title": "Before You Trade — FX Broker Updates",
+      "description": "Review existing currency reference observations, economic data and positioning information before trading. These are research inputs, not personalized recommendations.",
+      "heading": "Before You Trade",
+      "body": "Review existing currency reference observations, economic data and positioning information before trading. These are research inputs, not personalized recommendations."
+    },
+    {
+      "route": "/ib-directory",
+      "title": "IB Directory — FX Broker Updates",
+      "description": "Browse available published introducing broker directory records, where supplied. Verify contractual terms with the named entity.",
+      "heading": "IB Directory",
+      "body": "Browse available published introducing broker directory records, where supplied. Verify contractual terms with the named entity."
+    },
+    {
+      "route": "/partnership-compare",
+      "title": "Partnership Comparison — FX Broker Updates",
+      "description": "Compare recorded broker partnership and commission models where information is available. Terms vary by entity and eligibility.",
+      "heading": "Partnership Comparison",
+      "body": "Compare recorded broker partnership and commission models where information is available. Terms vary by entity and eligibility."
+    },
+    {
+      "route": "/free-tools/banner-prompts",
+      "title": "Daily Banner Prompts — FX Broker Updates",
+      "description": "Browse available published banner prompts, subject to the website's existing access controls.",
+      "heading": "Daily Banner Prompts",
+      "body": "Browse available published banner prompts, subject to the website's existing access controls."
+    },
+    {
+      "route": "/free-tools/video-scripts",
+      "title": "Daily Video Scripts — FX Broker Updates",
+      "description": "Browse available published trading video scripts, subject to the website's existing access controls.",
+      "heading": "Daily Video Scripts",
+      "body": "Browse available published trading video scripts, subject to the website's existing access controls."
+    },
+    {
+      "route": "/academy",
+      "title": "Trading Academy — FX Broker Updates",
+      "description": "Explore available trading educational content and learning resources. Content is educational and not personalized investment advice.",
+      "heading": "Trading Academy",
+      "body": "Explore available trading educational content and learning resources. Content is educational and not personalized investment advice."
+    },
+    {
+      "route": "/glossary",
+      "title": "Trading Glossary — FX Broker Updates",
+      "description": "Browse available educational definitions and trading terminology. Verify broker-specific definitions and conditions before trading.",
+      "heading": "Trading Glossary",
+      "body": "Browse available educational definitions and trading terminology. Verify broker-specific definitions and conditions before trading."
     }
   ],
   "profiles": [

@@ -5,7 +5,8 @@ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const manifest=JSON.parse(read('seo/public-pages.json'));
 const template=read('pages/index.html');
 assert.ok(template.includes('<meta name="robots" content="noindex,nofollow">'),'Legacy shared shell must retain noindex');
-const entries=generatePublicEntries(template,manifest);
+const articles=JSON.parse(read('seo/news-public-articles.json'));
+const entries=generatePublicEntries(template,manifest,articles);
 for(const [p,c] of Object.entries(entries)){
  assert.equal(read(p),c,'Generated file drift: '+p);
  if(!p.endsWith('.html'))continue;
@@ -14,6 +15,8 @@ for(const [p,c] of Object.entries(entries)){
  const expected=manifest.origin+'/'+(p==='index.html'?'':p.replace(/index\.html$/,''));
  assert.equal(canonical[0],'<link rel="canonical" href="'+expected+'">',p);
  assert.equal((c.match(/<meta name="robots" content="index,follow">/g)||[]).length,1,p);
+ for(const key of ['og:type','og:title','og:description','og:url','og:image'])assert.equal([...c.matchAll(new RegExp('<meta property="'+key+'"','g'))].length,1,p+' '+key);
+ assert.ok(c.includes('<meta property="og:url" content="'+expected+'">'),p);
  assert.ok(c.includes('<main id="main"')&&c.includes('<h1>')&&c.includes('seo-public-content'),p);
  const json=JSON.parse(c.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(json['@context'],'https://schema.org');
