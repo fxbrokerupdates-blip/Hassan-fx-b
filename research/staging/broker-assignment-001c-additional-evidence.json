@@ -1,0 +1,1056 @@
+{
+  "assignment": "001-C",
+  "date": "2026-12-15",
+  "baseline": 238,
+  "prior_batch_coverage": 271,
+  "additional_records": 36,
+  "additional_scoped_categories": 29,
+  "after_coverage": 300,
+  "remaining_gaps": 120,
+  "new_records": [
+    {
+      "slug": "go-markets",
+      "entity": "GO Markets Pty Ltd (MU)",
+      "jurisdiction": "Mauritius",
+      "account_type": "Product/account scope stated in value",
+      "category": "entity",
+      "value": "Publisher identifies Mauritius company 170969 and FSC investment dealer licence GB19024896; independent register verification remains separate.",
+      "source_url": "https://www.gomarkets.com/en/accounts-and-pricing/account-types",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "go-markets",
+      "entity": "GO Markets Pty Ltd (MU)",
+      "jurisdiction": "Mauritius",
+      "account_type": "Product/account scope stated in value",
+      "category": "account_types",
+      "value": "Standard, GO Plus+, Micro and GO Professional (eligibility/application required).",
+      "source_url": "https://www.gomarkets.com/en/accounts-and-pricing/account-types",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "go-markets",
+      "entity": "GO Markets Pty Ltd (MU)",
+      "jurisdiction": "Mauritius",
+      "account_type": "Product/account scope stated in value",
+      "category": "platforms",
+      "value": "Publisher lists TradingView, MT4, MT5, cTrader and GO TradeX; account compatibility varies.",
+      "source_url": "https://www.gomarkets.com/en/accounts-and-pricing/account-types",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "go-markets",
+      "entity": "GO Markets Pty Ltd (MU)",
+      "jurisdiction": "Mauritius",
+      "account_type": "Product/account scope stated in value",
+      "category": "islamic_swap_free",
+      "value": "MT4 swap-free arrangement requires approval and applies to the profile; 11 days free before daily administration charges apply. Published FX/metals fee $40 per lot; currency and full contract to be checked.",
+      "source_url": "https://www.gomarkets.com/en/swap-free-islamic-account",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "go-markets",
+      "entity": "GO Markets Pty Ltd (MU)",
+      "jurisdiction": "Mauritius",
+      "account_type": "Product/account scope stated in value",
+      "category": "withdrawal_methods",
+      "value": "Publisher lists card, Skrill, Neteller and bank transfer withdrawal routes, subject to country/client portal availability; funds returned to same-name account.",
+      "source_url": "https://www.gomarkets.com/en/accounts-and-pricing/deposits-withdrawals",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "go-markets",
+      "entity": "GO Markets Pty Ltd (MU)",
+      "jurisdiction": "Mauritius",
+      "account_type": "Product/account scope stated in value",
+      "category": "ib_affiliate",
+      "value": "Mauritius publisher offers introducing-broker partnership with commission arrangements; acceptance and exact rate subject to agreement.",
+      "source_url": "https://www.gomarkets.com/en/partnership/ib-program",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "entity": "FMGP Trading Group Pty Ltd",
+      "jurisdiction": "Australia",
+      "account_type": "Product/account scope stated in value",
+      "category": "account_types",
+      "value": "Zero and Classic accounts described on AU offering.",
+      "source_url": "https://fusionmarkets.com/au/Trading/Products-and-accounts",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "entity": "FMGP Trading Group Pty Ltd",
+      "jurisdiction": "Australia",
+      "account_type": "Product/account scope stated in value",
+      "category": "spreads",
+      "value": "Zero account advertised starting at 0.0 pips, variable rather than guaranteed.",
+      "source_url": "https://fusionmarkets.com/au/Trading/Products-and-accounts",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "entity": "FMGP Trading Group Pty Ltd",
+      "jurisdiction": "Australia",
+      "account_type": "Product/account scope stated in value",
+      "category": "commissions",
+      "value": "AU Zero account advertised A$2.25 per side; Classic is spread-based.",
+      "source_url": "https://fusionmarkets.com/au/Trading/Products-and-accounts",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "entity": "FMGP Trading Group Pty Ltd",
+      "jurisdiction": "Australia",
+      "account_type": "Product/account scope stated in value",
+      "category": "minimum_deposit",
+      "value": "AU publisher states no minimum deposit requirement.",
+      "source_url": "https://fusionmarkets.com/au/faq/about-fusion-markets",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "entity": "FMGP Trading Group Pty Ltd",
+      "jurisdiction": "Australia",
+      "account_type": "Product/account scope stated in value",
+      "category": "platforms",
+      "value": "cTrader mobile offered on Zero account, not Classic; separate account required.",
+      "source_url": "https://fusionmarkets.com/au/Platforms/cTrader-Mobile",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "entity": "FMGP Trading Group Pty Ltd",
+      "jurisdiction": "Australia",
+      "account_type": "Product/account scope stated in value",
+      "category": "ib_affiliate",
+      "value": "AU publisher offers IB program; partner commission may be withdrawn by bank wire or transferred to trading account; exact contract/rate not verified.",
+      "source_url": "https://fusionmarkets.com/au/Partnership/Introducing-brokers",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "entity": "FMGP Trading Group Pty Ltd",
+      "jurisdiction": "Australia",
+      "account_type": "Product/account scope stated in value",
+      "category": "islamic_swap_free",
+      "value": "Publisher describes swap-free option, but Australian availability and contracting entity not expressly established in account terms.",
+      "source_url": "https://static.fusionmarkets.com/Trading/Swap-Free-Accounts",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "conditional_scope",
+      "publication_approved": false
+    },
+    {
+      "slug": "axi",
+      "entity": "AxiCorp Financial Services Pty Ltd",
+      "jurisdiction": "Australia / New Zealand",
+      "account_type": "Product/account scope stated in value",
+      "category": "islamic_swap_free",
+      "value": "AU/NZ publisher offers Islamic account; eligibility and fee schedule subject to terms.",
+      "source_url": "https://www.axi.com/au/trading-accounts/islamic-account",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "axi",
+      "entity": "AxiCorp Financial Services Pty Ltd",
+      "jurisdiction": "Australia / New Zealand",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "OTC derivatives can cause loss of initial investment; retail AU/NZ negative balance protection stated; no ownership of underlying asset.",
+      "source_url": "https://www.axi.com/au/trading-accounts/islamic-account",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "ig",
+      "entity": "IG Markets Ltd",
+      "jurisdiction": "United Kingdom",
+      "account_type": "Product/account scope stated in value",
+      "category": "platforms",
+      "value": "UK offering describes web/mobile platforms, MT4, ProRealTime and TradingView; CFD account provider identified as IG Markets Ltd, distinct from spread betting.",
+      "source_url": "https://www.ig.com/uk/trading-platforms?CHID=2",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "exness",
+      "entity": "Exness (KE) Limited",
+      "jurisdiction": "Kenya",
+      "account_type": "Product/account scope stated in value",
+      "category": "platforms",
+      "value": "Kenya site lists MT4, MT5, Exness Trade app and Exness Terminal.",
+      "source_url": "https://www.exness.ke/deposits-and-withdrawals/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "exness",
+      "entity": "Exness (KE) Limited",
+      "jurisdiction": "Kenya",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "Leveraged online forex and CFD trading carries rapid-loss risk; entity serves Kenyan residents and Kenyan-incorporated companies.",
+      "source_url": "https://www.exness.ke/deposits-and-withdrawals/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "exness",
+      "entity": "Exness (KE) Limited",
+      "jurisdiction": "Kenya",
+      "account_type": "Product/account scope stated in value",
+      "category": "withdrawal_methods",
+      "value": "Kenya page advertises Mpesa and global/local payment methods; specific withdrawal method availability and receipt times depend on chosen payment method.",
+      "source_url": "https://www.exness.ke/deposits-and-withdrawals/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "conditional_scope",
+      "publication_approved": false
+    },
+    {
+      "slug": "fp-markets",
+      "entity": "First Prudential Markets Pty Ltd",
+      "jurisdiction": "Australia",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "Australian entity identifies ASIC licence 286354 and advises reviewing PDS and target-market determination for leveraged CFD risks.",
+      "source_url": "https://www.fpmarkets.com/en-au/contact-us/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "fp-markets",
+      "entity": "First Prudential Markets Pty Ltd",
+      "jurisdiction": "Australia",
+      "account_type": "Product/account scope stated in value",
+      "category": "withdrawal_methods",
+      "value": "Indexed AU publisher describes client portal method selection, but full page redirects to Indonesian offering; exact AU methods not established.",
+      "source_url": "https://www.fpmarkets.com/en-au/funding/withdraw-funds/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "conditional_scope",
+      "publication_approved": false
+    },
+    {
+      "slug": "pepperstone",
+      "entity": "Pepperstone Limited",
+      "jurisdiction": "United Kingdom",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "UK publisher warns of rapid leveraged CFD and spread bet losses; FCA registration 684312 stated.",
+      "source_url": "https://pepperstone.com/en-gb",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "tickmill",
+      "entity": "Tickmill UK Ltd",
+      "jurisdiction": "United Kingdom",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "UK retail CFD warning states leveraged trading can cause rapid losses; percentage is dynamic and must be rechecked before display.",
+      "source_url": "https://www.tickmill.com/uk/about/faq/where-is-tickmill-regulated",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "swissquote",
+      "entity": "Swissquote Capital Markets Limited",
+      "jurisdiction": "Cyprus",
+      "account_type": "Product/account scope stated in value",
+      "category": "entity",
+      "value": "EU CFD provider identifies Swissquote Capital Markets Ltd and CySEC licence 422/22; independent register confirmation separate.",
+      "source_url": "https://www.swissquote.com/en-eu/private/trade/products/cfds",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "swissquote",
+      "entity": "Swissquote Capital Markets Limited",
+      "jurisdiction": "Cyprus",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "EU CFD publisher warns of rapid leveraged losses; no claim of suitability.",
+      "source_url": "https://www.swissquote.com/en-eu/private/trade/products/cfds",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "eightcap",
+      "entity": "Eightcap Pty Ltd",
+      "jurisdiction": "Australia",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "Indexed AU risk FAQ describes leveraged CFD losses; direct full-page retrieval unavailable.",
+      "source_url": "https://www.eightcap.com/en-au/faqs/what-are-the-risks-involved-in-cfd-trading/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "conditional_scope",
+      "publication_approved": false
+    },
+    {
+      "slug": "forex-com",
+      "entity": "GAIN Capital Group LLC",
+      "jurisdiction": "United States",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "Indexed US regulation/risk source identified; full page not retrievable, exact risk wording and product scope not confirmed.",
+      "source_url": "https://www.forex.com/en-us/about-us/regulation/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "conditional_scope",
+      "publication_approved": false
+    },
+    {
+      "slug": "oanda",
+      "entity": "OANDA Asia Pacific Pte Ltd",
+      "jurisdiction": "Singapore",
+      "account_type": "Product/account scope stated in value",
+      "category": "leverage",
+      "value": "Singapore retail margin-rate page located; numerical instrument-specific ratios not exposed in retrieved content.",
+      "source_url": "https://www.oanda.com/sg-en/legal/margin-rates-retail/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "conditional_scope",
+      "publication_approved": false
+    },
+    {
+      "slug": "justmarkets",
+      "entity": "Just Global Markets Ltd",
+      "jurisdiction": "Seychelles",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "Publisher warns leveraged financial instruments may cause rapid losses; Seychelles entity identified, FSA licence SD088 stated.",
+      "source_url": "https://justmarkets.com/legal-documents",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "justmarkets",
+      "entity": "Just Global Markets Ltd",
+      "jurisdiction": "Seychelles",
+      "account_type": "Product/account scope stated in value",
+      "category": "ib_affiliate",
+      "value": "Entity-specific legal document index includes introducing broker agreement; commission terms and onboarding acceptance remain separate.",
+      "source_url": "https://justmarkets.com/legal-documents",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "xtb",
+      "entity": "XTB Limited (CY)",
+      "jurisdiction": "Cyprus",
+      "account_type": "Product/account scope stated in value",
+      "category": "account_types",
+      "value": "Cyprus help centre states Standard account only; no Islamic accounts for this entity.",
+      "source_url": "https://www.xtb.com/cy/help-center/trading-account/what-types-of-accounts-do-you-offer",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "fxcm",
+      "entity": "Stratos Markets Limited",
+      "jurisdiction": "United Kingdom",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "Publisher FAQ title indicates application to cancel FCA licence; not evidence cancellation has completed. Current FCA register status and client transition require verification.",
+      "source_url": "https://www.fxcm.com/uk/help/stratos-markets-limited-has-applied-to-cancel-its-fca-licence-how-does-that-affect-fxcms-uk-clients/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "conditional_scope",
+      "publication_approved": false
+    },
+    {
+      "slug": "fxcm",
+      "entity": "Stratos Global LLC",
+      "jurisdiction": "Saint Vincent and the Grenadines",
+      "account_type": "Product/account scope stated in value",
+      "category": "platforms",
+      "value": "International publisher lists MT4; exact account availability must be checked. SVG registration not represented as regulatory authorisation.",
+      "source_url": "https://www.fxcm.com/markets/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "cmc-markets",
+      "entity": "CMC Markets UK plc",
+      "jurisdiction": "United Kingdom",
+      "account_type": "Product/account scope stated in value",
+      "category": "platforms",
+      "value": "UK publisher identifies its Next Generation platform for CFD trading.",
+      "source_url": "https://www.cmcmarkets.com/en-gb/important-information",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "cmc-markets",
+      "entity": "CMC Markets UK plc",
+      "jurisdiction": "United Kingdom",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "UK professional-client classification may remove certain retail protections and reduce mandatory risk disclosures.",
+      "source_url": "https://www.cmcmarkets.com/en-gb/support/faqs/pro",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    },
+    {
+      "slug": "xm",
+      "entity": "XM Global Limited",
+      "jurisdiction": "Belize",
+      "account_type": "Product/account scope stated in value",
+      "category": "risk",
+      "value": "Publisher identifies Belize entity and FSC registration 8557558; specifically directs clients to XM Global risk disclosures; full risk document remains separate.",
+      "source_url": "https://www.xm.com/regulation/",
+      "reviewed_on": "2026-12-15",
+      "verification_precision": "date only; retrieved page/index may predate review",
+      "source_kind": "broker_disclosure",
+      "limitations": "Publisher disclosure only; review contract and local eligibility independently. Source reviewed on 2026-12-15; exact retrieval timestamp not recorded.",
+      "quality": "scoped_publisher_disclosure",
+      "publication_approved": false
+    }
+  ],
+  "broker_coverage": [
+    {
+      "slug": "admirals",
+      "before": 9,
+      "newly_covered": [
+        "platforms",
+        "withdrawal_methods",
+        "risk"
+      ],
+      "remaining": [
+        "deposit_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 12
+    },
+    {
+      "slug": "avatrade",
+      "before": 3,
+      "newly_covered": [
+        "entity",
+        "deposit_methods",
+        "risk"
+      ],
+      "remaining": [
+        "spreads",
+        "commissions",
+        "leverage",
+        "islamic_swap_free",
+        "withdrawal_methods",
+        "withdrawal_time",
+        "ib_affiliate",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 6
+    },
+    {
+      "slug": "axi",
+      "before": 8,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "platforms",
+        "withdrawal_methods",
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "islamic_swap_free",
+        "risk"
+      ],
+      "after": 10
+    },
+    {
+      "slug": "blackbull",
+      "before": 1,
+      "newly_covered": [
+        "entity",
+        "risk"
+      ],
+      "remaining": [
+        "account_types",
+        "spreads",
+        "commissions",
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "withdrawal_time",
+        "ib_affiliate",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 3
+    },
+    {
+      "slug": "cmc-markets",
+      "before": 9,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "platforms",
+        "risk"
+      ],
+      "after": 11
+    },
+    {
+      "slug": "eightcap",
+      "before": 9,
+      "newly_covered": [],
+      "remaining": [
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "deposit_methods",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 9
+    },
+    {
+      "slug": "etoro",
+      "before": 4,
+      "newly_covered": [
+        "entity",
+        "account_types",
+        "risk"
+      ],
+      "remaining": [
+        "minimum_deposit",
+        "commissions",
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 7
+    },
+    {
+      "slug": "exness",
+      "before": 10,
+      "newly_covered": [],
+      "remaining": [
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "platforms",
+        "risk"
+      ],
+      "after": 12
+    },
+    {
+      "slug": "fbs",
+      "before": 11,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "withdrawal_methods",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 11
+    },
+    {
+      "slug": "forex-com",
+      "before": 8,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "country_restrictions",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 8
+    },
+    {
+      "slug": "fp-markets",
+      "before": 9,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free",
+        "withdrawal_methods",
+        "withdrawal_time",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "risk"
+      ],
+      "after": 10
+    },
+    {
+      "slug": "fusion-markets",
+      "before": 2,
+      "newly_covered": [
+        "risk"
+      ],
+      "remaining": [
+        "leverage",
+        "islamic_swap_free",
+        "deposit_methods",
+        "withdrawal_methods",
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "account_types",
+        "minimum_deposit",
+        "spreads",
+        "commissions",
+        "platforms",
+        "ib_affiliate"
+      ],
+      "after": 9
+    },
+    {
+      "slug": "fxcm",
+      "before": 7,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "islamic_swap_free",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "platforms"
+      ],
+      "after": 8
+    },
+    {
+      "slug": "fxpro",
+      "before": 8,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "minimum_deposit",
+        "leverage",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 8
+    },
+    {
+      "slug": "fxtm",
+      "before": 5,
+      "newly_covered": [
+        "entity",
+        "account_types",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "country_restrictions",
+        "risk"
+      ],
+      "remaining": [
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 13
+    },
+    {
+      "slug": "go-markets",
+      "before": 8,
+      "newly_covered": [],
+      "remaining": [],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "entity",
+        "account_types",
+        "islamic_swap_free",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "after": 14
+    },
+    {
+      "slug": "hfm",
+      "before": 5,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "minimum_deposit",
+        "spreads",
+        "commissions",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 5
+    },
+    {
+      "slug": "ic-markets",
+      "before": 12,
+      "newly_covered": [
+        "ib_affiliate",
+        "risk"
+      ],
+      "remaining": [],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 14
+    },
+    {
+      "slug": "ig",
+      "before": 6,
+      "newly_covered": [
+        "account_types",
+        "minimum_deposit",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "risk"
+      ],
+      "remaining": [
+        "islamic_swap_free"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "platforms"
+      ],
+      "after": 13
+    },
+    {
+      "slug": "interactive-brokers",
+      "before": 5,
+      "newly_covered": [
+        "account_types",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "risk"
+      ],
+      "remaining": [
+        "entity",
+        "leverage",
+        "islamic_swap_free",
+        "withdrawal_time"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 10
+    },
+    {
+      "slug": "justmarkets",
+      "before": 12,
+      "newly_covered": [],
+      "remaining": [],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "ib_affiliate",
+        "risk"
+      ],
+      "after": 14
+    },
+    {
+      "slug": "oanda",
+      "before": 10,
+      "newly_covered": [],
+      "remaining": [
+        "leverage",
+        "islamic_swap_free",
+        "ib_affiliate",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 10
+    },
+    {
+      "slug": "pepperstone",
+      "before": 11,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "risk"
+      ],
+      "after": 12
+    },
+    {
+      "slug": "plus500",
+      "before": 7,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 7
+    },
+    {
+      "slug": "saxo",
+      "before": 13,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 13
+    },
+    {
+      "slug": "swissquote",
+      "before": 7,
+      "newly_covered": [],
+      "remaining": [
+        "islamic_swap_free",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "country_restrictions"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "entity",
+        "risk"
+      ],
+      "after": 9
+    },
+    {
+      "slug": "tickmill",
+      "before": 12,
+      "newly_covered": [],
+      "remaining": [
+        "withdrawal_methods"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "risk"
+      ],
+      "after": 13
+    },
+    {
+      "slug": "vantage",
+      "before": 7,
+      "newly_covered": [],
+      "remaining": [
+        "account_types",
+        "leverage",
+        "islamic_swap_free",
+        "platforms",
+        "withdrawal_methods",
+        "ib_affiliate",
+        "risk"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [],
+      "after": 7
+    },
+    {
+      "slug": "xm",
+      "before": 7,
+      "newly_covered": [],
+      "remaining": [
+        "spreads",
+        "commissions",
+        "platforms",
+        "deposit_methods",
+        "withdrawal_methods",
+        "ib_affiliate"
+      ],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "risk"
+      ],
+      "after": 8
+    },
+    {
+      "slug": "xtb",
+      "before": 13,
+      "newly_covered": [],
+      "remaining": [],
+      "comprehensive_verified_at": null,
+      "additional_covered": [
+        "account_types"
+      ],
+      "after": 14
+    }
+  ],
+  "definition": "Newly covered = at least one relevant publisher disclosure scoped to named legal entity; not complete account verification or publication approval. Conditional or unscoped evidence not counted. Source review date only, not full profile verification."
+}
