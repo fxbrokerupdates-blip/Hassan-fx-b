@@ -55,7 +55,13 @@ jobs:
           source .stack/app.env
           python tests/e2e/assignment-002c-authenticated.py
           python tests/e2e/assignment-002d-authenticated.py
+      - name: Authorized calendar collector and live official sources
+        if: always() && steps.authenticated_api.outcome == 'success'
+        run: |
+          source .stack/app.env
+          node tests/e2e/assignment-002d-calendar.mjs
       - name: Actual browser acceptance against disposable database
+        if: always() && steps.authenticated_api.outcome == 'success'
         run: |
           source .stack/app.env
           python -m pip install playwright==1.52.0
@@ -74,11 +80,9 @@ jobs:
           python tests/e2e/assignment-002d-browser.py
           bash tests/e2e/assignment-002d-macro-rehearsal.sh
           python tests/e2e/assignment-002d-macro.py
-      - name: Authorized calendar collector and live official sources
-        if: always() && steps.authenticated_api.outcome == 'success'
-        run: |
-          source .stack/app.env
-          node tests/e2e/assignment-002d-calendar.mjs
+      - name: Remove ephemeral local test data
+        if: always()
+        run: rm -f /tmp/fx-assignment002d-tokens.json
       - name: Local diagnostics
         if: failure()
         run: |
