@@ -99,6 +99,8 @@ for t,p in payloads.items():
 n=rows("user_notifications",at)[0];assert n["notification_id"]==note and rows("user_notifications",bt)==[]
 assert patch("user_notifications",at,"id=eq."+n["id"],{"read_at":"2026-01-01T00:00:00Z"})[0]["read_at"]
 passed("notification ownership and read status persistence")
+# Additional active broker and separate member-B notification for the browser journeys.
+sql("insert into public.brokers(id,slug,name,website_url,status) values ('20000000-0000-4000-8000-000000000009','qa-browser-active','QA Active Browser Broker','https://example.invalid','active'); insert into public.notifications(id,title,category) values ('20000000-0000-4000-8000-000000000010','QA Browser notification','account'); insert into public.user_notifications(notification_id,user_id) values ('20000000-0000-4000-8000-000000000010','"+b+"')")
 def update(module,id,values,token=adm):return rpc("fx_admin_module_update",token,{"p_module":module,"p_id":id,"p_values":values})
 def get(module,token=adm):return rpc("fx_admin_module_rows",token,{"p_module":module})
 def reject(module,id,values,token):denied("/rest/v1/rpc/fx_admin_module_update",token,body={"p_module":module,"p_id":id,"p_values":values})
@@ -152,6 +154,21 @@ passed("analytics permission, retention limit and published-article guard")
 assert update("brokers",bid,{"status":"archived"})["ok"]
 reject("brokers",bid,{"status":"active"},adm)
 passed("broker archive persisted, unapproved activation refused")
+approved="20000000-0000-4000-8000-000000000008"
+sql("insert into public.brokers(id,slug,name,website_url,status,last_verified_at) values ('"+approved+"','admirals','QA approved snapshot','https://example.invalid','archived',now())")
+assert update("brokers",approved,{"status":"active"})["ok"]
+reject("brokers",approved,{"name":"Unreviewed change"},adm)
+assert update("brokers",approved,{"status":"archived"})["ok"]
+assert update("brokers",approved,{"name":"Updated QA snapshot"})["ok"]
+assert sql("select (last_verified_at is null)::text from brokers where id='"+approved+"'")=="true"
+reject("brokers",approved,{"status":"active"},adm)
+passed("approved shortlist reactivation and changed snapshot invalidation")
+health=get("intelligence")
+assert any(r["provider"]=="QA intelligence provider" and r["last_success"] for r in health)
+assert any(r["provider"]=="QA macro provider" and r["last_error"]=="QA synthetic failure" for r in health)
+denied("/rest/v1/rpc/fx_admin_module_rows",at,body={"p_module":"intelligence"})
+passed("collector health retrieval and unauthorized rejection on isolated stored observations")
+
 # GoTrue logout revokes refresh token; an already issued access token can live until expiry.
 ok("/auth/v1/logout",at,"POST")
 denied("/auth/v1/token?grant_type=refresh_token",None,body={"refresh_token":new["refresh_token"]})
