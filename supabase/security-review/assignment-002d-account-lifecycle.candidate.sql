@@ -29,6 +29,16 @@ begin
  execute format('create policy assignment002d_live_session on public.%I as restrictive for all to authenticated using (public.fx_active_session()) with check (public.fx_active_session())',t);
  end loop;
 end $policies$;
+-- Additional existing owner-scoped surfaces. These policies never grant access.
+do $policies$
+declare t text;
+begin
+ foreach t in array array['academy_progress','account_requests','admin_notes','ai_generations','ai_usage_logs','analytics_reports','broker_reviews','collection_items','community_comments','community_post_reports','community_posts','contact_messages','content_reports','daily_user_activity','ib_directory_profiles','ib_partnership_requests','media_library','notification_preferences','notifications','user_collections','user_consents','user_feature_access','user_preferences','user_roles'] loop
+  if to_regclass('public.'||t) is not null then
+   execute format('create policy assignment002d_live_session on public.%I as restrictive for all to authenticated using (public.fx_active_session()) with check (public.fx_active_session())',t);
+  end if;
+ end loop;
+end $policies$;
 -- Require actual active Auth session for privileged application predicates.
 do $patch$
 declare d text;
@@ -39,6 +49,12 @@ begin
  d:=pg_get_functiondef('public.has_role(text)'::regprocedure);
  if strpos(d,'select exists')=0 then raise exception 'Unexpected role function';end if;
  execute replace(d,'select exists','select public.fx_active_session() and exists');
+ d:=pg_get_functiondef('public.is_staff()'::regprocedure);
+ if strpos(d,'select exists')=0 then raise exception 'Unexpected staff function';end if;
+ execute replace(d,'select exists','select public.fx_active_session() and exists');
+ d:=pg_get_functiondef('public.my_permissions()'::regprocedure);
+ if strpos(d,'select case when public.is_super_admin()')=0 then raise exception 'Unexpected permissions projection';end if;
+ execute replace(d,'select case when public.is_super_admin()','select case when not public.fx_active_session() then array[]::text[] when public.is_super_admin()');
 end $patch$;
 -- Single transaction: ban/unban provider account, revoke all target sessions,
 -- update application status and record verified actor. Never resurrect old refresh tokens.
