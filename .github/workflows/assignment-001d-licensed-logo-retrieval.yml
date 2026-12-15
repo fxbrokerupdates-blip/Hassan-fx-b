@@ -1,0 +1,93 @@
+name: Assignment 001-D licensed logo retrieval (review only)
+on:
+  push:
+    branches: ['data/broker-assignment-001-20261215']
+    paths: ['.github/workflows/assignment-001d-licensed-logo-retrieval.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.ref == 'refs/heads/data/broker-assignment-001-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Retrieve only documented Commons copyright candidates; no publication
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import time, urllib.request, urllib.parse, json, base64, hashlib, re, concurrent.futures, html
+          from xml.etree import ElementTree as ET
+          candidates = {
+            'cmc-markets': 'CMC-Markets Logo.png',
+            'eightcap': 'Eightcap-Logo.jpg',
+            'fbs': 'FBS logo 1.jpg',
+            'admirals': 'Admirals logo.svg',
+            'axi': 'Axi logo.svg',
+            'blackbull': 'BlackBull Markets logo.svg',
+            'fp-markets': 'FP Markets logo.svg',
+            'fusion-markets': 'Fusion Markets logo.svg',
+            'go-markets': 'GO Markets logo.svg',
+            'vantage': 'Vantage Markets logo.svg',
+          }
+          UA='FXBrokerUpdates-EditorialAssetReview/1.0 (public repository fxbrokerupdates-blip/Hassan-fx-b; one-off review)'
+          def get(url,limit):
+              u=urllib.parse.urlparse(url)
+              assert u.scheme=='https' and u.hostname in ('commons.wikimedia.org','upload.wikimedia.org')
+              req=urllib.request.Request(url,headers={'User-Agent':UA})
+              with urllib.request.urlopen(req,timeout=12) as r:
+                  assert urllib.parse.urlparse(r.geturl()).hostname in ('commons.wikimedia.org','upload.wikimedia.org')
+                  data=r.read(limit+1)
+                  assert len(data)<=limit, 'size limit'
+                  return data
+          def review(item):
+              slug,name=item
+              out={'slug':slug,'file':name,'publication_accepted':False}
+              try:
+                  api='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode({'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|size|sha1|mime|extmetadata','format':'json','formatversion':'2'})
+                  page=json.loads(get(api,200000))['query']['pages'][0]
+                  info=page['imageinfo'][0]
+                  md=info.get('extmetadata',{})
+                  val=lambda k: html.unescape(re.sub('<[^>]+>','',md.get(k,{}).get('value',''))).strip()
+                  license_name=val('LicenseShortName')
+                  out.update(source_page=info['descriptionurl'],asset_url=info['url'],license=license_name,license_url=val('LicenseUrl'),artist=val('Artist'),credit=val('Credit'),restrictions=val('Restrictions'),width=info['width'],height=info['height'],mime=info['mime'],reported_bytes=info['size'])
+                  if license_name not in ('Public domain','CC0','CC0 1.0','CC BY 4.0','CC BY-SA 4.0','CC BY 3.0','CC BY-SA 3.0'):
+                      raise ValueError('license not on bounded review allowlist')
+                  if not out['artist'] or not out['credit']:
+                      raise ValueError('incomplete attribution')
+                  if info['size']>262144: raise ValueError('exceeds 256 KiB safety limit')
+                  data=get(info['url'],262144)
+                  assert len(data)==info['size'], 'byte length mismatch'
+                  sha1=hashlib.sha1(data).hexdigest()
+                  reported=info['sha1']
+                  assert sha1==reported or int(sha1,16)==int(reported,36), 'checksum mismatch'
+                  if info['mime']=='image/svg+xml':
+                      lower=data.lower()
+                      assert b'<!doctype' not in lower and b'<!entity' not in lower, 'unsafe XML'
+                      tree=ET.fromstring(data)
+                      assert tree.tag.endswith('svg')
+                      for node in tree.iter():
+                          assert node.tag.split('}')[-1].lower() not in ('script','foreignobject','iframe','object','embed','animate','set'), 'unsafe SVG'
+                          for k,v in node.attrib.items():
+                              key=k.split('}')[-1].lower()
+                              assert not key.startswith('on'), 'event handler'
+                              if key=='href': assert v.startswith('#'), 'external reference'
+                              assert not re.search(r'url\s*\(\s*["\']?(?:https?:|data:|//)',v,re.I), 'external URL'
+                  elif info['mime']=='image/png': assert data.startswith(b'\x89PNG\r\n\x1a\n')
+                  elif info['mime']=='image/jpeg': assert data.startswith(b'\xff\xd8\xff') and data.endswith(b'\xff\xd9')
+                  else: raise ValueError('unsupported MIME')
+                  out.update(status='copyright_candidate_retrieved_current_identity_and_trademark_review_pending',sha1=sha1,sha256=hashlib.sha256(data).hexdigest(),base64=base64.b64encode(data).decode())
+              except Exception as e:
+                  out.update(status='held',reason=str(e)[:200])
+              return out
+          for item in candidates.items():
+              result=review(item)
+              b64=result.pop('base64',None)
+              print('LOGO001D '+json.dumps(result,ensure_ascii=True,separators=(',',':')),flush=True)
+              if b64:
+                  for i in range(0,len(b64),10000):
+                      print('BYTES001D '+result['slug']+' '+str(i//10000)+' '+b64[i:i+10000],flush=True)
+              if '429' in result.get('reason',''):
+                  print('RATE_LIMIT_STOP: honor provider restriction; no further downloads',flush=True)
+                  break
+              time.sleep(1.5)
+          PY
