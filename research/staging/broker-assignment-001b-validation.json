@@ -1,0 +1,111 @@
+{
+  "assignment": "001-B",
+  "mode": "offline dry-run; snapshot from existing staging, no database write or SQL execution",
+  "tested_against": "2026-12-15",
+  "script_readback_exact": true,
+  "tests": [
+    {
+      "name": "real manifest: nine held, no writes",
+      "result": "PASS"
+    },
+    {
+      "name": "no duplicate broker scope",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate correction rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "archived broker rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "unsafe path rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "unapproved rights rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "synthetic approval generates scoped compare-and-set only",
+      "result": "PASS"
+    },
+    {
+      "name": "synthetic repeat is idempotent",
+      "result": "PASS"
+    },
+    {
+      "name": "conflicting value rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "rollback requires exact receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "synthetic rollback guarded by new value and timestamp",
+      "result": "PASS"
+    },
+    {
+      "name": "promotion hold enforced",
+      "result": "PASS"
+    },
+    {
+      "name": "30 field records and timestamps not fabricated",
+      "result": "PASS"
+    }
+  ],
+  "actual_plan": [
+    {
+      "slug": "exness",
+      "result": "held",
+      "desired": "images/brokers/exness.webp"
+    },
+    {
+      "slug": "fxpro",
+      "result": "held",
+      "desired": "images/brokers/fxpro.webp"
+    },
+    {
+      "slug": "fxtm",
+      "result": "held",
+      "desired": "images/brokers/fxtm.png"
+    },
+    {
+      "slug": "hfm",
+      "result": "held",
+      "desired": "images/brokers/hfm.webp"
+    },
+    {
+      "slug": "ic-markets",
+      "result": "held",
+      "desired": "images/brokers/ic-markets.png"
+    },
+    {
+      "slug": "oanda",
+      "result": "held",
+      "desired": "images/brokers/oanda.webp"
+    },
+    {
+      "slug": "pepperstone",
+      "result": "held",
+      "desired": "images/brokers/pepperstone.webp"
+    },
+    {
+      "slug": "swissquote",
+      "result": "held",
+      "desired": "images/brokers/swissquote.png"
+    },
+    {
+      "slug": "tickmill",
+      "result": "held",
+      "desired": "images/brokers/tickmill.png"
+    }
+  ],
+  "actual_sql": "-- NO WRITES: no accepted corrections.\n",
+  "limitations": "Snapshot timestamps in synthetic fixture are test-only, not actual production timestamps. A fresh authorized read-only snapshot and reviewed rights approvals are mandatory before applying. PostgreSQL execution not tested.",
+  "pass": 13,
+  "total": 13
+}
