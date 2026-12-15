@@ -52,24 +52,26 @@ async function identity(){
  await initial;if(!client)return null;
  const {data,error}=await client.auth.getUser();if(error||!data.user)return null;
  const user=data.user;
- const [pr,rr]=await Promise.all([client.from('profiles').select('id,full_name,email,status,email_verified_at').eq('id',user.id).maybeSingle(),client.from('user_roles').select('role_key').eq('user_id',user.id)]);
- if(pr.error||rr.error)throw new Error('Account permissions could not be loaded.');
+ const [pr,rr,staff,permissions]=await Promise.all([client.from('profiles').select('id,full_name,email,status,email_verified_at').eq('id',user.id).maybeSingle(),client.from('user_roles').select('role_key').eq('user_id',user.id),client.rpc('is_staff'),client.rpc('my_permissions')]);
+ if(pr.error||rr.error||staff.error||permissions.error)throw new Error('Account permissions could not be loaded.');
  if(!pr.data||pr.data.status!=='active')throw new Error('Your account is not active. Contact support.');
- return {user,profile:pr.data,roles:rr.data.map(x=>x.role_key),admin:rr.data.some(x=>['super_admin','administrator'].includes(x.role_key))};
+ return {user,profile:pr.data,roles:rr.data.map(x=>x.role_key),admin:staff.data===true,permissions:Array.isArray(permissions.data)?permissions.data:[]};
 }
 
 let wsContext;
 const memberLinks=[['/dashboard','Dashboard','⌂'],['/dashboard/watchlist','Watchlist','☆'],['/dashboard/partnerships','IB & Partnerships','↔'],['/dashboard/learning','My Learning','▤'],['/dashboard/community','Community','◇'],['/dashboard/journal','Trading Journal','▤'],['/dashboard/alerts','Price Watch Rules','♧'],['/dashboard/plan','Trading Plan & Risk','◇'],['/dashboard/broker','Broker Updates','▤'],['/dashboard/trading','Trading Updates','▥'],['/dashboard/resources/banner-prompts','Banner Prompts','▧'],['/dashboard/resources/video-scripts','Video Scripts','▷'],['/dashboard/studio','AI Creator Studio','✦'],['/dashboard/brokers','Favourite Brokers','☆'],['/dashboard/saved','Saved Content','◇'],['/dashboard/notifications','Notifications','♧'],['/dashboard/profile','My Profile','♙'],['/dashboard/settings','Account Settings','⚙'],['/logout','Logout','↪']];
 const adminLinks=[['/admin/overview','Dashboard','▦'],['/admin/users','Users & Members','♙'],['/admin/news?type=broker','Broker Updates','▤'],['/admin/news?type=trading','Trading Updates','▥'],['/admin/news?status=pending_review','News Review Queue','▤'],['/admin/sources','News Sources','◎'],['/admin/banners','Banner Prompts','▧'],['/admin/scripts','Video Scripts','▷'],['/admin/studio','AI Creator Studio','✦'],['/admin/brokers','Broker Reviews','☆'],['/admin/partnerships','Partnership Moderation','↔'],['/admin/community','Community Moderation','◇'],['/admin/categories','Categories & Tags','◇'],['/admin/notifications','Notifications','♧'],['/admin/site','Site Management','▣'],['/admin/analytics','Reports & Analytics','▥'],['/admin/settings','Settings','⚙'],['/dashboard','Member Panel','⌂'],['/logout','Logout','↪']];
+const adminRequirements={overview:['dashboard.view'],users:['users.view'],news:['news.view'],sources:['sources.manage','health.view'],banners:['prompts.manage'],scripts:['scripts.manage'],studio:['ai.use_admin'],brokers:['brokers.manage'],partnerships:['brokers.manage'],community:['content_reports.manage'],categories:['news.edit'],notifications:['notifications.manage'],site:['homepage.manage'],analytics:['analytics.view'],settings:['settings.manage']};
+const canAdmin=(ctx,route)=>{const type=route.split('?')[0].split('/')[2]||'overview';const required=adminRequirements[type];return !!(ctx?.admin&&required&&(ctx.roles.includes('super_admin')||required.some(p=>ctx.permissions.includes(p))));};
 function workspace(title,sub,content,adminMode=false){
  routeMode('workspace');
  const ctx=wsContext,route=location.hash.slice(1),path=route.split('?')[0];
  const links=adminMode?adminLinks:memberLinks;
- const person=adminMode?(ctx?.roles.includes('super_admin')?'Super Admin':'Administrator'):(ctx?.profile.full_name||'Member');
+ const person=adminMode?(ctx?.roles.includes('super_admin')?'Super Admin':ctx?.roles.includes('administrator')?'Administrator':'Staff'):(ctx?.profile.full_name||'Member');
  const groups=adminMode?[['Overview',[0,1]],['Editorial',[2,3,4,5,6,7,8]],['Moderation',[9,10,11,12]],['Operations',[13,14,15,16]],['Account',[17,18]]]:[['Overview',[0]],['Trading workspace',[1,5,6,7]],['Research & content',[8,9,13,14]],['Community & resources',[2,3,4,10,11,12]],['Account',[15,16,17,18]]];
  const active=u=>route===u||(route==='/admin'&&u==='/admin/overview')||(path===u&&u!=='/dashboard'&&!u.includes('?'));
  const link=([u,l,k])=>'<a href="#'+u+'" class="'+(active(u)?'active':'')+'" aria-label="'+safe(l)+'" title="'+safe(l)+'"'+(active(u)?' aria-current="page"':'')+'><i aria-hidden="true">'+k+'</i><span>'+safe(l)+'</span></a>';
- const nav=groups.map(([label,indices])=>'<div class="ws-nav-heading">'+safe(label)+'</div>'+indices.map(i=>link(links[i])).join('')).join('');
+ const nav=groups.map(([label,indices])=>{const visible=indices.filter(i=>!adminMode||!links[i][0].startsWith('/admin')||canAdmin(ctx,links[i][0]));return visible.length?'<div class="ws-nav-heading">'+safe(label)+'</div>'+visible.map(i=>link(links[i])).join(''):'';}).join('');
  return '<div class="ws ws-enterprise '+(adminMode?'ws-admin-enterprise':'ws-member-enterprise')+'"><div class="ws-top"><a class="ws-brand" href="#/"><img src="images/logo.png" alt="FX Broker Updates"></a><button class="ws-menu-toggle" type="button" data-ws-menu aria-controls="ws-navigation" aria-expanded="false" aria-label="Open workspace navigation">☰ <span>Menu</span></button><span class="ws-context-tag">'+(adminMode?'Admin Panel':'Member Workspace')+'</span><form class="ws-search" onsubmit="event.preventDefault();location.hash=\'/dashboard/search?q=\'+encodeURIComponent(this.q.value)"><span aria-hidden="true">⌕</span><input name="q" placeholder="Search news…" aria-label="Search news"></form><a class="ws-bell" href="#'+(adminMode?'/admin/notifications':'/dashboard/notifications')+'" aria-label="Notifications">♧</a><a class="ws-person" href="#'+(adminMode?'/admin/settings':'/dashboard/profile')+'" aria-label="'+safe(person)+' account"><i aria-hidden="true">♙</i><span><b>'+safe(person)+'</b><small>'+(adminMode?'Administrator':'Member')+'</small></span></a></div><aside id="ws-navigation" class="ws-side" aria-label="'+(adminMode?'Admin':'Member')+' navigation">'+nav+(ctx?.admin&&!adminMode?'<a href="#/admin">⚙ Admin Panel</a>':'')+'<div class="ws-demo">♛ <div><b>'+(adminMode?'Demo Version':'Free Demo Access')+'</b><small>No payment required</small></div></div></aside><div class="ws-main"><nav class="ws-crumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>›</span><a href="#'+(adminMode?'/admin/overview':'/dashboard')+'">'+(adminMode?'Admin':'Workspace')+'</a>'+(title?'<span>›</span><span>'+safe(title)+'</span>':'')+'</nav>'+(title?'<div class="ws-page-heading"><h1>'+safe(title)+'</h1><p class="member-sub">'+safe(sub)+'</p></div>':'')+content+'<div data-message role="status" aria-live="polite"></div></div></div>';
 }
 function setWorkspaceMenu(open){const ws=root.querySelector('.ws-enterprise'),btn=ws?.querySelector('[data-ws-menu]');if(!btn)return;ws.classList.toggle('ws-menu-open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close workspace navigation':'Open workspace navigation');}
@@ -260,7 +262,7 @@ function editor(type){
 }
 async function admin(ctx,path,id){
  const type=path.split('/')[2]||'overview';
- if(!ctx.admin){root.innerHTML=workspace('Access denied','Admin access is restricted.','<a href="#/dashboard" class="btn gold">Back to Dashboard</a>',false);return;}
+ if(!canAdmin(ctx,path)){root.innerHTML=workspace('Access denied','Admin access is restricted.','<a href="#/dashboard" class="btn gold">Back to Dashboard</a>',false);return;}
  if(type==='studio'){await creatorStudio(ctx,id,true);return;}if(type==='partnerships'){await partnershipAdmin(ctx,id);return;}if(type==='community'){await communityAdmin(ctx,id);return;}
  if(type!=='overview')root.innerHTML=workspace('Admin Panel','Manage published content and free demo accounts.','<div data-admin-area class="admin-area"><p>Loading…</p></div>',true);
  const area=root.querySelector('[data-admin-area]');
@@ -308,7 +310,9 @@ async function admin(ctx,path,id){
    for(const key of ['source_name','original_url','featured_image_url','category_id','closing','cta'])if(key in payload&&!payload[key])payload[key]=null;
    payload.published_at=payload.status==='published'?(editing?.published_at||new Date().toISOString()):null;
    if(type==='news'&&!editing)payload.slug=(payload.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,120)||'article')+'-'+crypto.randomUUID().slice(0,8);
-   const q=editing?client.from(def.table).update(payload).eq('id',editing.id):client.from(def.table).insert(payload);
+   if(type==='news'&&!ctx.roles.includes('super_admin')&&!ctx.permissions.includes('news.edit'))throw Error('You do not have permission to edit news.');
+    if(type==='news'&&!ctx.roles.includes('super_admin')&&!ctx.permissions.includes('news.publish')&&(['published','scheduled'].includes(payload.status)||['published','scheduled'].includes(editing?.status)))throw Error('You do not have permission to publish or edit published news.');
+    const q=editing?client.from(def.table).update(payload).eq('id',editing.id):client.from(def.table).insert(payload);
    const result=await q.select('id').single();if(result.error)throw result.error;
    if(!routeCurrent(id))return;await admin(ctx,path,id);message('Saved successfully.');
   }catch(e){if(routeCurrent(id))message(e.message||'Save failed.',true);}finally{button.disabled=false;}
