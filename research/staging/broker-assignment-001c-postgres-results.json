@@ -1,0 +1,115 @@
+{
+  "assignment": "001-C",
+  "engine": "17.12",
+  "mode": "Development database session-local temporary fixture tables ON COMMIT DROP; temp function explicitly dropped; no persistent schema or data changes; production gate tested before any public access",
+  "results": [
+    {
+      "name": "active promotion prohibited",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "approved synthetic promotion draft only",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "archived broker protection",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "changed promotion conflict protected",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "conflicting existing source preserved",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "date-only evidence rejected",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "duplicate payload rejection",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "editorial and profile timestamp preserved",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "exact evidence attribution and timestamp preserved",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "exact public scope",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "expired promotion rejected",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "future evidence timestamp rejected",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "missing regional approval rejected",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "promotion idempotency",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "public schema authorization gate",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "source idempotency",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "source insertion",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "stale version protection (simulated intervening edit)",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "transaction failure subtransaction rollback",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    },
+    {
+      "name": "unapproved promotion rejected",
+      "result": "PASS",
+      "postgres_version": "17.12"
+    }
+  ],
+  "pass": 20,
+  "total": 20,
+  "limitations": [
+    "Simulated intervening edit tests version check, not two simultaneous sessions. FOR UPDATE serializes cooperating callers.",
+    "Source references store URLs and labels only; detailed facts remain JSON because production lacks profile_facts.",
+    "Draft promotion deterministic UUID and duplicate check cover cooperating adapter; production lacks unique natural key, external independent writer race not fully prevented.",
+    "No actual promotion eligible; synthetic fixture only. Exact reviewed timestamp mandatory; do not synthesize date-only timestamps."
+  ]
+}
