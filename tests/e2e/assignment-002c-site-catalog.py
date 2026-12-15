@@ -29,12 +29,12 @@ with sync_playwright() as pw:
         go(p,"/admin/navigation","[data-resource-row]")
         assert p.locator("[data-resource-row]").count()==40
         pick(p,"Economic Calendar");save(p,"label","Calendar QA "+str(width))
-        go(p,"/","#nav .fx-nav-primary")
+        go(p,"/",".hp-footer")
         p.reload();p.wait_for_function("(v)=>document.querySelector('#nav [data-nav-key=calendar] .fx-nav-primary')?.textContent.trim()===v",arg="Calendar QA "+str(width))
         assert p.locator("#nav .fx-nav-primary").count()==7
         go(p,"/admin/navigation","[data-resource-row]")
         pick(p,"Broker Comparison");save(p,"is_visible",False)
-        go(p,"/","#nav .fx-nav-primary");p.reload();p.wait_for_function("document.querySelector('#nav .fx-nav-primary')!==null")
+        go(p,"/",".hp-footer");p.reload();p.wait_for_function("(v)=>document.querySelector('#nav [data-nav-key=calendar] .fx-nav-primary')?.textContent.trim()===v",arg="Calendar QA "+str(width))
         assert p.locator("#nav [data-nav-key=brokers] a").filter(has_text="Broker Comparison").count()==0
         go(p,"/admin/navigation","[data-resource-row]");pick(p,"Broker Comparison");save(p,"is_visible",True)
         pick(p,"Calendar QA "+str(width));save(p,"label","Economic Calendar")
