@@ -307,6 +307,19 @@ async function adminResource(ctx,type,id,area){
  }
  area.querySelectorAll('[data-resource-row]').forEach(b=>b.onclick=()=>show(Number(b.dataset.resourceRow)));show(0);
 }
+async function adminCalendar(id,area){
+ area.innerHTML='<section class="ws-panel"><h2>Economic Calendar · collection health</h2><p class="member-sub">The existing public calendar API supplies source health and coverage. Refresh checks the published snapshot; it does not start or reconfigure a collector.</p><button type="button" class="btn outline" data-calendar-refresh>Refresh status</button> <a class="btn outline" href="#/economic-calendar">Inspect published calendar</a><div data-calendar-health role="status">Loading…</div></section>';
+ const host=area.querySelector('[data-calendar-health]'),button=area.querySelector('[data-calendar-refresh]');
+ async function load(){button.disabled=true;host.textContent='Loading…';try{
+  const response=await fetch('https://fx-broker-calendar-api.vercel.app/api/calendar/public',{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw Error('Calendar API unavailable');
+  const d=await response.json();if(d.schema!==1||!Array.isArray(d.events)||!d.sourceHealth||typeof d.sourceHealth!=='object')throw Error('Invalid calendar response');
+  if(!routeCurrent(id)||!area.isConnected)return;
+  const sources=Object.entries(d.sourceHealth);
+  host.innerHTML='<p><strong>Published snapshot:</strong> '+safe(d.generatedAt||'Unavailable')+' · '+safe(d.mode||'Unknown')+'</p><p><strong>Published events:</strong> '+d.events.length+'</p>'+ (sources.length?personalTable(['Source','Status','Last success','Events'],sources.map(([name,r])=>'<tr><td>'+safe(name)+'</td><td>'+safe(r?.status||'Unknown')+'</td><td>'+safe(r?.lastSuccess||'—')+'</td><td>'+safe(r?.events??'—')+'</td></tr>')):'<p>No source health returned.</p>');
+ }catch(e){if(routeCurrent(id)&&area.isConnected)host.textContent='Calendar health unavailable. Please retry.';}finally{button.disabled=false;}}
+ button.onclick=load;await load();
+}
 async function adminAnalytics(id,area){
  const end=new Date(),start=new Date(end.getTime()-30*86400000);
  const {data,error}=await client.rpc('analytics_timeseries',{p_from:start.toISOString(),p_to:end.toISOString(),p_bucket:'day'});
@@ -325,7 +338,7 @@ async function admin(ctx,path,id){
  if(adminResourceSpecs[type]){await adminResource(ctx,type,id,area);return;}
  if(type==='analytics'){await adminAnalytics(id,area);return;}
  if(type==='site'){area.innerHTML='<section class="ws-panel"><h2>Site management</h2><div class="ws-tiles">'+adminLinks.filter(x=>['/admin/navigation','/admin/footer','/admin/settings','/admin/ads'].includes(x[0])&&canAdmin(ctx,x[0])).map(x=>tile(x[0],x[1],'Open existing management module',x[2])).join('')+'</div></section>';return;}
- if(type==='calendar'){area.innerHTML='<section class="ws-panel"><h2>Economic Calendar</h2><p>Calendar collection uses the existing separately authorized backend. Administrative mutations are not connected to this application.</p><a class="btn outline" href="#/economic-calendar">Inspect published calendar</a></section>';return;}
+ if(type==='calendar'){await adminCalendar(id,area);return;}
 
  if(type==='overview'){
  const defs=[['profiles','Total Users','♙','/admin/users'],['news_articles','Broker Updates','▤','/admin/news?type=broker','broker'],['news_articles','Trading Updates','▥','/admin/news?type=trading','trading'],['banner_prompts','Banner Prompts','▧','/admin/banners'],['video_scripts','Video Scripts','▷','/admin/scripts']];
