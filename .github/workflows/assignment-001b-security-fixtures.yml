@@ -1,0 +1,38 @@
+name: Assignment 001-B isolated security fixtures
+on:
+  push:
+    branches: [assignment-001b-security-preparation]
+    paths:
+      - '.github/workflows/assignment-001b-security-fixtures.yml'
+      - 'supabase/security-review/assignment-001b-*.candidate.sql'
+      - 'tests/db/assignment-001b-synthetic.sql'
+permissions:
+  contents: read
+jobs:
+  synthetic-postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: disposable-fixture-only
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Execute synthetic security candidate only
+        env:
+          FIXTURE_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec "$FIXTURE_CONTAINER" mkdir -p /tmp/fixture/tests/db /tmp/fixture/supabase/security-review
+          docker cp tests/db/assignment-001b-synthetic.sql "$FIXTURE_CONTAINER:/tmp/fixture/tests/db/"
+          docker cp supabase/security-review/assignment-001b-rpc-hardening.candidate.sql "$FIXTURE_CONTAINER:/tmp/fixture/supabase/security-review/"
+          docker cp supabase/security-review/assignment-001b-extension.candidate.sql "$FIXTURE_CONTAINER:/tmp/fixture/supabase/security-review/"
+          docker exec "$FIXTURE_CONTAINER" psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/fixture/tests/db/assignment-001b-synthetic.sql
