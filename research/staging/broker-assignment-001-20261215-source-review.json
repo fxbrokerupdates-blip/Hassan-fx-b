@@ -1,0 +1,484 @@
+{
+  "as_of": "2026-12-15",
+  "status": "PARTIAL_STAGING_ONLY",
+  "scope": "30 active brokers, no public or database changes",
+  "official_region_evidence": {
+    "india": {
+      "url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235",
+      "list_date": "2025-11-19",
+      "rule": "RBI alert list covers unauthorised forex entities and platforms; not exhaustive; absence is not approval. Brand matches do not establish status of every group entity.",
+      "matches": {
+        "avatrade": "Ava Trade",
+        "etoro": "eToro",
+        "exness": "Exness",
+        "fbs": "FBS",
+        "forex-com": "Forex.com",
+        "fxcm": "FXCM",
+        "fxtm": "FXTM",
+        "hfm": "HF Markets; legacy HotForex also listed",
+        "ic-markets": "IC Markets",
+        "ig": "IG Markets",
+        "xm": "XM",
+        "xtb": "XTB",
+        "tickmill": "Tickmill",
+        "vantage": "Vantage Markets",
+        "fp-markets": "FP Markets",
+        "pepperstone": "Pepperstone",
+        "admirals": "Admiral Market",
+        "blackbull": "BlackBull",
+        "justmarkets": "Just Markets (international domain; not a finding about the EU legal entity)",
+        "fusion-markets": "Fusion Markets"
+      }
+    },
+    "pakistan": {
+      "url": "https://archive.sbp.org.pk/epd/2022/FECL8.htm",
+      "rule": "SBP warns against offshore forex, margin trading and CFD platforms; do not advertise availability based on broker registration or foreign licence."
+    },
+    "malaysia": {
+      "licence_register": "https://www.sc.com.my/regulation/enforcement/investor-alerts/list-of-licenced-intermediaries",
+      "latest_alert_update": "https://www.sc.com.my/resources/media/investor-alert-updates/investor-alert-list-as-at-11122026",
+      "rule": "Exact entity, regulated activity and local licence must be verified; absence from alert list is not approval."
+    }
+  },
+  "broker_region_reviews": [
+    {
+      "slug": "admirals",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "avatrade",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "axi",
+      "india": "not matched in retrieved list; authorization unverified",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "blackbull",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "cmc-markets",
+      "india": "not matched in retrieved list; authorization unverified",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "eightcap",
+      "india": "not matched in retrieved list; authorization unverified",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "etoro",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "exness",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "fbs",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "forex-com",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "fp-markets",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "fusion-markets",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "fxcm",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "fxpro",
+      "india": "not matched in retrieved list; authorization unverified",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "fxtm",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "go-markets",
+      "india": "not matched in retrieved list; authorization unverified",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "hfm",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "review candidates in promotions"
+    },
+    {
+      "slug": "ic-markets",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "ig",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "interactive-brokers",
+      "india": "not matched in retrieved list; authorization unverified",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "justmarkets",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "oanda",
+      "india": "not matched in retrieved list; authorization unverified",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "pepperstone",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "plus500",
+      "india": "not matched in retrieved list; authorization unverified",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "saxo",
+      "india": "not matched in retrieved list; authorization unverified",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "swissquote",
+      "india": "not matched in retrieved list; authorization unverified",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    },
+    {
+      "slug": "tickmill",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "review candidates in promotions"
+    },
+    {
+      "slug": "vantage",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "review candidates in promotions"
+    },
+    {
+      "slug": "xm",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "review candidates in promotions"
+    },
+    {
+      "slug": "xtb",
+      "india": "RBI brand/domain alert match; hold solicitation",
+      "pakistan": "hold offshore FX/CFD solicitation pending lawful eligibility",
+      "malaysia": "exact local authorization not verified",
+      "promotion_status": "not verified; do not infer no offers"
+    }
+  ],
+  "logo_candidates": [
+    {
+      "slug": "admirals",
+      "source": "https://commons.wikimedia.org/wiki/File:Admiral_Markets.png",
+      "note": "2007 historic logo; current Admirals identity not established",
+      "approved": false
+    },
+    {
+      "slug": "avatrade",
+      "source": "https://commons.wikimedia.org/wiki/File:AvaTrade-Logo.png",
+      "note": "file page inaccessible; identity, rights and bytes unverified",
+      "approved": false
+    },
+    {
+      "slug": "axi",
+      "source": "https://www.prnewswire.com/news-releases/axi-secures-fsc-mauritius-licence-bringing-regulated-trading-to-the-worlds-fastest-growing-markets-302803179.html",
+      "note": "existing December 7 inventory candidate predates recorded brand refresh; no reuse",
+      "approved": false
+    },
+    {
+      "slug": "blackbull",
+      "source": "https://blackbull.com/en/trading/instruments/forex/",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false
+    },
+    {
+      "slug": "cmc-markets",
+      "source": "https://commons.wikimedia.org/wiki/File:CMC-Markets_Logo.png",
+      "note": "search index indicates CC BY-SA 4.0; full page, author and bytes not verified",
+      "approved": false
+    },
+    {
+      "slug": "eightcap",
+      "source": "https://www.eightcap.com/en/traders/markets/forex/",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false
+    },
+    {
+      "slug": "etoro",
+      "source": "https://commons.wikimedia.org/wiki/File:EToro_Logo_2026.svg",
+      "note": "512 x 96 listed; full page unavailable, rights unverified",
+      "approved": false
+    },
+    {
+      "slug": "fbs",
+      "source": "https://fbs.com/trading/specs/forex",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false
+    },
+    {
+      "slug": "forex-com",
+      "source": "https://commons.wikimedia.org/wiki/File:Forex.com_Logo.svg",
+      "note": "full page unavailable",
+      "approved": false
+    },
+    {
+      "slug": "fp-markets",
+      "source": "https://commons.wikimedia.org/wiki/File:FP_logo.png",
+      "note": "search candidate; identity and current branding unconfirmed",
+      "approved": false
+    },
+    {
+      "slug": "fusion-markets",
+      "source": "https://fusionmarkets.com/Trading/Forex",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false
+    },
+    {
+      "slug": "fxcm",
+      "source": "https://commons.wikimedia.org/wiki/File:FXCM_logo.svg",
+      "note": "2017 artwork 669 x 187, Commons PD-textlogo and trademark notices, author FXCM/SVG Guanaco; current identity and asset bytes not verified",
+      "approved": false
+    },
+    {
+      "slug": "go-markets",
+      "source": "https://www.gomarkets.com/en/markets/forex-cfds",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false
+    },
+    {
+      "slug": "ig",
+      "source": "https://commons.wikimedia.org/wiki/File:IG_Logo_2026.svg",
+      "note": "file page inaccessible; verify trading firm, not unrelated IG logos",
+      "approved": false
+    },
+    {
+      "slug": "interactive-brokers",
+      "source": "https://commons.wikimedia.org/wiki/File:Interactive_Brokers_Logo_(2014).svg",
+      "note": "2014 historical artwork, Commons PD-textlogo, company website source, current file 425 x 65; current identity and asset bytes not verified",
+      "approved": false
+    },
+    {
+      "slug": "plus500",
+      "source": "https://www.plus500.com/",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false
+    },
+    {
+      "slug": "vantage",
+      "source": "https://www.vantagemarkets.com/",
+      "note": "official site identified, no cleared current artwork found",
+      "approved": false
+    }
+  ],
+  "field_updates": [
+    {
+      "slug": "axi",
+      "field": "withdrawal_processing",
+      "value": "Publisher aims to process withdrawals in 1–2 business days; receipt time depends on payment provider. Malaysian local transfer help article specifies the same processing target, excluding provider time. This is not a licence or onboarding eligibility confirmation.",
+      "scope": "publisher help centre; legal entity applicability still to confirm",
+      "sources": [
+        "https://help.axi.com/en-US/axiv2--axicorp-prod/article/kU4Vz1Tc-why-have-i-not-received-my-withdrawal",
+        "https://help.axi.com/en-US/axiv2--axicorp-prod/article/sIhwr3wI-how-to-withdraw-via-local-money-transfer-malaysia-axi-mobile-app"
+      ]
+    },
+    {
+      "slug": "exness",
+      "field": "withdrawal_processing_and_methods",
+      "value": "Processing times vary by payment method. Current region, verification status, method-specific time and limits are shown in Personal Area. Payment account holder name must match registered legal name; no universal instant-withdrawal promise.",
+      "scope": "publisher help centre; entity-specific application not independently confirmed",
+      "sources": [
+        "https://get.exness.help/hc/en-us/articles/19602193444124-General-withdrawal-rules",
+        "https://get.exness.help/hc/en-us/articles/11865031701532-Available-payment-methods"
+      ]
+    },
+    {
+      "slug": "hfm",
+      "field": "withdrawal_processing_definition",
+      "value": "Publisher distinguishes its review and transmission time from downstream processor settlement; do not equate processing with receipt.",
+      "scope": "international help page; method and entity timing not established",
+      "sources": [
+        "https://www.hfm.com/int/en/funding/withdraw-faqs"
+      ]
+    }
+  ],
+  "promotions": [
+    {
+      "slug": "tickmill",
+      "title": "USD 30 Welcome Account",
+      "entity": "Tickmill Ltd (Seychelles FSA)",
+      "status": "publisher_offer_terms_reviewed; no target-country publication approval",
+      "source_url": "https://www.tickmill.com/promotions/welcome-account/",
+      "terms_url": "https://www.tickmill.com/promotions/welcome-account/",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "New eligible clients only, excludes EU citizens, one account; PK and IN explicitly excluded; MY not established",
+      "conditions": "60-day trading window; 14 additional days to request eligible profit; credit itself non-withdrawable; USD 30–100 eligible profit; ID verification and USD 100 wallet deposit required before transfer; no other promotion on new live MT4 account. Campaign cancellable.",
+      "publishable": false
+    },
+    {
+      "slug": "vantage",
+      "title": "50% + 10% Deposit Bonus",
+      "entity": "Vantage Global Limited (Vanuatu)",
+      "status": "official indexed terms in current date window; full page inaccessible",
+      "source_url": "https://www.vantagemarkets.com/en/promotions/deposit-bonus-5010-v3-tnc/",
+      "terms_url": "https://www.vantagemarkets.com/en/promotions/deposit-bonus-5010-v3-tnc/",
+      "starts_at": "2026-06-22",
+      "ends_at": "2026-12-31",
+      "eligibility": "Client Portal availability and local law; PK/IN/MY not verified",
+      "publishable": false
+    },
+    {
+      "slug": "vantage",
+      "title": "100% + 25% Deposit Bonus",
+      "entity": "Vantage Global Limited (Vanuatu)",
+      "status": "official indexed terms in current date window; full page inaccessible",
+      "source_url": "https://www.vantagemarkets.com/promotions/deposit-bonus-10025-tnc/",
+      "terms_url": "https://www.vantagemarkets.com/promotions/deposit-bonus-10025-tnc/",
+      "starts_at": "2026-03-04",
+      "ends_at": "2027-12-31",
+      "eligibility": "Country and account eligibility unresolved; some e-wallet and digital-coin deposits excluded",
+      "publishable": false
+    },
+    {
+      "slug": "vantage",
+      "title": "150% + 25% Deposit Bonus",
+      "entity": "Vantage Global Limited (Vanuatu)",
+      "status": "official indexed terms in current date window; regional versions differ",
+      "source_url": "https://www.vantagemarkets.com/promotions/deposit-bonus-15025-tnc/",
+      "terms_url": "https://www.vantagemarkets.com/promotions/deposit-bonus-15025-tnc/",
+      "starts_at": "2025-06-09",
+      "ends_at": "2027-12-31",
+      "eligibility": "Country and account eligibility unresolved; regional terms differ; do not merge with other offers",
+      "publishable": false
+    },
+    {
+      "slug": "vantage",
+      "title": "10% Deposit Power-Up",
+      "entity": "Vantage Global Limited (Vanuatu)",
+      "status": "official indexed terms in current date window",
+      "source_url": "https://www.vantagemarkets.com/promotions/deposit-power-up-10-tnc/",
+      "terms_url": "https://www.vantagemarkets.com/promotions/deposit-power-up-10-tnc/",
+      "starts_at": "2026-06-01",
+      "ends_at": "2026-12-31",
+      "eligibility": "Country/account eligibility unresolved; specified e-wallet/digital coin deposits excluded",
+      "publishable": false
+    },
+    {
+      "slug": "xm",
+      "title": "End-of-year deposit bonus",
+      "entity": null,
+      "status": "issuer press release lead; complete governing terms unavailable",
+      "source_url": "https://www.globenewswire.com/news-release/2026/12/02/3413680/0/en/xm-launches-end-of-year-100-deposit-bonus-up-to-500-for-new-traders.html",
+      "terms_url": null,
+      "starts_at": "2026-12-01",
+      "ends_at": "2027-01-04",
+      "eligibility": "New traders per press release; country and entity not established",
+      "publishable": false
+    },
+    {
+      "slug": "hfm",
+      "title": "Top-up Bonus",
+      "entity": "HF Markets (SV) Ltd",
+      "status": "official terms candidate; full conditions and current expiry unverified",
+      "source_url": "https://www.hfm.com/int/my/promotions",
+      "terms_url": "https://www.hfm.com/load_terms?file=HFSV%2F2026-04_HFSV_Top-up_Bonus_04.2026.pdf",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Country eligibility unverified; never infer from Malay-language site",
+      "publishable": false
+    }
+  ],
+  "publication_ready_promotions": 0,
+  "review_notes": [
+    "No promotions may be activated from this file. Date windows do not establish local legality or individual availability.",
+    "Do not fill last_verified_at on the basis of partial review.",
+    "Keep 9 proposed existing local logo paths separate from rights clearance and visual acceptance. No external artwork copied.",
+    "All 30 profiles retain their previous editorial status; data audit is not an editorial approval."
+  ]
+}
