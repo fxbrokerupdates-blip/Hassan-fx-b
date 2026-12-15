@@ -50,6 +50,7 @@ jobs:
           for f in supabase/security-review/assignment-002-member-grants.candidate.sql supabase/security-review/assignment-002-boundaries.candidate.sql supabase/security-review/assignment-002c-active-member.candidate.sql supabase/security-review/assignment-002c-admin-integration.candidate.sql supabase/security-review/assignment-002c-trusted-audit.candidate.sql supabase/security-review/assignment-002d-account-lifecycle.candidate.sql supabase/security-review/assignment-002d-site-settings.candidate.sql; do "${P[@]}" -f "$f"; done
           "${P[@]}" -c "notify pgrst,'reload schema';"
       - name: Real authenticated API and database regression
+        id: authenticated_api
         run: |
           source .stack/app.env
           python tests/e2e/assignment-002c-authenticated.py
@@ -70,7 +71,11 @@ jobs:
           python tests/e2e/assignment-002c-real-browser.py
           psql -X -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f supabase/security-review/assignment-002c-site-catalog.candidate.sql
           python tests/e2e/assignment-002c-site-catalog.py
+          python tests/e2e/assignment-002d-browser.py
+          bash tests/e2e/assignment-002d-macro-rehearsal.sh
+          python tests/e2e/assignment-002d-macro.py
       - name: Authorized calendar collector and live official sources
+        if: always() && steps.authenticated_api.outcome == 'success'
         run: |
           source .stack/app.env
           node tests/e2e/assignment-002d-calendar.mjs
