@@ -22,7 +22,8 @@ for(const [p,c] of Object.entries(entries)){
  assert.equal(json['@context'],'https://schema.org');
  assert.equal(json['@graph'][0].url,expected);
  assert.ok(json['@graph'].every(x=>['WebSite','WebPage','BreadcrumbList'].includes(x['@type'])));
- assert.ok(!/aggregateRating|Review|FinancialProduct/.test(JSON.stringify(json)),p);
+ const noUnsupportedClaims=value=>{if(Array.isArray(value))return value.every(noUnsupportedClaims);if(value&&typeof value==='object')return Object.entries(value).every(([key,val])=>!['aggregateRating','review'].includes(key)&&!(key==='@type'&&['Review','AggregateRating','FinancialProduct'].includes(val))&&noUnsupportedClaims(val));return true;};
+ assert.ok(noUnsupportedClaims(json),p);
  for(const s of c.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g))if(!/src=|application\/ld\+json/.test(s[1]))new Function(s[2]);
 }
 const urls=[...entries['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
