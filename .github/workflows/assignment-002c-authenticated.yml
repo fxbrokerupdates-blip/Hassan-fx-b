@@ -2,7 +2,7 @@ name: Assignment 002-C real isolated backend
 on:
   push:
     branches: [assignment-002-functional-acceptance]
-    paths: ['pages/**','src/lib/admin/audit.ts','supabase/security-review/**','tests/db/fixtures/assignment-002c-*.sql','tests/e2e/assignment-002c-authenticated.py','tests/e2e/assignment-002c-real-browser.py','.github/workflows/assignment-002c-authenticated.yml','tests/e2e/local-stack/**']
+    paths: ['pages/**','src/lib/admin/audit.ts','src/lib/data/site.ts','supabase/security-review/**','tests/db/fixtures/assignment-002c-*.sql','tests/e2e/assignment-002c-authenticated.py','tests/e2e/assignment-002c-real-browser.py','tests/e2e/assignment-002c-site-catalog.py','.github/workflows/assignment-002c-authenticated.yml','tests/e2e/local-stack/**']
 permissions:
   contents: read
 jobs:
@@ -58,6 +58,8 @@ jobs:
           trap 'kill "$PID" || true' EXIT
           for i in {1..20}; do curl -fsS http://localhost:3100/pages/ >/dev/null && break; sleep 1; done
           python tests/e2e/assignment-002c-real-browser.py
+          psql -X -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1 -f supabase/security-review/assignment-002c-site-catalog.candidate.sql
+          python tests/e2e/assignment-002c-site-catalog.py
       - name: Local diagnostics
         if: failure()
         run: |
