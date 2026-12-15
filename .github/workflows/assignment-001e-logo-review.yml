@@ -1,0 +1,30 @@
+name: Assignment 001-E offline review of recovered logo originals
+on:
+  push:
+    branches: [data/broker-assignment-001-20261215]
+    paths: ['.github/workflows/assignment-001e-logo-review.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect existing files without external asset requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v convert
+          python3 - <<'PY'
+          import hashlib, pathlib, subprocess, tempfile, base64, json
+          files=['logo-review-001c/plus500.svg','logo-review-001c/fxcm.svg','logo-review-001d/cmc-markets.png','logo-review-001d/eightcap.jpg']
+          for name in files:
+              p=pathlib.Path('research/staging')/name
+              data=p.read_bytes()
+              print('LOGO001E '+json.dumps({'file':str(p),'size':len(data),'sha256':hashlib.sha256(data).hexdigest()}),flush=True)
+              with tempfile.TemporaryDirectory() as td:
+                  out=pathlib.Path(td)/'preview.png'
+                  subprocess.run(['convert','-background','white',str(p),'-alpha','remove','-alpha','off','-resize','320x150',str(out)],check=True)
+                  b=base64.b64encode(out.read_bytes()).decode()
+                  print('PREVIEW001E '+name+' '+b,flush=True)
+          PY
