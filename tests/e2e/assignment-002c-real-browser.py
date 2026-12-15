@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         check(str(width)+" authenticated admin shell and responsive navigation")
         for module,label,field,value,query in [
             ("brokers","QA edited","name","QA Browser "+str(width),"select name from brokers where slug='qa-real-broker'"),
-            ("sources","QA Source","refresh_minutes",str(40+width%10),"select refresh_minutes from news_sources where name='QA Source'"),
+            ("sources","QA Source","refresh_minutes",str(40+width//100),"select refresh_minutes from news_sources where name='QA Source'"),
             ("navigation","QA nav edited","label","QA Navigation "+str(width),"select label from navigation_items where id='20000000-0000-4000-8000-000000000004'"),
             ("footer","QA footer edited","title","QA Footer "+str(width),"select title from footer_sections where column_key='qa-col'"),
             ("ads","QA campaign","headline","QA Advert "+str(width),"select headline from advertisements where campaign_name='QA campaign'")]:
