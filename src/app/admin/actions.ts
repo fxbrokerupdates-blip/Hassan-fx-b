@@ -93,6 +93,12 @@ export async function saveSettingAction(key: string, _: AdminState, fd: FormData
   const parsed = schema.safeParse(value);
   if (!parsed.success) return { error: `${parsed.error.issues[0]?.path.join(".")}: ${parsed.error.issues[0]?.message}` };
   const supabase = await createSupabaseServer();
+  if (key.startsWith("site.") || key === "content.access") {
+    const {data,error} = await supabase.rpc("fx_admin_module_update",{p_module:"settings",p_id:key,p_values:{value:parsed.data}});
+    if(error||data?.ok!==true)return {error:error?.message??"Setting rejected."};
+    revalidatePath("/", "layout");
+    return {ok:true,message:"Settings saved."};
+  }
   const viewer = await getViewer();
   const { error } = await supabase.from("website_settings").upsert({ key, value: parsed.data, is_public: PUBLIC_KEYS.has(key), updated_by: viewer?.id });
   if (error) return { error: error.message };
