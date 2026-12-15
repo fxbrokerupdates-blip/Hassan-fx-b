@@ -44,7 +44,7 @@ end $patch$;
 -- update application status and record verified actor. Never resurrect old refresh tokens.
 create or replace function fx_admin_private.account_lifecycle(p_target uuid,p_action text,p_reason text default null)
 returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
-declare state text; old_ban timestamptz; revoked integer; changed integer;
+declare state text; old_ban timestamptz; v_revoked integer; changed integer;
 begin
  if auth.uid() is null or not public.fx_active_session() or not public.is_staff() or not public.has_permission('users.manage')
  or p_target is null or p_target=auth.uid() or p_action is null or p_action not in ('suspend','restore','revoke_sessions')
@@ -65,7 +65,7 @@ begin
  -- Delete tokens before sessions for both legacy and HMAC refresh-token implementations.
  update auth.refresh_tokens set revoked=true,updated_at=now() where user_id=p_target::text and not revoked;
  delete from auth.sessions where user_id=p_target;
- get diagnostics revoked=row_count;
+ get diagnostics v_revoked=row_count;
  if p_action<>'revoke_sessions' then
   update public.profiles set status=case when p_action='suspend' then 'suspended' else 'active' end,
   suspended_reason=case when p_action='suspend' then coalesce(nullif(left(btrim(p_reason),300),''),'Administrative suspension') else null end where id=p_target;
@@ -73,8 +73,8 @@ begin
   if changed<>1 then raise exception 'Profile update failed';end if;
  end if;
  insert into public.admin_audit_logs(actor_id,actor_email,action,resource,resource_id,summary,result)
- values(auth.uid(),(select email from public.profiles where id=auth.uid()),p_action,'profiles',p_target::text,jsonb_build_object('sessions_revoked',revoked),'success');
- return jsonb_build_object('ok',true,'sessions_revoked',revoked);
+ values(auth.uid(),(select email from public.profiles where id=auth.uid()),p_action,'profiles',p_target::text,jsonb_build_object('sessions_revoked',v_revoked),'success');
+ return jsonb_build_object('ok',true,'sessions_revoked',v_revoked);
 end $fn$;
 revoke all on function fx_admin_private.account_lifecycle(uuid,text,text) from public,anon,authenticated,service_role;
 create or replace function public.fx_admin_account_lifecycle(p_target uuid,p_action text,p_reason text default null)
