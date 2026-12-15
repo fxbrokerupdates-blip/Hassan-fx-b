@@ -32,7 +32,7 @@ grant execute on function public.fx_admin_module_rows(text) to authenticated;
 
 create or replace function public.fx_admin_module_update(p_module text,p_id text,p_values jsonb)
 returns jsonb language plpgsql security definer set search_path=pg_catalog,public,pg_temp as $fn$
-declare perm text; allowed text[]; k text; v text; target uuid; changed int; current_status text; setting jsonb;
+declare perm text; allowed text[]; k text; v text; target uuid; changed int; current_status text; current_slug text; approved_at timestamptz; editing_fields boolean; setting jsonb;
 begin
  perm:=case p_module when 'brokers' then 'brokers.manage' when 'sources' then 'sources.manage'
  when 'users' then 'users.manage' when 'settings' then 'settings.manage'
@@ -58,13 +58,20 @@ begin
  if p_module<>'settings' then target:=p_id::uuid;end if;
  case p_module
  when 'brokers' then
-  select status into current_status from public.brokers where id=target for update;
-  if p_values ? 'status' then
-   if p_values->>'status' not in ('active','archived') then raise exception 'Invalid broker status';end if;
-   -- Do not manufacture editorial approval or activate an unreviewed archived profile.
-   if p_values->>'status'='active' and current_status is distinct from 'active' then raise exception 'Activation requires existing editorial release approval';end if;
+  select b.status,b.slug,b.last_verified_at,((p_values?'name' and b.name is distinct from p_values->>'name') or (p_values?'short_description' and b.short_description is distinct from p_values->>'short_description') or (p_values?'headquarters' and b.headquarters is distinct from p_values->>'headquarters') or (p_values?'website_url' and b.website_url is distinct from p_values->>'website_url'))
+  into current_status,current_slug,approved_at,editing_fields from public.brokers b where b.id=target for update;
+  if p_values ? 'status' and p_values->>'status' not in ('active','archived') then raise exception 'Invalid broker status';end if;
+  -- Preserve the original 30-broker release boundary and existing approval timestamp.
+  -- This operation cannot create an approval. Editing invalidates a previously reviewed snapshot.
+  if editing_fields and approved_at is not null and current_status='active' and coalesce(p_values->>'status','active')<>'archived' then
+   raise exception 'Archive the approved profile before changing its reviewed content';
   end if;
-  update public.brokers set name=coalesce(p_values->>'name',name),short_description=coalesce(p_values->>'short_description',short_description),headquarters=coalesce(p_values->>'headquarters',headquarters),website_url=coalesce(p_values->>'website_url',website_url),status=coalesce(p_values->>'status',status) where id=target and not is_sample;
+  if p_values->>'status'='active' and current_status is distinct from 'active' then
+   if editing_fields or approved_at is null or not isfinite(approved_at) or approved_at>now()
+      or current_slug not in ('admirals','avatrade','axi','blackbull','cmc-markets','eightcap','etoro','exness','fbs','forex-com','fp-markets','fusion-markets','fxcm','fxpro','fxtm','go-markets','hfm','ic-markets','ig','interactive-brokers','justmarkets','oanda','pepperstone','plus500','saxo','swissquote','tickmill','vantage','xm','xtb')
+   then raise exception 'Activation requires existing editorial release approval';end if;
+  end if;
+  update public.brokers set name=coalesce(p_values->>'name',name),short_description=coalesce(p_values->>'short_description',short_description),headquarters=coalesce(p_values->>'headquarters',headquarters),website_url=coalesce(p_values->>'website_url',website_url),status=coalesce(p_values->>'status',status),last_verified_at=case when editing_fields then null else last_verified_at end where id=target and not is_sample;
  when 'sources' then
   if p_values ? 'refresh_minutes' and (p_values->>'refresh_minutes')::int not between 2 and 1440 then raise exception 'Refresh interval must be 2–1440';end if;
   update public.news_sources set enabled=coalesce((p_values->>'enabled')::boolean,enabled),refresh_minutes=coalesce((p_values->>'refresh_minutes')::int,refresh_minutes)
