@@ -1,0 +1,104 @@
+\set ON_ERROR_STOP on
+-- Fresh, disposable PostgreSQL only. NO real production data or connection.
+-- Stubs validate candidate signature compatibility and ACL preservation, not business RPC behavior.
+create role anon nologin;
+create role authenticated nologin;
+create role service_role nologin;
+create schema auth;
+create schema extensions;
+revoke create on schema public from public,anon,authenticated;
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+grant usage on schema auth to anon,authenticated;
+create table public.profiles(id uuid primary key,status text);
+create table public.user_roles(user_id uuid,role_key text,primary key(user_id,role_key));
+create function public.is_trusted_backend() returns boolean language sql stable set search_path=pg_catalog as $$select coalesce(nullif(current_setting('role',true),'none'),session_user::text) in ('postgres','service_role','supabase_admin','supabase_auth_admin')$$;
+create function public.is_super_admin() returns boolean language sql stable security definer set search_path=pg_catalog as $$select exists(select 1 from public.user_roles r join public.profiles p on p.id=r.user_id where r.user_id=auth.uid() and r.role_key='super_admin' and p.status='active')$$;
+create function public.has_role(p_role text) returns boolean language sql stable security definer set search_path=public as $$select exists(select 1 from public.user_roles where user_id=auth.uid() and role_key=p_role)$$;
+create function public.has_permission(text) returns boolean language sql stable security definer set search_path=public as $$select false$$;
+create function public.is_staff() returns boolean language sql stable security definer set search_path=public as $$select false$$;
+create function public.protect_role_changes() returns trigger language plpgsql security definer set search_path=public as $$begin return coalesce(new,old);end$$;
+create trigger user_roles_protect before insert or update or delete on public.user_roles for each row execute function public.protect_role_changes();
+grant select,insert,update,delete on public.user_roles to authenticated;
+create function public.admin_overview_stats(integer) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.admin_overview_stats(integer) from public;
+create function public.analytics_breakdown(timestamptz,timestamptz,text,integer) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.analytics_breakdown(timestamptz,timestamptz,text,integer) from public;
+create function public.analytics_feature_popularity(timestamptz,timestamptz) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.analytics_feature_popularity(timestamptz,timestamptz) from public;
+create function public.analytics_funnel(timestamptz,timestamptz) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.analytics_funnel(timestamptz,timestamptz) from public;
+create function public.analytics_heatmap(timestamptz,timestamptz) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.analytics_heatmap(timestamptz,timestamptz) from public;
+create function public.analytics_retention(date,date) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.analytics_retention(date,date) from public;
+create function public.analytics_timeseries(timestamptz,timestamptz,text) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.analytics_timeseries(timestamptz,timestamptz,text) from public;
+create function public.analytics_top_pages(timestamptz,timestamptz,integer) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.analytics_top_pages(timestamptz,timestamptz,integer) from public;
+create function public.assert_permission(text) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.assert_permission(text) from public;
+create function public.broker_follower_stats() returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.broker_follower_stats() from public;
+create function public.compute_retention_cohorts(text,integer) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.compute_retention_cohorts(text,integer) from public;
+create function public.content_performance(text,date,date,text,integer) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.content_performance(text,date,date,text,integer) from public;
+create function public.deliver_notification(uuid) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.deliver_notification(uuid) from public;
+create function public.get_leaderboard(date,date,text,text,text,text,integer,integer) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.get_leaderboard(date,date,text,text,text,text,integer,integer) from public;
+create function public.get_live_visitors(integer) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.get_live_visitors(integer) from public;
+create function public.log_admin_action(text,text,text,jsonb,text) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.log_admin_action(text,text,text,jsonb,text) from public;
+create function public.my_permissions() returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.my_permissions() from public;
+create function public.notification_stats(uuid) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.notification_stats(uuid) from public;
+create function public.segment_user_ids(jsonb) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.segment_user_ids(jsonb) from public;
+create function public.user_analytics_summary(uuid) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.user_analytics_summary(uuid) from public;
+create function public.ensure_today_rollup() returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.ensure_today_rollup() from public;
+create function public.analytics_rollup_day(date) returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.analytics_rollup_day(date) from public;
+create function public.refresh_engagement_scores() returns integer language sql security definer set search_path=public as $$select 1$$; revoke all on function public.refresh_engagement_scores() from public;
+grant execute on function public.admin_overview_stats(integer) to authenticated;
+grant execute on function public.analytics_breakdown(timestamptz,timestamptz,text,integer) to authenticated;
+grant execute on function public.analytics_feature_popularity(timestamptz,timestamptz) to authenticated;
+grant execute on function public.analytics_funnel(timestamptz,timestamptz) to authenticated;
+grant execute on function public.analytics_heatmap(timestamptz,timestamptz) to authenticated;
+grant execute on function public.analytics_retention(date,date) to authenticated;
+grant execute on function public.analytics_timeseries(timestamptz,timestamptz,text) to authenticated;
+grant execute on function public.analytics_top_pages(timestamptz,timestamptz,integer) to authenticated;
+grant execute on function public.assert_permission(text) to authenticated;
+grant execute on function public.broker_follower_stats() to authenticated;
+grant execute on function public.compute_retention_cohorts(text,integer) to authenticated;
+grant execute on function public.content_performance(text,date,date,text,integer) to authenticated;
+grant execute on function public.deliver_notification(uuid) to authenticated;
+grant execute on function public.get_leaderboard(date,date,text,text,text,text,integer,integer) to authenticated;
+grant execute on function public.get_live_visitors(integer) to authenticated;
+grant execute on function public.log_admin_action(text,text,text,jsonb,text) to authenticated;
+grant execute on function public.my_permissions() to authenticated;
+grant execute on function public.notification_stats(uuid) to authenticated;
+grant execute on function public.segment_user_ids(jsonb) to authenticated;
+grant execute on function public.user_analytics_summary(uuid) to authenticated;
+create extension pg_trgm with schema public;
+create table public.trgm_fixture(name text);
+create index trgm_fixture_idx on public.trgm_fixture using gin(name public.gin_trgm_ops);
+insert into public.profiles values ('10000000-0000-4000-8000-000000000001','active'),('10000000-0000-4000-8000-000000000002','suspended'),('10000000-0000-4000-8000-000000000003','active'),('10000000-0000-4000-8000-000000000004','active');
+insert into public.user_roles values ('10000000-0000-4000-8000-000000000001','super_admin'),('10000000-0000-4000-8000-000000000002','administrator'),('10000000-0000-4000-8000-000000000003','member'),('10000000-0000-4000-8000-000000000004','administrator');
+\ir ../../supabase/security-review/assignment-001b-rpc-hardening.candidate.sql
+\ir ../../supabase/security-review/assignment-001b-extension.candidate.sql
+begin;
+do $test$ declare sig text;begin
+ foreach sig in array array['public.admin_overview_stats(integer)','public.analytics_breakdown(timestamptz,timestamptz,text,integer)','public.analytics_feature_popularity(timestamptz,timestamptz)','public.analytics_funnel(timestamptz,timestamptz)','public.analytics_heatmap(timestamptz,timestamptz)','public.analytics_retention(date,date)','public.analytics_timeseries(timestamptz,timestamptz,text)','public.analytics_top_pages(timestamptz,timestamptz,integer)','public.assert_permission(text)','public.broker_follower_stats()','public.compute_retention_cohorts(text,integer)','public.content_performance(text,date,date,text,integer)','public.deliver_notification(uuid)','public.get_leaderboard(date,date,text,text,text,text,integer,integer)','public.get_live_visitors(integer)','public.log_admin_action(text,text,text,jsonb,text)','public.my_permissions()','public.notification_stats(uuid)','public.segment_user_ids(jsonb)','public.user_analytics_summary(uuid)'] loop
+  if has_function_privilege('anon',sig,'EXECUTE') or not has_function_privilege('authenticated',sig,'EXECUTE') then raise exception 'ACL changed: %',sig;end if;
+ end loop;
+ if not exists(select 1 from pg_extension e join pg_namespace n on n.oid=e.extnamespace where e.extname='pg_trgm' and n.nspname='extensions') then raise exception 'Extension relocation failed';end if;
+ if not exists(select 1 from pg_index where indexrelid='public.trgm_fixture_idx'::regclass and indisvalid and indisready) then raise exception 'Index invalid after relocation';end if;
+ if extensions.similarity('abc','abc')<>1 then raise exception 'Extension function unavailable';end if;
+end $test$;
+set local role anon;
+select set_config('request.jwt.claim.sub','',true);
+do $$begin if public.has_role('super_admin') then raise exception 'Anonymous role leak';end if;end$$;
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',true);
+do $$begin if public.has_role('administrator') then raise exception 'Suspended account role accepted';end if;end$$;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000003',true);
+do $$begin
+ if not public.has_role('member') or public.has_role('super_admin') then raise exception 'Member helper boundary';end if;
+ begin update public.user_roles set role_key='member' where user_id='10000000-0000-4000-8000-000000000004'; raise exception 'Protected old role changed'; exception when insufficient_privilege then null;end;
+ begin update public.user_roles set role_key='administrator' where user_id='10000000-0000-4000-8000-000000000003'; raise exception 'Protected new role granted';exception when insufficient_privilege then null;end;
+end$$;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',true);
+do $$begin
+ if not public.has_role('super_admin') then raise exception 'Active super admin denied';end if;
+ begin update public.user_roles set role_key='member' where user_id=auth.uid();raise exception 'Own super admin changed';exception when insufficient_privilege then null;end;
+ begin delete from public.user_roles where user_id=auth.uid();raise exception 'Own super admin deleted';exception when insufficient_privilege then null;end;
+ update public.user_roles set role_key='member' where user_id='10000000-0000-4000-8000-000000000004';
+ if not found then raise exception 'Authorized role change denied';end if;
+end$$;
+reset role;
+rollback;
+select 'PASS synthetic role boundaries, ACL preservation and pg_trgm compatibility' as result;
