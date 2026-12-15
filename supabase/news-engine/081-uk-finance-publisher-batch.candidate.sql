@@ -1,0 +1,8 @@
+begin;
+with v(slug,publisher,directory_url,title_pattern) as(values
+('uk-export-finance','UK Export Finance','https://www.gov.uk/government/organisations/uk-export-finance','export finance|export credit|export financing|trade finance|export guarantee|financing|investment|energy security'),
+('british-business-bank','British Business Bank','https://www.gov.uk/search/news-and-communications?organisations%5B%5D=british-business-bank','business finance|investment|venture capital|capital access|economic growth|business lending|export finance'))
+insert into fx_news_evidence.rights_manifest(domain,endpoint,publisher,directory_url,policy_url,license_id,decision,commercial_scope,access_restrictions,attribution,exclusions,publication_format,article_pattern,title_pattern,country)
+select 'gov.uk','https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D='||v.slug,v.publisher,v.directory_url,'https://www.gov.uk/help/reuse-govuk-content','OGL-3.0','approved_scoped','First-party GOV.UK press-release metadata under OGL v3.0 only. Individual release and primary issuer verification required.','Exact official filtered Atom and original Content API; existing robots and host limits apply. No third-party sites.','Credit primary issuing body and GOV.UK; source and OGL v3.0 links; modifications disclosed.','Exclude third-party material, external links, logos, personal data and unverified claims; co-published items deduplicated and independently attributed.','private_review','^https://www[.]gov[.]uk/government/news/[a-z0-9-]+$',v.title_pattern,'GB'
+from v join fx_news_evidence.organizations o on o.domain='gov.uk' where o.rights_status<>'restricted' on conflict(domain,endpoint) do nothing;
+commit;

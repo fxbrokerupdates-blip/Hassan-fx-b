@@ -1,0 +1,8 @@
+begin;
+insert into fx_news_evidence.organizations(domain,organization,website_url,category,country,directory_url)
+values ('cbs.nl','Statistics Netherlands (CBS)','https://www.cbs.nl/en-gb','government','NL','https://www.cbs.nl/en-gb/rss-feeds') on conflict(domain) do nothing;
+insert into fx_news_evidence.rights_manifest(domain,endpoint,publisher,directory_url,policy_url,license_id,decision,commercial_scope,access_restrictions,attribution,exclusions,publication_format,article_pattern,title_pattern,country)
+values ('cbs.nl','https://www.cbs.nl/en-gb/rss-feeds/all-news-items','Statistics Netherlands (CBS)','https://www.cbs.nl/en-gb/rss-feeds','https://www.cbs.nl/en-gb/over-ons/website/copyright','CC-BY-4.0','approved_scoped','First-party CBS statistical news titles and source links only; the RSS directory explicitly allows website headline display. Private editorial review and item-specific rights checks before republication.','Respect robots, host cooldown and HTTP access; no redirect bypass.','Credit Statistics Netherlands (CBS), original source URL, CC BY 4.0 and disclose changes; no implied endorsement.','Exclude third-party and specially copyrighted material, imagery, logos, personal data and unverified article claims.','private_review','^https://www[.]cbs[.]nl/en-gb/news/[0-9]{4}/[0-9]{1,2}/[a-z0-9-]+/?$','inflation|price|GDP|econom|labour|unemployment|employment|trade|exports|imports|manufactur|energy|production|retail|wages|interest|consumption|investment|business confidence','NL')
+on conflict(domain,endpoint) do nothing;
+commit;
+-- After activation of the approved private collector, run assess_rights_batch and queue_reviewed_policies.

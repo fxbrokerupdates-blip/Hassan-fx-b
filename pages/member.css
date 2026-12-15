@@ -20,3 +20,11 @@
 .fx-news-admin .member-form{gap:8px}
 .fx-news-admin :is(input,button,a):focus-visible{outline:2px solid #d2b682;outline-offset:2px}
 @media(max-width:700px){.fx-news-admin .admin-layout{grid-template-columns:1fr}.fx-news-admin .member-tile{padding:9px}}
+
+.fx-news-admin .fx-news-record{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.fx-news-admin .fx-news-record>button{flex:1;min-width:0;text-align:left}
+.fx-news-admin .fx-news-record>label{padding:8px 0;margin:0}
+.fx-news-admin .fx-news-rights-row{padding:7px;border-bottom:1px solid #344a61;overflow-wrap:anywhere}
+.fx-news-admin .fx-news-rights-row>summary{font-size:12px;cursor:pointer;color:#f4f7fb}
+.fx-news-admin .fx-news-rights-evidence{padding:8px;margin:5px 0;background:#102940;border:1px solid #344a61;border-radius:5px;font-size:12px}
+.fx-news-admin .fx-news-rights-evidence p{margin:4px 0;font-size:12px}
