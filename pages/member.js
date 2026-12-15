@@ -18,7 +18,7 @@ const callbackHash=location.hash;
 const isWorkspaceRoute=p=>/^\/(dashboard|admin)(?:\/|$)/.test(p);
 const safeReturn=p=>isWorkspaceRoute(p)?p:'/dashboard';
 const initial=client?client.auth.getSession().then(({data})=>{nav(data.session);return data.session;}).catch(()=>null):Promise.resolve(null);
-if(client)client.auth.onAuthStateChange((event,session)=>{nav(session);if(event==='PASSWORD_RECOVERY'){recovering=true;setTimeout(()=>go('/reset-password'),0);}if(event==='SIGNED_OUT'){wsContext=null;if(isWorkspaceRoute(location.hash.slice(1).split('?')[0]))setTimeout(()=>{if(isWorkspaceRoute(location.hash.slice(1).split('?')[0]))go('/login');},0);}});
+if(client)client.auth.onAuthStateChange((event,session)=>{nav(session);if(event==='PASSWORD_RECOVERY'){recovering=true;setTimeout(()=>go('/reset-password'),0);}if(event==='SIGNED_OUT'){recovering=false;wsContext=null;if(isWorkspaceRoute(location.hash.slice(1).split('?')[0]))setTimeout(()=>{if(isWorkspaceRoute(location.hash.slice(1).split('?')[0]))go('/login');},0);}});
 const authError=()=>box('Account service unavailable','The login service could not load.','<a href="#/" class="btn outline">Back to home</a>');
 function authForm(path){
  routeMode('public');newsSharedShell(run);
@@ -45,7 +45,7 @@ function authForm(path){
    }else{
     const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(routeCurrent(formRoute))go(safeReturn(returnTo));
    }
-  }catch(e){if(routeCurrent(formRoute))message(e.message||'Authentication failed. Please try again.',true);}finally{button.disabled=false;}
+  }catch(e){if(routeCurrent(formRoute))message(forgot?'Unable to request a reset right now. Please try again.':e.message||'Authentication failed. Please try again.',true);}finally{button.disabled=false;}
  });
 }
 async function identity(){
@@ -146,11 +146,11 @@ async function planPage(ctx,id){
  const checks=['Review economic calendar','Confirm entry setup','Define stop loss and target','Calculate risk before entry','Check existing exposure'];
  const host=personalMount('Trading Plan & Risk','Private plan, notes and checklist synced to your account.', '<section class="ws-panel"><form class="member-form" data-plan>'+select('currency','Account currency',personalCurrencies.map(x=>[x,x]))+journalInput('balance','Account balance','type="number" min="0.01" step="0.01"')+journalInput('risk','Maximum planned risk (%)','type="number" min="0.001" max="100" step="0.001"')+'<p data-risk-preview></p><label>Trading plan<textarea name="plan" maxlength="6000"></textarea></label><label>Personal notes<textarea name="notes" maxlength="6000"></textarea></label><div class="fx-brief-checks">'+checks.map((x,i)=>'<label><input type="checkbox" name="check'+i+'"> '+safe(x)+'</label>').join('')+'</div><button class="btn gold">Save plan</button></form></section>');
  const form=host.querySelector('form');const preview=()=>{const b=Number(form.elements.balance.value),r=Number(form.elements.risk.value);host.querySelector('[data-risk-preview]').textContent=b>0&&r>0&&r<=100?'Planned cash risk per trade: '+personalMoney(b*r/100,form.elements.currency.value):'Enter balance and maximum risk to calculate planned cash risk.';};form.addEventListener('input',preview);form.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(form));try{await ownWrite(client.from('personal_trading_plan').upsert({user_id:ctx.user.id,account_currency:d.currency,account_balance:d.balance?Number(d.balance):null,max_risk_pct:d.risk?Number(d.risk):null,plan:d.plan,notes:d.notes,checklist:checks.map((_,i)=>form.elements['check'+i].checked),updated_at:new Date().toISOString()},{onConflict:'user_id'}));personalStatus(host,'Trading plan saved.');}catch(e){personalStatus(host,e.message);}};
- try{const [r]=await ownRows('personal_trading_plan',ctx);if(!host.isConnected)return;if(r){form.elements.currency.value=r.account_currency;form.elements.balance.value=r.account_balance??'';form.elements.risk.value=r.max_risk_pct??'';form.elements.plan.value=r.plan;form.elements.notes.value=r.notes;checks.forEach((_,i)=>form.elements['check'+i].checked=!!r.checklist[i]);}preview();}catch(e){personalStatus(host,e.message);}
+ try{const [r]=await ownRows('personal_trading_plan',ctx);if(!host.isConnected)return;if(r){form.elements.currency.value=r.account_currency;form.elements.balance.value=r.account_balance??'';form.elements.risk.value=r.max_risk_pct??'';form.elements.plan.value=r.plan;form.elements.notes.value=r.notes;checks.forEach((_,i)=>form.elements['check'+i].checked=!!r.checklist?.[i]);}preview();}catch(e){personalStatus(host,e.message);}
 }
 async function savedPage(ctx,id){
  const host=personalMount('Saved News & Content','Private bookmarks synced to your account.', '<section class="ws-panel"><a href="#/dashboard/broker" class="btn outline">Browse news</a><div data-personal-list>Loading…</div></section>');
- const box=host.querySelector('[data-personal-list]');async function load(){try{const rows=await ownRows('saved_content',ctx,'id,content_type,content_id,title,created_at');const articles=await news({select:'id,slug,title',limit:'100'}).catch(()=>[]);if(!host.isConnected)return;box.innerHTML=rows.length?personalTable(['Saved item','Type','Action'],rows.map(r=>{const article=articles.find(x=>x.id===r.content_id&&r.content_type==='article');return '<tr><td>'+(article?'<a href="#/dashboard/article/'+safe(article.slug)+'">'+safe(r.title||article.title)+'</a>':safe(r.title||'Saved item'))+'</td><td>'+safe(r.content_type)+'</td><td><button class="btn outline" data-remove="'+safe(r.id)+'">Remove</button></td></tr>';})):'No saved content yet.';bindDeletes(host,ctx,'saved_content',load);}catch(e){personalStatus(host,e.message);}}await load();
+ const box=host.querySelector('[data-personal-list]');async function load(){try{const rows=await ownRows('saved_content',ctx,'id,content_type,content_id,title,created_at');const articleIds=[...new Set(rows.filter(r=>r.content_type==='article'&&/^[0-9a-f-]{36}$/i.test(r.content_id)).map(r=>r.content_id))];const articles=(await Promise.all(Array.from({length:Math.ceil(articleIds.length/50)},(_,i)=>news({select:'id,slug,title',id:'in.('+articleIds.slice(i*50,i*50+50).join(',')+')',limit:'50'}).catch(()=>[])))).flat();if(!host.isConnected)return;box.innerHTML=rows.length?personalTable(['Saved item','Type','Action'],rows.map(r=>{const article=articles.find(x=>x.id===r.content_id&&r.content_type==='article');return '<tr><td>'+(article?'<a href="#/dashboard/article/'+safe(article.slug)+'">'+safe(r.title||article.title)+'</a>':safe(r.title||'Saved item'))+'</td><td>'+safe(r.content_type)+'</td><td><button class="btn outline" data-remove="'+safe(r.id)+'">Remove</button></td></tr>';})):'No saved content yet.';bindDeletes(host,ctx,'saved_content',load);}catch(e){personalStatus(host,e.message);}}await load();
 }
 
 
@@ -185,10 +185,26 @@ async function communityAdmin(ctx,id){
  async function load(){try{const [p,c,r]=await Promise.all([client.from('community_posts').select('id,display_name,title,body,status').order('created_at',{ascending:false}).limit(100),client.from('community_comments').select('id,post_id,display_name,body,status').order('created_at',{ascending:false}).limit(100),client.from('community_post_reports').select('id,post_id,reason,status').order('created_at',{ascending:false}).limit(100)]);if(p.error||c.error||r.error)throw Error('Moderation unavailable.');if(!host.isConnected)return;host.querySelector('[data-mod-post]').innerHTML=p.data.length?personalTable(['Display name','Title / content','Status','Action'],p.data.map(x=>'<tr><td>'+safe(x.display_name)+'</td><td><b>'+safe(x.title)+'</b><p>'+safe(x.body)+'</p></td><td>'+safe(x.status)+'</td><td>'+actions('post',x)+'</td></tr>')):'No posts.';host.querySelector('[data-mod-comment]').innerHTML=c.data.length?personalTable(['Display name','Comment','Status','Action'],c.data.map(x=>'<tr><td>'+safe(x.display_name)+'</td><td>'+safe(x.body)+'</td><td>'+safe(x.status)+'</td><td>'+actions('comment',x)+'</td></tr>')):'No comments.';host.querySelector('[data-mod-report]').innerHTML=r.data.length?personalTable(['Discussion','Reason','Status','Action'],r.data.map(x=>'<tr><td>'+safe(p.data.find(y=>y.id===x.post_id)?.title||x.post_id)+'</td><td>'+safe(x.reason)+'</td><td>'+safe(x.status)+'</td><td><button class="btn outline" data-mod-type="report" data-mod-id="'+safe(x.id)+'" data-state="reviewed">Mark reviewed</button></td></tr>')):'No reports.';host.querySelectorAll('[data-mod-type]').forEach(btn=>btn.onclick=async()=>{if(!confirm('Update moderation status?'))return;try{const table={post:'community_posts',comment:'community_comments',report:'community_post_reports'}[btn.dataset.modType];const {data,error}=await client.from(table).update({status:btn.dataset.state}).eq('id',btn.dataset.modId).select('status').single();if(error||!data)throw Error('Moderation denied or unavailable.');await load();personalStatus(host,'Status updated.');}catch(e){personalStatus(host,e.message);}});}catch(e){personalStatus(host,e.message);}}await load();
 }
 
+async function notificationsPage(ctx,id){
+ const host=personalMount('Notifications','Your private in-app notifications.','<section class="ws-panel"><button type="button" class="btn outline" data-read-all>Mark all as read</button><div data-personal-list>Loading…</div></section>');
+ const list=host.querySelector('[data-personal-list]'),all=host.querySelector('[data-read-all]');
+ async function load(){try{
+  const {data,error}=await client.from('user_notifications').select('id,read_at,created_at,notifications(title,body,category)').eq('user_id',ctx.user.id).order('created_at',{ascending:false}).limit(100);
+  if(error)throw Error('Unable to load notifications. Please retry.');
+  if(!host.isConnected)return;
+  const rows=data||[];all.disabled=!rows.some(r=>!r.read_at);
+  list.innerHTML=rows.length?rows.map(r=>'<article class="member-tile"><h3>'+safe(r.notifications?.title||'Notification')+'</h3><p>'+safe(r.notifications?.body||'')+'</p><small>'+safe(date(r.created_at))+' · '+(r.read_at?'Read':'Unread')+'</small>'+(!r.read_at?' <button class="btn outline" data-read="'+safe(r.id)+'">Mark read</button>':'')+'</article>').join(''):'No notifications yet.';
+  list.querySelectorAll('[data-read]').forEach(btn=>btn.onclick=()=>mark(btn.dataset.read,btn));
+ }catch(e){if(host.isConnected){list.textContent=e.message;all.disabled=true;}}}
+ async function mark(rowId,btn){btn.disabled=true;try{let q=client.from('user_notifications').update({read_at:new Date().toISOString()}).eq('user_id',ctx.user.id).is('read_at',null);if(rowId)q=q.eq('id',rowId);await ownWrite(q);await load();personalStatus(host,'Notifications updated.');}catch(e){personalStatus(host,e.message);btn.disabled=false;}}
+ all.onclick=()=>mark(null,all);await load();
+}
+
 async function dashboard(ctx,path,id){
  if(path==='/dashboard/learning'){await academyMember(ctx,id);return;}if(path==='/dashboard/community'){await communityMember(ctx,id);return;}
  if(path==='/dashboard/partnerships'){await partnershipsMember(ctx,id);return;}
  if(path==='/dashboard/watchlist'){await watchlistPage(ctx,id);return;}if(path==='/dashboard/journal'||path==='/dashboard/performance'){await journalPage(ctx,id);return;}if(path==='/dashboard/alerts'){await alertPage(ctx,id);return;}if(path==='/dashboard/plan'){await planPage(ctx,id);return;}if(path==='/dashboard/saved'){await savedPage(ctx,id);return;}
+ if(path==='/dashboard/notifications'){await notificationsPage(ctx,id);return;}
  if(path==='/dashboard/studio'){await creatorStudio(ctx,id);return;}
  if(/^\/dashboard\/article\/[a-z0-9-]+$/.test(path)){await workspaceArticle(path,id);return;}
  if(path==='/dashboard/brokers'){await workspaceBrokers(id);return;}
@@ -283,7 +299,7 @@ async function admin(ctx,path,id){
    const q=editing?client.from(def.table).update(payload).eq('id',editing.id):client.from(def.table).insert(payload);
    const result=await q.select('id').single();if(result.error)throw result.error;
    if(!routeCurrent(id))return;await admin(ctx,path,id);message('Saved successfully.');
-  }catch(e){message(e.message||'Save failed.',true);}finally{button.disabled=false;}
+  }catch(e){if(routeCurrent(id))message(e.message||'Save failed.',true);}finally{button.disabled=false;}
  });
 }
 
