@@ -2,7 +2,7 @@ name: Assignment 002-C real isolated backend
 on:
   push:
     branches: [assignment-002-functional-acceptance]
-    paths: ['pages/**','src/lib/admin/audit.ts','supabase/security-review/**','tests/db/fixtures/assignment-002c-personal-schema.sql','tests/e2e/assignment-002c-authenticated.py','tests/e2e/assignment-002c-real-browser.py','.github/workflows/assignment-002c-authenticated.yml','tests/e2e/local-stack/**']
+    paths: ['pages/**','src/lib/admin/audit.ts','supabase/security-review/**','tests/db/fixtures/assignment-002c-*.sql','tests/e2e/assignment-002c-authenticated.py','tests/e2e/assignment-002c-real-browser.py','.github/workflows/assignment-002c-authenticated.yml','tests/e2e/local-stack/**']
 permissions:
   contents: read
 jobs:
@@ -28,6 +28,10 @@ jobs:
           set -euo pipefail
           P=(psql -X -h localhost -p 55433 -U postgres -d app -v ON_ERROR_STOP=1)
           "${P[@]}" -f tests/db/fixtures/assignment-002c-personal-schema.sql
+          git show 7caff0eb219bb5ca3d07e79eb8e7bc5cadf94389:supabase/financial-observation-schema.sql > /tmp/assignment002c-financial-fixture.sql
+          "${P[@]}" -f /tmp/assignment002c-financial-fixture.sql
+          "${P[@]}" -f tests/db/fixtures/assignment-002c-collector-health.sql
+          "${P[@]}" -c "insert into public.fx_reference_rates(currency,period,units_per_eur) values ('USD',current_date,1.1),('GBP',current_date,0.85),('JPY',current_date,160),('AUD',current_date,1.65),('NZD',current_date,1.8),('CAD',current_date,1.45),('CHF',current_date,0.95);"
           "${P[@]}" -c 'create schema if not exists extensions; revoke all on public.favourite_brokers from anon,authenticated; revoke update on public.profiles from authenticated; revoke update on public.user_notifications from authenticated; grant update(read_at,opened_at) on public.user_notifications to authenticated;'
           git show 0c9126a6b9b0f1decceb541b1b6ceba573a4a98e:supabase/security-review/assignment-001b-rpc-hardening.candidate.sql > /tmp/assignment001b-rpc.sql
           git show 0c9126a6b9b0f1decceb541b1b6ceba573a4a98e:supabase/security-review/assignment-001b-extension.candidate.sql > /tmp/assignment001b-ext.sql
