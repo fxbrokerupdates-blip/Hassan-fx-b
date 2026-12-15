@@ -131,6 +131,18 @@ denied("/rest/v1/rpc/log_admin_action",ed,body={"p_action":"forged","p_resource"
 denied("/rest/v1/rpc/fx_trusted_admin_audit",adm,body={"p_actor":admin,"p_action":"forged","p_resource":"brokers","p_resource_id":bid,"p_summary":{},"p_result":"success"})
 assert any(r["resource_id"]==bid and r["actor_id"]==editor for r in get("audit"))
 passed("atomic audit provenance and forged audit rejection")
+# Actual analytics rows, not empty-result-only checks.
+sql("insert into public.visitor_presence(presence_key,user_id,last_interaction_at) values ('qa-live','"+a+"',now()); insert into public.daily_user_activity(user_id,day,sessions,score,is_active_day) values ('"+a+"',current_date-1,1,10,true)")
+live_limited=next(x for x in rpc("get_live_visitors",an,{"p_online_seconds":150}) if x["presence_key"]=="qa-live")
+live_pii=next(x for x in rpc("get_live_visitors",adm,{"p_online_seconds":150}) if x["presence_key"]=="qa-live")
+assert live_limited["full_name"] is None and live_limited["email"] is None
+assert live_pii["full_name"]=="QA Updated" and live_pii["email"]==ae
+yesterday=(datetime.date.today()-datetime.timedelta(days=1)).isoformat()
+rankargs={"p_from":yesterday,"p_to":yesterday,"p_metric":"score","p_limit":20}
+assert next(x for x in rpc("get_leaderboard",an,rankargs) if x["user_id"]==a)["full_name"] is None
+assert next(x for x in rpc("get_leaderboard",adm,rankargs) if x["user_id"]==a)["full_name"]=="QA Updated"
+assert sql("select extensions.similarity('test','test')=1")=="t"
+passed("actual analytics PII masking, ranking and relocated extension compatibility")
 assert isinstance(rpc("analytics_timeseries",an,{"p_from":"2026-01-01T00:00:00Z","p_to":"2026-01-02T00:00:00Z","p_bucket":"day"}),list)
 denied("/rest/v1/rpc/analytics_timeseries",at,body={"p_from":"2026-01-01T00:00:00Z","p_to":"2026-01-02T00:00:00Z","p_bucket":"day"})
 denied("/rest/v1/rpc/compute_retention_cohorts",an,body={"p_type":"week","p_count":1000})
